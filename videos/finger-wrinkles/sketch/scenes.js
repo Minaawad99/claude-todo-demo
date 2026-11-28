@@ -174,7 +174,7 @@ var CX = 30, CY = 330, CS = 1.9, CUT = [315, 360, 1.0];               // the fin
 var PORE = [345, 440, 2.0], NERV = [250, 380, 1.7], PAD = [330, 420, 1.8];
 var YEL = "#f2c94c";
 function sway(t) { return 4.5 * Math.sin(t * 1.7); }                 // the hand breathes a little
-function H(o, t, x, y, s) { return WR.hand((x || HX) + sway(t), (y || HY), s || HS, o); }
+function H(o, t, x, y, s) { if (o.drops == null && o.arm !== 0) o = Object.assign({ drops: 1 }, o); return WR.hand((x || HX) + sway(t), (y || HY), s || HS, o); }
 function cut(o) { return WR.tip(CX, CY, CS, o); }
 function cp(x, y) { return WR.tipPt(CX, CY, CS, x, y); }               // a point of the cut, in panel units
 function chip(txt, x, y, col, k, sz) { k = pop(k); if (k <= 0) return ""; sz = sz || 22; var w = txt.length * sz * .62 + 30; return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k) + ')', '<rect x="' + f(-w / 2) + '" y="' + f(-sz * .95) + '" width="' + f(w) + '" height="' + f(sz * 1.8) + '" rx="8" fill="' + col + '"/>' + T(txt, 0, sz * .38, sz, "#fbf8f1", 800)); }

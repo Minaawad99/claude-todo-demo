@@ -60,6 +60,10 @@ function hand(cx, cy, s, o) {
       for (var m = 0; m < 2; m++) { var tm = .5 + m * .07, pa = Q(tm, -w * .5), pb = Q(tm + .01, w * .5); g += '<g opacity="' + f(wr * .6) + '">' + line([pa, Q(tm + .02, 0), pb], "#a86a52", 1.1) + '</g>'; }
     }
   }
+  if (o.drops) for (var di = 0; di < 4; di++) {   // drops falling from the wet fingertips (calm life on the hand)
+    var dp = tipAt(cx, cy, s, di, 1.0, side), du = (now() * .55 + di * .29) % 1, dy = du * du * 260, dr = s * .9;
+    g += '<path d="M' + f(dp[0]) + ' ' + f(dp[1] + 6 + dy - dr * 1.6) + ' q' + f(dr) + ' ' + f(dr * 1.4) + ' 0 ' + f(dr * 2) + ' q' + f(-dr) + ' ' + f(-dr * .6) + ' 0 ' + f(-dr * 2) + ' Z" fill="#7fa4bd" stroke="#2a2016" stroke-width="1.4" opacity="' + f(1 - du) + '"/>';
+  }
   if (wr > 0) {   // the thumb pad (open pose: thumb at -60°, two segments 8 + 7 from (6,-6))
     var ta = -60 * Math.PI / 180;
     function U(t, lat) { return P(6 + Math.cos(ta) * 15 * t - Math.sin(ta) * lat, -6 + Math.sin(ta) * 15 * t + Math.cos(ta) * lat); }
@@ -153,7 +157,7 @@ function tip(x0, y0, s, o) {
   // the cut edge at x 0: hatched
   g += '<path d="M0 -64 L0 ' + f(padY(0, sq)) + '" stroke="' + INK + '" stroke-width="2.4"/>';
   // water outside: a film under the pad, with drops at the pores
-  if (o.wet) { g = '<path d="M-40 70 L330 70 L330 130 L-40 130 Z" fill="' + WATERL + '" stroke="' + BLUE + '" stroke-width="2" opacity="' + f(o.wet) + '"/>' + g; }
+  if (o.wet) { var wd2 = 'M-40 70'; for (var wx = -40; wx <= 330; wx += 10) wd2 += ' L' + wx + ' ' + f(72 + 3.5 * Math.sin(wx / 22 - now() * 2.6)); g = '<path d="' + wd2 + ' L330 130 L-40 130 Z" fill="' + WATERL + '" stroke="' + BLUE + '" stroke-width="2" opacity="' + f(o.wet) + '"/>' + g; }
   return '<g transform="translate(' + f(x0) + ' ' + f(y0) + ') scale(' + f(s) + ')">' + g + '</g>';
 }
 // a point of tip() in world coords (for labels, flies)
