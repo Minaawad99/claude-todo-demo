@@ -123,7 +123,7 @@ function tip(x0, y0, s, o) {
     var loop = [[lx - 4, ly0], [lx - 6, (ly0 + ly1) / 2], [lx - 2, ly1], [lx + 4, ly1], [lx + 6, (ly0 + ly1) / 2], [lx + 4, ly0]];
     g += line(loop, INK, lerp(3.4, 1.6, sq) + 1.6) + line(loop, vc, lerp(3.4, 1.6, sq)); }
   // blood cells running along the artery (calm, slow; fewer and slower when squeezed)
-  for (i = 0; i < 8; i++) { var u = ((t * (.22 - .12 * sq) + i / 8) % 1), sx = u * 262, sy = lerp(10, -10, clamp((sx - 120) / 142)); if (sx < 120) sy = 12;
+  for (i = 0; i < 8; i++) { var u = ((t * (.24 - .08 * sq) + i / 8) % 1), sx = u * 262, sy = lerp(10, -10, clamp((sx - 120) / 142)); if (sx < 120) sy = 12;
     g += '<ellipse cx="' + f(sx) + '" cy="' + f(sy) + '" rx="' + f(lerp(3.4, 1.6, sq)) + '" ry="' + f(lerp(2.4, 1.2, sq)) + '" fill="#e2766a"/>'; }
   // sweat glands: coils in the deep dermis just above the pad skin, ducts spiralling down to pores in the pad
   var GL = [70, 118, 164, 208, 246];
@@ -219,7 +219,7 @@ function bowl(cx, cy, w, wet) {
   if (wet) g += '<path d="M' + f(cx - w / 2 + 8) + ' ' + f(cy + 14) + ' Q' + f(cx) + ' ' + f(cy + 22) + ' ' + f(cx + w / 2 - 8) + ' ' + f(cy + 14) + ' Q' + f(cx + w / 2 - 14) + ' ' + f(cy + w * .4) + ' ' + f(cx) + ' ' + f(cy + w * .42) + ' Q' + f(cx - w / 2 + 14) + ' ' + f(cy + w * .4) + ' ' + f(cx - w / 2 + 8) + ' ' + f(cy + 14) + ' Z" fill="' + WATERL + '" stroke="' + BLUE + '" stroke-width="1.6"/>';
   return g + '<ellipse cx="' + f(cx) + '" cy="' + f(cy) + '" rx="' + f(w / 2) + '" ry="10" fill="none" stroke="' + INK + '" stroke-width="2.4"/>';
 }
-function marble(x, y, r, i) { var cols = ["#4a6f8a", "#bd552f", "#5e653a", "#c9a24a", "#7a5a8a"], c = cols[i % 5]; return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + r + '" fill="' + c + '" stroke="' + INK + '" stroke-width="1.6"/><circle cx="' + f(x - r * .35) + '" cy="' + f(y - r * .35) + '" r="' + f(r * .28) + '" fill="#fff" opacity=".75"/>'; }
+function marble(x, y, r, i) { x += 1.8 * Math.sin(now() * 2.1 + i * 1.7); y += 1.2 * Math.cos(now() * 1.9 + i); var cols = ["#4a6f8a", "#bd552f", "#5e653a", "#c9a24a", "#7a5a8a"], c = cols[i % 5]; return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + r + '" fill="' + c + '" stroke="' + INK + '" stroke-width="1.6"/><circle cx="' + f(x - r * .35) + '" cy="' + f(y - r * .35) + '" r="' + f(r * .28) + '" fill="#fff" opacity=".75"/>'; }
 
 // ── the sole of a foot seen from under, toes up; prune lines on the toe pads (wr 0..1) ──
 function foot(cx, cy, s, wr) {

@@ -21,7 +21,7 @@ function doctor(x, y, s, face, armR) {
     face: Object.assign({ eyes: Math.sin(window.__t * 2.3) > .96 ? .05 : 1 }, face || {}), head: { tilt: 3 * Math.sin(window.__t * .9), turn: .3 } }).svg;
 }
 function water(x, y, w, h, t) {   // a basin of water from the side, its surface lapping
-  var d = "M" + f(x) + " " + f(y); for (var s = 0; s <= w; s += 10) d += " L" + f(x + s) + " " + f(y + Math.sin(s / 30 + t * 2) * 3); d += " L" + f(x + w) + " " + f(y + h) + " L" + f(x) + " " + f(y + h) + " Z";
+  var d = "M" + f(x) + " " + f(y); for (var s = 0; s <= w; s += 10) d += " L" + f(x + s) + " " + f(y + Math.sin(s / 30 + t * 2.4) * 5); d += " L" + f(x + w) + " " + f(y + h) + " L" + f(x) + " " + f(y + h) + " Z";
   return '<path d="' + d + '" fill="#b9cfdc" opacity=".85" stroke="' + BLUE + '" stroke-width="2"/>';
 }
 
@@ -181,7 +181,7 @@ shot([25, 2], still(CUT[0], CUT[1], CUT[2]), function (u, d, t) { var p = cp(170
 shot([25, 3], still(CUT[0], CUT[1], CUT[2]), function (u, d, t) { var p = cp(170, WR.padY(170, 0)), q = cp(70, 36), r = cp(120, 10); return paper() + cut({ wet: 1, water: 1, sig: 1, sq: .5 * at(u, 0, d) }) + callout("1", p[0] + 20, p[1] + 50, 1, 18) + callout("2", q[0], q[1] - 70, 1, 18) + callout("3", r[0], 150, at(u, 0, .3), 18); });
 shot([25, 4], still(CUT[0], CUT[1], CUT[2]), function (u, d, t) { var p = cp(170, WR.padY(170, 0)), q = cp(70, 36), r = cp(120, 10), w = cp(WR.ANCH[2], 80); return paper() + cut({ wet: 1, water: 1, sig: 1, sq: .5 + .5 * at(u, 0, 1) }) + callout("1", p[0] + 20, p[1] + 50, 1, 18) + callout("2", q[0], q[1] - 70, 1, 18) + callout("3", r[0], 150, 1, 18) + callout("4", w[0] + 30, w[1] + 40, at(u, .4, .3), 18); });
 // ── 26 · the oddest: they wrinkle in exactly the same pattern every time, like a fingerprint ──
-function padIcon(x, y, k, lbl, t) { return inset(x, y, 115, WR.hand(0, 300, 7.5, { wr: 1, same: 3, arm: 0 }), k) + G('', T(lbl, x, y + 150, 24, INK, 800), k); }
+function padIcon(x, y, k, lbl, t) { return inset(x, y, 115, WR.hand(3 * Math.sin(t * 1.6 + x), 300 + 3 * Math.cos(t * 1.3), 7.5, { wr: 1, same: 3, arm: 0 }), k) + G('', T(lbl, x, y + 150, 24, INK, 800), k); }
 shot(26, still(320, 393, 1), function (u, d, t) { return paper() + padIcon(180, 330, at(u, .1, .3), "مرة 1", t) + padIcon(460, 330, at(u, .9, .3), "مرة 2", t); });
 shot([26, 1], still(320, 393, 1), function (u, d, t) { return paper() + padIcon(180, 330, 1, "مرة 1", t) + padIcon(460, 330, 1, "مرة 2", t) + T("=", 320, 350, 90, ORANGE, 800) + G("", T("نفس الشكل بالظبط", 320, 560, 32, ORANGE, 800), at(u, .2, .3)); });
 shot([26, 2], still(320, 393, 1), function (u, d, t) { return paper() + padIcon(180, 330, 1, "مرة 1", t) + padIcon(460, 330, 1, "مرة 2", t) + T("=", 320, 350, 90, ORANGE, 800) + iconBox(320, 640, 160, WR.print(0, -6, 52 + 2 * Math.sin(t * 2)) + T("بصمة", 0, 72, 18, INK, 800), at(u, .1, .3)); });
@@ -195,7 +195,8 @@ SCENE.intro = function (svg, t, li) {
   var p = PERSON.side({ x: 250, y: 578, s: 1.25, rot: -40, dir: 1, breath: br, outfit: { top: "tshirt", feet: "socks", colors: { shirt: "#e0a98a", shirtD: "#c07f62" } }, legs: [{ hip: 45, knee: 4 }, { hip: 42, knee: 8 }],
     arms: [{ sh: 108 + 3 * Math.sin(t * 1.2), el: -24, hand: "open" }, { sh: 25, el: 10, hand: "relaxed" }],
     face: { mouth: li >= 1 ? "o" : "neutral", eyes: Math.sin(t * 2.3) > .96 ? .05 : li >= 1 ? 1.25 : 1, brows: li >= 1 ? "raised" : "neutral" }, head: { tilt: 0 } });
-  var s = WR.tubBack(300, 470, 560) + '<clipPath id="' + id + '"><rect x="-100" y="-100" width="800" height="568"/></clipPath><g clip-path="url(#' + id + ')">' + p.svg + '</g>' + WR.foam(300, 470, 560, t) + WR.tubFront(300, 470, 560, 150, t);
+  var steam = ''; for (var q = 0; q < 4; q++) { var su = (t * .35 + q / 4) % 1, sx = 200 + q * 90 + 10 * Math.sin(t + q); steam += G('', '<path d="M' + f(sx) + ' ' + f(450 - su * 140) + ' q12 -18 0 -36 t0 -36" stroke="#9aa3a6" stroke-width="4" fill="none" stroke-linecap="round"/>', .7 * Math.sin(su * Math.PI)); }
+  var s = steam + WR.tubBack(300, 470, 560) + '<clipPath id="' + id + '"><rect x="-100" y="-100" width="800" height="568"/></clipPath><g clip-path="url(#' + id + ')">' + p.svg + '</g>' + WR.foam(300, 470, 560, t) + WR.tubFront(300, 470, 560, 150, t);
   if (li >= 1) s += inset(480, 130, 110, WR.hand(10, 250, 6.5, { wr: 1, pale: .6, arm: 0 }), ease((t - LN[1].start) / .3)) + G('', '<circle cx="480" cy="130" r="110" fill="none" stroke="' + ORANGE + '" stroke-width="4"/>', ease((t - LN[1].start) / .3)) +
     iconBox(140, 110, 140, raisin(t), ease((t - LN[1].start - .9) / .3));
   if (li >= 2) s += label(194, 388, 90, 300, "ناعم", BLUE, ease((t - LN[2].start) / .5), 30);
