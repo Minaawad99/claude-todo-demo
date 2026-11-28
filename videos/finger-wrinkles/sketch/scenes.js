@@ -173,7 +173,7 @@ var W = [320, 470, 1.0];                                              // the who
 var CX = 30, CY = 330, CS = 1.9, CUT = [315, 360, 1.0];               // the fingertip cut
 var PORE = [345, 440, 2.0], NERV = [250, 380, 1.7], PAD = [330, 420, 1.8];
 var YEL = "#f2c94c";
-function sway(t) { return 2.5 * Math.sin(t * 1.3); }                 // the hand breathes a little
+function sway(t) { return 4.5 * Math.sin(t * 1.7); }                 // the hand breathes a little
 function H(o, t, x, y, s) { return WR.hand((x || HX) + sway(t), (y || HY), s || HS, o); }
 function cut(o) { return WR.tip(CX, CY, CS, o); }
 function cp(x, y) { return WR.tipPt(CX, CY, CS, x, y); }               // a point of the cut, in panel units
@@ -283,9 +283,9 @@ shot([13, 1], still(320, 393, 1), function (u, d, t) { var k = at(u, 0, d); retu
 shot([13, 2], still(320, 393, 1), function (u, d, t) { return paper() + WR.balloon(320, 330, 150, 1, t) + label(380, 300, 520, 180, "بيكرمش", ORANGE, at(u, .1, .5), 38); });
 // ── 14 · why would your body do that on purpose? the answer is in a car tyre ──
 shot(14, still(W[0], W[1], W[2]), function (u, d, t) { return paper() + H({ wr: 1 }, t) + G("", T("؟", 520, 260, 130, ORANGE, 800), at(u, .2, .3)); });
-shot([14, 2], still(320, 393, 1), function (u, d, t) { return paper() + appear(at(u, 0, .6), WR.tyre(320, 420, 170, t, { spin: .5 })); });
+shot([14, 2], still(320, 393, 1), function (u, d, t) { return paper() + appear(at(u, 0, .6), WR.tyre(320, 420, 170, t, { spin: .9 })); });
 // ── 15 · the bio line (the tyre keeps turning; the yellow pill on top) ──
-shot(15, still(320, 393, 1), function (u, d, t) { return paper() + WR.tyre(320, 420, 170, t, { spin: .5 }); });
+shot(15, still(320, 393, 1), function (u, d, t) { return paper() + WR.tyre(320, 420, 170, t, { spin: .9 }); });
 hud(15, 16, function (u, t) { var k = ease(clamp((u - .2) / .4)); return G('translate(320 ' + f(110 - (1 - k) * 10) + ')', '<rect x="-150" y="-30" width="300" height="60" rx="30" fill="' + YEL + '" stroke="' + INK + '" stroke-width="2"/>' + T("اللينك في البايو ↑", 0, 10, 28, "#1a1a1a", 900), k); });
 // ── 16 · back to the tyre: on a wet road ──
 shot(16, still(320, 393, 1), function (u, d, t) { return paper() + WR.tyre(320, 420, 170, t, { spin: 1.2, spray: 1 }); });

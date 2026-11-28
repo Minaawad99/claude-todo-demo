@@ -211,7 +211,7 @@ function tubFront(cx, y, w, h, t) {
   return g;
 }
 // water surface behind the tub rim (seen in the gap): bubbles and foam bob a little
-function foam(cx, y, w, t) { var g = ""; for (var i = 0; i < 9; i++) { var bx = cx - w / 2 + 30 + i * (w - 60) / 8, by = y - 10 + Math.sin(t * 1.4 + i) * 2.5; g += '<circle cx="' + f(bx) + '" cy="' + f(by) + '" r="' + f(9 + 5 * rnd(i)) + '" fill="#fbfbf8" stroke="' + INK + '" stroke-width="1.4"/>'; } return g; }
+function foam(cx, y, w, t) { var g = ""; for (var i = 0; i < 9; i++) { var bx = cx - w / 2 + 30 + i * (w - 60) / 8, by = y - 10 + Math.sin(t * 1.8 + i) * 4; g += '<circle cx="' + f(bx) + '" cy="' + f(by) + '" r="' + f(9 + 5 * rnd(i)) + '" fill="#fbfbf8" stroke="' + INK + '" stroke-width="1.4"/>'; } return g; }
 
 // ── two bowls of the marble test: one with water and marbles; marbles hop along an arc to the other (k 0..1 progress) ──
 function bowl(cx, cy, w, wet) {
