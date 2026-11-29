@@ -14,7 +14,9 @@
      o.legs: "stand" | "sit" | {k: [[dx,dy],[dx,dy]], a: [[dx,dy],[dx,dy]]} knee and ankle offsets from each hip joint (units)
      o.arms: [viewer-left arm, viewer-right arm], each {to: [x, y] wrist target in world coords | rel: [dx, dy] from the
              shoulder in units, bend: ±1 (elbow side), hand: "open" | "relaxed" | "flat" | "fist" | "point" | "thumb",
-             rot: hand angle in deg (default: along the forearm), palm: true to show the palm}
+             rot: hand angle in deg (default: along the forearm), palm: true to show the palm,
+             elbow: [dx, dy] the elbow from the shoulder in units — the forearm then runs straight to the wrist target, foreshortened
+             when it comes toward us (a hand on the chest: elbow [±4, 64] down by the side, wrist on the chest)}
      o.head: {tilt (deg), turn (-1..1, three-quarter turn), nod (0..1, chin to chest)}
      o.face: {eyes (0 closed .. 1 open, 1.25 wide), look [dx, dy] (-1..1), brows: "neutral" | "raised" | "worried" | "angry",
              mouth: "neutral" | "smile" | "grin" | "open" | "o" | "frown" | "yawn", tired: bool}
@@ -109,7 +111,7 @@ function pHand(w, ang, kind, side, s, colors, palm) {
             flat: [[-3, .02], [-1, .02], [1, .03], [3, .05], [-22, .02]], fist: [[0, 1], [0, 1], [0, 1], [0, 1], [24, .35]],
             point: [[-3, 0], [0, 1], [0, 1], [0, 1], [18, .3]], thumb: [[0, 1], [0, 1], [0, 1], [0, 1], [-90, 0]] }[kind] || null;
   F = F || [[-7, .32], [-2, .38], [3, .44], [8, .52], [-36, .15]];
-  var bases = [[22, -7.4], [23.6, -2.5], [23, 2.4], [21, 6.9]], lens = [17, 19, 18, 14], wds = [4.9, 5.1, 4.8, 4.2], out = "", fing = "", nails = "";
+  var bases = [[22, -7.6], [23.6, -2.6], [23, 2.5], [21, 7.2]], lens = [19, 21, 19.5, 15.5], wds = [4.2, 4.4, 4.1, 3.6], out = "", fing = "", nails = "";
   function chain(bx, by, a0, len, wd, curl, nail) {
     var pts = [[bx - 2.5, by]], ws = [wd * 1.05], x = bx, y = by, a = a0 * Math.PI / 180, segs = [.45, .3, .25], bend = [.35, .5, .45];
     pts.push([x, y]); ws.push(wd);
@@ -277,9 +279,9 @@ function person(o) {
   // ── trunk: sweater with ribbed hem, crew collar, side folds; the trousers' waist under the hem ──
   var wy = 7 + br * .3;
   if (OF.fem) {   // a woman's hips: wider below a slimmer waist, flowing into the thighs (filled, outlined only on the outer curves)
-    var hipF = [T(14, -29), T(2, -37), T(-14, -43.5), T(-32, -45), T(-52, -42), T(-84, -33), T(-70, -14), T(-40, -2), T(-40, 2), T(-70, 14), T(-84, 33), T(-52, 42), T(-32, 45), T(-14, 43.5), T(2, 37), T(14, 29)];
+    var hipF = [T(14, -30), T(2, -36), T(-14, -41), T(-32, -42.5), T(-52, -40.5), T(-84, -33), T(-70, -14), T(-40, -2), T(-40, 2), T(-70, 14), T(-84, 33), T(-52, 40.5), T(-32, 42.5), T(-14, 41), T(2, 36), T(14, 30)];
     svg += '<path d="' + pPath(hipF, true) + '" fill="' + c.pants + '"/>';
-    [-1, 1].forEach(function (sd) { svg += '<path d="' + pPath([T(14, sd * 29), T(2, sd * 37), T(-14, sd * 43.5), T(-32, sd * 45), T(-52, sd * 42), T(-84, sd * 33)], false) + '" stroke="' + INK + '" stroke-width="' + f(2.3 * s) + '" fill="none" stroke-linecap="round"/>'; });
+    [-1, 1].forEach(function (sd) { svg += '<path d="' + pPath([T(14, sd * 30), T(2, sd * 36), T(-14, sd * 41), T(-32, sd * 42.5), T(-52, sd * 40.5), T(-84, sd * 33)], false) + '" stroke="' + INK + '" stroke-width="' + f(2.3 * s) + '" fill="none" stroke-linecap="round"/>'; });
     svg += pLine([T(-10, 0), T(-40, 0)], INK, 1.8 * s) + pLine([T(-14, -26), T(-30, -34)], c.pantsD, 1.2 * s) + pLine([T(-14, 26), T(-30, 34)], c.pantsD, 1.2 * s);
   } else
   svg += '<path d="' + pPath([T(-8, -40), T(10, -38), T(10, 38), T(-8, 40), T(-16, 0)], true) + '" fill="' + c.pants + '" stroke="' + INK + '" stroke-width="' + f(2.2 * s) + '"/>';
@@ -340,16 +342,23 @@ function person(o) {
     var tg = A.to || (A.rel ? [sp[0] + A.rel[0] * s, sp[1] + A.rel[1] * s] : [sp[0] + sd * 10 * s, sp[1] + 128 * s]);
     // straight: a reaching arm (a stretch overhead) is one straight line from the shoulder through the elbow to the wrist
     if (A.straight) { var rdx = tg[0] - sp[0], rdy = tg[1] - sp[1], rdl = Math.hypot(rdx, rdy) || 1; tg = [sp[0] + rdx / rdl * 132 * s, sp[1] + rdy / rdl * 132 * s]; }
-    var el = A.straight ? [sp[0] + (tg[0] - sp[0]) * 74 / 132, sp[1] + (tg[1] - sp[1]) * 74 / 132] : pIK(sp, tg, 74 * s, 58 * s, A.bend == null ? -sd : A.bend), dx = tg[0] - el[0], dy = tg[1] - el[1], dl = Math.hypot(dx, dy) || 1, wr = [el[0] + dx / dl * Math.min(dl, 58 * s), el[1] + dy / dl * Math.min(dl, 58 * s)];
+    var el = A.elbow ? [sp[0] + A.elbow[0] * s, sp[1] + A.elbow[1] * s] : A.straight ? [sp[0] + (tg[0] - sp[0]) * 74 / 132, sp[1] + (tg[1] - sp[1]) * 74 / 132] : pIK(sp, tg, 74 * s, 58 * s, A.bend == null ? -sd : A.bend), dx = tg[0] - el[0], dy = tg[1] - el[1], dl = Math.hypot(dx, dy) || 1, wr = A.elbow ? tg.slice() : [el[0] + dx / dl * Math.min(dl, 58 * s), el[1] + dy / dl * Math.min(dl, 58 * s)];   // with an elbow given, the forearm may be foreshortened (coming toward us: a hand on the chest)
     J.sh.push(sp); J.el.push(el); J.wr.push(wr);
-    var cuff = [wr[0] - dx / dl * 8 * s, wr[1] - dy / dl * 8 * s], sp0 = [sp[0] - sd * 3 * s, sp[1] - 4 * s];
+    var cuff = [wr[0] - dx / dl * 8 * s, wr[1] - dy / dl * 8 * s], sp0 = [sp[0] - sd * 4 * s, sp[1] + 7 * s];
     var ang1 = Math.atan2(el[1] - sp[1], el[0] - sp[0]), ang2 = Math.atan2(dy, dx), bendA = Math.abs(((ang2 - ang1 + 3 * Math.PI) % (2 * Math.PI)) - Math.PI);
     var ap = [sp0, L2p(sp, el, .3, 0), L2p(sp, el, .75, 0), el, L2p(el, cuff, .35, 0), cuff], aw = [27 * s, 24.5 * s, 21.5 * s, 20.5 * s, 20 * s, 16.5 * s]; if (OF.fem) aw = aw.map(function (v) { return v * .86; });
     var coat = OF.over === "labcoat", sc = coat ? c.coat : c.shirt, scD = coat ? c.coatD : c.shirtD, sleeve;
     if (OF.top === "tshirt" && !coat) {   // bare arm, the short sleeve over its top
       var bare = [sp0, L2p(sp, el, .3, 0), L2p(sp, el, .75, 0), el, L2p(el, wr, .35, 0), wr], bw = [24 * s, 21 * s, 18 * s, 16.5 * s, 17 * s, 13 * s]; if (OF.fem) bw = bw.map(function (v) { return v * .85; });
       var sv = [sp0, L2p(sp, el, .25, 0), L2p(sp, el, .5, 0)], sw2 = [28 * s, 26 * s, 25 * s]; if (OF.fem) sw2 = sw2.map(function (v) { return v * .86; });
+      if (A.elbow) {   // forearm folded toward us: upper arm and forearm as two shapes, the forearm over the upper arm
+        var ub = bare.slice(0, 4), uw = bw.slice(0, 4), fb = [el, L2p(el, wr, .5, 0), wr], fw = [bw[3] * 1.05, bw[4], bw[5]];
+        sleeve = pLimbDraw(pLimb(ub, uw, true), c.skin, s, pShade(ub, uw, c.skinD, s, .45), 2.2) + pLimbDraw(pLimb(sv, sw2, false), sc, s, "", 2.3) + pLimbDraw(pLimb(fb, fw, true), c.skin, s, pShade(fb, fw, c.skinD, s, .45), 2.2);
+      } else
       sleeve = pLimbDraw(pLimb(bare, bw, false), c.skin, s, pShade(bare, bw, c.skinD, s, .45), 2.2) + pLimbDraw(pLimb(sv, sw2, false), sc, s, "", 2.3);
+    } else if (A.elbow) {
+      var ua = ap.slice(0, 4), uaw = aw.slice(0, 4), fa = [el, L2p(el, cuff, .5, 0), cuff], faw = [aw[3] * 1.05, aw[4], aw[5]];
+      sleeve = pLimbDraw(pLimb(ua, uaw, true), sc, s, pShade(ua, uaw, scD, s), 2.3) + pLimbDraw(pLimb(fa, faw, true), sc, s, pShade(fa, faw, scD, s), 2.3);
     } else sleeve = pLimbDraw(pLimb(ap, aw, false), sc, s, pShade(ap, aw, scD, s), 2.3);
     // fabric bunching at the elbow: more folds the more the arm is bent, on the inside of the bend
     // the inside of the bend points from the elbow toward the middle of shoulder and wrist; folds sit there, inside the sleeve

@@ -88,6 +88,12 @@ PERSON.front({ ..., outfit: { top: "shirt", tie: true, over: "labcoat", hat: nul
   same joints; `hair: "long"` (wavy hair over the shoulders, a side parting, a fringe) and `fem: true` (lashes, tinted lips,
   blush, softer shoulders, a waist, the bust, wider hips and seat, front and side), which work with any outfit, e.g.
   `{ base: "doctor", hair: "long", fem: true }`. Demo: `videos/person-demo/woman.html`. Keep it modest and clothed.
+  Fixed by the user after «وجع الصدر»: her shoulders are narrower than a man's (shoulder joint at ±30, not ±40), the bust is a
+  rounded form under the top, the waist is slim and the hips only a little wider than a man's, never heavy. The sleeve
+  starts under the shoulder line, so the clothes never stick up above the body (for everyone).
+- **A hand on the chest** (or anything the forearm comes toward us for): give the elbow with `elbow: [dx, dy]` from the
+  shoulder, down by the side (`[±10, 62]`), and the wrist target on the chest; the forearm is then drawn foreshortened, as its
+  own shape over the upper arm. Never let the IK throw the elbows out sideways.
 - **The parts:**
   - `top`: `sweater`, `tshirt` (bare forearms), `shirt` (collar, buttons, pocket, cuffs);
   - `over`: `labcoat`, `vest`, `apron`;

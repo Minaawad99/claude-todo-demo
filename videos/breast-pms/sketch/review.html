@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@700;800&display=swap" rel="stylesheet">
 <style>body{margin:0;background:#d9d0bb}svg{display:block}</style></head><body>
-<svg id="s" width="2640" height="2620" viewBox="0 0 2640 2620"></svg>
+<svg id="s" width="2640" height="3500" viewBox="0 0 2640 3500"></svg>
 <script src="../../_templates/people/person.js"></script>
 <script src="draw.js"></script>
 <script>
@@ -22,7 +22,7 @@ function woman(o) { return PERSON.front(Object.assign({ outfit: "womanCasual" },
 
 // 1 hook: she hugs her chest, wincing; the bra «ضيقة» with marks
 panel(0, "والبرا اللي كانت مريحة، فجأة بقت *ضيقة*",
-  woman({ x: 230, y: 430, s: 1.25, face: { mouth: "frown", brows: "worried", eyes: .8 }, arms: [{ to: [262, 262], bend: -1, hand: "flat" }, { to: [196, 268], bend: 1, hand: "flat" }] }) +
+  woman({ x: 230, y: 430, s: 1.25, face: { mouth: "frown", brows: "worried", eyes: .8 }, arms: [{ elbow: [-10, 62], to: [230 - 22 * 1.25, 430 - 80 * 1.25], hand: "flat", rot: -62 }, { elbow: [10, 62], to: [230 + 22 * 1.25, 430 - 80 * 1.25], hand: "flat", rot: 242 }] }) +
   '<g transform="translate(470 170)">' + Z.bra(0, 0, .8, true) + '</g>' + Z.chip(470, 270, "ضيقة", Z.ORANGE, 24) + '<text x="560" y="110" style="font:800 64px \'Noto Sans Arabic\';fill:#bd552f">?</text>');
 // 2 inside the breast: the real side cut, every part named
 var b2 = Z.breast(170, 80, .98, { labels: true });
@@ -50,12 +50,12 @@ var b8 = Z.breast(150, 80, .98, { swell: 1, hi: "nerve", press: true });
 panel(7, "*الأعصاب* بتتشد، وأي لمسة تحسي بيها", b8.svg + Z.tag(b8.T([150, 72])[0], b8.T([150, 72])[1], "أربطة", Z.OLIVE, 1, -40));
 // 9 the link line: the phone, the finger taps «اللينك»
 panel(8, "دوس على *اللينك* اللي في البايو", Z.phone(320, 300, 1.05, .9));
-// 10 the three symptom cards
-var lie = '<g transform="translate(0 0)">' + PERSON.side({ x: 300, y: 420, s: .52, dir: 1, rot: 90, outfit: "womanCasual", face: { mouth: "frown", brows: "worried" } }).svg + '</g>';
+// 10 the three symptom cards (bigger, one idea each)
+function clipCard(id, x, y, w, inner) { return '<clipPath id="' + id + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + w + '" rx="10"/></clipPath><g clip-path="url(#' + id + ')">' + inner + '</g>'; }
 panel(9, "والنوم على _بطنك_ يوجع، وحتى الحضن",
-  Z.card(40, 120, 170, '<g transform="translate(125 230)">' + Z.bra(0, 0, .55, true) + '</g>', "البرا تضيق", Z.ORANGE) +
-  Z.card(235, 120, 170, '<rect x="250" y="250" width="140" height="26" rx="6" fill="#d9ccb0" stroke="#3a2a1e" stroke-width="2"/>' + PERSON.side({ x: 300, y: 244, s: .2, dir: 1, rot: 90, outfit: "womanCasual", face: { mouth: "frown" } }).svg, "النوم على بطنك", Z.ORANGE) +
-  Z.card(430, 120, 170, '<g>' + PERSON.front({ x: 490, y: 245, s: .3, outfit: "womanCasual", face: { mouth: "frown", brows: "worried" } }).svg + PERSON.front({ x: 545, y: 245, s: .31, outfit: "casual", face: { mouth: "smile" }, arms: [{ to: [500, 205], bend: -1, hand: "flat" }, {}] }).svg + '</g>', "الحضن", Z.ORANGE));
+  Z.card(22, 120, 188, '<g transform="translate(116 250)">' + Z.bra(0, 0, .68, true) + '</g>', "البرا تضيق", Z.ORANGE) +
+  Z.card(226, 120, 188, clipCard("cb", 226, 120, 188, '<rect x="226" y="262" width="188" height="46" fill="#d9ccb0" stroke="#3a2a1e" stroke-width="2"/>' + PERSON.side({ x: 322, y: 252, s: .36, dir: 1, rot: 90, outfit: "womanCasual", face: { mouth: "frown", brows: "worried", eyes: 0 } }).svg), "النوم على بطنك", Z.ORANGE) +
+  Z.card(430, 120, 188, clipCard("ch", 430, 120, 188, PERSON.front({ x: 500, y: 280, s: .42, outfit: "womanCasual", face: { mouth: "frown", brows: "worried" } }).svg + PERSON.front({ x: 552, y: 280, s: .45, outfit: "casual", head: { turn: -.4 }, face: { mouth: "smile", look: [-.6, 0] }, arms: [{ elbow: [-30, 50], to: [508, 254], hand: "flat", rot: 180 }, {}] }).svg), "الحضن", Z.ORANGE));
 // 11 seven in ten women
 var ten = ""; for (var i = 0; i < 10; i++) ten += '<g opacity="' + (i < 7 ? 1 : .35) + '">' + woman({ x: 62 + (i % 5) * 128, y: 200 + Math.floor(i / 5) * 240, s: .42, outfit: i < 7 ? "womanCasual" : { base: "womanCasual", colors: { shirt: "#b9b0a0", shirtD: "#9d9484" } }, face: { mouth: i < 7 ? "frown" : "smile", brows: i < 7 ? "worried" : "neutral" } }) + '</g>';
 panel(10, "لحوالي *7* من كل *10* ستات", ten + Z.chip(320, 560, "7 / 10", Z.ORANGE, 30));

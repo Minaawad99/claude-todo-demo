@@ -4,6 +4,7 @@
    lactiferous sinuses behind the nipple, the suspensory (Cooper's) ligaments from the pectoral fascia to the skin,
    subcutaneous fat, and the 4th intercostal nerve's branches running to the nipple. Panel units: 640 × 786. */
 var BZ = (function () {
+var BREASTS = 0;
 var INK = "#3a2a1e", ORANGE = "#bd552f", BLUE = "#4a6f8a", OLIVE = "#5e653a", PAPER = "#eee5d0", CREAM = "#fbf8f1";
 var SKIN = "#e9b8a0", SKIND = "#d49a80", AREOLA = "#b9705e", FAT = "#f1dfa8", FATL = "#e0c98a", GLAND = "#e58f86", GLANDD = "#c96d66",
     DUCT = "#d9776f", MUSC = "#c45a4c", MUSCL = "#d9786a", RIB = "#f3ecdc", RIBD = "#d8ccb2", LIG = "#f7efe2", NERVE = "#e7b93c",
@@ -35,7 +36,7 @@ function chip(x, y, s, col, size) { size = size || 22; var w = s.length * size *
 function breast(x0, y0, s, o) {
   o = o || {}; var k = o.swell || 0, g = "", t = now();
   var T = function (p) { return [x0 + p[0] * s, y0 + p[1] * s]; };
-  var bulge = 1 + .07 * k;
+  var bulge = 1 + .12 * k, cid = 'bc' + (++BREASTS);
   // the outline of the mound: from the collarbone line down, out to the nipple, back under to the fold
   var prof = function (u) {             // u 0..1 top→bottom along the wall; returns the skin x at that height
     var yy = u * 470, c = 250; var d = Math.max(0, 1 - Math.pow((yy - 290) / 220, 2)); return [ (40 + 255 * Math.pow(d, .62)) * (1 + (bulge - 1) * d), yy ];
@@ -68,7 +69,8 @@ function breast(x0, y0, s, o) {
     var mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + bend];
     g += line([a, mid, b].map(T), INK, 5.2 * s) + line([a, mid, b].map(T), o.hi === "lig" ? mix(LIG, ORANGE, .55) : LIG, 3 * s);
   });
-  // the gland: 5 lobes, each a duct from the nipple back to grape clusters
+  // the gland: 5 lobes, each a duct from the nipple back to grape clusters (kept inside the skin)
+  g += '<clipPath id="' + cid + '"><path d="' + P(outer.map(T)) + ' Z"/></clipPath><g clip-path="url(#' + cid + ')">';
   var lobes = [[-.62, 130], [-.32, 200], [0, 290], [.3, 380], [.6, 440]];
   var hiG = o.hi === "gland", hiD = o.hi === "duct";
   lobes.forEach(function (L, li) {
@@ -78,10 +80,11 @@ function breast(x0, y0, s, o) {
     g += line(trunk.map(T), INK, 7 * s) + line(trunk.map(T), hiD ? ORANGE : DUCT, 4.2 * s);
     g += '<ellipse cx="' + f(T(sin)[0]) + '" cy="' + f(T(sin)[1]) + '" rx="' + f(9 * s) + '" ry="' + f(5 * s) + '" fill="' + (hiD ? ORANGE : DUCT) + '" stroke="' + INK + '" stroke-width="1.4"/>';
     // three branches, each ending in a lobule (a bunch of acini)
-    [[-1, 0], [0, 1], [1, 0]].forEach(function (bq, bi) {
-      var end = [ex - 34 + bq[1] * -18, ey + bq[0] * 40];
+    // lobules sit all along the lobe, from deep near the wall to halfway to the nipple (as in the sagittal section)
+    [[-1, -34], [1, -30], [-.8, 50], [.9, 70], [-.6, 125]].forEach(function (bq, bi) {
+      var end = [ex + bq[1], ey + bq[0] * 34 * (1 - Math.max(0, bq[1]) / 260) + (ey - 290) * Math.max(0, bq[1]) / 400];
       g += line([[ex + 20, ey], [lerp(ex + 20, end[0], .5), lerp(ey, end[1], .5) + 4], end].map(T), INK, 5 * s) + line([[ex + 20, ey], [lerp(ex + 20, end[0], .5), lerp(ey, end[1], .5) + 4], end].map(T), hiD ? ORANGE : DUCT, 2.8 * s);
-      var n = 7, R = (7.5 + 3.2 * k) * s, sp = 11 + 3 * k;
+      var n = 6, R = (6.5 + 4.5 * k) * s, sp = 9.5 + 4.5 * k;
       for (var a = 0; a < n; a++) {
         var an = a / n * Math.PI * 2 + li, pr = a === 0 ? 0 : sp;
         var cx = end[0] - 10 + Math.cos(an) * pr * .8, cy = end[1] + Math.sin(an) * pr;
@@ -91,6 +94,7 @@ function breast(x0, y0, s, o) {
       }
     });
   });
+  g += '</g>';
   // water between the lobules when swollen: small blue drops, drifting in slowly
   if (k > 0) for (var w = 0; w < Math.round(34 * k); w++) {
     var yy3 = 80 + rnd(w * 7.7) * 380, px3 = prof(yy3 / 470)[0], xx3 = 70 + rnd(w * 3.3 + 2) * (px3 - 100);
@@ -101,7 +105,7 @@ function breast(x0, y0, s, o) {
   var nv = [[-30, 300], [30, 312], [120, 318], [220, 302], [N[0] - 14, 292]];
   var nv2 = [[30, 312], [110, 360], [200, 390]], nv3 = [[60, 230], [150, 240], [230, 270]];
   [nv, nv2, nv3].forEach(function (q) { g += line(q.map(T), INK, 5 * s) + line(q.map(T), o.hi === "nerve" ? mix(NERVE, ORANGE, .4 + .3 * Math.sin(t * 6)) : NERVE, 2.8 * s); });
-  if (o.hi === "nerve" && k > 0) [[205, 300], [195, 390], [228, 270]].forEach(function (p, i) { var c = T(p), a = .6 + .4 * Math.sin(t * 5 + i * 2); for (var z = 0; z < 5; z++) { var an = z * 1.26 + i; g += line([[c[0] + Math.cos(an) * 9 * s, c[1] + Math.sin(an) * 9 * s], [c[0] + Math.cos(an) * 19 * s * a, c[1] + Math.sin(an) * 19 * s * a]], ORANGE, 2.6); } });
+  if (o.hi === "nerve" && k > 0) [[205, 300], [195, 390], [228, 270]].forEach(function (p, i) { var c = T(p), a = .6 + .4 * Math.sin(t * 5 + i * 2); for (var z = 0; z < 5; z++) { var an = z * 1.26 + i; g += line([[c[0] + Math.cos(an) * 10 * s, c[1] + Math.sin(an) * 10 * s], [c[0] + Math.cos(an) * 28 * s * a, c[1] + Math.sin(an) * 28 * s * a]], ORANGE, 4); } });
   // areola and nipple on top
   g += shape([[tip[0] + 2, 258], [N[0] - 4, 270], [N[0] + 4, 290], [N[0] - 4, 310], [tip[0] + 2, 322]].map(T), AREOLA, 2.4);
   // the skin line over everything (a thin darker edge inside the outline)
@@ -194,7 +198,7 @@ function phone(cx, cy, s, press) {
   g += '<g transform="translate(' + f(cx) + ' ' + f(y + 218 * s) + ') scale(' + f(bs) + ')"><rect x="' + f(-74 * s) + '" y="' + f(-20 * s) + '" width="' + f(148 * s) + '" height="' + f(40 * s) + '" rx="' + f(20 * s) + '" fill="' + (pr > .5 ? "#a3452a" : ORANGE) + '" stroke="' + INK + '" stroke-width="2"/>' + txt(10 * s, 8 * s, "اللينك", 20 * s, CREAM) + '<g transform="translate(' + f(-34 * s) + ' ' + f(-1 * s) + ') rotate(-45)"><rect x="' + f(-9 * s) + '" y="' + f(-4 * s) + '" width="' + f(12 * s) + '" height="' + f(8 * s) + '" rx="' + f(4 * s) + '" fill="none" stroke="' + CREAM + '" stroke-width="2.4"/><rect x="' + f(-3 * s) + '" y="' + f(-4 * s) + '" width="' + f(12 * s) + '" height="' + f(8 * s) + '" rx="' + f(4 * s) + '" fill="none" stroke="' + CREAM + '" stroke-width="2.4"/></g></g>';
   for (var i = 0; i < 9; i++) { var gx = cx - 90 * s + (i % 3) * 62 * s, gy = y + 262 * s + Math.floor(i / 3) * 62 * s; g += '<rect x="' + f(gx) + '" y="' + f(gy) + '" width="' + f(56 * s) + '" height="' + f(56 * s) + '" rx="4" fill="#ddd0b4" stroke="' + INK + '" stroke-width="1.4"/>'; }
   if (pr > 0) {   // a hand comes in from below right and the index finger taps the button
-    var fx = cx + 20 * s + 140 * s * (1 - Math.min(1, pr * 1.6)), fy = y + 226 * s + 200 * s * (1 - Math.min(1, pr * 1.6));
+    var fx = cx + 52 * s + 140 * s * (1 - Math.min(1, pr * 1.6)), fy = y + 226 * s + 200 * s * (1 - Math.min(1, pr * 1.6));
     g += '<g transform="translate(' + f(fx) + ' ' + f(fy) + ') rotate(-28) scale(' + f(s) + ')">' + shape([[-7, 0], [-8, -8], [-3, -12], [3, -12], [8, -8], [9, 40], [26, 46], [30, 70], [22, 120], [-26, 120], [-30, 60], [-16, 40], [-9, 40]], "#e9b8a0", 2.4) + line([[-3, -8], [4, -8]], "#c98d76", 2) + line([[10, 54], [26, 56]], "#c98d76", 2) + '</g>';
   }
   return g;
