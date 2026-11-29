@@ -110,6 +110,49 @@ function chain(x, y, t, cut, mark) {
   return s;
 }
 
+
+// ── the hero product shot (Huda asked for the Isicare part to grab the eye like the brand's splash ad): sky, sun rays,
+// a milk splash, a glossy floor with the can's reflection, a shine sweeping over the can, sparkles. img/hero.jpg (a Gemini
+// splash background with no product) replaces the drawn sky and splash when it is listed in img/manifest.js.
+var CAN_AR = 424 / 298;
+function star4(x, y, r, op) { return '<path d="M' + f(x) + ' ' + f(y - r) + ' Q' + f(x + r * .18) + ' ' + f(y - r * .18) + ' ' + f(x + r) + ' ' + f(y) + ' Q' + f(x + r * .18) + ' ' + f(y + r * .18) + ' ' + f(x) + ' ' + f(y + r) + ' Q' + f(x - r * .18) + ' ' + f(y + r * .18) + ' ' + f(x - r) + ' ' + f(y) + ' Q' + f(x - r * .18) + ' ' + f(y - r * .18) + ' ' + f(x) + ' ' + f(y - r) + ' Z" fill="#fff" opacity="' + f(op) + '"/>'; }
+function hero(x, y, w, h, cx, base, cw, u, t) {
+  var id = "hr" + (++CLIPN), ch = cw * CAN_AR, top = base - ch, hz = y + h * .74, s = "", k = ease(u / .7), burst = clamp(u / 1.1);
+  s += '<defs><linearGradient id="' + id + 's" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fa9d6"/><stop offset=".7" stop-color="#bfe2f2"/><stop offset="1" stop-color="#eaf6fb"/></linearGradient>' +
+       '<linearGradient id="' + id + 'f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb3cc"/><stop offset="1" stop-color="#1f4258"/></linearGradient>' +
+       '<linearGradient id="' + id + 'r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+       '<mask id="' + id + 'm"><rect x="' + f(cx - cw) + '" y="' + f(base) + '" width="' + f(cw * 2) + '" height="' + f(ch) + '" fill="url(#' + id + 'r)"/></mask>' +
+       '<linearGradient id="' + id + 'w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+       '<clipPath id="' + id + 'c"><rect x="' + f(x) + '" y="' + f(y) + '" width="' + f(w) + '" height="' + f(h) + '"/></clipPath></defs><g clip-path="url(#' + id + 'c)">';
+  var custom = window.IMGS && window.IMGS.hero;
+  if (custom) s += IMG("../img/" + window.IMGS.hero, x, y, w, h, "xMidYMid slice");
+  else {
+    s += '<rect x="' + f(x) + '" y="' + f(y) + '" width="' + f(w) + '" height="' + f(h) + '" fill="url(#' + id + 's)"/>';
+    s += '<rect x="' + f(x) + '" y="' + f(hz) + '" width="' + f(w) + '" height="' + f(y + h - hz) + '" fill="url(#' + id + 'f)"/><path d="M' + f(x) + ' ' + f(hz) + ' H' + f(x + w) + '" stroke="#fff" stroke-width="2" opacity=".6"/>';
+  }
+  // sun rays from the top left, turning slowly
+  for (var i = 0; i < 7; i++) { var a = .25 + i * .2 + .03 * Math.sin(t * .7 + i), L = w * 1.6; s += '<path d="M' + f(x) + ' ' + f(y) + ' L' + f(x + Math.cos(a - .04) * L) + ' ' + f(y + Math.sin(a - .04) * L) + ' L' + f(x + Math.cos(a + .04) * L) + ' ' + f(y + Math.sin(a + .04) * L) + ' Z" fill="#fff" opacity="' + f(.10 + .05 * Math.sin(t * 1.3 + i)) + '"/>'; }
+  s += '<circle cx="' + f(x + 10) + '" cy="' + f(y + 10) + '" r="' + f(w * .12) + '" fill="#fff8e0" opacity=".55" filter="url(#soft)"/>';
+  if (!custom) {   // the milk crown behind the can
+    var cr = ""; [[-1.25, 1.1], [-.85, 1.55], [-.4, 1.85], [0, 2.0], [.4, 1.8], [.85, 1.5], [1.25, 1.05]].forEach(function (q, j) {
+      var bx = cx + q[0] * cw * .42, tipx = cx + q[0] * cw * .95, tipy = top + ch * .35 - q[1] * cw * .55 * burst - 6 * Math.sin(t * 2 + j);
+      cr += '<path d="M' + f(bx - cw * .16) + ' ' + f(top + ch * .45) + ' Q' + f(bx) + ' ' + f(top) + ' ' + f(tipx) + ' ' + f(tipy) + ' Q' + f(bx + cw * .08) + ' ' + f(top + ch * .1) + ' ' + f(bx + cw * .16) + ' ' + f(top + ch * .45) + ' Z" fill="#fffdf5"/>' + C(tipx, tipy, cw * .035, "#fffdf5", 0); });
+    s += G("", cr, .97);
+  }
+  // flying drops on parabolas
+  for (var j = 0; j < 16; j++) { var ph = (t * .35 + hash(j)) % 1, dir = (j % 2 ? 1 : -1) * (.3 + hash(j + 9) * .9), vx = dir * cw * 1.3, vy = -cw * (1.2 + hash(j + 3)), px = cx + vx * ph, py = top + ch * .2 + vy * ph + cw * 2.2 * ph * ph, r = cw * (.018 + .03 * hash(j + 5));
+    s += '<circle cx="' + f(px) + '" cy="' + f(py) + '" r="' + f(r) + '" fill="#fffdf5" stroke="#d9e6ec" stroke-width="1" opacity="' + f(burst * (1 - ph * .5)) + '"/>'; }
+  // floor shine, reflection, the can (rises a little as it lands), the shine sweep
+  var lift = (1 - k) * 40, sc = .9 + .1 * k;
+  s += '<ellipse cx="' + f(cx) + '" cy="' + f(base + 4) + '" rx="' + f(cw * .62) + '" ry="' + f(cw * .07) + '" fill="#0d2230" opacity=".35"/>';
+  s += G('translate(' + f(cx) + ' ' + f(base) + ') scale(' + f(sc) + ' ' + f(-sc) + ') translate(' + f(-cx) + ' ' + f(-base) + ')', IMG("../img/can.png", cx - cw / 2, base - ch, cw, ch), .0001 + 1).replace('<g', '<g mask="url(#' + id + 'm)" opacity=".8"');
+  s += G('translate(' + f(cx) + ' ' + f(base - lift) + ') scale(' + f(sc) + ') translate(' + f(-cx) + ' ' + f(-base) + ')', IMG("../img/can.png", cx - cw / 2, base - ch, cw, ch) +
+       '<clipPath id="' + id + 'k"><rect x="' + f(cx - cw * .46) + '" y="' + f(top + ch * .04) + '" width="' + f(cw * .92) + '" height="' + f(ch * .92) + '" rx="' + f(cw * .05) + '"/></clipPath>' +
+       '<g clip-path="url(#' + id + 'k)"><rect x="' + f(cx - cw * 1.5 + ((u * .45) % 1.6) * cw * 2.4) + '" y="' + f(top - 20) + '" width="' + f(cw * .35) + '" height="' + f(ch + 40) + '" fill="url(#' + id + 'w)" transform="skewX(-18)"/></g>');
+  for (var q = 0; q < 6; q++) { var tw = Math.max(0, Math.sin(t * 2.2 + q * 1.7)); s += star4(cx + (hash(q + 20) - .5) * cw * 1.8, top + hash(q + 30) * ch * .9, cw * (.04 + .05 * tw), tw * .9); }
+  return s + '</g>';
+}
+
 // ── the hook card: the mother with the crying baby at the pharmacy counter ──
 SCENE.intro = function (svg, t, li) {
   return photo("crying", 14, 6, 580, 648, "الأم والطفل بيعيط في الصيدلية", 1);
@@ -148,12 +191,11 @@ shot(5, cams([[S(5), [320, 400, 1]], [S([5, 1]), [470, 250, 1.75]], [S([5, 2]), 
   });
   return s;
 });
-// 7: Isicare, two changes
-shot(7, still(320, 400, 1), function (u, d, t) {
+// 7: Isicare, two changes: the hero shot
+shot(7, still(320, 393, 1), function (u, d, t) {
   var k = K(7), k2 = K([7, 1]);
-  return paper() + appear(k, IMG("../img/logo.png", 150, 30, 340, 104)) +
-    G('translate(320 430) scale(' + f(.92 + .08 * ease(u / 1.2)) + ') translate(-320 -430)', appear(k, '<ellipse cx="320" cy="680" rx="170" ry="22" fill="' + INK + '" opacity=".15"/>' + IMG("../img/can.png", 180, 190, 280, 498))) +
-    callout("1", 560, 330, k2, 30) + T("لاكتوز أقل", 560, 395, 26, ORANGE, 800) + callout("2", 80, 330, K([7, 1]) * at(u, 1.6, .4), 30) + T("Whey", 80, 395, 26, BLUE, 800, "middle") ;
+  return paper() + hero(0, 0, 640, 786, 320, 650, 300, u, t) + G("", '<rect x="130" y="18" width="380" height="122" rx="61" fill="#fff" opacity=".88"/>' + IMG("../img/logo.png", 150, 26, 340, 104), clamp(u / .5)) +
+    callout("1", 560, 300, k2, 32) + tag("لاكتوز أقل", 540, 372, k2, 26, ORANGE) + callout("2", 80, 300, K([7, 1]) * at(u, 1.2, .4), 32) + tag("Whey", 92, 372, K([7, 1]) * at(u, 1.2, .4), 26, BLUE);
 });
 // 8: 44 % less lactose (brochure p.4–5)
 shot(8, cams([[S(8), [320, 380, 1]], [S([8, 1]), [320, 380, 1.18]]]), function (u, d, t) {
@@ -204,7 +246,6 @@ shot(15, cams([[S(15), [320, 250, 1.3]], [S(16), [320, 580, 1.3]]]), function (u
 
 // ── the product card: the can and the logo ──
 SCENE.outro = function (svg, u, t) {
-  return '<rect x="0" y="0" width="608" height="356" fill="#f4ecdb"/>' + G('translate(140 178) scale(' + f(.9 + .1 * ease(u / 1)) + ') translate(-140 -178)', IMG("../img/can.png", 40, 14, 200, 328)) +
-    G("", IMG("../img/logo.png", 262, 110, 320, 98), clamp(u / .6)) + '<path d="M270 240 H580" stroke="' + INK + '" stroke-width="1.2"/>' +
-    T("للرضّع من 0 لـ 12 شهر", 425, 280, 24, MUTE, 700);
+  return hero(0, 0, 608, 356, 150, 330, 170, u, t) + G("", IMG("../img/logo.png", 282, 100, 300, 92), clamp(u / .6)) +
+    '<rect x="300" y="216" width="270" height="40" rx="20" fill="#fff" opacity=".85"/>' + T("للرضّع من 0 لـ 12 شهر", 435, 244, 22, "#1f4258", 800);
 };
