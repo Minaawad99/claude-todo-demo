@@ -276,15 +276,17 @@ function pair(kk, fadeOld) {
   var spots = [[75, 40, 30], [0, 145, 85], [168, 0, 50]];   // sofa, window, door (room units)
   spots.forEach(function (p, i) {
     var k = kk[i] || 0; if (k <= 0) return; var a = DV.roomPt(OX, OY, RS, p[0], p[1], p[2]), b = DV.roomPt(NX, NY, RS, p[0], p[1], p[2]);
-    s += draw("M" + f(a[0]) + " " + f(a[1]) + " L" + f(b[0]) + " " + f(b[1]), k, ORANGE, 3.5, ' stroke-dasharray="9 7"') + '<circle cx="' + f(a[0]) + '" cy="' + f(a[1]) + '" r="' + f(7 * k) + '" fill="' + ORANGE + '"/><circle cx="' + f(b[0]) + '" cy="' + f(b[1]) + '" r="' + f(7 * k) + '" fill="' + ORANGE + '"/>';
+    var e = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k], off = -(window.__t * 30) % 16;   // the dashes run from grandma's room down to the new one
+    s += '<path d="M' + f(a[0]) + ' ' + f(a[1]) + ' L' + f(e[0]) + ' ' + f(e[1]) + '" stroke="' + ORANGE + '" stroke-width="3.5" stroke-dasharray="9 7" stroke-dashoffset="' + f(off) + '"/>' + '<circle cx="' + f(a[0]) + '" cy="' + f(a[1]) + '" r="' + f(7 * k) + '" fill="' + ORANGE + '"/><circle cx="' + f(b[0]) + '" cy="' + f(b[1]) + '" r="' + f(7 * k) + '" fill="' + ORANGE + '"/>';
   });
   return s;
 }
 shot(13, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + G("", oldRoom(OX, OY, RS, 0), at(u, 0, .5)) + newRoom(NX, NY, RS, null) + G("", T("ناس غريبة", 520, 760, 22, INK, 800), at(u, .3, .3)); });
-shot([13, 2], still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { var w = d / 3; return paper() + pair([at(u, 0, .5), at(u, w, .5), at(u, 2 * w, .5)]); });
-shot([13, 4], still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + pair([1, 1, 1]) + G("", '<rect x="40" y="30" width="150" height="44" rx="8" fill="none" stroke="' + BLUE + '" stroke-width="3"/>', at(u, 0, .3)); });
+var PAIRZ = [250, 360, 1.3];
+shot([13, 2], fly(FULL, PAIRZ, 1.8), function (u, d, t) { var w = d / 3; return paper() + pair([at(u, 0, .5), at(u, w, .5), at(u, 2 * w, .5)]); });
+shot([13, 4], still(PAIRZ[0], PAIRZ[1], PAIRZ[2]), function (u, d, t) { return paper() + pair([1, 1, 1]) + G("", '<rect x="40" y="30" width="150" height="44" rx="8" fill="none" stroke="' + BLUE + '" stroke-width="3"/>', at(u, 0, .3)); });
 // 14 · the brain catches the layout and says «familiar», but cannot find the memory itself
-shot(14, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { var g = .6 + .4 * Math.sin(t * 5); return paper() + pair([g, g, g]); });
+shot(14, fly(PAIRZ, FULL, 1.8), function (u, d, t) { var g = .6 + .4 * Math.sin(t * 5); return paper() + pair([g, g, g]); });
 shot([14, 2], still(FULL[0], FULL[1], FULL[2]), function (u, d, t) {
   var k = at(u, 0, 1.2); return paper() + pair([1 - k, 1 - k, 1 - k], 1) + G("", oldRoom(OX, OY, RS, 0), 1 - k) + G("", T("؟", OX, OY + 10, 150, BLUE, 800), at(u, 1, .4));
 });
