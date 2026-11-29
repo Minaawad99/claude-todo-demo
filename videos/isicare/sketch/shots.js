@@ -16,11 +16,11 @@ function cams(list) {
   };
 }
 // a Gemini picture in an ink frame with an offset shadow; a hatched placeholder until the file is in img/manifest.js
-function photo(key, x, y, w, h, note, push) {
+function photo(key, x, y, w, h, note, push, fy) {
   var id = "ph" + (++CLIPN), z = push || 1, cx = x + w / 2, cy = y + h / 2;
   var s = '<rect x="' + f(x + 9) + '" y="' + f(y + 9) + '" width="' + f(w) + '" height="' + f(h) + '" fill="' + INK + '" opacity=".18"/>';
   s += '<clipPath id="' + id + '"><rect x="' + f(x) + '" y="' + f(y) + '" width="' + f(w) + '" height="' + f(h) + '"/></clipPath>';
-  if (window.IMGS && window.IMGS[key]) s += '<g clip-path="url(#' + id + ')"><g transform="translate(' + f(cx) + ' ' + f(cy) + ') scale(' + z.toFixed(4) + ') translate(' + f(-cx) + ' ' + f(-cy) + ')">' + IMG("../img/" + window.IMGS[key], x, y, w, h, "xMidYMid slice") + '</g></g>';
+  if (window.IMGS && window.IMGS[key]) s += '<g clip-path="url(#' + id + ')"><g transform="translate(' + f(cx) + ' ' + f(cy) + ') scale(' + z.toFixed(4) + ') translate(' + f(-cx) + ' ' + f(-cy) + ')">' + (function () { var ar = (window.IMGAR || {})[key], ih = ar ? w * ar : h; if (!ar || ih < h) return IMG("../img/" + window.IMGS[key], x, y, w, h, "xMidYMid slice"); return IMG("../img/" + window.IMGS[key], x, y - (ih - h) * (fy == null ? .5 : fy), w, ih, "none"); })() + '</g></g>';
   else s += R(x, y, w, h, "#e6dcc4", 0) + hatch("M" + x + " " + y + " h" + w + " v" + h + " h" + (-w) + " Z") + T("صورة جيميناي", cx, cy - 10, 30, MUTE, 800) + T(note || "", cx, cy + 34, 22, MUTE, 600);
   return s + '<rect x="' + f(x) + '" y="' + f(y) + '" width="' + f(w) + '" height="' + f(h) + '" fill="none" stroke="' + INK + '" stroke-width="3"/>';
 }
@@ -112,7 +112,7 @@ function chain(x, y, t, cut, mark) {
 
 // ── the hook card: the mother with the crying baby at the pharmacy counter ──
 SCENE.intro = function (svg, t, li) {
-  return photo("crying", 14, 6, 580, 648, "الأم والطفل بيعيط في الصيدلية", 1 + .012 * t);
+  return photo("crying", 14, 6, 580, 648, "الأم والطفل بيعيط في الصيدلية", 1);
 };
 
 // ── panel shots ──
@@ -127,8 +127,8 @@ shot(2, cams([[S(2), [320, 270, 1.15]], [S(3), [320, 620, 1.15]]]), function (u,
 });
 // 4: breast or bottle, both
 shot(4, still(320, 393, 1), function (u, d, t) {
-  return paper() + photo("feeding", 40, 40, 560, 600, "رضاعة طبيعية وصناعية", 1 + .02 * u) +
-    tag("طبيعية ✓", 460, 708, K(4), 30, BLUE) + tag("صناعية ✓", 180, 708, K([4, 1]), 30, BLUE);
+  return paper() + photo("feeding", 40, 30, 560, 730, "رضاعة طبيعية وصناعية", 1 + .02 * u, .42) +
+    tag("طبيعية ✓", 460, 712, K(4), 30, BLUE) + tag("صناعية ✓", 180, 712, K([4, 1]), 30, BLUE);
 });
 // 5–6: the four causes (brochure p.3), RTL order: top right first
 var CARDS = [[470, 230, "عدم تحمّل الأكل", [5, 1]], [170, 230, "رضاعة مش مظبوطة", [5, 2]], [470, 570, "الجهاز الهضمي", [6, 1]], [170, 570, "عوامل نفسية", [6, 2]]];
@@ -190,8 +190,8 @@ shot(13, cams([[S(13), [320, 250, 1.35]], [S([13, 2]), [320, 560, 1.3]]]), funct
 });
 // 14: the calm baby: less allergy, colic, constipation, crying
 shot(14, still(320, 393, 1), function (u, d, t) {
-  return paper() + photo("calm", 40, 30, 560, 500, "طفل هادي ومرتاح", 1 + .02 * u) +
-    chip("حساسية أقل", 320, 580, K(14)) + chip("مغص وإمساك أقل", 320, 655, K([14, 1])) + chip("عياط أقل", 320, 730, K([14, 2]));
+  return paper() + photo("calm", 40, 30, 560, 570, "طفل هادي ومرتاح", 1 + .02 * u, .3) +
+    chip("حساسية أقل", 320, 628, K(14)) + chip("مغص وإمساك أقل", 320, 692, K([14, 1])) + chip("عياط أقل", 320, 756, K([14, 2]));
 });
 // 15–16: DHA / ARA, minerals, immunity (brochure p.7–8)
 shot(15, cams([[S(15), [320, 250, 1.3]], [S(16), [320, 580, 1.3]]]), function (u, d, t) {
