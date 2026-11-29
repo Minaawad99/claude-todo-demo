@@ -142,6 +142,10 @@ function room(x, y, s, o) {
   r += box(20, 4, 0, 130, 22, 60, sc, scd) + box(20, 22, 0, 130, 56, 28, sc, scd) + box(20, 22, 0, 34, 56, 42, sc, scd) + box(116, 22, 0, 130, 56, 42, sc, scd);
   // a floor lamp in the far corner
   r += line(q([[8, 8, 0], [8, 8, 95]]), INK, 2.4) + poly(q([[0, 0, 95], [18, 0, 95], [16, 16, 115], [0, 16, 115]]), o.shade || "#e9c47a", 1.8);
+  var lg = Q(9, 8, 104), gk = .5 + .5 * Math.sin(now() * 2.4);   // the lamp glows and breathes: calm life in a still room
+  r += '<circle cx="' + f(lg[0]) + '" cy="' + f(lg[1]) + '" r="' + f(s * (22 + 8 * gk)) + '" fill="#f0c66a" opacity="' + f(.18 + .22 * gk) + '"/>';
+  var cl = Q(0, 133, 102), cx = (now() * 6) % 40;   // a cloud drifting past the window
+  r += '<ellipse cx="' + f(cl[0] + cx * .866 * s * .4) + '" cy="' + f(cl[1] + cx * .5 * s * .4) + '" rx="' + f(7 * s) + '" ry="' + f(3 * s) + '" fill="#fbf8f1" opacity=".85"/>';
   if (o.man) r += o.man;
   if (o.faded) r = '<g style="filter:sepia(' + f(.8 * o.faded) + ') saturate(' + f(1 - .5 * o.faded) + ')" opacity="' + f(1 - .45 * o.faded) + '">' + r + '</g>';
   return r;
@@ -170,7 +174,7 @@ function eye(x, y, r) { return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="'
 function brainIcon(x, y, sc, o) { return G("translate(" + f(x) + " " + f(y) + ") scale(" + f(sc) + ")", brain(o || {})); }
 // dark glasses and a white cane for the blind man, on a PERSON.front() figure (joints from its result)
 function glasses(hc, s) { var x = hc[0], y = hc[1] - 2 * s; return '<path d="M' + f(x - 19 * s) + ' ' + f(y) + ' H' + f(x + 19 * s) + '" stroke="' + INK + '" stroke-width="' + f(2 * s) + '"/><ellipse cx="' + f(x - 8 * s) + '" cy="' + f(y + 2 * s) + '" rx="' + f(7.5 * s) + '" ry="' + f(5.5 * s) + '" fill="#1e1e22" stroke="' + INK + '" stroke-width="' + f(1.5 * s) + '"/><ellipse cx="' + f(x + 8 * s) + '" cy="' + f(y + 2 * s) + '" rx="' + f(7.5 * s) + '" ry="' + f(5.5 * s) + '" fill="#1e1e22" stroke="' + INK + '" stroke-width="' + f(1.5 * s) + '"/>'; }
-function cane(wr, floorY) { return line([[wr[0], wr[1] - 6], [wr[0] + 40, floorY]], INK, 9) + line([[wr[0], wr[1] - 6], [wr[0] + 40, floorY]], "#f4f2ec", 6) + line([[wr[0] + 32, floorY - 34], [wr[0] + 40, floorY]], ORANGE, 6); }
+function cane(wr, floorY) { var a = [wr[0], wr[1] - 14], b = [wr[0] + 34, floorY]; return line([a, b], INK, 9) + line([a, b], "#f4f2ec", 6) + line([[b[0] - 3, floorY - 34], b], ORANGE, 6); }
 
 return { brain: brain, head: head, bpt: bpt, spark: spark, lamp: lamp, lamps: lamps, room: room, roomPt: roomPt, bubble: bubble, loop: loop, eye: eye, brainIcon: brainIcon, glasses: glasses, cane: cane,
   line: line, shape: shape, T: T, RHINAL: RHINAL, HIPPO: HIPPO };

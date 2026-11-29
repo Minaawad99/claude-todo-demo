@@ -10,7 +10,9 @@ function since(t, i, j) { return t - cs(i, j || 0); }
 var SURPRISE = { eyes: 1.25, brows: "raised", mouth: "o" }, PUZZLED = { eyes: 1, brows: "worried", mouth: "frown" };
 function q(x, y, sz, k) { return G("", T("؟", x, y, sz || 120, ORANGE, 800), k); }
 function chip(txt, x, y, col, k, sz) { k = pop(k); if (k <= 0) return ""; sz = sz || 22; var w = txt.length * sz * .62 + 30; return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k) + ')', '<rect x="' + f(-w / 2) + '" y="' + f(-sz * .9) + '" width="' + f(w) + '" height="' + f(sz * 1.8) + '" rx="8" fill="' + col + '"/>' + T(txt, 0, sz * .4, sz, "#fbf8f1", 800)); }
-function standing(x, floorY, s, o) { return PERSON.front(Object.assign({ x: x, y: floorY - 208 * s, s: s, legs: "stand", breath: .5 + .5 * Math.sin(window.__t * 1.7) }, o)); }
+// arms hang naturally by default (wrists at the top of the thighs, as in videos/person-demo: never a short reach that bends the elbow out)
+function armsDown(x, hipY, s) { return [{ to: [x - 50 * s, hipY + 60 * s], hand: "relaxed", bend: 1 }, { to: [x + 50 * s, hipY + 60 * s], hand: "relaxed", bend: -1 }]; }
+function standing(x, floorY, s, o) { var y = floorY - 208 * s; return PERSON.front(Object.assign({ x: x, y: y, s: s, legs: "stand", breath: .5 + .5 * Math.sin(window.__t * 1.7), arms: armsDown(x, y, s) }, o)); }
 function blink(fc) { var b = Math.sin(window.__t * 2.3 + 1) > .985 ? .05 : 1; return Object.assign({}, fc, { eyes: (fc.eyes || 1) * b }); }
 
 // ── the two lamps (HUD): «مألوف» lights from the feeling, «فين؟» from the memory ──
@@ -30,7 +32,7 @@ hud(17, 23, function (u, t) { return G("translate(522 108) scale(.88) translate(
 // 4 · «ديجا فو» — the man in the room again, the French words, «شُفته قبل كده» and the loop
 var ROOM_A = { man: "" };
 function manInRoom(x, y, s, fc, ghost) {
-  var p = DV.roomPt(x, y, s, 150, 70), m = standing(p[0], p[1], .3 * s / 1.25, { outfit: "casual", face: blink(fc || {}), arms: [{ rel: [-8, 70], hand: "relaxed" }, { rel: [8, 70], hand: "relaxed" }] }).svg;
+  var p = DV.roomPt(x, y, s, 150, 70), m = standing(p[0], p[1], .3 * s / 1.25, { outfit: "casual", face: blink(fc || {}) }).svg;
   return (ghost ? G("translate(" + f(ghost) + " " + f(-ghost * .4) + ")", m, .28) : "") + m;
 }
 shot(4, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) {
@@ -168,10 +170,10 @@ shot([22, 1], still(FULL[0], FULL[1], FULL[2]), function (u, d, t) {
 });
 shot([22, 2], still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + H({ glow: 1, frontal: 1, temporal: .5, face: SURPRISE }) + clash(1, t) + chip("مألوف ✓", 500, 520, OLIVE, 1, 18) + chip("جديد ✗", 500, 200, BLUE, 1, 18); });
 // 23 · so déjà vu comes more with tiredness and stress, and less as you get older
-function tired(x, fl, s) {
-  var o = { outfit: "casual", face: blink({ eyes: .5, tired: true, mouth: "neutral", brows: "worried" }), head: { tilt: 6 } };
+function tired(x, fl, s) {   // the hand on the forehead, elbow out to the side: the pose from videos/person-demo (key 6.4)
+  var y = fl - 208 * s, o = { outfit: "casual", face: blink({ eyes: .45, tired: true, mouth: "frown", brows: "worried" }), head: { tilt: 8, turn: .2 } };
   var hc = standing(x, fl, s, o).joints.head;
-  return standing(x, fl, s, Object.assign(o, { arms: [{ rel: [-8, 70], hand: "relaxed" }, { to: [hc[0] + 4 * s, hc[1] - 14 * s], bend: -1, hand: "flat", rot: 180 }] })).svg;
+  return standing(x, fl, s, Object.assign(o, { arms: [armsDown(x, y, s)[0], { to: [hc[0] + 23 * s, hc[1] - 13 * s], bend: 1, hand: "flat", front: true, rot: -168, palm: true }] })).svg;
 }
 function ageChart(x, y, w, h, k) {
   var s = '<path d="M' + x + ' ' + y + ' V' + (y - h) + ' M' + x + ' ' + y + ' H' + (x + w) + '" stroke="' + INK + '" stroke-width="2.4"/>', ages = [10, 20, 30, 40, 50, 60, 70];
@@ -181,12 +183,12 @@ function ageChart(x, y, w, h, k) {
   return s + draw("M" + pts.map(function (p) { return f(p[0]) + " " + f(p[1]); }).join(" L"), k, ORANGE, 4.5);
 }
 shot(23, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) {
-  return paper() + R(-400, 700, 1440, 2, INK, 0) + tired(200, 700, .85) + tag("ديجا فو", 470, 150, at(u, .3, .3), 24, ORANGE);
+  return paper() + R(-400, 720, 1440, 2, INK, 0) + tired(210, 720, 1.05) + tag("ديجا فو", 470, 150, at(u, .3, .3), 24, ORANGE);
 });
 shot([23, 2], still(FULL[0], FULL[1], FULL[2]), function (u, d, t) {
-  return paper() + R(-400, 700, 1440, 2, INK, 0) + tired(200, 700, .85) + tag("ديجا فو", 470, 150, 1, 24, ORANGE) + chip("تعب ↑", 470, 250, ORANGE, at(u, .1, .3), 22) + chip("ضغط ↑", 470, 330, ORANGE, at(u, .5, .3), 22);
+  return paper() + R(-400, 720, 1440, 2, INK, 0) + tired(210, 720, 1.05) + tag("ديجا فو", 470, 150, 1, 24, ORANGE) + chip("تعب", 450, 250, ORANGE, at(u, .1, .3), 22) + arrow(530, 270, 530, 220, ORANGE, 5, at(u, .2, .3)) + chip("ضغط", 450, 330, ORANGE, at(u, .5, .3), 22) + arrow(530, 350, 530, 300, ORANGE, 5, at(u, .6, .3));
 });
-shot([23, 3], still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + tag("ديجا فو", 320, 170, 1, 24, ORANGE) + ageChart(90, 560, 470, 300, at(u, 0, d)) + chip("بيقل ↓", 470, 330, BLUE, at(u, d * .6, .3), 20); });
+shot([23, 3], still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + tag("ديجا فو", 320, 170, 1, 24, ORANGE) + ageChart(90, 560, 470, 300, at(u, 0, d)) + chip("بيقل", 440, 330, BLUE, at(u, d * .6, .3), 20) + arrow(515, 305, 515, 355, BLUE, 5, at(u, d * .6 + .1, .3)); });
 // 24 · many think one eye delivers the picture later than the other. No.
 function eyesToBrain(k, delay, t) {
   var s = DV.eye(140, 260, 46) + DV.eye(140, 520, 46) + DV.brainIcon(470, 390, 1.05, { glow: .3 });
@@ -200,8 +202,8 @@ shot([24, 1], still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return pape
 shot([24, 3], still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + eyesToBrain(1, true, t) + cross(290, 400, 2.4, at(u, 0, .5)); });
 // 25 · blind people get déjà vu too
 shot(25, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) {
-  var fl = 680, s = .7, m = standing(250, fl, s, { outfit: { base: "office", colors: { shirt: "#cfd6dc", tie: "#5e653a" } }, face: { eyes: .05, mouth: "smile" }, head: { turn: .2 }, arms: [{ rel: [-8, 70], hand: "relaxed" }, { rel: [40, 62], bend: -1, hand: "fist" }] });
-  return paper() + R(-400, fl, 1440, 2, INK, 0) + DV.cane(m.joints.wrist ? m.joints.wrist : [330, 470], fl) + m.svg + DV.glasses(m.joints.head, s * 1.0) +
+  var fl = 720, s = .95, m = standing(250, fl, s, { outfit: { base: "office", colors: { shirt: "#cfd6dc", tie: "#5e653a" } }, face: { eyes: .05, mouth: "smile" }, head: { turn: .2 }, arms: [armsDown(250, fl - 208 * s, s)[0], { to: [250 + 72 * s, fl - 208 * s + 40 * s], bend: -1, hand: "fist" }] });
+  return paper() + R(-400, fl, 1440, 2, INK, 0) + m.svg + DV.cane([250 + 76 * s, fl - 208 * s + 46 * s], fl) + DV.glasses(m.joints.head, s * 1.0) +
     DV.bubble(470, 220, 190, 150, DV.loop(0, -6, 38, at(u, .3, 1), ORANGE, 7) + T("ديجا فو", 0, 60, 18, INK, 800), at(u, .1, .3), [380, 330], true);
 });
 // 26 · bottom line: the brain said «familiar», didn't say «from where», then checked itself
