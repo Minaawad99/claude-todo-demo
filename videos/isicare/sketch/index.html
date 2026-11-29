@@ -5,7 +5,7 @@
   /* «إيه الحكاية؟» — the «الرسم الهندسي» look, measured from 20 reference videos (videos/_reference/tabizzay/STYLE.md).
      360×640 canvas (render.js SCALE 3 → 1080×1920). Reference sizes are at 720 wide, so here they are halved.
      Phases, all driven by TIMING: intro card (hook lines) → bumper (promise line) → panel + captions → summary card → ask box. */
-  :root { --paper: #eee5d0; --ink: #2a2016; --mute: #8f8576; --orange: #bd552f; --blue: #4a6f8a; --olive: #5e653a; --tan: #ddd2b8; }
+  :root { --paper: #e4f3f6; --ink: #173842; --mute: #6d8a92; --orange: #c8892c; --blue: #1d93ad; --olive: #4f8a3f; --tan: #d3eaee; }
   html, body { margin: 0; background: var(--paper); }
   .canvas { position: relative; width: 360px; height: 640px; background: var(--paper); overflow: hidden; font-family: "Noto Sans Arabic", sans-serif; color: var(--ink); }
   .layer { position: absolute; inset: 0; }
@@ -21,7 +21,7 @@
   /* cards (intro + summary): paper, double frame drawn as SVG so it can draw itself in, crop marks outside the corners */
   .card { position: absolute; inset: 0; background: var(--paper); display: none; }
   .card .chrome { position: absolute; inset: 0; width: 360px; height: 640px; }
-  .logo { position: absolute; right: 30px; top: 28px; display: flex; align-items: center; gap: 4px; font: 500 8px "Noto Sans Arabic"; color: #6f6556; }
+  .logo { position: absolute; right: 30px; top: 28px; display: flex; align-items: center; gap: 4px; font: 500 8px "Noto Sans Arabic"; color: #5d7a82; }
   .logo svg { width: 11px; height: 11px; }
   #intro .cat { position: absolute; left: 0; right: 0; top: 100px; text-align: center; font: 600 8px "Noto Sans Arabic"; color: var(--orange); }
   #intro .r { position: absolute; left: 157px; width: 46px; border-top: .6px solid var(--ink); }
@@ -50,7 +50,7 @@
   #outro .ask .l3 { margin-top: 8px; font: 700 13px "Noto Sans Arabic"; color: var(--orange); }
   #outro .ask .blank { display: inline-block; width: 64px; border-bottom: 1.2px solid var(--orange); margin: 0 4px; position: relative; height: 14px; vertical-align: -2px; }
   #outro .ask .caret { position: absolute; left: 4px; bottom: 2px; width: 1.4px; height: 13px; background: var(--ink); }
-.logo{display:none}#outro .art{height:178px;background:#f4ecdb}#outro .leg{top:284px}#outro .stat{top:326px}#outro .pts{top:378px}#outro .disc{position:absolute;left:28px;right:28px;top:560px;text-align:center;font:600 7px 'Noto Sans Arabic';color:#6f6556}#outro .q{top:46px}</style></head>
+.chrome path{stroke:#173842}.logo{display:none}#outro .art{height:178px;background:#f7fcfd}#outro .leg{top:284px}#outro .stat{top:326px}#outro .pts{top:378px}#outro .disc{position:absolute;left:28px;right:28px;top:560px;text-align:center;font:600 7px 'Noto Sans Arabic';color:#5d7a82}#outro .q{top:46px}</style></head>
 <body>
 <div class="canvas">
   <div class="layer" id="main">
@@ -69,10 +69,10 @@
   </div>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <g id="mark"><rect x="84" y="4" width="32" height="10" fill="#2a2016"/><rect x="94" y="14" width="12" height="14" fill="#2a2016"/><path d="M30 40 H182 V150 H96 L60 186 V150 H30 Z" transform="translate(8 8)" fill="#2a2016"/><path d="M30 40 H182 V150 H96 L60 186 V150 H30 Z" fill="#f4ecdb" stroke="#2a2016" stroke-width="9" stroke-linejoin="round"/><text x="106" y="140" text-anchor="middle" style="font:800 120px Noto Sans Arabic;fill:#bd552f">؟</text></g>
-  <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2a2016" stroke-width="1" opacity=".15"/></pattern>
+  <g id="mark"><rect x="84" y="4" width="32" height="10" fill="#173842"/><rect x="94" y="14" width="12" height="14" fill="#173842"/><path d="M30 40 H182 V150 H96 L60 186 V150 H30 Z" transform="translate(8 8)" fill="#173842"/><path d="M30 40 H182 V150 H96 L60 186 V150 H30 Z" fill="#f7fcfd" stroke="#173842" stroke-width="9" stroke-linejoin="round"/><text x="106" y="140" text-anchor="middle" style="font:800 120px Noto Sans Arabic;fill:#c8892c">؟</text></g>
+  <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#173842" stroke-width="1" opacity=".15"/></pattern>
   <pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
-  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0 H0 V48" stroke="#e1d5ba" stroke-width="1.3" fill="none"/></pattern>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0 H0 V48" stroke="#c9e6ec" stroke-width="1.3" fill="none"/></pattern>
   <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
   <filter id="paperN"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .4  0 0 0 0 .35  0 0 0 0 .3  0 0 0 .05 0"/></filter>
 </defs></svg>

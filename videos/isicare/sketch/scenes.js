@@ -18,8 +18,8 @@ function f(n) { return (+n).toFixed(1); }
 function at(u, u0, dur) { return ease((u - u0) / (dur || 0.4)); }
 
 // palette measured from the reference videos
-var INK = "#2a2016", PAPER = "#eee5d0", ORANGE = "#bd552f", BLUE = "#4a6f8a", OLIVE = "#5e653a",
-    SKIN = "#d9a186", SKIN2 = "#b77a5c", BROWN = "#8f4f34", BEIGE = "#d8ccae", GREY = "#c6c6c0", KHAKI = "#c0b49c", TAN = "#ddd2b8", MUTE = "#8f8576";
+var INK = "#173842", PAPER = "#e4f3f6", ORANGE = "#c8892c", BLUE = "#1d93ad", OLIVE = "#4f8a3f",
+    SKIN = "#d9a186", SKIN2 = "#b77a5c", BROWN = "#8f4f34", BEIGE = "#cfe5ea", GREY = "#c6c6c0", KHAKI = "#c0b49c", TAN = "#d3eaee", MUTE = "#6d8a92";
 
 // ── primitives ──
 function R(x, y, w, h, fill, sw, rx, ex) { return '<rect x="' + f(x) + '" y="' + f(y) + '" width="' + f(w) + '" height="' + f(h) + '"' + (rx ? ' rx="' + rx + '"' : "") + ' fill="' + fill + '" stroke="' + INK + '" stroke-width="' + (sw == null ? 2 : sw) + '"' + (ex || "") + '/>'; }
@@ -162,7 +162,7 @@ function measure(x1, y1, x2, y2, k, text, sz) {
   return s + (text ? '<g opacity="' + f(clamp(k * 2 - 1)) + '">' + N(text, (x1 + x2) / 2, (y1 + y2) / 2 + (sz || 40) * 1.2, sz || 40) + '</g>' : "");
 }
 // an Arabic word in a framed box (numBox is for digits in serif; tag is for words like «أعلى مد»)
-function tag(text, x, y, k, sz, col) { k = pop(k == null ? 1 : k); if (k <= 0) return ""; sz = sz || 30; var w = text.length * sz * .55 + 34; return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k) + ')', '<rect x="' + f(-w / 2) + '" y="' + f(-sz * 1.05) + '" width="' + f(w) + '" height="' + f(sz * 1.65) + '" fill="#f4ecdb" stroke="' + INK + '" stroke-width="2"/>' + T(text, 0, sz * .3, sz, col || INK, 800)); }
+function tag(text, x, y, k, sz, col) { k = pop(k == null ? 1 : k); if (k <= 0) return ""; sz = sz || 30; var w = text.length * sz * .55 + 34; return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k) + ')', '<rect x="' + f(-w / 2) + '" y="' + f(-sz * 1.05) + '" width="' + f(w) + '" height="' + f(sz * 1.65) + '" fill="#f7fcfd" stroke="' + INK + '" stroke-width="2"/>' + T(text, 0, sz * .3, sz, col || INK, 800)); }
 
 // ── «إيزيكير» — client explainer for pharmacists (Huda Yhya, Isilac). «اسكتش» look on the shared template.
 // The mother-and-baby pictures are Gemini images the user makes (img/crying.jpg, img/feeding.jpg, img/calm.jpg; listed in
@@ -187,12 +187,12 @@ function photo(key, x, y, w, h, note, push, fy) {
   var s = '<rect x="' + f(x + 9) + '" y="' + f(y + 9) + '" width="' + f(w) + '" height="' + f(h) + '" fill="' + INK + '" opacity=".18"/>';
   s += '<clipPath id="' + id + '"><rect x="' + f(x) + '" y="' + f(y) + '" width="' + f(w) + '" height="' + f(h) + '"/></clipPath>';
   if (window.IMGS && window.IMGS[key]) s += '<g clip-path="url(#' + id + ')"><g transform="translate(' + f(cx) + ' ' + f(cy) + ') scale(' + z.toFixed(4) + ') translate(' + f(-cx) + ' ' + f(-cy) + ')">' + (function () { var ar = (window.IMGAR || {})[key], ih = ar ? w * ar : h; if (!ar || ih < h) return IMG("../img/" + window.IMGS[key], x, y, w, h, "xMidYMid slice"); return IMG("../img/" + window.IMGS[key], x, y - (ih - h) * (fy == null ? .5 : fy), w, ih, "none"); })() + '</g></g>';
-  else s += R(x, y, w, h, "#e6dcc4", 0) + hatch("M" + x + " " + y + " h" + w + " v" + h + " h" + (-w) + " Z") + T("صورة جيميناي", cx, cy - 10, 30, MUTE, 800) + T(note || "", cx, cy + 34, 22, MUTE, 600);
+  else s += R(x, y, w, h, "#d8eef2", 0) + hatch("M" + x + " " + y + " h" + w + " v" + h + " h" + (-w) + " Z") + T("صورة جيميناي", cx, cy - 10, 30, MUTE, 800) + T(note || "", cx, cy + 34, 22, MUTE, 600);
   return s + '<rect x="' + f(x) + '" y="' + f(y) + '" width="' + f(w) + '" height="' + f(h) + '" fill="none" stroke="' + INK + '" stroke-width="3"/>';
 }
 function chip(text, x, y, k, col, w) {   // a ✓ line in a paper chip
   k = clamp(k); if (k <= 0) return ""; w = w || 420;
-  return appear(k, R(x - w / 2, y - 30, w, 60, "#f4ecdb", 2) + check(x + w / 2 - 34, y, .7, at(k, .2, .6), col || OLIVE) + T(text, x + w / 2 - 70, y + 10, 27, INK, 800, "start"));
+  return appear(k, R(x - w / 2, y - 30, w, 60, "#f7fcfd", 2) + check(x + w / 2 - 34, y, .7, at(k, .2, .6), col || OLIVE) + T(text, x + w / 2 - 70, y + 10, 27, INK, 800, "start"));
 }
 
 // ── icons, all in the reference hand: ink outline, flat muted fill ──
@@ -235,8 +235,8 @@ function crib(x, y, s, t, k) {
 }
 function ring(cx, cy, r, k, col, big, sub) {
   var circ = 2 * Math.PI * r;
-  return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#f4ecdb" stroke="' + INK + '" stroke-width="2.4"/>' +
-    '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#d6cbb2" stroke-width="30"/>' +
+  return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#f7fcfd" stroke="' + INK + '" stroke-width="2.4"/>' +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#c4dde3" stroke-width="30"/>' +
     '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + col + '" stroke-width="30" stroke-dasharray="' + f(circ * k) + ' ' + f(circ) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')"/>' +
     '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r + 16) + '" fill="none" stroke="' + INK + '" stroke-width="1.6"/><circle cx="' + cx + '" cy="' + cy + '" r="' + (r - 16) + '" fill="none" stroke="' + INK + '" stroke-width="1.6"/>' +
     N(big, cx, cy + 22, 76, col) + (sub ? T(sub, cx, cy + 62, 24, INK, 700) : "");
@@ -328,7 +328,7 @@ SCENE.intro = function (svg, t, li) {
 // 2–3: how many babies (brochure p.2: colic 20–33 %, constipation 3–28 %)
 function statRow(y, word, col, from, to, k, kk, filled) {
   var s = tag(word, 320, y - 120, k, 34, col) + appear(kk, N(from + "–" + Math.round(lerp(from, to, ease(clamp(kk * 1.4)))) + "%", 320, y + 20, 96, col));
-  for (var i = 0; i < 10; i++) { var on = i < filled && kk > (i + 1) / (filled + 1); s += appear(clamp(k * 3 - i * .2), pacifier(554 - i * 52, y + 110, .9, on ? col : "#d6cbb2")); }
+  for (var i = 0; i < 10; i++) { var on = i < filled && kk > (i + 1) / (filled + 1); s += appear(clamp(k * 3 - i * .2), pacifier(554 - i * 52, y + 110, .9, on ? col : "#c4dde3")); }
   return s;
 }
 shot(2, cams([[S(2), [320, 270, 1.15]], [S(3), [320, 620, 1.15]]]), function (u, d, t) {
@@ -352,7 +352,7 @@ shot(5, cams([[S(5), [320, 400, 1]], [S([5, 1]), [470, 250, 1.75]], [S([5, 2]), 
   var s = paper();
   CARDS.forEach(function (c, i) {
     var k = K(5), on = K(c[3]);
-    s += appear(k, R(c[0] - 140, c[1] - 160, 280, 320, "#f4ecdb", 2.4)) + callout(String(i + 1), c[0] + 112, c[1] - 132, k, 20);
+    s += appear(k, R(c[0] - 140, c[1] - 160, 280, 320, "#f7fcfd", 2.4)) + callout(String(i + 1), c[0] + 112, c[1] - 132, k, 20);
     if (on > 0) s += appear(on, causeIcon(i, t) + T(c[2], c[0], c[1] + 132, 28, INK, 800));
   });
   return s;

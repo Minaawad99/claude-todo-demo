@@ -6,7 +6,11 @@ CFG = {
     "libs": ["../img/manifest.js"],
     "chunk": 3.5,
     "promise": -1, "intro_lines": 2, "summary": 17, "cta": 19,
-    "css": ".logo{display:none}#outro .art{height:178px;background:#f4ecdb}#outro .leg{top:284px}#outro .stat{top:326px}#outro .pts{top:378px}"
+    # Huda: a background close to the can's colours, so the ad looks different from the channel's videos
+    "recolor": {"#eee5d0": "#e4f3f6", "#e1d5ba": "#c9e6ec", "#2a2016": "#173842", "#bd552f": "#c8892c", "#4a6f8a": "#1d93ad",
+                "#5e653a": "#4f8a3f", "#f4ecdb": "#f7fcfd", "#d6cbb2": "#c4dde3", "#8f8576": "#6d8a92", "#6f6556": "#5d7a82",
+                "#ddd2b8": "#d3eaee", "#e6dcc4": "#d8eef2", "#d8ccae": "#cfe5ea"},
+    "css": ".chrome path{stroke:#173842}.logo{display:none}#outro .art{height:178px;background:#f4ecdb}#outro .leg{top:284px}#outro .stat{top:326px}#outro .pts{top:378px}"
            "#outro .disc{position:absolute;left:28px;right:28px;top:560px;text-align:center;font:600 7px 'Noto Sans Arabic';color:#6f6556}"
            "#outro .q{top:46px}",
     "outro": '<div class="q">المرة الجاية لما حد يقولك: «ابني عنده مغص»… <span class="k-o">افتكر إيزيكير.</span></div>'
