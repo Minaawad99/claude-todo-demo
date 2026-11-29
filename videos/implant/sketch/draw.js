@@ -192,25 +192,32 @@ function tagL(x, y, txt, col, side, ax) {   // a short leader label off the left
 // pituitary hanging from its stalk. x, y = the pituitary; s scale. o.sig 0..1 a signal pulse running down the stalk;
 // o.stop: the pituitary quiet (grey) with a ✗-ready halo; o.hl 0..1 highlight on hypothalamus + pituitary
 function brain(x, y, s, o) {
-  o = o || {}; var g = "";
-  var outer = [[-250, -10], [-262, -90], [-232, -170], [-170, -228], [-80, -262], [20, -268], [110, -248], [186, -206], [236, -146], [258, -76], [250, -14], [222, 30], [176, 46], [120, 40], [60, 20], [20, 8], [-30, 10], [-90, 24], [-150, 30], [-210, 22]];
-  g += shape(outer, "#e9c3b8", 2.6);
-  for (var i = 0; i < 14; i++) { var a = Math.PI * (1.05 + i * .065), r1 = 150 + rnd(i) * 30, r2 = 230 + rnd(i + 5) * 20; g += line([[Math.cos(a) * r1, -60 + Math.sin(a) * r1 * .9], [Math.cos(a + .03) * (r1 + r2) / 2 + 8 * (rnd(i + 2) - .5), -60 + Math.sin(a + .03) * (r1 + r2) * .45], [Math.cos(a) * r2, -60 + Math.sin(a) * r2 * .9]], "#c9978b", 2); }
-  // corpus callosum arch
-  g += '<path d="M-130 -60 Q -120 -132 0 -138 Q 120 -134 140 -66 Q 132 -40 110 -50 Q 96 -108 0 -110 Q -96 -106 -104 -50 Q -122 -36 -130 -60 Z" fill="#f5ece0" stroke="' + INK + '" stroke-width="2"/>';
-  // thalamus
-  g += shape([[-50, -60], [10, -76], [60, -58], [50, -20], [-20, -16], [-56, -34]], "#e0aea2", 1.8);
-  // cerebellum (back = right) with arbor vitae, and the brainstem down
-  g += shape([[120, 40], [170, 30], [226, 50], [250, 96], [230, 140], [176, 150], [130, 126], [112, 86]], "#d79f93", 2.2);
-  for (var j = 0; j < 5; j++) g += line([[140, 90], [170 + j * 12, 56 + j * 18], [196 + j * 10, 52 + j * 22]], "#f5ece0", 2.4);
-  g += shape([[40, -10], [96, -6], [112, 60], [104, 150], [70, 210], [44, 210], [52, 140], [40, 60]], "#e2b4a8", 2.2);
-  // hypothalamus (a small area under the thalamus) and the pituitary on its stalk
+  // traced from the midline anatomy plates the user sent (front at the left, cerebellum at the right, the pituitary hanging
+  // under the hypothalamus) and checked against the real specimen photo; local origin = the pituitary
+  o = o || {}; var g = "", Q = function (pts) { return pts.map(function (p) { return [p[0] - 235, p[1] - 275]; }); };
+  var cer = Q([[80, 245], [62, 175], [84, 105], [140, 55], [230, 25], [335, 20], [428, 40], [500, 80], [545, 138], [562, 198], [548, 248], [515, 268], [470, 262], [420, 246], [380, 236], [330, 240], [290, 236], [262, 250], [230, 256], [190, 250], [150, 256], [110, 252]]);
+  g += shape(cer, "#eec1b4", 2.6);
+  // the folds (gyri): wavy lines following the outline, as in the plates
+  for (var r = 0; r < 4; r++) { var pts = []; for (var i = 0; i <= 22; i++) { var a = Math.PI * (1.02 + i * .043), rr = 205 - r * 34, cx = 310 - 235, cy = 175 - 275; pts.push([cx + Math.cos(a) * rr * 1.18 + 9 * Math.sin(i * 2.3 + r), cy + Math.sin(a) * rr * .74 + 9 * Math.cos(i * 1.9 + r * 2)]); } g += line(pts, "#c9978b", 2); }
+  // cerebellum (back, lower right) with its tree (arbor vitae)
+  var cb = Q([[416, 284], [446, 244], [508, 240], [548, 280], [542, 332], [490, 356], [438, 336]]);
+  g += shape(cb, "#e2a99c", 2.2);
+  for (var j = 0; j < 6; j++) { var aa = -1.2 + j * .5; g += line([[446 - 235, 297 - 275], [446 - 235 + Math.cos(aa) * 40, 297 - 275 + Math.sin(aa) * 34], [446 - 235 + Math.cos(aa) * 78, 297 - 275 + Math.sin(aa) * 52]], "#f7ede4", 3); }
+  // brainstem: midbrain, pons (the bulge), medulla down to the cord
+  g += shape(Q([[318, 236], [372, 240], [396, 290], [392, 336], [380, 384], [378, 446], [352, 446], [348, 384], [334, 330], [322, 286]]), "#ecd2b8", 2.2);
+  g += '<ellipse cx="' + (382 - 235) + '" cy="' + (318 - 275) + '" rx="22" ry="36" fill="#e7c6a6" stroke="' + INK + '" stroke-width="1.6"/>';
+  // corpus callosum (the white arch) and the ventricle under it
+  g += shape(Q([[188, 186], [196, 150], [252, 112], [360, 104], [424, 132], [434, 168], [414, 176], [392, 148], [350, 132], [262, 138], [218, 166], [208, 190]]), "#f7f1e6", 2);
+  g += shape(Q([[232, 170], [300, 146], [384, 152], [380, 168], [300, 164], [250, 184]]), "#bcd3df", 1.6);
+  // thalamus (the egg in the middle)
+  g += '<ellipse cx="' + (330 - 235) + '" cy="' + (196 - 275) + '" rx="40" ry="29" fill="#d9b2c6" stroke="' + INK + '" stroke-width="1.8"/>';
+  // hypothalamus (under the thalamus, in front) and the pituitary on its stalk
   var hl = o.hl || 0;
-  g += shape([[-74, -16], [-30, -18], [-14, 8], [-46, 20], [-80, 6]], hl ? lerp2("#e0aea2", "#e9b06a", hl) : "#e0aea2", 1.8);
-  g += line([[-44, 18], [-50, 44], [-56, 66]], INK, 9) + line([[-44, 18], [-50, 44], [-56, 66]], "#e0aea2", 6);
-  g += shape([[-80, 70], [-56, 58], [-30, 66], [-26, 88], [-48, 102], [-74, 96]], o.stop ? "#cfc6b8" : (hl ? lerp2("#e0aea2", ORANGE, hl * .6) : "#d79f93"), 2.2);
-  if (o.sig) { var sp = [[-44, 18], [-50, 44], [-56, 66]], u = (now() * .9) % 1; var q = [lerp(sp[0][0], sp[2][0], u), lerp(sp[0][1], sp[2][1], u)]; g += '<circle cx="' + f(q[0]) + '" cy="' + f(q[1]) + '" r="6" fill="' + ORANGE + '" opacity="' + f(o.sig) + '"/>'; }
-  return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + (s || 1) + ') translate(52 -80)', g);
+  g += shape(Q([[244, 204], [300, 212], [296, 240], [262, 248], [240, 228]]), hl ? lerp2("#e3bccd", "#e9b06a", hl) : "#e3bccd", 1.8);
+  g += line(Q([[262, 244], [252, 258], [242, 266]]), INK, 9) + line(Q([[262, 244], [252, 258], [242, 266]]), "#e3bccd", 5.5);
+  g += '<ellipse cx="0" cy="2" rx="17" ry="13" fill="' + (o.stop ? "#cfc6b8" : (hl ? lerp2("#e2a99c", ORANGE, hl * .6) : "#e2a99c")) + '" stroke="' + INK + '" stroke-width="2.2"/>';
+  if (o.sig) { var u = (now() * .9) % 1; g += '<circle cx="' + f(lerp(27, 7, u)) + '" cy="' + f(lerp(-31, -9, u)) + '" r="6" fill="' + ORANGE + '" opacity="' + f(o.sig) + '"/>'; }
+  return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + (s || 1) + ')', g);
 }
 function lerp2(a, b, k) { var p = function (c, i) { return parseInt(c.slice(1 + i * 2, 3 + i * 2), 16); }; return "#" + [0, 1, 2].map(function (i) { return ("0" + Math.round(lerp(p(a, i), p(b, i), cl(k))).toString(16)).slice(-2); }).join(""); }
 

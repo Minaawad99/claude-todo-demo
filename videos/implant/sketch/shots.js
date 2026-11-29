@@ -5,8 +5,15 @@
 var PHD = "../refs/photos/", PHS = {
   rod: ["implanon-04-extracted.jpg", 1400, 1043], applTop: ["implanon-03.jpg", 1400, 838], applSide: ["implanon-05.jpg", 1400, 748],
   removal: ["implanon-02-removal.jpg", 1400, 1050], skin: ["skin-section.jpg", 1168, 1400], brain: ["brain-midsagittal.jpg", 423, 374],
-  ovary: ["ovary-corpus-luteum.jpg", 1400, 1339], womb: ["uterus-museum.jpg", 566, 468], appl: ["implanon-01-applicator.jpg", 1400, 1179]
+  ovary: ["ovary-corpus-luteum.jpg", 1400, 1339], womb: ["uterus-museum.jpg", 566, 468], appl: ["implanon-01-applicator.jpg", 1400, 1179], cervix: ["cervix.jpg", 640, 380]
 };
+// real footage (refs/clips, frames at 24 fps from «Implanon implantation», Vera de Kok, CC BY-SA 4.0): the needle going in, and the arm afterwards
+var CLIPS = { insert: 84, after: 120 };
+(function () { for (var c in CLIPS) for (var i = 1; i <= CLIPS[c]; i++) { var im = new Image(); im.src = "../refs/clips/" + c + "/f" + ("00" + i).slice(-3) + ".jpg"; (window.__pre = window.__pre || []).push(im); } })();
+function realClip(c, x, y, w, h, u, k, o) {   // plays the clip at real speed from the shot's start, holds its last frame; taped like the photos, «فيديو حقيقي»
+  var i = Math.max(1, Math.min(CLIPS[c], 1 + Math.floor(u * 24))), src = "../refs/clips/" + c + "/f" + ("00" + i).slice(-3) + ".jpg";
+  return IM.photo(src, 640, 360, [40, 0, 560, 360], x, y, w, h, k, (o && o.dis) || 0, { tag: false, rot: -1 }) + G("", '<rect x="' + f(x + w - 132) + '" y="' + f(y + h - 40) + '" width="128" height="34" rx="6" fill="' + INK + '"/>' + T("فيديو حقيقي", x + w - 68, y + h - 16, 18, "#fbf8f1", 800), k);
+}
 (function () { for (var k in PHS) { var im = new Image(); im.src = PHD + PHS[k][0]; (window.__pre = window.__pre || []).push(im); } })();   // decode before the first frame
 // the real photo in a box (whole picture, cropped to the box's shape); k fades it in, dis dissolves it toward the drawing
 function real(key, x, y, w, h, k, dis, o) { var p = PHS[key], c = (o && o.crop) || [0, 0, p[1], p[2]]; return IM.photo(PHD + p[0], p[1], p[2], c, x, y, w, h, k, dis, o); }
@@ -109,9 +116,8 @@ shot([8, 1], still(320, 393, 1), function (u, d, t) { return paper() + armClose(
 shot([8, 2], still(320, 393, 1), function (u, d, t) {
   return paper() + armClose({ site: 1, ring: 1 }) + iconBox(510, 110, 150, '<g transform="scale(.9)">' + PERSON.hand([-34, 10], -.5, "fist", 1, 1, WCOL) + pen(10, -4, -35) + '</g>', at(u, .1, .3)) + cross(510, 110, 1.05, at(u, .6, .5)) + label(ARM.rx, ARM.ry, 150, 700, "الدراع التانية", OLIVE, at(u, .8, .5), 16);
 });
-shot([8, 3], still(320, 393, 1), function (u, d, t) {   // the real applicator (side view, on a tape measure), then the drawing traced from it
-  return paper() + morph(u, 1.0, function (k) { return real("applSide", 40, 220, 560, 300, at(u, 0, .3), k); },
-    IM.applicator(100, 380, .92, {}) + label(120, 380, 160, 560, "الكبسولة جوه الإبرة", ORANGE, at(u - 1.4, 0, .5), 15));
+shot([8, 3], still(320, 393, 1), function (u, d, t) {   // the real insertion: the applicator's needle going in under the skin of the inner arm
+  return paper() + realClip("insert", 40, 200, 560, 315, u, at(u, 0, .3)) + label(300, 470, 470, 640, "الإبرة جواها الكبسولة", ORANGE, at(u, .6, .5), 15);
 });
 // … under the skin: a real micrograph of skin dissolves into the cut-open skin, the needle slides along just under it
 var SK = { x: 110, y: 200, w: 470 };
@@ -125,9 +131,9 @@ shot([8, 5], still(320, 420, 1), function (u, d, t) {   // the needle pulls back
   var b = at(u, .1, 1.1); return paper() + skin({ labels: true, rod: { x: .45, len: 220, k: 1 }, needle: .82 * (1 - b) - .15 * b }) + label(250, 390, 470, 140, "تحت الجلد", OLIVE, at(u, .8, .5), 17);
 });
 // 9 · no cut, no stitch, the whole thing a minute
-shot(9, still(320, 393, 1), function (u, d, t) { return paper() + armClose({ bump: 1, site: 1 }) + chip("جرح", 160, 120, INK, at(u, 0, .3)) + cross(160, 120, .8, at(u, .4, .5)); });
-shot([9, 1], still(320, 393, 1), function (u, d, t) { return paper() + armClose({ bump: 1, site: 1 }) + chip("جرح", 160, 120, INK, 1) + cross(160, 120, .8, 1) + chip("غرزة", 330, 120, INK, at(u, 0, .3)) + cross(330, 120, .8, at(u, .4, .5)); });
-shot([9, 2], still(320, 393, 1), function (u, d, t) { return paper() + armClose({ bump: 1, site: 1 }) + chip("جرح", 160, 120, INK, 1) + cross(160, 120, .8, 1) + chip("غرزة", 330, 120, INK, 1) + cross(330, 120, .8, 1) + stopwatch(510, 130, 56, at(u, 0, .3), t) + G("", T("دقيقة", 510, 230, 24, ORANGE, 800), at(u, .4, .3)); });
+shot(9, still(320, 393, 1), function (u, d, t) { return paper() + realClip("after", 40, 200, 560, 315, t - LN[9].start, 1) + chip("جرح", 160, 600, INK, at(u, 0, .3)) + cross(160, 600, .8, at(u, .4, .5)); });
+shot([9, 1], still(320, 393, 1), function (u, d, t) { return paper() + realClip("after", 40, 200, 560, 315, t - LN[9].start, 1) + chip("جرح", 160, 600, INK, 1) + cross(160, 600, .8, 1) + chip("غرزة", 330, 600, INK, at(u, 0, .3)) + cross(330, 600, .8, at(u, .4, .5)); });
+shot([9, 2], still(320, 393, 1), function (u, d, t) { return paper() + realClip("after", 40, 200, 560, 315, t - LN[9].start, 1) + chip("جرح", 160, 600, INK, 1) + cross(160, 600, .8, 1) + chip("غرزة", 330, 600, INK, 1) + cross(330, 600, .8, 1) + stopwatch(510, 610, 56, at(u, 0, .3), t) + G("", T("دقيقة", 510, 710, 24, ORANGE, 800), at(u, .4, .3)); });
 // 10 · «طب بتمنع الحمل إزاي؟» — back to the skin, the implant in place
 shot(10, still(320, 420, 1), function (u, d, t) { return paper() + skin({ rod: { x: .45, len: 220, k: 1 }, glow: .6 }) + qmark(520, 150, at(u, .3, .3), t); });
 // 11 · every day a tiny amount of hormone leaves the implant for the blood
@@ -167,7 +173,7 @@ function wombD(o) { return IM.womb(WB[0], WB[1], WB[2], Object.assign({ cut: tru
 shot(15, still(320, 393, 1), function (u, d, t) {
   return paper() + morph(u, 1.0, function (k) { return real("womb", 70, 180, 500, 414, at(u, 0, .3), k); }, wombD({}) + label(320, 200, 470, 120, "الرحم", OLIVE, at(u - 1.4, 0, .5), 18));
 });
-shot([15, 1], fly([320, 393, 1], [320, 560, 2.0], 1.8), function (u, d, t) { return paper() + wombD({}) + label(330, 520, 450, 470, "عنق الرحم", OLIVE, at(u, 1.4, .5), 12); });
+shot([15, 1], still(320, 393, 1), function (u, d, t) { return paper() + real("cervix", 60, 210, 520, 309, at(u, 0, .3)) + label(320, 365, 470, 640, "عنق الرحم", OLIVE, at(u, .4, .5), 18); });
 function spermUp(t, n, stop) { var s = ""; for (var i = 0; i < n; i++) { var u = (t * .18 + i / n) % 1, y = lerp(760, stop ? 620 : 470, Math.min(1, u * 1.4)), x = 320 + (i - n / 2) * 7 + 4 * Math.sin(t * 3 + i); s += IM.sperm(x, y, .5, -90 + (i - n / 2) * 6, t * 9 + i); } return s; }
 shot([15, 2], still(320, 560, 2.0), function (u, d, t) { return paper() + wombD({ mucus: at(u, 0, 1) }) + label(330, 520, 450, 470, "عنق الرحم", OLIVE, 1, 12) + iconBox(430, 610, 80, IM.honey(0, 6, .62, t), at(u, .4, .3)); });
 shot([15, 3], still(320, 560, 2.0), function (u, d, t) { return paper() + wombD({ mucus: 1 }) + iconBox(430, 610, 80, IM.honey(0, 6, .62, t), 1) + spermUp(t, 6, true); });
