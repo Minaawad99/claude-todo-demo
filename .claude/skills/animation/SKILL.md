@@ -39,6 +39,9 @@ question whether to run it in quick mode or with the full checks. Quick mode is 
   - line 3: exactly «إيه الحكاية؟ هشرحهالك في دقيقة.» (in a فصحى video: «ما الحكاية؟ سأشرحها لك في دقيقة.», see section 2);
   - lines 4–22: the explanation, one idea per line, with real numbers and one surprising fact or story;
   - line 23: the payoff that ties back to the hook;
+  - **the bio line (always, the user's rule for every skill):** one extra line about 55–65 % in, right after a question
+    the next line answers, word for word «ولو عايز تعرف تعمل فيديوهات زي كده إزاي… دوس على اللينك اللي في البايو.» (masculine even when the video speaks to
+    women), with a yellow pill «اللينك في البايو ↑» over the held shot and one soft `pop`;
   - line 24: exactly «قولولنا، عايزين تعرفوا حكاية إيه المرة الجاية؟».
 - Write numbers as words when the voice must say them («تسعة وتسعين», «ألفين وعشرين»); English terms stay
   Latin (GPS, LCD, 4K).

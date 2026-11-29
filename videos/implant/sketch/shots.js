@@ -169,17 +169,20 @@ shot([15, 3], still(320, 560, 2.0), function (u, d, t) { return paper() + wombD(
 shot([15, 4], still(320, 560, 2.0), function (u, d, t) { return paper() + wombD({ mucus: 1 }) + iconBox(430, 610, 80, IM.honey(0, 6, .62, t), 1) + spermUp(t, 6, true) + cross(320, 600, .55, at(u, .2, .5)); });
 // 16 · «طب ليه أضمن من البرشام؟» — the pill strip beside the implant
 shot(16, still(320, 393, 1), function (u, d, t) { return paper() + IM.blister(320, 290, 1.4, 9, -1) + IM.rod(320, 560, 360, 0, { glow: .5 }) + qmark(560, 130, at(u, .3, .3), t); });
-// 17 · the pill can be forgotten; the implant works on its own, day and night
-shot(17, still(320, 393, 1), function (u, d, t) { return paper() + IM.blister(320, 290, 1.4, 12, -1) + IM.rod(320, 560, 360, 0, { glow: .5 }); });
-shot([17, 1], still(320, 393, 1), function (u, d, t) { return paper() + IM.blister(320, 290, 1.4, 12, 9) + IM.rod(320, 560, 360, 0, { glow: .5 }) + chip("اتنسى", 470, 140, ORANGE, at(u, .3, .3)); });
+// 17 · the bio line (the user's rule for every video): the question's drawing holds, a yellow pill «اللينك في البايو ↑»
+function bioPill(k) { k = pop(k); if (k <= 0) return ""; return G('translate(320 70) scale(' + f(k) + ')', '<rect x="-150" y="-30" width="300" height="60" rx="30" fill="#f2c94c" stroke="' + INK + '" stroke-width="2.4"/>' + T("اللينك في البايو ↑", 0, 10, 28, "#1a1a1a", 900)); }
+shot(17, still(320, 393, 1), function (u, d, t) { return paper() + IM.blister(320, 290, 1.4, 9, -1) + IM.rod(320, 560, 360, 0, { glow: .5 + .2 * Math.sin(t * 2) }) + qmark(560, 130, 1, t) + bioPill(at(u, .2, .4)); });
+// 18 · the pill can be forgotten; the implant works on its own, day and night
+shot(18, still(320, 393, 1), function (u, d, t) { return paper() + IM.blister(320, 290, 1.4, 12, -1) + IM.rod(320, 560, 360, 0, { glow: .5 }); });
+shot([18, 1], still(320, 393, 1), function (u, d, t) { return paper() + IM.blister(320, 290, 1.4, 12, 9) + IM.rod(320, 560, 360, 0, { glow: .5 }) + chip("اتنسى", 470, 140, ORANGE, at(u, .3, .3)); });
 function sunMoon(x, y, t) {   // day and night: the sun and the moon taking turns round a small arc
   var a = t * .9, s = "";
   s += G('translate(' + f(x + Math.cos(a) * 60) + ' ' + f(y + Math.sin(a) * 30) + ')', '<circle r="20" fill="#e9b949" stroke="' + INK + '" stroke-width="2"/>');
   s += G('translate(' + f(x - Math.cos(a) * 60) + ' ' + f(y - Math.sin(a) * 30) + ')', '<path d="M8 -18 A20 20 0 1 0 8 18 A14 14 0 1 1 8 -18 Z" fill="#cfd6dc" stroke="' + INK + '" stroke-width="2"/>');
   return s;
 }
-shot([17, 2], still(320, 393, 1), function (u, d, t) { return paper() + G("", IM.blister(320, 290, 1.4, 12, 9), 1 - .6 * at(u, 0, .5)) + IM.rod(320, 560, 360, 0, { glow: .6 + .4 * at(u, 0, .5), rel: .5 }) + check(560, 560, 1, at(u, .5, .5)); });
-shot([17, 3], still(320, 393, 1), function (u, d, t) { return paper() + G("", IM.blister(320, 290, 1.4, 12, 9), .4) + IM.rod(320, 560, 360, 0, { glow: 1, rel: .5 }) + check(560, 560, 1, 1) + iconBox(320, 680, 170, sunMoon(0, 0, t), at(u, 0, .3)); });
+shot([18, 2], still(320, 393, 1), function (u, d, t) { return paper() + G("", IM.blister(320, 290, 1.4, 12, 9), 1 - .6 * at(u, 0, .5)) + IM.rod(320, 560, 360, 0, { glow: .6 + .4 * at(u, 0, .5), rel: .5 }) + check(560, 560, 1, at(u, .5, .5)); });
+shot([18, 3], still(320, 393, 1), function (u, d, t) { return paper() + G("", IM.blister(320, 290, 1.4, 12, 9), .4) + IM.rod(320, 560, 360, 0, { glow: 1, rel: .5 }) + check(560, 560, 1, 1) + iconBox(320, 680, 170, sunMoon(0, 0, t), at(u, 0, .3)); });
 // 18 · as a result, out of 2,000 women with it, only one may get pregnant in a year
 function grid(k, one, t) {   // 2,000 women as 40 × 50 small dots; one of them orange and ringed
   var s = "", n = Math.floor(2000 * k);
@@ -187,15 +190,15 @@ function grid(k, one, t) {   // 2,000 women as 40 × 50 small dots; one of them 
   if (one) { var cx = 48 + 27 * 13.5 + 4.5, cy = 120 + 31 * 12.6 + 4.5; s += '<rect x="' + f(cx - 4.5) + '" y="' + f(cy - 4.5) + '" width="9" height="9" rx="4.5" fill="' + ORANGE + '"/>' + G("", '<circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(16 + 2 * Math.sin(t * 3)) + '" fill="none" stroke="' + ORANGE + '" stroke-width="3"/>', one); }
   return s;
 }
-shot(18, still(320, 393, 1), function (u, d, t) { return paper() + grid(at(u, 0, 1.6), 0, t) + G("", '<rect x="150" y="10" width="340" height="80" fill="' + PAPER + '"/>' + N(count(2000, at(u, 0, 1.6)), 320, 76, 56, INK), 1); });
-shot([18, 2], still(320, 393, 1), function (u, d, t) { return paper() + grid(1, at(u, 0, .4), t) + N("2,000", 320, 76, 56, INK); });
-shot([18, 3], fly([320, 393, 1], [418, 515, 2.2], 1.8), function (u, d, t) { return paper() + grid(1, 1, t) + N("2,000", 320, 76, 56, INK) + G("", T("واحدة بس", 418, 470, 16, ORANGE, 800), at(u, 1.2, .3)); });
+shot(19, still(320, 393, 1), function (u, d, t) { return paper() + grid(at(u, 0, 1.6), 0, t) + G("", '<rect x="150" y="10" width="340" height="80" fill="' + PAPER + '"/>' + N(count(2000, at(u, 0, 1.6)), 320, 76, 56, INK), 1); });
+shot([19, 2], still(320, 393, 1), function (u, d, t) { return paper() + grid(1, at(u, 0, .4), t) + N("2,000", 320, 76, 56, INK); });
+shot([19, 3], fly([320, 393, 1], [418, 515, 2.2], 1.8), function (u, d, t) { return paper() + grid(1, 1, t) + N("2,000", 320, 76, 56, INK) + G("", T("واحدة بس", 418, 470, 16, ORANGE, 800), at(u, 1.2, .3)); });
 // 19 · some medicines weaken it (some epilepsy and TB drugs): tell the doctor
 function bottle(x, y, s, lab) { return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + (s || 1) + ')', '<rect x="-40" y="-40" width="80" height="110" rx="10" fill="#c98a4b" stroke="' + INK + '" stroke-width="2.4" opacity=".95"/><rect x="-44" y="-62" width="88" height="26" rx="5" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2.2"/><rect x="-32" y="-8" width="64" height="50" fill="#fbf8f1" stroke="' + INK + '" stroke-width="1.6"/>' + T(lab, 0, 24, 17, INK, 800)); }
-shot(19, still(320, 393, 1), function (u, d, t) { return paper() + IM.rod(320, 330, 380, 0, { glow: .7, rel: .5 }) + G("", bottle(320, 560, 1.4, "دوا"), at(u, .2, .4)); });
-shot([19, 1], still(320, 393, 1), function (u, d, t) { var k = at(u, 0, 1); return paper() + IM.rod(320, 330, 380, 0, { glow: .7 * (1 - k) + .1, rel: .5 * (1 - .8 * k) }) + bottle(320, 560, 1.4, "دوا") + arrow(320, 460, 320, 380, ORANGE, 5, at(u, .1, .4)); });
-shot([19, 2], still(320, 393, 1), function (u, d, t) { return paper() + IM.rod(320, 330, 380, 0, { glow: .1, rel: .1 }) + bottle(200, 560, 1.2, "صرع") + bottle(440, 560, 1.2, "سل"); });
-shot([19, 3], still(320, 393, 1), function (u, d, t) {
+shot(20, still(320, 393, 1), function (u, d, t) { return paper() + IM.rod(320, 330, 380, 0, { glow: .7, rel: .5 }) + G("", bottle(320, 560, 1.4, "دوا"), at(u, .2, .4)); });
+shot([20, 1], still(320, 393, 1), function (u, d, t) { var k = at(u, 0, 1); return paper() + IM.rod(320, 330, 380, 0, { glow: .7 * (1 - k) + .1, rel: .5 * (1 - .8 * k) }) + bottle(320, 560, 1.4, "دوا") + arrow(320, 460, 320, 380, ORANGE, 5, at(u, .1, .4)); });
+shot([20, 2], still(320, 393, 1), function (u, d, t) { return paper() + IM.rod(320, 330, 380, 0, { glow: .1, rel: .1 }) + bottle(200, 560, 1.2, "صرع") + bottle(440, 560, 1.2, "سل"); });
+shot([20, 3], still(320, 393, 1), function (u, d, t) {
   var doc = PERSON.front({ x: 320, y: 440, s: 1.1, outfit: { base: "doctor", hair: "long", fem: true }, face: { mouth: Math.sin(t * 7) > 0 ? "open" : "smile", eyes: blink(t) }, breath: .5 + .5 * Math.sin(t * 1.7), arms: [{}, { rel: [70, 40], hand: "open", palm: true }] }).svg;
   return paper() + doc + iconBox(520, 130, 140, bottle(0, -6, .8, "دوا"), at(u, .1, .3)) + chip("قوليلها", 140, 140, BLUE, at(u, .3, .3));
 });
@@ -207,17 +210,17 @@ function month(x, y, pattern, k, t) {   // a month's calendar (5 × 7) with the 
   return s;
 }
 var REG = { 2: 1, 3: .9, 4: .8, 5: .6, 6: .4 }, LESS = { 2: .45, 3: .35, 4: .25 }, NONE = {}, SPOT = { 1: .15, 9: .2, 15: .12, 22: .18, 27: .15, 33: .12 };
-shot(20, still(320, 393, 1), function (u, d, t) { return paper() + month(320, 380, REG, at(u, 0, .6), t) + G("", T("الدورة", 320, 205, 26, INK, 800), 1); });
-shot([20, 1], still(320, 393, 1), function (u, d, t) { return paper() + month(320, 380, REG, 1, t) + T("الدورة", 320, 205, 26, INK, 800) + chip("مش منتظمة", 320, 590, ORANGE, at(u, .2, .3)); });
-shot([20, 2], still(320, 393, 1), function (u, d, t) { return paper() + month(320, 380, LESS, 1, t) + chip("تقل", 320, 590, "#8a6a52", at(u, 0, .3)); });
-shot([20, 3], still(320, 393, 1), function (u, d, t) { return paper() + month(320, 380, NONE, 1, t) + chip("تختفي", 320, 590, "#8a6a52", at(u, 0, .3)); });
-shot([20, 4], still(320, 393, 1), function (u, d, t) { return paper() + month(320, 380, SPOT, at(u, 0, .8), t) + chip("نقط", 320, 590, "#8a6a52", at(u, 0, .3)); });
+shot(21, still(320, 393, 1), function (u, d, t) { return paper() + month(320, 380, REG, at(u, 0, .6), t) + G("", T("الدورة", 320, 205, 26, INK, 800), 1); });
+shot([21, 1], still(320, 393, 1), function (u, d, t) { return paper() + month(320, 380, REG, 1, t) + T("الدورة", 320, 205, 26, INK, 800) + chip("مش منتظمة", 320, 590, ORANGE, at(u, .2, .3)); });
+shot([21, 2], still(320, 393, 1), function (u, d, t) { return paper() + month(320, 380, LESS, 1, t) + chip("تقل", 320, 590, "#8a6a52", at(u, 0, .3)); });
+shot([21, 3], still(320, 393, 1), function (u, d, t) { return paper() + month(320, 380, NONE, 1, t) + chip("تختفي", 320, 590, "#8a6a52", at(u, 0, .3)); });
+shot([21, 4], still(320, 393, 1), function (u, d, t) { return paper() + month(320, 380, SPOT, at(u, 0, .8), t) + chip("نقط", 320, 590, "#8a6a52", at(u, 0, .3)); });
 // 21 · many women think it delays having children after it's removed. No.
-shot(21, still(320, 393, 1), function (u, d, t) { return paper() + face(320, 300, 260, { mouth: "frown", brows: "worried", look: [0, .3] }, at(u, 0, .3)); });
-shot([21, 1], still(320, 393, 1), function (u, d, t) { return paper() + face(320, 300, 260, { mouth: "frown", brows: "worried", look: [0, .3] }, 1) + chip("بتأخّر الخلفة؟", 320, 540, INK, at(u, .1, .3)); });
-shot([21, 3], still(320, 393, 1), function (u, d, t) { return paper() + face(320, 300, 260, { mouth: "o", brows: "raised", eyes: 1.2 }, 1) + chip("بتأخّر الخلفة؟", 320, 540, INK, 1) + cross(320, 540, 1.2, at(u, 0, .5)); });
+shot(22, still(320, 393, 1), function (u, d, t) { return paper() + face(320, 300, 260, { mouth: "frown", brows: "worried", look: [0, .3] }, at(u, 0, .3)); });
+shot([22, 1], still(320, 393, 1), function (u, d, t) { return paper() + face(320, 300, 260, { mouth: "frown", brows: "worried", look: [0, .3] }, 1) + chip("بتأخّر الخلفة؟", 320, 540, INK, at(u, .1, .3)); });
+shot([22, 3], still(320, 393, 1), function (u, d, t) { return paper() + face(320, 300, 260, { mouth: "o", brows: "raised", eyes: 1.2 }, 1) + chip("بتأخّر الخلفة؟", 320, 540, INK, 1) + cross(320, 540, 1.2, at(u, 0, .5)); });
 // 22 · once removed, the hormone leaves the blood within days, and ovulation returns within weeks
-shot(22, still(320, 393, 1), function (u, d, t) { return paper() + real("removal", 60, 190, 520, 390, at(u, 0, .3)) + G("", T("بتتشال", 320, 680, 26, INK, 800), at(u, .4, .3)); });
+shot(23, still(320, 393, 1), function (u, d, t) { return paper() + real("removal", 60, 190, 520, 390, at(u, 0, .3)) + G("", T("بتتشال", 320, 680, 26, INK, 800), at(u, .4, .3)); });
 function levelGraph(x, y, w, h, k, t) {   // hormone in the blood: steady, then after removal it drops to zero within a few days
   var s = '<path d="M' + x + ' ' + (y - h) + ' V' + y + ' H' + (x + w) + '" stroke="' + INK + '" stroke-width="2.4" fill="none"/>', pts = [], rm = x + w * .35;
   for (var i = 0; i <= 40; i++) { var xx = x + w * i / 40; if (xx > x + w * k) break; var v = xx < rm ? .8 + .02 * Math.sin(i) : .8 * Math.exp(-(xx - rm) / (w * .06)); pts.push([xx, y - h * v]); }
@@ -225,10 +228,10 @@ function levelGraph(x, y, w, h, k, t) {   // hormone in the blood: steady, then 
   s += '<path d="M' + rm + ' ' + (y - h - 10) + ' V' + (y + 6) + '" stroke="' + INK + '" stroke-width="1.6" stroke-dasharray="6 6"/>' + T("اتشالت", rm, y - h - 18, 15, INK, 800) + T("الهرمون في الدم", x + w * .2, y - h - 18, 15, ORANGE, 800);
   return s;
 }
-shot([22, 1], still(320, 393, 1), function (u, d, t) { return paper() + levelGraph(70, 420, 500, 250, .35 + .65 * at(u, .1, 1.6), t); });
-shot([22, 2], still(320, 393, 1), function (u, d, t) { return paper() + levelGraph(70, 420, 500, 250, 1, t) + G("", T("أيام", 330, 455, 22, BLUE, 800), at(u, 0, .3)) + cal(320, 620, "أسبوع", at(u, .2, .3), 120); });
-shot([22, 3], still(320, 393, 1), function (u, d, t) { var k = at(u, 0, d + .8); return paper() + IM.ovary(320, 400, 5.2, { fol: .25 + .75 * k, egg: k > .9 ? (k - .9) * 10 : 0 }) + label(250, 330, 140, 150, "المبيض", OLIVE, 1, 18); });
-shot([22, 4], still(320, 393, 1), function (u, d, t) { return paper() + IM.ovary(320, 400, 5.2, { fol: 1, egg: .6 + .4 * at(u, 0, .8) }) + label(250, 330, 140, 150, "المبيض", OLIVE, 1, 18) + check(500, 160, 1.2, at(u, .4, .4)) + cal(140, 640, "أسابيع", at(u, .2, .3), 120); });
+shot([23, 1], still(320, 393, 1), function (u, d, t) { return paper() + levelGraph(70, 420, 500, 250, .35 + .65 * at(u, .1, 1.6), t); });
+shot([23, 2], still(320, 393, 1), function (u, d, t) { return paper() + levelGraph(70, 420, 500, 250, 1, t) + G("", T("أيام", 330, 455, 22, BLUE, 800), at(u, 0, .3)) + cal(320, 620, "أسبوع", at(u, .2, .3), 120); });
+shot([23, 3], still(320, 393, 1), function (u, d, t) { var k = at(u, 0, d + .8); return paper() + IM.ovary(320, 400, 5.2, { fol: .25 + .75 * k, egg: k > .9 ? (k - .9) * 10 : 0 }) + label(250, 330, 140, 150, "المبيض", OLIVE, 1, 18); });
+shot([23, 4], still(320, 393, 1), function (u, d, t) { return paper() + IM.ovary(320, 400, 5.2, { fol: 1, egg: .6 + .4 * at(u, 0, .8) }) + label(250, 330, 140, 150, "المبيض", OLIVE, 1, 18) + check(500, 160, 1.2, at(u, .4, .4)) + cal(140, 640, "أسابيع", at(u, .2, .3), 120); });
 // 23 · bottom line: a small rod, gives off hormone, stops ovulation, closes the way — four small panels, numbered
 function quad(i, inner, k) { var x = 40 + (i % 2) * 290, y = 120 + Math.floor(i / 2) * 300; return G("", '<rect x="' + x + '" y="' + y + '" width="270" height="270" fill="#f4ecdb" stroke="' + INK + '" stroke-width="2"/>' + '<g transform="translate(' + (x + 135) + ' ' + (y + 135) + ')">' + inner + '</g>' + callout(String(i + 1), x + 26, y + 26, 1, 16), k); }
 function recap(n, u, t) {
@@ -237,11 +240,11 @@ function recap(n, u, t) {
     '<g transform="translate(0 -40) scale(.45)">' + IM.womb(0, 0, 1, { cut: true, mucus: 1 }) + '</g>'];
   var s = ""; for (var i = 0; i < 4; i++) s += quad(i, a[i], i < n ? 1 : i === n ? at(u, 0, .3) : 0); return s;
 }
-shot(23, still(320, 393, 1), function (u, d, t) { return paper() + recap(-1, u, t); });
-shot([23, 1], still(320, 393, 1), function (u, d, t) { return paper() + recap(0, u, t); });
-shot([23, 2], still(320, 393, 1), function (u, d, t) { return paper() + recap(1, u, t); });
-shot([23, 3], still(320, 393, 1), function (u, d, t) { return paper() + recap(2, u, t); });
-shot([23, 4], still(320, 393, 1), function (u, d, t) { return paper() + recap(3, u, t); });
+shot(24, still(320, 393, 1), function (u, d, t) { return paper() + recap(-1, u, t); });
+shot([24, 1], still(320, 393, 1), function (u, d, t) { return paper() + recap(0, u, t); });
+shot([24, 2], still(320, 393, 1), function (u, d, t) { return paper() + recap(1, u, t); });
+shot([24, 3], still(320, 393, 1), function (u, d, t) { return paper() + recap(2, u, t); });
+shot([24, 4], still(320, 393, 1), function (u, d, t) { return paper() + recap(3, u, t); });
 // 24 · the oddest: it beats tying the tubes. Failures in the first year: implant 1 in 2,000 (0.05 %), tubal ligation 1 in 200 (0.5 %)
 function bars(k, t) {
   var s = '<path d="M90 560 H560" stroke="' + INK + '" stroke-width="2.4"/>', h1 = 30 * k, h2 = 300 * k;
@@ -249,9 +252,9 @@ function bars(k, t) {
   s += T("الكبسولة", 200, 600, 22, INK, 800) + T("ربط الأنابيب", 440, 600, 22, INK, 800) + N("1 / 2000", 200, f(540 - h1), 24, OLIVE) + N("1 / 200", 440, f(540 - h2), 24, ORANGE) + T("حمل في السنة الأولى", 320, 650, 17, "#6f6556", 700);
   return s;
 }
-shot(24, still(320, 393, 1), function (u, d, t) { return paper() + IM.rod(200, 300, 220, 0, { glow: .4 + .2 * Math.sin(t * 2) }) + G("", '<g transform="translate(440 280) scale(.38)">' + IM.womb(0, 0, 1, {}) + '</g>' + IM.line([[372, 244], [384, 230]], ORANGE, 5) + IM.line([[496, 244], [508, 230]], ORANGE, 5), at(u, .3, .4)); });
-shot([24, 1], still(320, 393, 1), function (u, d, t) { return paper() + bars(at(u, 0, 1.2), t); });
-shot([24, 2], still(320, 393, 1), function (u, d, t) { return paper() + bars(1, t) + check(200, 420, 1.1, at(u, .3, .4)); });
+shot(25, still(320, 393, 1), function (u, d, t) { return paper() + IM.rod(200, 300, 220, 0, { glow: .4 + .2 * Math.sin(t * 2) }) + G("", '<g transform="translate(440 280) scale(.38)">' + IM.womb(0, 0, 1, {}) + '</g>' + IM.line([[372, 244], [384, 230]], ORANGE, 5) + IM.line([[496, 244], [508, 230]], ORANGE, 5), at(u, .3, .4)); });
+shot([25, 1], still(320, 393, 1), function (u, d, t) { return paper() + bars(at(u, 0, 1.2), t); });
+shot([25, 2], still(320, 393, 1), function (u, d, t) { return paper() + bars(1, t) + check(200, 420, 1.1, at(u, .3, .4)); });
 
 // ── opening card, bumper and summary art ──
 window.SCENE = window.SCENE || {};

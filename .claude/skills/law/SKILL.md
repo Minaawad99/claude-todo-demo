@@ -80,7 +80,10 @@ the two you recommend and why (things Egyptians see every day, many problem → 
   - one line of finishing touches: «وكده فاضل عليك …، و…، و…»;
   - the payoff: «ومبروك عليك، عملت <the thing> بنفسك.»;
   - last line, exactly: «قولولنا، عايزين تعرفوا حكاية إيه المرة الجاية؟».
-- No mid-video plug (theirs says "الرابط في البايو"; we don't). No «إيه الحكاية؟ هشرحهالك في دقيقة.» line.
+- **The bio line (always, the user's rule for every skill, replacing the old «no plug» rule):** one line about 55–65 % in,
+  right after a «بس المشكلة…» so the fix is still owed, word for word «ولو عايز تعرف تعمل فيديوهات زي كده إزاي… دوس على اللينك اللي في البايو.», then the
+  «عشان كده…». On screen: the scene holds, a yellow pill «اللينك في البايو ↑» near the top, one soft `pop`.
+- No «إيه الحكاية؟ هشرحهالك في دقيقة.» line.
 - Numbers the voice must say are written as words («خمسمية وات», «ستاشر في المية»).
 - Verify every fact (WebSearch), write `refs/SOURCES.md` with links, and leave out what can't be confirmed (say so there).
   Tell the user which facts are surprising and that they were checked.

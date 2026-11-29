@@ -57,6 +57,12 @@ Captions in short chunks: `"chunk": 3.5` in `CFG`, and `SPLIT` for any chunk ove
 6. **The myth:** «وناس كتير فاكرة إن… لأ.»
 7. **The recap:** «يعني من الآخر…» in 3–4 short clauses.
 8. **The odd fact:** «والأغرب…»
+   **The bio line (always, the user's rule for every skill, after «كبسولة منع الحمل»):** one line about 55–65 % in, right
+   after a «طب…؟» question so nobody leaves before the answer: the question, then word for word, in the masculine even
+   when the episode speaks to women, «ولو عايز تعرف تعمل فيديوهات زي كده إزاي… دوس على اللينك اللي في البايو.», then the answer.
+   On screen: the question's drawing holds (calm life keeps running) with a yellow pill «اللينك في البايو ↑» near the
+   top and one soft `pop`. In `style.txt` add: "say the bio line warmly and quickly, like a friendly aside, then go
+   straight back to the answer".
 9. **Sign-off:** «ودي كانت حكاية …»
 10. **Last line:** «قولولنا، عايزين تعرفوا حكاية إيه المرة الجاية؟»
 

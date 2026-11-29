@@ -18,6 +18,9 @@
   and YouTube Shorts titles, without being asked.
   The reference episode is «المد والجزر» (`videos/tides/`), the shared template `videos/_templates/sketch/`
   (its README lists the drawing helpers), the sound kit `videos/_templates/sketch/sfx/`.
+- **Every video in every skill has the bio line** «ولو عايز تعرف تعمل فيديوهات زي كده إزاي… دوس على اللينك اللي في البايو.» once, about
+  55–65 % in, right after a question or cliffhanger the next line answers, with a yellow pill «اللينك في البايو ↑» on
+  screen (word for word, masculine even in episodes spoken to women; the user's rule after «كبسولة منع الحمل»).
 - **Sound without asking: sound effects only, in every video and every skill.** No background music of any kind
   unless the user asks for it for that video.
   `videos/audio/sfx.py` leaves music out unless run with `--music`; never pass it on your own.
