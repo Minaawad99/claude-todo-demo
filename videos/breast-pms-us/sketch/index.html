@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><title>Why do your breasts hurt before your period? — Here's the Deal</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800;900&family=Noto+Serif:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  /* English (US, left-to-right) copy of template.html — «Here's the Deal». The «الرسم الهندسي» look, measured from 20 reference videos (videos/_reference/tabizzay/STYLE.md).
+     360×640 canvas (render.js SCALE 3 → 1080×1920). Reference sizes are at 720 wide, so here they are halved.
+     Phases, all driven by TIMING: intro card (hook lines) → bumper (promise line) → panel + captions → summary card → ask box. */
+  :root { --paper: #eee5d0; --ink: #2a2016; --mute: #8f8576; --orange: #bd552f; --blue: #4a6f8a; --olive: #5e653a; --tan: #ddd2b8; }
+  html, body { margin: 0; background: var(--paper); }
+  .canvas { position: relative; width: 360px; height: 640px; background: var(--paper); overflow: hidden; font-family: "Noto Sans", sans-serif; color: var(--ink); }
+  .layer { position: absolute; inset: 0; }
+  /* the main card: one 1px frame 14px in, the panel fills its top, a rule, the caption */
+  #frame { position: absolute; left: 14px; top: 14px; width: 332px; height: 612px; box-sizing: border-box; border: 1.1px solid var(--ink); }
+  .panel { position: absolute; left: 15px; top: 15px; width: 330px; height: 405px; overflow: hidden; }
+  .panel svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #rule { position: absolute; left: 32px; right: 32px; top: 431px; border-top: .6px solid var(--ink); }
+  #wm { position: absolute; left: 0; right: 0; top: 440px; text-align: center; font: 500 8.5px "Noto Sans"; color: #b3a995; }
+  #cap { position: absolute; left: 30px; right: 30px; top: 458px; text-align: center; font: 700 14px/1.75 "Noto Sans", sans-serif; }
+  .k-o { color: var(--orange); } .k-b { color: var(--blue); } .k-g { color: var(--olive); } .k-gr { color: var(--mute); }
+  .k-u { text-decoration: underline; text-decoration-thickness: 1.2px; text-underline-offset: 4px; }
+  /* cards (intro + summary): paper, double frame drawn as SVG so it can draw itself in, crop marks outside the corners */
+  .card { position: absolute; inset: 0; background: var(--paper); display: none; }
+  .card .chrome { position: absolute; inset: 0; width: 360px; height: 640px; }
+  .logo { position: absolute; left: 30px; top: 28px; display: flex; align-items: center; gap: 4px; font: 500 8px "Noto Sans"; color: #6f6556; }
+  .logo svg { width: 11px; height: 11px; }
+  #intro .cat { position: absolute; left: 0; right: 0; top: 100px; text-align: center; font: 600 8px "Noto Sans"; color: var(--orange); }
+  #intro .r { position: absolute; left: 157px; width: 46px; border-top: .6px solid var(--ink); }
+  #intro .hook { position: absolute; left: 26px; right: 26px; top: 124px; min-height: 80px; text-align: center; font: 800 17px/1.6 "Noto Sans"; }
+  #intro .hook span { transition: none; }
+  #introArt { position: absolute; left: 28px; top: 236px; width: 304px; height: 330px; }
+  #bumper { position: absolute; inset: 0; display: none; background: var(--paper); }
+  #bumper svg { position: absolute; left: 90px; top: 98px; width: 180px; height: 200px; }
+  #bumper .name { position: absolute; left: 0; right: 0; top: 310px; text-align: center; font: 700 22px "Noto Sans"; }
+  #bumper .sub { position: absolute; left: 0; right: 0; top: 352px; text-align: center; font: 600 9.5px "Noto Sans"; }
+  /* summary card */
+  #outro .q { position: absolute; left: 28px; right: 28px; top: 50px; font: 800 12.5px/1.55 "Noto Sans"; }
+  #outro .art { position: absolute; left: 28px; right: 28px; top: 98px; height: 140px; background: var(--tan); overflow: hidden; }
+  #outro .art svg { width: 100%; height: 100%; display: block; }
+  #outro .leg { position: absolute; left: 28px; right: 28px; top: 246px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 10px; font: 600 7.5px "Noto Sans"; }
+  #outro .leg b { display: inline-grid; place-items: center; width: 10px; height: 10px; border: .8px solid var(--ink); border-radius: 50%; font: 700 6px "Noto Serif"; margin-right: 4px; vertical-align: -2px; }
+  #outro .stat { position: absolute; left: 28px; right: 28px; top: 290px; display: flex; align-items: center; gap: 9px; }
+  #outro .stat .n { font: 800 34px/1 "Noto Serif", serif; color: var(--orange); direction: ltr; white-space: nowrap; }
+  #outro .stat .t { font: 700 8px/1.55 "Noto Sans"; }
+  #outro .pts { position: absolute; left: 28px; right: 28px; top: 342px; border-top: .6px solid var(--ink); padding-top: 7px; font: 600 7.5px/1.75 "Noto Sans"; }
+  #outro .more { margin-top: 5px; font: 500 6.8px/1.6 "Noto Sans"; color: var(--mute); }
+  #outro .ask { position: absolute; left: 34px; right: 34px; top: 448px; height: 120px; border: 1px solid var(--ink); text-align: center; display: none; }
+  #outro .ask::after { content: ""; position: absolute; inset: 3px; border: .5px solid var(--ink); }
+  #outro .ask .l1 { margin-top: 20px; font: 600 9px "Noto Sans"; }
+  #outro .ask .l2 { margin-top: 6px; font: 700 12px "Noto Sans"; }
+  #outro .ask .l3 { margin-top: 8px; font: 700 13px "Noto Sans"; color: var(--orange); }
+  #outro .ask .blank { display: inline-block; width: 64px; border-bottom: 1.2px solid var(--orange); margin: 0 4px; position: relative; height: 14px; vertical-align: -2px; }
+  #outro .ask .caret { position: absolute; left: 4px; bottom: 2px; width: 1.4px; height: 13px; background: var(--ink); }
+  /* drawings written for the Arabic page use Noto Sans Arabic inline; here they get the Latin Noto Sans */
+  svg text[style*="Noto Sans Arabic"] { font-family: "Noto Sans", sans-serif !important; }
+</style></head>
+<body>
+<div class="canvas">
+  <div class="layer" id="main">
+    <div class="panel"><svg id="panelA" viewBox="0 0 640 786" preserveAspectRatio="xMidYMid slice"></svg><svg id="panelB" viewBox="0 0 640 786" preserveAspectRatio="xMidYMid slice"></svg></div>
+    <div id="frame"></div><div id="rule"></div><div id="wm"></div><div id="cap"></div>
+  </div>
+  <div class="card" id="intro"><svg class="chrome" id="introChrome"></svg>
+    <div class="logo"><span>Here's the Deal</span><svg viewBox="0 0 200 200"><use href="#mark"/></svg></div>
+    <div class="cat">Women's health</div><div class="r" style="top:118px"></div><div class="hook" id="hook"></div><div class="r" id="hookRule" style="top:214px"></div>
+    <svg id="introArt" viewBox="0 0 608 660"></svg></div>
+  <div id="bumper"><svg id="bumperArt" viewBox="0 0 180 200"></svg><div class="name">Here's the Deal</div><div class="sub">Let me break it down in <span class="k-o">a minute.</span></div></div>
+  <div class="card" id="outro"><svg class="chrome" id="outroChrome"></svg>
+    <div class="logo"><span>Here's the Deal</span><svg viewBox="0 0 200 200"><use href="#mark"/></svg></div>
+    <div class="q">Why do your breasts hurt before your period?</div><div class="art"><svg id="outroArt" viewBox="0 0 600 280"></svg></div><div class="leg"><span><b>1</b>Ovulation</span><span><b>2</b>Progesterone</span><span><b>3</b>Glands soak up water</span><span><b>4</b>Nerves get stretched</span></div><div class="stat"><div class="n">7 in 10</div><div class="t">women feel it<br>before their period</div></div><div class="pts">1. After ovulation, progesterone makes the milk glands grow and pull in water.<br>2. Skin and ligaments hold the breast in, so the nerves get stretched and it hurts.<br>3. When your period starts, the water drains and the pain goes. A lump that stays after your period? Get it checked.<div class="more">Bonus: sore breasts can be one of the first signs of pregnancy.</div></div>
+    <div class="ask" id="ask"><div class="l1">Tell us…</div><div class="l2">what should we explain</div><div class="l3">next:<span class="blank"><span class="caret" id="caret"></span></span>?</div></div>
+  </div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="mark"><rect x="84" y="4" width="32" height="10" fill="#2a2016"/><rect x="94" y="14" width="12" height="14" fill="#2a2016"/><path d="M30 40 H182 V150 H96 L60 186 V150 H30 Z" transform="translate(8 8)" fill="#2a2016"/><path d="M30 40 H182 V150 H96 L60 186 V150 H30 Z" fill="#f4ecdb" stroke="#2a2016" stroke-width="9" stroke-linejoin="round"/><text x="106" y="140" text-anchor="middle" style="font:800 120px Noto Sans;fill:#bd552f">?</text></g>
+  <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2a2016" stroke-width="1" opacity=".15"/></pattern>
+  <pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0 H0 V48" stroke="#e1d5ba" stroke-width="1.3" fill="none"/></pattern>
+  <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="paperN"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .4  0 0 0 0 .35  0 0 0 0 .3  0 0 0 .05 0"/></filter>
+</defs></svg>
+<script src="../timing.js"></script>
+<script>window.DATA = {"caps": [[{"f": 0.0, "h": "Do your breasts"}, {"f": 0.2712, "h": "<span class=\"k-o\">hurt</span> every month,"}, {"f": 0.5763, "h": "right before your period?"}], [{"f": 0.0, "h": "And your bra suddenly"}, {"f": 0.5789, "h": "feels too <span class=\"k-o\">tight?</span>"}], [{"f": 0.0, "h": "It&#x27;s not your <span class=\"k-u\">bra.</span>"}, {"f": 0.7308, "h": "At all."}], [{"f": 0.0, "h": "So what&#x27;s going on?"}, {"f": 0.3774, "h": "Let me break it"}, {"f": 0.6792, "h": "down in a minute."}], [{"f": 0.0, "h": "So what&#x27;s actually"}, {"f": 0.5429, "h": "inside a breast?"}], [{"f": 0.0, "h": "Tiny <span class=\"k-o\">milk</span> glands,"}, {"f": 0.1463, "h": "shaped like bunches of <span class=\"k-o\">grapes,</span>"}, {"f": 0.3984, "h": "thin <span class=\"k-u\">ducts</span>"}, {"f": 0.4878, "h": "running to the nipple,"}, {"f": 0.6748, "h": "and around them,"}, {"f": 0.813, "h": "<span class=\"k-g\">fat</span>"}, {"f": 0.8455, "h": "and lots of <span class=\"k-g\">nerves.</span>"}], [{"f": 0.0, "h": "And those glands listen"}, {"f": 0.5854, "h": "to your <span class=\"k-b\">hormones.</span>"}], [{"f": 0.0, "h": "So what happens every month?"}], [{"f": 0.0, "h": "In the first half"}, {"f": 0.3103, "h": "of your cycle,"}, {"f": 0.569, "h": "<span class=\"k-b\">estrogen</span> grows the <span class=\"k-u\">ducts.</span>"}], [{"f": 0.0, "h": "After you <span class=\"k-u\">ovulate,</span>"}, {"f": 0.322, "h": "a second hormone kicks in: <span class=\"k-o\">progesterone.</span>"}], [{"f": 0.0, "h": "It tells your breasts:"}, {"f": 0.4107, "h": "get ready,"}, {"f": 0.6071, "h": "there might be a <span class=\"k-o\">baby.</span>"}], [{"f": 0.0, "h": "So the glands <span class=\"k-o\">grow,</span>"}, {"f": 0.2857, "h": "blood flow goes up,"}, {"f": 0.5714, "h": "and the tissue pulls in <span class=\"k-b\">water.</span>"}], [{"f": 0.0, "h": "Like a <span class=\"k-o\">sponge</span> in water."}, {"f": 0.4706, "h": "It puffs up"}, {"f": 0.7059, "h": "and gets <span class=\"k-b\">heavy.</span>"}], [{"f": 0.0, "h": "So why does it hurt?"}], [{"f": 0.0, "h": "Want to learn how"}, {"f": 0.2687, "h": "to make videos like this?"}, {"f": 0.6567, "h": "Tap the <span class=\"k-o\">link</span> in my <span class=\"k-o\">bio.</span>"}], [{"f": 0.0, "h": "Your breasts are held in"}, {"f": 0.3731, "h": "by skin and <span class=\"k-g\">ligaments</span>"}, {"f": 0.7015, "h": "that barely stretch."}], [{"f": 0.0, "h": "So when everything swells,"}, {"f": 0.36, "h": "the <span class=\"k-o\">nerves</span> get pulled,"}, {"f": 0.6667, "h": "and you feel every <span class=\"k-u\">touch.</span>"}], [{"f": 0.0, "h": "That&#x27;s why your <span class=\"k-o\">bra</span> feels tight,"}, {"f": 0.3587, "h": "sleeping on your <span class=\"k-b\">stomach</span> hurts,"}, {"f": 0.7065, "h": "and even a <span class=\"k-o\">hug</span> is too much."}], [{"f": 0.0, "h": "It happens to"}, {"f": 0.3684, "h": "about <span class=\"k-o\">7</span> out"}, {"f": 0.6842, "h": "of <span class=\"k-o\">10</span> women."}], [{"f": 0.0, "h": "So when does it stop?"}], [{"f": 0.0, "h": "No pregnancy?"}, {"f": 0.2456, "h": "<span class=\"k-o\">Progesterone</span> <span class=\"k-u\">drops,</span>"}, {"f": 0.5965, "h": "and your period starts."}], [{"f": 0.0, "h": "The <span class=\"k-b\">water</span> drains,"}, {"f": 0.2308, "h": "the glands <span class=\"k-g\">shrink</span> back,"}, {"f": 0.5385, "h": "and the pain&#x27;s gone till next month."}], [{"f": 0.0, "h": "A lot of women think"}, {"f": 0.3443, "h": "this pain"}, {"f": 0.5082, "h": "means something&#x27;s <span class=\"k-u\">wrong.</span>"}, {"f": 0.918, "h": "<span class=\"k-o\">Nope.</span>"}], [{"f": 0.0, "h": "Pain that comes and"}, {"f": 0.3922, "h": "goes with your cycle"}, {"f": 0.8039, "h": "is <span class=\"k-g\">normal.</span>"}], [{"f": 0.0, "h": "But a <span class=\"k-o\">lump</span>"}, {"f": 0.1719, "h": "that&#x27;s still there after your period?"}, {"f": 0.7656, "h": "Get it <span class=\"k-o\">checked.</span>"}], [{"f": 0.0, "h": "So basically:"}, {"f": 0.1795, "h": "<span class=\"k-u\">ovulation,</span> <span class=\"k-o\">progesterone,</span>"}, {"f": 0.5, "h": "glands full of <span class=\"k-b\">water,</span>"}, {"f": 0.7821, "h": "stretched <span class=\"k-o\">nerves.</span>"}], [{"f": 0.0, "h": "And the wildest part?"}, {"f": 0.1692, "h": "Sore breasts can be"}, {"f": 0.3231, "h": "one of the first signs of <span class=\"k-o\">pregnancy,</span>"}, {"f": 0.6077, "h": "because progesterone stays high,"}, {"f": 0.8615, "h": "so they stay <span class=\"k-b\">full.</span>"}], [{"f": 0.0, "h": "And that&#x27;s why"}, {"f": 0.2885, "h": "your breasts hurt"}, {"f": 0.6346, "h": "before your period."}], [{"f": 0.0, "h": "Tell us,"}, {"f": 0.2432, "h": "what should we explain next?"}]], "hook": [[{"w": "Do", "c": "", "f": 0.0}, {"w": "your", "c": "", "f": 0.0508}, {"w": "breasts", "c": "", "f": 0.1356}, {"w": "hurt", "c": "k-o", "f": 0.2712}, {"w": "every", "c": "", "f": 0.3559}, {"w": "month,", "c": "", "f": 0.4576}, {"w": "right", "c": "", "f": 0.5763}, {"w": "before", "c": "", "f": 0.678}, {"w": "your", "c": "", "f": 0.7966}, {"w": "period?", "c": "", "f": 0.8814}], [{"w": "And", "c": "", "f": 0.0}, {"w": "your", "c": "", "f": 0.1053}, {"w": "bra", "c": "", "f": 0.2368}, {"w": "suddenly", "c": "", "f": 0.3421}, {"w": "feels", "c": "", "f": 0.5789}, {"w": "too", "c": "", "f": 0.7368}, {"w": "tight?", "c": "k-o", "f": 0.8421}], [{"w": "It&#x27;s", "c": "", "f": 0.0}, {"w": "not", "c": "", "f": 0.1923}, {"w": "your", "c": "", "f": 0.3462}, {"w": "bra.", "c": "k-u", "f": 0.5385}, {"w": "At", "c": "", "f": 0.7308}, {"w": "all.", "c": "", "f": 0.8462}]], "introLines": 3, "promise": 3, "summary": 27, "cta": 28, "watermark": ""};</script>
+<script src="../../_templates/people/person.js"></script><script src="draw.js"></script>
+<script src="scenes.js"></script>
+<script src="../../_templates/sketch/engine.js"></script>
+</body></html>

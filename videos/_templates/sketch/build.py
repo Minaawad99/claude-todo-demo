@@ -38,7 +38,7 @@ def words_html(ws, keys):
         out.append('<span class="%s">%s</span>' % (c, html.escape(w)) if c else html.escape(w))
     return " ".join(out)
 
-BREAK = ("،", ",", "…", ".", "؟", "!", ":", "؛")
+BREAK = ("،", ",", "…", ".", "؟", "?", "!", ":", "؛")
 def chunks_of(i):
     text = CAPTEXT.get(i, lines[i])
     if i in SPLIT: parts = [p.strip().split() for p in SPLIT[i].split("|") if p.strip()]
@@ -81,7 +81,7 @@ chunks = [[c["f"] for c in cs] for cs in caps]
 open(os.path.join(HERE, "scenes.js"), "w", encoding="utf-8").write(
     "window.CHUNKS = " + json.dumps(chunks) + ";\n" + open(os.path.join(TPL, "_helpers.js"), encoding="utf-8").read() + "\n" +
     open(os.path.join(HERE, "shots.js"), encoding="utf-8").read())
-page = open(os.path.join(TPL, "template.html"), encoding="utf-8").read()
+page = open(os.path.join(TPL, CFG.get("template", "template.html")), encoding="utf-8").read()   # "template-en.html" for a US / English episode
 for k, v in [("/*TITLE*/", CFG.get("title", "")), ("/*CATEGORY*/", CFG.get("category", "")), ("/*OUTRO*/", CFG.get("outro", "")),
              ("/*WATERMARK*/", html.escape(CFG.get("watermark", ""))),
              ("/*LIBS*/", "".join('<script src="%s"></script>' % src for src in ["../../_templates/people/person.js"] + [l for l in CFG.get("libs", ["../../lib/geo.min.js"]) if "people/person.js" not in l])), ("/*DATA*/", "window.DATA = " + json.dumps(data, ensure_ascii=False) + ";")]:
