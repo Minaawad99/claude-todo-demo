@@ -444,8 +444,8 @@ function friends(t, lit, reach) {
   var h0 = PERSON.front({ x: X, y: Y, s: S, outfit: "womanCasual" }).joints.head;
   var a = PERSON.front({ x: X, y: Y, s: S, outfit: "womanCasual", breath: br, head: { turn: -.25, tilt: -6 }, face: { mouth: "smile", look: [-.7, .1], eyes: blink(t) }, arms: [{ to: [h0[0] - 10 * S, h0[1] - 34 * S], bend: -1, hand: "relaxed" }, {}] });
   var sh = a.joints.sh[0], el = a.joints.el[0], rc = [sh[0] + (el[0] - sh[0]) * .6, sh[1] + (el[1] - sh[1]) * .6], ang = Math.atan2(el[1] - sh[1], el[0] - sh[0]) * 180 / Math.PI;
-  var press = 4 * (1 - Math.cos(t * 2.8)), tx = rc[0] - 6, ty = rc[1] + 22 + press;
-  var b = PERSON.front({ x: rc[0] - 188 * S, y: rc[1] + 150 * S, s: S, outfit: { base: "woman", colors: { shirt: "#8fa9b8", shirtD: "#6f8a9a", hair: "#5a3a24" } }, breath: .5 + .5 * Math.sin(t * 1.5 + 1),
+  var press = 4 * (1 - Math.cos(t * 2.8)), tx = rc[0] - 6, ty = rc[1] + 4 + press;
+  var b = PERSON.front({ x: rc[0] - 224 * S, y: rc[1] + 150 * S, s: S, outfit: { base: "woman", colors: { shirt: "#8fa9b8", shirtD: "#6f8a9a", hair: "#5a3a24" } }, breath: .5 + .5 * Math.sin(t * 1.5 + 1),
     head: { turn: .5 }, face: { mouth: lit ? "o" : "smile", brows: lit ? "raised" : "neutral", look: [.8, -.2], eyes: blink(t, 1) * (lit ? 1.2 : 1) },
     arms: [{}, reach > 0 ? { to: [lerp(rc[0] - 200, tx, ease(reach)), lerp(rc[1] + 160, ty, ease(reach))], straight: true, hand: "point" } : {}] });
   var g = halo(rc[0], rc[1], 150, 0) + a.svg + IM.rod(rc[0], rc[1] + 6, 22 * S, ang, { glow: lit ? .9 : .25 }) + b.svg;
