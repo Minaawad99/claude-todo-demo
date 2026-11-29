@@ -29,95 +29,84 @@ function tag(x, y, s, col, side, dy) {
 // a word in a box with no leader (a chip at the top of a panel)
 function chip(x, y, s, col, size) { size = size || 22; var w = s.length * size * .55 + 30; return '<rect x="' + f(x - w / 2) + '" y="' + f(y - size * .95) + '" width="' + f(w) + '" height="' + f(size * 1.6) + '" rx="6" fill="' + (col || CREAM) + '" stroke="' + INK + '" stroke-width="2"/>' + txt(x, y + size * .25, s, size, col ? CREAM : ORANGE); }
 
-/* The breast in a side cut (sagittal), facing right. x0,y0: where the chest wall meets the top of the breast; s: scale.
-   o.swell 0..1: the premenstrual state (lobules bigger, water between them, ligaments and nerves taut, skin pushed out)
-   o.labels: the names on leader lines; o.hi: which part is lit ("gland" | "duct" | "fat" | "nerve" | "lig")
-   Returns {svg, nipple:[x,y], lob:[x,y] a lobule to magnify}. */
+/* The breast in a side cut (sagittal), facing right, after the references in ../refs (Lynch, Gray, SPL): the chest wall
+   (ribs, intercostal muscle), pectoralis major, the retromammary fat, then the breast: a straight upper slope from the
+   collarbone, a full rounded lower pole, the nipple low and pointing slightly down; under the skin a layer of fat lobules;
+   inside, the gland: ducts fanning out from the nipple, each branching and ending in lobules (grape bunches); the
+   suspensory ligaments as thin pale bands from the fascia to the skin.
+   x0,y0: the chest wall at the collarbone; s: scale. o.swell 0..1 (premenstrual: lobules bigger, water in between, skin
+   fuller, ligaments taut); o.labels; o.hi: "gland" | "duct" | "nerve" | "lig". Returns {svg, nipple, lob, T}. */
 function breast(x0, y0, s, o) {
-  o = o || {}; var k = o.swell || 0, g = "", t = now();
+  o = o || {}; var k = o.swell || 0, g = "", t = now(), cid = 'bc' + (++BREASTS);
   var T = function (p) { return [x0 + p[0] * s, y0 + p[1] * s]; };
-  var bulge = 1 + .12 * k, cid = 'bc' + (++BREASTS);
-  // the outline of the mound: from the collarbone line down, out to the nipple, back under to the fold
-  var prof = function (u) {             // u 0..1 top→bottom along the wall; returns the skin x at that height
-    var yy = u * 470, c = 250; var d = Math.max(0, 1 - Math.pow((yy - 290) / 220, 2)); return [ (40 + 255 * Math.pow(d, .62)) * (1 + (bulge - 1) * d), yy ];
-  };
-  var skin = []; for (var i = 0; i <= 24; i++) skin.push(prof(i / 24));
-  // chest wall: ribs (cross-sections), intercostal muscle between, pectoralis major in front
-  var wall = shape([[-90, -60], [10, -60], [22, 120], [24, 300], [16, 470], [10, 560], [-90, 560]].map(T), MUSCL, 2.4);
-  g += '<g>' + shape([[-90, -60], [-14, -60], [-6, 120], [-4, 300], [-10, 470], [-16, 560], [-90, 560]].map(T), "#e8d6bd", 2.2);
-  for (var r = 0; r < 5; r++) { var ry = 20 + r * 112; g += '<ellipse cx="' + f(T([-44, ry])[0]) + '" cy="' + f(T([-44, ry])[1]) + '" rx="' + f(26 * s) + '" ry="' + f(36 * s) + '" fill="' + RIB + '" stroke="' + INK + '" stroke-width="2"/>' + '<ellipse cx="' + f(T([-44, ry])[0]) + '" cy="' + f(T([-44, ry])[1]) + '" rx="' + f(14 * s) + '" ry="' + f(22 * s) + '" fill="' + RIBD + '"/>'; }
-  g += '</g>';
-  // pectoralis major: a band of muscle over the ribs, with fibre lines
-  var pec = [[-6, -60], [26, -60], [42, 100], [46, 260], [38, 400], [22, 470], [-4, 470]];
-  g += shape(pec.map(T), MUSC, 2.4);
-  for (var m = 0; m < 9; m++) { var yy = -40 + m * 56; g += line([T([2, yy]), T([34, yy + 18])], MUSCL, 2); }
-  // the skin and subcutaneous fat: the whole mound filled with fat first
-  var mound = [[24, -40]].concat(skin.map(function (p) { return [p[0] + 0, p[1]]; })).concat([[30, 500], [24, 470]]);
-  // nipple and areola at the most forward point
-  var tip = prof(290 / 470); var N = [tip[0] + 22 * bulge, 290];
-  var outer = mound.slice(); outer.splice(Math.round(24 * 290 / 470) + 1, 0, [tip[0] + 6, 262], [N[0], 278], [N[0] + 2, 296], [tip[0] + 6, 316]);
-  g += shape(outer.map(T), FAT, 2.6);
-  // fat lobules: soft yellow cells
-  for (var j = 0; j < 46; j++) { var u = rnd(j * 2.3), v = rnd(j * 5.1 + 1); var yy2 = 30 + u * 430, px = prof(yy2 / 470)[0]; var xx = 60 + v * (px - 80); if (xx > px - 16) continue; g += circ(T([xx, yy2])[0], T([xx, yy2])[1], (9 + rnd(j) * 9) * s, "none", 1.2, ' stroke="' + FATL + '"'); }
-  // the retromammary fat line and the pectoral fascia
-  g += line([[50, -30], [58, 120], [60, 300], [54, 470]].map(T), FATL, 3);
-  // Cooper's ligaments: thin pale bands from the fascia out to the skin, taut when swollen
-  var ligs = [.12, .3, .5, .7, .86];
-  ligs.forEach(function (u, i) {
-    var a = [56, 40 + u * 400], sk = prof((40 + u * 400 + (u - .5) * 70) / 470), b = [sk[0] - 6, 40 + u * 400 + (u - .5) * 70];
-    var bend = (1 - k) * 18 * (i % 2 ? 1 : -1);
-    var mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + bend];
-    g += line([a, mid, b].map(T), INK, 5.2 * s) + line([a, mid, b].map(T), o.hi === "lig" ? mix(LIG, ORANGE, .55) : LIG, 3 * s);
+  var fx = 1 + .1 * k;                                   // the swelling pushes the skin forward
+  var W = function (x) { return 40 + (x - 40) * fx; };
+  // the skin profile, top to bottom (local units: x forward from the wall, y down from the collarbone)
+  var sk = [[34, -20], [W(60), 60], [W(110), 150], [W(170), 240], [W(222), 300], [W(258), 340], [W(266), 352], [W(262), 368],
+            [W(246), 400], [W(214), 438], [W(168), 466], [W(112), 480], [62, 478], [44, 470], [40, 480], [40, 560]];
+  var N = [W(268), 352];
+  // chest wall: the ribs in cross-section behind the muscle
+  g += shape([[-90, -60], [-6, -60], [-2, 120], [0, 300], [-2, 470], [-6, 560], [-90, 560]].map(T), "#ecdcc4", 2.2);
+  for (var r = 0; r < 6; r++) { var ry = -10 + r * 100, c = T([-40, ry]); g += '<ellipse cx="' + f(c[0]) + '" cy="' + f(c[1]) + '" rx="' + f(22 * s) + '" ry="' + f(34 * s) + '" fill="' + RIB + '" stroke="' + INK + '" stroke-width="2" transform="rotate(-8 ' + f(c[0]) + ' ' + f(c[1]) + ')"/>' + '<ellipse cx="' + f(c[0]) + '" cy="' + f(c[1]) + '" rx="' + f(12 * s) + '" ry="' + f(22 * s) + '" fill="' + RIBD + '" transform="rotate(-8 ' + f(c[0]) + ' ' + f(c[1]) + ')"/>'; }
+  // pectoralis major: a thick muscle band over the ribs, fibres slanting
+  g += shape([[-4, -60], [30, -60], [38, 120], [40, 300], [36, 440], [30, 560], [-2, 560]].map(T), MUSC, 2.4);
+  for (var m = 0; m < 11; m++) { var yy = -50 + m * 56; g += line([T([4, yy]), T([30, yy + 16])], MUSCL, 2); }
+  // the breast: the whole mound in fat first
+  var mound = [[34, -20]].concat(sk.slice(1, 13)).concat([[40, 470], [40, 300], [40, 100]]);
+  g += shape(mound.map(T), FAT, 2.6);
+  g += '<clipPath id="' + cid + '"><path d="' + P(mound.map(T)) + ' Z"/></clipPath><g clip-path="url(#' + cid + ')">';
+  // fat lobules: soft cells everywhere (the subcutaneous layer and the fat between the lobes)
+  for (var j = 0; j < 90; j++) { var u = rnd(j * 2.3), v = rnd(j * 5.1 + 1), yy2 = -10 + u * 480, xx = 44 + v * 230; g += circ(T([xx, yy2])[0], T([xx, yy2])[1], (8 + rnd(j) * 7) * s, "none", 1.4, ' stroke="' + FATL + '"'); }
+  // the gland: a cone of paler glandular tissue from the nipple back toward the wall (fat all round it)
+  var cone = [[N[0] - 18, N[1] - 10], [180, 150], [110, 70], [66, 70], [56, 200], [58, 380], [90, 440], [170, 420], [N[0] - 18, N[1] + 12]];
+  g += shape(cone.map(T), mix(FAT, GLAND, .28 + .2 * k), 0, ' opacity=".9"');
+  // suspensory (Cooper's) ligaments: thin pale bands from the deep fascia, through the gland, out to the skin
+  [[60, 40, 120, 0], [60, 140, 190, 120], [70, 250, 236, 260], [80, 420, 214, 470], [70, 330, 250, 400]].forEach(function (L, i) {
+    var a = [L[0], L[1]], b = [W(L[2]), L[3]], mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + (1 - k) * 14 * (i % 2 ? 1 : -1)];
+    g += line([a, mid, b].map(T), INK, 4.8 * s) + line([a, mid, b].map(T), o.hi === "lig" ? mix(LIG, ORANGE, .55) : LIG, 2.8 * s);
   });
-  // the gland: 5 lobes, each a duct from the nipple back to grape clusters (kept inside the skin)
-  g += '<clipPath id="' + cid + '"><path d="' + P(outer.map(T)) + ' Z"/></clipPath><g clip-path="url(#' + cid + ')">';
-  var lobes = [[-.62, 130], [-.32, 200], [0, 290], [.3, 380], [.6, 440]];
+  // ducts: ~8 lactiferous ducts fan from the nipple, widen into a sinus behind it, branch, and end in lobules
   var hiG = o.hi === "gland", hiD = o.hi === "duct";
-  lobes.forEach(function (L, li) {
-    var ex = 150 - Math.abs(L[0]) * 40, ey = L[1];                       // where the lobe's tree sits (deep end)
-    var sin = [N[0] - 40, 290 + L[0] * 18];                               // lactiferous sinus behind the nipple
-    var trunk = [[N[0] - 8, 290 + L[0] * 6], sin, [lerp(sin[0], ex, .5), lerp(sin[1], ey, .55)], [ex + 20, ey]];
-    g += line(trunk.map(T), INK, 7 * s) + line(trunk.map(T), hiD ? ORANGE : DUCT, 4.2 * s);
-    g += '<ellipse cx="' + f(T(sin)[0]) + '" cy="' + f(T(sin)[1]) + '" rx="' + f(9 * s) + '" ry="' + f(5 * s) + '" fill="' + (hiD ? ORANGE : DUCT) + '" stroke="' + INK + '" stroke-width="1.4"/>';
-    // three branches, each ending in a lobule (a bunch of acini)
-    // lobules sit all along the lobe, from deep near the wall to halfway to the nipple (as in the sagittal section)
-    [[-1, -34], [1, -30], [-.8, 50], [.9, 70], [-.6, 125]].forEach(function (bq, bi) {
-      var end = [ex + bq[1], ey + bq[0] * 34 * (1 - Math.max(0, bq[1]) / 260) + (ey - 290) * Math.max(0, bq[1]) / 400];
-      g += line([[ex + 20, ey], [lerp(ex + 20, end[0], .5), lerp(ey, end[1], .5) + 4], end].map(T), INK, 5 * s) + line([[ex + 20, ey], [lerp(ex + 20, end[0], .5), lerp(ey, end[1], .5) + 4], end].map(T), hiD ? ORANGE : DUCT, 2.8 * s);
-      var n = 6, R = (6.5 + 4.5 * k) * s, sp = 9.5 + 4.5 * k;
+  var ends = [[150, 90], [100, 130], [80, 210], [72, 290], [82, 370], [118, 420], [176, 410], [200, 170]];
+  ends.forEach(function (E, li) {
+    var sin = [N[0] - 34, N[1] + (E[1] - N[1]) * .08];
+    var mid = [lerp(sin[0], E[0], .5), lerp(sin[1], E[1], .5)];
+    var tr = [[N[0] - 4, N[1] + (E[1] - N[1]) * .02], sin, mid, E];
+    g += line(tr.map(T), INK, 6.4 * s) + line(tr.map(T), hiD ? ORANGE : DUCT, 3.8 * s);
+    g += '<ellipse cx="' + f(T(sin)[0]) + '" cy="' + f(T(sin)[1]) + '" rx="' + f(8 * s) + '" ry="' + f(4.5 * s) + '" fill="' + (hiD ? ORANGE : DUCT) + '" stroke="' + INK + '" stroke-width="1.3"/>';
+    // side branches off the middle of the duct and the end: each ends in a lobule (a bunch of acini)
+    var buds = [E, [mid[0] + (rnd(li) - .5) * 30 - 10, mid[1] + (li % 2 ? 26 : -26)], [lerp(mid[0], E[0], .55) - 6, lerp(mid[1], E[1], .55) + (li % 2 ? -24 : 24)]];
+    buds.forEach(function (B, bi) {
+      if (bi) { var from = bi === 1 ? mid : [lerp(mid[0], E[0], .45), lerp(mid[1], E[1], .45)]; g += line([from, B].map(T), INK, 4.4 * s) + line([from, B].map(T), hiD ? ORANGE : DUCT, 2.4 * s); }
+      var n = 7, R = (5.8 + 4.2 * k) * s, sp = 8.5 + 4.2 * k;
       for (var a = 0; a < n; a++) {
-        var an = a / n * Math.PI * 2 + li, pr = a === 0 ? 0 : sp;
-        var cx = end[0] - 10 + Math.cos(an) * pr * .8, cy = end[1] + Math.sin(an) * pr;
-        var breathe = k > 0 ? 1 + .04 * Math.sin(t * 2.2 + li + a) * k : 1;
-        g += circ(T([cx, cy])[0], T([cx, cy])[1], R * breathe, hiG ? mix(GLAND, ORANGE, .45) : GLAND, 1.5);
-        g += '<circle cx="' + f(T([cx, cy])[0] - R * .3) + '" cy="' + f(T([cx, cy])[1] - R * .3) + '" r="' + f(R * .28) + '" fill="#f5c3bb"/>';
+        var an = a / n * Math.PI * 2 + li + bi, pr = a === 0 ? 0 : sp, cx = B[0] + Math.cos(an) * pr * .9, cy = B[1] + Math.sin(an) * pr;
+        var breathe = k > 0 ? 1 + .04 * Math.sin(t * 2.2 + li + a) * k : 1, c2 = T([cx, cy]);
+        g += circ(c2[0], c2[1], R * breathe, hiG ? mix(GLAND, ORANGE, .45) : GLAND, 1.4) + '<circle cx="' + f(c2[0] - R * .3) + '" cy="' + f(c2[1] - R * .3) + '" r="' + f(R * .28) + '" fill="#f5c3bb"/>';
       }
     });
   });
+  // water between the lobules when swollen: small blue drops drifting slowly
+  if (k > 0) for (var w = 0; w < Math.round(40 * k); w++) {
+    var p0 = [70 + rnd(w * 3.3 + 2) * 170, 80 + rnd(w * 7.7) * 340], bob = 2 * Math.sin(t * 1.6 + w), q = T([p0[0], p0[1] + bob]);
+    g += '<path d="M' + f(q[0]) + ' ' + f(q[1] - 7 * s) + ' q' + f(5 * s) + ' ' + f(7 * s) + ' 0 ' + f(11 * s) + ' q' + f(-5 * s) + ' ' + f(-4 * s) + ' 0 ' + f(-11 * s) + 'z" fill="' + WATER + '" stroke="' + WATERD + '" stroke-width="1"/>';
+  }
+  // nerves: the 4th intercostal nerve's branches from between the ribs out to the nipple
+  var nv = [[-20, 330], [40, 336], [130, 344], [210, 350], [N[0] - 12, N[1]]], nv2 = [[40, 336], [120, 300], [190, 250]], nv3 = [[40, 336], [110, 390], [190, 430]];
+  var hn = o.hi === "nerve" || o.labels; [nv, nv2, nv3].forEach(function (q) { g += line(q.map(T), INK, (hn ? 4.6 : 3) * s, hn ? '' : ' opacity=".5"') + line(q.map(T), o.hi === "nerve" ? mix(NERVE, ORANGE, .4 + .3 * Math.sin(t * 6)) : NERVE, (hn ? 2.6 : 1.6) * s); });
+  if (o.hi === "nerve" && k > 0) [[190, 250], [210, 350], [190, 430]].forEach(function (p, i) { var c = T(p), a = .6 + .4 * Math.sin(t * 5 + i * 2); for (var z = 0; z < 6; z++) { var an = z * 1.05 + i; g += line([[c[0] + Math.cos(an) * 10 * s, c[1] + Math.sin(an) * 10 * s], [c[0] + Math.cos(an) * 28 * s * a, c[1] + Math.sin(an) * 28 * s * a]], ORANGE, 4); } });
   g += '</g>';
-  // water between the lobules when swollen: small blue drops, drifting in slowly
-  if (k > 0) for (var w = 0; w < Math.round(34 * k); w++) {
-    var yy3 = 80 + rnd(w * 7.7) * 380, px3 = prof(yy3 / 470)[0], xx3 = 70 + rnd(w * 3.3 + 2) * (px3 - 100);
-    var bob = 2 * Math.sin(t * 1.6 + w);
-    g += '<path d="M' + f(T([xx3, yy3 + bob])[0]) + ' ' + f(T([xx3, yy3 + bob])[1] - 7 * s) + ' q' + f(5 * s) + ' ' + f(7 * s) + ' 0 ' + f(11 * s) + ' q' + f(-5 * s) + ' ' + f(-4 * s) + ' 0 ' + f(-11 * s) + 'z" fill="' + WATER + '" stroke="' + WATERD + '" stroke-width="1"/>';
-  }
-  // the nerves: branches of the 4th intercostal nerve, from the chest wall to the nipple
-  var nv = [[-30, 300], [30, 312], [120, 318], [220, 302], [N[0] - 14, 292]];
-  var nv2 = [[30, 312], [110, 360], [200, 390]], nv3 = [[60, 230], [150, 240], [230, 270]];
-  [nv, nv2, nv3].forEach(function (q) { g += line(q.map(T), INK, 5 * s) + line(q.map(T), o.hi === "nerve" ? mix(NERVE, ORANGE, .4 + .3 * Math.sin(t * 6)) : NERVE, 2.8 * s); });
-  if (o.hi === "nerve" && k > 0) [[205, 300], [195, 390], [228, 270]].forEach(function (p, i) { var c = T(p), a = .6 + .4 * Math.sin(t * 5 + i * 2); for (var z = 0; z < 5; z++) { var an = z * 1.26 + i; g += line([[c[0] + Math.cos(an) * 10 * s, c[1] + Math.sin(an) * 10 * s], [c[0] + Math.cos(an) * 28 * s * a, c[1] + Math.sin(an) * 28 * s * a]], ORANGE, 4); } });
-  // areola and nipple on top
-  g += shape([[tip[0] + 2, 258], [N[0] - 4, 270], [N[0] + 4, 290], [N[0] - 4, 310], [tip[0] + 2, 322]].map(T), AREOLA, 2.4);
-  // the skin line over everything (a thin darker edge inside the outline)
-  g += '<path d="' + P(outer.map(T)) + '" fill="none" stroke="' + SKIND + '" stroke-width="' + f(7 * s) + '" stroke-opacity=".55" transform="translate(' + f(-3.5 * s) + ' 0)"/>' + '<path d="' + P(outer.map(T)) + ' Z" fill="none" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>';
-  if (k > 0 && o.press) { /* skin stretch marks: little arrows pushing out */ [[.42, 1], [.7, 1]].forEach(function (q) { var p = prof(q[0]); var a0 = T([p[0] + 14, p[1]]), a1 = T([p[0] + 40, p[1]]); g += line([a0, a1], ORANGE, 3) + line([[a1[0] - 8, a1[1] - 7], a1, [a1[0] - 8, a1[1] + 7]], ORANGE, 3); }); }
+  // skin: a darker band just inside the outline, then the outline, the areola and the nipple
+  g += '<path d="' + P(sk.slice(0, 13).map(T)) + '" fill="none" stroke="' + SKIN + '" stroke-width="' + f(9 * s) + '" transform="translate(' + f(-3 * s) + ' 0)"/>';
+  g += '<path d="' + P(sk.map(T)) + '" fill="none" stroke="' + INK + '" stroke-width="2.8" stroke-linejoin="round"/>';
+  g += shape([[W(254), 334], [W(268), 342], [W(276), 352], [W(268), 364], [W(254), 370]].map(T), AREOLA, 2.2);
+  if (k > 0 && o.press) [[W(200), 280], [W(220), 440]].forEach(function (p, i) { var a0 = T([p[0] + 12, p[1] + (i ? 10 : -6)]), a1 = T([p[0] + 40, p[1] + (i ? 24 : -16)]); g += line([a0, a1], ORANGE, 3) + '<circle cx="' + f(a1[0]) + '" cy="' + f(a1[1]) + '" r="4" fill="' + ORANGE + '"/>'; });
   if (o.labels) {
-    var L1 = lobes[1], E1 = [150 - Math.abs(L1[0]) * 40 - 44, L1[1] - 40];
-    g += tag(T(E1)[0], T(E1)[1], "غدد اللبن", ORANGE, 1, -60) + tag(T([N[0] - 70, 296])[0], T([N[0] - 70, 296])[1], "مواسير", "#b8463a", 1, 70) +
-      tag(T([200, 470])[0], T([200, 470])[1], "دهون", OLIVE, 1, 40) + tag(T([228, 270])[0], T([228, 270])[1], "أعصاب", "#b08a1e", 1, -58) +
-      tag(T([30, 0])[0], T([30, 0])[1], "عضلة الصدر", MUSC, 1, -30);
+    g += tag(T([150, 90])[0], T([150, 90])[1] - 6, "غدد اللبن", ORANGE, 1, -50) + tag(T([N[0] - 50, N[1] + 4])[0], T([N[0] - 50, N[1] + 4])[1], "مواسير", "#b8463a", 1, 74) +
+      tag(T([200, 470])[0], T([200, 460])[1], "دهون", OLIVE, 1, 40) + tag(T([190, 250])[0], T([190, 250])[1], "أعصاب", "#b08a1e", 1, -40) +
+      tag(T([30, 20])[0], T([30, 20])[1], "عضلة الصدر", MUSC, 1, -40) + tag(T([-40, 190])[0], T([-40, 190])[1], "ضلع", "#8a7a5c", 1, 0);
   }
-  var lb = lobes[2]; return { svg: g, nipple: T(N), lob: T([150 - 34 - 10, lb[1] - 40]), T: T };
+  return { svg: g, nipple: T(N), lob: T([80, 210]), T: T };
 }
 
 // one lobule, magnified: the acini (milk sacs) around a duct; o.swell: bigger, water seeping in between

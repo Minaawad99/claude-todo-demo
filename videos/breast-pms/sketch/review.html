@@ -25,28 +25,28 @@ panel(0, "والبرا اللي كانت مريحة، فجأة بقت *ضيقة*
   woman({ x: 230, y: 430, s: 1.25, face: { mouth: "frown", brows: "worried", eyes: .8 }, arms: [{ elbow: [-10, 62], to: [230 - 22 * 1.25, 430 - 80 * 1.25], hand: "flat", rot: -62 }, { elbow: [10, 62], to: [230 + 22 * 1.25, 430 - 80 * 1.25], hand: "flat", rot: 242 }] }) +
   '<g transform="translate(470 170)">' + Z.bra(0, 0, .8, true) + '</g>' + Z.chip(470, 270, "ضيقة", Z.ORANGE, 24) + '<text x="560" y="110" style="font:800 64px \'Noto Sans Arabic\';fill:#bd552f">?</text>');
 // 2 inside the breast: the real side cut, every part named
-var b2 = Z.breast(170, 80, .98, { labels: true });
+var b2 = Z.breast(110, 40, 1.12, { labels: true });
 panel(1, "غدد صغيرة بتعمل *اللبن*، زي عناقيد العنب", b2.svg);
 // 3 the lobule = a bunch of grapes (magnifier)
-var b3 = Z.breast(120, 90, .9, { hi: "gland" });
+var b3 = Z.breast(70, 40, 1.1, { hi: "gland" });
 panel(2, "زي *عناقيد العنب*", b3.svg + Z.inset("i3", 470, 170, 135, b3.lob, Z.lobule(470, 170, 125, {})) + Z.tag(470, 330, "فصّ = عنقود", Z.ORANGE, -1, 30));
 // 4 the cycle: estrogen first half, progesterone after ovulation
 panel(3, "وبعد التبويض، هرمون اسمه *البروجسترون*",
   Z.cycle(40, 150, 560, 330, {}) + Z.chip(150, 120, "إستروجين", Z.BLUE, 22) + Z.chip(470, 120, "بروجسترون", Z.ORANGE, 22) +
   Z.txt(64 + 13.5 * 20, 530, "تبويض", 22, "#b08a1e") + Z.txt(90, 530, "الدورة", 22, "#c9605a") + Z.txt(560, 530, "يوم 28", 20, "#9a8c74", 700));
 // 5 the swelling: the same cut, before and after side by side
-var bA = Z.breast(60, 150, .62, {}), bB = Z.breast(370, 150, .62, { swell: 1, hi: "gland" });
+var bA = Z.breast(50, 110, .8, {}), bB = Z.breast(340, 110, .8, { swell: 1, hi: "gland" });
 panel(4, "فالغدد *بتكبر*، والأنسجة بتشد _مية_",
   bA.svg + bB.svg + Z.chip(150, 110, "عادي", null, 22) + Z.chip(470, 110, "قبل الدورة", Z.ORANGE, 22));
 // 6 inset: water seeps in between the swollen lobules
-var b6 = Z.breast(80, 90, .9, { swell: 1, hi: "gland" });
+var b6 = Z.breast(50, 40, 1.1, { swell: 1, hi: "gland" });
 panel(5, "والأنسجة بتشد _مية_ لجوه", b6.svg + Z.inset("i6", 470, 190, 140, b6.lob, Z.lobule(470, 190, 125, { swell: 1 })));
 // 7 the sponge: dry and soaked
 panel(6, "زي *الإسفنجة* لما تحطيها في المية",
   Z.sponge(70, 380, 210, 0) + Z.sponge(360, 380, 220, 1) + '<path d="M300 330 H340" stroke="#3a2a1e" stroke-width="4"/><path d="M332 320 l12 10 l-12 10" fill="none" stroke="#3a2a1e" stroke-width="4"/>' +
   Z.chip(175, 470, "ناشفة", null, 22) + Z.chip(470, 470, "شربت مية", Z.BLUE, 22));
 // 8 why it hurts: ligaments and skin hold it in, the nerves are pulled (sparks)
-var b8 = Z.breast(150, 80, .98, { swell: 1, hi: "nerve", press: true });
+var b8 = Z.breast(110, 40, 1.12, { swell: 1, hi: "nerve", press: true });
 panel(7, "*الأعصاب* بتتشد، وأي لمسة تحسي بيها", b8.svg + Z.tag(b8.T([150, 72])[0], b8.T([150, 72])[1], "أربطة", Z.OLIVE, 1, -40));
 // 9 the link line: the phone, the finger taps «اللينك»
 panel(8, "دوس على *اللينك* اللي في البايو", Z.phone(320, 300, 1.05, .9));
@@ -55,7 +55,7 @@ function clipCard(id, x, y, w, inner) { return '<clipPath id="' + id + '"><rect 
 panel(9, "والنوم على _بطنك_ يوجع، وحتى الحضن",
   Z.card(22, 120, 188, '<g transform="translate(116 250)">' + Z.bra(0, 0, .68, true) + '</g>', "البرا تضيق", Z.ORANGE) +
   Z.card(226, 120, 188, clipCard("cb", 226, 120, 188, '<rect x="226" y="262" width="188" height="46" fill="#d9ccb0" stroke="#3a2a1e" stroke-width="2"/>' + PERSON.side({ x: 322, y: 252, s: .36, dir: 1, rot: 90, outfit: "womanCasual", face: { mouth: "frown", brows: "worried", eyes: 0 } }).svg), "النوم على بطنك", Z.ORANGE) +
-  Z.card(430, 120, 188, clipCard("ch", 430, 120, 188, (function () { var G = 430, m = { x: 548, s: .62, dir: -1, outfit: "casual", lean: 3, face: { mouth: "smile", eyes: 0 }, head: { tilt: 16 }, arms: [{ to: [58, 62], hand: "relaxed" }, { to: [54, 70], hand: "relaxed" }] }, w = { x: 526, s: .55, dir: 1, outfit: "womanCasual", lean: 5, face: { mouth: "frown", brows: "worried", eyes: 0 }, head: { tilt: 14 }, arms: [{ to: [60, 88], hand: "relaxed" }, { to: [56, 96], hand: "relaxed" }] }; m.y = PERSON.sideHipY(m, G); w.y = PERSON.sideHipY(w, G); return PERSON.side(m).svg + PERSON.side(w).svg; })()), "الحضن", Z.ORANGE));
+  Z.card(430, 120, 188, clipCard("ch", 430, 120, 188, (function () { var G = 430, m = { x: 540, s: .6, dir: -1, outfit: "casual", lean: 2, face: { mouth: "smile", eyes: .6 }, head: { tilt: 8 }, arms: [{ to: [70, 52], hand: "relaxed", wrist: -80 }, { to: [66, 60], hand: "relaxed", wrist: -80 }] }, w = { x: 510, s: .51, dir: 1, outfit: "womanCasual", lean: 2, face: { mouth: "frown", brows: "worried", eyes: .6 }, head: { tilt: 6 }, arms: [{ to: [92, 104], hand: "relaxed", wrist: 100 }, { to: [88, 110], hand: "relaxed", wrist: 100 }] }; m.y = PERSON.sideHipY(m, G); w.y = PERSON.sideHipY(w, G); return PERSON.side(m).svg + PERSON.side(w).svg; })()), "الحضن", Z.ORANGE));
 // 11 seven in ten women
 var ten = ""; for (var i = 0; i < 10; i++) ten += '<g opacity="' + (i < 7 ? 1 : .35) + '">' + woman({ x: 62 + (i % 5) * 128, y: 200 + Math.floor(i / 5) * 240, s: .42, outfit: i < 7 ? "womanCasual" : { base: "womanCasual", colors: { shirt: "#b9b0a0", shirtD: "#9d9484" } }, face: { mouth: i < 7 ? "frown" : "smile", brows: i < 7 ? "worried" : "neutral" } }) + '</g>';
 panel(10, "لحوالي *7* من كل *10* ستات", ten + Z.chip(320, 560, "7 / 10", Z.ORANGE, 30));
@@ -69,7 +69,7 @@ panel(12, "والأغرب إن ده ممكن يبقى أول علامة *للح�
   Z.cycle(40, 150, 560, 330, { preg: true, only: "p" }) + Z.chip(470, 120, "بروجسترون", Z.ORANGE, 22) +
   '<g transform="translate(470 250) rotate(-12)"><rect x="-26" y="-70" width="52" height="150" rx="14" fill="#fbf8f1" stroke="#3a2a1e" stroke-width="2.6"/><rect x="-14" y="-40" width="28" height="44" rx="4" fill="#efe6d2" stroke="#3a2a1e" stroke-width="1.6"/><path d="M-6 -34 V-2 M6 -34 V-2" stroke="#c9605a" stroke-width="4"/></g>');
 // 14 recap: numbered
-var b14 = Z.breast(170, 80, .98, { swell: 1 });
+var b14 = Z.breast(110, 40, 1.12, { swell: 1 });
 panel(13, "تبويض، بروجسترون، _مية_، *أعصاب*", b14.svg);
 document.getElementById("s").innerHTML = out;
 </script></body></html>
