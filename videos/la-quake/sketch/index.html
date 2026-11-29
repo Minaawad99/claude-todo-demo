@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><title>Why did LA just shake? — Here's the Deal</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800;900&family=Noto+Serif:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  /* «إيه الحكاية؟» — the «الرسم الهندسي» look, measured from 20 reference videos (videos/_reference/tabizzay/STYLE.md).
+     360×640 canvas (render.js SCALE 3 → 1080×1920). Reference sizes are at 720 wide, so here they are halved.
+     Phases, all driven by TIMING: intro card (hook lines) → bumper (promise line) → panel + captions → summary card → ask box. */
+  :root { --paper: #eee5d0; --ink: #2a2016; --mute: #8f8576; --orange: #bd552f; --blue: #4a6f8a; --olive: #5e653a; --tan: #ddd2b8; }
+  html, body { margin: 0; background: var(--paper); }
+  .canvas { position: relative; width: 360px; height: 640px; background: var(--paper); overflow: hidden; font-family: "Noto Sans", sans-serif; color: var(--ink); }
+  .layer { position: absolute; inset: 0; }
+  /* the main card: one 1px frame 14px in, the panel fills its top, a rule, the caption */
+  #frame { position: absolute; left: 14px; top: 14px; width: 332px; height: 612px; box-sizing: border-box; border: 1.1px solid var(--ink); }
+  .panel { position: absolute; left: 15px; top: 15px; width: 330px; height: 405px; overflow: hidden; }
+  .panel svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #rule { position: absolute; left: 32px; right: 32px; top: 431px; border-top: .6px solid var(--ink); }
+  #wm { position: absolute; left: 0; right: 0; top: 440px; text-align: center; font: 500 8.5px "Noto Sans"; color: #b3a995; }
+  #cap { position: absolute; left: 30px; right: 30px; top: 458px; text-align: center; font: 700 14px/1.75 "Noto Sans", sans-serif; }
+  .k-o { color: var(--orange); } .k-b { color: var(--blue); } .k-g { color: var(--olive); } .k-gr { color: var(--mute); }
+  .k-u { text-decoration: underline; text-decoration-thickness: 1.2px; text-underline-offset: 4px; }
+  /* cards (intro + summary): paper, double frame drawn as SVG so it can draw itself in, crop marks outside the corners */
+  .card { position: absolute; inset: 0; background: var(--paper); display: none; }
+  .card .chrome { position: absolute; inset: 0; width: 360px; height: 640px; }
+  .logo { position: absolute; left: 30px; top: 28px; display: flex; align-items: center; gap: 4px; font: 500 8px "Noto Sans"; color: #6f6556; }
+  .logo svg { width: 11px; height: 11px; }
+  #intro .cat { position: absolute; left: 0; right: 0; top: 100px; text-align: center; font: 600 8px "Noto Sans"; color: var(--orange); }
+  #intro .r { position: absolute; left: 157px; width: 46px; border-top: .6px solid var(--ink); }
+  #intro .hook { position: absolute; left: 26px; right: 26px; top: 124px; min-height: 80px; text-align: center; font: 800 17px/1.6 "Noto Sans"; }
+  #intro .hook span { transition: none; }
+  #introArt { position: absolute; left: 28px; top: 236px; width: 304px; height: 330px; }
+  #bumper { position: absolute; inset: 0; display: none; background: var(--paper); }
+  #bumper svg { position: absolute; left: 90px; top: 98px; width: 180px; height: 200px; }
+  #bumper .name { position: absolute; left: 0; right: 0; top: 310px; text-align: center; font: 700 22px "Noto Sans"; }
+  #bumper .sub { position: absolute; left: 0; right: 0; top: 352px; text-align: center; font: 600 9.5px "Noto Sans"; }
+  /* summary card */
+  #outro .q { position: absolute; left: 28px; right: 28px; top: 50px; font: 800 12.5px/1.55 "Noto Sans"; }
+  #outro .art { position: absolute; left: 28px; right: 28px; top: 98px; height: 140px; background: var(--tan); overflow: hidden; }
+  #outro .art svg { width: 100%; height: 100%; display: block; }
+  #outro .leg { position: absolute; left: 28px; right: 28px; top: 246px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 10px; font: 600 7.5px "Noto Sans"; }
+  #outro .leg b { display: inline-grid; place-items: center; width: 10px; height: 10px; border: .8px solid var(--ink); border-radius: 50%; font: 700 6px "Noto Serif"; margin-right: 4px; vertical-align: -2px; }
+  #outro .stat { position: absolute; left: 28px; right: 28px; top: 290px; display: flex; align-items: center; gap: 9px; }
+  #outro .stat .n { font: 800 34px/1 "Noto Serif", serif; color: var(--orange); direction: ltr; white-space: nowrap; }
+  #outro .stat .t { font: 700 8px/1.55 "Noto Sans"; }
+  #outro .pts { position: absolute; left: 28px; right: 28px; top: 342px; border-top: .6px solid var(--ink); padding-top: 7px; font: 600 7.5px/1.75 "Noto Sans"; }
+  #outro .more { margin-top: 5px; font: 500 6.8px/1.6 "Noto Sans"; color: var(--mute); }
+  #outro .ask { position: absolute; left: 34px; right: 34px; top: 448px; height: 120px; border: 1px solid var(--ink); text-align: center; display: none; }
+  #outro .ask::after { content: ""; position: absolute; inset: 3px; border: .5px solid var(--ink); }
+  #outro .ask .l1 { margin-top: 20px; font: 600 9px "Noto Sans"; }
+  #outro .ask .l2 { margin-top: 6px; font: 700 12px "Noto Sans"; }
+  #outro .ask .l3 { margin-top: 8px; font: 700 13px "Noto Sans"; color: var(--orange); }
+  #outro .ask .blank { display: inline-block; width: 64px; border-bottom: 1.2px solid var(--orange); margin: 0 4px; position: relative; height: 14px; vertical-align: -2px; }
+  #outro .ask .caret { position: absolute; left: 4px; bottom: 2px; width: 1.4px; height: 13px; background: var(--ink); }
+</style></head>
+<body>
+<div class="canvas">
+  <div class="layer" id="main">
+    <div class="panel"><svg id="panelA" viewBox="0 0 640 786" preserveAspectRatio="xMidYMid slice"></svg><svg id="panelB" viewBox="0 0 640 786" preserveAspectRatio="xMidYMid slice"></svg></div>
+    <div id="frame"></div><div id="rule"></div><div id="wm"></div><div id="cap"></div>
+  </div>
+  <div class="card" id="intro"><svg class="chrome" id="introChrome"></svg>
+    <div class="logo"><span>Here's the Deal</span><svg viewBox="0 0 200 200"><use href="#mark"/></svg></div>
+    <div class="cat">EARTH · NOV 28, 2026</div><div class="r" style="top:118px"></div><div class="hook" id="hook"></div><div class="r" id="hookRule" style="top:214px"></div>
+    <svg id="introArt" viewBox="0 0 608 660"></svg></div>
+  <div id="bumper"><svg id="bumperArt" viewBox="0 0 180 200"></svg><div class="name">Here's the Deal</div><div class="sub">Let me break it down in a <span class="k-o">minute.</span></div></div>
+  <div class="card" id="outro"><svg class="chrome" id="outroChrome"></svg>
+    <div class="logo"><span>Here's the Deal</span><svg viewBox="0 0 200 200"><use href="#mark"/></svg></div>
+    <div class="q">Why did LA just shake?</div><div class="art"><svg id="outroArt" viewBox="0 0 600 280"></svg></div><div class="leg"><span><b>1</b>Pacific Plate</span><span><b>2</b>North American Plate</span><span><b>3</b>the squeeze</span><span><b>4</b>the snap, 7 mi down</span></div><div class="stat"><div class="n">M5.0</div><div class="t">Manhattan Beach, 9:30 a.m.<br>LA's biggest quake since 2014</div></div><div class="pts">1. The plates grind past each other, about 2 inches a year.<br>2. The San Andreas bends near LA, so the city gets squeezed.<br>3. Stuck rock off the coast snapped and shoved up: a thrust quake.<div class="more">Bonus: each step on the scale is about 32× the energy. A 7.5 would be about 5,600× this one.</div></div>
+    <div class="ask" id="ask"><div class="l1">Drop it in the comments…</div><div class="l2">What should we</div><div class="l3">break down<span class="blank"><span class="caret" id="caret"></span></span>?</div></div>
+  </div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="mark"><rect x="84" y="4" width="32" height="10" fill="#2a2016"/><rect x="94" y="14" width="12" height="14" fill="#2a2016"/><path d="M30 40 H182 V150 H96 L60 186 V150 H30 Z" transform="translate(8 8)" fill="#2a2016"/><path d="M30 40 H182 V150 H96 L60 186 V150 H30 Z" fill="#f4ecdb" stroke="#2a2016" stroke-width="9" stroke-linejoin="round"/><text x="106" y="140" text-anchor="middle" style="font:800 120px Noto Sans;fill:#bd552f">?</text></g>
+  <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2a2016" stroke-width="1" opacity=".15"/></pattern>
+  <pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0 H0 V48" stroke="#e1d5ba" stroke-width="1.3" fill="none"/></pattern>
+  <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="paperN"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .4  0 0 0 0 .35  0 0 0 0 .3  0 0 0 .05 0"/></filter>
+</defs></svg>
+<script src="../timing.js"></script>
+<script>window.DATA = {"caps": [[{"f": 0.0, "h": "&quot;Delta 1972,"}, {"f": 0.2364, "h": "go <span class=\"k-o\">around.</span>"}, {"f": 0.4364, "h": "We&#x27;re having a big <span class=\"k-o k-u\">earthquake.&quot;</span>"}], [{"f": 0.0, "h": "That&#x27;s <span class=\"k-o\">real.</span>"}, {"f": 0.1711, "h": "LAX tower,"}, {"f": 0.3158, "h": "Saturday, waving off a"}, {"f": 0.6184, "h": "jet seconds before touchdown."}], [{"f": 0.0, "h": "Because a few miles away,"}, {"f": 0.4, "h": "the ground under the"}, {"f": 0.7231, "h": "ocean just <span class=\"k-o\">jumped.</span>"}], [{"f": 0.0, "h": "So, here&#x27;s the deal."}, {"f": 0.3889, "h": "Let me break it"}, {"f": 0.6852, "h": "down in a minute."}], [{"f": 0.0, "h": "At 9:30 a.m.,"}, {"f": 0.2373, "h": "a magnitude <span class=\"k-o\">5.0</span>"}, {"f": 0.5085, "h": "hit just off"}, {"f": 0.7288, "h": "Manhattan <span class=\"k-g\">Beach.</span>"}], [{"f": 0.0, "h": "About <span class=\"k-o\">7</span> miles"}, {"f": 0.4242, "h": "under the <span class=\"k-b\">seafloor.</span>"}], [{"f": 0.0, "h": "LA&#x27;s biggest quake"}, {"f": 0.6129, "h": "in <span class=\"k-o\">12</span> years."}], [{"f": 0.0, "h": "So why does LA"}, {"f": 0.5357, "h": "shake at all?"}], [{"f": 0.0, "h": "California sits"}, {"f": 0.2388, "h": "right on the line"}, {"f": 0.5075, "h": "between two giant"}, {"f": 0.7761, "h": "<span class=\"k-g\">plates</span> of rock."}], [{"f": 0.0, "h": "The <span class=\"k-b\">Pacific</span> <span class=\"k-b\">Plate</span>"}, {"f": 0.2093, "h": "grinds northwest,"}, {"f": 0.4186, "h": "about <span class=\"k-o\">2</span> <span class=\"k-o\">inches</span> a year,"}, {"f": 0.686, "h": "as fast as your nails grow."}], [{"f": 0.0, "h": "But near LA,"}, {"f": 0.2241, "h": "the big fault,"}, {"f": 0.4828, "h": "the <span class=\"k-g\">San</span> <span class=\"k-g\">Andreas,</span>"}, {"f": 0.7759, "h": "takes a <span class=\"k-o\">bend.</span>"}], [{"f": 0.0, "h": "So the plates jam,"}, {"f": 0.2568, "h": "and LA gets <span class=\"k-o\">squeezed,</span>"}, {"f": 0.5541, "h": "like a <span class=\"k-u\">rug</span>"}, {"f": 0.7027, "h": "shoved against a wall."}], [{"f": 0.0, "h": "The rug wrinkles"}, {"f": 0.1789, "h": "into smaller faults."}, {"f": 0.4, "h": "Top suspect:"}, {"f": 0.5368, "h": "the <span class=\"k-g\">Palos</span> <span class=\"k-g\">Verdes</span> fault,"}, {"f": 0.7895, "h": "right off the beach."}], [{"f": 0.0, "h": "So what actually happened?"}], [{"f": 0.0, "h": "For years,"}, {"f": 0.1447, "h": "the rock on both sides"}, {"f": 0.4474, "h": "was <span class=\"k-u\">stuck,</span>"}, {"f": 0.5921, "h": "and the <span class=\"k-o\">pressure</span> kept building."}], [{"f": 0.0, "h": "Then it <span class=\"k-o\">snapped.</span>"}, {"f": 0.2152, "h": "One side shoved <span class=\"k-o\">up</span>"}, {"f": 0.4557, "h": "and over the other,"}, {"f": 0.7089, "h": "in a couple of seconds."}], [{"f": 0.0, "h": "Like a <span class=\"k-u\">ruler</span>"}, {"f": 0.2766, "h": "you bend and bend,"}, {"f": 0.6809, "h": "until it slips."}], [{"f": 0.0, "h": "That jolt raced out"}, {"f": 0.3448, "h": "as <span class=\"k-b\">waves,</span>"}, {"f": 0.5172, "h": "and the whole coast"}, {"f": 0.8621, "h": "felt it."}], [{"f": 0.0, "h": "At LAX,"}, {"f": 0.1702, "h": "<span class=\"k-o\">ceiling</span> <span class=\"k-o\">tiles</span> fell"}, {"f": 0.5745, "h": "and <span class=\"k-o\">glass</span> shattered."}], [{"f": 0.0, "h": "And no plane lands"}, {"f": 0.2568, "h": "until crews check"}, {"f": 0.5, "h": "the runway for <span class=\"k-o\">cracks.</span>"}, {"f": 0.8108, "h": "So, <span class=\"k-o\">go</span> <span class=\"k-o\">around.</span>"}], [{"f": 0.0, "h": "So how strong is"}, {"f": 0.5312, "h": "a <span class=\"k-o\">five,</span> really?"}], [{"f": 0.0, "h": "Every step"}, {"f": 0.2037, "h": "up the scale"}, {"f": 0.4444, "h": "is about <span class=\"k-o\">32</span> times"}, {"f": 0.7778, "h": "more <span class=\"k-u\">energy.</span>"}], [{"f": 0.0, "h": "The Northridge quake"}, {"f": 0.3231, "h": "in &#x27;94"}, {"f": 0.4308, "h": "was a <span class=\"k-o\">6.7.</span>"}, {"f": 0.6, "h": "Around <span class=\"k-o\">350</span> times stronger."}], [{"f": 0.0, "h": "A lot of people think"}, {"f": 0.3235, "h": "magnitude is how hard"}, {"f": 0.6471, "h": "your house shakes."}, {"f": 0.9265, "h": "<span class=\"k-o\">Nope.</span>"}], [{"f": 0.0, "h": "It&#x27;s the energy"}, {"f": 0.2133, "h": "at the <span class=\"k-u\">source.</span>"}, {"f": 0.4133, "h": "What you feel depends"}, {"f": 0.7067, "h": "on <span class=\"k-b\">distance</span> and <span class=\"k-b\">depth.</span>"}], [{"f": 0.0, "h": "So basically:"}, {"f": 0.1687, "h": "plates <span class=\"k-b\">grind,</span>"}, {"f": 0.3373, "h": "LA gets <span class=\"k-o\">squeezed,</span>"}, {"f": 0.5542, "h": "the rock <span class=\"k-o\">snaps,</span>"}, {"f": 0.747, "h": "and the ground rings."}], [{"f": 0.0, "h": "And the craziest part?"}, {"f": 0.3239, "h": "On the radio,"}, {"f": 0.5211, "h": "a controller guessed"}, {"f": 0.8169, "h": "it was a <span class=\"k-o\">7.5.</span>"}], [{"f": 0.0, "h": "&quot;Yeah, runway heading, 2,000."}, {"f": 0.375, "h": "We probably just had"}, {"f": 0.6375, "h": "about like a <span class=\"k-o\">7.5</span> earthquake.&quot;"}], [{"f": 0.0, "h": "That would&#x27;ve been"}, {"f": 0.4222, "h": "over <span class=\"k-o\">5,000</span> times"}, {"f": 0.8, "h": "stronger."}], [{"f": 0.0, "h": "And that&#x27;s the story"}, {"f": 0.5, "h": "of the LA earthquake."}], [{"f": 0.0, "h": "So, what should we"}, {"f": 0.3167, "h": "break down next? Drop"}, {"f": 0.6833, "h": "it in the comments."}]], "hook": [[{"w": "&quot;Delta", "c": "", "f": 0.0}, {"w": "1972,", "c": "", "f": 0.1273}, {"w": "go", "c": "", "f": 0.2364}, {"w": "around.", "c": "k-o", "f": 0.2909}, {"w": "We&#x27;re", "c": "", "f": 0.4364}, {"w": "having", "c": "", "f": 0.5455}, {"w": "a", "c": "", "f": 0.6727}, {"w": "big", "c": "", "f": 0.7091}, {"w": "earthquake.&quot;", "c": "k-o k-u", "f": 0.7818}], [{"w": "That&#x27;s", "c": "", "f": 0.0}, {"w": "real.", "c": "k-o", "f": 0.0921}, {"w": "LAX", "c": "", "f": 0.1711}, {"w": "tower,", "c": "", "f": 0.2237}, {"w": "Saturday,", "c": "", "f": 0.3158}, {"w": "waving", "c": "", "f": 0.4474}, {"w": "off", "c": "", "f": 0.5395}, {"w": "a", "c": "", "f": 0.5921}, {"w": "jet", "c": "", "f": 0.6184}, {"w": "seconds", "c": "", "f": 0.6711}, {"w": "before", "c": "", "f": 0.7763}, {"w": "touchdown.", "c": "", "f": 0.8684}], [{"w": "Because", "c": "", "f": 0.0}, {"w": "a", "c": "", "f": 0.1231}, {"w": "few", "c": "", "f": 0.1538}, {"w": "miles", "c": "", "f": 0.2154}, {"w": "away,", "c": "", "f": 0.3077}, {"w": "the", "c": "", "f": 0.4}, {"w": "ground", "c": "", "f": 0.4615}, {"w": "under", "c": "", "f": 0.5692}, {"w": "the", "c": "", "f": 0.6615}, {"w": "ocean", "c": "", "f": 0.7231}, {"w": "just", "c": "", "f": 0.8154}, {"w": "jumped.", "c": "k-o", "f": 0.8923}]], "introLines": 3, "promise": 3, "summary": 29, "cta": 30, "watermark": ""};</script>
+<script src="../../_templates/people/person.js"></script><script src="../../lib/geo.min.js"></script><script src="draw.js"></script>
+<script src="scenes.js"></script>
+<script src="../../_templates/sketch/engine.js"></script>
+</body></html>

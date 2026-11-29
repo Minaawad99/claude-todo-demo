@@ -7,6 +7,8 @@ episode.py sets:
         optional: "libs": extra scripts loaded before scenes.js (default ["../../lib/geo.min.js"], which globe() needs).
         The shared person kit ../../_templates/people/person.js is always loaded first (the user's rule: every person is drawn with it)
         optional: "intro_lines" (how many hook lines before the promise), "promise", "summary", "cta" (line indexes)
+        optional: "lang": "en" for an English episode (left to right, Noto Sans, «Here's the Deal» brand lines; the shots
+                  then redefine T() for the Latin font, see videos/la-quake/sketch/shots.js)
         optional: "chunk": about how many words per caption chunk (default 5.5; 3.5 gives the «طب إزاي؟» short-cut pace)
   K   = {line: {word: "o" | "b" | "g" | "u" | "gr" | "o u"}}   key words in the caption / hook:
         o orange (action, danger, heat, numbers) · b blue (water, air, cold, the technical term) · g olive (the named part)
@@ -86,6 +88,15 @@ for k, v in [("/*TITLE*/", CFG.get("title", "")), ("/*CATEGORY*/", CFG.get("cate
              ("/*WATERMARK*/", html.escape(CFG.get("watermark", ""))),
              ("/*LIBS*/", "".join('<script src="%s"></script>' % src for src in ["../../_templates/people/person.js"] + [l for l in CFG.get("libs", ["../../lib/geo.min.js"]) if "people/person.js" not in l])), ("/*DATA*/", "window.DATA = " + json.dumps(data, ensure_ascii=False) + ";")]:
     page = page.replace(k, v)
+if CFG.get("lang") == "en":   # an English episode (the US series, «Here's the Deal»): left to right, Latin font, English brand lines
+    for a, b in [('lang="ar" dir="rtl"', 'lang="en" dir="ltr"'), ("family=Noto+Sans+Arabic:", "family=Noto+Sans:"), ('"Noto Sans Arabic"', '"Noto Sans"'),
+                 ("Noto Sans Arabic", "Noto Sans"), ("— إيه الحكاية؟", "— Here's the Deal"), ("<span>إيه الحكاية؟</span>", "<span>Here's the Deal</span>"),
+                 ('<div class="name">إيه الحكاية؟</div>', '<div class="name">Here\'s the Deal</div>'),
+                 ('هشرحهالك في <span class="k-o">دقيقة.</span>', 'Let me break it down in a <span class="k-o">minute.</span>'),
+                 ('<div class="l1">قولولنا…</div><div class="l2">عايزين تعرفوا</div><div class="l3">حكاية<span class="blank">', '<div class="l1">Drop it in the comments…</div><div class="l2">What should we</div><div class="l3">break down<span class="blank">'),
+                 ('</span></span>؟</div>', '</span></span>?</div>'), (">؟</text>", ">?</text>"), (".logo { position: absolute; right: 30px;", ".logo { position: absolute; left: 30px;"),
+                 ("margin-left: 4px; vertical-align: -2px;", "margin-right: 4px; vertical-align: -2px;")]:
+        page = page.replace(a, b)
 open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(page)
 print("built: %d lines, %d caption chunks · hook lines 0-%d · promise %d · summary %d · ask %d"
       % (n, sum(len(c) for c in caps), intro_lines - 1, promise, summary, cta))

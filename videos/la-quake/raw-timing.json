@@ -1,0 +1,208 @@
+{
+ "duration": 104.05,
+ "lines": [
+  {
+   "i": 0,
+   "start": 0.0,
+   "end": 4.66,
+   "text": "That's real. LAX tower, Saturday, waving off a jet seconds before touchdown.",
+   "heard": "That's real. LEX Tower, Saturday, waving off a jet seconds before touchdown."
+  },
+  {
+   "i": 1,
+   "start": 5.02,
+   "end": 8.47,
+   "text": "Because a few miles away, the ground under the ocean just jumped.",
+   "heard": "because a few miles away the ground under the ocean just jumped."
+  },
+  {
+   "i": 2,
+   "start": 8.94,
+   "end": 11.18,
+   "text": "So, here's the deal. Let me break it down in a minute.",
+   "heard": "So... Here's the deal Let me break it down in a minute."
+  },
+  {
+   "i": 3,
+   "start": 11.28,
+   "end": 15.34,
+   "text": "At nine thirty a.m., a magnitude five point oh hit just off Manhattan Beach.",
+   "heard": "At 9.30 a.m., a magnitude 5.0 hit just off Manhattan Beach."
+  },
+  {
+   "i": 4,
+   "start": 15.61,
+   "end": 17.33,
+   "text": "About seven miles under the seafloor.",
+   "heard": "about 7 miles under the sea floor. Ellie's"
+  },
+  {
+   "i": 5,
+   "start": 17.78,
+   "end": 19.89,
+   "text": "LA's biggest quake in twelve years.",
+   "heard": "biggest quake in two. 12 years."
+  },
+  {
+   "i": 6,
+   "start": 20.39,
+   "end": 21.76,
+   "text": "So why does LA shake at all?",
+   "heard": "So why does LA shake at all?"
+  },
+  {
+   "i": 7,
+   "start": 22.29,
+   "end": 25.4,
+   "text": "California sits right on the line between two giant plates of rock.",
+   "heard": "California sits right on the line between two giant plates of rock."
+  },
+  {
+   "i": 8,
+   "start": 25.67,
+   "end": 29.85,
+   "text": "The Pacific Plate grinds northwest, about two inches a year, as fast as your nails grow.",
+   "heard": "the Pacific. plate Grimes Northwest. out. two inches a year as fast as your nails grow."
+  },
+  {
+   "i": 9,
+   "start": 30.34,
+   "end": 33.44,
+   "text": "But near LA, the big fault, the San Andreas, takes a bend.",
+   "heard": "But near LA, the big fault The San Andreas takes him. bent."
+  },
+  {
+   "i": 10,
+   "start": 33.68,
+   "end": 37.22,
+   "text": "So the plates jam, and LA gets squeezed, like a rug shoved against a wall.",
+   "heard": "So the plates jam and LA gets squeezed. like a rug shoved against a wall."
+  },
+  {
+   "i": 11,
+   "start": 37.8,
+   "end": 42.55,
+   "text": "The rug wrinkles into smaller faults. Top suspect: the Palos Verdes fault, right off the beach.",
+   "heard": "the rug wrinkles into smaller faults. top suspect the Palos Verdes fault. right off the beat."
+  },
+  {
+   "i": 12,
+   "start": 43.35,
+   "end": 44.41,
+   "text": "So what actually happened?",
+   "heard": "So what actually happened?"
+  },
+  {
+   "i": 13,
+   "start": 44.77,
+   "end": 48.12,
+   "text": "For years, the rock on both sides was stuck, and the pressure kept building.",
+   "heard": "For years, the rock on both sides was stuck. and the pressure kept building."
+  },
+  {
+   "i": 14,
+   "start": 48.65,
+   "end": 52.37,
+   "text": "Then it snapped. One side shoved up and over the other, in a couple of seconds.",
+   "heard": "Then it snapped. One side shived up and over the other in a couple of seconds."
+  },
+  {
+   "i": 15,
+   "start": 52.73,
+   "end": 54.96,
+   "text": "Like a ruler you bend and bend, until it slips.",
+   "heard": "Like a ruler you bend and bend until it slips."
+  },
+  {
+   "i": 16,
+   "start": 55.66,
+   "end": 58.03,
+   "text": "That jolt raced out as waves, and the whole coast felt it.",
+   "heard": "That don't rest out as waves and the whole coast felt it."
+  },
+  {
+   "i": 17,
+   "start": 58.56,
+   "end": 61.04,
+   "text": "At LAX, ceiling tiles fell and glass shattered.",
+   "heard": "Add LAX, ceiling tiles fell and cloths shoddered."
+  },
+  {
+   "i": 18,
+   "start": 61.34,
+   "end": 64.89,
+   "text": "And no plane lands until crews check the runway for cracks. So, go around.",
+   "heard": "And no plane lands until crews check the runway for Crocs. So. Go around."
+  },
+  {
+   "i": 19,
+   "start": 65.56,
+   "end": 67.04,
+   "text": "So how strong is a five, really?",
+   "heard": "So how strong is a 5 really?"
+  },
+  {
+   "i": 20,
+   "start": 67.62,
+   "end": 70.92,
+   "text": "Every step up the scale is about thirty-two times more energy.",
+   "heard": "Every step up the scale is about 32 times more energy."
+  },
+  {
+   "i": 21,
+   "start": 71.4,
+   "end": 76.09,
+   "text": "The Northridge quake in ninety-four was a six point seven. Around three hundred fifty times stronger.",
+   "heard": "The Northridge Quake in '94? was a 6.7. around 350 times stronger."
+  },
+  {
+   "i": 22,
+   "start": 76.79,
+   "end": 79.92,
+   "text": "A lot of people think magnitude is how hard your house shakes. Nope.",
+   "heard": "A lot of people think magnitude is how hard your house shakes. Nope."
+  },
+  {
+   "i": 23,
+   "start": 80.34,
+   "end": 84.15,
+   "text": "It's the energy at the source. What you feel depends on distance and depth.",
+   "heard": "It's the energy at the source. What you feel depends on distance and depth."
+  },
+  {
+   "i": 24,
+   "start": 84.93,
+   "end": 90.75,
+   "text": "So basically: plates grind, LA gets squeezed, the rock snaps, and the ground rings.",
+   "heard": "So basically. [MUSIC PLAYING] plates grind. L.A. gets squeezed, the rock, Snaps? and the ground rings."
+  },
+  {
+   "i": 25,
+   "start": 91.37,
+   "end": 95.86,
+   "text": "And the craziest part? On the radio, a controller guessed it was a seven point five.",
+   "heard": "and the craziest part? On the radio, a controller guessed it was a 7.5."
+  },
+  {
+   "i": 26,
+   "start": 96.29,
+   "end": 98.69,
+   "text": "That would've been over five thousand times stronger.",
+   "heard": "that would have been over 5,000 times stronger."
+  },
+  {
+   "i": 27,
+   "start": 99.33,
+   "end": 100.68,
+   "text": "And that's the story of the LA earthquake.",
+   "heard": "And that's the story of the LA Earthqu So..."
+  },
+  {
+   "i": 28,
+   "start": 101.24,
+   "end": 103.81,
+   "text": "So, what should we break down next? Drop it in the comments.",
+   "heard": "What should we break down next? Drop it in the comments."
+  }
+ ]
+}
