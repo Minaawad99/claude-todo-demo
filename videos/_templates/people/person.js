@@ -264,7 +264,7 @@ function person(o) {
       g += '<path d="' + pPath([[kn[0] - 11 * s, kn[1] - 6 * s], [kn[0] - 3 * s, kn[1] - 9 * s], [kn[0] + 8 * s, kn[1] - 6 * s]], false) + '" stroke="' + c.pantsD + '" stroke-width="' + f(1.3 * s) + '" fill="none"/>' +
            '<path d="' + pPath([[top[0] + sd * 6 * s, top[1] + 16 * s], [kn[0] + sd * 10 * s, kn[1] - 18 * s]], false) + '" stroke="' + c.pantsD + '" stroke-width="' + f(1.2 * s) + '" fill="none" opacity=".8"/>';
     } else {      // standing: hip, thigh, knee, calf, ankle in one outline
-      var pts = [top, L2p(top, kn, .45, sd * 1 * s), kn, L2p(kn, hem, .3, sd * 1.2 * s), hem], ws = [40 * s, 35 * s, 27 * s, 27 * s, 22 * s];
+      var pts = [top, L2p(top, kn, .45, sd * 1 * s), kn, L2p(kn, hem, .3, sd * 1.2 * s), hem], ws = OF.fem ? [37 * s, 30 * s, 22 * s, 22.5 * s, 17 * s] : [40 * s, 35 * s, 27 * s, 27 * s, 22 * s];   // a woman's legs: slimmer thighs, knees, calves and ankles
       g += pLimbDraw(pLimb(pts, ws, false), c.pants, s, pShade(pts, ws, c.pantsD, s), 2.3);
       g += '<path d="' + pPath([[kn[0] - 8 * s, kn[1] - 4 * s], [kn[0], kn[1] - 1 * s], [kn[0] + 7 * s, kn[1] - 3 * s]], false) + '" stroke="' + c.pantsD + '" stroke-width="' + f(1.2 * s) + '" fill="none"/>' +
            '<path d="' + pPath([[hem[0] - 9 * s, hem[1] - 10 * s], [hem[0] - 2 * s, hem[1] - 7 * s], [hem[0] + 8 * s, hem[1] - 9 * s]], false) + '" stroke="' + c.pantsD + '" stroke-width="' + f(1.1 * s) + '" fill="none"/>';
@@ -429,7 +429,7 @@ function personSide(o) {
     var hp = [0, 2], kn = [hp[0] + V(L.hip)[0] * 98, hp[1] + V(L.hip)[1] * 98], b = L.hip - (L.knee || 0), an = [kn[0] + V(b)[0] * 98, kn[1] + V(b)[1] * 98];
     var fw = [Math.cos((b - (L.ankle || 0)) * Math.PI / 180), -Math.sin((b - (L.ankle || 0)) * Math.PI / 180)], dn = [-fw[1], fw[0]];
     var hem = [an[0] - V(b)[0] * 6, an[1] - V(b)[1] * 6], top = [hp[0] + 4, hp[1] - 14];
-    var pts = [top, L2p(top, kn, .45, 0), kn, L2p(kn, hem, .35, 0), hem], ws = [46, 39, 30, 31, 23];
+    var pts = [top, L2p(top, kn, .45, 0), kn, L2p(kn, hem, .35, 0), hem], ws = OF.fem ? [44, 35, 25, 27, 19] : [46, 39, 30, 31, 23];
     var g = pLimbDraw(pLimb(pts, ws, false), i ? c.pantsD : c.pants, 1, pShade(pts, ws, c.pantsD, 1, i ? .3 : .55), 2.3);
     g += '<path d="' + pPath([L2p(kn, top, .08, -10), L2p(kn, hem, .1, -8)], false) + '" stroke="' + c.pantsD + '" stroke-width="1.3" fill="none"/>';   // crease behind the knee
     // the foot: heel behind the ankle, sole along fw, toes 47 ahead (foot 61 = 0.152H)
@@ -486,8 +486,15 @@ function personSide(o) {
   var head = G("translate(" + f(hc[0]) + " " + f(hc[1]) + ") rotate(" + f(tilt) + ")", h);
   J.head = hc;
   // ── arms: sleeve from the shoulder joint (0.818H) through the elbow to the cuff, the hand turned to its side ──
+  var V0 = V;
   arms.forEach(function (A, i) {
+    V = V0;
     var sp = T(117, -2), ua = (A.sh || 0) + (o.lean || 0), el = [sp[0] + V(ua)[0] * 74, sp[1] + V(ua)[1] * 74], fa = ua + (A.el || 0), wr = [el[0] + V(fa)[0] * 58, el[1] + V(fa)[1] * 58];
+    if (A.to) {   // a hand target [forward, up] from the hip (e.g. on a partner's back in a hug): the elbow by IK, elbow down; the forearm may be foreshortened as it goes around into depth
+      var tg = [A.to[0], -A.to[1]]; el = pIK(sp, tg, 74, Math.min(58, Math.hypot(tg[0] - sp[0], tg[1] - sp[1]) * .62), 1);
+      var fd = [tg[0] - el[0], tg[1] - el[1]], fl = Math.hypot(fd[0], fd[1]) || 1; fa = Math.atan2(fd[0], fd[1]) * 180 / Math.PI; wr = tg.slice();
+      V = function (aa) { return aa === fa ? [fd[0] / fl * (fl / 58), fd[1] / fl * (fl / 58)] : V0(aa); };
+    }
     var cuff = [el[0] + V(fa)[0] * 50, el[1] + V(fa)[1] * 50], ap = [T(124, -4), L2p(sp, el, .35, 0), el, L2p(el, cuff, .35, 0), cuff], aw = [26, 23, 20, 20, 16.5];
     var coat = OF.over === "labcoat", sc = coat ? (i ? c.coatD : c.coat) : (i ? c.shirtD : c.shirt), g;
     if (OF.top === "tshirt" && !coat) {
@@ -501,7 +508,7 @@ function personSide(o) {
     var ha = Math.atan2(V(fa + (A.wrist || 0))[1], V(fa + (A.wrist || 0))[0]);
     g = G("", pHand([wr[0] - Math.cos(ha) * 1, wr[1] - Math.sin(ha) * 1], ha, A.hand || "relaxed", -1, 1, i ? Object.assign({}, c, { skin: c.skinD }) : c, false)) + g;
     part.arm[i] = g; if (!i) { J.wrist = wr; J.elbow = el; }
-  });
+  }); V = V0;
   var coatSvg = OF.over === "labcoat" ? '<path d="' + pPath([T(121, -14), T(121, 16), T(96, 34), T(30, 32), T(-66, 38), T(-68, -34), T(30, -32), T(96, -30)], true) + '" fill="' + c.coat + '" stroke="' + INK + '" stroke-width="2.2"/>' + pLine([T(112, 18), T(70, 30), T(60, 33)], c.coatD, 2) + pLine([T(-10, 30), T(-60, 34)], c.coatD, 1.3) : "";
   var body = part.arm[1] + part.leg[1] + seat + trunk + part.leg[0] + coatSvg + neck + head + part.arm[0];
   var s = o.s || 1, dir = o.dir || 1;

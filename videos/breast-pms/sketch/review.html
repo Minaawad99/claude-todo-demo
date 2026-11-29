@@ -55,7 +55,7 @@ function clipCard(id, x, y, w, inner) { return '<clipPath id="' + id + '"><rect 
 panel(9, "والنوم على _بطنك_ يوجع، وحتى الحضن",
   Z.card(22, 120, 188, '<g transform="translate(116 250)">' + Z.bra(0, 0, .68, true) + '</g>', "البرا تضيق", Z.ORANGE) +
   Z.card(226, 120, 188, clipCard("cb", 226, 120, 188, '<rect x="226" y="262" width="188" height="46" fill="#d9ccb0" stroke="#3a2a1e" stroke-width="2"/>' + PERSON.side({ x: 322, y: 252, s: .36, dir: 1, rot: 90, outfit: "womanCasual", face: { mouth: "frown", brows: "worried", eyes: 0 } }).svg), "النوم على بطنك", Z.ORANGE) +
-  Z.card(430, 120, 188, clipCard("ch", 430, 120, 188, PERSON.front({ x: 500, y: 280, s: .42, outfit: "womanCasual", face: { mouth: "frown", brows: "worried" } }).svg + PERSON.front({ x: 552, y: 280, s: .45, outfit: "casual", head: { turn: -.4 }, face: { mouth: "smile", look: [-.6, 0] }, arms: [{ elbow: [-30, 50], to: [508, 254], hand: "flat", rot: 180 }, {}] }).svg), "الحضن", Z.ORANGE));
+  Z.card(430, 120, 188, clipCard("ch", 430, 120, 188, (function () { var G = 430, m = { x: 548, s: .62, dir: -1, outfit: "casual", lean: 3, face: { mouth: "smile", eyes: 0 }, head: { tilt: 16 }, arms: [{ to: [58, 62], hand: "relaxed" }, { to: [54, 70], hand: "relaxed" }] }, w = { x: 526, s: .55, dir: 1, outfit: "womanCasual", lean: 5, face: { mouth: "frown", brows: "worried", eyes: 0 }, head: { tilt: 14 }, arms: [{ to: [60, 88], hand: "relaxed" }, { to: [56, 96], hand: "relaxed" }] }; m.y = PERSON.sideHipY(m, G); w.y = PERSON.sideHipY(w, G); return PERSON.side(m).svg + PERSON.side(w).svg; })()), "الحضن", Z.ORANGE));
 // 11 seven in ten women
 var ten = ""; for (var i = 0; i < 10; i++) ten += '<g opacity="' + (i < 7 ? 1 : .35) + '">' + woman({ x: 62 + (i % 5) * 128, y: 200 + Math.floor(i / 5) * 240, s: .42, outfit: i < 7 ? "womanCasual" : { base: "womanCasual", colors: { shirt: "#b9b0a0", shirtD: "#9d9484" } }, face: { mouth: i < 7 ? "frown" : "smile", brows: i < 7 ? "worried" : "neutral" } }) + '</g>';
 panel(10, "لحوالي *7* من كل *10* ستات", ten + Z.chip(320, 560, "7 / 10", Z.ORANGE, 30));
@@ -63,7 +63,7 @@ panel(10, "لحوالي *7* من كل *10* ستات", ten + Z.chip(320, 560, "7 
 var b12 = Z.breast(60, 120, .7, {});
 panel(11, "لو لقيتي *كتلة* فضلت بعد الدورة، اكشفي",
   b12.svg + Z.circ(b12.T([200, 200])[0], b12.T([200, 200])[1], 16, "#a86a5a", 2.6) + Z.tag(b12.T([200, 200])[0], b12.T([200, 200])[1], "كتلة", Z.ORANGE, 1, -50) +
-  woman({ x: 520, y: 400, s: .9, outfit: { base: "doctor", hair: "long", fem: true }, face: { mouth: "smile" }, arms: [{}, { rel: [-60, -20], hand: "point", straight: true }] }));
+  woman({ x: 520, y: 400, s: .9, outfit: { base: "doctor", hair: "long", fem: true }, face: { mouth: "smile" }, arms: [{ rel: [-80, -6], hand: "point", straight: true }, {}] }));
 // 13 the odd fact: pregnant → progesterone stays high, the breast stays full
 panel(12, "والأغرب إن ده ممكن يبقى أول علامة *للحمل*",
   Z.cycle(40, 150, 560, 330, { preg: true, only: "p" }) + Z.chip(470, 120, "بروجسترون", Z.ORANGE, 22) +

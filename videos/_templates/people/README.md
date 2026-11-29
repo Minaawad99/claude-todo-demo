@@ -94,6 +94,12 @@ PERSON.front({ ..., outfit: { top: "shirt", tie: true, over: "labcoat", hat: nul
 - **A hand on the chest** (or anything the forearm comes toward us for): give the elbow with `elbow: [dx, dy]` from the
   shoulder, down by the side (`[±10, 62]`), and the wrist target on the chest; the forearm is then drawn foreshortened, as its
   own shape over the upper arm. Never let the IK throw the elbows out sideways.
+- **A woman's legs** are slimmer than a man's, front and side (thigh, knee, calf and ankle), in proportion to her body.
+- **Pointing:** point with the arm on the side of the target (the near arm), never across the body with the far arm.
+- **A hug** (from real hug photos): two `side()` people facing each other, chests touching, her head resting on his
+  chest, eyes closed; each one's arms go around the other's back with `arms: [{ to: [fwd, up] }]` (a hand target from the
+  hip; the elbow by IK, the forearm foreshortened as it goes around). Draw him first, then her. See
+  `videos/breast-pms/sketch/review.html`, card «الحضن». Never one person just laying a hand on the other.
 - **The parts:**
   - `top`: `sweater`, `tshirt` (bare forearms), `shirt` (collar, buttons, pocket, cuffs);
   - `over`: `labcoat`, `vest`, `apron`;
