@@ -40,9 +40,21 @@ question whether to run it in quick mode or with the full checks. Quick mode is 
   - lines 4–22: the explanation, one idea per line, with real numbers and one surprising fact or story;
   - line 23: the payoff that ties back to the hook;
   - line 24: exactly «قولولنا، عايزين تعرفوا حكاية إيه المرة الجاية؟».
-  - **the mid-video bio line, always** (the user's rule for every video): about 50–65% in, after a small cliffhanger,
-    word for word «ولو عايز تعرف تعمل فيديوهات زي كده إزاي… دوس على اللينك اللي في البايو.», then «نرجع لـ…»; on screen a
-    yellow pill «اللينك في البايو ↑» with one soft pop (as in `videos/salam98/`).
+
+**The bio line (always, in every script; the user's fixed rule for every video in every skill):**
+- **Word for word:** «ولو عايز تعرف تعمل فيديوهات زي كده إزاي… دوس على اللينك اللي في البايو.»
+- **Where: on a hook, never as a cut.** About 50–65% in. The line before it opens a tease the viewer has to hear answered
+  («بس فيه سبب تاني أغرب بكتير…», «…وفي اللحظة دي حصل اللي محدش كان متوقعه.»). The bio line comes right on that tease,
+  then «نرجع لـ…», and the very next line pays the tease off. The viewer stays because the answer is still coming.
+- **Never:** in a calm spot, between the two halves of one explanation or analogy, right after an answer has landed,
+  in the first 30% or the last 20%, inside the opening hook or the ending.
+- **Delivery:** in `style.txt` add "say the bio line warmly and quickly, like a friendly aside, then drop straight back
+  into the tension". On screen the scene keeps moving behind it, a yellow pill «اللينك في البايو ↑» near the top, one
+  soft pop (as in `videos/salam98/`).
+- Count its lines in the word budget. Never show the user a script without it, and when showing one, say which line it
+  sits on and which tease it follows.
+- **In this skill:** put the tease just before the most surprising step (a «طب…؟» left hanging or «بس فيه … أغرب…»).
+
 - Write numbers as words when the voice must say them («تسعة وتسعين», «ألفين وعشرين»); English terms stay
   Latin (GPS, LCD, 4K).
 - Verify every fact. Tell the user which facts are surprising and that they were checked.

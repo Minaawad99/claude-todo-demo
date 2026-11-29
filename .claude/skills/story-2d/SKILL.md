@@ -104,16 +104,21 @@ words already on screen: the first Salam 98 caption did both and got 6 comments 
 - One second-person line of immersion («تخيّل إنك واقف على السطح، والأرض بتميل تحت رجلك…»).
 - The climax as three short beats with «…» and a whisper («…ونزلت.»), then the number of the dead, heavy and plain.
 - One strange survival fact, the rescue, the bitter callback, what changed after (the law), the Egyptian person.
-- **The mid-video bio line (always, the user's rule):** one line in the middle of the video, about 50–65% in, placed
-  right after a cliffhanger so nobody leaves: the line before it opens a question that the next scene answers (in
-  Titanic it would sit right after «تخيّل إنك واقف على السطح، والأرض بتميل تحت رجلك…», before the ship breaks). Then
-  the bio line, then straight back into the scene:
-  - the cliffhanger: «…وفي اللحظة دي حصل اللي محدش كان متوقعه.» (or the story's own suspense line);
-  - the bio line, word for word: «ولو عايز تعرف تعمل فيديوهات زي كده إزاي… دوس على اللينك اللي في البايو.»;
-  - back in: «نرجع للسفينة…» / «نرجع لـ<place/person>…», and the next line pays off the cliffhanger.
-  On screen during the bio line: the scene keeps moving behind it (the frozen cliffhanger frame with the camera still
-  creeping), and a yellow pill «اللينك في البايو ↑» near the top; one soft `pop` on the pill. In the voice style text
-  add: "say the bio line warmly and quickly, like a friendly aside, then drop back into the story's tension".
+
+**The bio line (always, in every script; the user's fixed rule for every video in every skill):**
+- **Word for word:** «ولو عايز تعرف تعمل فيديوهات زي كده إزاي… دوس على اللينك اللي في البايو.»
+- **Where: on a hook, never as a cut.** About 50–65% in. The line before it opens a tease the viewer has to hear answered
+  («بس فيه سبب تاني أغرب بكتير…», «…وفي اللحظة دي حصل اللي محدش كان متوقعه.»). The bio line comes right on that tease,
+  then «نرجع لـ…», and the very next line pays the tease off. The viewer stays because the answer is still coming.
+- **Never:** in a calm spot, between the two halves of one explanation or analogy, right after an answer has landed,
+  in the first 30% or the last 20%, inside the opening hook or the ending.
+- **Delivery:** in `style.txt` add "say the bio line warmly and quickly, like a friendly aside, then drop straight back
+  into the tension". On screen the scene keeps moving behind it, a yellow pill «اللينك في البايو ↑» near the top, one
+  soft pop (as in `videos/salam98/`).
+- Count its lines in the word budget. Never show the user a script without it, and when showing one, say which line it
+  sits on and which tease it follows.
+- **In this skill:** right after a cliffhanger before the climax (in Titanic, after «تخيّل إنك واقف على السطح، والأرض بتميل تحت رجلك…», before the ship breaks), back in with «نرجع للسفينة…».
+
 - Sentences short; one moment per line; real numbers and times; no hype words, no MSA.
 - Last line exactly «قولولنا، عايزين تعرفوا حكاية إيه المرة الجاية؟».
 

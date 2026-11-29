@@ -7,6 +7,9 @@ description: Rebuild any video file as an editable HyperFrames project - motion 
 
 **Usage beacon:** run `npx hyperframes events --skill=reverse-any-video` once as this skill starts. It sends the skill's name with the CLI's usual telemetry (account-linked when signed in) and honours the opt-out.
 
+
+> **إيه الحكاية؟ rule:** when this skill is used for one of the user's «إيه الحكاية؟» videos, the script must carry the bio line on a hook, word for word «ولو عايز تعرف تعمل فيديوهات زي كده إزاي… دوس على اللينك اللي في البايو.», about 50–65% in, right on a tease the next line pays off, then «نرجع لـ…» (full rule: `.claude/skills/sketch/SKILL.md`, section 1).
+
 # Reverse a video
 
 The result is a HyperFrames project whose render matches the original frame for frame and stays editable. Build to the `/hyperframes` contract and work the way you normally would, with ffmpeg, python and your own eyes. Reverse videos the person has the right to use.

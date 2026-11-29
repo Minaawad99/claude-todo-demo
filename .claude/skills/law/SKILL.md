@@ -80,9 +80,21 @@ the two you recommend and why (things Egyptians see every day, many problem → 
   - one line of finishing touches: «وكده فاضل عليك …، و…، و…»;
   - the payoff: «ومبروك عليك، عملت <the thing> بنفسك.»;
   - last line, exactly: «قولولنا، عايزين تعرفوا حكاية إيه المرة الجاية؟».
-- **The mid-video bio line, always** (the user's rule for every video, replacing the old "no plug" rule): about 50–65% in,
-  right after a «بس المشكلة…» cliffhanger, word for word «ولو عايز تعرف تعمل فيديوهات زي كده إزاي… دوس على اللينك اللي في البايو.»,
-  then «نرجع لـ…» and the «عشان كده…» fix; a yellow pill «اللينك في البايو ↑» on screen with one soft pop. No «إيه الحكاية؟ هشرحهالك في دقيقة.» line.
+- No «إيه الحكاية؟ هشرحهالك في دقيقة.» line.
+
+**The bio line (always, in every script; the user's fixed rule for every video in every skill):**
+- **Word for word:** «ولو عايز تعرف تعمل فيديوهات زي كده إزاي… دوس على اللينك اللي في البايو.»
+- **Where: on a hook, never as a cut.** About 50–65% in. The line before it opens a tease the viewer has to hear answered
+  («بس فيه سبب تاني أغرب بكتير…», «…وفي اللحظة دي حصل اللي محدش كان متوقعه.»). The bio line comes right on that tease,
+  then «نرجع لـ…», and the very next line pays the tease off. The viewer stays because the answer is still coming.
+- **Never:** in a calm spot, between the two halves of one explanation or analogy, right after an answer has landed,
+  in the first 30% or the last 20%, inside the opening hook or the ending.
+- **Delivery:** in `style.txt` add "say the bio line warmly and quickly, like a friendly aside, then drop straight back
+  into the tension". On screen the scene keeps moving behind it, a yellow pill «اللينك في البايو ↑» near the top, one
+  soft pop (as in `videos/salam98/`).
+- Count its lines in the word budget. Never show the user a script without it, and when showing one, say which line it
+  sits on and which tease it follows.
+- **In this skill:** right after a «بس المشكلة…» failure (the man shocked), before its «عشان كده…» fix. This replaces the old "no mid-video plug" rule.
 - Numbers the voice must say are written as words («خمسمية وات», «ستاشر في المية»).
 - Verify every fact (WebSearch), write `refs/SOURCES.md` with links, and leave out what can't be confirmed (say so there).
   Tell the user which facts are surprising and that they were checked.

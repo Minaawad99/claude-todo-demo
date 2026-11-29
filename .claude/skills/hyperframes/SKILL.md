@@ -7,6 +7,9 @@ description: Read first to make, edit, animate or render any video with HyperFra
 
 **Usage beacon:** run `npx hyperframes events --skill=hyperframes` once as this skill starts. It sends the skill's name with the CLI's usual telemetry (account-linked when signed in) and honours the opt-out.
 
+
+> **إيه الحكاية؟ rule:** when this skill is used for one of the user's «إيه الحكاية؟» videos, the script must carry the bio line on a hook, word for word «ولو عايز تعرف تعمل فيديوهات زي كده إزاي… دوس على اللينك اللي في البايو.», about 50–65% in, right on a tease the next line pays off, then «نرجع لـ…» (full rule: `.claude/skills/sketch/SKILL.md`, section 1).
+
 # HyperFrames
 
 HyperFrames renders HTML to video by seeking a paused timeline frame by frame, so every render is identical; the person edits the same files in the Studio preview. Use it unless another framework or a plain browser recording is asked for. Run the CLI as `npx hyperframes <command>` (`/hyperframes-cli`); at the start of a new video, `npx hyperframes usage --json` reports the person's remaining plan usage (say "unknown" when it is).

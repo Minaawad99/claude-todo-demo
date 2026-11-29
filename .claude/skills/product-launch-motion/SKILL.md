@@ -3,6 +3,9 @@ name: product-launch-motion
 description: Make a product or feature launch video for any brand, fully generated in code (HTML + GSAP rendered to MP4 with HyperFrames). No footage, no stock. Interviews the user about the product, the feature and the brand, recommends the best video type from 12 (teaser, kinetic type, UI hero reveal, feature drop, roundup, before/after, problem→solution, use-case montage, integration, milestone, launch-week series, kinetic shape brand film), or rebuilds the motion of a reference video the user loves, captures real product screens through Claude in Chrome or asks for a precise shot list, then builds, reviews and renders. Optional ElevenLabs voice-over. Use for "launch video", "feature announcement video", "promo for our new feature", "changelog clip", "teaser", "launch week videos".
 ---
 
+
+> **إيه الحكاية؟ rule:** when this skill is used for one of the user's «إيه الحكاية؟» videos, the script must carry the bio line on a hook, word for word «ولو عايز تعرف تعمل فيديوهات زي كده إزاي… دوس على اللينك اللي في البايو.», about 50–65% in, right on a tease the next line pays off, then «نرجع لـ…» (full rule: `.claude/skills/sketch/SKILL.md`, section 1).
+
 # Product Launch Motion
 
 Turn a product or feature into a launch video that looks hand-made by a motion studio, generated entirely in code.
