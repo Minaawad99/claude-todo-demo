@@ -270,6 +270,9 @@ def fx_rotor(d=4.0, rate=6.5):   # main rotor "chop": low thumps per blade pass 
 def fx_windmill(d=3.0):          # rotor coasting without the engine: slower chop, airy
     return fx_rotor(d, 4.2) * 0.6 + lp_fast(noise(int(d * SR)), 1200, 1) * 0.3 * env(int(d * SR), .5, .5)
 
+def fx_heartbeat(d=0.75):      # one heartbeat, "lub-dub": two soft low thumps 0.28 s apart
+    t = t_(d); th = lambda t0, f, a: a * np.sin(2 * np.pi * (f * np.exp(-np.clip(t - t0, 0, None) * 9) + 38) * (t - t0)) * np.exp(-np.clip(t - t0, 0, None) * 16) * (t >= t0)
+    return lp_fast(th(0, 70, 1.0) + th(0.28, 85, 0.7), 400, 2).astype(np.float32)
 FX = {k[3:]: v for k, v in globals().items() if k.startswith("fx_")}
 
 # ── music bed: soft chords + plucks, 84 bpm, voice band carved out ──

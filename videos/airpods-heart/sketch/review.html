@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#d8cfbb;display:flex;flex-wrap:wrap;gap:8px;padding:8px}svg{width:400px;height:491px;background:#eee5d0}</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;700;800&family=Noto+Sans:wght@700;800&display=swap" rel="stylesheet"></head><body>
+<script src="../../_templates/people/person.js"></script><script src="draw.js"></script>
+<script>
+window.__t = 1.1;
+function S(inner){document.body.insertAdjacentHTML('beforeend','<svg viewBox="0 0 640 786">'+inner+'</svg>');}
+S(AP.bud(320,330,2.4,{glow:.8}) + AP.sensorFace(320,640,1.6,.8));
+S(AP.earCut({glow:1}).svg);
+S(AP.skin(40,260,560,{light:1,labels:1,meter:1}).svg);
+S(AP.heart(320,380,2.2) + AP.phone(500,620,.8,{}) + AP.graph(30,40,580,160,2.4,{dots:1}));
+var r=AP.runner(320,700,1.1,1.2); S('<line x1="0" y1="700" x2="640" y2="700" stroke="#2a2016" stroke-width="2"/>'+r.svg);
+S('<g transform="translate(320 200)">'+AP.watchBack(1.4)+'</g>'+AP.finger(380,420,1.4,1)+AP.mic(120,650,1)+AP.snow(500,650,40,.3)+AP.earTip(250,640,22,0,'S')+AP.earTip(330,640,30,1,'M'));
+</script></body></html>
