@@ -142,9 +142,9 @@
   // 8 channel + script
   var SC = ['<b>لو</b> حفرت حفرة في الرملة، يبقى عندك بير…', '<b>بس المشكلة</b> إن الرملة بتقع عليك…', '<b>عشان كده</b> بتبطّن الحيطة بحلقات خرسانة…', '<b>بس</b> الميه طالعة مالحة…', '<b>عشان كده</b> بتحفر لحد طبقة…'];
   scene('<div class="bubble cl" style="right:40px;top:50px">اسم قناتك إيه؟ وجملة الختام؟</div><div class="bubble me" id="me" style="right:70px;top:88px">«قناة البنّا» · «نبني إيه الجاية؟»</div>' +
-    '<div class="doc" style="right:40px;top:135px;width:330px;height:170px"><div class="k" style="margin-bottom:3px">script.txt</div>' + SC.map(function (s) { return '<div class="sl">' + s + '</div>'; }).join('') + '</div>' +
+    '<div class="doc" id="doc8" style="right:40px;top:135px;width:330px;height:170px"><div class="k" style="margin-bottom:3px">script.txt</div>' + SC.map(function (s) { return '<div class="sl">' + s + '</div>'; }).join('') + '</div>' +
     '<div class="card" id="fact" style="left:40px;top:150px;width:200px"><h4>✓ اتأكد من كل رقم</h4><p>بحث، وروابط المصادر في SOURCES.md</p></div><div class="btn" id="ok" style="left:90px;top:245px;background:var(--ok)">موافق ✓</div>',
-    function (u, d) { show(q(8, '#me'), (u - 1.2) / .4); var per = (d - 4.4) / 5; qa(8, '.sl').forEach(function (el, i) { var x = clamp((u - 2.0 - i * per) / per, 0, 1); el.style.opacity = x > 0 ? 1 : 0; el.style.clipPath = 'inset(0 0 0 ' + ((1 - x) * 100) + '%)'; }); popIn(q(8, '#fact'), (u - 5.8) / .5); popIn(q(8, '#ok'), (u - (d - 1.8)) / .5); });
+    function (u, d) { show(q(8, '#me'), (u - 1.2) / .4); show(q(8, '#doc8'), (u - 1.5) / 1.6, 60); var per = (d - 4.4) / 5; qa(8, '.sl').forEach(function (el, i) { var x = clamp((u - 2.0 - i * per) / per, 0, 1); el.style.opacity = x > 0 ? 1 : 0; el.style.clipPath = 'inset(0 0 0 ' + ((1 - x) * 100) + '%)'; }); popIn(q(8, '#fact'), (u - 5.8) / .5); popIn(q(8, '#ok'), (u - (d - 1.8)) / .5); });
 
   // 9 pipeline
   var P9 = ['الصوت', 'المشهد', 'تمثيل الراجل', 'فحص كل لقطة', 'المؤثرات الصوتية'];
