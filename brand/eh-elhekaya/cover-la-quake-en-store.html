@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><title>Reel cover — LA earthquake (en-store)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@600;700;800;900&family=Noto+Sans+Arabic:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* the reel cover on the Gemini image the user made from our prompt (after the real LAX live-cam / store CCTV frames):
+     full bleed 540×960, dark fades top (0–300) and bottom (680–960), everything that matters inside y 120–840 */
+  body { margin: 0; background: #000; }
+  .cover { position: relative; width: 540px; height: 960px; overflow: hidden; background: #000; }
+  .bg { position: absolute; inset: 0; width: 540px; height: 960px; object-fit: cover; object-position: 50% 50%; }
+  .fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.6) 22%, rgba(0,0,0,0) 34%, rgba(0,0,0,0) 66%, rgba(0,0,0,.7) 76%, rgba(0,0,0,.95) 100%); }
+  .t { position: absolute; left: 24px; right: 64px; margin: 0; text-align: center; font-family: 'Noto Sans'; text-shadow: 0 3px 12px rgba(0,0,0,.75); }
+</style></head><body>
+<div class="cover"><img class="bg" src="la-quake-gemini-store.jpg" alt=""><div class="fade"></div>
+<p class="t" style="top:128px;font:700 15px Noto Sans;color:#d9d4c8">Here's the Deal</p>
+<p class="t" style="top:150px;font:900 40px/1.15 Noto Sans;color:#fff">Why did LA<br>just <span style="color:#f2c230">shake?</span></p>
+<p class="t" style="top:732px;font:900 29px/1.25 Noto Sans;color:#fff"><span style="color:#f2c230">M5.0</span>, 7 miles under the sea<br><span style="font-size:23px;color:#d9d4c8">and the tower guessed 7.5</span></p>
+</div></body></html>
