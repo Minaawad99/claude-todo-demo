@@ -61,23 +61,24 @@ a(L(13) + 0.3, 'squeeze', 0.3); paper(C(13, 2));
 lab(14, 2.0); scribble(C(14, 2) + 0.1);
 a(L(15) + 0.3, 'pop', 0.3);
 a(L(16) + 0.6, 'creak', 0.35); a(C(16, 2), 'squeeze', 0.25);
-a(L(17) + 0.05, 'boom', 0.55); a(L(17) + 0.1, 'thud', 0.45); paper(C(17, 2) + 1.2);
-a(L(18) + 0.2, 'creak', 0.25); a(L(18) + 1.5, 'snip', 0.4);
-lab(19, 0.7); lab(19, 2.4);
-a(L(20) + 0.3, 'boom', 0.25); paper(C(20, 1)); a(C(20, 2), 'rumble' in {} ? 'rumble' : 'boom', 0.2); paper(C(20, 2) + 0.1);
-a(L(21) + 0.5, 'clink', 0.35); a(L(21) + 0.8, 'thud', 0.3); a(L(21) + 1.3, 'clink', 0.3); a(C(21, 2) + 0.7, 'zap', 0.3);
-a(L(23) + 0.2, 'idle', 0.18, 1.6); lab(23, 1.6); a(C(23, 3) - 0.2, 'jet', 0.35, 2.4);
-a(L(24) + 0.2, 'tick', 0.2); ding(L(24) + 0.5);
-paper(L(25) + 0.1); paper(C(25, 2)); ding(C(25, 2) + 0.9);
-paper(L(26) + 0.2); ding(C(26, 3) + 0.3);
-a(L(27) + 0.2, 'creak', 0.25); scribble(C(27, 3));
-lab(28, 0.3); a(C(28, 2) + 1.4, 'boom', 0.2);
-a(L(29) + 0.5, 'boom', 0.3); ding(L(29) + 1.1);
-const tS = C(29, 1);   // the store footage: the shelves rattle, bottles smash
+a(L(19) + 0.05, 'boom', 0.55); a(L(19) + 0.1, 'thud', 0.45); paper(C(19, 2) + 1.2);
+a(L(20) + 0.2, 'creak', 0.25); a(L(20) + 1.5, 'snip', 0.4);
+lab(21, 0.7); lab(21, 2.4);
+a(L(22) + 0.3, 'boom', 0.25); paper(C(22, 1)); a(C(22, 2), 'rumble' in {} ? 'rumble' : 'boom', 0.2); paper(C(22, 2) + 0.1);
+a(L(23) + 0.5, 'clink', 0.35); a(L(23) + 0.8, 'thud', 0.3); a(L(23) + 1.3, 'clink', 0.3); a(C(23, 2) + 0.7, 'zap', 0.3);
+a(L(25) + 0.2, 'idle', 0.18, 1.6); lab(25, 1.6); a(C(25, 3) - 0.2, 'jet', 0.35, 2.4);
+a(L(26) + 0.2, 'tick', 0.2); ding(L(26) + 0.5);
+paper(L(27) + 0.1); paper(C(27, 2)); ding(C(27, 2) + 0.9);
+paper(L(28) + 0.2); ding(C(28, 3) + 0.3);
+a(L(29) + 0.2, 'creak', 0.25); scribble(C(29, 3));
+lab(30, 0.3); a(C(30, 2) + 1.4, 'boom', 0.2);
+a(L(31) + 0.5, 'boom', 0.3); ding(L(31) + 1.1);
+a(L(17) + 0.25, 'pop', 0.35);   // the bio pill
+const tS = C(31, 1);   // the store footage: the shelves rattle, bottles smash
 a(tS + 0.2, 'creak', 0.3); a(tS + 0.5, 'clink', 0.45); a(tS + 0.9, 'clink', 0.4); a(tS + 1.4, 'thud', 0.35); a(tS + 3.4, 'clink', 0.45); a(tS + 3.7, 'clink', 0.4); a(tS + 4.0, 'thud', 0.3); a(tS + 5.1, 'clink', 0.35);
-a(L(30) + 0.5, 'pop', 0.3); a(C(30, 2) + 0.1, 'pop', 0.3); a(C(30, 3) + 0.1, 'pop', 0.3); a(C(30, 4) + 0.1, 'pop', 0.3);
-a(C(31, 1), 'tick', 0.2); ding(C(31, 2) + 0.3);
-ding(L(33) + 1.4);
+a(L(32) + 0.5, 'pop', 0.3); a(C(32, 2) + 0.1, 'pop', 0.3); a(C(32, 3) + 0.1, 'pop', 0.3); a(C(32, 4) + 0.1, 'pop', 0.3);
+a(C(33, 1), 'tick', 0.2); ding(C(33, 2) + 0.3);
+ding(L(35) + 1.4);
 
 // music plays only when sfx.py is run with --music, and that only when the user asked for music in this video
 const MUSIC = has('music-soft') ? 'music-soft' : null;

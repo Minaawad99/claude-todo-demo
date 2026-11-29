@@ -56,6 +56,15 @@ Captions in short chunks: `"chunk": 3.5` in `CFG`, and `SPLIT` for any chunk ove
 5. **«ونتيجة لإيه»:** what else drives it, and what changes it.
 6. **The myth:** «وناس كتير فاكرة إن… لأ.»
 7. **The recap:** «يعني من الآخر…» in 3–4 short clauses.
+   **The mid-video bio line (always, the user's rule, the same as story-2d's; missed once in «زلزال لوس أنجلوس»):** about
+   50–65% in, right after the line that builds the most suspense (the pressure building before the snap, the moment before
+   the answer), add «ولو عايز تعرف تعمل فيديوهات زي كده إزاي… دوس على اللينك اللي في البايو.» and then a way back in
+   («نرجع لـ…»), and the next line pays the suspense off. On screen: the frame holds on the suspense drawing (still moving
+   a little) and a yellow pill «اللينك في البايو ↑» pops near the top, with one soft `pop`. In an English episode the line
+   is "And if you want to make videos like this, tap the link in my bio." In the voice style add "say the bio line warmly
+   and quickly, like a friendly aside, then drop back into the tension". Voiced late, voice it in context (the line before,
+   the bio line, the way back in, the line after) and cut it out at its pauses: a short line alone makes the TTS read the
+   style text aloud. `videos/la-quake-eg/splice_bio.py` splices it into an approved take.
 8. **The odd fact:** «والأغرب…»
 9. **Sign-off:** «ودي كانت حكاية …»
 10. **Last line:** «قولولنا، عايزين تعرفوا حكاية إيه المرة الجاية؟»

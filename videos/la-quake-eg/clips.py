@@ -7,8 +7,8 @@ import json, numpy as np, soundfile as sf
 # slot = seconds of gap; say = how long the clip line's words stay as the timed line; text = the words heard.
 CLIPS = [
     {"after": -1, "file": "atc-goaround", "slot": 6.9, "say": 6.0, "text": "«دلتا 1972، ارجع لفوق… عندنا زلزال كبير!»"},
-    {"after": 20, "file": "atc-radar", "slot": 2.7, "say": 2.2, "text": "«إحنا بنفقد كل الرادارات الأرضية هنا!»"},
-    {"after": 29, "file": "atc-75", "slot": 4.9, "say": 4.3, "text": "«إحنا غالبًا لسه جالنا زلزال حوالي 7.5!»"},
+    {"after": 22, "file": "atc-radar", "slot": 2.7, "say": 2.2, "text": "«إحنا بنفقد كل الرادارات الأرضية هنا!»"},
+    {"after": 31, "file": "atc-75", "slot": 4.9, "say": 4.3, "text": "«إحنا غالبًا لسه جالنا زلزال حوالي 7.5!»"},
 ]
 T = json.loads(open("narr-timing.js", encoding="utf-8").read().split("=", 1)[1].rstrip().rstrip(";"))
 NL = T["lines"]; x, sr = sf.read("voice-narr.wav", dtype="float32")
