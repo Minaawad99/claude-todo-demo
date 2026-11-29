@@ -60,6 +60,23 @@ Captions in short chunks: `"chunk": 3.5` in `CFG`, and `SPLIT` for any chunk ove
 9. **Sign-off:** «ودي كانت حكاية …»
 10. **Last line:** «قولولنا، عايزين تعرفوا حكاية إيه المرة الجاية؟»
 
+**The link line, fixed in every sketch video (the user's rule after «وجع الصدر قبل الدورة»):** every episode says, word for
+word, once:
+
+> «ولو عايز تعرف تعمل فيديوهات زي كده إزاي، دوس على اللينك اللي في البايو.»
+
+- Same words in every video, even when the rest of the script speaks to a woman. Don't reword it, shorten it or add «ونكمّل».
+- **You choose where it goes, and it must not cut the topic.** Put it on a hook: right after a «طب…؟» question is asked
+  and before its answer, at the end of a finished step, in the first third to half of the video (about 25–45 s). The
+  viewer has a question open, so they stay through the line to hear the answer. Never in the middle of an explanation, an
+  analogy or a list, and never in the opening hook, the recap or the ending.
+- **Voice:** it is part of `script.txt` and recorded with the rest. If the voice is already approved, record only that
+  line with `tts.py --lines i-i` and the same style, and splice it in with a normal 0.2 s pause on each side.
+- **Picture (as in the user's «القشرة» episode):** crossfade to a phone in the card's style: a round avatar, «إيه
+  الحكاية؟» under it, an orange button «🔗 اللينك» and a 3×3 grid of posts; a hand comes in and taps the button. Caption chunks:
+  «ولو عايز تعرف تعمل فيديوهات زي كده إزاي،» / «دوس على **اللينك**» / «اللي في **البايو**.» with the key word in orange. A
+  soft tap sound on the press. Then crossfade back to the drawing for the answer.
+
 **Wording:**
 - Numbers are words in the script and digits in the caption, set with `CAPTEXT` in `episode.py`.
 - Short phrases; the template splits each line into caption chunks of about 5 words.
@@ -113,6 +130,18 @@ python3 ../map_timing.py voice-raw.wav raw-timing.json voice.wav timing.js --max
 
 ## 3. Drawings: real shapes, the reference's hand
 
+- **The human body is drawn from real anatomy (the user's rule, fixed):** anything in or on the body (an organ, a gland,
+  a joint, a vessel, skin layers, a cut through a breast or a uterus) is drawn from real anatomy pictures: Gray's Anatomy
+  plates, medical illustrations and photos on Wikimedia Commons, textbook cross-sections. Get the real shape, layers,
+  proportions and where each part sits, then draw it in this style. Never a made-up blob or a cartoon organ. List the
+  pictures in `refs/SOURCES.md`.
+- **The layout of the user's latest episodes («عداد الكارت», «اللولب», «القشرة», fixed):** the drawing fills the top two
+  thirds of the card and is cropped by the panel edges; under it a rule, and under that one short caption line with
+  the key word in colour (orange, or slate blue for a person or a term). Soft flat fills with light shading and warm
+  dark-brown outlines. Body drawings are real cut-aways (the uterus with tubes and ovaries in «اللولب», the skin block
+  with hair roots in «القشرة»). A magnifier circle on the detail being explained; small coloured tags (orange, olive,
+  blue) as labels; symptom or warning cards as framed icons with a word under each; people from the person kit in the
+  hook and in the analogies (the doorman, the doctor). Each label or card that appears gets a small pop.
 - **Research first.** Look at real photos of the objects (Wikimedia Commons, one request at a time, User-Agent with the
   repo URL). Look at the matching reference sheet in `videos/_reference/tabizzay/sheets/` as well. Note the sources in
   `refs/SOURCES.md`.
