@@ -8,7 +8,7 @@
   html, body { background: #000; }
   .stage { position: relative; width: 640px; height: 360px; overflow: hidden; background: var(--bg); font-family: "Noto Sans Arabic", sans-serif; color: var(--ink); }
   #grid { position: absolute; inset: -40px; background-image: radial-gradient(#d9cfb9 1px, transparent 1.2px); background-size: 18px 18px; opacity: .7; }
-  #blob { position: absolute; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(255,210,58,.30), transparent 70%); }
+  #blob { position: absolute; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(255,205,50,.42), transparent 70%); }
   .brand { position: absolute; top: 12px; right: 14px; z-index: 5; background: linear-gradient(#d8402c, #9e2414); border: 1.5px solid #5a140a; color: #fff; font-weight: 900; font-size: 10px; padding: 1px 8px 3px; border-radius: 6px; }
   .steps { position: absolute; top: 13px; left: 14px; z-index: 5; display: flex; gap: 5px; direction: ltr; }
   .steps span { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 1.5px solid var(--line); font: 800 10px/15px "Noto Sans Arabic"; text-align: center; color: var(--muted); }
@@ -144,7 +144,7 @@
   scene('<div class="bubble cl" style="right:40px;top:50px">اسم قناتك إيه؟ وجملة الختام؟</div><div class="bubble me" id="me" style="right:70px;top:88px">«قناة البنّا» · «نبني إيه الجاية؟»</div>' +
     '<div class="doc" style="right:40px;top:135px;width:330px;height:170px"><div class="k" style="margin-bottom:3px">script.txt</div>' + SC.map(function (s) { return '<div class="sl">' + s + '</div>'; }).join('') + '</div>' +
     '<div class="card" id="fact" style="left:40px;top:150px;width:200px"><h4>✓ اتأكد من كل رقم</h4><p>بحث، وروابط المصادر في SOURCES.md</p></div><div class="btn" id="ok" style="left:90px;top:245px;background:var(--ok)">موافق ✓</div>',
-    function (u, d) { show(q(8, '#me'), (u - 1.2) / .4); qa(8, '.sl').forEach(function (el, i) { show(el, (u - 2.0 - i * .6) / .4, 6); }); popIn(q(8, '#fact'), (u - 5.8) / .5); popIn(q(8, '#ok'), (u - (d - 1.8)) / .5); });
+    function (u, d) { show(q(8, '#me'), (u - 1.2) / .4); var per = (d - 4.4) / 5; qa(8, '.sl').forEach(function (el, i) { var x = clamp((u - 2.0 - i * per) / per, 0, 1); el.style.opacity = x > 0 ? 1 : 0; el.style.clipPath = 'inset(0 0 0 ' + ((1 - x) * 100) + '%)'; }); popIn(q(8, '#fact'), (u - 5.8) / .5); popIn(q(8, '#ok'), (u - (d - 1.8)) / .5); });
 
   // 9 pipeline
   var P9 = ['الصوت', 'المشهد', 'تمثيل الراجل', 'فحص كل لقطة', 'المؤثرات الصوتية'];
@@ -182,10 +182,10 @@
       var on = k === i ? clamp(u / .35, 0, 1) : (k === i - 1 ? clamp(1 - u / .35, 0, 1) : 0);
       S[k].el.style.opacity = on; S[k].el.style.display = on > 0 ? 'block' : 'none';
       if (on > 0) { var uu = k === i ? u : (T[k + 1].start - .2 - (T[k].start - .2)) + u, dd = k === i ? d : (T[k + 1].start - T[k].start);
-        var z = uu / dd; S[k].el.style.transform = 'translate(' + (Math.sin(uu * .9 + k) * 5) + 'px,' + (Math.cos(uu * .7 + k) * 3) + 'px) scale(' + (1.01 + .07 * z) + ')'; S[k].draw(uu, dd, t); }
+        var z = uu / dd; S[k].el.style.transform = 'translate(' + (Math.sin(uu * .9 + k) * 7) + 'px,' + (Math.cos(uu * .7 + k) * 4) + 'px) scale(' + (1.01 + .09 * z) + ')'; S[k].draw(uu, dd, t); }
     }
     document.getElementById('grid').style.transform = 'translate(' + (-t * 14 % 18) + 'px,' + (-t * 9 % 18) + 'px)';
-    var b = document.getElementById('blob'); b.style.left = (120 + 160 * Math.sin(t * .23)) + 'px'; b.style.top = (-120 + 90 * Math.cos(t * .31)) + 'px';
+    var b = document.getElementById('blob'); b.style.left = (110 + 190 * Math.sin(t * .5)) + 'px'; b.style.top = (-110 + 120 * Math.cos(t * .63)) + 'px';
     var sp = steps.children; for (var j = 0; j < 6; j++) sp[j].className = STEP[i] === j + 1 ? 'on' : (STEP[i] > j + 1 || (i >= 8 && i < 12) ? 'done' : '');
     steps.style.opacity = STEP[i] ? 1 : 0;
   };
