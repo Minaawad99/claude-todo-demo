@@ -35,22 +35,23 @@ const drone = (t, dur, from) => rec(t, 'space-drone', 0.12, from || 0.3, Math.mi
 
 // ── this client video: hook card (0–1) → panel (2–16) → product card (17–18); no bumper, no ask box ──
 a(L(0) + 0.1, 'chime', 0.3);                                                                            // the hook card opens
-[2, 4, 5, 8, 9, 10, 11, 13, 14, 15].forEach(swipe);
+[2, 4, 5, 7, 8, 9, 10, 11, 13, 14, 15].forEach(swipe);
 const CLIP = window.TIMING.clip;   // Huda's full-screen product clip (render.sh lays it over the page)
 if (CLIP) { a(CLIP.start, 'whoosh', 0.35); a(CLIP.start + 1.2, 'chime', 0.25); ding(CLIP.start + 4.6); }                                                 // one flip per new drawing
 const CH = (i, k) => L(i) + D(i) * (k / 4);                                                             // rough chunk times
 ding(L(2) + 1.0); ding(L(3) + 0.8);                                                                     // 20–33 %, 3–28 %
 scribble(L(4) + 0.5); scribble(L(4) + 1.3);                                                             // طبيعية ✓ صناعية ✓
 for (let k = 1; k < 4; k++) lab(5, D(5) * k / 4); lab(6, 0.9); lab(6, 2.0);                            // the four causes
-ding(L(8) + 1.0);                                                                    // the can; 44 %
+paper(L(7) + 0.1); ding(L(8) + 1.0);                                                                    // the can; 44 %
 scribble(L(9) + 0.3); scribble(L(9) + 1.9); scribble(L(9) + 3.6);                                      // three ✓
 ding(L(10) + 1.2); scribble(L(10) + 2.6);                                                               // 100 %; ✗ casein
 a(L(11) + 2.6, 'snip', 0.35); lab(11, 4.4); ding(L(12) + 0.3);                                         // the chain is cut; peptides; 36 %
 a(L(13) + 0.4, 'snip', 0.3); a(L(13) + 0.9, 'snip', 0.3); scribble(L(13) + 2.4); scribble(L(13) + 3.6);
 scribble(L(14) + 0.3); scribble(L(14) + 1.3); scribble(L(14) + 2.2);
 lab(15, 0.9); lab(16, 0.2); lab(16, 1.2);
-a(L(17) + 0.1, 'chime', 0.35); for (let k = 0; k < 5; k++) a(L(17) + 0.3 + k * 0.15, 'tick', 0.16);   // the product card builds
-ding(L(18) + 0.3);
+// the product clip covers lines 17–18; the product card shows when it ends
+const CARD = CLIP ? CLIP.start + 5.97 : L(17);
+a(CARD + 0.05, 'chime', 0.35); for (let k = 0; k < 5; k++) a(CARD + 0.25 + k * 0.15, 'tick', 0.16);
 
 // music plays only when sfx.py is run with --music, and that only when the user asked for music in this video
 const MUSIC = has('music-soft') ? 'music-soft' : null;
