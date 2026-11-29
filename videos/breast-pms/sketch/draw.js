@@ -73,6 +73,7 @@ function breast(x0, y0, s, o) {
     var mid = [lerp(sin[0], E[0], .5), lerp(sin[1], E[1], .5)];
     var tr = [[N[0] - 4, N[1] + (E[1] - N[1]) * .02], sin, mid, E];
     g += line(tr.map(T), INK, 6.4 * s) + line(tr.map(T), hiD ? ORANGE : DUCT, 3.8 * s);
+    for (var q = 0; q < 2; q++) { var ph = ((t * .22 + q * .5 + li * .13) % 1), pp = ph < .5 ? [lerp(E[0], mid[0], ph * 2), lerp(E[1], mid[1], ph * 2)] : [lerp(mid[0], sin[0], ph * 2 - 1), lerp(mid[1], sin[1], ph * 2 - 1)], cq = T(pp); g += '<circle cx="' + f(cq[0]) + '" cy="' + f(cq[1]) + '" r="' + f(2.6 * s) + '" fill="' + (hiD ? '#fff3d0' : '#f6d4cc') + '" opacity="' + f(.85 * Math.sin(ph * Math.PI)) + '"/>'; }
     g += '<ellipse cx="' + f(T(sin)[0]) + '" cy="' + f(T(sin)[1]) + '" rx="' + f(8 * s) + '" ry="' + f(4.5 * s) + '" fill="' + (hiD ? ORANGE : DUCT) + '" stroke="' + INK + '" stroke-width="1.3"/>';
     // side branches off the middle of the duct and the end: each ends in a lobule (a bunch of acini)
     var buds = [E, [mid[0] + (rnd(li) - .5) * 30 - 10, mid[1] + (li % 2 ? 26 : -26)], [lerp(mid[0], E[0], .55) - 6, lerp(mid[1], E[1], .55) + (li % 2 ? -24 : 24)]];
@@ -81,7 +82,7 @@ function breast(x0, y0, s, o) {
       var n = 7, R = (5.8 + 4.2 * k) * s, sp = 8.5 + 4.2 * k;
       for (var a = 0; a < n; a++) {
         var an = a / n * Math.PI * 2 + li + bi, pr = a === 0 ? 0 : sp, cx = B[0] + Math.cos(an) * pr * .9, cy = B[1] + Math.sin(an) * pr;
-        var breathe = k > 0 ? 1 + .04 * Math.sin(t * 2.2 + li + a) * k : 1, c2 = T([cx, cy]);
+        var breathe = 1 + (.035 + .04 * k) * Math.sin(t * 2.2 + li + a), c2 = T([cx, cy]);
         g += circ(c2[0], c2[1], R * breathe, hiG ? mix(GLAND, ORANGE, .45) : GLAND, 1.4) + '<circle cx="' + f(c2[0] - R * .3) + '" cy="' + f(c2[1] - R * .3) + '" r="' + f(R * .28) + '" fill="#f5c3bb"/>';
       }
     });
@@ -148,13 +149,14 @@ function cycle(x, y, w, h, o) {
     if (!o.only || o.only === "e") g += line(curve(E), INK, 7) + line(curve(E), BLUE, 4.5);
     if (!o.only || o.only === "p") g += line(curve(Pg), INK, 8) + line(curve(Pg), ORANGE, 5.5);
   }
+  if (upto > 1 && !o.still) { var td = Math.max(.5, upto - 1.5 + 1.2 * Math.sin(now() * .8)), tx = x + td * dx; g += '<path d="M' + f(tx) + ' ' + f(y + 18) + ' V' + f(y + h - 34) + '" stroke="' + INK + '" stroke-width="1.6" stroke-dasharray="6 6" opacity=".45"/>'; if (!o.only || o.only !== 'none') { var en = o.only === 'e' ? E(upto) : Pg(upto); g += '<circle cx="' + f(x + upto * dx) + '" cy="' + f(base - en * H) + '" r="' + f(7 + 2.5 * Math.sin(now() * 3)) + '" fill="' + (o.only === 'e' ? BLUE : ORANGE) + '" stroke="' + INK + '" stroke-width="2"/>'; } }
   if (upto >= 14) g += '<path d="M' + f(x + 13.5 * dx) + ' ' + f(y + h - 34) + ' l6 -12 l6 12z" fill="#e7b93c" stroke="' + INK + '" stroke-width="1.4"/>';
   return g;
 }
 
 // a kitchen sponge, side view; k 0 dry (thin, pale) .. 1 soaked (thick, darker, drops)
 function sponge(x, y, w, k) {
-  var h = w * (.32 + .22 * k), g = "", t = now(), col = mix("#e8c64a", "#c9a32d", k);
+  var h = w * (.32 + .22 * k), g = "", t = now(), col = mix("#e8c64a", "#c9a32d", k); y += 3 * Math.sin(t * 1.5 + x * .01);
   g += shape([[x, y], [x + w, y - 4], [x + w + 6, y - h], [x + 4, y - h - 6]], col, 2.6);
   g += shape([[x + 4, y - h - 6], [x + w + 6, y - h], [x + w + 2, y - h - 18], [x + 2, y - h - 22]], "#4f7a56", 2.4);
   for (var i = 0; i < 26; i++) { var px = x + 12 + rnd(i + w) * (w - 24), py = y - 8 - rnd(i * 3 + w) * (h - 20); g += '<ellipse cx="' + f(px) + '" cy="' + f(py) + '" rx="' + f(3 + rnd(i) * 4) + '" ry="' + f(2 + rnd(i * 2) * 3) + '" fill="' + mix(col, "#8a6a18", .45) + '"/>'; }
@@ -183,7 +185,7 @@ function phone(cx, cy, s, press) {
   g += '<rect x="' + f(x + 12 * s) + '" y="' + f(y + 14 * s) + '" width="' + f(w - 24 * s) + '" height="' + f(h - 28 * s) + '" rx="' + f(24 * s) + '" fill="' + CREAM + '"/>';
   g += circ(cx, y + 80 * s, 34 * s, "#e7a38f", 2.4) + txt(cx, y + 148 * s, "إيه الحكاية؟", 22 * s, INK);
   g += '<rect x="' + f(cx - 70 * s) + '" y="' + f(y + 160 * s) + '" width="' + f(140 * s) + '" height="' + f(8 * s) + '" rx="4" fill="#d9ccb0"/><rect x="' + f(cx - 50 * s) + '" y="' + f(y + 176 * s) + '" width="' + f(100 * s) + '" height="' + f(8 * s) + '" rx="4" fill="#d9ccb0"/>';
-  var pr = press || 0, bs = 1 - .06 * Math.sin(Math.min(1, pr) * Math.PI);
+  var pr = press || 0, bs = (1 - .06 * Math.sin(Math.min(1, pr) * Math.PI)) * (1 + .04 * Math.sin(now() * 3.2));
   g += '<g transform="translate(' + f(cx) + ' ' + f(y + 218 * s) + ') scale(' + f(bs) + ')"><rect x="' + f(-74 * s) + '" y="' + f(-20 * s) + '" width="' + f(148 * s) + '" height="' + f(40 * s) + '" rx="' + f(20 * s) + '" fill="' + (pr > .5 ? "#a3452a" : ORANGE) + '" stroke="' + INK + '" stroke-width="2"/>' + txt(10 * s, 8 * s, "اللينك", 20 * s, CREAM) + '<g transform="translate(' + f(-34 * s) + ' ' + f(-1 * s) + ') rotate(-45)"><rect x="' + f(-9 * s) + '" y="' + f(-4 * s) + '" width="' + f(12 * s) + '" height="' + f(8 * s) + '" rx="' + f(4 * s) + '" fill="none" stroke="' + CREAM + '" stroke-width="2.4"/><rect x="' + f(-3 * s) + '" y="' + f(-4 * s) + '" width="' + f(12 * s) + '" height="' + f(8 * s) + '" rx="' + f(4 * s) + '" fill="none" stroke="' + CREAM + '" stroke-width="2.4"/></g></g>';
   for (var i = 0; i < 9; i++) { var gx = cx - 90 * s + (i % 3) * 62 * s, gy = y + 262 * s + Math.floor(i / 3) * 62 * s; g += '<rect x="' + f(gx) + '" y="' + f(gy) + '" width="' + f(56 * s) + '" height="' + f(56 * s) + '" rx="4" fill="#ddd0b4" stroke="' + INK + '" stroke-width="1.4"/>'; }
   if (pr > 0) {   // a hand comes in from below right and the index finger taps the button

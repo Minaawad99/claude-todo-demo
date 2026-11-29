@@ -168,7 +168,7 @@ function tag(text, x, y, k, sz, col) { k = pop(k == null ? 1 : k); if (k <= 0) r
 // people from the shared person kit. Camera: the «طب إزاي؟» move — the frame holds still on one drawing, then flies
 // (~1.8 s) onto the part being talked about and later back out. Life is calm and only on what is being said.
 var BX = 110, BY = 110, BSC = 1.2;                                   // the breast section in the panel
-var WIDE = [320, 393, 1], LOB = [222, 372, 2.1], DUCT = [360, 470, 1.7], NRV = [330, 470, 1.5];
+var WIDE = [320, 393, 1], GL = [300, 400, 1.15], CH_E = [270, 390, 1.15], CH_P = [400, 390, 1.15], LIG = [360, 300, 1.25], LUMP = [320, 380, 1.25], LOB = [222, 372, 2.1], DUCT = [360, 470, 1.7], NRV = [330, 470, 1.5];
 function br(o) { return BZ.breast(BX, BY, BSC, o || {}); }
 function sec(o) { return br(o).svg; }
 function lp(t) { return .5 + .5 * Math.sin(t * 2.2); }               // a slow breath for glows
@@ -183,7 +183,7 @@ function hand(x, y, s, rot) {   // a hand pressing (for «أي لمسة»): the 
 }
 
 // 4 · «طب إيه اللي جوه الصدر أصلاً؟» — the cut opens: the section appears, a big question mark
-shot(4, still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + appear(at(u, 0, .8), sec({})) + G("", T("؟", 540, 200, 140, ORANGE, 800), at(u, .3, .3)); });
+shot(4, fly(WIDE, GL, 1.8), function (u, d, t) { return paper() + appear(at(u, 0, .8), sec({})) + G("", T("؟", 540, 200, 140, ORANGE, 800), at(u, .3, .3)); });
 // 5 · small glands that make milk, like bunches of grapes; thin ducts to the nipple; fat and many nerves around them
 shot(5, still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + sec({ hi: "gland" }) + lab(266, 196, 400, 150, "غدد اللبن", ORANGE, at(u, .3, .5)); });
 shot([5, 2], fly(WIDE, LOB, 1.8), function (u, d, t) { return paper() + sec({ hi: "gland" }); });
@@ -194,24 +194,24 @@ shot([5, 4], fly(LOB, DUCT, 1.8), function (u, d, t) { return paper() + sec({ hi
 shot([5, 5], still(DUCT[0], DUCT[1], DUCT[2]), function (u, d, t) { return paper() + sec({ hi: "duct" }) + lab(400, 534, 420, 620, "مواسير", "#b8463a", at(u, .1, .5)); });
 shot([5, 6], fly(DUCT, WIDE, 1.8), function (u, d, t) { return paper() + sec({ labels: false }) + lab(330, 660, 470, 700, "دهون", OLIVE, at(u, .2, .5)) + lab(338, 410, 470, 330, "أعصاب", "#b08a1e", at(u, 1, .5)); });
 // 6 · and the glands listen to the hormones
-shot(6, still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) {
+shot(6, fly(WIDE, [380, 330, 1.2], 1.8), function (u, d, t) {
   var s = paper() + sec({ hi: "gland" }); for (var i = 0; i < 3; i++) { var p = ((t * .35 + i / 3) % 1); s += G("", '<circle cx="' + f(560 - p * 220) + '" cy="' + f(150 + i * 60 + p * 140) + '" r="9" fill="' + BLUE + '" stroke="' + INK + '" stroke-width="2"/>', at(u, .2, .4) * (1 - p)); }
   return s + chipK("هرمونات", 520, 130, BLUE, at(u, .1, .3));
 });
 // 7 · what happens every month? — the 28-day strip
 shot(7, still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + BZ.cycle(40, 200, 560, 380, { upto: 28 * at(u, 0, d + .6), only: "none" }) + T("28 يوم", 320, 660, 28, INK, 800); });
 // 8 · first half: estrogen grows the ducts
-shot(8, still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + BZ.cycle(40, 200, 560, 380, { upto: 3 + 11 * at(u, 0, d), only: "e" }) + chipK("إستروجين", 170, 160, BLUE, at(u, .2, .3)); });
+shot(8, fly(WIDE, CH_E, 1.8), function (u, d, t) { return paper() + BZ.cycle(40, 200, 560, 380, { upto: 3 + 11 * at(u, 0, d), only: "e" }) + chipK("إستروجين", 170, 160, BLUE, at(u, .2, .3)); });
 shot([8, 2], still(DUCT[0], DUCT[1], DUCT[2]), function (u, d, t) { return paper() + sec({ hi: "duct" }) + chipK("إستروجين", 330, 330, BLUE, 1, 16); }, { tr: "in" });
 // 9 · after ovulation, another hormone: progesterone
-shot(9, still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + BZ.cycle(40, 200, 560, 380, { upto: 14 + 3 * at(u, 0, 1) }) + chipK("إستروجين", 170, 160, BLUE, 1) + G("", T("تبويض", 340, 660, 26, "#b08a1e", 800), at(u, .1, .3)); }, { tr: "out" });
-shot([9, 1], still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + BZ.cycle(40, 200, 560, 380, { upto: 17 + 9 * at(u, 0, d) }) + chipK("إستروجين", 170, 160, BLUE, 1) + chipK("بروجسترون", 470, 160, ORANGE, at(u, .1, .3)) + T("تبويض", 340, 660, 26, "#b08a1e", 800); });
+shot(9, still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + BZ.cycle(40, 200, 560, 380, { upto: 14 + 3 * at(u, 0, 1) }) + chipK("إستروجين", 240, 160, BLUE, 1) + G("", T("تبويض", 340, 660, 26, "#b08a1e", 800), at(u, .1, .3)); }, { tr: "out" });
+shot([9, 1], fly(WIDE, CH_P, 1.8), function (u, d, t) { return paper() + BZ.cycle(40, 200, 560, 380, { upto: 17 + 9 * at(u, 0, d) }) + chipK("إستروجين", 240, 160, BLUE, 1) + chipK("بروجسترون", 470, 160, ORANGE, at(u, .1, .3)) + T("تبويض", 340, 660, 26, "#b08a1e", 800); });
 // 10 · progesterone tells the breast: get ready, there may be a baby
-shot(10, still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) {
+shot(10, fly(WIDE, GL, 1.8), function (u, d, t) {
   return paper() + sec({ hi: "gland" }) + chipK("بروجسترون", 500, 130, ORANGE, 1) + G("", '<path d="M440 160 Q380 200 330 250" stroke="' + ORANGE + '" stroke-width="4" fill="none" stroke-dasharray="10 8"/>', at(u, .2, .5));
 });
-shot([10, 1], still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + sec({ hi: "gland", swell: .15 * at(u, 0, d) }) + chipK("جهّزي نفسك", 480, 130, ORANGE, at(u, 0, .3)); });
-shot([10, 2], still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) {
+shot([10, 1], still(GL[0], GL[1], GL[2]), function (u, d, t) { return paper() + sec({ hi: "gland", swell: .15 * at(u, 0, d) }) + chipK("جهّزي نفسك", 480, 130, ORANGE, at(u, 0, .3)); });
+shot([10, 2], fly(GL, WIDE, 1.8), function (u, d, t) {
   var baby = '<circle r="40" fill="#f3d1c0" stroke="' + INK + '" stroke-width="2.4"/><circle cx="-12" cy="-4" r="3" fill="' + INK + '"/><circle cx="12" cy="-4" r="3" fill="' + INK + '"/><path d="M-10 12 Q0 20 10 12" stroke="' + INK + '" stroke-width="2.4" fill="none"/><path d="M-6 -38 Q0 -50 8 -40" stroke="' + INK + '" stroke-width="2.4" fill="none"/>';
   return paper() + sec({ hi: "gland", swell: .15 }) + iconBox(520, 150, 140, baby, at(u, 0, .3)) + G("", T("؟", 590, 110, 50, ORANGE, 800), at(u, .3, .3));
 });
@@ -229,17 +229,17 @@ shot(12, still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) {
   var k = at(u, .3, d + 1.2), water = '<rect x="40" y="470" width="560" height="160" fill="#a9cbe0" opacity=".55"/>';
   return paper() + water + BZ.sponge(200, 520 - 40 * (1 - k), 240, k) + draw("M40 470 H600", 1, BLUE, 3);
 }, { tr: "out" });
-shot([12, 2], still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) {
+shot([12, 2], fly(WIDE, [400, 470, 1.25], 1.8), function (u, d, t) {
   return paper() + BZ.sponge(60, 470, 200, 0) + BZ.sponge(350, 470, 230, 1) + arrow(275, 420, 335, 420, INK, 4, at(u, 0, .4)) + chipK("ناشفة", 160, 560, "#6d6a64", 1, 20) + chipK("اتنفخت واتقلت", 465, 560, BLUE, at(u, .1, .3), 20);
 });
 // 13 · why does it hurt? — the swollen section, a big question mark
 shot(13, still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + sec({ swell: 1 }) + G("", T("؟", 540, 200, 140, ORANGE, 800), at(u, .1, .3)); });
 // 14 · the link line, on a hook: the phone, the finger taps «اللينك»
 shot(14, still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + BZ.phone(320, 390, 1.15, 0); });
-shot([14, 2], still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { var p = at(u, 0, .7); return paper() + BZ.phone(320, 390, 1.15, p > 0 ? .25 + .75 * p + (u > .9 && u < 1.3 ? .1 : 0) : 0); });
+shot([14, 2], fly(WIDE, [320, 340, 1.35], 1.8), function (u, d, t) { var p = at(u, 0, .7); return paper() + BZ.phone(320, 390, 1.15, p > 0 ? .25 + .75 * p + (u > .9 && u < 1.3 ? .1 : 0) : 0); });
 // 15 · because skin and ligaments hold the breast, and they don't stretch easily
-shot(15, still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + sec({ swell: 1, hi: "lig" }) + lab(262, 172, 360, 110, "أربطة", OLIVE, at(u, .2, .5)) + lab(452, 300, 540, 240, "جلد", "#a5473b", at(u, .8, .5)); });
-shot([15, 2], still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + sec({ swell: 1, hi: "lig", press: true }) + lab(262, 172, 360, 110, "أربطة", OLIVE, 1) + lab(452, 300, 540, 240, "جلد", "#a5473b", 1) + cross(560, 420, .7, at(u, .2, .5)); });
+shot(15, fly(WIDE, LIG, 1.8), function (u, d, t) { return paper() + sec({ swell: 1, hi: "lig" }) + lab(262, 172, 360, 110, "أربطة", OLIVE, at(u, .2, .5)) + lab(452, 300, 540, 240, "جلد", "#a5473b", at(u, .8, .5)); });
+shot([15, 2], still(LIG[0], LIG[1], LIG[2]), function (u, d, t) { return paper() + sec({ swell: 1, hi: "lig", press: true }) + lab(262, 172, 360, 110, "أربطة", OLIVE, 1) + lab(452, 300, 540, 240, "جلد", "#a5473b", 1) + cross(560, 420, .7, at(u, .2, .5)); });
 // 16 · when what's inside grows, the nerves are pulled, and you feel any touch
 shot(16, fly(WIDE, NRV, 1.8), function (u, d, t) { return paper() + sec({ swell: 1, hi: "nerve" }); });
 shot([16, 1], still(NRV[0], NRV[1], NRV[2]), function (u, d, t) { return paper() + sec({ swell: 1, hi: "nerve" }) + chipK("الأعصاب بتتشد", 330, 320, ORANGE, at(u, .1, .3), 16); });
@@ -256,7 +256,7 @@ function cards(n, t) {
 }
 shot(17, still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + cards([at(u, 0, .3)], t) + woman({ x: 320, y: 530, s: .82, face: { mouth: "frown", brows: "worried", eyes: blink(t) * .8 }, arms: [{ elbow: [-10, 62], to: [320 - 22 * .82, 530 - 80 * .82], hand: "flat", rot: -62 }, { elbow: [10, 62], to: [320 + 22 * .82, 530 - 80 * .82], hand: "flat", rot: 242 }] }); });
 shot([17, 1], still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + cards([1, at(u, 0, .3)], t) + woman({ x: 320, y: 530, s: .82, face: { mouth: "frown", brows: "worried", eyes: blink(t) * .8 }, arms: [{ elbow: [-10, 62], to: [320 - 22 * .82, 530 - 80 * .82], hand: "flat", rot: -62 }, { elbow: [10, 62], to: [320 + 22 * .82, 530 - 80 * .82], hand: "flat", rot: 242 }] }); });
-shot([17, 2], still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + cards([1, 1, at(u, 0, .3)], t) + woman({ x: 320, y: 530, s: .82, face: { mouth: "frown", brows: "worried", eyes: blink(t) * .8 }, arms: [{ elbow: [-10, 62], to: [320 - 22 * .82, 530 - 80 * .82], hand: "flat", rot: -62 }, { elbow: [10, 62], to: [320 + 22 * .82, 530 - 80 * .82], hand: "flat", rot: 242 }] }); });
+shot([17, 2], fly(WIDE, [420, 330, 1.25], 1.8), function (u, d, t) { return paper() + cards([1, 1, at(u, 0, .3)], t) + woman({ x: 320, y: 530, s: .82, face: { mouth: "frown", brows: "worried", eyes: blink(t) * .8 }, arms: [{ elbow: [-10, 62], to: [320 - 22 * .82, 530 - 80 * .82], hand: "flat", rot: -62 }, { elbow: [10, 62], to: [320 + 22 * .82, 530 - 80 * .82], hand: "flat", rot: 242 }] }); });
 // 18 · about seven in ten women — ten women light up one by one, seven of them
 shot(18, still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) {
   var s = paper(); for (var i = 0; i < 10; i++) { var on = i < 7 && u > .2 + i * .18, x = 72 + (i % 5) * 124, y = 300 + Math.floor(i / 5) * 250;
@@ -264,25 +264,25 @@ shot(18, still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) {
   return s + chipK("7 من 10", 320, 120, ORANGE, at(u, 1.5, .3), 32);
 });
 // 19 · when does it go? — the cycle strip again, a question
-shot(19, still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + BZ.cycle(40, 200, 560, 380, { upto: 24 }) + chipK("بروجسترون", 470, 160, ORANGE, 1) + G("", T("؟", 560, 640, 90, ORANGE, 800), at(u, .1, .3)); });
+shot(19, fly(WIDE, CH_P, 1.8), function (u, d, t) { return paper() + BZ.cycle(40, 200, 560, 380, { upto: 24 }) + chipK("بروجسترون", 470, 160, ORANGE, 1) + G("", T("؟", 560, 640, 90, ORANGE, 800), at(u, .1, .3)); });
 // 20 · no pregnancy: progesterone falls, the period comes
-shot(20, still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + BZ.cycle(40, 200, 560, 380, { upto: 24 + 4 * at(u, 0, d + 1.5) }) + chipK("مفيش حمل", 170, 160, "#6d6a64", at(u, 0, .3)) + chipK("بروجسترون", 470, 160, ORANGE, 1); });
-shot([20, 1], still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + BZ.cycle(40, 200, 560, 380, { upto: 28 }) + chipK("مفيش حمل", 170, 160, "#6d6a64", 1) + chipK("بروجسترون", 470, 160, ORANGE, 1) + arrow(530, 300, 560, 440, ORANGE, 5, at(u, .1, .5)); });
-shot([20, 2], still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + BZ.cycle(40, 200, 560, 380, { upto: 28 }) + chipK("الدورة", 320, 660, "#c9605a", at(u, 0, .3)); });
+shot(20, still(CH_P[0], CH_P[1], CH_P[2]), function (u, d, t) { return paper() + BZ.cycle(40, 200, 560, 380, { upto: 24 + 4 * at(u, 0, d + 1.5) }) + chipK("مفيش حمل", 270, 160, "#6d6a64", at(u, 0, .3)) + chipK("بروجسترون", 470, 160, ORANGE, 1); });
+shot([20, 1], fly(CH_P, [470, 400, 1.3], 1.8), function (u, d, t) { return paper() + BZ.cycle(40, 200, 560, 380, { upto: 28 }) + chipK("مفيش حمل", 270, 160, "#6d6a64", 1) + chipK("بروجسترون", 470, 160, ORANGE, 1) + arrow(530, 300, 560, 440, ORANGE, 5, at(u, .1, .5)); });
+shot([20, 2], fly([470, 400, 1.3], WIDE, 1.8), function (u, d, t) { return paper() + BZ.cycle(40, 200, 560, 380, { upto: 28 }) + chipK("الدورة", 320, 660, "#c9605a", at(u, 0, .3)); });
 // 21 · the water drains out, the glands go back to size, the pain goes until next month
 shot(21, still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + sec({ swell: 1 - at(u, 0, d + 2.5), hi: "gland" }) + arrow(470, 420, 590, 420, BLUE, 5, at(u, .2, .5)) + chipK("المية بتتسحب", 500, 130, BLUE, at(u, .1, .3), 18); }, { tr: "fade" });
-shot([21, 1], still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + sec({ swell: .3 * (1 - at(u, 0, d)) }) + chipK("رجعت لحجمها", 500, 130, OLIVE, at(u, .1, .3), 18); });
-shot([21, 2], still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + woman({ x: 300, y: 430, s: 1.2, face: { mouth: "smile", eyes: blink(t) } }) + check(510, 190, 2.2, at(u, .2, .5)); });
+shot([21, 1], fly(WIDE, GL, 1.8), function (u, d, t) { return paper() + sec({ swell: .3 * (1 - at(u, 0, d)) }) + chipK("رجعت لحجمها", 500, 130, OLIVE, at(u, .1, .3), 18); });
+shot([21, 2], fly(WIDE, [330, 330, 1.2], 1.8), function (u, d, t) { return paper() + woman({ x: 300, y: 430, s: 1.2, face: { mouth: "smile", eyes: blink(t) } }) + check(510, 190, 2.2, at(u, .2, .5)); });
 // 22 · many women think this pain is a sign of something bad. No.
 shot(22, still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + woman({ x: 300, y: 430, s: 1.2, face: { mouth: "frown", brows: "worried", eyes: blink(t) } }) + G("", T("؟!", 520, 220, 90, ORANGE, 800), at(u, .2, .3)); });
-shot([22, 3], still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + woman({ x: 300, y: 430, s: 1.2, face: { mouth: "smile", eyes: blink(t) } }) + chipK("لأ", 520, 200, ORANGE, at(u, 0, .3), 44); });
+shot([22, 3], fly(WIDE, [380, 300, 1.2], 1.8), function (u, d, t) { return paper() + woman({ x: 300, y: 430, s: 1.2, face: { mouth: "smile", eyes: blink(t) } }) + chipK("لأ", 520, 200, ORANGE, at(u, 0, .3), 44); });
 // 23 · the pain that comes and goes with the period is normal — the cycle with the swelling marked, a tick
-shot(23, still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + BZ.cycle(40, 200, 560, 380, { upto: 28 }) + '<rect x="' + f(40 + 17 * 20) + '" y="200" width="' + f(10 * 20) + '" height="380" fill="' + ORANGE + '" opacity=".12"/>' + chipK("بييجي ويروح", 470, 160, OLIVE, at(u, .1, .3), 18) + check(320, 650, .9, at(u, .8, .5)); });
+shot(23, fly(WIDE, [430, 400, 1.3], 1.8), function (u, d, t) { return paper() + BZ.cycle(40, 200, 560, 380, { upto: 28 }) + '<rect x="' + f(40 + 17 * 20) + '" y="200" width="' + f(10 * 20) + '" height="380" fill="' + ORANGE + '" opacity=".12"/>' + chipK("بييجي ويروح", 470, 160, OLIVE, at(u, .1, .3), 18) + check(320, 650, .9, at(u, .8, .5)); });
 // 24 · but a lump that stays after the period: get it checked
-shot(24, still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) {
-  var b = br({}), p = b.T([200, 230]); return paper() + b.svg + G("", C(p[0], p[1], 14 + 1.5 * lp(t), "#a86a5a", 2.6), at(u, .2, .4)) + lab(p[0], p[1], 520, 160, "كتلة", ORANGE, at(u, .5, .5));
+shot(24, fly(WIDE, LUMP, 1.8), function (u, d, t) {
+  var b = br({}), p = b.T([200, 230]); return paper() + b.svg + G("", C(p[0], p[1], 14 + 1.5 * lp(t), "#a86a5a", 2.6), at(u, .2, .4)) + lab(p[0], p[1], 440, 180, "كتلة", ORANGE, at(u, .5, .5));
 });
-shot([24, 1], still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { var b = br({}), p = b.T([200, 230]); return paper() + b.svg + C(p[0], p[1], 14 + 1.5 * lp(t), "#a86a5a", 2.6) + lab(p[0], p[1], 520, 160, "كتلة", ORANGE, 1) + chipK("بعد الدورة", 500, 620, "#c9605a", at(u, 0, .3), 18); });
+shot([24, 1], fly(LUMP, WIDE, 1.8), function (u, d, t) { var b = br({}), p = b.T([200, 230]); return paper() + b.svg + C(p[0], p[1], 14 + 1.5 * lp(t), "#a86a5a", 2.6) + lab(p[0], p[1], 440, 180, "كتلة", ORANGE, 1) + chipK("بعد الدورة", 440, 620, "#c9605a", at(u, 0, .3), 18); });
 shot([24, 2], still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) {
   var b = BZ.breast(40, 160, .9, {}), p = b.T([200, 230]);
   return paper() + b.svg + C(p[0], p[1], 12, "#a86a5a", 2.4) + woman({ x: 500, y: 470, s: .85, outfit: { base: "doctor", hair: "long", fem: true }, face: { mouth: "smile", eyes: blink(t), look: [-.6, 0] }, arms: [{ rel: [-80, -4], hand: "point", straight: true }, {}] });
@@ -290,16 +290,16 @@ shot([24, 2], still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) {
 // 25 · bottom line: ovulation, progesterone, glands puffed with water, nerves pulled — numbered on the section
 shot(25, still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + BZ.cycle(40, 200, 560, 380, { upto: 28 }) + callout("1", 310, 560, at(u, .3, .3), 20); });
 shot([25, 1], still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + BZ.cycle(40, 200, 560, 380, { upto: 28 }) + callout("1", 310, 560, 1, 20) + callout("2", 460, 240, at(u, .4, .3), 20); });
-shot([25, 2], still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { var b = br({ swell: 1, hi: "gland" }); return paper() + b.svg + callout("3", b.lob[0] + 40, b.lob[1] - 40, at(u, .1, .3), 20); });
-shot([25, 3], still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { var b = br({ swell: 1, hi: "nerve" }); return paper() + b.svg + callout("3", b.lob[0] + 40, b.lob[1] - 40, 1, 20) + callout("4", 470, 560, at(u, .1, .3), 20); });
+shot([25, 2], fly(WIDE, GL, 1.8), function (u, d, t) { var b = br({ swell: 1, hi: "gland" }); return paper() + b.svg + callout("3", b.lob[0] + 40, b.lob[1] - 40, at(u, .1, .3), 20); });
+shot([25, 3], fly(GL, NRV, 1.8), function (u, d, t) { var b = br({ swell: 1, hi: "nerve" }); return paper() + b.svg + callout("3", b.lob[0] + 40, b.lob[1] - 40, 1, 20) + callout("4", 470, 560, at(u, .1, .3), 20); });
 // 26 · the oddest: it can be the first sign of pregnancy — progesterone doesn't fall, the breast stays full
 shot(26, still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + sec({ swell: 1 }) + G("", T("؟", 540, 200, 140, ORANGE, 800), at(u, .1, .3)); });
-shot([26, 2], still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) {
+shot([26, 2], fly(WIDE, [430, 300, 1.25], 1.8), function (u, d, t) {
   var test = '<g transform="rotate(-12)"><rect x="-26" y="-70" width="52" height="150" rx="14" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2.6"/><rect x="-14" y="-40" width="28" height="44" rx="4" fill="#efe6d2" stroke="' + INK + '" stroke-width="1.6"/><path d="M-6 -34 V-2" stroke="#c9605a" stroke-width="4"/>' + G("", '<path d="M6 -34 V-2" stroke="#c9605a" stroke-width="4"/>', at(u, .6, .6)) + '</g>';
   return paper() + sec({ swell: 1 }) + iconBox(520, 170, 170, test, at(u, 0, .3)) + chipK("حمل", 520, 300, ORANGE, at(u, .8, .3), 20);
 });
-shot([26, 3], still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + BZ.cycle(40, 200, 560, 380, { preg: true, only: "p", upto: 14 + 14 * at(u, 0, d + 1) }) + chipK("بروجسترون", 470, 160, ORANGE, 1) + chipK("مابيقعش", 470, 640, ORANGE, at(u, .6, .3), 20); });
-shot([26, 4], still(WIDE[0], WIDE[1], WIDE[2]), function (u, d, t) { return paper() + sec({ swell: 1, hi: "gland" }) + chipK("الصدر يفضل مليان", 440, 130, BLUE, at(u, .1, .3), 18); });
+shot([26, 3], fly(WIDE, CH_P, 1.8), function (u, d, t) { return paper() + BZ.cycle(40, 200, 560, 380, { preg: true, only: "p", upto: 14 + 14 * at(u, 0, d + 1) }) + chipK("بروجسترون", 470, 160, ORANGE, 1) + chipK("مابيقعش", 470, 640, ORANGE, at(u, .6, .3), 20); });
+shot([26, 4], fly(WIDE, GL, 1.8), function (u, d, t) { return paper() + sec({ swell: 1, hi: "gland" }) + chipK("الصدر يفضل مليان", 440, 130, BLUE, at(u, .1, .3), 18); });
 
 // ── opening card, bumper and summary art ──
 window.SCENE = window.SCENE || {};
@@ -307,6 +307,7 @@ SCENE.intro = function (svg, t, li) {
   // line 0: she presses her chest, wincing. line 1: the bra, tight. line 2: the bra is crossed out — it's not the bra
   var s = PERSON.front({ x: 190, y: 330, s: 1.05, outfit: "womanCasual", breath: lp(t), face: { mouth: "frown", brows: "worried", eyes: blink(t) * .8 },
     arms: [{ elbow: [-10, 62], to: [190 - 22 * 1.05, 330 - 80 * 1.05], hand: "flat", rot: -62 }, { elbow: [10, 62], to: [190 + 22 * 1.05, 330 - 80 * 1.05], hand: "flat", rot: 242 }] }).svg;
+  for (var q = 0; q < 2; q++) { var ph = ((t * .75 + q * .5) % 1); s += G('', '<circle cx="190" cy="' + f(330 - 88 * 1.05) + '" r="' + f(30 + 70 * ph) + '" fill="none" stroke="' + ORANGE + '" stroke-width="' + f(5 - 3 * ph) + '"/>', (1 - ph) * .8); }
   if (li >= 1) s += G("", '<g transform="translate(450 210)">' + BZ.bra(0, 0, .85, true) + '</g>' + BZ.chip(450, 320, "ضيقة", ORANGE, 24), ease((t - LN[1].start) / .3));
   if (li >= 2) s += cross(450, 190, 1.4, ease((t - LN[2].start - .2) / .5));
   return s;
