@@ -23,8 +23,8 @@ python3 gumroad/ibniha-binafsak/build.py <out_dir>     # → <out_dir>/ibniha-bi
 
 ## صفحة البيع
 
-`landing.html` = الـCSS بتاع `../landing.html` + `landing-body.html` + `cover.jpg` جوه الصفحة نفسها (Gumroad بيمنع الصور
-الخارجية). بعد أي تعديل على `landing-body.html` اطلب من Claude يجمّع `landing.html` من جديد بنفس الطريقة.
+`landing-src.html` بشكل فيديوهات «ابنيها بنفسك» (سما وشمس، أرض مقطوعة، كلام أبيض بحدود سودا، علامات ✗ و✓)، و
+`python3 make_landing.py` بيطلّع `landing.html` والصور جواه (Gumroad بيمنع الصور الخارجية).
 
 ## النشر (محتاج `gumroad.com` و`api.gumroad.com` في المواقع المسموحة + تسجيل دخول)
 

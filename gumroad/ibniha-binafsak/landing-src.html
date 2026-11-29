@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ابنيها بنفسك</title>
+<style>
+/* Sales page in the look of the «ابنيها بنفسك» videos: sky and sun on top, the ground cut open below,
+   white heavy captions with a dark stroke and yellow key words, dark label pills, red ✗ / green ✓, the red badge.
+   Built by gumroad/ibniha-binafsak/make_landing.py (images inlined: Gumroad blocks outside images). */
+:root{ --ink:#2a2522; --sky1:#6fa8d6; --sky2:#a9cde6; --haze:#ead9bf; --gold:#ffd23a; --red:#c7321f; --green:#2f8a4a;
+  --soil1:#8a5a34; --soil2:#6e4426; --soil3:#4a2c18; --grass1:#8cc45a; --grass2:#4f8a34; --card:#fbf6ea; --muted:#6b5d4f; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--soil3);color:var(--ink);font-family:"Noto Sans Arabic","Segoe UI",Tahoma,"Geeza Pro",system-ui,sans-serif;line-height:1.8;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px;position:relative}
+.skip{position:absolute;right:-999px;top:8px;background:#fff;padding:8px 14px;border-radius:8px}
+.skip:focus{right:12px;z-index:10}
+/* caption look: white, heavy, dark stroke */
+.cap{color:#fff;font-weight:900;word-spacing:.12em;-webkit-text-stroke:6px #1d1d1f;paint-order:stroke fill;text-shadow:0 4px 10px rgba(0,0,0,.35)}
+.cap em{font-style:normal;color:var(--gold)}
+.badge{display:inline-block;background:linear-gradient(#d8402c,#9e2414);border:2px solid #5a140a;color:#fff;font-weight:900;font-size:14px;border-radius:9px;padding:2px 12px 4px;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.pill{display:inline-block;background:#2b2e33;color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:3px 14px;box-shadow:0 4px 10px rgba(0,0,0,.25);position:relative}
+.pill:after{content:"";position:absolute;bottom:-6px;right:50%;margin-right:-6px;border:6px solid transparent;border-top-color:#2b2e33;border-bottom:0}
+.pill.y{color:var(--gold)} .pill.r{background:var(--red)} .pill.r:after{border-top-color:var(--red)} .pill.g{color:#7be39a}
+.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(#e2502f,#b8341a);color:#fff;font-weight:900;font-size:19px;padding:13px 28px;border-radius:14px;text-decoration:none;border:2px solid #6a1c0c;cursor:pointer;box-shadow:0 10px 22px -8px rgba(120,30,10,.7);transition:transform .15s ease}
+.btn:hover{transform:translateY(-2px)}
+/* sky */
+.sky{position:relative;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2) 55%,var(--haze));padding:22px 0 0}
+.sun{position:absolute;width:520px;height:520px;border-radius:50%;left:-140px;top:-200px;background:radial-gradient(circle,#fff6d8,rgba(255,231,168,.9) 25%,rgba(255,210,122,0) 70%);pointer-events:none}
+.cloud{position:absolute;height:34px;border-radius:40px;background:#fff;opacity:.92;filter:drop-shadow(0 6px 6px rgba(60,90,120,.15));animation:drift 60s linear infinite}
+.cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud:before{width:46px;height:46px;top:-22px;right:18px}.cloud:after{width:34px;height:34px;top:-14px;right:56px}
+.c1{width:130px;top:70px;right:8%}.c2{width:96px;top:150px;left:12%;animation-duration:80s;opacity:.8}.c3{width:110px;top:40px;left:40%;animation-duration:95s;opacity:.7}
+@keyframes drift{from{transform:translateX(0)}50%{transform:translateX(-40px)}to{transform:translateX(0)}}
+.topbar{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+.topbar .tag{font-weight:800;font-size:14px;color:#fff;background:rgba(20,40,70,.35);border-radius:999px;padding:3px 14px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:end;position:relative;z-index:2;padding-top:26px}
+.hero h1{font-size:clamp(34px,5.6vw,58px);line-height:1.3}
+.lead{background:rgba(255,255,255,.85);border:2px solid var(--ink);border-radius:16px;padding:12px 16px;margin-top:16px;font-size:clamp(15px,2vw,18px);font-weight:600;box-shadow:0 10px 0 -4px rgba(42,37,34,.18)}
+.buyrow{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:20px}
+.price{font-weight:900;font-size:34px}
+.buyrow .price{color:#fff;-webkit-text-stroke:5px #1d1d1f;paint-order:stroke fill}
+.note{color:#20324a;font-size:14px;font-weight:700;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px;list-style:none}
+.chips li{background:#2b2e33;color:#fff;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:800}
+.phone{justify-self:center;position:relative;width:100%;max-width:300px;margin-bottom:-60px;z-index:3}
+.phone .frame{background:#151515;border-radius:34px;padding:9px;box-shadow:0 30px 50px -20px rgba(0,0,0,.6)}
+.phone img{display:block;width:100%;height:auto;border-radius:26px}
+.phone .pill{position:absolute;white-space:nowrap}
+.phone .p1{top:22%;right:-30px;animation:bob 4s ease-in-out infinite}.phone .p2{bottom:24%;left:-34px;animation:bob 4s ease-in-out -2s infinite}
+@keyframes bob{50%{transform:translateY(-7px)}}
+/* ground line + cut-open earth */
+.ground{position:relative;height:46px;margin-top:-10px;background:linear-gradient(var(--grass1),var(--grass2));border-top:3px solid var(--ink);z-index:1}
+.ground:after{content:"";position:absolute;left:0;right:0;top:-12px;height:14px;background:radial-gradient(circle at 8px 14px,var(--grass1) 7px,transparent 8px) 0 0/22px 14px repeat-x}
+.earth{background:
+  radial-gradient(circle at 20% 30%,rgba(0,0,0,.14) 0 3px,transparent 4px) 0 0/46px 52px,
+  radial-gradient(circle at 70% 60%,rgba(255,220,180,.10) 0 2px,transparent 3px) 0 0/38px 34px,
+  linear-gradient(var(--soil1),var(--soil2) 45%,var(--soil3));color:#fff}
+section{padding:56px 0}
+h2{font-size:clamp(26px,3.8vw,38px);line-height:1.35;margin-bottom:6px}
+.sub{color:#f1e2cc;font-weight:600;margin-bottom:26px}
+/* frames from the video */
+.frames{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none}
+.frames li{position:relative;text-align:center}
+.frames .shot{border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 14px 26px -12px rgba(0,0,0,.6);background:#8fc0e2}
+.frames img{display:block;width:100%;height:auto}
+.frames .pill{margin-top:14px}
+.frames .mark{position:absolute;top:-12px;left:-10px;width:40px;height:40px;border-radius:50%;border:3px solid #fff;color:#fff;font:900 22px/34px sans-serif;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.mark.x{background:var(--red)} .mark.v{background:var(--green)}
+.frames p{color:#f1e2cc;font-size:14px;font-weight:600;margin-top:8px}
+/* cards: cream, ink outline, hard shadow = the 2.5D look */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;list-style:none}
+.card{background:var(--card);color:var(--ink);border:2.5px solid var(--ink);border-radius:18px;padding:18px;box-shadow:0 10px 0 -2px rgba(0,0,0,.28);position:relative}
+.card .k{display:inline-block;background:#2b2e33;color:var(--gold);font-weight:900;font-size:12px;border-radius:999px;padding:1px 10px;direction:ltr}
+.card h3{font-size:19px;font-weight:900;margin:8px 0 4px}
+.card p{color:var(--muted);font-size:15px}
+.card.new:after{content:"";position:absolute;inset:-8px;border-radius:24px;border:3px solid var(--gold);opacity:.8;animation:ring 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes ring{50%{transform:scale(1.03);opacity:.25}}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:center;background:var(--card);color:var(--ink);border:2.5px solid var(--ink);border-radius:16px;padding:14px 18px;font-weight:600;box-shadow:0 8px 0 -2px rgba(0,0,0,.28)}
+.steps li:before{content:counter(s);flex:none;width:40px;height:40px;border-radius:50%;background:var(--gold);border:2.5px solid var(--ink);color:var(--ink);font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center}
+.honest{background:rgba(0,0,0,.25);border:2px dashed rgba(255,255,255,.35);border-radius:14px;padding:14px 18px;margin-top:18px;color:#f6ead7}
+.faq details{background:var(--card);color:var(--ink);border:2.5px solid var(--ink);border-radius:14px;padding:13px 18px;margin-bottom:10px}
+.faq summary{font-weight:800;cursor:pointer;list-style-position:inside}
+.faq p{color:var(--muted);margin-top:8px}
+/* night sky finale + confetti */
+.night{position:relative;overflow:hidden;background:linear-gradient(#0f1d3a,#25406a 60%,#5a5a72);padding:64px 0 110px;text-align:center;color:#fff}
+.night .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.8}
+.conf{position:absolute;width:9px;height:14px;border-radius:2px;animation:fall 6s linear infinite;opacity:.9}
+@keyframes fall{from{transform:translateY(-40px) rotate(0)}to{transform:translateY(420px) rotate(540deg)}}
+.night .rating{color:#cdd6ea;font-size:15px;margin:6px 0 4px}
+.night .price{display:block;margin:6px 0 18px;-webkit-text-stroke:5px #1d1d1f;paint-order:stroke fill;color:var(--gold);font-size:42px}
+footer{background:#0b1020;color:#8f97ad;font-size:13px;text-align:center;padding:18px 0 90px}
+/* sticky mobile bar */
+.bar{position:fixed;inset:auto 0 0 0;background:#2b2e33;border-top:3px solid var(--ink);padding:10px 16px;display:none;align-items:center;justify-content:space-between;gap:12px;z-index:20}
+.bar .price{color:var(--gold);font-size:22px}
+.bar .btn{font-size:16px;padding:10px 18px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr}
+  .phone{max-width:250px;margin:10px auto -50px}
+  .phone .p1{right:-14px}.phone .p2{left:-14px}
+  .frames{grid-template-columns:repeat(2,1fr)}
+  .bar{display:flex}
+  .cap{-webkit-text-stroke:5px #1d1d1f}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطّى للمحتوى</a>
+
+<header class="sky">
+  <div class="sun" aria-hidden="true"></div>
+  <span class="cloud c1" aria-hidden="true"></span><span class="cloud c2" aria-hidden="true"></span><span class="cloud c3" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="topbar"><span class="badge">ابنيها بنفسك</span><span class="tag">حزمة لـClaude Code</span></div>
+    <div class="hero">
+      <div>
+        <h1 class="cap">اعمل فيديوهات <em>«ابنيها بنفسك»</em> كاملة بالذكاء الاصطناعي</h1>
+        <p class="lead">بتكتب لـClaude موضوع واحد، زي «بير مية في الصحرا»، وهو يطلّعلك فيديو طولي جاهز للنشر: سكريبت بالعامية، وصوت، ورسمة 2.5D بتكبر حتة حتة، وراجل بيبني ويتفاجئ مع كل مشكلة، ومؤثرات صوتية، وغلاف، وعناوين.</p>
+        <div class="buyrow">
+          <a class="btn" href="#buy" data-gumroad-action="buy">احصل على الحزمة <span aria-hidden="true">←</span></a>
+          <span class="price" data-gumroad-field="price">$27.99</span>
+        </div>
+        <p class="note">تحميل فوري بعد الدفع · الدفع آمن عن طريق Gumroad</p>
+        <ul class="chips" aria-label="مميزات سريعة"><li>1080×1920 · 60fps</li><li>عامية مصرية</li><li>من غير مزيكا</li><li>ZIP + PDF + MP4</li></ul>
+      </div>
+      <div class="phone">
+        <div class="frame"><img src="IMG_COVER" width="420" height="747" alt="غلاف فيديو من الحزمة: تنوّر عمارة بالشمس إزاي؟"></div>
+        <span class="pill r p1" aria-hidden="true">بس المشكلة إن…</span>
+        <span class="pill g p2" aria-hidden="true">عشان كده…</span>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="ground" aria-hidden="true"></div>
+
+<main id="main" class="earth">
+  <section class="reveal">
+    <div class="wrap">
+      <h2 class="cap">الفيديو <em>شكله إيه؟</em></h2>
+      <p class="sub">كل فيديو بيبني حاجة حقيقية خطوة خطوة، وكل خطوة بتصلّح مشكلة.</p>
+      <ul class="frames">
+        <li><div class="shot"><img src="IMG_F00" width="720" height="1280" alt="أول لقطة: لوح شمسي واحد ولمبة"></div><span class="pill y">لو…</span><p>بيبدأ بأبسط نسخة</p></li>
+        <li><span class="mark x" aria-hidden="true">✗</span><div class="shot"><img src="IMG_F01" width="720" height="1280" alt="المشكلة: بالليل اللمبة بتطفي"></div><span class="pill r">بس المشكلة…</span><p>علامة ✗ والراجل يتخض</p></li>
+        <li><span class="mark v" aria-hidden="true">✓</span><div class="shot"><img src="IMG_F04" width="720" height="1280" alt="الحل: منظّم الشحن بينزل مكانه"></div><span class="pill g">عشان كده…</span><p>الحتة الجديدة تنزل مكانها</p></li>
+        <li><div class="shot"><img src="IMG_F22" width="720" height="1280" alt="الآخر: العمارة كلها منوّرة بالليل"></div><span class="pill y">ومبروك عليك</span><p>والكاميرا ترجع للبنا كامل</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2 class="cap">هتاخد <em>إيه؟</em></h2>
+      <p class="sub">كل اللي Claude محتاجه عشان يعمل الفيديو من أوله لآخره، ومعاه دليل وفيديو شرح عشان تركّبها من غير ما تتوه.</p>
+      <ul class="cards">
+        <li class="card"><span class="k">SKILL</span><h3>الطريقة كاملة</h3><p>من اختيار الموضوع والتأكد من كل معلومة، لحد الصوت والرسم والتمثيل والرندر والغلاف والعناوين.</p></li>
+        <li class="card"><span class="k">KIT</span><h3>كيت المشهد</h3><p>السما والأرض المقطوعة والعلامات، والكاميرا اللي بتتحرك، والكلام اللي بيظهر كلمة كلمة.</p></li>
+        <li class="card"><span class="k">PERSON</span><h3>كيت الشخص</h3><p>جسم بنسب حقيقية، وإيدين بخمس صوابع، ووش بيمثّل، ولبس على حسب الموضوع: عامل، دكتور، طيار، شيف.</p></li>
+        <li class="card"><span class="k">STARTER</span><h3>فيديو بداية كامل</h3><p>«تنوّر عمارة بالشمس إزاي؟» بصوته وغلافه، وأي فيديو جديد بيتنسخ منه.</p></li>
+        <li class="card new"><span class="k">PDF</span><h3>دليل عربي</h3><p>9 صفحات بالعامية: التركيب على الماك والويندوز، ومفتاح الصوت، وأول فيديو، والمراحل، وحلول المشاكل.</p></li>
+        <li class="card new"><span class="k">MP4</span><h3>فيديو شرح</h3><p>دقيقة و44 ثانية، بيوريك الخطوات واحدة واحدة لحد ما الفيديو يطلع.</p></li>
+        <li class="card"><span class="k">SFX</span><h3>مؤثرات صوتية</h3><p>أكتر من 25 مؤثر متولّد بالكود، من غير ما تحتاج مكتبة أصوات.</p></li>
+        <li class="card"><span class="k">QA</span><h3>فحص الجودة</h3><p>بيتأكد إن مفيش لقطات واقفة، وإن الصوت على −14 LUFS، وبيعمل صفحة لقطات قبل التسليم.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2 class="cap">هتبدأ <em>إزاي؟</em></h2>
+      <p class="sub">بتركّبها مرة واحدة، وبعدها أي فيديو جديد بجملة واحدة.</p>
+      <ol class="steps">
+        <li>اتفرّج على فيديو الشرح، وفك الضغط، وثبّت البرامج زي ما الدليل بيقول (Node وPython وffmpeg).</li>
+        <li>حط مفتاح Gemini المجاني عشان الصوت، أو سجّل الصوت بنفسك.</li>
+        <li>افتح Claude Code واكتب: «اعملي فيديو ابنيها بنفسك عن …».</li>
+        <li>راجع السكريبت، وClaude يكمّل الباقي لحد ما الفيديو والغلاف والعناوين يبقوا جاهزين.</li>
+      </ol>
+      <p class="honest"><strong>بوضوح:</strong> محتاج اشتراك في Claude Code وجهاز كمبيوتر، ماك أو ويندوز أو لينكس. الرندر بياخد من 40 لـ60 دقيقة للفيديو. الحزمة مفيهاش أصوات مسجّلة، فلو احتجت صوت حقيقي هتنزّله من موقع مؤثرات مجاني.</p>
+    </div>
+  </section>
+
+  <section class="reveal faq">
+    <div class="wrap">
+      <h2 class="cap">أسئلة <em>شائعة</em></h2>
+      <details><summary>لو اتلخبطت في التركيب؟</summary><p>الدليل فيه كل أمر بالترتيب لكل جهاز، وجدول بحلول المشاكل المشهورة. ولو حاجة وقفت، اسأل Claude نفسه بالعامية وهو يصلّحها.</p></details>
+      <details><summary>محتاج أعرف أبرمج؟</summary><p>لا. Claude هو اللي بيكتب الكود ويشغّله. إنت بتختار الموضوع وتراجع.</p></details>
+      <details><summary>الفيديو بيطلع بلهجة إيه؟</summary><p>عامية مصرية. وتقدر تطلب من Claude أي لهجة تانية، أو تسجّل الصوت بنفسك.</p></details>
+      <details><summary>هل اسم قناتي هيظهر؟</summary><p>أيوه. أول مرة Claude بيسألك على اسم قناتك وجملة الختام، وبيحطهم في كل فيديو وكل غلاف.</p></details>
+      <details><summary>ينفع أكسب من الفيديوهات؟</summary><p>أيوه، الفيديوهات اللي بتعملها ملكك. اللي مش مسموح بيه إنك تبيع الحزمة نفسها أو توزّعها.</p></details>
+      <details><summary>فيها مزيكا؟</summary><p>لا، مؤثرات صوتية بس، وده بيخلّي الفيديو بعيد عن مشاكل حقوق المزيكا. ولو عايز مزيكا في فيديو معيّن، اطلبها من Claude.</p></details>
+    </div>
+  </section>
+</main>
+
+<section class="night" id="buy">
+  <div id="sky-deco" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="badge">ابنيها بنفسك</span>
+    <h2 class="cap" style="margin-top:14px">ومبروك عليك، <em>عملتها بنفسك</em></h2>
+    <p class="rating" data-gumroad-field="rating">كن أول واحد يقيّم الحزمة</p>
+    <span class="price" data-gumroad-field="price">$27.99</span>
+    <a class="btn" href="#buy" data-gumroad-action="buy">احصل على الحزمة <span aria-hidden="true">←</span></a>
+  </div>
+</section>
+
+<footer><span data-gumroad-field="name">ابنيها بنفسك</span></footer>
+
+<div class="bar" role="region" aria-label="شراء سريع">
+  <span class="price" data-gumroad-field="price">$27.99</span>
+  <a class="btn" href="#buy" data-gumroad-action="buy">احصل على الحزمة</a>
+</div>
+
+<script>
+(function(){
+  var d = document.getElementById('sky-deco'), cols = ['#ffd23a','#e2502f','#5fd38a','#6fa8d6','#ffffff'], h = '';
+  for (var i = 0; i < 40; i++) h += '<span class="star" style="right:' + ((i * 37) % 100) + '%;top:' + ((i * 53) % 60) + '%"></span>';
+  for (var j = 0; j < 22; j++) h += '<span class="conf" style="right:' + ((j * 29 + 7) % 100) + '%;top:-20px;background:' + cols[j % 5] + ';animation-delay:-' + (j * 0.55) + 's;animation-duration:' + (5 + (j % 4)) + 's"></span>';
+  d.innerHTML = h;
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function(e){ e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.12 });
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script>
+</body>
+</html>
