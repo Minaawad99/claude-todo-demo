@@ -32,3 +32,10 @@
 - Coastline points (Santa Monica → Palos Verdes → Long Beach), LAX runways, epicentre 33.87 N 118.47 W: USGS event page, OpenStreetMap.
 - San Andreas trace (Gulf of California → Salton Sea → Cajon Pass → Big Bend/Tejon → Parkfield → SF → Cape Mendocino): USGS Quaternary fault map.
 - Layered cut-away block: the reference's isometric ground blocks (videos/_reference/tabizzay/sheets/v14.jpg), drawn in our own hand.
+
+## v3: the store footage and USGS numbers (the user's second upload)
+- «Los Angeles Earthquake! M5.0 Shakes LAX, Windows Shatter, 89 Aftershocks» (RUPTURE, YouTube 63VZbLYmIvc), sent by the user.
+  - store footage = security cam, Boccatos Groceries, Hermosa Beach; the video labels it «4.6 aftershock, 11:41 a.m.», so it plays
+    with the aftershock line (not the main shock): 190.5–193.7 s + 35.2–36.95 s + 233.0–234.6 s, crop 821×462 at 16,18, laid in after the render.
+  - «M5.0 · 9:30 A.M. PST · 26,916 felt reports» (USGS Did You Feel It?) and «89 aftershocks M1.0 or larger» by Saturday evening
+    (USGS ComCat timeline in the same video; also: M3.2 foreshock Nov 22, M4.0 aftershock 2:08 p.m., zero deaths, zero injuries).

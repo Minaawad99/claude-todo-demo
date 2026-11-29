@@ -76,6 +76,10 @@ lab(28, 0.3); a(L(28) + 1.8, 'boom', 0.2);                        // the energy,
 a(L(31) + 0.6, 'pop', 0.3); a(L(31) + 1.4, 'pop', 0.3); a(L(31) + 2.6, 'pop', 0.3); a(L(31) + 4.0, 'pop', 0.3);   // ① ② ③ ④
 a(L(32) + 1.2, 'tick', 0.2); ding(T[32].end - 0.5);               // on the radio, 7.5?
 ding(L(34) + 1.4);
+// the store footage (from [29,1]): the shelves rattle, bottles smash
+const CH = JSON.parse(fs.readFileSync(__dirname + '/sketch/scenes.js', 'utf8').split('\n')[0].split('=')[1].trim().replace(/;$/, ''));
+const t29 = L(29) + (T[29].end - L(29)) * CH[29][1];
+a(t29 + 0.2, 'creak', 0.3); a(t29 + 0.5, 'clink', 0.45); a(t29 + 0.9, 'clink', 0.4); a(t29 + 1.4, 'thud', 0.35); a(t29 + 3.4, 'clink', 0.45); a(t29 + 3.7, 'clink', 0.4); a(t29 + 4.0, 'thud', 0.3); a(t29 + 5.1, 'clink', 0.35);
 // v2 lines
 a(L(19) + 1.4, 'hum', 0.2, 1.2); a(L(19) + 2.2, 'zap', 0.3);       // the radar dies
 a(L(23) + 1.3, 'pop', 0.3); scribble(L(23) + 1.7);                // runway open ✓

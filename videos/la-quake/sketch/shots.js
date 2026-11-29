@@ -131,7 +131,7 @@ shot(16, still(BLK[0], BLK[1], BLK[2]), function (u, d, t) {
 });
 // 17 · «That jolt raced out as waves, and the whole coast felt it.»
 shot(17, fly(BLK, [BLK[0], BLK[1], .8], 1.8), function (u, d, t) { var h = LQ.HYPO; return paper() + LQ.block({ t: t, slip: 1, houseShake: 1 - at(u, 0, d + 1) }) + LQ.rings(h[0], h[1], t, 300, 5, .8, BLUE) + LQ.star(h[0], h[1], 18); });
-shot([17, 2], still(MAP[0], MAP[1], MAP[2]), function (u, d, t) { return mapAt(t) + epi(t, 1, 0) + LQ.rings(LQ.EPI[0], LQ.EPI[1], t, 520, 6, .45, BLUE); });
+shot([17, 2], still(MAP[0], MAP[1], MAP[2]), function (u, d, t) { return mapAt(t) + epi(t, 1, 0) + LQ.rings(LQ.EPI[0], LQ.EPI[1], t, 520, 6, .45, BLUE) + chip("26,916 \"I felt it\" reports (USGS)", 330, 720, INK, at(u, .2, .3), 20); });
 // 18 · «At LAX, ceiling tiles fell and glass shattered.»
 shot(18, fly(MAP, LAXV, 1.6), function (u, d, t) { return mapAt(t) + epi(t, 1, 0) + LQ.rings(LQ.EPI[0], LQ.EPI[1], t, 520, 6, .45, BLUE); });
 shot([18, 1], still(320, 393, 1), function (u, d, t) { var l = LN[18]; return LQ.terminal(t, clamp((t - chunkT(18, 1)) / (l.end - chunkT(18, 1) + .8))); });
@@ -221,9 +221,16 @@ function after(t, n, k) {   // aftershocks: small stars round the epicentre unde
   var s = "", e = LQ.EPI; for (var i = 0; i < n; i++) { var a = hash(i + 3) * 6.28, r = 14 + hash(i + 7) * 46; s += G("translate(" + f(e[0] + Math.cos(a) * r) + " " + f(e[1] + Math.sin(a) * r * .8) + ") scale(" + f(pop(clamp(k - i * .08)) * .5) + ")", LQ.star(0, 0, 14, "#e8b48a")); }
   return s;
 }
-shot(29, still(EPI[0], EPI[1], EPI[2]), function (u, d, t) { return mapAt(t) + epi(t, 1, 0) + G("", clock(EPI[0] + 120, EPI[1] - 150, 26, t, 11, 41, 1), at(u, .9, .3)); });
-shot([29, 2], still(EPI[0], EPI[1], EPI[2]), function (u, d, t) { var e = LQ.EPI; return mapAt(t) + epi(t, 1, 0) + clock(EPI[0] + 120, EPI[1] - 150, 26, t, 11, 41, 1) + LQ.rings(e[0] - 18, e[1] + 10, t, 70, 3, .8) + G("translate(" + f(e[0] - 18) + " " + f(e[1] + 10) + ") scale(" + f(pop(at(u, 0, .4)) * .7) + ")", LQ.star(0, 0, 14, "#d98a4a")) + numBox("M4.5", EPI[0] - 70, EPI[1] + 90, at(u, .3, .3), 16, true); });
-shot(30, still(EPI[0], EPI[1], EPI[2]), function (u, d, t) { return mapAt(t) + after(t, 10, at(u, .2, 4)) + epi(t, 1, 0) + recBar2(t, at(u, 0, .3), "LAX TOWER → DELTA 867 · 11:44 A.M.", EPI); });
+shot(29, still(EPI[0], EPI[1], EPI[2]), function (u, d, t) { var e = LQ.EPI; return mapAt(t) + epi(t, 1, 0) + LQ.rings(e[0] - 18, e[1] + 10, t, 70, 3, .8) + G("translate(" + f(e[0] - 18) + " " + f(e[1] + 10) + ") scale(" + f(pop(at(u, .4, .4)) * .7) + ")", LQ.star(0, 0, 14, "#d98a4a")); });
+// the real store footage (security cam, Boccatos Groceries, Hermosa Beach, during the 11:41 aftershock, from the RUPTURE
+// video the user sent) is laid into this dark window after the render: world 20,214 600×338 at still(320,393,1)
+function footWin(t, k, top, sub) {
+  return G("", '<rect x="14" y="208" width="612" height="350" fill="#1b1d22" stroke="' + INK + '" stroke-width="3"/>' + T(top, 320, 190, 19, ORANGE, 800) + T(sub, 320, 590, 15, MUTE, 700), k);
+}
+shot([29, 1], still(320, 393, 1), function (u, d, t) { return paper() + footWin(t, 1, "REAL FOOTAGE · THE 11:41 A.M. AFTERSHOCK", "Security cam, Boccatos Groceries, Hermosa Beach · via RUPTURE") + chip("M4.5", 320, 680, ORANGE, at(u, .3, .3), 26); });
+shot(30, still(320, 393, 1), function (u, d, t) { return paper() + footWin(t, 1, "REAL FOOTAGE · THE 11:41 A.M. AFTERSHOCK", "Security cam, Boccatos Groceries, Hermosa Beach · via RUPTURE") + chip("M4.5", 320, 680, ORANGE, 1, 26) + recBar(t, at(u, 0, .3), "LAX TOWER → DELTA 867 · 11:44 A.M."); });
+shot([30, 2], still(EPI[0], EPI[1], EPI[2]), function (u, d, t) { var c = corner(EPI, 320, 700); return mapAt(t) + after(t, 10, at(u, .1, 2.5)) + epi(t, 1, 0) + recBar2(t, 1, "LAX TOWER → DELTA 867 · 11:44 A.M.", EPI) +
+  G("translate(" + f(c[0]) + " " + f(c[1]) + ") scale(" + f(c[2]) + ")", chip("89 aftershocks by Saturday night (USGS)", 0, 0, INK, at(u, .6, .3), 20)); });
 function recBar2(t, k, txt, cam) { var c = corner(cam, 0, 0); return G("translate(" + f(c[0]) + " " + f(c[1]) + ") scale(" + f(c[2]) + ")", recBar(t, k, txt)); }
 shot(35, still(320, 393, 1), function (u, d, t) { return cab(t, 1, false, { mouth: "smile", eyes: blink(t, 1) }); });
 shot(36, still(320, 393, 1), function (u, d, t) {   // the frame stays still (the user's rule); only little shake marks by the windows
