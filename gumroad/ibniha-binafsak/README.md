@@ -1,6 +1,8 @@
 # منتج «ابنيها بنفسك» على Gumroad
 
 - **السعر:** $27.99
+- **المنتج على Gumroad:** https://meana8.gumroad.com/l/ibniha-binafsak (ID `If4Mcf2qFM6PUz74yRQ7wQ==`؛ اتعمل مسودة بالأداة يوم 29 نوفمبر 2026، والملفات التلاتة وصفحة البيع عليه)
+- **الأداة:** `go install github.com/antiwork/gumroad-cli/cmd/gumroad@latest` (GitHub بيرفض التنزيل المباشر من البيئة السحابية، وسيرفر Go شغال)، وبعدها `gumroad auth login`
 - **المحتوى:** سكيل `ibniha-binafsak` (طريقة «لو» كاملة من غير إشارة للريبو الخاص ولا لفيديوهات المرجع)، وكيت المشهد
   (`kit.js` و`poses.html`)، وكيت الشخص، وأدوات الصوت والتوقيت والرندر وqa.py والغلاف، وفيديو بداية `_starter`
   (العمارة بالشمس، بصوته). الملف اللي المشتري بيقراه الأول هو `START-HERE.md`.
