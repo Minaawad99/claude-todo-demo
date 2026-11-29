@@ -73,7 +73,7 @@ paper(L(26) + 0.2); ding(C(26, 3) + 0.3);
 a(L(27) + 0.2, 'creak', 0.25); scribble(C(27, 3));
 lab(28, 0.3); a(C(28, 2) + 1.4, 'boom', 0.2);
 a(L(29) + 0.5, 'boom', 0.3); ding(L(29) + 1.1);
-const tS = C(29, 2);   // the store footage: the shelves rattle, bottles smash
+const tS = C(29, 1);   // the store footage: the shelves rattle, bottles smash
 a(tS + 0.2, 'creak', 0.3); a(tS + 0.5, 'clink', 0.45); a(tS + 0.9, 'clink', 0.4); a(tS + 1.4, 'thud', 0.35); a(tS + 3.4, 'clink', 0.45); a(tS + 3.7, 'clink', 0.4); a(tS + 4.0, 'thud', 0.3); a(tS + 5.1, 'clink', 0.35);
 a(L(30) + 0.5, 'pop', 0.3); a(C(30, 2) + 0.1, 'pop', 0.3); a(C(30, 3) + 0.1, 'pop', 0.3); a(C(30, 4) + 0.1, 'pop', 0.3);
 a(C(31, 1), 'tick', 0.2); ding(C(31, 2) + 0.3);
