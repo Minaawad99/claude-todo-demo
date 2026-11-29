@@ -42,57 +42,42 @@ for (let i = PROMISE + 1; i < SUMMARY; i++) swipe(i);                           
 a(L(SUMMARY) + 0.1, 'chime', 0.35); for (let k = 0; k < 5; k++) a(L(SUMMARY) + 0.3 + k * 0.15, 'tick', 0.16);   // summary card builds
 paper(L(ASK) + 0.1); a(L(ASK) + 0.3, 'pop', 0.4);                                                       // ask box
 
-// ── this episode: one or two sounds per line, matched to what moves (see videos/tides/cues.js) ──
+// ── this episode: one or two sounds per line, matched to what moves ──
 // chunk start times (the shots start on caption chunks), from the built page
 const CH = JSON.parse(fs.readFileSync(__dirname + '/sketch/scenes.js', 'utf8').split('\n')[0].replace(/^window\.CHUNKS = /, '').replace(/;$/, ''));
 const C = (i, j) => T[i].start + (T[i].end - T[i].start) * CH[i][j];
-const zap = (t, g) => a(t, 'laser', g || 0.16);             // the handpiece fires (soft, under the voice)
-const heat = (t, d, g) => a(t, 'sizzle', g || 0.1, d);       // heat in the hair
 const fly = t => a(t, 'whoosh', 0.1, 1.6);                   // the camera flies in or out
 const pop = (t, g) => a(t, 'pop', g || 0.3);
-// 0–2 · hook card: the handpiece on her leg, her surprise, the calendar, hairs falling
-zap(L(0) + 0.4); zap(L(0) + 1.1); pop(L(1) + 0.1, 0.35); paper(L(2) + 0.05); a(L(2) + 0.6, 'whoosh', 0.12, 1.2);
-// 4 · the question
-zap(L(4) + 0.3); pop(L(4) + 0.6, 0.3);
-// 5 · the pulse into the skin; the blinking eye
-zap(L(5) + 0.35); zap(C(5, 1) + 0.1); pop(C(5, 2) + 0.1, 0.3);
-// 6 · the light goes down, the fly in, melanin lights up and is named
-a(L(6) + 0.1, 'charge', 0.08, 0.8); fly(C(6, 2)); lab(6, C(6, 5) - L(6) + 0.2); ding(C(6, 5) + 0.3);
-// 7 · it drinks the light, turns it to heat
-heat(C(7, 1), 1.4); lab(7, C(7, 1) - L(7) + 0.4);
-// 8 · the blouses in the sun, the thermometer climbs
-pop(L(8) + 0.2, 0.25); a(L(8) + 0.6, 'fill', 0.08, 1.4); pop(C(8, 1) + 0.15, 0.3);
-// 9 · heat runs down the hair, fly to the bulb
-heat(L(9), D(9) * 0.7, 0.09); fly(C(9, 2));
-// 10 · the factory tag, the depth, the hair growing
-paper(L(10) + 0.3); fly(C(10, 1)); lab(10, C(10, 1) - L(10) + 0.6); a(C(10, 3) + 0.2, 'whoosh', 0.08, 0.8);
-// 11 · the cells hurt, weakened, crossed
-fly(L(11)); heat(L(11) + 0.4, 1.2, 0.1); pop(C(11, 2) + 0.1, 0.3); scribble(C(11, 2) + 0.8);
-// 12–13 · why doesn't it fall: back out; the skin pushes it out; 1–3 weeks
-fly(L(12)); pop(L(12) + 1.2, 0.3); lab(13, 0.2); paper(C(13, 2) + 0.1); a(C(13, 2) + 0.4, 'whoosh', 0.12, 1.4);
-// 14 · how many sessions: six numbers pop
-for (let k = 0; k < 6; k++) pop(L(14) + 0.2 + k * 0.12, 0.22);
-// 15–16 · three phases, named in turn
-a(L(15) + 0.1, 'whoosh', 0.1); for (let j = 0; j < 3; j++) pop(C(16, j) + 0.05, 0.3);
-// 17 · the growing hair heats hardest; fly in to its bulb
-zap(L(17) + 0.5); heat(L(17) + 0.6, 1.6, 0.09); fly(C(17, 3)); lab(17, C(17, 3) - L(17) + 1.6);
-// 18 · weeks pass, the sleeping one wakes, session 2
-fly(L(18)); paper(L(18) + 1.2); a(C(18, 2) + 0.1, 'whoosh', 0.1, 0.9); pop(C(18, 3) + 0.1, 0.3); zap(C(18, 3) + 0.3);
-// 19 · dark hair, light skin ✓
-zap(L(19) + 0.2); pop(L(19) + 1.0, 0.25); pop(L(19) + 1.6, 0.25); scribble(L(19) + 2.2);
-// 20 · dark skin, a longer wave
-pop(C(20, 1) + 0.1, 0.3); zap(C(20, 1) + 0.3, 0.14); heat(C(20, 1) + 0.6, 1.5, 0.08); lab(20, C(20, 4) - L(20) + 0.1);
-// 21 · «for ever»? No.
-pop(C(21, 2) + 0.05, 0.3); scribble(C(21, 2) + 0.5);
-// 22 · fewer, finer: before / after
-a(L(22) + 0.3, 'whoosh', 0.08, 1.2); pop(C(22, 1) + 0.2, 0.3); pop(L(22) + 1.4, 0.25);
-// 23 · recap: numbered 1–4
-fly(L(23)); pop(C(23, 1), 0.3); pop(C(23, 1) + 0.6, 0.3); pop(C(23, 2), 0.3); pop(C(23, 2) + 0.6, 0.3);
-// 24 · white hair: the light goes straight through, ✗
-fly(L(24)); zap(C(24, 3) + 0.2); lab(24, C(24, 3) - L(24) + 0.2); scribble(C(24, 3) + 0.9);
-
-// music plays only when sfx.py is run with --music, and that only when the user asked for music in this video
-const MUSIC = has('music-soft') ? 'music-soft' : null;
-if (MUSIC) rec(0, MUSIC, 0.42, 0, window.TIMING.duration + 2.5, 0.6);
+const MUSIC = null;   // no music in this episode (the user's rule)
+const sw = (t, g) => a(t, 'whoosh', g || 0.1, 0.7);          // a photo laid down / dissolving into the drawing
+const drip = (t, g) => a(t, 'drip', g || 0.18);              // hormone drops, the egg
+const fizz = (t, d, g) => a(t, 'fizz', g || 0.06, d);        // the hormone seeping out
+// 0–2 · hook card: the finger presses the arm, the match, the calendar
+pop(L(0) + 0.6, 0.25); a(L(1) + 0.3, 'tick', 0.2); paper(L(1) + 0.4); paper(L(2) + 0.05); ding(L(2) + 0.5);
+// 4–6 · the real implant photo, it turns into the drawing, measured, cut open
+paper(L(4) + 0.05); pop(L(4) + 0.6, 0.3); sw(L(5) + 0.9); lab(5, C(5, 1) - L(5) + 0.2); ding(C(5, 1) + 0.6); fly(C(5, 2)); lab(5, C(5, 2) - L(5) + 1.6);
+fly(L(6)); fizz(L(6) + 0.6, 1.4); lab(6, C(6, 1) - L(6) + 0.1); pop(C(6, 3) + 0.3, 0.3);
+// 7–9 · her question; the numbing shot; the applicator photo → drawing; the needle under the skin; no cut, no stitch, a minute
+pop(L(7) + 0.2, 0.3); a(L(8) + 0.6, 'tick', 0.2); pop(C(8, 1) + 0.1, 0.25); scribble(C(8, 2) + 0.6); paper(C(8, 3) + 0.05); sw(C(8, 3) + 1.0);
+paper(C(8, 4) + 0.05); sw(C(8, 4) + 1.0); a(C(8, 4) + 1.0, 'wipe', 0.14); a(C(8, 5) + 0.1, 'wipe', 0.12);
+scribble(L(9) + 0.4); scribble(C(9, 1) + 0.4); a(C(9, 2) + 0.1, 'tick', 0.18); a(C(9, 2) + 0.4, 'tick', 0.18); ding(C(9, 2) + 0.5);
+// 10–12 · the hormone seeps out into the blood; the air freshener; the months
+pop(L(10) + 0.3, 0.3); fizz(L(11) + 0.2, 2.0); fly(C(11, 1)); drip(C(11, 3) + 0.4); drip(C(11, 3) + 0.9, 0.12);
+pop(L(12) + 0.15, 0.3); a(L(12) + 0.4, 'steam', 0.05, 1.4); for (let k = 0; k < 3; k++) pop(C(12, 2) + k * 0.18, 0.2);
+// 13–15 · the brain photo → drawing, the signal stops; the ovary; the womb, the mucus, the sperm stuck
+paper(L(13) + 0.05); sw(L(13) + 1.0); lab(13, C(13, 1) - L(13) + 0.4); fly(C(13, 2)); scribble(C(13, 3) + 0.5);
+paper(L(14) + 0.05); sw(L(14) + 1.0); scribble(L(14) + 1.5);
+paper(L(15) + 0.05); sw(L(15) + 1.0); fly(C(15, 1)); a(C(15, 2) + 0.1, 'slosh', 0.06, 1.0); pop(C(15, 2) + 0.4, 0.25); scribble(C(15, 4) + 0.2);
+// 16–19 · the pill vs the implant; the bio pill; the forgotten pill; 2,000 women and the one
+pop(L(16) + 0.3, 0.3); pop(L(17) + 0.2, 0.35); pop(C(18, 1) + 0.3, 0.3); scribble(C(18, 2) + 0.5); pop(C(18, 3) + 0.1, 0.2);
+for (let k = 0; k < 8; k++) a(L(19) + k * 0.2, 'tick', 0.12); ding(C(19, 2) + 0.1); fly(C(19, 3));
+// 20–22 · the medicine bottle dims the implant; the doctor; the calendar; the worried face and «لأ»
+pop(L(20) + 0.2, 0.3); a(C(20, 1) + 0.1, 'whoosh', 0.08, 0.9); pop(C(20, 2) + 0.05, 0.2); pop(C(20, 3) + 0.3, 0.25);
+paper(L(21) + 0.05); pop(C(21, 1) + 0.2, 0.25); pop(C(21, 2) + 0.05, 0.2); pop(C(21, 3) + 0.05, 0.2); drip(C(21, 4) + 0.1, 0.12); drip(C(21, 4) + 0.4, 0.1);
+pop(L(22) + 0.05, 0.25); pop(C(22, 1) + 0.15, 0.25); scribble(C(22, 3) + 0.05);
+// 23–25 · the real removal photo; the hormone line falls; the egg comes back; the recap; the bars
+paper(L(23) + 0.05); a(C(23, 1) + 0.2, 'whoosh', 0.08, 1.2); pop(C(23, 2) + 0.2, 0.25); drip(C(23, 3) + 1.0); scribble(C(23, 4) + 0.4);
+for (let k = 1; k < 5; k++) pop(C(24, k) + 0.05, 0.25);
+pop(L(25) + 0.3, 0.25); a(C(25, 1) + 0.05, 'charge', 0.06, 1.2); ding(C(25, 1) + 1.2); scribble(C(25, 2) + 0.3);
 fs.writeFileSync(__dirname + '/cues.json', JSON.stringify({ bed: !MUSIC, cues: c }, null, 1));
 console.log(c.length + ' cues; kit clips here: ' + (['swipe', 'paper', 'pencil-scribble', 'ding', 'clock-ticking', 'space-drone', 'ocean-waves', 'water-rush', 'wind-gust', 'music-soft'].filter(has).join(', ') || 'none'));

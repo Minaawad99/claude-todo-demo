@@ -279,7 +279,7 @@ var SK = { x: 110, y: 200, w: 470 };
 function skin(o) { return IM.skinCut(SK.x, SK.y, SK.w, o).svg; }
 shot([8, 4], still(320, 420, 1), function (u, d, t) {
   var nd = at(u, .9, 1.4) - 0;
-  return paper() + morph(u, .5, function (k) { return real("skin", 70, 190, 500, 520, at(u, 0, .3), k, { crop: [0, 0, 1168, 1220] }); },
+  return paper() + morph(u, 1.0, function (k) { return real("skin", 70, 190, 500, 520, at(u, 0, .3), k, { crop: [0, 0, 1168, 1220] }); },
     skin({ labels: u > .9, rod: { x: .45, len: 220, k: nd }, needle: nd * .82 }));
 });
 shot([8, 5], still(320, 420, 1), function (u, d, t) {   // the needle pulls back; the implant stays lying flat under the skin
@@ -307,7 +307,7 @@ shot([12, 2], still(320, 393, 1), function (u, d, t) {
 function brainD(o) { return '<g transform="translate(640 0) scale(-1 1)">' + IM.brain(270, 509, 1.0, o) + '</g>'; }   // pituitary lands at (370, 509)
 function dots(x0, y0, x1, y1, t, n, col) { var s = ""; for (var i = 0; i < n; i++) { var u = (t * .25 + i / n) % 1; s += '<circle cx="' + f(lerp(x0, x1, u) + 8 * Math.sin(u * 9 + i)) + '" cy="' + f(lerp(y0, y1, u)) + '" r="5" fill="' + (col || ORANGE) + '" opacity="' + f(Math.min(1, (1 - u) * 3)) + '"/>'; } return s; }
 shot(13, still(320, 393, 1), function (u, d, t) {
-  return paper() + morph(u, .5, function (k) { return real("brain", 40, 160, 560, 495, at(u, 0, .3), k); }, brainD({}) + dots(360, 780, 372, 530, t, 7) );
+  return paper() + morph(u, 1.0, function (k) { return real("brain", 40, 160, 560, 495, at(u, 0, .3), k); }, brainD({}) + dots(360, 780, 372, 530, t, 7) );
 });
 shot([13, 1], still(320, 393, 1), function (u, d, t) {
   return paper() + brainD({ hl: at(u, 0, .6) }) + dots(360, 780, 372, 530, t, 7) + label(330, 470, 470, 180, "المخ فاكرك حامل", ORANGE, at(u, .3, .5), 16);
@@ -319,14 +319,14 @@ shot([13, 3], still(400, 540, 1.8), function (u, d, t) {
 // 14 · so the ovary doesn't release an egg at all (real ovary cut open → the drawing)
 shot(14, still(320, 393, 1), function (u, d, t) {
   var ov = IM.ovary(320, 400, 5.2, { fol: .25 + .03 * Math.sin(t * 1.8), quiet: true });
-  return paper() + morph(u, .5, function (k) { return real("ovary", 90, 160, 460, 440, at(u, 0, .3), k); }, ov + label(250, 330, 140, 150, "المبيض", OLIVE, at(u - .8, 0, .5), 18)) +
+  return paper() + morph(u, 1.0, function (k) { return real("ovary", 90, 160, 460, 440, at(u, 0, .3), k); }, ov + label(250, 330, 140, 150, "المبيض", OLIVE, at(u - 1.4, 0, .5), 18)) +
     (u > 1.3 ? G("", '<circle cx="' + f(395 + 8 * Math.sin(t * 2)) + '" cy="250" r="22" fill="#f3d27a" stroke="' + INK + '" stroke-width="2.4" stroke-dasharray="6 5"/>', .6) + cross(395, 250, .8, at(u, 1.5, .5)) + T("بويضة", 470, 205, 20, ORANGE, 800) : "");
 });
 // 15 · and the mucus at the neck of the womb turns thick as honey, so sperm can't get through (real womb → drawing)
 var WB = [320, 330, 1.25];
 function wombD(o) { return IM.womb(WB[0], WB[1], WB[2], Object.assign({ cut: true, ovL: { fol: .2, quiet: true }, ovR: { fol: .2, quiet: true } }, o || {})); }
 shot(15, still(320, 393, 1), function (u, d, t) {
-  return paper() + morph(u, .5, function (k) { return real("womb", 70, 180, 500, 414, at(u, 0, .3), k); }, wombD({}) + label(320, 200, 470, 120, "الرحم", OLIVE, at(u - .9, 0, .5), 18));
+  return paper() + morph(u, 1.0, function (k) { return real("womb", 70, 180, 500, 414, at(u, 0, .3), k); }, wombD({}) + label(320, 200, 470, 120, "الرحم", OLIVE, at(u - 1.4, 0, .5), 18));
 });
 shot([15, 1], fly([320, 393, 1], [320, 560, 2.0], 1.8), function (u, d, t) { return paper() + wombD({}) + label(330, 520, 450, 470, "عنق الرحم", OLIVE, at(u, 1.4, .5), 12); });
 function spermUp(t, n, stop) { var s = ""; for (var i = 0; i < n; i++) { var u = (t * .18 + i / n) % 1, y = lerp(760, stop ? 620 : 470, Math.min(1, u * 1.4)), x = 320 + (i - n / 2) * 7 + 4 * Math.sin(t * 3 + i); s += IM.sperm(x, y, .5, -90 + (i - n / 2) * 6, t * 9 + i); } return s; }
