@@ -95,7 +95,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:0 0 90px}
       </div>
       <p class="note">تحميل فوري بعد الدفع · الدفع آمن عن طريق Gumroad</p>
       <ul class="chips" aria-label="مميزات سريعة">
-        <li>1080×1920 · 60fps</li><li>عامية مصرية</li><li>من غير مزيكا</li><li>ZIP</li>
+        <li>1080×1920 · 60fps</li><li>عامية مصرية</li><li>من غير مزيكا</li><li>ZIP + PDF + MP4</li>
       </ul>
     </div>
     <div class="art">
@@ -123,13 +123,15 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:0 0 90px}
   <section class="reveal">
     <div class="wrap">
       <h2>هتاخد إيه؟</h2>
-      <p class="sub">كل اللي Claude محتاجه عشان يعمل الفيديو من أوله لآخره، وفيه أدوات بتفحص الشغل قبل ما يتسلّم.</p>
+      <p class="sub">كل اللي Claude محتاجه عشان يعمل الفيديو من أوله لآخره، ومعاه دليل وفيديو شرح عشان تركّبها من غير ما تتوه.</p>
       <ul class="cards">
         <li class="card"><span class="k">SKILL</span><h3>الطريقة كاملة</h3><p>من اختيار الموضوع والتأكد من كل معلومة، لحد الصوت والرسم والتمثيل والرندر والغلاف والعناوين.</p></li>
         <li class="card"><span class="k">KIT</span><h3>كيت المشهد</h3><p>السما والأرض المقطوعة والعلامات، والكاميرا اللي بتتحرك، والكلام اللي بيظهر كلمة كلمة.</p></li>
         <li class="card"><span class="k">PERSON</span><h3>كيت الشخص</h3><p>جسم بنسب حقيقية، وإيدين بخمس صوابع، ووش بيمثّل، ولبس على حسب الموضوع: عامل، دكتور، طيار، شيف.</p></li>
         <li class="card"><span class="k">STARTER</span><h3>فيديو بداية كامل</h3><p>«تنوّر عمارة بالشمس إزاي؟» بصوته وغلافه، وأي فيديو جديد بيتنسخ منه.</p></li>
         <li class="card"><span class="k">SFX</span><h3>مؤثرات صوتية</h3><p>أكتر من 25 مؤثر متولّد بالكود، من غير ما تحتاج مكتبة أصوات.</p></li>
+        <li class="card"><span class="k">PDF</span><h3>دليل عربي</h3><p>9 صفحات بالعامية: التركيب على الماك والويندوز، ومفتاح الصوت، وأول فيديو، والمراحل، وحلول المشاكل.</p></li>
+        <li class="card"><span class="k">MP4</span><h3>فيديو شرح</h3><p>دقيقة و44 ثانية، بيوريك الخطوات واحدة واحدة لحد ما الفيديو يطلع.</p></li>
         <li class="card"><span class="k">QA</span><h3>فحص الجودة</h3><p>بيتأكد إن مفيش لقطات واقفة، وإن الصوت على −14 LUFS، وبيعمل صفحة لقطات قبل التسليم.</p></li>
       </ul>
     </div>
@@ -140,7 +142,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:0 0 90px}
       <h2>هتبدأ إزاي؟</h2>
       <p class="sub">بتركّبها مرة واحدة، وبعدها أي فيديو جديد بجملة واحدة.</p>
       <ol class="steps">
-        <li>فك الضغط، وثبّت البرامج اللي في ملف «ابدأ من هنا» (Node وPython وffmpeg).</li>
+        <li>اتفرّج على فيديو الشرح، وفك الضغط، وثبّت البرامج زي ما الدليل بيقول (Node وPython وffmpeg).</li>
         <li>حط مفتاح Gemini المجاني عشان الصوت، أو سجّل الصوت بنفسك.</li>
         <li>افتح Claude Code واكتب: «اعملي فيديو ابنيها بنفسك عن …».</li>
         <li>راجع السكريبت، وClaude يكمّل الباقي لحد ما الفيديو والغلاف والعناوين يبقوا جاهزين.</li>
@@ -152,6 +154,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:0 0 90px}
   <section class="reveal faq">
     <div class="wrap">
       <h2>أسئلة شائعة</h2>
+      <details><summary>لو اتلخبطت في التركيب؟</summary><p>الدليل فيه كل أمر بالترتيب لكل جهاز، وجدول بحلول المشاكل المشهورة. ولو حاجة وقفت، اسأل Claude نفسه بالعامية وهو يصلّحها.</p></details>
       <details><summary>محتاج أعرف أبرمج؟</summary><p>لا. Claude هو اللي بيكتب الكود ويشغّله. إنت بتختار الموضوع وتراجع.</p></details>
       <details><summary>الفيديو بيطلع بلهجة إيه؟</summary><p>عامية مصرية. وتقدر تطلب من Claude أي لهجة تانية، أو تسجّل الصوت بنفسك.</p></details>
       <details><summary>هل اسم قناتي هيظهر؟</summary><p>أيوه. أول مرة Claude بيسألك على اسم قناتك وجملة الختام، وبيحطهم في كل فيديو وكل غلاف.</p></details>
