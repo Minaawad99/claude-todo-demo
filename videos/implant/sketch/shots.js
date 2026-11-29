@@ -210,7 +210,7 @@ shot(20, still(320, 393, 1), function (u, d, t) { return paper() + IM.rod(320, 3
 shot([20, 1], still(320, 393, 1), function (u, d, t) { var k = at(u, 0, 1); return paper() + IM.rod(320, 330, 380, 0, { glow: .7 * (1 - k) + .1, rel: .5 * (1 - .8 * k) }) + bottle(320, 560, 1.4, "دوا") + arrow(320, 460, 320, 380, ORANGE, 5, at(u, .1, .4)); });
 shot([20, 2], still(320, 393, 1), function (u, d, t) { return paper() + IM.rod(320, 330, 380, 0, { glow: .1, rel: .1 }) + bottle(200, 560, 1.2, "صرع") + bottle(440, 560, 1.2, "سل"); });
 shot([20, 3], still(320, 393, 1), function (u, d, t) {
-  var doc = PERSON.front({ x: 320, y: 440, s: 1.1, outfit: { base: "doctor", hair: "long", fem: true }, face: { mouth: Math.sin(t * 7) > 0 ? "open" : "smile", eyes: blink(t) }, breath: .5 + .5 * Math.sin(t * 1.7), arms: [{}, { rel: [70, 40], hand: "open", palm: true }] }).svg;
+  var doc = PERSON.front({ x: 320, y: 440, s: 1.1, outfit: { base: "doctor", hair: "long", fem: true }, face: { mouth: Math.sin(t * 7) > 0 ? "open" : "smile", eyes: blink(t) }, breath: .5 + .5 * Math.sin(t * 1.7), arms: [{}, { rel: [62, -70], bend: 1, hand: "point" }] }).svg;
   return paper() + doc + iconBox(520, 130, 140, bottle(0, -6, .8, "دوا"), at(u, .1, .3)) + chip("قوليلها", 140, 140, BLUE, at(u, .3, .3));
 });
 // 20 · the most common bother: the period becomes irregular — sometimes less, sometimes gone, sometimes spotting
@@ -273,14 +273,30 @@ shot([25, 2], still(320, 393, 1), function (u, d, t) { return paper() + bars(1, 
 
 // ── opening card, bumper and summary art ──
 window.SCENE = window.SCENE || {};
+function friends(t, lit, reach) {
+  var S = 1.7, X = 505, Y = 650, br = .5 + .5 * Math.sin(t * 1.7);
+  var h0 = PERSON.front({ x: X, y: Y, s: S, outfit: "womanCasual" }).joints.head;
+  var a = PERSON.front({ x: X, y: Y, s: S, outfit: "womanCasual", breath: br, head: { turn: -.25, tilt: -6 }, face: { mouth: "smile", look: [-.7, .1], eyes: blink(t) }, arms: [{ to: [h0[0] - 10 * S, h0[1] - 34 * S], bend: -1, hand: "relaxed" }, {}] });
+  var sh = a.joints.sh[0], el = a.joints.el[0], rc = [sh[0] + (el[0] - sh[0]) * .6, sh[1] + (el[1] - sh[1]) * .6], ang = Math.atan2(el[1] - sh[1], el[0] - sh[0]) * 180 / Math.PI;
+  var press = 4 * (1 - Math.cos(t * 2.8)), tx = rc[0] - 6, ty = rc[1] + 22 + press;
+  var b = PERSON.front({ x: rc[0] - 188 * S, y: rc[1] + 150 * S, s: S, outfit: { base: "woman", colors: { shirt: "#8fa9b8", shirtD: "#6f8a9a", hair: "#5a3a24" } }, breath: .5 + .5 * Math.sin(t * 1.5 + 1),
+    head: { turn: .5 }, face: { mouth: lit ? "o" : "smile", brows: lit ? "raised" : "neutral", look: [.8, -.2], eyes: blink(t, 1) * (lit ? 1.2 : 1) },
+    arms: [{}, reach > 0 ? { to: [lerp(rc[0] - 200, tx, ease(reach)), lerp(rc[1] + 160, ty, ease(reach))], straight: true, hand: "point" } : {}] });
+  var g = halo(rc[0], rc[1], 150, 0) + a.svg + IM.rod(rc[0], rc[1] + 6, 22 * S, ang, { glow: lit ? .9 : .25 }) + b.svg;
+  if (lit) {   // the magnifier on the spot: the skin of the inner arm, the rod under it glowing, her friend's fingertip on it
+    var mk = typeof lit === "number" ? lit : 1, ix = 150, iy = 170;
+    g += G("", IM.line([[rc[0], rc[1]], [ix + 70, iy + 70]], ORANGE, 2.4, ' stroke-dasharray="7 6"'), mk) + '<circle cx="' + f(rc[0]) + '" cy="' + f(rc[1] + 6) + '" r="26" fill="none" stroke="' + ORANGE + '" stroke-width="3" opacity="' + f(mk) + '"/>' +
+      inset(ix, iy, 105, '<rect x="-120" y="-120" width="240" height="240" fill="' + IM.C.SKIN + '"/><path d="M-120 -70 Q 0 -96 120 -64" stroke="' + IM.C.SKIND + '" stroke-width="3" fill="none"/>' +
+        IM.rod(0, 14, 170, -12, { glow: .6 + .3 * Math.sin(t * 2.4) }) + PERSON.hand([-26, -78 - 5 * (1 - Math.cos(t * 2.8))], Math.PI / 2 + .1, "point", 1, 2.4, Object.assign({}, WCOL, { skin: "#d9a088", skinD: "#bf866f" })), mk);
+  }
+  return g;
+}
 SCENE.intro = function (svg, t, li) {
   window.__t = t;   // the drawings' calm life runs on page time
-  var hl = '<g transform="translate(-10 20) scale(.98)">' + halo(ARM.rx, ARM.ry, 260, 0) + '</g>';
-  // line 0: her friend's finger presses the inner arm. line 1: a thin rod under the skin, the size of a match. line 2: 3 years
-  var s = hl + '<g transform="translate(-10 20) scale(.98)">' + armClose({ bump: li >= 1 ? 1 : .5, show: li >= 1 ? .55 + .15 * Math.sin(t * 2) : 0, glow: li >= 1 ? .6 : 0 }) + '</g>';
-  var k0 = clamp((t - LN[0].start - .4) / .6); s += finger(ARM.rx - 20, ARM.ry + 14, k0);
+  // line 0: her friend reaches over and points at the inside of her raised arm. line 1: a thin rod under the skin, the size of a match. line 2: 3 years
+  var s = friends(t, li >= 1 ? ease((t - LN[1].start - .2) / .4) || .001 : 0, clamp((t - LN[0].start - .2) / .8));
   if (li >= 1) s += iconBox(460, 120, 200, IM.match(0, 0, 170, -18), ease((t - LN[1].start - .3) / .3)) + G("", T("عود كبريت", 460, 205, 20, INK, 800), ease((t - LN[1].start - .6) / .3));
-  if (li >= 2) s += cal(130, 120, "3 سنين", ease((t - LN[2].start) / .3), 150);
+  if (li >= 2) s += cal(310, 110, "3 سنين", ease((t - LN[2].start) / .3), 130);
   return s;
 };
 SCENE.bumper = function (u, t) { return '<g transform="translate(90 120) rotate(-25)">' + IM.rod(0, 0, 130, 0, { glow: .6, rel: .4 }) + '</g>'; };

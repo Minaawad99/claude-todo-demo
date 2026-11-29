@@ -40,13 +40,10 @@
     s += '<rect width="540" height="960" fill="#1b1d22"/><rect width="540" height="960" fill="url(#grid)" opacity=".18"/>';
     s += '<circle cx="250" cy="500" r="240" fill="#ffd27a" opacity=".35" filter="url(#soft)"/><circle cx="230" cy="520" r="130" fill="#ffe08a" opacity=".3" filter="url(#soft)"/>';
     // her inner arm, raised, the implant glowing under the skin, a finger pressing beside it
-    s += '<g transform="translate(250 480) scale(.86) translate(-300 -400)">' + armClose({ show: 1, glow: 1, bump: 1 }) + finger(ARM.rx - 120, ARM.ry - 30, 1) + '</g>';
-    // the inset: the rod beside a match, at the same scale (4 cm × 2 mm)
-    var ix = 420, iy = 650;
-    s += '<circle cx="' + ix + '" cy="' + iy + '" r="90" fill="#ffd27a" opacity=".25" filter="url(#soft)"/>' + inset(ix, iy, 78, IM.rod(0, -16, 120, -14, { glow: .6 }) + IM.match(0, 24, 130, -14), 1);
-    s += '<circle cx="' + ix + '" cy="' + iy + '" r="80" fill="none" stroke="#c4532c" stroke-width="4"/>';
-    s += '<g transform="translate(330 420)"><rect x="-58" y="-22" width="116" height="38" rx="5" fill="#c4532c"/><text x="0" y="6" text-anchor="middle" style="font:800 21px Noto Sans Arabic;fill:#fff">3 سنين</text></g>';
-    s += '<g transform="translate(430 540)"><rect x="-50" y="-20" width="100" height="34" rx="5" fill="#f4ecdb" stroke="#2a2016" stroke-width="2"/><text x="0" y="5" text-anchor="middle" style="font:800 19px Noto Sans Arabic;fill:#c4532c">4 سم</text></g>';
+    // the hook drawing: her friend points at the implant in her raised inner arm (both women at the same scale), with the magnifier on the spot
+    s += '<g transform="translate(-34 170) scale(.95)">' + friends(t, 1, 1) + '</g>';
+    s += '<g transform="translate(420 330)"><rect x="-58" y="-22" width="116" height="38" rx="5" fill="#c4532c"/><text x="0" y="6" text-anchor="middle" style="font:800 21px Noto Sans Arabic;fill:#fff">3 سنين</text></g>';
+    s += '<g transform="translate(420 380)"><rect x="-50" y="-20" width="100" height="34" rx="5" fill="#f4ecdb" stroke="#2a2016" stroke-width="2"/><text x="0" y="5" text-anchor="middle" style="font:800 19px Noto Sans Arabic;fill:#c4532c">4 سم</text></g>';
     s += '<defs><linearGradient id="fadeT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".95"/><stop offset=".75" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>' +
          '<linearGradient id="fadeB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".3" stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity=".95"/></linearGradient></defs>';
     s += '<rect width="540" height="300" fill="url(#fadeT)"/><rect y="680" width="540" height="280" fill="url(#fadeB)"/>';
