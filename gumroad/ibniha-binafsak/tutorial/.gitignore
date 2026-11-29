@@ -1,0 +1,5 @@
+assets/
+lines/
+*.wav
+!voice.wav
+rest*

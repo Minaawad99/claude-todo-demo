@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>دليل ابنيها بنفسك</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root { --bg:#f6f3ec; --ink:#15192b; --muted:#5c6378; --line:#e3ddcf; --accent:#b78400; --gold:#ffd23a; --cta:#d9472b; --code:#15192b; --chip:#efe9dc; --ok:#2f8a4a; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Noto Sans Arabic", sans-serif; color: var(--ink); background: #fff; font-size: 12.5pt; line-height: 1.8; }
+  .page { width: 210mm; height: 297mm; padding: 18mm 18mm 16mm; position: relative; overflow: hidden; page-break-after: always; background: var(--bg); }
+  .page:last-child { page-break-after: auto; }
+  .foot { position: absolute; bottom: 9mm; left: 18mm; right: 18mm; display: flex; justify-content: space-between; font-size: 9pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 3mm; }
+  h1 { font-weight: 900; font-size: 30pt; line-height: 1.3; }
+  h2 { font-weight: 900; font-size: 21pt; line-height: 1.35; margin-bottom: 2mm; }
+  h2 .n { display: inline-flex; width: 11mm; height: 11mm; border-radius: 50%; background: var(--accent); color: #fff; font-size: 15pt; align-items: center; justify-content: center; margin-left: 3mm; vertical-align: middle; }
+  h3 { font-weight: 800; font-size: 13.5pt; margin: 5mm 0 1.5mm; }
+  p { margin-bottom: 2.5mm; }
+  .sub { color: var(--muted); margin-bottom: 6mm; }
+  em { font-style: normal; color: var(--accent); }
+  code, pre { font-family: "JetBrains Mono", monospace; direction: ltr; unicode-bidi: isolate; }
+  code { background: var(--chip); border-radius: 4px; padding: 0 4px; font-size: 10.5pt; }
+  pre { display: block; text-align: left; background: var(--code); color: #f4f1ea; border-radius: 10px; padding: 4mm 5mm; font-size: 10pt; line-height: 1.7; margin: 2mm 0 4mm; white-space: pre-wrap; word-break: break-all; }
+  pre .c { color: #8f97ad; }
+  pre.ar { direction: rtl; text-align: right; font-family: "Noto Sans Arabic", sans-serif; font-size: 11.5pt; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; font-size: 11pt; margin: 2mm 0 4mm; }
+  th, td { padding: 2.4mm 3.5mm; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+  th { background: var(--chip); font-weight: 800; }
+  tr:last-child td { border-bottom: 0; }
+  .box { background: #fff; border: 1px solid var(--line); border-right: 5px solid var(--accent); border-radius: 10px; padding: 3.5mm 5mm; margin: 3mm 0; }
+  .box.red { border-right-color: var(--cta); }
+  .box.green { border-right-color: var(--ok); }
+  .box b { font-weight: 800; }
+  ol.steps { list-style: none; counter-reset: s; }
+  ol.steps > li { counter-increment: s; position: relative; padding-right: 11mm; margin-bottom: 3.5mm; }
+  ol.steps > li::before { content: counter(s); position: absolute; right: 0; top: .5mm; width: 7.5mm; height: 7.5mm; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 900; font-size: 10.5pt; display: flex; align-items: center; justify-content: center; }
+  ul.dots { padding-right: 6mm; margin-bottom: 3mm; }
+  ul.dots li { margin-bottom: 1.2mm; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .tabs > div { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 3mm 4mm; }
+  .tabs h4 { font-weight: 800; font-size: 11.5pt; margin-bottom: 1mm; }
+  .tabs pre { font-size: 9pt; padding: 3mm 4mm; margin: 1mm 0 0; }
+  .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 4mm 0; }
+  .shots figure { text-align: center; font-size: 9.5pt; color: var(--muted); }
+  .shots img { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; margin-bottom: 1.5mm; }
+  .stage { display: grid; grid-template-columns: 30mm 1fr; gap: 3mm; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 2.6mm 4mm; margin-bottom: 2.4mm; font-size: 11pt; }
+  .stage b { font-weight: 900; color: var(--accent); }
+  .stage .you { color: var(--cta); font-weight: 800; }
+  /* cover */
+  .cover { background: #0b1020; color: #f4f1ea; padding: 0; }
+  .cover .art { position: absolute; inset: 0; background: url(img/f22.jpg) center 35% / cover; opacity: .55; }
+  .cover .shade { position: absolute; inset: 0; background: linear-gradient(#0b1020 0%, #0b1020cc 35%, #0b102000 60%, #0b1020ee 85%); }
+  .cover .in { position: absolute; inset: 0; padding: 26mm 20mm; }
+  .cover .tag { display: inline-block; border: 2px solid var(--gold); color: var(--gold); border-radius: 99px; padding: 0 5mm; font-weight: 800; font-size: 11pt; }
+  .cover h1 { font-size: 46pt; margin: 6mm 0 3mm; }
+  .cover h1 em { color: var(--gold); }
+  .cover .lead { font-size: 15pt; color: #d9d4c8; max-width: 150mm; }
+  .cover .bottom { position: absolute; bottom: 22mm; right: 20mm; left: 20mm; display: flex; gap: 4mm; flex-wrap: wrap; }
+  .cover .bottom span { background: #ffffff18; border: 1px solid #ffffff30; border-radius: 99px; padding: 1mm 5mm; font-weight: 700; font-size: 11pt; }
+  .toc { list-style: none; counter-reset: t; margin-top: 4mm; }
+  .toc li { counter-increment: t; display: flex; justify-content: space-between; border-bottom: 1px dashed var(--line); padding: 2.6mm 0; font-weight: 600; font-size: 13pt; }
+  .toc li::before { content: counter(t) "."; color: var(--accent); font-weight: 900; margin-left: 3mm; }
+  .toc li span:first-child { flex: 1; }
+  .toc li span:last-child { color: var(--muted); }
+</style></head><body>
+
+<!-- 1 cover -->
+<section class="page cover">
+  <div class="art"></div><div class="shade"></div>
+  <div class="in">
+    <span class="tag">الدليل خطوة بخطوة</span>
+    <h1>ابنيها <em>بنفسك</em></h1>
+    <p class="lead">إزاي تركّب الحزمة، وتعمل أول فيديو كامل بـClaude Code: سكريبت، وصوت، ورسمة 2.5D بتكبر حتة حتة، ومؤثرات، وغلاف، وعناوين.</p>
+  </div>
+  <div class="bottom"><span>1080×1920 · 60fps</span><span>عامية مصرية</span><span>من غير مزيكا</span><span>تيك توك · ريلز · شورتس</span></div>
+</section>
+
+<!-- 2 contents + what it makes -->
+<section class="page">
+  <h2>الحزمة دي بتعمل إيه؟</h2>
+  <p class="sub">بتكتب لـClaude موضوع، وهو يبني الحاجة قدام المشاهد خطوة خطوة: كل مشكلة ليها حل، وكل حل بيضيف حتة للرسمة.</p>
+  <div class="shots">
+    <figure><img src="img/f00.jpg" alt=""><figcaption>«لو…» أبسط نسخة</figcaption></figure>
+    <figure><img src="img/f01.jpg" alt=""><figcaption>«بس المشكلة…»</figcaption></figure>
+    <figure><img src="img/f04.jpg" alt=""><figcaption>«عشان كده…» الحل</figcaption></figure>
+    <figure><img src="img/f22.jpg" alt=""><figcaption>«ومبروك عليك»</figcaption></figure>
+  </div>
+  <h3>في الدليل</h3>
+  <ol class="toc">
+    <li><span>جوه الحزمة إيه</span><span>3</span></li>
+    <li><span>محتاج إيه على جهازك</span><span>3</span></li>
+    <li><span>التركيب خطوة خطوة</span><span>4</span></li>
+    <li><span>مفتاح الصوت (Gemini)</span><span>5</span></li>
+    <li><span>أول فيديو</span><span>6</span></li>
+    <li><span>Claude بيعمل إيه، مرحلة مرحلة</span><span>7</span></li>
+    <li><span>نصايح لفيديو أحسن</span><span>8</span></li>
+    <li><span>لو حاجة وقفت</span><span>9</span></li>
+  </ol>
+  <div class="foot"><span>ابنيها بنفسك · الدليل</span><span>2</span></div>
+</section>
+
+<!-- 3 contents + requirements -->
+<section class="page">
+  <h2><span class="n">1</span>جوه الحزمة إيه</h2>
+  <table>
+    <tr><th style="width:42%">الملف</th><th>بيعمل إيه</th></tr>
+    <tr><td><code>START-HERE.md</code></td><td>ملخص سريع للتركيب. اقراه الأول.</td></tr>
+    <tr><td><code>.claude/skills/ibniha-binafsak/</code></td><td>الطريقة كاملة، وClaude بيمشي عليها لوحده.</td></tr>
+    <tr><td><code>videos/STYLE.md</code></td><td>وصف الستايل: الرسم، والألوان، والكلام، وشكل السكريبت.</td></tr>
+    <tr><td><code>videos/_templates/law/</code></td><td>كيت المشهد: السما، والأرض، والعلامات، والكاميرا، وتمثيل الراجل.</td></tr>
+    <tr><td><code>videos/_templates/people/</code></td><td>كيت الشخص: نسب حقيقية، وخمس صوابع، ووش بيمثّل، ولبس على حسب الموضوع.</td></tr>
+    <tr><td><code>videos/_starter/</code></td><td>فيديو بداية كامل بصوته، وكل فيديو جديد بيتنسخ منه.</td></tr>
+    <tr><td><code>videos/audio/</code> · <code>tools/</code> · <code>render.js</code> · <code>qa.py</code></td><td>المؤثرات الصوتية، والتوقيت، والرندر، وفحص الجودة، والغلاف.</td></tr>
+  </table>
+
+  <h2 style="margin-top:7mm"><span class="n">2</span>محتاج إيه على جهازك</h2>
+  <ul class="dots">
+    <li>كمبيوتر <b>ماك أو ويندوز أو لينكس</b>، فيه 8 جيجا رام على الأقل، و3 جيجا مساحة فاضية.</li>
+    <li>اشتراك في <b>Claude</b> يشغّل Claude Code (Pro أو Max).</li>
+    <li><b>Node.js</b> نسخة 18 أو أحدث، و<b>Python</b> نسخة 3.10 أو أحدث، و<b>ffmpeg</b>.</li>
+    <li>مفتاح <b>Gemini</b> مجاني للصوت، أو تسجّل الصوت بنفسك.</li>
+    <li>إنترنت وقت الشغل، عشان Claude يتأكد من المعلومات ويعمل الصوت.</li>
+  </ul>
+  <div class="box"><b>مش محتاج تعرف برمجة.</b> Claude هو اللي بيكتب الكود ويشغّله ويصلّحه. إنت بتختار الموضوع، وتوافق على السكريبت، وتتفرّج على النتيجة.</div>
+  <div class="foot"><span>ابنيها بنفسك · الدليل</span><span>3</span></div>
+</section>
+
+<!-- 4 install -->
+<section class="page">
+  <h2><span class="n">3</span>التركيب خطوة خطوة</h2>
+  <p class="sub">بتعمله مرة واحدة بس. كل أمر بتنسخه وتلزقه في الترمينال (على ويندوز: PowerShell).</p>
+  <ol class="steps">
+    <li><b>فك الضغط</b> عن <code>ibniha-binafsak.zip</code> في أي مكان، زي <code>Documents</code>. هيطلع فولدر اسمه <code>ibniha-binafsak</code>.</li>
+    <li><b>ثبّت البرامج الأساسية:</b>
+      <div class="tabs">
+        <div><h4>ماك</h4><pre>brew install node python ffmpeg</pre></div>
+        <div><h4>ويندوز</h4><pre>winget install OpenJS.NodeJS.LTS
+winget install Python.Python.3.12
+winget install Gyan.FFmpeg</pre></div>
+      </div>
+      <p style="font-size:10.5pt;color:var(--muted);margin-top:1.5mm">على الماك لو مفيش <code>brew</code>، ثبّته الأول من brew.sh. على ويندوز، اقفل الترمينال وافتحه تاني بعد التثبيت.</p></li>
+    <li><b>ثبّت Claude Code:</b>
+      <div class="tabs">
+        <div><h4>ماك ولينكس</h4><pre>curl -fsSL https://claude.ai/install.sh | bash</pre></div>
+        <div><h4>ويندوز</h4><pre>irm https://claude.ai/install.ps1 | iex</pre></div>
+      </div></li>
+    <li><b>ادخل فولدر الحزمة، وثبّت أدوات الرندر والصوت:</b>
+<pre>cd Documents/ibniha-binafsak
+npm install playwright
+npx playwright install chromium
+pip3 install numpy sherpa-onnx      <span class="c"># على ويندوز: pip بدل pip3</span></pre></li>
+    <li><b>نزّل موديل التعرف على الكلام</b> (حوالي 350 ميجا، مرة واحدة بس). ده اللي بيظبط الكلام على الصورة:
+<pre>mkdir -p videos/_models
+cd videos/_models
+curl -L https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.tar.bz2 | tar xj
+cd ../..</pre></li>
+  </ol>
+  <div class="foot"><span>ابنيها بنفسك · الدليل</span><span>4</span></div>
+</section>
+
+<!-- 5 gemini -->
+<section class="page">
+  <h2><span class="n">4</span>مفتاح الصوت (Gemini)</h2>
+  <p class="sub">الصوت بيطلع من Gemini بلهجة مصرية طبيعية. المفتاح مجاني، وبيكفي فيديوهات كتير في اليوم.</p>
+  <ol class="steps">
+    <li>ادخل على <code>aistudio.google.com/apikey</code> بحساب جوجل، واضغط <b>Create API key</b>، وانسخ المفتاح.</li>
+    <li>حطه في متغير بيئة اسمه <code>GEMINI_API_KEY</code>:
+      <div class="tabs">
+        <div><h4>ماك ولينكس</h4><pre>echo 'export GEMINI_API_KEY=المفتاح' >> ~/.zshrc
+source ~/.zshrc</pre></div>
+        <div><h4>ويندوز</h4><pre>setx GEMINI_API_KEY "المفتاح"</pre><p style="font-size:10pt;margin-top:1mm">وبعدها اقفل الترمينال وافتحه تاني.</p></div>
+      </div></li>
+    <li>اتأكد إنه اتحفظ: الأمر <code>echo $GEMINI_API_KEY</code> (على ويندوز <code>echo $env:GEMINI_API_KEY</code>) لازم يطبع المفتاح.</li>
+  </ol>
+  <div class="box red"><b>متبعتش المفتاح لـClaude في الشات</b>، ومتحطهوش في أي ملف. الأدوات بتقراه من متغير البيئة لوحدها.</div>
+  <h3>عايز تسجّل بصوتك؟</h3>
+  <p>مش محتاج مفتاح خالص. قول لـClaude: «أنا هسجّل الصوت بنفسي»، وهو هيديك السكريبت. سجّله في مكان هادي، واحفظه باسم <code>voice-raw.wav</code> جوه فولدر الفيديو، وقوله «خلصت»، وهو يكمّل من عنده: يقص السكتات، ويظبط توقيت كل جملة.</p>
+  <div class="box green"><b>نصيحة:</b> لو الصوت طلع فيه كلام زيادة عن السكريبت أو نطق غلط، قول لـClaude «اعمل الصوت تاني». كل مرة بيطلع مختلف شوية.</div>
+  <div class="foot"><span>ابنيها بنفسك · الدليل</span><span>5</span></div>
+</section>
+
+<!-- 6 first video -->
+<section class="page">
+  <h2><span class="n">5</span>أول فيديو</h2>
+  <p class="sub">من جوه فولدر الحزمة، شغّل Claude Code:</p>
+<pre>cd Documents/ibniha-binafsak
+claude</pre>
+  <h3>وبعدين اكتب طلبك، بأي طريقة من دول:</h3>
+<pre class="ar"><span style="display:inline-block;direction:ltr">/ibniha-binafsak</span> اعملي فيديو عن بير مية في الصحرا</pre>
+<pre class="ar">عايز فيديو ابنيها بنفسك عن قبو سري تحت البيت</pre>
+<pre class="ar">اقترحلي مواضيع لفيديوهات ابنيها بنفسك</pre>
+  <h3>أول مرة بس، Claude هيسألك على:</h3>
+  <ul class="dots">
+    <li><b>اسم قناتك</b>: بيظهر في الشارة اللي فوق في الفيديو، وعلى الغلاف.</li>
+    <li><b>جملة الختام</b>: آخر جملة في كل فيديو، زي «قولولنا، عايزين نبني إيه المرة الجاية؟».</li>
+  </ul>
+  <p style="margin-bottom:0">وبيحفظهم في <code>videos/CHANNEL.md</code>، وبعد كده بيحطهم في كل فيديو لوحده.</p>
+  <h3 style="margin-top:3mm">مواضيع بتنفع</h3>
+  <table>
+    <tr><th>الموضوع</th><th>بيبدأ بـ</th></tr>
+    <tr><td>تكييف صحراوي</td><td>«لو حطيت مروحة قدام جردل ميه…»</td></tr>
+    <tr><td>مخبز بلدي</td><td>«لو ولّعت نار تحت صاج…»</td></tr>
+    <tr><td>بيت يستحمل الزلازل</td><td>«لو رصّيت طوب فوق بعضه…»</td></tr>
+    <tr><td>محطة تحلية ميه</td><td>«لو غليت ميه البحر…»</td></tr>
+  </table>
+  <div class="box"><b>الموضوع الصح:</b> حاجة ممكن تتبني أو تتركّب، وكل حتة فيها بتحل مشكلة. لو الموضوع «إزاي X بيشتغل» ومفيهوش حاجة تتبني، Claude هيقولك ويقترح عليك تحوّله.</div>
+  <div class="foot"><span>ابنيها بنفسك · الدليل</span><span>6</span></div>
+</section>
+
+<!-- 7 stages -->
+<section class="page">
+  <h2><span class="n">6</span>Claude بيعمل إيه، مرحلة مرحلة</h2>
+  <p class="sub">المراحل اللي فيها <span style="color:var(--cta);font-weight:800">دورك</span> هي اللي Claude بيستناك فيها.</p>
+  <div class="stage"><b>1 · الوضع</b><div>بيسألك: «سريع» (فحص بسيط) ولا «كامل» (بيفحص كل لقطة قبل الرندر). <span class="you">دورك: اختار. «كامل» بيطلّع نتيجة أحسن.</span></div></div>
+  <div class="stage"><b>2 · السكريبت</b><div>23 لـ26 جملة بالعامية بشكل «لو… بس… عشان كده… ومبروك عليك». بيتأكد من كل رقم بالبحث، ويكتب مصادره. <span class="you">دورك: اقرا، وعدّل اللي مش عاجبك، ووافق.</span></div></div>
+  <div class="stage"><b>3 · الصوت</b><div>بيعمل الصوت بـGemini، ويقص السكتات الطويلة، ويعرف كل جملة بتبدأ وتخلص إمتى.</div></div>
+  <div class="stage"><b>4 · المشهد</b><div>بيرسم المكان مقطوع من النص، ويضيف كل حتة في جملتها، ويحرّك الكاميرا، ويخلّي الراجل يمثّل كل خطوة.</div></div>
+  <div class="stage"><b>5 · الفحص</b><div>بيطلّع صورة من كل جملة ويبص عليها: الراجل حجمه مظبوط؟ المفاصل صح؟ الكلام مش مغطّي حاجة؟ ويصلّح اللي غلط.</div></div>
+  <div class="stage"><b>6 · الصوتيات</b><div>بيحط مؤثرات صوتية على كل حركة: خبطة، طقطقة، صفير، كهربا. ومن غير مزيكا.</div></div>
+  <div class="stage"><b>7 · الرندر</b><div>بيطلّع الفيديو 1080×1920 بـ60 فريم. ده بياخد <b style="color:inherit">40 لـ60 دقيقة</b>، وسيب الجهاز شغال.</div></div>
+  <div class="stage"><b>8 · الجودة</b><div><code>qa.py</code> بيتأكد إن مفيش لقطة واقفة، وإن الصوت على مستوى الريلز (−14 LUFS). لازم يقول PASS.</div></div>
+  <div class="stage"><b>9 · التسليم</b><div>الفيديو، والغلاف، والعناوين والوصف لتيك توك وإنستجرام/فيسبوك ويوتيوب شورتس. <span class="you">دورك: اتفرّج، وقول لو عايز تعديل.</span></div></div>
+  <div class="foot"><span>ابنيها بنفسك · الدليل</span><span>7</span></div>
+</section>
+
+<!-- 8 tips -->
+<section class="page">
+  <h2><span class="n">7</span>نصايح لفيديو أحسن</h2>
+  <h3>الموضوع والسكريبت</h3>
+  <ul class="dots">
+    <li>اختار حاجات الناس بتشوفها كل يوم: سخان، عمارة، كوبري، بير. دي بتاخد مشاهدات أكتر.</li>
+    <li>الأحسن يبقى فيها 6 لـ9 مشاكل وحلول. لو أقل من كده، الفيديو بيبقى قصير ومفيهوش مفاجأة.</li>
+    <li>جملة «والغريب إن…» هي اللي الناس بتعملها شير، فاطلب من Claude رقم يفاجئ.</li>
+  </ul>
+  <h3>الشكل</h3>
+  <ul class="dots">
+    <li>قول لـClaude على المكان: «في الصحرا بالليل»، «في حارة في القاهرة»، «على سطح عمارة قديمة». الرسمة بتتغيّر عليه.</li>
+    <li>اللبس بيمشي مع الموضوع: عامل بخوذة، شيف، دكتور، طيار. ولو عايز لبس مش موجود، Claude بيضيفه للكيت.</li>
+  </ul>
+  <h3>الصوت</h3>
+  <ul class="dots">
+    <li>الحزمة مفيهاش مزيكا عن قصد، عشان مشاكل الحقوق. لو عايز مزيكا في فيديو معيّن، قولها صريحة.</li>
+    <li>عايز صوت حقيقي، زي كحة أو ميه أو هوا؟ نزّله من موقع مؤثرات مجاني بيسمح بالاستخدام في الفيديوهات، زي Pixabay، واحفظه باسم <code>sfx/px-cough.mp3</code> جوه فولدر الفيديو، وقول لـClaude.</li>
+  </ul>
+  <h3>بعد التسليم</h3>
+  <ul class="dots">
+    <li>عايز تعديل صغير؟ قوله بالظبط في أنهي جملة، وهو يصلّح من غير ما يرندر غير لما توافق.</li>
+    <li>ارفع الغلاف كـcover للريل، وانسخ العناوين زي ما هي، أو اطلب نسخ تانية.</li>
+  </ul>
+  <div class="box green"><b>فيديو البداية جاهز:</b> لو عايز تتأكد إن كل حاجة متركّبة صح قبل أول موضوع، قول لـClaude: «رندر فيديو الـstarter وشغّل qa.py عليه».</div>
+  <div class="foot"><span>ابنيها بنفسك · الدليل</span><span>8</span></div>
+</section>
+
+<!-- 9 troubleshooting -->
+<section class="page">
+  <h2><span class="n">8</span>لو حاجة وقفت</h2>
+  <table>
+    <tr><th style="width:38%">المشكلة</th><th>الحل</th></tr>
+    <tr><td><code>command not found</code> لـnode أو python أو ffmpeg</td><td>اقفل الترمينال وافتحه تاني بعد التثبيت. ولو فضلت، ثبّت البرنامج تاني من صفحة 4.</td></tr>
+    <tr><td><code>Cannot find module 'playwright'</code></td><td>إنت مش جوه فولدر الحزمة. اعمل <code>cd</code> للفولدر، وشغّل <code>npm install playwright</code>.</td></tr>
+    <tr><td><code>HTTP 400</code> أو <code>403</code> من الصوت</td><td>المفتاح مش متحط أو غلط. ارجع لصفحة 5.</td></tr>
+    <tr><td><code>HTTP 429</code> من الصوت</td><td>خلصت حصة اليوم المجانية. جرّب بكرة، أو سجّل بصوتك.</td></tr>
+    <tr><td><code>No module named sherpa_onnx</code></td><td><code>pip3 install sherpa-onnx</code></td></tr>
+    <tr><td>الرندر بطيء جداً</td><td>طبيعي إنه ياخد ساعة. اقفل البرامج التقيلة، وسيب الجهاز شغال من غير ما ينام.</td></tr>
+    <tr><td><code>qa.py</code> بيقول FAIL</td><td>قول لـClaude «صلّح اللي qa.py قال عليه»، وهو بيعرف يقرا النتيجة.</td></tr>
+    <tr><td>الكلام العربي باين مربعات</td><td>الخط بيتحمّل من النت. اتأكد إن النت شغال وقت الرندر.</td></tr>
+  </table>
+  <h3>الاستخدام والحقوق</h3>
+  <p>الفيديوهات والسكريبتات والأغلفة اللي بتطلع من الحزمة <b>ملكك</b>، وتقدر تنشرها وتكسب منها على أي منصة. الحزمة نفسها لاستخدامك الشخصي: متتباعش، ومتتوزّعش، ومتترفعش في أي مكان عام.</p>
+  <div class="box"><b>Claude هو المساعد بتاعك:</b> لو حاجة مش واضحة في الدليل، اسأله هو بالعامية. بيقرا ملفات الحزمة، وبيعرف يصلّح مشاكل التركيب.</div>
+  <div class="foot"><span>ابنيها بنفسك · الدليل</span><span>9</span></div>
+</section>
+</body></html>

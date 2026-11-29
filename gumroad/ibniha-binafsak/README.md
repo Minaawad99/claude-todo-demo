@@ -29,3 +29,14 @@ python3 gumroad/ibniha-binafsak/build.py <out_dir>     # → <out_dir>/ibniha-bi
 1. اعمل منتج جديد على Gumroad باسم «ابنيها بنفسك»، بسعر $27.99، وارفع عليه `ibniha-binafsak.zip`.
 2. `gumroad products page preview <id> ./gumroad/ibniha-binafsak/landing.html --json --no-input --non-interactive`،
    راجع النتيجة، وبعدها `publish` (نفس خطوات `../README.md`).
+
+## الدليل PDF وفيديو الشرح
+
+- **الدليل** `guide/guide.html` (9 صفحات A4) → `node guide/pdf.js $PWD/guide/guide.html <out>/ibniha-binafsak-guide.pdf`.
+  الصور في `guide/img/` (لقطات من فيديو البداية والغلاف).
+- **فيديو الشرح** `tutorial/` (16:9، 1920×1080، 60fps، حوالي 1:44، صوت Gemini Puck + مؤثرات، من غير مزيكا):
+  `script.txt` و`style.txt` و`voice.wav` و`timing.js` و`index.html` و`cues.js`.
+  اللقطات المتحركة جوه الموبايل في `tutorial/assets/` (مش في git): اعملها بـ`tutorial/frames.js` من نسخة الحزمة
+  المتفكوكة، وانسخ `guide/img/*.jpg` جنبها. بعدها:
+  `node cues.js && python3 ../../../videos/audio/sfx.py voice.wav cues.json <mix.wav>`،
+  و`node render16x9.js $PWD/index.html <mix.wav> <out.mp4>`، و`python3 ../../../videos/qa.py <out.mp4>`.

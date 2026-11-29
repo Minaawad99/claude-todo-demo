@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>ابنيها بنفسك — فيديو الشرح</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* 16:9 tutorial for the «ابنيها بنفسك» package: 640×360 CSS px rendered ×3 = 1920×1080. renderAt(t) draws every frame. */
+  :root { --bg:#f6f3ec; --ink:#15192b; --muted:#5c6378; --line:#e3ddcf; --accent:#b78400; --gold:#ffd23a; --cta:#d9472b; --term:#15192b; --ok:#2f8a4a; --chip:#efe9dc; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #000; }
+  .stage { position: relative; width: 640px; height: 360px; overflow: hidden; background: var(--bg); font-family: "Noto Sans Arabic", sans-serif; color: var(--ink); }
+  #grid { position: absolute; inset: -40px; background-image: radial-gradient(#d9cfb9 1px, transparent 1.2px); background-size: 18px 18px; opacity: .7; }
+  #blob { position: absolute; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(255,210,58,.30), transparent 70%); }
+  .brand { position: absolute; top: 12px; right: 14px; z-index: 5; background: linear-gradient(#d8402c, #9e2414); border: 1.5px solid #5a140a; color: #fff; font-weight: 900; font-size: 10px; padding: 1px 8px 3px; border-radius: 6px; }
+  .steps { position: absolute; top: 13px; left: 14px; z-index: 5; display: flex; gap: 5px; direction: ltr; }
+  .steps span { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 1.5px solid var(--line); font: 800 10px/15px "Noto Sans Arabic"; text-align: center; color: var(--muted); }
+  .steps span.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .steps span.done { background: #fff4cc; border-color: var(--accent); color: var(--accent); }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+  .h { font-weight: 900; font-size: 30px; line-height: 1.3; }
+  .h em { font-style: normal; color: var(--accent); }
+  .k { font-weight: 800; font-size: 12px; color: var(--accent); letter-spacing: .02em; }
+  .sub { color: var(--muted); font-size: 13px; font-weight: 600; }
+  .phone { position: absolute; width: 150px; height: 300px; border-radius: 22px; background: #111; padding: 6px; box-shadow: 0 18px 40px -16px rgba(0,0,0,.55); }
+  .phone .scr { position: relative; width: 100%; height: 100%; border-radius: 17px; overflow: hidden; background: #8fc0e2; }
+  .phone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+  .term { position: absolute; background: var(--term); border-radius: 10px; box-shadow: 0 16px 36px -18px rgba(0,0,0,.6); overflow: hidden; direction: ltr; text-align: left; }
+  .term .bar { height: 20px; background: #232842; display: flex; align-items: center; gap: 5px; padding: 0 8px; }
+  .term .bar i { width: 8px; height: 8px; border-radius: 50%; background: #ff5f57; display: block; }
+  .term .bar i:nth-child(2) { background: #febc2e; } .term .bar i:nth-child(3) { background: #28c840; }
+  .term .bar b { margin-left: 8px; font: 700 9px "JetBrains Mono"; color: #8f97ad; }
+  .term pre { font: 500 11px/1.65 "JetBrains Mono", monospace; color: #f4f1ea; padding: 9px 12px; white-space: pre-wrap; }
+  .term .p { color: var(--gold); } .term .c { color: #8f97ad; } .term .g { color: #5fd38a; }
+  .term .ar { font-family: "Noto Sans Arabic"; direction: rtl; unicode-bidi: isolate; font-weight: 700; }
+  .cur { display: inline-block; width: 7px; height: 13px; background: var(--gold); vertical-align: -2px; }
+  .card { position: absolute; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; box-shadow: 0 10px 24px -16px rgba(0,0,0,.4); }
+  .card .tag { display: inline-block; background: var(--accent); color: #fff; font: 900 9px "Noto Sans Arabic"; border-radius: 5px; padding: 0 6px; direction: ltr; }
+  .card h4 { font-weight: 900; font-size: 13px; margin: 3px 0 1px; }
+  .card p { font-size: 10px; color: var(--muted); line-height: 1.5; }
+  .num { position: absolute; width: 46px; height: 46px; border-radius: 50%; background: var(--accent); color: #fff; font: 900 24px/46px "Noto Sans Arabic"; text-align: center; box-shadow: 0 8px 18px -8px rgba(183,132,0,.8); }
+  .pill { position: absolute; background: var(--ink); color: #fff; font-weight: 800; font-size: 11px; border-radius: 99px; padding: 2px 12px; }
+  .check { position: absolute; display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; }
+  .check i { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line); background: #fff; display: block; font: 900 12px/16px sans-serif; text-align: center; color: #fff; font-style: normal; }
+  .check.on i { background: var(--ok); border-color: var(--ok); }
+  .bubble { position: absolute; border-radius: 14px; padding: 7px 12px; font-weight: 700; font-size: 12px; white-space: nowrap; }
+  .bubble.cl { background: #fff; border: 1px solid var(--line); }
+  .bubble.me { background: #fff4cc; border: 1px solid #f0d77a; }
+  .doc { position: absolute; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; font-size: 10.5px; line-height: 1.75; font-weight: 600; }
+  .doc div { white-space: nowrap; overflow: hidden; }
+  .doc b { color: var(--accent); font-weight: 900; }
+  .bar2 { position: absolute; height: 14px; border-radius: 99px; background: #fff; border: 1px solid var(--line); overflow: hidden; }
+  .bar2 div { height: 100%; background: linear-gradient(90deg, var(--gold), var(--accent)); width: 0; }
+  .pass { position: absolute; background: var(--ok); color: #fff; font: 900 26px "JetBrains Mono"; border-radius: 12px; padding: 4px 20px; box-shadow: 0 10px 24px -10px rgba(47,138,74,.9); }
+  .browser { position: absolute; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: 0 16px 36px -18px rgba(0,0,0,.45); direction: ltr; }
+  .browser .url { height: 22px; background: var(--chip); display: flex; align-items: center; padding: 0 10px; font: 500 9.5px "JetBrains Mono"; color: var(--muted); }
+  .btn { position: absolute; background: var(--cta); color: #fff; font-weight: 900; border-radius: 10px; padding: 5px 16px; font-size: 14px; }
+  .title-card { position: absolute; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; font-size: 10.5px; font-weight: 700; display: flex; gap: 7px; align-items: center; }
+  .title-card .ic { width: 22px; height: 22px; border-radius: 6px; flex: none; color: #fff; font: 900 10px/22px sans-serif; text-align: center; }
+</style></head><body>
+<div class="stage" id="stage">
+  <div id="grid"></div><div id="blob"></div>
+  <div class="brand">ابنيها بنفسك</div>
+  <div class="steps" id="steps"></div>
+  <div id="scenes"></div>
+</div>
+<script src="timing.js"></script>
+<script>
+(function () {
+  var T = window.TIMING.lines, N = T.length;
+  window.VIDEO_END = window.TIMING.duration;
+  var clamp = function (x, a, b) { return Math.max(a, Math.min(b, x)); };
+  var ease = function (x) { x = clamp(x, 0, 1); return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+  var pop = function (x) { x = clamp(x, 0, 1); var c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  var $ = function (h) { var d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstChild; };
+  var scenesEl = document.getElementById('scenes'), S = [];
+  function scene(html, draw) { var el = $('<div class="scene">' + html + '</div>'); scenesEl.appendChild(el); S.push({ el: el, draw: draw }); }
+  function q(i, sel) { return S[i].el.querySelector(sel); }
+  function qa(i, sel) { return S[i].el.querySelectorAll(sel); }
+  function show(el, x, dy) { el.style.opacity = clamp(x, 0, 1); el.style.transform = 'translateY(' + ((1 - ease(x)) * (dy || 12)) + 'px)'; }
+  function popIn(el, x) { el.style.opacity = clamp(x * 3, 0, 1); el.style.transform = 'scale(' + (x <= 0 ? .6 : .6 + .4 * pop(x)) + ')'; }
+  function typed(el, text, u, cps, cursor) { var n = Math.floor(clamp(u, 0, 99) * cps); el.innerHTML = esc(text.slice(0, n)) + (cursor && Math.floor(u * 2.5) % 2 === 0 ? '<span class="cur"></span>' : ''); return n >= text.length; }
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>').replace(/\{(\w)\}([^{]*)\{\/\}/g, '<span class="$1">$2</span>'); }
+  // flipbook phones
+  function frames(dir, n) { var s = ''; for (var k = 0; k < n; k++) s += '<img src="assets/' + dir + '/' + String(k).padStart(3, '0') + '.jpg">'; return s; }
+  function flip(imgs, u, fps) { var k = Math.floor(u * fps) % imgs.length; for (var j = 0; j < imgs.length; j++) imgs[j].style.display = j === k ? 'block' : 'none'; }
+  var steps = document.getElementById('steps'); for (var k = 1; k <= 6; k++) steps.appendChild($('<span>' + k + '</span>'));
+  var STEP = [0, 0, 1, 2, 3, 4, 5, 6, 6, 6, 6, 6, 0];
+
+  // 0 hook
+  scene('<div class="phone" style="left:60px;top:44px"><div class="scr" id="pA">' + frames('clipA', 180) + '</div></div>' +
+    '<div style="position:absolute;right:40px;top:70px;width:340px"><div class="k">حزمة لـClaude Code</div><div class="h" id="h0">اعمل فيديو زي ده<br><em>من جملة واحدة</em></div>' +
+    '<div class="sub" id="s0" style="margin-top:10px">رسمة بتتبني حتة حتة · راجل بيمثّل · صوت ومؤثرات · غلاف وعناوين</div></div>',
+    function (u, d) { flip(qa(0, '#pA img'), u, 20); show(q(0, '#h0'), u / .6); show(q(0, '#s0'), (u - 3) / .6); });
+
+  // 1 what you get
+  var C1 = [['SKILL', 'الطريقة كاملة', 'من الموضوع للغلاف'], ['KIT', 'كيت الرسم', 'سما وأرض وكاميرا'], ['PERSON', 'كيت الشخصيات', 'نسب حقيقية ووش بيمثّل'], ['TOOLS', 'الصوت والرندر', 'مؤثرات وفحص جودة'], ['STARTER', 'فيديو بداية', 'جاهز تنسخ منه']];
+  scene('<div class="h" style="position:absolute;right:40px;top:52px">في الحزمة <em>هتلاقي</em></div>' + C1.map(function (c, i) {
+    return '<div class="card c1" style="width:170px;right:' + (40 + (i % 3) * 190) + 'px;top:' + (115 + Math.floor(i / 3) * 100) + 'px"><span class="tag">' + c[0] + '</span><h4>' + c[1] + '</h4><p>' + c[2] + '</p></div>'; }).join(''),
+    function (u, d) { qa(1, '.c1').forEach(function (el, i) { popIn(el, (u - .4 - i * d / 6.2) / .5); }); });
+
+  // 2 unzip
+  scene('<div class="num" style="right:40px;top:60px">1</div><div class="h" style="position:absolute;right:100px;top:62px">فك الضغط</div>' +
+    '<div class="sub" style="position:absolute;right:100px;top:104px">في أي فولدر، وليكن Documents</div>' +
+    '<div id="zip" class="card" style="left:150px;top:150px;width:120px;height:120px;text-align:center"><div style="font-size:46px;line-height:70px">📦</div><p style="direction:ltr">ibniha-binafsak.zip</p></div>' +
+    '<div id="arr" style="position:absolute;left:290px;top:190px;font:900 30px sans-serif;color:var(--accent)">→</div>' +
+    '<div id="fold" class="card" style="left:340px;top:150px;width:150px;height:120px;text-align:center"><div style="font-size:46px;line-height:70px">📁</div><p style="direction:ltr">ibniha-binafsak/</p></div>',
+    function (u) { popIn(q(2, '#zip'), u / .4); show(q(2, '#arr'), (u - 1) / .4); q(2, '#arr').style.transform = 'translateX(' + (Math.sin(u * 5) * 4) + 'px)'; popIn(q(2, '#fold'), (u - 1.4) / .5); });
+
+  // 3 install programs
+  var MAC = '{p}${/} brew install node python ffmpeg\n{g}✓ node  ✓ python  ✓ ffmpeg{/}';
+  var WIN = '{p}>{/} winget install OpenJS.NodeJS.LTS\n{p}>{/} winget install Python.Python.3.12\n{p}>{/} winget install Gyan.FFmpeg';
+  scene('<div class="num" style="right:40px;top:50px">2</div><div class="h" style="position:absolute;right:100px;top:52px">ثبّت Node و Python و FFmpeg</div>' +
+    '<div class="term" style="right:40px;top:120px;width:265px;height:170px"><div class="bar"><i></i><i></i><i></i><b>macOS</b></div><pre id="tm"></pre></div>' +
+    '<div class="term" style="left:40px;top:120px;width:265px;height:170px"><div class="bar"><i></i><i></i><i></i><b>Windows · PowerShell</b></div><pre id="tw"></pre></div>',
+    function (u) { typed(q(3, '#tm'), MAC, u - .3, 22, true); typed(q(3, '#tw'), WIN, u - 2.6, 26, true); });
+
+  // 4 claude code
+  var CC = '{p}${/} curl -fsSL https://claude.ai/install.sh | bash\n{g}✓ Claude Code installed{/}\n\n{c}# Windows:{/}\n{p}>{/} irm https://claude.ai/install.ps1 | iex';
+  scene('<div class="num" style="right:40px;top:50px">3</div><div class="h" style="position:absolute;right:100px;top:52px">ثبّت <em>Claude Code</em></div><div class="sub" style="position:absolute;right:100px;top:94px">سطر واحد: انسخ والزق</div>' +
+    '<div class="term" style="left:60px;right:60px;top:135px;height:165px"><div class="bar"><i></i><i></i><i></i><b>Terminal</b></div><pre id="t4" style="font-size:12.5px"></pre></div>',
+    function (u) { typed(q(4, '#t4'), CC, u - .3, 42, true); });
+
+  // 5 tools + model
+  var TL = '{p}${/} cd Documents/ibniha-binafsak\n{p}${/} npm install playwright && npx playwright install chromium\n{p}${/} pip3 install numpy sherpa-onnx\n{p}${/} curl -L …/sherpa-onnx-whisper-small.tar.bz2 | tar xj';
+  scene('<div class="num" style="right:40px;top:44px">4</div><div class="h" style="position:absolute;right:100px;top:46px">أدوات الرندر والصوت</div><div class="pill" style="right:100px;top:92px">مرة واحدة بس</div>' +
+    '<div class="term" style="left:40px;right:40px;top:125px;height:140px"><div class="bar"><i></i><i></i><i></i><b>ibniha-binafsak</b></div><pre id="t5"></pre></div>' +
+    '<div class="bar2" style="left:40px;right:40px;top:282px"><div id="b5"></div></div>',
+    function (u, d) { typed(q(5, '#t5'), TL, u - .2, 34, true); q(5, '#b5').style.width = (ease((u - 1) / (d - 1.6)) * 100) + '%'; });
+
+  // 6 gemini key
+  scene('<div class="num" style="right:40px;top:44px">5</div><div class="h" style="position:absolute;right:100px;top:46px">مفتاح الصوت <em>ببلاش</em></div>' +
+    '<div class="browser" style="right:40px;top:110px;width:270px;height:150px"><div class="url">aistudio.google.com/apikey</div><div style="padding:14px;font:700 12px \'Noto Sans Arabic\';direction:rtl">Google AI Studio</div><div id="kb" class="btn" style="left:60px;top:80px;font-size:12px;background:#1a73e8;direction:ltr">Create API key</div><div id="kv" style="position:absolute;left:30px;top:118px;font:700 11px \'JetBrains Mono\'">AIza••••••••••••••••</div></div>' +
+    '<div class="term" style="left:40px;top:120px;width:270px;height:80px"><div class="bar"><i></i><i></i><i></i><b>Terminal</b></div><pre id="t6"></pre></div>' +
+    '<div id="mic" class="card" style="left:40px;top:215px;width:270px;text-align:center"><h4>🎙️ أو سجّل بصوتك</h4><p>ومش محتاج مفتاح خالص</p></div>',
+    function (u, d) { var c = (u - 1.6) / .3; q(6, '#kb').style.transform = 'scale(' + (c > 0 && c < 1 ? .92 : 1) + ')'; show(q(6, '#kv'), (u - 2) / .4);
+      typed(q(6, '#t6'), '{p}${/} export GEMINI_API_KEY=AIza••••••', u - 3.2, 26, true); popIn(q(6, '#mic'), (u - (d - 3.2)) / .5); });
+
+  // 7 the prompt
+  var P7 = 'اعملي فيديو ابنيها بنفسك عن بير مية في الصحرا';
+  scene('<div class="num" style="right:40px;top:44px">6</div><div class="h" style="position:absolute;right:100px;top:46px">افتح Claude واكتب <em>جملة واحدة</em></div>' +
+    '<div class="term" style="left:50px;right:50px;top:120px;height:175px"><div class="bar"><i></i><i></i><i></i><b>claude</b></div><pre><span class="p">$</span> claude\n<span class="c">✻ Welcome to Claude Code</span></pre><div style="margin:4px 12px;border:1.5px solid #8f97ad;border-radius:8px;padding:8px 12px;color:#f4f1ea;display:flex;gap:8px;align-items:center"><span class="p" style="font:700 13px \'JetBrains Mono\'">&gt;</span><span class="ar" id="t7" style="font-size:15px;flex:1;text-align:right"></span></div></div>',
+    function (u) { var n = Math.floor(clamp(u - 2.2, 0, 99) * 14); q(7, '#t7').textContent = P7.slice(0, n); });
+
+  // 8 channel + script
+  var SC = ['<b>لو</b> حفرت حفرة في الرملة، يبقى عندك بير…', '<b>بس المشكلة</b> إن الرملة بتقع عليك…', '<b>عشان كده</b> بتبطّن الحيطة بحلقات خرسانة…', '<b>بس</b> الميه طالعة مالحة…', '<b>عشان كده</b> بتحفر لحد طبقة…'];
+  scene('<div class="bubble cl" style="right:40px;top:50px">اسم قناتك إيه؟ وجملة الختام؟</div><div class="bubble me" id="me" style="right:70px;top:88px">«قناة البنّا» · «نبني إيه الجاية؟»</div>' +
+    '<div class="doc" style="right:40px;top:135px;width:330px;height:170px"><div class="k" style="margin-bottom:3px">script.txt</div>' + SC.map(function (s) { return '<div class="sl">' + s + '</div>'; }).join('') + '</div>' +
+    '<div class="card" id="fact" style="left:40px;top:150px;width:200px"><h4>✓ اتأكد من كل رقم</h4><p>بحث، وروابط المصادر في SOURCES.md</p></div><div class="btn" id="ok" style="left:90px;top:245px;background:var(--ok)">موافق ✓</div>',
+    function (u, d) { show(q(8, '#me'), (u - 1.2) / .4); qa(8, '.sl').forEach(function (el, i) { show(el, (u - 3.2 - i * .45) / .4, 6); }); popIn(q(8, '#fact'), (u - 5.8) / .5); popIn(q(8, '#ok'), (u - (d - 1.8)) / .5); });
+
+  // 9 pipeline
+  var P9 = ['الصوت', 'المشهد', 'تمثيل الراجل', 'فحص كل لقطة', 'المؤثرات الصوتية'];
+  var IM = ['f00', 'f01', 'f02', 'f04', 'f13'];
+  scene('<div class="h" style="position:absolute;right:40px;top:44px">وبعدين <em>Claude يكمّل</em></div>' + P9.map(function (s, i) { return '<div class="check c9" style="right:44px;top:' + (110 + i * 42) + 'px"><i>✓</i>' + s + '</div>'; }).join('') +
+    '<div class="phone" style="left:80px;top:44px"><div class="scr" id="p9">' + IM.map(function (f) { return '<img src="assets/' + f + '.jpg">'; }).join('') + '</div></div>',
+    function (u, d) { var k = clamp(Math.floor((u - .3) / (d / 5.2)), -1, 4); qa(9, '.c9').forEach(function (el, i) { el.classList.toggle('on', i <= k); el.style.opacity = i <= k + 1 ? 1 : .45; });
+      var im = qa(9, '#p9 img'); for (var j = 0; j < im.length; j++) { im[j].style.display = j === Math.max(0, k) ? 'block' : 'none'; im[j].style.transform = 'scale(' + (1.04 + .03 * Math.sin(u)) + ')'; } });
+
+  // 10 render + qa
+  scene('<div class="h" style="position:absolute;right:40px;top:50px">رندر <em>1080×1920 · 60fps</em></div><div class="sub" style="position:absolute;right:40px;top:96px">حوالي ساعة · سيب الجهاز شغال</div>' +
+    '<div class="bar2" style="left:60px;right:60px;top:160px;height:20px"><div id="b10"></div></div><div id="fc" style="position:absolute;left:60px;top:188px;font:700 12px \'JetBrains Mono\';direction:ltr;color:var(--muted)"></div>' +
+    '<div class="term" style="left:60px;top:225px;width:260px;height:80px"><div class="bar"><i></i><i></i><i></i><b>qa.py</b></div><pre id="t10"></pre></div><div class="pass" id="pass" style="right:110px;top:240px">PASS ✓</div>',
+    function (u, d) { var p = ease(u / (d - 2.2)); q(10, '#b10').style.width = (p * 100) + '%'; q(10, '#fc').textContent = 'frame ' + Math.floor(p * 6180) + ' / 6180';
+      typed(q(10, '#t10'), '{p}${/} python3 qa.py final.mp4\n{c}stills 0.00s · −14.1 LUFS{/}', u - (d - 2.4), 40, false); popIn(q(10, '#pass'), (u - (d - 1.3)) / .5); });
+
+  // 11 delivery
+  var TT = [['#000', 'TT', 'تيك توك: 3 عناوين + هاشتاجات'], ['#d6249f', 'IG', 'إنستجرام وفيسبوك: عنوان ووصف'], ['#ff0000', '▶', 'يوتيوب شورتس: عنوان #shorts']];
+  scene('<div class="phone" style="left:40px;top:44px"><div class="scr" id="pB">' + frames('clipB', 140) + '</div></div>' +
+    '<div class="phone" style="left:205px;top:44px" id="cv"><div class="scr"><img src="assets/cover.jpg" style="display:block"></div></div>' +
+    '<div class="h" style="position:absolute;right:40px;top:50px;font-size:26px">الفيديو <em>+</em> الغلاف<br><em>+</em> العناوين</div>' +
+    TT.map(function (t, i) { return '<div class="title-card t11" style="right:40px;width:220px;top:' + (160 + i * 44) + 'px"><span class="ic" style="background:' + t[0] + '">' + t[1] + '</span>' + t[2] + '</div>'; }).join(''),
+    function (u) { flip(qa(11, '#pB img'), u, 20); popIn(q(11, '#cv'), (u - 1.2) / .5); qa(11, '.t11').forEach(function (el, i) { show(el, (u - 2.2 - i * .5) / .4); }); });
+
+  // 12 outro
+  scene('<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">' +
+    '<div class="h" id="o1" style="font-size:44px">ابنيها <em>بنفسك</em></div><div class="sub" id="o2" style="font-size:16px;margin-top:6px">كل فيديو جاي · جملة واحدة بس</div>' +
+    '<div id="o3" style="display:flex;gap:10px;margin-top:22px"><div class="card" style="position:relative"><h4>📄 الدليل PDF</h4><p>كل الأوامر خطوة خطوة</p></div><div class="card" style="position:relative"><h4>📦 الحزمة ZIP</h4><p>الطريقة والكيتات والأدوات</p></div></div></div>',
+    function (u) { popIn(q(12, '#o1'), u / .6); show(q(12, '#o2'), (u - 1.6) / .5); show(q(12, '#o3'), (u - 3.4) / .6); });
+
+  function lineAt(t) { var i = 0; for (var k = 0; k < N; k++) if (t >= T[k].start - .2) i = k; return i; }
+  window.renderAt = function (t) {
+    var i = lineAt(t), st = (i + 1 < N ? T[i + 1].start : window.TIMING.duration + 3) - .2, s0 = T[i].start - .2, d = st - s0, u = t - s0;
+    for (var k = 0; k < N; k++) {
+      var on = k === i ? clamp(u / .35, 0, 1) : (k === i - 1 ? clamp(1 - u / .35, 0, 1) : 0);
+      S[k].el.style.opacity = on; S[k].el.style.display = on > 0 ? 'block' : 'none';
+      if (on > 0) { var uu = k === i ? u : (T[k + 1].start - .2 - (T[k].start - .2)) + u, dd = k === i ? d : (T[k + 1].start - T[k].start);
+        S[k].el.style.transform = 'scale(' + (1 + .03 * (uu / dd)) + ')'; S[k].draw(uu, dd, t); }
+    }
+    document.getElementById('grid').style.transform = 'translate(' + (-t * 3 % 18) + 'px,' + (-t * 2 % 18) + 'px)';
+    var b = document.getElementById('blob'); b.style.left = (120 + 160 * Math.sin(t * .23)) + 'px'; b.style.top = (-120 + 90 * Math.cos(t * .31)) + 'px';
+    var sp = steps.children; for (var j = 0; j < 6; j++) sp[j].className = STEP[i] === j + 1 ? 'on' : (STEP[i] > j + 1 || (i >= 8 && i < 12) ? 'done' : '');
+    steps.style.opacity = STEP[i] ? 1 : 0;
+  };
+  renderAt(0);
+})();
+</script>
+</body></html>

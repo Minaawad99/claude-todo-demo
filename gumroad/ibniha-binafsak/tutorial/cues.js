@@ -1,0 +1,20 @@
+// Sound cues for the tutorial (effects only, no music): node cues.js → cues.json
+global.window = {}; eval(require('fs').readFileSync(__dirname + '/timing.js', 'utf8'));
+const T = window.TIMING.lines, L = i => T[i].start - 0.2, D = i => (i + 1 < T.length ? T[i + 1].start : window.TIMING.duration + 3) - T[i].start, c = [];
+const a = (t, fx, gain, dur) => c.push(Object.assign({ t: +t.toFixed(2), fx, gain }, dur ? { dur } : {}));
+const type = (t0, chars, cps) => { for (let k = 0; k < chars; k += 3) a(t0 + k / cps, 'tick', 0.12); };
+for (let i = 1; i < T.length; i++) a(L(i) - 0.1, 'whoosh', 0.25);
+a(L(0) + 0.3, 'pop', 0.5); a(L(0) + 3.2, 'chime', 0.3);
+for (let i = 0; i < 5; i++) a(L(1) + 0.5 + i * D(1) / 6.2, 'pop', 0.5);
+a(L(2) + 0.1, 'pop', 0.5); a(L(2) + 1.5, 'pop', 0.5); a(L(2) + 1.7, 'chime', 0.3);
+a(L(3) + 0.1, 'pop', 0.4); type(L(3) + 0.3, 50, 22); type(L(3) + 2.6, 100, 26); a(L(3) + 2.7, 'ping', 0.25);
+a(L(4) + 0.1, 'pop', 0.4); type(L(4) + 0.3, 110, 42); a(L(4) + 1.6, 'ping', 0.3);
+a(L(5) + 0.1, 'pop', 0.4); type(L(5) + 0.2, 170, 34); a(L(5) + D(5) - 0.6, 'chime', 0.35);
+a(L(6) + 0.1, 'pop', 0.4); a(L(6) + 1.7, 'pop', 0.5); a(L(6) + 2.1, 'ping', 0.3); type(L(6) + 3.2, 34, 26); a(L(6) + D(6) - 3.1, 'pop', 0.5);
+a(L(7) + 0.1, 'pop', 0.4); type(L(7) + 2.2, 45, 14); a(L(7) + D(7) - 0.5, 'notify', 0.3);
+a(L(8) + 0.2, 'notify', 0.3); a(L(8) + 1.3, 'pop', 0.4); for (let i = 0; i < 5; i++) a(L(8) + 3.3 + i * 0.45, 'tick', 0.2); a(L(8) + 5.9, 'pop', 0.5); a(L(8) + D(8) - 1.7, 'chime', 0.4);
+for (let k = 0; k < 5; k++) a(L(9) + 0.3 + k * D(9) / 5.2, 'ping', 0.3);
+a(L(10) + 0.3, 'hum', 0.08, D(10) - 2.6); a(L(10) + D(10) - 2.3, 'beep', 0.2); a(L(10) + D(10) - 1.2, 'chime', 0.5);
+a(L(11) + 0.2, 'pop', 0.4); a(L(11) + 1.3, 'pop', 0.5); for (let i = 0; i < 3; i++) a(L(11) + 2.3 + i * 0.5, 'pop', 0.4);
+a(L(12) + 0.1, 'chime', 0.5); a(L(12) + 1.7, 'pop', 0.4); a(L(12) + 3.5, 'pop', 0.5);
+require('fs').writeFileSync(__dirname + '/cues.json', JSON.stringify({ bed: false, cues: c }, null, 1)); console.log(c.length + ' cues');
