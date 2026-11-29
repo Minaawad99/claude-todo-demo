@@ -167,6 +167,9 @@ function tag(text, x, y, k, sz, col) { k = pop(k == null ? 1 : k); if (k <= 0) r
 // ── «الديجا فو» — shots. Drawings in draw.js (DV.*), people from the shared person kit.
 // Camera: the «طب إزاي؟» move: the frame holds dead still on one drawing for several lines, then flies (eased, ~1.8 s) in
 // onto the part being talked about and later back out. The life is in the drawing: glow breathing, sparks, blinks, breath.
+// a fly never runs past its own shot: when the line is shorter than 1.8 s the move finishes in the time it has,
+// so the next shot (which starts at the fly's end) never jumps
+fly = function (a, b, dur) { return function (u, d) { var D = Math.min(dur || 1.8, Math.max(.6, d - .05)), k = ease(u / D); return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), a[2] * Math.pow(b[2] / a[2], k)]; }; };
 var HX = 262, HY = 372, HS = 8.5;                          // the big head with the opened skull
 function H(o) { return DV.head(HX, HY, HS, o); }
 function bp(x, y) { return DV.bpt(HX, HY, HS, x, y); }
@@ -321,10 +324,7 @@ shot(20, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() +
 // 21 · because the front of your brain checks it and says: no, you were never here
 shot(21, fly(FULL, FRT, 1.8), function (u, d, t) { var p = bp(64, -30); return paper() + H({ glow: 1, frontal: at(u, .6, .8) }) + label(p[0], p[1], p[0] + 70, p[1] - 30, "مقدمة المخ", BLUE, at(u, 1.2, .5), 14); });
 shot([21, 2], still(FRT[0], FRT[1], FRT[2]), function (u, d, t) {
-  var p = bp(64, -30); return paper() + H({ glow: 1, frontal: 1 }) + label(p[0], p[1], p[0] + 70, p[1] - 30, "مقدمة المخ", BLUE, 1, 14) + chip("لأ", p[0] - 10, p[1] - 10, ORANGE, at(u, 0, .3), 22);
-});
-shot([21, 3], still(FRT[0], FRT[1], FRT[2]), function (u, d, t) {
-  var p = bp(64, -30); return paper() + H({ glow: 1, frontal: 1 }) + label(p[0], p[1], p[0] + 70, p[1] - 30, "مقدمة المخ", BLUE, 1, 14) + chip("لأ", p[0] - 10, p[1] - 10, ORANGE, 1, 22) + chip("أول مرة هنا", p[0] - 20, p[1] + 36, BLUE, at(u, .2, .3), 12);
+  var p = bp(64, -30); return paper() + H({ glow: 1, frontal: 1 }) + label(p[0], p[1], p[0] + 70, p[1] - 30, "مقدمة المخ", BLUE, 1, 14) + chip("لأ", p[0] - 10, p[1] - 10, ORANGE, at(u, 0, .3), 22) + chip("أول مرة هنا", p[0] - 20, p[1] + 36, BLUE, at(u, .5, .3), 12);
 });
 // 22 · the clash between the feeling and the check is what startles you
 function clash(k, t) {
@@ -334,9 +334,9 @@ function clash(k, t) {
 }
 shot(22, fly(FRT, FULL, 1.8), function (u, d, t) { return paper() + H({ glow: 1, frontal: 1, temporal: .5 }) + clash(at(u, 1.2, .6), t); });
 shot([22, 1], still(FULL[0], FULL[1], FULL[2]), function (u, d, t) {
-  var a = bp(48, 30), b = bp(60, -30); return paper() + H({ glow: 1, frontal: 1, temporal: .5 }) + clash(1, t) + chip("مألوف ✓", 500, 520, OLIVE, at(u, 0, .3), 18) + chip("جديد ✗", 500, 200, BLUE, at(u, .3, .3), 18);
+  var a = bp(48, 30), b = bp(60, -30); return paper() + H({ glow: 1, frontal: 1, temporal: .5 }) + clash(1, t) + chip("مألوف ✓", 500, 520, OLIVE, at(u, 0, .3), 18) + chip("جديد ✗", 500, 280, BLUE, at(u, .3, .3), 18);
 });
-shot([22, 2], still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + H({ glow: 1, frontal: 1, temporal: .5, face: SURPRISE }) + clash(1, t) + chip("مألوف ✓", 500, 520, OLIVE, 1, 18) + chip("جديد ✗", 500, 200, BLUE, 1, 18); });
+shot([22, 2], still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + H({ glow: 1, frontal: 1, temporal: .5, face: SURPRISE }) + clash(1, t) + chip("مألوف ✓", 500, 520, OLIVE, 1, 18) + chip("جديد ✗", 500, 280, BLUE, 1, 18); });
 // 23 · so déjà vu comes more with tiredness and stress, and less as you get older
 function tired(x, fl, s) {   // the hand on the forehead, elbow out to the side: the pose from videos/person-demo (key 6.4)
   var y = fl - 208 * s, o = { outfit: "casual", face: blink({ eyes: .45, tired: true, mouth: "frown", brows: "worried" }), head: { tilt: 8, turn: .2 } };
