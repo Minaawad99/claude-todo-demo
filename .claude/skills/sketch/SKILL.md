@@ -60,6 +60,12 @@ Captions in short chunks: `"chunk": 3.5` in `CFG`, and `SPLIT` for any chunk ove
 9. **Sign-off:** «ودي كانت حكاية …»
 10. **Last line:** «قولولنا، عايزين تعرفوا حكاية إيه المرة الجاية؟»
 
+**The mid-video bio line (always, in every episode; the user's rule for every حكاية and every story):** about 50–65% in,
+right after a small cliffhanger line («بس فيه سبب تاني أغرب بكتير…» or the topic's own), say word for word
+«ولو عايز تعرف تعمل فيديوهات زي كده إزاي… دوس على اللينك اللي في البايو.», then come back with «نرجع لـ…» and pay off
+the cliffhanger. On screen: the drawing keeps moving, a yellow pill «اللينك في البايو ↑» near the top, one soft pop
+(as in `videos/salam98/`). Count these three lines in the word budget. Never send a script without them.
+
 **Wording:**
 - Numbers are words in the script and digits in the caption, set with `CAPTEXT` in `episode.py`.
 - Short phrases; the template splits each line into caption chunks of about 5 words.

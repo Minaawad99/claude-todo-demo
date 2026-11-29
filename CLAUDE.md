@@ -1,6 +1,9 @@
 # إيه الحكاية؟ — project notes for Claude
 
 - Talk to the user in Egyptian Arabic.
+- **Every video, in every skill (every حكاية and every story), has the mid-video bio line** about 50–65% in, right after
+  a small cliffhanger, word for word: «ولو عايز تعرف تعمل فيديوهات زي كده إزاي… دوس على اللينك اللي في البايو.», then
+  «نرجع لـ…», with a yellow pill «اللينك في البايو ↑» on screen (as in `videos/salam98/`). Never show a script without it.
 - **People in every video, in every skill (sketch, animation, story-2d, law, and any skill made later): always the shared
   person kit** `videos/_templates/people/person.js`, following its `README.md` (demo `videos/person-demo/`). It gives real
   proportions, joints hidden in flowing limbs, straight reaching arms, five-finger hands and a face that acts; front view

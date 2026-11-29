@@ -40,6 +40,9 @@ question whether to run it in quick mode or with the full checks. Quick mode is 
   - lines 4–22: the explanation, one idea per line, with real numbers and one surprising fact or story;
   - line 23: the payoff that ties back to the hook;
   - line 24: exactly «قولولنا، عايزين تعرفوا حكاية إيه المرة الجاية؟».
+  - **the mid-video bio line, always** (the user's rule for every video): about 50–65% in, after a small cliffhanger,
+    word for word «ولو عايز تعرف تعمل فيديوهات زي كده إزاي… دوس على اللينك اللي في البايو.», then «نرجع لـ…»; on screen a
+    yellow pill «اللينك في البايو ↑» with one soft pop (as in `videos/salam98/`).
 - Write numbers as words when the voice must say them («تسعة وتسعين», «ألفين وعشرين»); English terms stay
   Latin (GPS, LCD, 4K).
 - Verify every fact. Tell the user which facts are surprising and that they were checked.
