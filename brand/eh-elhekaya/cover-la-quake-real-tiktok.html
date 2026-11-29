@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><title>TikTok cover — LA earthquake, real frames</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* the reel cover for the English LA earthquake video, made of REAL frames (the user's ask): the Delta jet climbing away on the
+     LAX live camera at the moment of the go-around (Airline Videos Live, via John Wiseman's ATC video) and the Hermosa Beach store
+     security camera as the bottles fall (via RUPTURE). Full bleed 540×960 (1080×1920 at 2x); what matters stays in y 120–840. */
+  body { margin: 0; background: #000; }
+  .cover { position: relative; width: 540px; height: 960px; overflow: hidden; background: #0c0d10; font-family: "Noto Sans", sans-serif; }
+  .jet { position: absolute; left: -70px; top: 262px; height: 440px; width: auto; filter: contrast(1.1) saturate(1.05); }
+  .shade { position: absolute; inset: 0; background: linear-gradient(180deg, #0c0d10 0%, #0c0d10 27%, rgba(12,13,16,.2) 33%, rgba(0,0,0,0) 40%, rgba(0,0,0,0) 56%, rgba(12,13,16,.8) 66%, #0c0d10 73%); }
+  .store { position: absolute; left: 22px; top: 540px; width: 286px; transform: rotate(-3deg); border: 6px solid #f2efe6; box-shadow: 0 10px 30px rgba(0,0,0,.6); }
+  .store img { display: block; width: 100%; }
+  .tag { position: absolute; font: 800 13px "Noto Sans"; letter-spacing: .05em; color: #fff; background: #d62f25; padding: 4px 8px; border-radius: 3px; }
+  .rec { position: absolute; left: 0; top: 0; padding: 3px 7px; font: 800 11px "Noto Sans"; color: #fff; background: rgba(0,0,0,.65); }
+  .rec b { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #e0453a; margin-right: 5px; }
+  .ring { position: absolute; left: 66px; top: 336px; width: 230px; height: 110px; border: 4px solid #f2c230; border-radius: 50%; transform: rotate(-10deg); }
+  .t { position: absolute; left: 24px; right: 64px; margin: 0; text-shadow: 0 3px 12px rgba(0,0,0,.7); }
+</style></head><body>
+<div class="cover">
+  <img class="jet" src="la-quake-real-jet.jpg" alt="">
+  <div class="shade"></div>
+  <div class="ring"></div>
+  <div class="tag" style="left:300px; top:470px;">REAL · LAX TOWER + LIVE CAM</div>
+  <div class="store"><img src="la-quake-real-store.jpg" alt=""><div class="rec"><b></b>CCTV · HERMOSA BEACH</div></div>
+  <p class="t" style="top:126px;font:700 15px 'Noto Sans';color:#d9d4c8;text-align:center">Here's the Deal</p>
+  <p class="t" style="top:150px;font:900 33px/1.15 'Noto Sans';color:#fff;text-align:center">"Go around! We're having<br>a <span style="color:#f2c230">big earthquake."</span></p>
+  <p class="t" style="top:592px;left:324px;right:60px;font:800 18px/1.3 'Noto Sans';color:#fff">…and the bottles kept falling</p>
+  <p class="t" style="top:762px;font:900 31px/1.2 'Noto Sans';color:#fff;text-align:center">What hit LA<br><span style="color:#f2c230">7 miles</span> under the sea?</p>
+</div>
+</body></html>
