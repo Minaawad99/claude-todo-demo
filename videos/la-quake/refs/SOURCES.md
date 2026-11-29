@@ -18,6 +18,13 @@
   sent by the user. Inside it: video and tower audio from AIRLINE VIDEOS LIVE (YouTube @AIRLINEVIDEOS), radio from LiveATC.net.
   - px-atc-goaround.mp3 = 7.6–14.1 s («TOWER: Delta 1972, go around. We're having a big earthquake.» per the video's subtitles)
   - px-atc-75.mp3 = 27.55–32.05 s («TOWER: Yeah, runway heading, 2,000. We probably just had about like a 7.5 earthquake.»)
+  - v2 (the user asked for more of the real radio):
+    - px-atc-radar.mp3 = 113.35–115.7 s («GROUND: Now we're losing all of our ground radars up here.», ~9:36 a.m.)
+    - px-atc-checks.mp3 = 70.75–74.7 s («TOWER: Alaska 412, we just had a big earthquake, so we're going to do some runway checks.»)
+    - px-atc-ten.mp3 = 253.25–260.45 s («TOWER: Delta 867, affirmative. There's been probably at least 10 this morning, and this last one was pretty big.», 11:44 a.m.)
+    - px-atc-turb.mp3 = 334.5–338.15 s («TOWER: Maybe one of the few days where the tower has more turbulence than the aircraft.»)
+    - from the video's own notes: ground radar lost about six minutes after the quake; at LAX the north runways were inspected and
+      back in use about ten minutes after each quake; the 11:41 aftershock was M4.5 under Santa Monica Bay.
   - the live-camera window on the hook card = 7.6–19.2 s, crop 523×295 at 43,45 (laid in after the render)
   Words read from the video's burned-in subtitles; confirm by ear before posting.
 

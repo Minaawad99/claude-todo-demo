@@ -66,16 +66,21 @@ paper(L(15) + 2.9);                                               // THRUST tag
 a(L(16) + 0.2, 'creak', 0.25); a(L(16) + 1.4, 'snip', 0.4);       // the ruler bends… slips
 a(L(17) + 0.1, 'boom', 0.3);                                      // waves race out
 a(L(18) + 0.8, 'clink', 0.35); a(L(18) + 1.1, 'thud', 0.3); a(L(18) + 1.6, 'clink', 0.3);   // tiles fall, glass breaks
-a(L(19) + 0.2, 'idle', 0.18, 1.6); lab(19, 1.4);                  // the inspection truck, cracks?
-a(T[19].end - 1.2, 'jet', 0.35, 2.4);                             // go around: engines spool up
-a(L(20) + 0.2, 'tick', 0.2); ding(L(20) + 0.5);                   // the seismograph, 5
-paper(L(21) + 0.1); paper(L(21) + 1.3); ding(L(21) + 2.0);        // the squares, ×32
-paper(L(22) + 0.2); ding(L(22) + 3.2);                            // Northridge, ×350
-a(L(23) + 0.2, 'creak', 0.25); scribble(T[23].end - 0.6);         // the house shakes… Nope ✗
-lab(24, 0.3); a(L(24) + 1.8, 'boom', 0.2);                        // the energy, near and far
-a(L(25) + 0.6, 'pop', 0.3); a(L(25) + 1.4, 'pop', 0.3); a(L(25) + 2.6, 'pop', 0.3); a(L(25) + 4.0, 'pop', 0.3);   // ① ② ③ ④
-a(L(26) + 1.2, 'tick', 0.2); ding(T[26].end - 0.5);               // on the radio, 7.5?
-ding(L(28) + 1.4);                                                // ×5,600
+a(L(21) + 0.2, 'idle', 0.18, 1.6); lab(21, 1.4);                  // the inspection truck, cracks?
+a(T[21].end - 1.2, 'jet', 0.35, 2.4);                             // go around: engines spool up
+a(L(24) + 0.2, 'tick', 0.2); ding(L(24) + 0.5);                   // the seismograph, 5
+paper(L(25) + 0.1); paper(L(25) + 1.3); ding(L(25) + 2.0);        // the squares, ×32
+paper(L(26) + 0.2); ding(L(26) + 3.2);                            // Northridge, ×350
+a(L(27) + 0.2, 'creak', 0.25); scribble(T[27].end - 0.6);         // the house shakes… Nope ✗
+lab(28, 0.3); a(L(28) + 1.8, 'boom', 0.2);                        // the energy, near and far
+a(L(31) + 0.6, 'pop', 0.3); a(L(31) + 1.4, 'pop', 0.3); a(L(31) + 2.6, 'pop', 0.3); a(L(31) + 4.0, 'pop', 0.3);   // ① ② ③ ④
+a(L(32) + 1.2, 'tick', 0.2); ding(T[32].end - 0.5);               // on the radio, 7.5?
+ding(L(34) + 1.4);
+// v2 lines
+a(L(19) + 1.4, 'hum', 0.2, 1.2); a(L(19) + 2.2, 'zap', 0.3);       // the radar dies
+a(L(23) + 1.3, 'pop', 0.3); scribble(L(23) + 1.7);                // runway open ✓
+a(L(29) + 1.6, 'boom', 0.3); ding(L(29) + 2.6);                   // the 11:41 aftershock, M4.5
+a(L(36) + 0.4, 'creak', 0.2);                                     // the tower sways                                                // ×5,600
 
 // music plays only when sfx.py is run with --music, and that only when the user asked for music in this video
 const MUSIC = has('music-soft') ? 'music-soft' : null;

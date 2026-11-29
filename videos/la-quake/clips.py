@@ -7,7 +7,11 @@ import json, numpy as np, soundfile as sf
 # slot = seconds of gap; say = how long the clip line's words stay as the timed line; text = the words heard.
 CLIPS = [
     {"after": -1, "file": "atc-goaround", "slot": 6.9, "say": 6.0, "text": "\"Delta 1972, go around. We're having a big earthquake.\""},
-    {"after": 25, "file": "atc-75", "slot": 4.9, "say": 4.3, "text": "\"Yeah, runway heading, 2,000. We probably just had about like a 7.5 earthquake.\""},
+    {"after": 18, "file": "atc-radar", "slot": 2.7, "say": 2.2, "text": "\"Now we're losing all of our ground radars up here.\""},
+    {"after": 19, "file": "atc-checks", "slot": 4.3, "say": 3.8, "text": "\"Alaska 412, we just had a big earthquake, so we're going to do some runway checks.\""},
+    {"after": 26, "file": "atc-ten", "slot": 7.6, "say": 7.0, "text": "\"There's been probably at least 10 this morning, and this last one was pretty big.\""},
+    {"after": 28, "file": "atc-75", "slot": 4.9, "say": 4.3, "text": "\"Yeah, runway heading, 2,000. We probably just had about like a 7.5 earthquake.\""},
+    {"after": 30, "file": "atc-turb", "slot": 4.0, "say": 3.5, "text": "\"Maybe one of the few days where the tower has more turbulence than the aircraft.\""},
 ]
 T = json.loads(open("narr-timing.js", encoding="utf-8").read().split("=", 1)[1].rstrip().rstrip(";"))
 NL = T["lines"]; x, sr = sf.read("voice-narr.wav", dtype="float32")

@@ -1,5 +1,5 @@
 window.TIMING = {
- "duration": 108.95,
+ "duration": 139.12,
  "clips": [
   {
    "file": "atc-goaround",
@@ -7,9 +7,29 @@ window.TIMING = {
    "line": 0
   },
   {
+   "file": "atc-radar",
+   "t": 68.39,
+   "line": 20
+  },
+  {
+   "file": "atc-checks",
+   "t": 74.94,
+   "line": 22
+  },
+  {
+   "file": "atc-ten",
+   "t": 104.23,
+   "line": 30
+  },
+  {
    "file": "atc-75",
-   "t": 97.27,
-   "line": 27
+   "t": 122.23,
+   "line": 33
+  },
+  {
+   "file": "atc-turb",
+   "t": 130.96,
+   "line": 36
   }
  ],
  "lines": [
@@ -130,75 +150,127 @@ window.TIMING = {
   },
   {
    "i": 19,
-   "start": 65.31,
-   "end": 68.86,
-   "text": "And no plane lands until crews check the runway for cracks. So, go around."
+   "start": 65.3,
+   "end": 68.04,
+   "text": "Six minutes later, the tower even lost its ground radar."
   },
   {
    "i": 20,
-   "start": 69.4,
-   "end": 70.88,
-   "text": "So how strong is a five, really?"
+   "start": 68.44,
+   "end": 70.64,
+   "text": "\"Now we're losing all of our ground radars up here.\"",
+   "clip": "atc-radar"
   },
   {
    "i": 21,
-   "start": 71.1,
-   "end": 74.4,
-   "text": "Every step up the scale is about thirty-two times more energy."
+   "start": 70.95,
+   "end": 74.5,
+   "text": "And no plane lands until crews check the runway for cracks. So, go around."
   },
   {
    "i": 22,
-   "start": 74.64,
-   "end": 79.22,
-   "text": "The Northridge quake in ninety-four was a six point seven. Around three hundred fifty times stronger."
+   "start": 74.98,
+   "end": 78.78,
+   "text": "\"Alaska 412, we just had a big earthquake, so we're going to do some runway checks.\"",
+   "clip": "atc-checks"
   },
   {
    "i": 23,
-   "start": 79.47,
-   "end": 82.6,
-   "text": "A lot of people think magnitude is how hard your house shakes. Nope."
+   "start": 79.17,
+   "end": 81.8,
+   "text": "About ten minutes later, the runways were checked and back open."
   },
   {
    "i": 24,
-   "start": 82.98,
-   "end": 86.47,
-   "text": "It's the energy at the source. What you feel depends on distance and depth."
+   "start": 82.17,
+   "end": 83.65,
+   "text": "So how strong is a five, really?"
   },
   {
    "i": 25,
-   "start": 86.74,
-   "end": 92.42,
-   "text": "So basically: plates grind, LA gets squeezed, the rock snaps, and the ground rings."
+   "start": 83.87,
+   "end": 87.17,
+   "text": "Every step up the scale is about thirty-two times more energy."
   },
   {
    "i": 26,
-   "start": 92.63,
-   "end": 96.92,
-   "text": "And the craziest part? On the radio, a controller guessed it was a seven point five."
+   "start": 87.41,
+   "end": 91.99,
+   "text": "The Northridge quake in ninety-four was a six point seven. Around three hundred fifty times stronger."
   },
   {
    "i": 27,
-   "start": 97.32,
-   "end": 101.62,
+   "start": 92.24,
+   "end": 95.37,
+   "text": "A lot of people think magnitude is how hard your house shakes. Nope."
+  },
+  {
+   "i": 28,
+   "start": 95.75,
+   "end": 99.24,
+   "text": "It's the energy at the source. What you feel depends on distance and depth."
+  },
+  {
+   "i": 29,
+   "start": 99.47,
+   "end": 103.86,
+   "text": "And it wasn't just one. At eleven forty-one, a four point five aftershock hit."
+  },
+  {
+   "i": 30,
+   "start": 104.28,
+   "end": 111.28,
+   "text": "\"There's been probably at least 10 this morning, and this last one was pretty big.\"",
+   "clip": "atc-ten"
+  },
+  {
+   "i": 31,
+   "start": 111.7,
+   "end": 117.38,
+   "text": "So basically: plates grind, LA gets squeezed, the rock snaps, and the ground rings."
+  },
+  {
+   "i": 32,
+   "start": 117.59,
+   "end": 121.88,
+   "text": "And the craziest part? On the radio, a controller guessed it was a seven point five."
+  },
+  {
+   "i": 33,
+   "start": 122.28,
+   "end": 126.58,
    "text": "\"Yeah, runway heading, 2,000. We probably just had about like a 7.5 earthquake.\"",
    "clip": "atc-75"
   },
   {
-   "i": 28,
-   "start": 102.02,
-   "end": 104.42,
+   "i": 34,
+   "start": 126.98,
+   "end": 129.38,
    "text": "That would've been over five thousand times stronger."
   },
   {
-   "i": 29,
-   "start": 104.64,
-   "end": 105.99,
+   "i": 35,
+   "start": 129.59,
+   "end": 130.6,
+   "text": "Or, as the tower put it:"
+  },
+  {
+   "i": 36,
+   "start": 131.01,
+   "end": 134.51,
+   "text": "\"Maybe one of the few days where the tower has more turbulence than the aircraft.\"",
+   "clip": "atc-turb"
+  },
+  {
+   "i": 37,
+   "start": 134.81,
+   "end": 136.16,
    "text": "And that's the story of the LA earthquake."
   },
   {
-   "i": 30,
-   "start": 106.28,
-   "end": 108.74,
+   "i": 38,
+   "start": 136.45,
+   "end": 138.91,
    "text": "So, what should we break down next? Drop it in the comments."
   }
  ]

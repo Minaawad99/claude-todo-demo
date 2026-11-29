@@ -1,4 +1,4 @@
-window.CHUNKS = [[0.0, 0.2364, 0.4364], [0.0, 0.1711, 0.3158, 0.6184], [0.0, 0.4, 0.7231], [0.0, 0.3889, 0.6852], [0.0, 0.2373, 0.5085, 0.7288], [0.0, 0.4242], [0.0, 0.6129], [0.0, 0.5357], [0.0, 0.2388, 0.5075, 0.7761], [0.0, 0.2093, 0.4186, 0.686], [0.0, 0.2241, 0.4828, 0.7759], [0.0, 0.2568, 0.5541, 0.7027], [0.0, 0.1789, 0.4, 0.5368, 0.7895], [0.0], [0.0, 0.1447, 0.4474, 0.5921], [0.0, 0.2152, 0.4557, 0.7089], [0.0, 0.2766, 0.6809], [0.0, 0.3448, 0.5172, 0.8621], [0.0, 0.1702, 0.5745], [0.0, 0.2568, 0.5, 0.8108], [0.0, 0.5312], [0.0, 0.2037, 0.4444, 0.7778], [0.0, 0.3231, 0.4308, 0.6], [0.0, 0.3235, 0.6471, 0.9265], [0.0, 0.2133, 0.4133, 0.7067], [0.0, 0.1687, 0.3373, 0.5542, 0.747], [0.0, 0.3239, 0.5211, 0.8169], [0.0, 0.375, 0.6375], [0.0, 0.4222, 0.8], [0.0, 0.5], [0.0, 0.3167, 0.6833]];
+window.CHUNKS = [[0.0, 0.2364, 0.4364], [0.0, 0.1711, 0.3158, 0.6184], [0.0, 0.4, 0.7231], [0.0, 0.3889, 0.6852], [0.0, 0.2373, 0.5085, 0.7288], [0.0, 0.4242], [0.0, 0.6129], [0.0, 0.5357], [0.0, 0.2388, 0.5075, 0.7761], [0.0, 0.2093, 0.4186, 0.686], [0.0, 0.2241, 0.4828, 0.7759], [0.0, 0.2568, 0.5541, 0.7027], [0.0, 0.1789, 0.4, 0.5368, 0.7895], [0.0], [0.0, 0.1447, 0.4474, 0.5921], [0.0, 0.2152, 0.4557, 0.7089], [0.0, 0.2766, 0.6809], [0.0, 0.3448, 0.5172, 0.8621], [0.0, 0.1702, 0.5745], [0.0, 0.3393, 0.6964], [0.0, 0.3462, 0.8269], [0.0, 0.2568, 0.5, 0.8108], [0.0, 0.1548, 0.5119, 0.7619], [0.0, 0.3906, 0.7812], [0.0, 0.5312], [0.0, 0.2037, 0.4444, 0.7778], [0.0, 0.3231, 0.4308, 0.6], [0.0, 0.3235, 0.6471, 0.9265], [0.0, 0.2133, 0.4133, 0.7067], [0.0, 0.4364, 0.6182], [0.0, 0.2771, 0.5904, 0.8072], [0.0, 0.1687, 0.3373, 0.5542, 0.747], [0.0, 0.3239, 0.5211, 0.8169], [0.0, 0.375, 0.6375], [0.0, 0.4222, 0.8], [0.0, 0.7083], [0.0, 0.3293, 0.5244, 0.7683], [0.0, 0.5], [0.0, 0.3167, 0.6833]];
 /* «إيه الحكاية؟» — «الرسم الهندسي» drawing helpers. build.py puts this file in front of the episode's shots.js, so every
    name here is in scope for the shots. The panel world is 640×786 (portrait, the panel's own aspect); a shot's camera
    [cx, cy, zoom] picks what is in view. Everything is redrawn every frame from t, so the render is deterministic.
@@ -301,69 +301,101 @@ shot([17, 2], still(MAP[0], MAP[1], MAP[2]), function (u, d, t) { return mapAt(t
 // 18 · «At LAX, ceiling tiles fell and glass shattered.»
 shot(18, fly(MAP, LAXV, 1.6), function (u, d, t) { return mapAt(t) + epi(t, 1, 0) + LQ.rings(LQ.EPI[0], LQ.EPI[1], t, 520, 6, .45, BLUE); });
 shot([18, 1], still(320, 393, 1), function (u, d, t) { var l = LN[18]; return LQ.terminal(t, clamp((t - chunkT(18, 1)) / (l.end - chunkT(18, 1) + .8))); });
-// 19 · «And no plane lands until crews check the runway for cracks. So, go around.»
-shot(19, still(320, 393, 1), function (u, d, t) { return paper() + LQ.runway(t, { truck: 80 + 60 * u, crack: true }) + G("", T("RUNWAY CLOSED", 320, 520, 26, ORANGE, 800), at(u, .2, .3)); });
-shot([19, 1], still(320, 393, 1), function (u, d, t) { return paper() + LQ.runway(t, { truck: 160 + 60 * u, crack: true }) + inset(330, 400, 110, G("scale(2.8) translate(-332 -612)", LQ.runway(t, { crack: true })), at(u, .1, .3)) + label(330, 515, 470, 560, "cracks?", ORANGE, at(u, .5, .4), 20); });
-shot([19, 3], still(320, 393, 1), function (u, d, t) {
+// 21 · «And no plane lands until crews check the runway for cracks. So, go around.»
+shot(21, still(320, 393, 1), function (u, d, t) { return paper() + LQ.runway(t, { truck: 80 + 60 * u, crack: true }) + G("", T("RUNWAY CLOSED", 320, 520, 26, ORANGE, 800), at(u, .2, .3)); });
+shot([21, 1], still(320, 393, 1), function (u, d, t) { return paper() + LQ.runway(t, { truck: 160 + 60 * u, crack: true }) + inset(330, 400, 110, G("scale(2.8) translate(-332 -612)", LQ.runway(t, { crack: true })), at(u, .1, .3)) + label(330, 515, 470, 560, "cracks?", ORANGE, at(u, .5, .4), 20); });
+shot([21, 3], still(320, 393, 1), function (u, d, t) {
   var k = clamp(u / 1.5), x = lerp(600, 120, k), y = k < .25 ? lerp(480, 540, k / .25) : lerp(540, 250, Math.pow((k - .25) / .75, 1.3)), r = k < .25 ? -3 : lerp(-3, 14, clamp((k - .25) / .2));
   return paper() + LQ.runway(t, { truck: 300, crack: true }) + LQ.plane(x, y, .95, r, { gear: k < .4 }) + chip("GO AROUND", 470, 130, ORANGE, at(u, .1, .3), 24);
 });
-// 20 · «So how strong is a five, really?» — the seismograph
-shot(20, still(320, 393, 1), function (u, d, t) { return paper() + '<rect x="60" y="230" width="520" height="240" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2.4"/>' + LQ.seismo(70, 350, 500, 80, t) + bigNum("5", "how strong?", 320, 620, at(u, .1, .3), ORANGE, 96); });
-// 21 · «Every step up the scale is about 32 times more energy.» — squares: area = energy
+// 24 · «So how strong is a five, really?» — the seismograph
+shot(24, still(320, 393, 1), function (u, d, t) { return paper() + '<rect x="60" y="230" width="520" height="240" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2.4"/>' + LQ.seismo(70, 350, 500, 80, t) + bigNum("5", "how strong?", 320, 620, at(u, .1, .3), ORANGE, 96); });
+// 25 · «Every step up the scale is about 32 times more energy.» — squares: area = energy
 function steps(u, n) {
   var s = "", base = 520, xs = [90, 170, 330], sides = [8, 45, 256], names = ["M5", "M6", "M7"];
   for (var i = 0; i < n; i++) s += appear(at(u, i * .5, .4), LQ.esq(xs[i], base, sides[i], i === 0 ? ORANGE : i === 1 ? "#d98a4a" : "#e8b48a", names[i], 22));
   return s;
 }
-shot(21, still(320, 393, 1), function (u, d, t) { return paper() + steps(u, 1) + LQ.seismo(60, 160, 520, 20, t, MUTE); });
-shot([21, 2], still(320, 393, 1), function (u, d, t) { return paper() + steps(u + 1, 3) + G("", N("×32", 140, 380, 34, ORANGE) + N("×32", 320, 220, 34, ORANGE), at(u, .4, .3)); });
-shot([21, 3], still(320, 393, 1), function (u, d, t) { return paper() + steps(9, 3) + N("×32", 140, 380, 34, ORANGE) + N("×32", 320, 220, 34, ORANGE) + G("", T("energy = area", 470, 640, 20, MUTE, 700), at(u, .1, .3)); });
-// 22 · «The Northridge quake in '94 was a 6.7. Around 350 times stronger.»
-shot(22, still(320, 393, 1), function (u, d, t) { return paper() + LQ.esq(60, 600, 10, ORANGE, "", 0) + T("M5.0", 66, 640, 18, ORANGE, 800) + G("", tag("NORTHRIDGE · 1994", 360, 150, 1, 22, INK), at(u, .2, .3)); });
-shot([22, 2], still(320, 393, 1), function (u, d, t) { var k = at(u, 0, 1.2); return paper() + LQ.esq(60, 600, 10, ORANGE, "", 0) + T("M5.0", 66, 640, 18, ORANGE, 800) + tag("NORTHRIDGE · 1994", 360, 150, 1, 22, INK) + LQ.esq(190, 600, 10 + 177 * k, "#d98a4a", "", 0) + G("", N("M6.7", 290, 640, 26, INK), at(u, .8, .3)); });
-shot([22, 3], still(320, 393, 1), function (u, d, t) { return paper() + LQ.esq(60, 600, 10, ORANGE, "", 0) + T("M5.0", 66, 640, 18, ORANGE, 800) + tag("NORTHRIDGE · 1994", 360, 150, 1, 22, INK) + LQ.esq(190, 600, 187, "#d98a4a", "", 0) + N("M6.7", 290, 640, 26, INK) + N("×" + count(350, at(u, 0, 1)), 500, 330, 54, ORANGE); });
-// 23 · «A lot of people think magnitude is how hard your house shakes. Nope.»
-shot(23, still(320, 393, 1), function (u, d, t) { return paper() + '<path d="M-100 640 H740" stroke="' + INK + '" stroke-width="2.4"/>' + LQ.house(200, 640, 1.4, 3 * Math.sin(t * 22)) + guy(470, 640, .9, t, { brows: "worried", mouth: "open", eyes: 1.25 }, [{ rel: [-95, 12], hand: "point", straight: true }, { rel: [12, 70], hand: "relaxed" }]) + T("≈ shaking?", 320, 160, 30, INK, 800); });
-shot([23, 3], still(320, 393, 1), function (u, d, t) { return paper() + '<path d="M-100 640 H740" stroke="' + INK + '" stroke-width="2.4"/>' + LQ.house(200, 640, 1.4, 3 * Math.sin(t * 22)) + guy(470, 640, .9, t, { brows: "raised", mouth: "o" }) + T("≈ shaking?", 320, 160, 30, INK, 800) + cross(320, 150, 1.3, at(u, 0, .5)); });
-// 24 · «It's the energy at the source. What you feel depends on distance and depth.»
-shot(24, still(BLK[0], BLK[1], BLK[2]), function (u, d, t) { var h = LQ.HYPO; return paper() + LQ.block({ t: t, slip: 1 }) + glow(h[0], h[1], 1, t) + LQ.star(h[0], h[1], 18) + label(h[0], h[1], 520, 650, "the energy", ORANGE, at(u, .1, .5), 20); });
-shot([24, 2], fly(BLK, [330, 330, .62], 1.8), function (u, d, t) {
+shot(25, still(320, 393, 1), function (u, d, t) { return paper() + steps(u, 1) + LQ.seismo(60, 160, 520, 20, t, MUTE); });
+shot([25, 2], still(320, 393, 1), function (u, d, t) { return paper() + steps(u + 1, 3) + G("", N("×32", 140, 380, 34, ORANGE) + N("×32", 320, 220, 34, ORANGE), at(u, .4, .3)); });
+shot([25, 3], still(320, 393, 1), function (u, d, t) { return paper() + steps(9, 3) + N("×32", 140, 380, 34, ORANGE) + N("×32", 320, 220, 34, ORANGE) + G("", T("energy = area", 470, 640, 20, MUTE, 700), at(u, .1, .3)); });
+// 26 · «The Northridge quake in '94 was a 6.7. Around 350 times stronger.»
+shot(26, still(320, 393, 1), function (u, d, t) { return paper() + LQ.esq(60, 600, 10, ORANGE, "", 0) + T("M5.0", 66, 640, 18, ORANGE, 800) + G("", tag("NORTHRIDGE · 1994", 360, 150, 1, 22, INK), at(u, .2, .3)); });
+shot([26, 2], still(320, 393, 1), function (u, d, t) { var k = at(u, 0, 1.2); return paper() + LQ.esq(60, 600, 10, ORANGE, "", 0) + T("M5.0", 66, 640, 18, ORANGE, 800) + tag("NORTHRIDGE · 1994", 360, 150, 1, 22, INK) + LQ.esq(190, 600, 10 + 177 * k, "#d98a4a", "", 0) + G("", N("M6.7", 290, 640, 26, INK), at(u, .8, .3)); });
+shot([26, 3], still(320, 393, 1), function (u, d, t) { return paper() + LQ.esq(60, 600, 10, ORANGE, "", 0) + T("M5.0", 66, 640, 18, ORANGE, 800) + tag("NORTHRIDGE · 1994", 360, 150, 1, 22, INK) + LQ.esq(190, 600, 187, "#d98a4a", "", 0) + N("M6.7", 290, 640, 26, INK) + N("×" + count(350, at(u, 0, 1)), 500, 330, 54, ORANGE); });
+// 27 · «A lot of people think magnitude is how hard your house shakes. Nope.»
+shot(27, still(320, 393, 1), function (u, d, t) { return paper() + '<path d="M-100 640 H740" stroke="' + INK + '" stroke-width="2.4"/>' + LQ.house(200, 640, 1.4, 3 * Math.sin(t * 22)) + guy(470, 640, .9, t, { brows: "worried", mouth: "open", eyes: 1.25 }, [{ rel: [-95, 12], hand: "point", straight: true }, { rel: [12, 70], hand: "relaxed" }]) + T("≈ shaking?", 320, 160, 30, INK, 800); });
+shot([27, 3], still(320, 393, 1), function (u, d, t) { return paper() + '<path d="M-100 640 H740" stroke="' + INK + '" stroke-width="2.4"/>' + LQ.house(200, 640, 1.4, 3 * Math.sin(t * 22)) + guy(470, 640, .9, t, { brows: "raised", mouth: "o" }) + T("≈ shaking?", 320, 160, 30, INK, 800) + cross(320, 150, 1.3, at(u, 0, .5)); });
+// 28 · «It's the energy at the source. What you feel depends on distance and depth.»
+shot(28, still(BLK[0], BLK[1], BLK[2]), function (u, d, t) { var h = LQ.HYPO; return paper() + LQ.block({ t: t, slip: 1 }) + glow(h[0], h[1], 1, t) + LQ.star(h[0], h[1], 18) + label(h[0], h[1], 520, 650, "the energy", ORANGE, at(u, .1, .5), 20); });
+shot([28, 2], fly(BLK, [330, 330, .62], 1.8), function (u, d, t) {
   var h = LQ.HYPO; return paper() + LQ.block({ t: t, slip: 1, house: false }) + LQ.rings(h[0], h[1], t, 420, 5, .6, BLUE) + LQ.star(h[0], h[1], 18) +
     P("M560 330 L630 284 L1010 284 L940 330 Z", "#c2c48e", 2) + LQ.house(470, 300, .7, 5 * Math.sin(t * 24)) + LQ.house(840, 300, .7, 1.2 * Math.sin(t * 24)) + G("", T("near: strong", 470, 170, 24, ORANGE, 800) + T("far: weak", 840, 170, 24, BLUE, 800), at(u, 1.2, .4)) +
     measure(110, 356, 110, h[1], at(u, 1.4, .6), "") + G("", T("depth", 40, (356 + h[1]) / 2, 22, BLUE, 800), at(u, 1.8, .3));
 });
-// 25 · «So basically: plates grind, LA gets squeezed, the rock snaps, and the ground rings.»
-shot(25, still(GL[0], GL[1], GL[2]), function (u, d, t) { return paper() + gCA({ la: true }).svg + npArrows(t, 1) + callout("1", gp(-123.4, 33.6)[0] + 60, gp(-123.4, 33.6)[1], at(u, .4, .3), 22); });
-shot([25, 2], still(GL[0], GL[1], GL[2]), function (u, d, t) { var g = gCA({ la: true, bend: true, t: t }), la = g.project([-118.3, 34.0]); return paper() + g.svg + npArrows(t, 1) + squeeze(t, 1, la) + callout("1", gp(-123.4, 33.6)[0] + 60, gp(-123.4, 33.6)[1], 1, 22) + callout("2", la[0] + 60, la[1] + 40, at(u, 0, .3), 22); });
-shot([25, 3], still(BLK[0], BLK[1], BLK[2]), function (u, d, t) { var h = LQ.HYPO; return paper() + LQ.block({ t: t, slip: at(u, .1, .3), faultHot: true }) + LQ.star(h[0], h[1], 18) + callout("3", h[0] + 50, h[1], at(u, .2, .3), 22); });
-shot([25, 4], still(BLK[0], BLK[1], BLK[2]), function (u, d, t) { var h = LQ.HYPO; return paper() + LQ.block({ t: t, slip: 1, faultHot: true, houseShake: .6 }) + LQ.rings(h[0], h[1], t, 260, 5, .7, BLUE) + LQ.star(h[0], h[1], 18) + callout("3", h[0] + 50, h[1], 1, 22) + callout("4", 520, 230, at(u, 0, .3), 22); });
-// 26 · «And the craziest part? On the radio, a controller guessed it was a 7.5.» — the tower cab
-function cab(t, k, guess) {
+// 31 · «So basically: plates grind, LA gets squeezed, the rock snaps, and the ground rings.»
+shot(31, still(GL[0], GL[1], GL[2]), function (u, d, t) { return paper() + gCA({ la: true }).svg + npArrows(t, 1) + callout("1", gp(-123.4, 33.6)[0] + 60, gp(-123.4, 33.6)[1], at(u, .4, .3), 22); });
+shot([31, 2], still(GL[0], GL[1], GL[2]), function (u, d, t) { var g = gCA({ la: true, bend: true, t: t }), la = g.project([-118.3, 34.0]); return paper() + g.svg + npArrows(t, 1) + squeeze(t, 1, la) + callout("1", gp(-123.4, 33.6)[0] + 60, gp(-123.4, 33.6)[1], 1, 22) + callout("2", la[0] + 60, la[1] + 40, at(u, 0, .3), 22); });
+shot([31, 3], still(BLK[0], BLK[1], BLK[2]), function (u, d, t) { var h = LQ.HYPO; return paper() + LQ.block({ t: t, slip: at(u, .1, .3), faultHot: true }) + LQ.star(h[0], h[1], 18) + callout("3", h[0] + 50, h[1], at(u, .2, .3), 22); });
+shot([31, 4], still(BLK[0], BLK[1], BLK[2]), function (u, d, t) { var h = LQ.HYPO; return paper() + LQ.block({ t: t, slip: 1, faultHot: true, houseShake: .6 }) + LQ.rings(h[0], h[1], t, 260, 5, .7, BLUE) + LQ.star(h[0], h[1], 18) + callout("3", h[0] + 50, h[1], 1, 22) + callout("4", 520, 230, at(u, 0, .3), 22); });
+// 32 · «And the craziest part? On the radio, a controller guessed it was a 7.5.» — the tower cab
+function cab(t, k, guess, face) {
   var s = paper() + '<rect x="-60" y="60" width="760" height="420" fill="#cfdde2" stroke="' + INK + '" stroke-width="2.4"/>';
   s += '<path d="M-60 400 H700 V480 H-60 Z" fill="#a7ad6c"/><path d="M-60 400 H700 V418 H-60 Z" fill="#8a8a84"/>' + LQ.plane(lerp(560, 160, clamp(t * .08 % 1)), lerp(330, 170, clamp(t * .08 % 1)), .55, 12, {});
   for (var m = 0; m <= 5; m++) s += '<path d="M' + (-60 + m * 152) + ' 60 L' + (-40 + m * 148) + ' 480" stroke="' + INK + '" stroke-width="6"/>';
-  s += controller(330, 578, 1.05, t, guess ? { mouth: "open", brows: "raised", eyes: 1.2 } : { mouth: "neutral" }, guess ? [{ rel: [-40, 80], hand: "relaxed" }, { rel: [62, -58], hand: "point", straight: true }] : [{ rel: [-40, 80], hand: "relaxed" }, { rel: [40, 80], hand: "relaxed" }]);
+  s += controller(330, 578, 1.05, t, face || (guess ? { mouth: "open", brows: "raised", eyes: 1.2 } : { mouth: "neutral" }), guess ? [{ rel: [-40, 80], hand: "relaxed" }, { rel: [62, -58], hand: "point", straight: true }] : [{ rel: [-40, 80], hand: "relaxed" }, { rel: [40, 80], hand: "relaxed" }]);
   s += '<path d="M-80 560 H720 V800 H-80 Z" fill="#b9a06d" stroke="' + INK + '" stroke-width="2.4"/><path d="M-80 560 H720 V580 H-80 Z" fill="#a48c62" stroke="' + INK + '" stroke-width="2"/>';   // the console, in front of him
   s += '<rect x="40" y="600" width="140" height="64" fill="#3a3d42" stroke="' + INK + '" stroke-width="2"/>' + LQ.seismo(46, 632, 128, 16 * k, t, "#7cf29a");
   s += '<rect x="440" y="600" width="150" height="64" fill="#3a3d42" stroke="' + INK + '" stroke-width="2"/>';
   for (var b = 0; b < 5; b++) s += '<circle cx="' + (462 + b * 26) + '" cy="632" r="6" fill="' + (Math.sin(t * 5 + b) > .3 ? "#e9b949" : "#6d6a64") + '"/>';
   return s;
 }
-shot(26, still(320, 393, 1), function (u, d, t) { return cab(t, 1, false); });
-shot([26, 1], still(320, 393, 1), function (u, d, t) { return cab(t, 1, false) + chip("ON THE RADIO", 320, 110, INK, at(u, 0, .3), 20); });
-shot([26, 3], still(320, 393, 1), function (u, d, t) { return cab(t, 1, true) + chip("ON THE RADIO", 320, 110, INK, 1, 20) + numBox("7.5?", 500, 250, at(u, .2, .3), 40); });
-// 27 · the real clip: «We probably just had about like a 7.5 earthquake.» — REC card over the cab
+shot(32, still(320, 393, 1), function (u, d, t) { return cab(t, 1, false); });
+shot([32, 1], still(320, 393, 1), function (u, d, t) { return cab(t, 1, false) + chip("ON THE RADIO", 320, 110, INK, at(u, 0, .3), 20); });
+shot([32, 3], still(320, 393, 1), function (u, d, t) { return cab(t, 1, true) + chip("ON THE RADIO", 320, 110, INK, 1, 20) + numBox("7.5?", 500, 250, at(u, .2, .3), 40); });
+// 33 · the real clip: «We probably just had about like a 7.5 earthquake.» — REC card over the cab
 function recBar(t, k, txt) {
   var s = '<rect x="20" y="20" width="600" height="64" rx="6" fill="#1b1d22" stroke="' + INK + '" stroke-width="2"/><circle cx="52" cy="52" r="10" fill="' + (Math.sin(t * 6) > 0 ? "#e0453a" : "#7a2a24") + '"/>';
   s += T("REAL ATC AUDIO", 76, 48, 19, "#fbf8f1", 800, "start") + T(txt, 76, 72, 14, "#c6c6c0", 600, "start");
   for (var i = 0; i < 14; i++) { var h = 6 + 22 * Math.abs(Math.sin(t * 9 + i * 1.7) * Math.sin(t * 3.1 + i)); s += '<rect x="' + (470 + i * 10) + '" y="' + f(52 - h / 2) + '" width="6" height="' + f(h) + '" fill="' + ORANGE + '"/>'; }
   return G("", s, k);
 }
-shot(27, still(320, 393, 1), function (u, d, t) { return cab(t, 1, true) + numBox("7.5?", 500, 250, 1, 40) + recBar(t, at(u, 0, .3), "LAX TOWER · 133.9 · NOV 28, 2026 · 9:31 A.M."); });
-// 28 · «That would've been over 5,000 times stronger.»
-shot(28, still(320, 393, 1), function (u, d, t) { var k = at(u, .1, 1.4); return paper() + LQ.esq(50, 690, 6.4, ORANGE, "", 0) + T("M5.0", 50, 726, 16, ORANGE, 800, "start") + LQ.esq(110, 690, 6.4 + 473.6 * k, "#e8b48a", "", 0) + G("", N("M7.5", 345, 726, 26, INK), at(u, 1, .3)); });
-shot([28, 1], still(320, 393, 1), function (u, d, t) { return paper() + LQ.esq(50, 690, 6.4, ORANGE, "", 0) + T("M5.0", 50, 726, 16, ORANGE, 800, "start") + LQ.esq(110, 690, 480, "#e8b48a", "", 0) + N("M7.5", 345, 726, 26, INK) + N("×" + count(5600, at(u, 0, 1.1)), 350, 450, 72, ORANGE); });
+shot(33, still(320, 393, 1), function (u, d, t) { return cab(t, 1, true) + numBox("7.5?", 500, 250, 1, 40) + recBar(t, at(u, 0, .3), "LAX TOWER · 133.9 · NOV 28, 2026 · 9:31 A.M."); });
+// 34 · «That would've been over 5,000 times stronger.»
+shot(34, still(320, 393, 1), function (u, d, t) { var k = at(u, .1, 1.4); return paper() + LQ.esq(50, 690, 6.4, ORANGE, "", 0) + T("M5.0", 50, 726, 16, ORANGE, 800, "start") + LQ.esq(110, 690, 6.4 + 473.6 * k, "#e8b48a", "", 0) + G("", N("M7.5", 345, 726, 26, INK), at(u, 1, .3)); });
+shot([34, 1], still(320, 393, 1), function (u, d, t) { return paper() + LQ.esq(50, 690, 6.4, ORANGE, "", 0) + T("M5.0", 50, 726, 16, ORANGE, 800, "start") + LQ.esq(110, 690, 480, "#e8b48a", "", 0) + N("M7.5", 345, 726, 26, INK) + N("×" + count(5600, at(u, 0, 1.1)), 350, 450, 72, ORANGE); });
+
+// ── v2: more of the real radio (the user's ask): the radar going dark, the runway checks, the aftershocks, the joke ──
+function scope(t, dark) {   // a radar scope: rings, a turning sweep, blips; dark 0..1 = the picture dies
+  var a = t * 2.4, s = '<circle r="70" fill="#1f3a2c" stroke="' + INK + '" stroke-width="3"/>';
+  for (var r = 20; r <= 60; r += 20) s += '<circle r="' + r + '" fill="none" stroke="#5fae7a" stroke-width="1" opacity=".5"/>';
+  s += '<path d="M0 0 L' + f(Math.cos(a) * 66) + ' ' + f(Math.sin(a) * 66) + ' A66 66 0 0 0 ' + f(Math.cos(a - .6) * 66) + ' ' + f(Math.sin(a - .6) * 66) + ' Z" fill="#7cf29a" opacity=".35"/>';
+  [[20, -30], [-35, 10], [40, 25], [-10, 45]].forEach(function (b, i) { s += '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="3.5" fill="#b8ffcb" opacity="' + f(.4 + .6 * Math.abs(Math.sin(t * 2 + i))) + '"/>'; });
+  s += '<circle r="70" fill="#111" opacity="' + f(clamp(dark) * (.85 + .1 * Math.sin(t * 30))) + '"/>';
+  if (dark > .5) s += T("NO RADAR", 0, 6, 15, ORANGE, 800);
+  return s;
+}
+shot(19, still(320, 393, 1), function (u, d, t) { return cab(t, 1, false) + iconBox(520, 200, 170, scope(t, at(u, 1.4, .8)), at(u, 0, .3)) + chip("+6 MIN", 150, 120, INK, at(u, .2, .3), 20); });
+shot(20, still(320, 393, 1), function (u, d, t) { return cab(t, 1, false) + iconBox(520, 200, 170, scope(t, 1), 1) + recBar(t, at(u, 0, .3), "LAX GROUND · 9:36 A.M."); });
+shot(22, still(320, 393, 1), function (u, d, t) {
+  var k = clamp(u / 3.5); return paper() + LQ.runway(t, { truck: 200 + 70 * u, crack: true }) + LQ.plane(lerp(200, -80, k), lerp(240, 120, k), .8, 14, {}) + recBar(t, at(u, 0, .3), "LAX TOWER → ALASKA 412 · 9:31 A.M.");
+});
+shot(23, still(320, 393, 1), function (u, d, t) {
+  return paper() + LQ.runway(t, { truck: 360 + 120 * at(u, .2, 2.5) }) + chip("+10 MIN", 150, 140, INK, at(u, .1, .3), 20) + chip("RUNWAY OPEN", 420, 470, OLIVE, at(u, 1.2, .3), 24) + check(560, 400, .9, at(u, 1.6, .4), OLIVE);
+});
+function after(t, n, k) {   // aftershocks: small stars round the epicentre under Santa Monica Bay
+  var s = "", e = LQ.EPI; for (var i = 0; i < n; i++) { var a = hash(i + 3) * 6.28, r = 14 + hash(i + 7) * 46; s += G("translate(" + f(e[0] + Math.cos(a) * r) + " " + f(e[1] + Math.sin(a) * r * .8) + ") scale(" + f(pop(clamp(k - i * .08)) * .5) + ")", LQ.star(0, 0, 14, "#e8b48a")); }
+  return s;
+}
+shot(29, still(EPI[0], EPI[1], EPI[2]), function (u, d, t) { return mapAt(t) + epi(t, 1, 0) + G("", clock(EPI[0] + 120, EPI[1] - 150, 26, t, 11, 41, 1), at(u, .9, .3)); });
+shot([29, 2], still(EPI[0], EPI[1], EPI[2]), function (u, d, t) { var e = LQ.EPI; return mapAt(t) + epi(t, 1, 0) + clock(EPI[0] + 120, EPI[1] - 150, 26, t, 11, 41, 1) + LQ.rings(e[0] - 18, e[1] + 10, t, 70, 3, .8) + G("translate(" + f(e[0] - 18) + " " + f(e[1] + 10) + ") scale(" + f(pop(at(u, 0, .4)) * .7) + ")", LQ.star(0, 0, 14, "#d98a4a")) + numBox("M4.5", EPI[0] - 70, EPI[1] + 90, at(u, .3, .3), 16, true); });
+shot(30, still(EPI[0], EPI[1], EPI[2]), function (u, d, t) { return mapAt(t) + after(t, 10, at(u, .2, 4)) + epi(t, 1, 0) + recBar2(t, at(u, 0, .3), "LAX TOWER → DELTA 867 · 11:44 A.M.", EPI); });
+function recBar2(t, k, txt, cam) { var c = corner(cam, 0, 0); return G("translate(" + f(c[0]) + " " + f(c[1]) + ") scale(" + f(c[2]) + ")", recBar(t, k, txt)); }
+shot(35, still(320, 393, 1), function (u, d, t) { return cab(t, 1, false, { mouth: "smile", eyes: blink(t, 1) }); });
+shot(36, still(320, 393, 1), function (u, d, t) {   // the frame stays still (the user's rule); only little shake marks by the windows
+  var sh = ""; [[40, 140], [600, 140], [40, 360], [600, 360]].forEach(function (q, i) { var o = 3 * Math.sin(t * 14 + i); sh += '<path d="M' + f(q[0] + o) + ' ' + (q[1] - 18) + ' q-8 9 0 18 t0 18" stroke="' + ORANGE + '" stroke-width="3" fill="none"/>'; });
+  return cab(t, 1, false, { mouth: "grin", eyes: blink(t, 1) }) + G("", sh, at(u, .3, .3)) + recBar(t, at(u, 0, .3), "LAX TOWER · NOV 28, 2026");
+});
 
 // ── opening card, bumper and summary art ──
 window.SCENE = window.SCENE || {};

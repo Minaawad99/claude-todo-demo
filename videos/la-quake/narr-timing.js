@@ -1,5 +1,5 @@
 window.TIMING = {
- "duration": 97.15,
+ "duration": 108.72,
  "lines": [
   {
    "i": 0,
@@ -111,68 +111,92 @@ window.TIMING = {
   },
   {
    "i": 18,
-   "start": 58.41,
-   "end": 61.96,
-   "text": "And no plane lands until crews check the runway for cracks. So, go around."
+   "start": 58.4,
+   "end": 61.14,
+   "text": "Six minutes later, the tower even lost its ground radar."
   },
   {
    "i": 19,
-   "start": 62.5,
-   "end": 63.98,
-   "text": "So how strong is a five, really?"
+   "start": 61.35,
+   "end": 64.9,
+   "text": "And no plane lands until crews check the runway for cracks. So, go around."
   },
   {
    "i": 20,
-   "start": 64.2,
-   "end": 67.5,
-   "text": "Every step up the scale is about thirty-two times more energy."
+   "start": 65.27,
+   "end": 67.9,
+   "text": "About ten minutes later, the runways were checked and back open."
   },
   {
    "i": 21,
-   "start": 67.74,
-   "end": 72.32,
-   "text": "The Northridge quake in ninety-four was a six point seven. Around three hundred fifty times stronger."
+   "start": 68.27,
+   "end": 69.75,
+   "text": "So how strong is a five, really?"
   },
   {
    "i": 22,
-   "start": 72.57,
-   "end": 75.7,
-   "text": "A lot of people think magnitude is how hard your house shakes. Nope."
+   "start": 69.97,
+   "end": 73.27,
+   "text": "Every step up the scale is about thirty-two times more energy."
   },
   {
    "i": 23,
-   "start": 76.08,
-   "end": 79.57,
-   "text": "It's the energy at the source. What you feel depends on distance and depth."
+   "start": 73.51,
+   "end": 78.09,
+   "text": "The Northridge quake in ninety-four was a six point seven. Around three hundred fifty times stronger."
   },
   {
    "i": 24,
-   "start": 79.84,
-   "end": 85.52,
-   "text": "So basically: plates grind, LA gets squeezed, the rock snaps, and the ground rings."
+   "start": 78.34,
+   "end": 81.47,
+   "text": "A lot of people think magnitude is how hard your house shakes. Nope."
   },
   {
    "i": 25,
-   "start": 85.73,
-   "end": 90.02,
-   "text": "And the craziest part? On the radio, a controller guessed it was a seven point five."
+   "start": 81.85,
+   "end": 85.34,
+   "text": "It's the energy at the source. What you feel depends on distance and depth."
   },
   {
    "i": 26,
-   "start": 90.22,
-   "end": 92.62,
-   "text": "That would've been over five thousand times stronger."
+   "start": 85.57,
+   "end": 89.96,
+   "text": "And it wasn't just one. At eleven forty-one, a four point five aftershock hit."
   },
   {
    "i": 27,
-   "start": 92.84,
-   "end": 94.19,
-   "text": "And that's the story of the LA earthquake."
+   "start": 90.2,
+   "end": 95.88,
+   "text": "So basically: plates grind, LA gets squeezed, the rock snaps, and the ground rings."
   },
   {
    "i": 28,
-   "start": 94.48,
-   "end": 96.94,
+   "start": 96.09,
+   "end": 100.38,
+   "text": "And the craziest part? On the radio, a controller guessed it was a seven point five."
+  },
+  {
+   "i": 29,
+   "start": 100.58,
+   "end": 102.98,
+   "text": "That would've been over five thousand times stronger."
+  },
+  {
+   "i": 30,
+   "start": 103.19,
+   "end": 104.2,
+   "text": "Or, as the tower put it:"
+  },
+  {
+   "i": 31,
+   "start": 104.41,
+   "end": 105.76,
+   "text": "And that's the story of the LA earthquake."
+  },
+  {
+   "i": 32,
+   "start": 106.05,
+   "end": 108.51,
    "text": "So, what should we break down next? Drop it in the comments."
   }
  ]
