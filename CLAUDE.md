@@ -7,6 +7,11 @@
   and side view (walking, lying flat). No other way of drawing people. **The clothes change with every topic** (doctor's lab
   coat, worker's vest and hard hat, pilot's uniform, period clothes in a story): pick an `outfit` preset or build one, and add
   any missing outfit to the kit; the body, face and hands stay the same.
+  **Every body and pose comes from real photos** (the user's rule after «وجع الصدر قبل الدورة»): look at real photos of
+  the pose first, and when there are none ask the user for the exact photos with search words; compare the drawing
+  with the photo side by side; the woman's proportions, clothes that sit on the body, five clear fingers, working joints
+  (elbows down for a hand on the chest, point with the near arm) and a real hug, as written in the sketch skill section 3
+  and the kit's `README.md`. Show the user a sheet of the people before rendering.
 - **The reference videos are the model for how anything is drawn, in every style and every skill:** before drawing any
   object or scene, look it up in `videos/_reference/README.md` (subject index of the 20 «طب إزاي؟» videos, the 14 «لو»
   videos and our own episodes; the big media sits in the private repo `Minaawad99/claude-media`), look at how it was

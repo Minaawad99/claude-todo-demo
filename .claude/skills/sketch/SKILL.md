@@ -182,6 +182,29 @@ python3 ../map_timing.py voice-raw.wav raw-timing.json voice.wav timing.js --max
   - **Hands and face:** five-finger hands with nails, in the right pose. The face shows every reaction.
   - **Placing him:** put hands on the real spot (forehead, throat, belly). Furniture is to the same scale. Keep him
     breathing and blinking.
+  - **How people are drawn (fixed by the user after «وجع الصدر قبل الدورة», `videos/breast-pms/`):**
+    - **Every body and every pose from real photos.** Before drawing a person in a pose the kit hasn't done yet (a hug,
+      lying face down, a woman from the side…), look at real photos of it. If you have none, ask the user in one
+      message for exactly the photos you need, with search words (e.g. `couple hugging side view full body`,
+      `woman standing side view full body jeans`). Save what they send in `<episode>/refs/` and list it in
+      `refs/SOURCES.md`. Then put your drawing next to the photo at the same height (`review-woman-vs-photos.png`) and
+      fix the widths before showing the user.
+    - **The woman** (measured on the user's photos): shoulders about a quarter of her height, narrower than a man's
+      and a little wider than her hips; the torso narrows to the waist; the hips only a little wider than a man's,
+      never heavy; slim legs (thigh, knee, calf, ankle) in proportion to her body; from the side a small seat flowing
+      into the back of the thigh, a slight inward curve of the lower back, the bust a rounded form under the top.
+      Keep it modest and clothed.
+    - **Clothes sit on the body:** the sleeve starts under the shoulder line and never sticks up above it.
+    - **Hands:** five slim fingers, each one readable, palm and fingers in real proportion.
+    - **Joints that work:** a hand on the chest has the elbow down by the side and the forearm coming toward us
+      (`elbow: [±10, 62]`, the wrist on the chest), never elbows thrown out sideways. A reaching or pointing arm is
+      straight, and a person points with the arm on the side of the target (the near arm), never across the body.
+    - **A hug:** two `side()` people facing each other, torsos touching all along, her head on his chest; each one's
+      arms around the other's back with hand targets (`arms: [{ to: [forward, up], wrist }]`), fingers lying on the
+      back. Never one person just laying a hand on the other. The working poses are in `videos/breast-pms/sketch/shots.js`
+      (`cards()`) and `review.html`.
+    - **Show the people first:** before any render, send the user a sheet of every person and pose in the episode (the
+      way `review-woman.png` and `review-drawings.png` were sent) and fix what they point out.
   - **Clothes follow the topic:** dress every person for who they are in this video with `outfit` (presets `home`,
     `casual`, `office`, `doctor`, `worker`, `pilot`, `chef`, or your own parts and colours; see
     `videos/person-demo/outfits.html`). Add a missing outfit to the kit, front and side.
