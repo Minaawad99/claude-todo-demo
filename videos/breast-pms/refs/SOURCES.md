@@ -18,3 +18,4 @@ Only looked at; never traced or copied. The drawings are redrawn in the sketch s
 - Estrogen drives the ducts in the first half of the cycle; progesterone after ovulation drives the lobules (glands) to grow, with more blood flow and water held in the tissue.
 - A lump that stays after the period should be checked by a doctor.
 - Breast tenderness is one of the earliest signs of pregnancy, because progesterone stays high.
+| `woman-front-1.jpg`, `woman-front-2.jpg`, `woman-side.jpg` | a woman standing, front and side (stock photo previews sent by the user) | the person kit's woman: shoulder, waist, hip and leg widths; the side profile (bust, lumbar curve, seat) — compared side by side in `../review-woman-vs-photos.png` |
