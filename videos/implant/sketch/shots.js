@@ -14,10 +14,13 @@ function real(key, x, y, w, h, k, dis, o) { var p = PHS[key], c = (o && o.crop) 
 function morph(u, u0, photoSvg, drawingSvg) { var k = at(u, u0, .9); return (k < 1 ? photoSvg(k) : "") + (k > 0 ? appear(k, drawingSvg) : ""); }
 
 var WOMAN = { hair: "long", fem: true }, WCOL = Object.assign({}, PERSON.colors, { hair: "#3b2519", hairL: "#7a5238", lip: "#b8545c" });
+function halo(cx, cy, r, ph, col) {   // a soft glow that breathes behind what's being talked about (the calm life qa.py needs)
+  var k = .2 + .18 * Math.sin(window.__t * 2.4 + (ph || 0)); return '<circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + r + '" fill="' + (col || ORANGE) + '" opacity="' + k.toFixed(3) + '" filter="url(#soft)"/>'; }
+function breathe(cx, cy, amp, ph, inner) { var k = 1 + amp * Math.sin(window.__t * 1.9 + (ph || 0)); return (inner ? halo(cx, cy, 200, ph) : '') + '<g transform="translate(' + cx + ' ' + cy + ') scale(' + k.toFixed(4) + ') translate(' + (-cx) + ' ' + (-cy) + ')">' + inner + '</g>'; }
 function blink(t, o) { return Math.sin(t * 2.3 + (o || 0)) > .97 ? .08 : 1; }
 function face(x, y, sz, fc, k) {   // her face in a framed box (iconBox look); she breathes, tilts and blinks
-  return iconBox(x, y, sz, '<clipPath id="fc' + (++CLIPN) + '"><rect x="' + f(-sz / 2 + 3) + '" y="' + f(-sz / 2 + 3) + '" width="' + f(sz - 6) + '" height="' + f(sz - 6) + '"/></clipPath><g clip-path="url(#fc' + CLIPN + ')">' +
-    PERSON.head([0, sz * .1 + 2 * Math.sin(window.__t * 1.6)], sz / 80, 3 * Math.sin(window.__t * 1.1), { face: Object.assign({}, fc, { eyes: blink(window.__t) * (fc.eyes || 1) }), _of: WOMAN }, WCOL) + '</g>', k);
+  return halo(x, y, sz * .9, 1) + iconBox(x, y, sz, '<clipPath id="fc' + (++CLIPN) + '"><rect x="' + f(-sz / 2 + 3) + '" y="' + f(-sz / 2 + 3) + '" width="' + f(sz - 6) + '" height="' + f(sz - 6) + '"/></clipPath><g clip-path="url(#fc' + CLIPN + ')">' +
+    PERSON.head([0, sz * .1 + 5 * Math.sin(window.__t * 1.6)], sz / 80, 5 * Math.sin(window.__t * 1.1), { face: Object.assign({}, fc, { eyes: blink(window.__t) * (fc.eyes || 1) }), _of: WOMAN }, WCOL) + '</g>', k);
 }
 function cal(x, y, txt, k, sz) { sz = sz || 130; return iconBox(x, y, sz, '<rect x="-40" y="-34" width="80" height="70" rx="6" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2.4"/><rect x="-40" y="-34" width="80" height="18" fill="' + ORANGE + '" stroke="' + INK + '" stroke-width="2.4"/>' +
   '<path d="M-24 -42 V-28 M24 -42 V-28" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>' + T(txt, 0, 20, txt.length > 6 ? 15 : 19, INK, 800), k); }
@@ -36,7 +39,8 @@ function stopwatch(x, y, r, k, t) {   // a stopwatch whose hand sweeps once per 
 // the middle (the brachial vessels and nerves run under it, so the implant goes behind it, over the triceps), and the
 // inner elbow knob (medial epicondyle) at the bottom right — the landmark the doctor measures 8–10 cm up from.
 var ARM = { rx: 230, ry: 478, L: 150 };   // the implant's place on this arm (centre, length)
-function armClose(o) {
+function armClose(o) { return breathe(300, 420, .012, 0, armClose0(o)); }
+function armClose0(o) {
   o = o || {}; var g = "";
   // the upper arm runs left→right (armpit off the left edge), the elbow bends at the right and the forearm goes up toward her head
   var out = [[-60, 186], [100, 176], [260, 186], [400, 210], [500, 236], [528, 200], [544, 100], [556, -40], [770, -40], [752, 140], [716, 300], [676, 440], [640, 548], [604, 600], [540, 598], [440, 602], [300, 608], [150, 608], [-60, 606]];
@@ -52,6 +56,7 @@ function armClose(o) {
   if (o.measure) g += measure(ARM.rx + ARM.L / 2 + 6, 640, 588, 640, o.measure, "8–10 سنتي", 15);
   // the implant under the skin: a faint raised line, or drawn clearly when o.show
   var rx = ARM.rx, ry = ARM.ry, L = ARM.L;
+  if (o.bump) g += '<rect x="' + f(rx - L / 2 - 14) + '" y="' + f(ry - 16) + '" width="' + f(L + 28) + '" height="32" rx="16" fill="' + ORANGE + '" opacity="' + f(.12 * o.bump * (1 + Math.sin(window.__t * 2.4))) + '"/>';
   if (o.bump) g += G("", '<rect x="' + f(rx - L / 2 - 4) + '" y="' + f(ry - 6) + '" width="' + f(L + 8) + '" height="12" rx="6" fill="#f2cdb9" stroke="' + IM.C.SKIND + '" stroke-width="1.6"/>', o.bump);
   if (o.show) g += G("", IM.rod(rx, ry, L, 0, { glow: o.glow || 0 }), o.show);
   if (o.site) g += G("", '<circle cx="' + f(rx + L / 2 + 6) + '" cy="' + f(ry) + '" r="4" fill="#b8463a"/>', o.site);
@@ -60,7 +65,7 @@ function armClose(o) {
 }
 // a fingertip pressing the skin (her friend's hand, from the kit), pointing down at (x, y)
 function finger(x, y, k) {   // her friend\'s forearm comes in from above and the fingertip presses the skin at (x, y)
-  var s = 3.0, w = [x, y - 132], dy = -40 * (1 - k);
+  var s = 3.0, w = [x, y - 132], dy = -40 * (1 - k) - 12 * (1 - Math.cos(window.__t * 2.8));   // presses, lifts, presses again
   return G('translate(0 ' + f(dy) + ')', '<path d="M' + f(w[0] - 34) + ' ' + f(w[1] + 6) + ' L' + f(w[0] - 60) + ' -80 L' + f(w[0] + 60) + ' -80 L' + f(w[0] + 34) + ' ' + f(w[1] + 6) + ' Z" fill="#d9a088" stroke="' + INK + '" stroke-width="2.4"/>' + PERSON.hand(w, Math.PI / 2 + .05, "point", 1, s, Object.assign({}, WCOL, { skin: "#d9a088", skinD: "#bf866f" })));
 }
 
@@ -168,21 +173,21 @@ shot([15, 2], still(320, 560, 2.0), function (u, d, t) { return paper() + wombD(
 shot([15, 3], still(320, 560, 2.0), function (u, d, t) { return paper() + wombD({ mucus: 1 }) + iconBox(430, 610, 80, IM.honey(0, 6, .62, t), 1) + spermUp(t, 6, true); });
 shot([15, 4], still(320, 560, 2.0), function (u, d, t) { return paper() + wombD({ mucus: 1 }) + iconBox(430, 610, 80, IM.honey(0, 6, .62, t), 1) + spermUp(t, 6, true) + cross(320, 600, .55, at(u, .2, .5)); });
 // 16 · «طب ليه أضمن من البرشام؟» — the pill strip beside the implant
-shot(16, still(320, 393, 1), function (u, d, t) { return paper() + IM.blister(320, 290, 1.4, 9, -1) + IM.rod(320, 560, 360, 0, { glow: .5 }) + qmark(560, 130, at(u, .3, .3), t); });
+shot(16, still(320, 393, 1), function (u, d, t) { return paper() + halo(320, 420, 220, 2) + IM.blister(320, 290, 1.4 * (1 + .02 * Math.sin(window.__t * 1.9 + 2)), 9, -1) + IM.rod(320, 560, 360, 0, { glow: .5 }) + qmark(560, 130, at(u, .3, .3), t); });
 // 17 · the bio line (the user's rule for every video): the question's drawing holds, a yellow pill «اللينك في البايو ↑»
-function bioPill(k) { k = pop(k); if (k <= 0) return ""; return G('translate(320 70) scale(' + f(k) + ')', '<rect x="-150" y="-30" width="300" height="60" rx="30" fill="#f2c94c" stroke="' + INK + '" stroke-width="2.4"/>' + T("اللينك في البايو ↑", 0, 10, 28, "#1a1a1a", 900)); }
-shot(17, still(320, 393, 1), function (u, d, t) { return paper() + IM.blister(320, 290, 1.4, 9, -1) + IM.rod(320, 560, 360, 0, { glow: .5 + .2 * Math.sin(t * 2) }) + qmark(560, 130, 1, t) + bioPill(at(u, .2, .4)); });
+function bioPill(k) { k = pop(k); if (k <= 0) return ""; return G('translate(320 70) scale(' + f(k * (1 + .04 * Math.sin(window.__t * 3))) + ')', '<rect x="-150" y="-30" width="300" height="60" rx="30" fill="#f2c94c" stroke="' + INK + '" stroke-width="2.4"/>' + T("اللينك في البايو ↑", 0, 10, 28, "#1a1a1a", 900)); }
+shot(17, still(320, 393, 1), function (u, d, t) { return paper() + halo(320, 420, 220, 2) + IM.blister(320, 290, 1.4 * (1 + .02 * Math.sin(window.__t * 1.9 + 2)), 9, -1) + IM.rod(320, 560, 360, 0, { glow: .5 + .2 * Math.sin(t * 2) }) + qmark(560, 130, 1, t) + bioPill(at(u, .2, .4)); });
 // 18 · the pill can be forgotten; the implant works on its own, day and night
-shot(18, still(320, 393, 1), function (u, d, t) { return paper() + IM.blister(320, 290, 1.4, 12, -1) + IM.rod(320, 560, 360, 0, { glow: .5 }); });
-shot([18, 1], still(320, 393, 1), function (u, d, t) { return paper() + IM.blister(320, 290, 1.4, 12, 9) + IM.rod(320, 560, 360, 0, { glow: .5 }) + chip("اتنسى", 470, 140, ORANGE, at(u, .3, .3)); });
+shot(18, still(320, 393, 1), function (u, d, t) { return paper() + halo(320, 420, 220, 2) + IM.blister(320, 290, 1.4 * (1 + .02 * Math.sin(window.__t * 1.9 + 2)), 12, -1) + IM.rod(320, 560, 360, 0, { glow: .5 }); });
+shot([18, 1], still(320, 393, 1), function (u, d, t) { return paper() + halo(320, 420, 220, 2) + IM.blister(320, 290, 1.4 * (1 + .02 * Math.sin(window.__t * 1.9 + 2)), 12, 9) + IM.rod(320, 560, 360, 0, { glow: .5 }) + chip("اتنسى", 470, 140, ORANGE, at(u, .3, .3)); });
 function sunMoon(x, y, t) {   // day and night: the sun and the moon taking turns round a small arc
   var a = t * .9, s = "";
   s += G('translate(' + f(x + Math.cos(a) * 60) + ' ' + f(y + Math.sin(a) * 30) + ')', '<circle r="20" fill="#e9b949" stroke="' + INK + '" stroke-width="2"/>');
   s += G('translate(' + f(x - Math.cos(a) * 60) + ' ' + f(y - Math.sin(a) * 30) + ')', '<path d="M8 -18 A20 20 0 1 0 8 18 A14 14 0 1 1 8 -18 Z" fill="#cfd6dc" stroke="' + INK + '" stroke-width="2"/>');
   return s;
 }
-shot([18, 2], still(320, 393, 1), function (u, d, t) { return paper() + G("", IM.blister(320, 290, 1.4, 12, 9), 1 - .6 * at(u, 0, .5)) + IM.rod(320, 560, 360, 0, { glow: .6 + .4 * at(u, 0, .5), rel: .5 }) + check(560, 560, 1, at(u, .5, .5)); });
-shot([18, 3], still(320, 393, 1), function (u, d, t) { return paper() + G("", IM.blister(320, 290, 1.4, 12, 9), .4) + IM.rod(320, 560, 360, 0, { glow: 1, rel: .5 }) + check(560, 560, 1, 1) + iconBox(320, 680, 170, sunMoon(0, 0, t), at(u, 0, .3)); });
+shot([18, 2], still(320, 393, 1), function (u, d, t) { return paper() + G("", halo(320, 420, 220, 2) + IM.blister(320, 290, 1.4 * (1 + .02 * Math.sin(window.__t * 1.9 + 2)), 12, 9), 1 - .6 * at(u, 0, .5)) + IM.rod(320, 560, 360, 0, { glow: .6 + .4 * at(u, 0, .5), rel: .5 }) + check(560, 560, 1, at(u, .5, .5)); });
+shot([18, 3], still(320, 393, 1), function (u, d, t) { return paper() + G("", halo(320, 420, 220, 2) + IM.blister(320, 290, 1.4 * (1 + .02 * Math.sin(window.__t * 1.9 + 2)), 12, 9), .4) + IM.rod(320, 560, 360, 0, { glow: 1, rel: .5 }) + check(560, 560, 1, 1) + iconBox(320, 680, 170, sunMoon(0, 0, t), at(u, 0, .3)); });
 // 18 · as a result, out of 2,000 women with it, only one may get pregnant in a year
 function grid(k, one, t) {   // 2,000 women as 40 × 50 small dots; one of them orange and ringed
   var s = "", n = Math.floor(2000 * k);
@@ -194,7 +199,7 @@ shot(19, still(320, 393, 1), function (u, d, t) { return paper() + grid(at(u, 0,
 shot([19, 2], still(320, 393, 1), function (u, d, t) { return paper() + grid(1, at(u, 0, .4), t) + N("2,000", 320, 76, 56, INK); });
 shot([19, 3], fly([320, 393, 1], [418, 515, 2.2], 1.8), function (u, d, t) { return paper() + grid(1, 1, t) + N("2,000", 320, 76, 56, INK) + G("", T("واحدة بس", 418, 470, 16, ORANGE, 800), at(u, 1.2, .3)); });
 // 19 · some medicines weaken it (some epilepsy and TB drugs): tell the doctor
-function bottle(x, y, s, lab) { return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + (s || 1) + ')', '<rect x="-40" y="-40" width="80" height="110" rx="10" fill="#c98a4b" stroke="' + INK + '" stroke-width="2.4" opacity=".95"/><rect x="-44" y="-62" width="88" height="26" rx="5" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2.2"/><rect x="-32" y="-8" width="64" height="50" fill="#fbf8f1" stroke="' + INK + '" stroke-width="1.6"/>' + T(lab, 0, 24, 17, INK, 800)); }
+function bottle(x, y, s, lab) { return halo(x, y, 110 * (s || 1), x) + G('translate(' + f(x) + ' ' + f(y) + ') rotate(' + f(3 * Math.sin(window.__t * 2 + x)) + ') scale(' + (s || 1) + ')', '<rect x="-40" y="-40" width="80" height="110" rx="10" fill="#c98a4b" stroke="' + INK + '" stroke-width="2.4" opacity=".95"/><rect x="-44" y="-62" width="88" height="26" rx="5" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2.2"/><rect x="-32" y="-8" width="64" height="50" fill="#fbf8f1" stroke="' + INK + '" stroke-width="1.6"/>' + T(lab, 0, 24, 17, INK, 800)); }
 shot(20, still(320, 393, 1), function (u, d, t) { return paper() + IM.rod(320, 330, 380, 0, { glow: .7, rel: .5 }) + G("", bottle(320, 560, 1.4, "دوا"), at(u, .2, .4)); });
 shot([20, 1], still(320, 393, 1), function (u, d, t) { var k = at(u, 0, 1); return paper() + IM.rod(320, 330, 380, 0, { glow: .7 * (1 - k) + .1, rel: .5 * (1 - .8 * k) }) + bottle(320, 560, 1.4, "دوا") + arrow(320, 460, 320, 380, ORANGE, 5, at(u, .1, .4)); });
 shot([20, 2], still(320, 393, 1), function (u, d, t) { return paper() + IM.rod(320, 330, 380, 0, { glow: .1, rel: .1 }) + bottle(200, 560, 1.2, "صرع") + bottle(440, 560, 1.2, "سل"); });
@@ -203,10 +208,13 @@ shot([20, 3], still(320, 393, 1), function (u, d, t) {
   return paper() + doc + iconBox(520, 130, 140, bottle(0, -6, .8, "دوا"), at(u, .1, .3)) + chip("قوليلها", 140, 140, BLUE, at(u, .3, .3));
 });
 // 20 · the most common bother: the period becomes irregular — sometimes less, sometimes gone, sometimes spotting
-function month(x, y, pattern, k, t) {   // a month's calendar (5 × 7) with the bleeding days as drops; pattern: day → size 0..1
+function month(x, y, pattern, k, t) { return breathe(x, y, .02, 1, month0(x, y, pattern, k, t)); }
+function month0(x, y, pattern, k, t) {   // a month's calendar (5 × 7) with the bleeding days as drops; pattern: day → size 0..1
   var s = '<rect x="' + (x - 140) + '" y="' + (y - 120) + '" width="280" height="250" rx="8" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2.4"/><rect x="' + (x - 140) + '" y="' + (y - 120) + '" width="280" height="34" fill="' + ORANGE + '" stroke="' + INK + '" stroke-width="2.4"/>';
+  var dd = ((t || 0) * 3.2) % 35, di = Math.floor(dd), dx = x - 120 + (di % 7) * 40 + (dd - di) * 40, dy2 = y - 60 + Math.floor(di / 7) * 40;   // «today» sliding through the days
+  s += '<rect x="' + f(Math.min(dx, x + 120) - 18) + '" y="' + f(dy2 - 18) + '" width="36" height="36" rx="6" fill="' + ORANGE + '" opacity=".22" stroke="' + ORANGE + '" stroke-width="2"/>';
   for (var i = 0; i < 35; i++) { var cx = x - 120 + (i % 7) * 40, cy = y - 60 + Math.floor(i / 7) * 40, v = (pattern[i] || 0) * k; s += '<rect x="' + (cx - 16) + '" y="' + (cy - 16) + '" width="32" height="32" fill="none" stroke="#c9bfa9" stroke-width="1"/>';
-    if (v > 0) { var r = 4 + 9 * v; s += '<path d="M' + cx + ' ' + f(cy - r * 1.4) + ' Q ' + f(cx + r) + ' ' + f(cy) + ' ' + cx + ' ' + f(cy + r * .8) + ' Q ' + f(cx - r) + ' ' + f(cy) + ' ' + cx + ' ' + f(cy - r * 1.4) + ' Z" fill="#b8463a" stroke="' + INK + '" stroke-width="1.2"/>'; } }
+    if (v > 0) { var r = (4 + 9 * v) * (1 + .12 * Math.sin((t || 0) * 3 + i)); s += '<path d="M' + cx + ' ' + f(cy - r * 1.4) + ' Q ' + f(cx + r) + ' ' + f(cy) + ' ' + cx + ' ' + f(cy + r * .8) + ' Q ' + f(cx - r) + ' ' + f(cy) + ' ' + cx + ' ' + f(cy - r * 1.4) + ' Z" fill="#b8463a" stroke="' + INK + '" stroke-width="1.2"/>'; } }
   return s;
 }
 var REG = { 2: 1, 3: .9, 4: .8, 5: .6, 6: .4 }, LESS = { 2: .45, 3: .35, 4: .25 }, NONE = {}, SPOT = { 1: .15, 9: .2, 15: .12, 22: .18, 27: .15, 33: .12 };
@@ -233,12 +241,12 @@ shot([23, 2], still(320, 393, 1), function (u, d, t) { return paper() + levelGra
 shot([23, 3], still(320, 393, 1), function (u, d, t) { var k = at(u, 0, d + .8); return paper() + IM.ovary(320, 400, 5.2, { fol: .25 + .75 * k, egg: k > .9 ? (k - .9) * 10 : 0 }) + label(250, 330, 140, 150, "المبيض", OLIVE, 1, 18); });
 shot([23, 4], still(320, 393, 1), function (u, d, t) { return paper() + IM.ovary(320, 400, 5.2, { fol: 1, egg: .6 + .4 * at(u, 0, .8) }) + label(250, 330, 140, 150, "المبيض", OLIVE, 1, 18) + check(500, 160, 1.2, at(u, .4, .4)) + cal(140, 640, "أسابيع", at(u, .2, .3), 120); });
 // 23 · bottom line: a small rod, gives off hormone, stops ovulation, closes the way — four small panels, numbered
-function quad(i, inner, k) { var x = 40 + (i % 2) * 290, y = 120 + Math.floor(i / 2) * 300; return G("", '<rect x="' + x + '" y="' + y + '" width="270" height="270" fill="#f4ecdb" stroke="' + INK + '" stroke-width="2"/>' + '<g transform="translate(' + (x + 135) + ' ' + (y + 135) + ')">' + inner + '</g>' + callout(String(i + 1), x + 26, y + 26, 1, 16), k); }
+function quad(i, inner, k) { var x = 40 + (i % 2) * 290, y = 120 + Math.floor(i / 2) * 300; return G("", '<rect x="' + x + '" y="' + y + '" width="270" height="270" fill="#f4ecdb" stroke="' + INK + '" stroke-width="2"/>' + '<g transform="translate(' + (x + 135) + ' ' + (y + 135) + ') scale(' + (1 + .04 * Math.sin(window.__t * 2 + i * 1.3)).toFixed(4) + ')">' + inner + '</g>' + callout(String(i + 1), x + 26, y + 26, 1, 16), k); }
 function recap(n, u, t) {
   var a = [IM.rod(0, 0, 220, -20, { glow: .5 }), IM.rod(0, -20, 180, 0, { rel: .8, glow: .4 }) + '<circle cx="0" cy="60" r="10" fill="#b8463a"/>',
     '<g transform="scale(.5)">' + brainD({ hl: 1, stop: true }).replace('translate(640 0) scale(-1 1)', 'translate(320 -400) scale(-1 1)') + '</g>' + cross(40, 70, .5, 1),
     '<g transform="translate(0 -40) scale(.45)">' + IM.womb(0, 0, 1, { cut: true, mucus: 1 }) + '</g>'];
-  var s = ""; for (var i = 0; i < 4; i++) s += quad(i, a[i], i < n ? 1 : i === n ? at(u, 0, .3) : 0); return s;
+  var q = Math.max(0, n), s = halo(175 + (q % 2) * 290, 255 + Math.floor(q / 2) * 300, 150, 0); for (var i = 0; i < 4; i++) s += quad(i, a[i], i < n ? 1 : i === n ? at(u, 0, .3) : 0); return s;
 }
 shot(24, still(320, 393, 1), function (u, d, t) { return paper() + recap(-1, u, t); });
 shot([24, 1], still(320, 393, 1), function (u, d, t) { return paper() + recap(0, u, t); });
@@ -246,7 +254,8 @@ shot([24, 2], still(320, 393, 1), function (u, d, t) { return paper() + recap(1,
 shot([24, 3], still(320, 393, 1), function (u, d, t) { return paper() + recap(2, u, t); });
 shot([24, 4], still(320, 393, 1), function (u, d, t) { return paper() + recap(3, u, t); });
 // 24 · the oddest: it beats tying the tubes. Failures in the first year: implant 1 in 2,000 (0.05 %), tubal ligation 1 in 200 (0.5 %)
-function bars(k, t) {
+function bars(k, t) { return breathe(320, 560, .018, 3, bars0(k, t)); }
+function bars0(k, t) {
   var s = '<path d="M90 560 H560" stroke="' + INK + '" stroke-width="2.4"/>', h1 = 30 * k, h2 = 300 * k;
   s += '<rect x="140" y="' + f(560 - h1) + '" width="120" height="' + f(h1) + '" fill="' + OLIVE + '" stroke="' + INK + '" stroke-width="2"/><rect x="380" y="' + f(560 - h2) + '" width="120" height="' + f(h2) + '" fill="' + ORANGE + '" stroke="' + INK + '" stroke-width="2"/>';
   s += T("الكبسولة", 200, 600, 22, INK, 800) + T("ربط الأنابيب", 440, 600, 22, INK, 800) + N("1 / 2000", 200, f(540 - h1), 24, OLIVE) + N("1 / 200", 440, f(540 - h2), 24, ORANGE) + T("حمل في السنة الأولى", 320, 650, 17, "#6f6556", 700);
@@ -259,8 +268,10 @@ shot([25, 2], still(320, 393, 1), function (u, d, t) { return paper() + bars(1, 
 // ── opening card, bumper and summary art ──
 window.SCENE = window.SCENE || {};
 SCENE.intro = function (svg, t, li) {
+  window.__t = t;   // the drawings' calm life runs on page time
+  var hl = '<g transform="translate(-10 20) scale(.98)">' + halo(ARM.rx, ARM.ry, 260, 0) + '</g>';
   // line 0: her friend's finger presses the inner arm. line 1: a thin rod under the skin, the size of a match. line 2: 3 years
-  var s = '<g transform="translate(-10 20) scale(.98)">' + armClose({ bump: li >= 1 ? 1 : .5, show: li >= 1 ? .55 + .15 * Math.sin(t * 2) : 0, glow: li >= 1 ? .6 : 0 }) + '</g>';
+  var s = hl + '<g transform="translate(-10 20) scale(.98)">' + armClose({ bump: li >= 1 ? 1 : .5, show: li >= 1 ? .55 + .15 * Math.sin(t * 2) : 0, glow: li >= 1 ? .6 : 0 }) + '</g>';
   var k0 = clamp((t - LN[0].start - .4) / .6); s += finger(ARM.rx - 20, ARM.ry + 14, k0);
   if (li >= 1) s += iconBox(460, 120, 200, IM.match(0, 0, 170, -18), ease((t - LN[1].start - .3) / .3)) + G("", T("عود كبريت", 460, 205, 20, INK, 800), ease((t - LN[1].start - .6) / .3));
   if (li >= 2) s += cal(130, 120, "3 سنين", ease((t - LN[2].start) / .3), 150);
