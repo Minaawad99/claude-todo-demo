@@ -144,7 +144,7 @@
   scene('<div class="bubble cl" style="right:40px;top:50px">اسم قناتك إيه؟ وجملة الختام؟</div><div class="bubble me" id="me" style="right:70px;top:88px">«قناة البنّا» · «نبني إيه الجاية؟»</div>' +
     '<div class="doc" style="right:40px;top:135px;width:330px;height:170px"><div class="k" style="margin-bottom:3px">script.txt</div>' + SC.map(function (s) { return '<div class="sl">' + s + '</div>'; }).join('') + '</div>' +
     '<div class="card" id="fact" style="left:40px;top:150px;width:200px"><h4>✓ اتأكد من كل رقم</h4><p>بحث، وروابط المصادر في SOURCES.md</p></div><div class="btn" id="ok" style="left:90px;top:245px;background:var(--ok)">موافق ✓</div>',
-    function (u, d) { show(q(8, '#me'), (u - 1.2) / .4); qa(8, '.sl').forEach(function (el, i) { show(el, (u - 3.2 - i * .45) / .4, 6); }); popIn(q(8, '#fact'), (u - 5.8) / .5); popIn(q(8, '#ok'), (u - (d - 1.8)) / .5); });
+    function (u, d) { show(q(8, '#me'), (u - 1.2) / .4); qa(8, '.sl').forEach(function (el, i) { show(el, (u - 2.0 - i * .6) / .4, 6); }); popIn(q(8, '#fact'), (u - 5.8) / .5); popIn(q(8, '#ok'), (u - (d - 1.8)) / .5); });
 
   // 9 pipeline
   var P9 = ['الصوت', 'المشهد', 'تمثيل الراجل', 'فحص كل لقطة', 'المؤثرات الصوتية'];
@@ -173,7 +173,7 @@
   scene('<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">' +
     '<div class="h" id="o1" style="font-size:44px">ابنيها <em>بنفسك</em></div><div class="sub" id="o2" style="font-size:16px;margin-top:6px">كل فيديو جاي · جملة واحدة بس</div>' +
     '<div id="o3" style="display:flex;gap:10px;margin-top:22px"><div class="card" style="position:relative"><h4>📄 الدليل PDF</h4><p>كل الأوامر خطوة خطوة</p></div><div class="card" style="position:relative"><h4>📦 الحزمة ZIP</h4><p>الطريقة والكيتات والأدوات</p></div></div></div>',
-    function (u) { popIn(q(12, '#o1'), u / .6); show(q(12, '#o2'), (u - 1.6) / .5); show(q(12, '#o3'), (u - 3.4) / .6); });
+    function (u) { popIn(q(12, '#o1'), u / .6); if (u > .6) q(12, '#o1').style.transform = 'scale(' + (1 + .04 * Math.sin((u - .6) * 2.4)) + ')'; show(q(12, '#o2'), (u - 1.6) / .5); show(q(12, '#o3'), (u - 3.4) / .6); if (u > 4) q(12, '#o3').style.transform = 'translateY(' + (Math.sin((u - 4) * 2.2) * 6) + 'px)'; });
 
   function lineAt(t) { var i = 0; for (var k = 0; k < N; k++) if (t >= T[k].start - .2) i = k; return i; }
   window.renderAt = function (t) {
@@ -182,9 +182,9 @@
       var on = k === i ? clamp(u / .35, 0, 1) : (k === i - 1 ? clamp(1 - u / .35, 0, 1) : 0);
       S[k].el.style.opacity = on; S[k].el.style.display = on > 0 ? 'block' : 'none';
       if (on > 0) { var uu = k === i ? u : (T[k + 1].start - .2 - (T[k].start - .2)) + u, dd = k === i ? d : (T[k + 1].start - T[k].start);
-        S[k].el.style.transform = 'scale(' + (1 + .03 * (uu / dd)) + ')'; S[k].draw(uu, dd, t); }
+        var z = uu / dd; S[k].el.style.transform = 'translate(' + (Math.sin(uu * .9 + k) * 5) + 'px,' + (Math.cos(uu * .7 + k) * 3) + 'px) scale(' + (1.01 + .07 * z) + ')'; S[k].draw(uu, dd, t); }
     }
-    document.getElementById('grid').style.transform = 'translate(' + (-t * 3 % 18) + 'px,' + (-t * 2 % 18) + 'px)';
+    document.getElementById('grid').style.transform = 'translate(' + (-t * 14 % 18) + 'px,' + (-t * 9 % 18) + 'px)';
     var b = document.getElementById('blob'); b.style.left = (120 + 160 * Math.sin(t * .23)) + 'px'; b.style.top = (-120 + 90 * Math.cos(t * .31)) + 'px';
     var sp = steps.children; for (var j = 0; j < 6; j++) sp[j].className = STEP[i] === j + 1 ? 'on' : (STEP[i] > j + 1 || (i >= 8 && i < 12) ? 'done' : '');
     steps.style.opacity = STEP[i] ? 1 : 0;
