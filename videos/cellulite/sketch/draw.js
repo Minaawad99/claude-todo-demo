@@ -30,7 +30,7 @@ function cut(x0, y0, w, o) {
   o = o || {}; var sex = o.sex || "f", n = o.n || 5, k = sex === "f" ? (o.k == null ? 1 : o.k) : 0, dx = 38, dy = -46, g = "", id = "cl" + (++CID);
   var E = 14, D = lerp(sex === "f" ? 74 : 92, 52, o.thin || 0), FT = sex === "f" ? 270 : 230 + 60 * (o.fat || 0), FA = 12, MU = 90;
   var sep = []; for (var j = 1; j < n; j++) sep.push(x0 + w * j / n);
-  var breathe = 1 + .08 * Math.sin(now() * 1.8);
+  var breathe = 1 + .12 * Math.sin(now() * 1.8);
   // the surface: bumps between the cords, dimples where they hold (women); flat for men
   function bump(x) { if (sex !== "f") return 0; var u = (x - x0) / (w / n), fr = u - Math.floor(u); var v = Math.sin(Math.PI * fr); return k * breathe * (22 * Math.pow(v, .8) + 4 * rnd(Math.floor(u) + 3) * v); }
   function sY(x) { return y0 - bump(x); }                            // top of the epidermis
@@ -54,7 +54,7 @@ function cut(x0, y0, w, o) {
   g += '<clipPath id="' + id + 'f"><path d="' + fatPath + '"/></clipPath><path d="' + fatPath + '" fill="' + FAT + '"/>';
   var cells = "", rr = 13;
   for (var cy = fB - rr, row = 0; cy > y0 - 30; cy -= rr * 1.72, row++) for (var cx = x0 + (row % 2 ? rr : 0); cx < x0 + w + rr; cx += rr * 2) {
-    var hh = rnd(cx * .37 + cy * .11), rad = rr * (.86 + .2 * hh) * (1 + .07 * Math.sin(now() * 2.2 + hh * 6));   // the fat cells swell and settle a little, each on its own beat
+    var hh = rnd(cx * .37 + cy * .11), rad = rr * (.86 + .2 * hh) * (1 + .09 * Math.sin(now() * 2.2 + hh * 6));   // the fat cells swell and settle a little, each on its own beat
     cells += '<circle cx="' + f(cx + (hh - .5) * 3) + '" cy="' + f(cy) + '" r="' + f(rad) + '" fill="' + FATC + '" stroke="' + FATL + '" stroke-width="1.6"/>';
   }
   g += '<g clip-path="url(#' + id + 'f)">' + cells;
@@ -144,7 +144,7 @@ function estradiol(cx, cy, s, k, col) {
   var a3 = A[3]; g += line([a3, [a3[0] - 22, a3[1]]], col, 3.2) + '<text x="' + f(a3[0] - 28) + '" y="' + f(a3[1] + 6) + '" text-anchor="end" style="font:800 17px Noto Sans;fill:' + col + '">HO</text>';
   var d17 = Dp[3]; g += line([d17, [d17[0] + 14, d17[1] - 16]], col, 3.2) + '<text x="' + f(d17[0] + 16) + '" y="' + f(d17[1] - 18) + '" style="font:800 17px Noto Sans;fill:' + col + '">OH</text>';
   var c13 = d0; g += line([c13, [c13[0], c13[1] - 22]], col, 3.2);                                           // the methyl at C13
-  return '<g transform="translate(' + f(cx) + ' ' + f(cy) + ') scale(' + f(s) + ')" opacity="' + f(k) + '">' + g + '</g>';
+  return '<g transform="translate(' + f(cx) + ' ' + f(cy) + ') scale(' + f(s) + ') rotate(' + f(4 * Math.sin(now() * 1.3 + cx * .01)) + ' 60 -20)" opacity="' + f(k) + '">' + g + '</g>';   // it turns gently
 }
 
 // a bathroom scale seen from above-front, with its number

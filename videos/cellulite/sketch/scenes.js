@@ -182,7 +182,7 @@ function cutF(o) { return CL.cut(CX0, CY0, CW, Object.assign({ sex: "f" }, o || 
 function cutM(o) { return CL.cut(CX0, CY0, CW, Object.assign({ sex: "m" }, o || {})).svg; }
 function CT(i, c) { var l = LN[i], ch = window.CHUNKS[i]; return l.start + (l.end - l.start) * (ch[c] || 0); }   // when chunk c of line i starts
 function chip(txt, x, y, col, k) { k = pop(k); if (k <= 0) return ""; var w = txt.length * 15 + 34; return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k) + ')', '<rect x="' + f(-w / 2) + '" y="-21" width="' + w + '" height="42" rx="8" fill="' + col + '"/>' + T(txt, 0, 9, 23, "#fbf8f1", 800)); }
-function thighInset(cx, cy, r, k, smooth, seed) { return inset(cx, cy, r, smooth ? CL.smoothSkin(r) : CL.dimples(r, 1, seed), k); }
+function thighInset(cx, cy, r, k, smooth, seed) { r *= 1 + .04 * Math.sin(window.__t * 2.4 + cx); return inset(cx, cy, r, smooth ? CL.smoothSkin(r) : CL.dimples(r, 1, seed), k); }
 function leader(x1, y1, x2, y2, k) { return k > 0 ? '<path d="M' + f(x1) + ' ' + f(y1) + ' L' + f(lerp(x1, x2, clamp(k))) + ' ' + f(lerp(y1, y2, clamp(k))) + '" stroke="' + INK + '" stroke-width="1.6" stroke-dasharray="5 5"/>' : ""; }
 function upArrows(sep, k, t, sYf) {   // the fat squeezed up between the cords
   var s = ""; for (var i = 0; i <= sep.length; i++) { var x = i === 0 ? CX0 + CW / 10 : i === sep.length ? CX0 + CW - CW / 10 : (sep[i - 1] + sep[i]) / 2, y = sYf(x) + 150 - 8 * Math.sin(t * 4 + i);
@@ -205,7 +205,7 @@ shot([4, 3], still(W[0], W[1], W[2]), function (u, d, t) {
 });
 // 5 · what's under your skin exactly? — she looks down at her thigh, the inset grows, the camera flies in
 shot(5, still(W[0], W[1], W[2]), function (u, d, t) {
-  return paper() + woman(320, 360, 1.45, t, { look: [-.3, .8], brows: "raised", mouth: "o" }) + thighInset(140, 560, 90, at(u, .3, .4), false, 3) + leader(230, 560, 295, 480, at(u, .3, .4)) + T("؟", 520, 200, 120, ORANGE, 800);
+  return paper() + woman(320, 360, 1.45, t, { look: [-.3, .8], brows: "raised", mouth: "o" }) + thighInset(140, 560, 90, at(u, .3, .4), false, 3) + leader(230, 560, 295, 480, at(u, .3, .4)) + T("؟", 520, 200 + 8 * Math.sin(t * 2.2), 120, ORANGE, 800);
 });
 shot([5, 1], fly(W, [140, 560, 2.6], 1.6), function (u, d, t) {
   return paper() + woman(320, 360, 1.45, t, { look: [-.3, .8], brows: "raised", mouth: "o" }) + thighInset(140, 560, 90, 1, false, 3) + leader(230, 560, 295, 480, 1);
@@ -234,7 +234,7 @@ shot([7, 3], fly([CORD1[0], 400, 1.8], [CORD1[0], 600, 1.8], 1.6), function (u, 
   var r = 18 + 4 * Math.sin(t * 4); return paper() + cutF({ k: .35 }) + '<circle cx="' + f(CORD1[0]) + '" cy="604" r="' + f(r) + '" fill="none" stroke="' + ORANGE + '" stroke-width="3"/>' + label(CORD1[0] + 30, 650, CORD1[0] + 140, 690, "العضل", INK, at(u, 1, .5), 28);
 });
 // 8 · so where's the difference between a woman and a man? here's the whole secret
-function versus(u, t) { return woman(170, 360, 1.15, t, { brows: "raised", look: [.5, 0] }) + man(470, 360, 1.15, t, { brows: "raised", look: [-.5, 0] }) + T("؟", 320, 210, 120, ORANGE, 800); }
+function versus(u, t) { return woman(170, 360, 1.15, t, { brows: "raised", look: [.5, 0] }) + man(470, 360, 1.15, t, { brows: "raised", look: [-.5, 0] }) + T("؟", 320, 210 + 8 * Math.sin(t * 2.2), 120, ORANGE, 800); }
 shot(8, still(W[0], W[1], W[2]), function (u, d, t) { return paper() + versus(u, t); }, { tr: "out" });
 shot([8, 2], still(W[0], W[1], W[2]), function (u, d, t) { return paper() + versus(u, t) + chip("السر", 320, 700, ORANGE, at(u, .1, .3)); });
 // 9 · «wait a second…» the drawing blurs, the phone slides up and a hand taps the link in the bio, then it all clears
@@ -242,7 +242,7 @@ shot(9, still(W[0], W[1], W[2]), function (u, d, t) {
   var b = at(u, 0, .45), ph = at(u, .25, .6), dd = Math.max(3, d), tapT = CT(9, 3) - LN[9].start + .35, hk = at(u, tapT - .75, .6), tp = u > tapT ? clamp((u - tapT) / .6) : 0, out = at(u, dd - .35, .35);
   var blur = '<filter id="ctaBlur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="' + f(9 * b * (1 - out)) + '"/></filter>';
   var s = paper() + blur + '<g filter="url(#ctaBlur)">' + versus(u, t) + chip("السر", 320, 700, ORANGE, 1) + '</g>' + '<rect x="-50" y="-50" width="740" height="890" fill="#2a2016" opacity="' + f(.35 * b * (1 - out)) + '"/>';
-  var py = lerp(1100, 400, ph) + 900 * out, press = tp > 0 && tp < .5 ? 6 * Math.sin(Math.PI * tp * 2) : 0;
+  var py = lerp(1100, 400, ph) + 900 * out + 6 * Math.sin(t * 2), press = tp > 0 && tp < .5 ? 6 * Math.sin(Math.PI * tp * 2) : 0;
   s += CL.phone(320, py, 1.32, { tap: tp });
   if (hk > 0) s += CL.tapHand(320 + 70, lerp(950, py - 18, hk) + press + 900 * out, 2.2);
   return s;
@@ -287,7 +287,7 @@ shot([13, 3], still(W[0], W[1], W[2]), function (u, d, t) {
 shot(14, fly(W, [320, 360, 1.5], 1.8), function (u, d, t) { return paper() + cutM({ fat: 0 }) + chip("الراجل", 110, 140, BLUE, 1); });
 shot([14, 2], still(320, 360, 1.5), function (u, d, t) { return paper() + cutM({ fat: at(u, .1, 2) }) + check(470, 210, .8, at(u, .8, .5)) + label(400, 262, 470, 160, "مسطّح", BLUE, at(u, .4, .5), 28); });
 // 15 · what else? the hormone estrogen
-shot(15, still(W[0], W[1], W[2]), function (u, d, t) { return paper() + T("؟", 320, 360, 160, ORANGE, 800); }, { tr: "fade" });
+shot(15, still(W[0], W[1], W[2]), function (u, d, t) { return paper() + T("؟", 320, 360 + 10 * Math.sin(t * 2.2), 160, ORANGE, 800); }, { tr: "fade" });
 shot([15, 1], still(W[0], W[1], W[2]), function (u, d, t) {
   return paper() + sweep(0, 0, 640, 786, at(u, 0, 1.2), "r", CL.estradiol(250, 400, 2.2 + .04 * Math.sin(t * 2), 1)) + G("", T("الإستروجين", 320, 620, 40, ORANGE, 800), at(u, .6, .4));
 });
