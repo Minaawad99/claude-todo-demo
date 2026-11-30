@@ -63,7 +63,7 @@ lab(11, C(11, 1) - L(11) + 0.1); paper(C(11, 1) + 0.5); paper(C(11, 2) + 0.1); f
 // 13–15 · tired, a twitch, the gas floored, the cramp locks, the toes curl
 fly(L(13)); paper(C(13, 1) + 0.1); for (let k = 0; k < 4; k++) zap(C(13, 2) + 0.15 + k * 0.62, 0.1); a(C(13, 3) + 0.1, 'pop', 0.2);
 for (let k = 0; k < 6; k++) zap(L(14) + 0.1 + k * 0.25, 0.09); fly(C(14, 1)); scribble(C(14, 1) + 1.6);
-cramp(L(15), 1.6); a(L(15) + 0.5, 'thud', 0.3); fly(C(15, 1)); lab(15, C(15, 1) - L(15) + 1.2);
+cramp(L(15), 1.6); a(L(15) + 0.5, 'thud', 0.3); fly(C(15, 1)); lab(15, C(15, 1) - L(15) + 1.2); pop(C(15, 2) + 0.15, 0.25); pop(C(15, 3) + 0.05, 0.4); fly(C(15, 7));
 // 16–17 · pull the toes: the cramp lets go ✓; the tendon stretches, «سيب»
 fly(L(16)); pop(L(16) + 0.8, 0.25); a(C(16, 1) + 0.3, 'wipe', 0.15, 1.4); scribble(C(16, 2) + 0.2); ding(C(16, 2) + 0.4); fly(L(17)); lab(17, 1.4); pop(C(17, 1) + 0.1, 0.35);
 // 18 · age, pregnancy, standing, sitting: four frames laid down

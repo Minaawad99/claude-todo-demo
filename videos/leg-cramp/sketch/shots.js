@@ -79,9 +79,14 @@ shot(14, still(B0[0], B0[1], B0[2]), function (u, d, t) { var g = at(u, 0, .8); 
 shot([14, 1], fly(B0, BS, 1.8), function (u, d, t) { return paper() + board(t, { gas: 1, sec: at(u, .9, .4), calf: { foot: 55, gas: 1 } }).svg + cross(300, 200, 1, at(u, 1.6, .5)) + G("", T("مفيش فرامل", 300, 330, 22, BLUE, 800), at(u, 1.9, .3)); });
 // 15 · the muscle balls up and locks, and your toes curl by themselves
 shot(15, still(M[0], M[1], M[2]), function (u, d, t) { return paper() + calfV({ foot: 55, gas: 1, cramp: at(u, 0, .7) }, t).svg + G("", T("!", 520, 200, 140, ORANGE, 800), at(u, .5, .2)); });
-shot([15, 1], fly(M, TOES, 1.8), function (u, d, t) { var c = calfV({ foot: 55, gas: 1, cramp: 1 }, t); return paper() + c.svg + label(c.P.toe[0], c.P.toe[1], c.P.toe[0] - 70, c.P.toe[1] - 60, "صوابعك", ORANGE, at(u, 1.2, .5), 15); });
+shot([15, 1], fly(M, TOES, 1.8), function (u, d, t) { var c = calfV({ foot: 55, gas: 1, cramp: 1 }, t); return paper() + c.svg + label(c.P.toe[0], c.P.toe[1], c.P.toe[0] - 30, c.P.toe[1] + 80, "صوابعك", ORANGE, at(u, 1.2, .5), 15); });
+// 15 (middle) · «طب تفكها إزاي؟» → the bio line (the user's rule for every video) over the locked calf → «نرجع للسمانة…»
+shot([15, 2], still(TOES[0], TOES[1], TOES[2]), function (u, d, t) { var c = calfV({ foot: 55, gas: 1, cramp: 1 }, t); return paper() + c.svg + label(c.P.toe[0], c.P.toe[1], c.P.toe[0] - 30, c.P.toe[1] + 80, "صوابعك", ORANGE, 1, 15) + G("", T("؟", 420, 275, 110, ORANGE, 800), at(u, .1, .3)); });
+shot([15, 3], still(TOES[0], TOES[1], TOES[2]), function (u, d, t) { var c = calfV({ foot: 55, gas: 1, cramp: 1 }, t); return paper() + c.svg + label(c.P.toe[0], c.P.toe[1], c.P.toe[0] - 30, c.P.toe[1] + 80, "صوابعك", ORANGE, 1, 15) + T("؟", 420, 275, 110, ORANGE, 800); });
+shot([15, 7], fly(TOES, M, 1.6), function (u, d, t) { return paper() + calfV({ foot: 55, gas: 1, cramp: 1 }, t).svg; });
+hud([15, 3], [15, 7], function (u, t) { var k = pop(clamp(u / .35)), b = 1 + .03 * Math.sin(t * 4); return G('translate(190 52) scale(' + f(k * b) + ')', '<rect x="-120" y="-24" width="240" height="48" rx="24" fill="#f2c230" stroke="' + INK + '" stroke-width="2.2"/>' + T("اللينك في البايو ↑", 0, 9, 24, INK, 800)); });
 // 16 · so when you pull your toes toward you, the cramp lets go
-shot(16, fly(TOES, M, 1.6), function (u, d, t) { return paper() + calfV({ foot: 55, gas: 1, cramp: 1 }, t).svg + bedFace(t, 1, at(u, .8, .3)); });
+shot(16, still(M[0], M[1], M[2]), function (u, d, t) { return paper() + calfV({ foot: 55, gas: 1, cramp: 1 }, t).svg + bedFace(t, 1, at(u, .8, .3)); });
 function bedFace(t, pain, k) {   // his face in a framed box (iconBox look)
   var sz = 170; return iconBox(120, 150, sz, '<clipPath id="fc' + (++CLIPN) + '"><rect x="' + f(-sz / 2 + 3) + '" y="' + f(-sz / 2 + 3) + '" width="' + f(sz - 6) + '" height="' + f(sz - 6) + '"/></clipPath><g clip-path="url(#fc' + CLIPN + ')">' +
     PERSON.head([0, sz * .1 + 2 * Math.sin(t * 1.6)], sz / 80, 4 * Math.sin(t * 9) * pain, { face: pain > .5 ? { eyes: .06, brows: "worried", mouth: "open" } : { eyes: 1, brows: "raised", mouth: "smile" } }, PERSON.colors) + '</g>', k);

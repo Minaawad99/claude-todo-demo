@@ -60,7 +60,7 @@ var CR = (function () {
     // foot (local, toes up): body + toes that curl about the ball
     var curl = 60 * cr + (o.curl || 0), ball = [40, -128], dor = [5, -128];
     var footBody = [[-30, -22], [-24, -62], [-10, -100], [dor[0], dor[1]], [22, -132], [ball[0], ball[1]], [45, -100], [37, -56], [40, -14], [46, 16], [36, 44], [10, 54], [-12, 44], [-24, 24]];
-    var toes = [[dor[0], dor[1]], [10, -150], [18, -163], [30, -164], [38, -150], [ball[0], ball[1]]].map(function (p) { return rot([p[0] - ball[0], p[1] - ball[1]], curl, ball); });
+    var toes = [[14, -104], [dor[0], dor[1]], [10, -150], [18, -163], [30, -164], [38, -150], [ball[0], ball[1]], [36, -104]].map(function (p) { return rot([p[0] - ball[0], p[1] - ball[1]], curl, ball); });
     var FB = footBody.map(function (p) { return WF(rot(p, fa, [0, 0])); }), TO = toes.map(function (p) { return WF(rot(p, fa, [0, 0])); });
     var LEG = (function () { var d = sp(skinTop.concat([[18, -10], [14, 34]]).concat(under.slice().reverse()).map(W), true); return d; })();
     var sw = 2.4, s1 = "";
