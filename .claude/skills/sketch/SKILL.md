@@ -60,6 +60,11 @@ Captions in short chunks: `"chunk": 3.5` in `CFG`, and `SPLIT` for any chunk ove
    or another line that leaves the viewer waiting, put word for word «ولو عايز تعرف تعمل فيديوهات زي كده إزاي… دوس على
    اللينك اللي في البايو.», then «نرجع لـ<subject>…» and the answer. On screen: the drawing keeps moving, a yellow pill
    «اللينك في البايو ↑» near the top with one soft `pop` (as in `videos/salam98/film/shots.js` shot 27).
+   **The bio-line moment (the user's rule after «الدورة الشهرية», `videos/period-cycle/`):** for the length of the bio
+   line the explanation behind it goes blurred (`filter: blur`, eased in and out over about 0.4 s, and dimmed a little), a
+   phone slides up showing a profile page with a link in the bio, and a real hand (five fingers from the person kit's
+   look) comes in and actually taps the link (press, ripple, the link lights up). Then the phone and hand leave, the blur
+   lifts and the explanation carries on from «نرجع لـ…».
 8. **The odd fact:** «والأغرب…»
 9. **Sign-off:** «ودي كانت حكاية …»
 10. **Last line:** «قولولنا، عايزين تعرفوا حكاية إيه المرة الجاية؟»
