@@ -1,14 +1,15 @@
 // Sound cues for «العبّارة إستونيا»: node cues.js → cues.json. Effects only, no music (the user's rule).
 // The real radio and survivor clips (sfx/px-*.mp3) play in the gaps clips.py opened, over radio static; the storm, engine,
 // metal and water recordings are the Pixabay effects from Salem Express (../salem/sfx/real-*.wav). If sfx/real-crowd.wav
-// (people screaming in panic, Pixabay) exists it is used on the tilt and in the water.
+// (people screaming in panic, Pixabay) exists it is used on the tilt and in the water; sfx/real-chatter.wav (a busy crowd
+// talking) on Tallinn, the boarding and the passengers.
 global.window = {}; eval(require('fs').readFileSync(__dirname + '/timing.js', 'utf8'));
 const fs = require('fs');
 const T = window.TIMING.lines, END = window.TIMING.duration, L = i => i >= T.length ? END : T[i].start, D = i => L(i + 1) - L(i), c = [];
 const a = (t, fx, gain, dur, o) => c.push(Object.assign({ t: +t.toFixed(2), fx, gain }, dur ? { dur: +dur.toFixed(2) } : {}, o || {}));
 const r = (t, file, gain, from, dur, o) => c.push(Object.assign({ t: +t.toFixed(2), file, gain, from: from || 0 }, dur ? { dur: +dur.toFixed(2) } : {}, o || {}));
 const K = '../_templates/sketch/sfx/', S = '../salem/sfx/', E = 'sfx/';
-const CROWD = fs.existsSync(__dirname + '/sfx/real-crowd.wav');
+const CROWD = fs.existsSync(__dirname + '/sfx/real-crowd.wav'), CHAT = fs.existsSync(__dirname + '/sfx/real-chatter.wav');
 const loop = (t0, t1, file, gain, len) => { for (let t = t0; t < t1 - .3; t += len - 1) r(t, file, gain, 0, Math.min(len, t1 - t)); };
 const CLIP = new Set(window.TIMING.clips.map(q => q.line));
 window.TIMING.clips.forEach(q => { r(q.t, 'sfx/px-' + q.file + '.mp3', 1.0, 0, null, { duck: false }); if (q.file !== 'sleep') r(Math.max(0, q.t - .4), E + 'real-static.wav', 0.35, 0, D(q.line) + .8, { duck: false }); });
@@ -22,6 +23,7 @@ a(L(5) + .4, 'servo', 0.4, 1.4); r(L(6), S + 'real-groan.wav', 0.35, 0, D(6)); r
 // 9–16 the ship, the door, the locks, the departure, the storm, the map
 r(L(9) + .3, K + 'px-paper.mp3', 0.35, 0, .6); a(L(9), 'waves', 0.15, D(9)); a(L(10) + .6, 'servo', 0.45, 1.6); a(L(10) + 2.2, 'clank', 0.3);
 for (let k = 0; k < 3; k++) a(L(11) + .4 + k * .5, 'clink', 0.45); r(L(12), S + 'real-harbor.wav', 0.35, 0, D(12)); loop(L(12), L(14), S + 'real-engine.wav', 0.3, 20);
+if (CHAT) { r(L(8), E + 'real-chatter.wav', 0.3, 0, D(8)); r(L(12), E + 'real-chatter.wav', 0.4, 2, D(12) + D(13)); r(L(13) + D(13) - 1, E + 'real-chatter.wav', 0.15, 8, 2); }
 loop(L(14), L(15), S + 'real-storm.wav', 0.4, 30); r(L(15), K + 'px-paper.mp3', 0.3, 0, .6); a(L(15), 'hum', 0.08, D(15) + D(16));
 // 17–25 the bangs, the locks breaking, the visor, the water, the tilt
 loop(L(17), L(23), S + 'real-storm.wav', 0.34, 30);
@@ -53,4 +55,4 @@ r(L(43), S + 'real-under.wav', 0.4, 0, D(43)); r(L(44), S + 'real-groan.wav', 0.
 r(L(46) + .5, K + 'px-paper.mp3', 0.3, 0, .7); a(L(46) + D(46) * .6, 'thud', 0.3); a(L(47) + D(47) * .5, 'ding', 0); r(L(47) + D(47) * .5, K + 'px-ding.mp3', 0.25, 0, 1);
 a(L(48), 'waves', 0.2, D(48)); r(L(48), S + 'real-engine.wav', 0.2, 0, D(48)); r(L(49), S + 'real-gulls.wav', 0.25, 0, D(49) + 1.5); a(L(49), 'waves', 0.2, D(49) + 1.5);
 fs.writeFileSync(__dirname + '/cues.json', JSON.stringify({ bed: false, cues: c.filter(q => q.gain > 0) }, null, 0));
-console.log(c.length, 'cues', CROWD ? '(with crowd)' : '(no crowd recording yet)');
+console.log(c.length, 'cues', CROWD ? '(with screams)' : '(no screams yet)', CHAT ? '(with chatter)' : '(no chatter yet)');
