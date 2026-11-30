@@ -23,7 +23,7 @@ a(L(5) + .4, 'servo', 0.4, 1.4); r(L(6), S + 'real-groan.wav', 0.35, 0, D(6)); r
 // 9–16 the ship, the door, the locks, the departure, the storm, the map
 r(L(9) + .3, K + 'px-paper.mp3', 0.35, 0, .6); a(L(9), 'waves', 0.15, D(9)); a(L(10) + .6, 'servo', 0.45, 1.6); a(L(10) + 2.2, 'clank', 0.3);
 for (let k = 0; k < 3; k++) a(L(11) + .4 + k * .5, 'clink', 0.45); r(L(12), S + 'real-harbor.wav', 0.35, 0, D(12)); loop(L(12), L(14), S + 'real-engine.wav', 0.3, 20);
-if (CHAT) { r(L(8), E + 'real-chatter.wav', 0.3, 0, D(8)); r(L(12), E + 'real-chatter.wav', 0.4, 2, D(12) + D(13)); r(L(13) + D(13) - 1, E + 'real-chatter.wav', 0.15, 8, 2); }
+if (CHAT) { loop(L(8), L(9), E + 'real-chatter.wav', 0.3, 9.6); loop(L(12), L(14), E + 'real-chatter.wav', 0.38, 9.6); }
 loop(L(14), L(15), S + 'real-storm.wav', 0.4, 30); r(L(15), K + 'px-paper.mp3', 0.3, 0, .6); a(L(15), 'hum', 0.08, D(15) + D(16));
 // 17–25 the bangs, the locks breaking, the visor, the water, the tilt
 loop(L(17), L(23), S + 'real-storm.wav', 0.34, 30);
