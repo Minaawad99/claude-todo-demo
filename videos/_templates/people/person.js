@@ -30,7 +30,7 @@ function G(tr, inner, op) { return '<g' + (tr ? ' transform="' + tr + '"' : "") 
 function R(x, y, w, h, fill, sw, rx, ex) { return '<rect x="' + f(x) + '" y="' + f(y) + '" width="' + f(w) + '" height="' + f(h) + '"' + (rx ? ' rx="' + rx + '"' : "") + ' fill="' + fill + '" stroke="' + INK + '" stroke-width="' + (sw == null ? 2 : sw) + '"' + (ex || "") + '/>'; }
 // outfits: the body never changes, the clothes follow the topic. o.outfit = a preset name or {base, top, over, tie, epaulettes, hat, feet, colors}
 //   top: "sweater" (ribbed) | "tshirt" (short sleeves) | "shirt" (collar, buttons, cuffs) · over: "labcoat" | "vest" (hi-vis) | "apron"
-//   hat: "hardhat" | "cap" | "pilot" · feet: "socks" | "shoes" | "boots" · tie, epaulettes: true · hair: "long" · fem: true (lashes, lips)
+//   bottom: "shorts" (bare legs below the mid-thigh) · belly: true (a man's round belly) · hat: "hardhat" | "cap" | "pilot" · feet: "socks" | "shoes" | "boots" · tie, epaulettes: true · hair: "long" · fem: true (lashes, lips)
 var OUTFITS = {
   home:   { top: "sweater", feet: "socks" },
   casual: { top: "tshirt", feet: "shoes", colors: { shirt: "#c9a77c", shirtD: "#a5845c", pants: "#4b5a6e", pantsD: "#38445a" } },
@@ -41,6 +41,9 @@ var OUTFITS = {
   chef:   { top: "shirt", over: "apron", hat: "cap", feet: "shoes", colors: { shirt: "#f4f2ec", shirtD: "#d6d2c6", pants: "#3b3f4a", pantsD: "#2a2d36", hat: "#f4f2ec", hatD: "#d6d2c6" } },
   // a woman: the same joints; long hair over the shoulders, lashes, tinted lips, softer shoulders, a waist, the bust and wider hips and seat (front and side) (hair: "long", fem: true work with any outfit)
   woman:  { top: "sweater", feet: "shoes", hair: "long", fem: true, colors: { shirt: "#d79b8e", shirtD: "#b57a6e", pants: "#4b5a6e", pantsD: "#38445a", hair: "#3b2519", hairL: "#7a5238", lip: "#b8545c" } },
+  // summer clothes with bare legs (added for «السيلوليت»): knee-length shorts; belly: true gives a man a round belly (front and side)
+  womanShorts: { top: "tshirt", bottom: "shorts", feet: "shoes", hair: "long", fem: true, colors: { shirt: "#e9d6c3", shirtD: "#c9b29c", pants: "#5a6b80", pantsD: "#435266", shoes: "#f1ede4", hair: "#3b2519", hairL: "#7a5238", lip: "#b8545c" } },
+  manShorts: { top: "tshirt", bottom: "shorts", feet: "shoes", colors: { shirt: "#8fa7b8", shirtD: "#6e889b", pants: "#6b6a52", pantsD: "#535240", shoes: "#f1ede4" } },
   womanCasual: { top: "tshirt", feet: "shoes", hair: "long", fem: true, colors: { shirt: "#e9d6c3", shirtD: "#c9b29c", pants: "#5a6b80", pantsD: "#435266", hair: "#3b2519", hairL: "#7a5238", lip: "#b8545c" } }
 };
 function pOutfit(o, c) {
@@ -263,7 +266,17 @@ function person(o) {
            '<path d="' + pPath([[top[0] + sd * 6 * s, top[1] + 16 * s], [kn[0] + sd * 10 * s, kn[1] - 18 * s]], false) + '" stroke="' + c.pantsD + '" stroke-width="' + f(1.2 * s) + '" fill="none" opacity=".8"/>';
     } else {      // standing: hip, thigh, knee, calf, ankle in one outline
       var pts = [top, L2p(top, kn, .45, sd * 1 * s), kn, L2p(kn, hem, .3, sd * 1.2 * s), hem], ws = [40 * s, 35 * s, 27 * s, 27 * s, 22 * s];
+      if (OF.bottom === "shorts") {   // bare leg: thigh, kneecap, calf, ankle (narrower than a trouser leg), the shorts over the upper thigh
+        var bw = [40 * s, 32 * s, 22 * s, 23 * s, 15 * s].map(function (w) { return w * (OF.belly ? 1.25 : OF.fem ? 1.08 : 1); });
+        g += pLimbDraw(pLimb(pts, bw, false), c.skin, s, pShade(pts, bw, c.skinD, s, .45), 2.2);
+        g += '<path d="' + pPath([[kn[0] - 7 * s, kn[1] - 9 * s], [kn[0], kn[1] - 13 * s], [kn[0] + 7 * s, kn[1] - 9 * s], [kn[0] + 5 * s, kn[1] + 2 * s], [kn[0] - 5 * s, kn[1] + 2 * s]], true) + '" fill="none" stroke="' + c.skinD + '" stroke-width="' + f(1.2 * s) + '"/>' +   // the kneecap
+             '<path d="' + pPath([L2p(kn, hem, .12, sd * 9 * s), L2p(kn, hem, .4, sd * 12 * s), L2p(kn, hem, .62, sd * 8 * s)], false) + '" stroke="' + c.skinD + '" stroke-width="' + f(1.1 * s) + '" fill="none"/>';   // the calf's curve
+        var sp = [top, L2p(top, kn, .35, 0), L2p(top, kn, .68, 0)], sws = [44 * s, 43 * s, 41 * s].map(function (w) { return w * (OF.belly ? 1.25 : 1); });
+        g += pLimbDraw(pLimb(sp, sws, false), c.pants, s, pShade(sp, sws, c.pantsD, s), 2.3);
+        g += '<path d="' + pPath([L2p(top, kn, .6, -sd * 16 * s), L2p(top, kn, .63, 0), L2p(top, kn, .6, sd * 16 * s)], false) + '" stroke="' + c.pantsD + '" stroke-width="' + f(1.2 * s) + '" fill="none"/>';
+      } else
       g += pLimbDraw(pLimb(pts, ws, false), c.pants, s, pShade(pts, ws, c.pantsD, s), 2.3);
+      if (OF.bottom !== "shorts")
       g += '<path d="' + pPath([[kn[0] - 8 * s, kn[1] - 4 * s], [kn[0], kn[1] - 1 * s], [kn[0] + 7 * s, kn[1] - 3 * s]], false) + '" stroke="' + c.pantsD + '" stroke-width="' + f(1.2 * s) + '" fill="none"/>' +
            '<path d="' + pPath([[hem[0] - 9 * s, hem[1] - 10 * s], [hem[0] - 2 * s, hem[1] - 7 * s], [hem[0] + 8 * s, hem[1] - 9 * s]], false) + '" stroke="' + c.pantsD + '" stroke-width="' + f(1.1 * s) + '" fill="none"/>';
     }
@@ -278,6 +291,10 @@ function person(o) {
   var wy = 7 + br * .3;
   if (OF.fem) {   // a woman's hips: wider below a slimmer waist, flowing into the thighs (filled, outlined only on the outer curves)
     var hipF = [T(12, -35), T(-4, -43), T(-22, -47.5), T(-42, -46), T(-60, -42), T(-84, -33.5), T(-70, -14), T(-40, -2), T(-40, 2), T(-70, 14), T(-84, 33.5), T(-60, 42), T(-42, 46), T(-22, 47.5), T(-4, 43), T(12, 35)];
+    if (OF.bottom === "shorts") {   // bare thighs under the hip curve, the shorts cover the hips and the top of the thighs
+      svg += '<path d="' + pPath(hipF, true) + '" fill="' + c.skin + '"/>';
+      svg += '<path d="' + pPath([T(12, -35), T(-4, -43), T(-22, -47.5), T(-42, -46), T(-60, -42), T(-68, -40), T(-70, -4), T(-52, 0), T(-70, 4), T(-68, 40), T(-60, 42), T(-42, 46), T(-22, 47.5), T(-4, 43), T(12, 35)], true) + '" fill="' + c.pants + '" stroke="' + INK + '" stroke-width="' + f(2.2 * s) + '" stroke-linejoin="round"/>';
+    } else
     svg += '<path d="' + pPath(hipF, true) + '" fill="' + c.pants + '"/>';
     [-1, 1].forEach(function (sd) { svg += '<path d="' + pPath([T(12, sd * 35), T(-4, sd * 43), T(-22, sd * 47.5), T(-42, sd * 46), T(-60, sd * 42), T(-84, sd * 33.5)], false) + '" stroke="' + INK + '" stroke-width="' + f(2.3 * s) + '" fill="none" stroke-linecap="round"/>'; });
     svg += pLine([T(-10, 0), T(-40, 0)], INK, 1.8 * s) + pLine([T(-14, -26), T(-30, -34)], c.pantsD, 1.2 * s) + pLine([T(-14, 26), T(-30, 34)], c.pantsD, 1.2 * s);
@@ -285,7 +302,9 @@ function person(o) {
   svg += '<path d="' + pPath([T(-8, -40), T(10, -38), T(10, 38), T(-8, 40), T(-16, 0)], true) + '" fill="' + c.pants + '" stroke="' + INK + '" stroke-width="' + f(2.2 * s) + '"/>';
   var tor = [T(wy, -37), T(30, -33 - br * .3), T(70, -38 - br * .4), T(96, -42), T(hSh + 2, -46 + 2 * sl), T(hSh + 8, -30), T(hNeck + 2, -13), T(hNeck + 2, 13), T(hSh + 8, 30), T(hSh + 2, 46 - 2 * sl), T(96, 42), T(70, 38 + br * .4), T(30, 33 + br * .3), T(wy, 37)];
   if (OF.fem) tor = [T(wy, -36), T(28, -31 - br * .3), T(60, -34 - br * .4), T(92, -41), T(hSh, -45 + 2 * sl), T(hSh + 6, -33), T(hNeck + 2, -12), T(hNeck + 2, 12), T(hSh + 6, 33), T(hSh, 45 - 2 * sl), T(92, 41), T(60, 34 + br * .4), T(28, 31 + br * .3), T(wy, 36)];   // the same joints; softer shoulders, a slight waist
+  if (OF.belly && !OF.fem) tor = [T(wy, -42), T(22, -50 - br * .3), T(46, -53 - br * .5), T(72, -48 - br * .4), T(96, -44), T(hSh + 2, -47 + 2 * sl), T(hSh + 8, -30), T(hNeck + 2, -13), T(hNeck + 2, 13), T(hSh + 8, 30), T(hSh + 2, 47 - 2 * sl), T(96, 44), T(72, 48 + br * .4), T(46, 53 + br * .5), T(22, 50 + br * .3), T(wy, 42)];   // a round belly: the same shoulders, the middle pushed out
   svg += '<path d="' + pPath(tor, true) + '" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="' + f(2.4 * s) + '"/>';
+  if (OF.belly && !OF.fem) svg += '<path d="' + pPath([T(18, -36), T(10, -18), T(8, 0), T(10, 18), T(18, 36)], false) + '" stroke="' + c.shirtD + '" stroke-width="' + f(2 * s) + '" fill="none"/>' + pLine([T(52, -40), T(40, -30)], c.shirtD, 1.3 * s) + pLine([T(52, 40), T(40, 30)], c.shirtD, 1.3 * s);   // the belly's lower curve and the stretched folds
   svg += '<path d="' + pPath([T(hSh, 22), T(90, 36), T(50, 33), T(wy + 6, 34), T(wy + 6, 22), T(50, 24), T(86, 22)], true) + '" fill="' + c.shirtD + '" opacity=".55"/>';   // shaded far side
   if (OF.fem) {   // the bust under the sweater: a soft shadow and the lower curve of each side, nothing more
     [-1, 1].forEach(function (sd) {
@@ -295,7 +314,7 @@ function person(o) {
     svg += pLine([T(50, -20), T(42, -10)], c.shirtD, 1.3 * s) + pLine([T(40, 12), T(32, 20)], c.shirtD, 1.3 * s);
   } else
   svg += pLine([T(60, -20), T(52, -6), T(56, 6)], c.shirtD, 1.4 * s) + pLine([T(34, 8), T(26, 18)], c.shirtD, 1.3 * s) + pLine([T(40, -26), T(30, -16)], c.shirtD, 1.3 * s);
-  var hem = [T(wy, -37), T(wy + 9, -36), T(wy + 9, 36), T(wy, 37)];
+  var hw0 = OF.belly && !OF.fem ? 43 : 37, hem = [T(wy, -hw0), T(wy + 9, -hw0 + 1), T(wy + 9, hw0 - 1), T(wy, hw0)];
   svg += '<path d="M' + hem.map(function (p) { return f(p[0]) + " " + f(p[1]); }).join(" L") + ' Z" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="' + f(2 * s) + '"/>';
   if (OF.top === "sweater") for (var r = -32; r <= 32; r += 4) svg += pLine([T(wy + 1, r), T(wy + 8, r)], c.shirtD, .9 * s);
   else svg += pLine([T(wy + 2, -34), T(wy + 2, 34)], c.shirtD, 1.1 * s);
@@ -419,8 +438,16 @@ function personSide(o) {
     var fw = [Math.cos((b - (L.ankle || 0)) * Math.PI / 180), -Math.sin((b - (L.ankle || 0)) * Math.PI / 180)], dn = [-fw[1], fw[0]];
     var hem = [an[0] - V(b)[0] * 6, an[1] - V(b)[1] * 6], top = [hp[0] + 4, hp[1] - 14];
     var pts = [top, L2p(top, kn, .45, 0), kn, L2p(kn, hem, .35, 0), hem], ws = [46, 39, 30, 31, 23];
+    if (OF.bottom === "shorts") {   // bare leg in profile, the shorts over the upper thigh
+      var bws = [46, 36, 25, 28, 16].map(function (w) { return w * (OF.belly ? 1.22 : OF.fem ? 1.1 : 1); });
+      var g = pLimbDraw(pLimb(pts, bws, false), i ? c.skinD : c.skin, 1, pShade(pts, bws, c.skinD, 1, i ? .3 : .45), 2.2);
+      g += '<path d="' + pPath([L2p(kn, top, .1, 9), L2p(kn, hem, .08, 11)], false) + '" stroke="' + c.skinD + '" stroke-width="1.2" fill="none"/>';   // the kneecap's front
+      var sp2 = [top, L2p(top, kn, .35, 0), L2p(top, kn, .68, 0)], sw3 = [50, 48, 46].map(function (w) { return w * (OF.belly ? 1.22 : OF.fem ? 1.1 : 1); });
+      g += pLimbDraw(pLimb(sp2, sw3, false), i ? c.pantsD : c.pants, 1, pShade(sp2, sw3, c.pantsD, 1, i ? .3 : .55), 2.3);
+    } else {
     var g = pLimbDraw(pLimb(pts, ws, false), i ? c.pantsD : c.pants, 1, pShade(pts, ws, c.pantsD, 1, i ? .3 : .55), 2.3);
     g += '<path d="' + pPath([L2p(kn, top, .08, -10), L2p(kn, hem, .1, -8)], false) + '" stroke="' + c.pantsD + '" stroke-width="1.3" fill="none"/>';   // crease behind the knee
+    }
     // the foot: heel behind the ankle, sole along fw, toes 47 ahead (foot 61 = 0.152H)
     var P = function (u, v) { return [an[0] + fw[0] * u + dn[0] * v, an[1] + fw[1] * u + dn[1] * v]; };
     var foot = [P(-14, -4), P(-15, 8), P(-10, 14), P(30, 14), P(46, 12), P(48, 6), P(40, 0), P(22, -6), P(6, -10), P(-8, -10)];
@@ -432,6 +459,7 @@ function personSide(o) {
   });
   // ── trunk in profile: chest, back, the sweater's hem and collar ──
   var fr = [[-4, 27], [10, 28], [30, 25], [56, 27 + br], [80, 31 + br], [98, 30], [110, 23], [120, 13]], bk = [[121, -13], [110, -25], [88, -28], [62, -23], [38, -25], [16, -30], [-2, -29]];
+  if (OF.belly && !OF.fem) fr = [[-4, 30], [10, 36], [26, 46], [46, 52 + br], [68, 48 + br], [86, 38], [100, 30], [110, 23], [120, 13]];   // a round belly in profile
   if (OF.fem) { fr = [[-4, 27], [10, 27], [30, 23], [52, 24 + br], [66, 28 + br], [74, 36 + br], [86, 38 + br], [98, 33], [110, 23], [120, 13]]; bk = [[121, -13], [110, -24], [88, -26], [62, -20], [40, -21], [18, -28], [-2, -31]]; }
   var torso = fr.concat(bk).map(function (q) { return T(q[0], q[1]); });
   var seat = OF.fem ? '<path d="' + pPath([T(18, -27), T(2, -33), T(-16, -38), T(-36, -36), T(-54, -27), T(-66, -14), T(-60, 6), T(-10, 10), T(14, 2)], true) + '" fill="' + c.pants + '"/>' +   // the seat: filled, outlined only along the back curve

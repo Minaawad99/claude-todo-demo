@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Shorts and belly</title>
+<style>body{margin:0;background:#eee5d0}svg{display:block}</style></head><body>
+<svg id="s" width="1000" height="560" viewBox="0 0 1000 560"></svg>
+<script src="../_templates/people/person.js"></script>
+<script>
+// «السيلوليت»: the new bottom "shorts" and belly options, front and side (added to the shared kit)
+var h = "";
+h += PERSON.front({ x: 140, y: 290, s: 1, outfit: "womanShorts", face: { mouth: "smile" } }).svg;
+h += PERSON.front({ x: 400, y: 290, s: 1, outfit: { base: "manShorts", belly: true }, face: { mouth: "smile" } }).svg;
+h += '<g transform="translate(640 290)">' + PERSON.side({ outfit: "womanShorts" }).svg + '</g>';
+h += '<g transform="translate(860 290)">' + PERSON.side({ outfit: { base: "manShorts", belly: true } }).svg + '</g>';
+document.getElementById("s").innerHTML = h;
+</script></body></html>
