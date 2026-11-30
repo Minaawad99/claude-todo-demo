@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@700;800&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#d9d0bb}svg{display:block}</style></head><body>
+<svg id="s" width="1980" height="1720" viewBox="0 0 1980 1720"></svg>
+<script src="../../_templates/people/person.js"></script>
+<script src="draw.js"></script>
+<script>
+var out = "";
+function panel(i, cap, inner) {
+  var x = 20 + (i % 3) * 660, y = 20 + Math.floor(i / 3) * 860, id = "c" + i;
+  var grid = ""; for (var gx = 0; gx <= 640; gx += 32) grid += '<path d="M' + gx + ' 0 V786" stroke="#d9ccb0" stroke-width="1"/>'; for (var gy = 0; gy <= 786; gy += 32) grid += '<path d="M0 ' + gy + ' H640" stroke="#d9ccb0" stroke-width="1"/>';
+  out += '<g transform="translate(' + x + ' ' + y + ')"><clipPath id="' + id + '"><rect width="640" height="786"/></clipPath><rect width="640" height="830" fill="#eee5d0" stroke="#2a2016" stroke-width="2"/>' +
+    '<g clip-path="url(#' + id + ')">' + grid + inner + '</g>' +
+    '<text x="320" y="818" text-anchor="middle" style="font:800 24px \'Noto Sans Arabic\';fill:#2a2016">' + cap + '</text></g>';
+}
+var T = 1.3;
+panel(0, "عادي: القدم لفوق، الوتر مشدود", CR.calf(470, 420, 1.2, { foot: 0, cut: true, t: T, brake: .6 }).svg);
+panel(1, "نايم: القدم مفرودة، الوتر مرخي", CR.calf(400, 420, 1.2, { foot: 55, cut: true, t: T }).svg);
+panel(2, "الشدة: العضلة متكورة، الصوابع متلوية", CR.calf(400, 420, 1.2, { foot: 55, cut: true, cramp: 1, gas: 1, t: T }).svg);
+var b = CR.bed(40, 520, 1, { t: T, pain: 0 });
+panel(3, "السرير", CR.windowNight(400, 120, 160, 180) + b.svg);
+var b2 = CR.bed(40, 520, 1, { t: T, pain: 1 });
+panel(4, "صحي من الشدة", CR.windowNight(400, 120, 160, 180) + b2.svg);
+var c = CR.calf(600, 640, .62, { foot: 30, cut: true, t: T, gas: .8 });
+var nv = CR.bez([140, 470], [170, 640], c.P.nerveIn, 10);
+panel(5, "الحبل الشوكي والعصب", CR.spine(110, 40, 470, 1, {}) + CR.line(nv, "#2a2016", 8) + CR.line(nv, "#e2cf86", 5) + c.svg + CR.cordSection(300, 200, 90, .8, 0, T) + CR.meters(360, 20, .9, .1, 1));
+document.getElementById("s").innerHTML = out;
+</script></body></html>
