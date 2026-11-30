@@ -8,28 +8,28 @@
      Everything that matters stays inside y 120–840 (Instagram's 3:4 grid crop) and away from the right-hand buttons. */
   body { margin: 0; background: #000; }
   .cover { position: relative; width: 540px; height: 960px; overflow: hidden; background: #000; font-family: "Noto Sans Arabic", sans-serif; }
-  .photo { position: absolute; inset: 0; width: 540px; height: 960px; object-fit: cover; object-position: 50% 62%; }
+  .photo { position: absolute; left: 0; top: -40px; width: 540px; height: 967px; object-fit: cover; }
   .fade { position: absolute; left: 0; right: 0; }
   .t { position: absolute; left: 14px; right: 14px; margin: 0; text-align: center; color: #fff; line-height: 1.15;
        text-shadow: 0 0 2px #000, 0 2px 0 #000, 0 3px 12px rgba(0,0,0,.85); }
-  .pill { position: absolute; top: 146px; left: 50%; transform: translateX(-50%); padding: 4px 22px 7px; border-radius: 22px;
+  .pill { position: absolute; top: 120px; left: 50%; transform: translateX(-50%); padding: 4px 22px 7px; border-radius: 22px;
           background: rgba(30,30,32,.92); border: 1.5px solid #6a6a6a; color: #fff; font: 800 16px "Noto Sans Arabic"; white-space: nowrap; }
-  .box { position: absolute; left: 38px; right: 38px; top: 748px; height: 54px; border-radius: 15px; background: #fff;
-         display: flex; align-items: center; justify-content: center; font: 800 29px "Noto Sans Arabic"; color: #111; }
-  #inset { position: absolute; left: 32px; top: 292px; width: 176px; height: 176px; }
-  .tag { position: absolute; left: 70px; top: 462px; width: 100px; height: 30px; border-radius: 7px; background: #c4532c; color: #fff;
-         font: 800 20px/30px "Noto Sans Arabic"; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.5); }
+  .box { position: absolute; left: 70px; right: 70px; top: 800px; height: 42px; border-radius: 15px; background: #fff;
+         display: flex; align-items: center; justify-content: center; font: 800 23px "Noto Sans Arabic"; color: #111; }
+  #inset { position: absolute; left: 16px; top: 262px; width: 140px; height: 140px; }
+  .tag { position: absolute; left: 46px; top: 394px; width: 80px; height: 26px; border-radius: 7px; background: #c4532c; color: #fff;
+         font: 800 17px/26px "Noto Sans Arabic"; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.5); }
 </style></head><body>
 <div class="cover">
   <img class="photo" src="leg-cramp-gemini-photo.jpg">
-  <div class="fade" style="top:0;height:330px;background:linear-gradient(#000 0%,rgba(0,0,0,.92) 38%,rgba(0,0,0,.55) 75%,rgba(0,0,0,0))"></div>
-  <div class="fade" style="top:600px;height:360px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.55) 28%,rgba(0,0,0,.9) 70%,#000)"></div>
+  <div class="fade" style="top:0;height:250px;background:linear-gradient(#000 0%,rgba(0,0,0,.9) 50%,rgba(0,0,0,0))"></div>
+  <div class="fade" style="top:730px;height:230px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.85) 40%,#000)"></div>
   <div class="pill">إيه الحكاية؟</div>
-  <p class="t" style="top:186px;font:900 44px/1.15 'Noto Sans Arabic'">شدّة بتصحّيك بالليل؟</p>
-  <p class="t" style="top:244px;font:900 32px/1.2 'Noto Sans Arabic';color:#f2c230">استنى… مش من رجلك!</p>
+  <p class="t" style="top:166px;font:900 38px/1.15 'Noto Sans Arabic'">شدّة بتصحّيك بالليل؟</p>
+  <p class="t" style="top:214px;font:900 26px/1.2 'Noto Sans Arabic';color:#f2c230">استنى… مش من رجلك!</p>
   <svg id="inset" viewBox="0 0 176 176"></svg>
   <div class="tag">شدّة</div>
-  <p class="t" style="top:672px;font:900 46px/1.2 'Noto Sans Arabic'"><span style="color:#f2c230">حركة واحدة</span> تفك الشدة</p>
+  <p class="t" style="top:752px;font:900 34px/1.2 'Noto Sans Arabic'"><span style="color:#f2c230">حركة واحدة</span> تفك الشدة</p>
   <div class="box">والموزة مش هي الحل!</div>
 </div>
 <script src="../../videos/leg-cramp/sketch/draw.js"></script>
