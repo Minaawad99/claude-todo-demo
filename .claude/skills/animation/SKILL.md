@@ -47,6 +47,14 @@ question whether to run it in quick mode or with the full checks. Quick mode is 
   word for word. Give the script in one copy-ready code block.
 - Commit the script, then give the user the voice settings below (the Style text in its own code block).
 
+**The link-in-bio cliffhanger (every video, every skill; the user's rule, see `CLAUDE.md` and `videos/cellulite/`):** put
+one line in the middle of the script, right after the biggest open question and before its answer: «بس استنوا ثانية… لو
+عايزين تعملوا فيديوهات زي دي، دوسوا على اللينك اللي في البايو.» On screen the picture blurs (CSS `filter: blur()` eased in
+over about 0.4 s), a phone slides up with a profile page and its «link in bio», a hand from the shared person kit (five
+fingers, index straight) taps it with a ripple and a tap sound, then everything clears and the next line opens «نرجع للسر:»
+(«نرجع لحكايتنا:» in a story) into the answer. No link line at the end. When the user sends someone else's video and says
+«اعمل زيه», the script is always written in this skill's own spine, never translated.
+
 ## 2. Voice (generated here with the Gemini TTS API: the user's choice)
 
 **Generate it yourself; don't ask the user to record it.** The Gemini API key is added by the environment's network secret

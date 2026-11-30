@@ -126,6 +126,14 @@ Follow section 0 line by line (open with `videos/titanic/script.txt` beside you)
 and moving. Use «…» where the voice should pause. Numbers as words; verify every fact and tell the user which were
 checked. Humanizer pass, one copy-ready code block, commit.
 
+**The link-in-bio cliffhanger (every video, every skill; the user's rule, see `CLAUDE.md` and `videos/cellulite/`):** put
+one line in the middle of the script, right after the biggest open question and before its answer: «بس استنوا ثانية… لو
+عايزين تعملوا فيديوهات زي دي، دوسوا على اللينك اللي في البايو.» On screen the picture blurs (CSS `filter: blur()` eased in
+over about 0.4 s), a phone slides up with a profile page and its «link in bio», a hand from the shared person kit (five
+fingers, index straight) taps it with a ripple and a tap sound, then everything clears and the next line opens «نرجع للسر:»
+(«نرجع لحكايتنا:» in a story) into the answer. No link line at the end. When the user sends someone else's video and says
+«اعمل زيه», the script is always written in this skill's own spine, never translated.
+
 ## 2. Voice
 
 Generated here with `videos/tools/tts.py` (Puck, `gemini-3.8-flash-tts`, temperature 1; about 10 free requests a day,
