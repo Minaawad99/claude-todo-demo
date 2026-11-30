@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>باقة الحزمتين</title>
+<style>
+/* Sales page for the two-kit bundle. Night sky (the «ابنيها بنفسك» finale) with the two kits side by side.
+   Built by make_landing.py (images inlined). Gumroad drops <html dir>, so the direction is set on body and a wrapper. */
+:root{--gold:#ffd23a;--ink:#1d1d1f;--card:#fbf6ea;--muted:#6b5d4f;--red:#c7321f}
+*{box-sizing:border-box;margin:0;padding:0}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+body{direction:rtl;text-align:right;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,"Geeza Pro",system-ui,sans-serif;line-height:1.8;font-size:17px;color:#fff;background:linear-gradient(#0f1d3a,#25406a 50%,#3a4a6e);min-height:100vh}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px;position:relative}
+.cap{font-weight:900;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;word-spacing:.12em;text-shadow:0 4px 10px rgba(0,0,0,.35)}
+.cap em{font-style:normal;color:var(--gold)}
+.badge{display:inline-block;background:linear-gradient(#d8402c,#9e2414);border:2px solid #5a140a;color:#fff;font-weight:900;font-size:14px;border-radius:9px;padding:2px 12px 4px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(#e2502f,#b8341a);color:#fff;font-weight:900;font-size:19px;padding:13px 28px;border-radius:14px;text-decoration:none;border:2px solid #6a1c0c;cursor:pointer;box-shadow:0 10px 22px -8px rgba(0,0,0,.6);transition:transform .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.stars span{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.7}
+header{position:relative;overflow:hidden;padding:30px 0 40px;text-align:center}
+header h1{font-size:clamp(34px,6vw,60px);line-height:1.3;margin:16px 0 8px}
+header .sub{color:#d9e2f2;font-weight:600;font-size:clamp(16px,2.2vw,19px)}
+.pricebox{display:inline-flex;align-items:baseline;gap:14px;margin:22px 0 6px}
+.pricebox .price{font-weight:900;font-size:46px;color:var(--gold);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}
+.pricebox s{color:#b8c2d6;font-size:24px;font-weight:700}
+.save{display:inline-block;background:#2f8a4a;color:#fff;font-weight:900;font-size:14px;border-radius:999px;padding:2px 12px;margin-bottom:16px}
+.note{color:#b8c2d6;font-size:14px;margin-top:10px}
+.kits{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:10px 0 40px}
+.kit{background:var(--card);color:var(--ink);border:2.5px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 12px 0 -2px rgba(0,0,0,.35);display:flex;flex-direction:column}
+.kit img{display:block;width:100%;height:240px;object-fit:cover;border-bottom:2.5px solid var(--ink)}
+.kit .in{padding:16px 18px;flex:1;display:flex;flex-direction:column}
+.kit .k{display:inline-block;align-self:flex-start;background:#2b2e33;color:var(--gold);font-weight:900;font-size:12px;border-radius:999px;padding:1px 10px}
+.kit h2{font-size:22px;font-weight:900;margin:8px 0 4px}
+.kit p{color:var(--muted);font-size:15px}
+.kit ul{list-style:none;margin:10px 0 12px;color:var(--ink);font-size:15px;font-weight:600}
+.kit li:before{content:"✓ ";color:#2f8a4a;font-weight:900}
+.kit .alone{margin-top:auto;color:var(--muted);font-size:14px}
+.kit .alone a{color:#b8341a;font-weight:800}
+.plus{width:58px;height:58px;border-radius:50%;background:var(--gold);color:var(--ink);font:900 44px/52px sans-serif;text-align:center;border:3px solid var(--ink);margin:-29px auto -29px;position:relative;z-index:2;display:none}
+.why{background:rgba(0,0,0,.22);border:2px dashed rgba(255,255,255,.3);border-radius:16px;padding:16px 20px;margin-bottom:30px;color:#e6ecf7}
+.why b{color:var(--gold)}
+.final{text-align:center;padding:10px 0 110px}
+footer{color:#8f97ad;font-size:13px;text-align:center;padding:0 0 90px}
+.bar{position:fixed;inset:auto 0 0 0;background:#2b2e33;border-top:3px solid var(--ink);padding:10px 16px;display:none;align-items:center;justify-content:space-between;gap:12px;z-index:20}
+.bar .price{color:var(--gold);font-weight:900;font-size:22px}
+.bar .btn{font-size:16px;padding:10px 18px}
+@media (max-width:760px){ .kits{grid-template-columns:1fr} .plus{display:block} .bar{display:flex} .cap{-webkit-text-stroke:5px var(--ink)} }
+</style>
+</head>
+<body dir="rtl">
+<div dir="rtl">
+<a href="#main" style="position:absolute;right:-999px">تخطّى للمحتوى</a>
+<header>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="badge">باقة</span>
+    <h1 class="cap">الحزمتين <em>مع بعض</em></h1>
+    <p class="sub">كل ستايلات الفيديو اللي بنعملها، في باقة واحدة لـClaude Code: الأنيميشن والاسكتش، و«ابنيها بنفسك».</p>
+    <div class="pricebox"><span class="price" data-gumroad-field="price">$69.99</span><s>$85.98</s></div><br>
+    <span class="save">بتوفّر 15.99 دولار</span><br>
+    <a class="btn" href="#buy" data-gumroad-action="buy">احصل على الباقة <span aria-hidden="true">←</span></a>
+    <p class="note">تحميل فوري للحزمتين بعد الدفع · الدفع آمن عن طريق Gumroad</p>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="kits">
+    <article class="kit">
+      <img src="IMG_OLD" width="1005" height="565" alt="غلاف حزمة الأنيميشن والاسكتش">
+      <div class="in">
+        <span class="k">ANIMATION + SKETCH</span>
+        <h2>حزمة الأنيميشن والاسكتش</h2>
+        <p>فيديو شرح عمودي بالأنيميشن الكارتون أو بالرسم الهندسي، من سكريبت لحد فيديو جاهز.</p>
+        <ul><li>مهارة Claude جاهزة</li><li>دليل عربي PDF</li><li>فيديو شرح عملي</li></ul>
+        <p class="alone">لوحدها بـ 29.99 دولار · <a href="https://meana8.gumroad.com/l/ai-video-kit">صفحتها</a></p>
+      </div>
+    </article>
+    <div class="plus" aria-hidden="true">+</div>
+    <article class="kit">
+      <img src="IMG_NEW" width="420" height="747" alt="غلاف حزمة ابنيها بنفسك" style="object-position:center 35%">
+      <div class="in">
+        <span class="k">BUILD IT YOURSELF</span>
+        <h2>ابنيها بنفسك</h2>
+        <p>رسمة 2.5D بتتبني حتة حتة، وراجل بيتفاجئ مع كل «بس المشكلة…» ويرتاح مع كل «عشان كده…».</p>
+        <ul><li>الطريقة كاملة + كيت المشهد والشخصيات</li><li>دليل عربي PDF</li><li>فيديو شرح</li></ul>
+        <p class="alone">لوحدها بـ 55.99 دولار · <a href="https://meana8.gumroad.com/l/ibniha-binafsak">صفحتها</a></p>
+      </div>
+    </article>
+  </div>
+  <p class="why"><b>ليه الباقة؟</b> كل حزمة بتعمل نوع فيديو مختلف. لما تنوّع بين الشرح والبنا، المتابعين مش بيزهقوا، وإنت عندك طريقة لكل موضوع. والاتنين شغالين على Claude Code بنفس التركيب، فبتركّب مرة واحدة.</p>
+  <div class="final" id="buy">
+    <h2 class="cap" style="font-size:clamp(26px,4vw,38px)">خد الاتنين <em>بـ 69.99 دولار</em></h2>
+    <p class="note" data-gumroad-field="rating">كن أول واحد يقيّم الباقة</p>
+    <p style="margin-top:14px"><a class="btn" href="#buy" data-gumroad-action="buy">احصل على الباقة <span aria-hidden="true">←</span></a></p>
+  </div>
+</main>
+<footer><span data-gumroad-field="name">باقة الحزمتين</span></footer>
+<div class="bar" role="region" aria-label="شراء سريع"><span class="price" data-gumroad-field="price">$69.99</span><a class="btn" href="#buy" data-gumroad-action="buy">احصل على الباقة</a></div>
+</div>
+<script>
+(function(){ var s = document.getElementById('stars'), h = ''; for (var i = 0; i < 46; i++) h += '<span style="right:' + ((i * 37) % 100) + '%;top:' + ((i * 53) % 95) + '%"></span>'; s.innerHTML = h; })();
+</script>
+</body>
+</html>
