@@ -56,6 +56,10 @@ Captions in short chunks: `"chunk": 3.5` in `CFG`, and `SPLIT` for any chunk ove
 5. **«ونتيجة لإيه»:** what else drives it, and what changes it.
 6. **The myth:** «وناس كتير فاكرة إن… لأ.»
 7. **The recap:** «يعني من الآخر…» in 3–4 short clauses.
+**Mid-video bio line (always, the user's rule, same as story-2d):** about 50–65% in, right after a «طب…؟» question
+   or another line that leaves the viewer waiting, put word for word «ولو عايز تعرف تعمل فيديوهات زي كده إزاي… دوس على
+   اللينك اللي في البايو.», then «نرجع لـ<subject>…» and the answer. On screen: the drawing keeps moving, a yellow pill
+   «اللينك في البايو ↑» near the top with one soft `pop` (as in `videos/salam98/film/shots.js` shot 27).
 8. **The odd fact:** «والأغرب…»
 9. **Sign-off:** «ودي كانت حكاية …»
 10. **Last line:** «قولولنا، عايزين تعرفوا حكاية إيه المرة الجاية؟»
