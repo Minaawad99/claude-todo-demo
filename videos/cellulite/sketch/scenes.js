@@ -171,11 +171,11 @@ function tag(text, x, y, k, sz, col) { k = pop(k == null ? 1 : k); if (k <= 0) r
 var W = [320, 393, 1], CX0 = 50, CY0 = 250, CW = 540;
 function blink(t) { return Math.sin(t * 2.3) > .97 ? .05 : 1; }
 function woman(x, y, s, t, face, extra) {
-  return PERSON.front(Object.assign({ x: x, y: y, s: s, outfit: "womanShorts", breath: .5 + .5 * Math.sin(t * 1.6), head: { tilt: 2 * Math.sin(t * 1.1) },
+  return PERSON.front(Object.assign({ x: x, y: y, s: s, outfit: "womanShorts", lean: 1.4 * Math.sin(t * 1.2), breath: .5 + .5 * Math.sin(t * 1.6), head: { tilt: 2 * Math.sin(t * 1.1) },
     face: Object.assign({ eyes: blink(t) }, face || {}) }, extra || {})).svg;
 }
 function man(x, y, s, t, face, extra, belly) {
-  return PERSON.front(Object.assign({ x: x, y: y, s: s, outfit: { base: "manShorts", belly: belly !== false }, breath: .5 + .5 * Math.sin(t * 1.5 + 1), head: { tilt: -2 * Math.sin(t * 1.0) },
+  return PERSON.front(Object.assign({ x: x, y: y, s: s, outfit: { base: "manShorts", belly: belly !== false }, lean: 1.4 * Math.sin(t * 1.1 + 2), breath: .5 + .5 * Math.sin(t * 1.5 + 1), head: { tilt: -2 * Math.sin(t * 1.0) },
     face: Object.assign({ eyes: blink(t + .7) }, face || {}) }, extra || {})).svg;
 }
 function cutF(o) { return CL.cut(CX0, CY0, CW, Object.assign({ sex: "f" }, o || {})).svg; }
