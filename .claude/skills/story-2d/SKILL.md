@@ -113,7 +113,7 @@ words already on screen: the first Salam 98 caption did both and got 6 comments 
   - back in: «نرجع للسفينة…» / «نرجع لـ<place/person>…», and the next line pays off the cliffhanger.
   On screen during the bio line: the scene keeps moving behind it (the frozen cliffhanger frame with the camera still
   creeping), and a yellow pill «اللينك في البايو ↑» near the top; one soft `pop` on the pill. In the voice style text
-  add: "say the bio line warmly and quickly, like a friendly aside, then drop back into the story's tension".
+  add: "say the bio line warmly and clearly at a normal pace, every word heard, like a friendly aside, then drop back into the story's tension" (the user's rule after Estonia: a rushed take swallowed it and they thought it was missing).
 - Sentences short; one moment per line; real numbers and times; no hype words, no MSA.
 - Last line exactly «قولولنا، عايزين تعرفوا حكاية إيه المرة الجاية؟».
 
@@ -135,6 +135,13 @@ offer a short sample first (`--lines`). Start from `videos/titanic/style.txt` (i
 ```
 Speak in casual Egyptian Arabic (Cairo dialect), like a calm, heartfelt storyteller telling a true, tragic story to a friend late at night: <the story>. Low, warm, intimate voice, close to the microphone, never excited or salesy, never like a YouTuber. Slow, unhurried pace with real pauses: a long pause at every "…", and a short breath between sentences. Let the tension build quietly before <the turning point>, almost a whisper on "<key word>", then heavy, sad and respectful on the numbers of the dead. Gentle and tender on <the people we follow>. Make "إيه الحكاية؟" soft and inviting, not playful. End with quiet hope on the last lines. Never use Modern Standard Arabic pronunciation; pronounce ق as a glottal stop like Cairenes.
 ```
+
+**Generate it in checked chunks, never one long take** (the user's rule after the Estonia take rushed, swallowed words and
+changed accent halfway): `python3 videos/tools/tts_chunks.py voice-script.txt style.txt voice-raw.wav --asr <whisper dir> --ref
+videos/hudson/voice-narr.wav --spk <3dspeaker eres2net onnx> --chunk 6 --tries 2`. Each 6-line chunk is transcribed and compared
+with the script (text), its speed is checked (under 13.5 chars/s) and its voice is compared with the Hudson take the channel liked
+(speaker embedding ≥ 0.68, the accent check); a failing chunk is regenerated. Put "with the same Cairene accent from the first word
+to the last" in the style text. Send the user the voice to hear before any drawing or render.
 
 Audio pipeline as in the animation skill (section 4) with longer pauses kept: `tighten.py --max 0.6`,
 `map_timing.py ... --max 0.6`; read the heard text of every line (an extra sentence means an invented take).
