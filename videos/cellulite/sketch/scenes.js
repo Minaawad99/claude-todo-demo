@@ -239,12 +239,12 @@ shot(8, still(W[0], W[1], W[2]), function (u, d, t) { return paper() + versus(u,
 shot([8, 2], still(W[0], W[1], W[2]), function (u, d, t) { return paper() + versus(u, t) + chip("السر", 320, 700, ORANGE, at(u, .1, .3)); });
 // 9 · «wait a second…» the drawing blurs, the phone slides up and a hand taps the link in the bio, then it all clears
 shot(9, still(W[0], W[1], W[2]), function (u, d, t) {
-  var b = at(u, 0, .45), ph = at(u, .25, .6), dd = Math.max(3, d), hk = at(u, .9, .6), tapT = 1.8, tp = u > tapT ? clamp((u - tapT) / .6) : 0, out = at(u, dd - .35, .35);
+  var b = at(u, 0, .45), ph = at(u, .25, .6), dd = Math.max(3, d), tapT = CT(9, 3) - LN[9].start + .35, hk = at(u, tapT - .75, .6), tp = u > tapT ? clamp((u - tapT) / .6) : 0, out = at(u, dd - .35, .35);
   var blur = '<filter id="ctaBlur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="' + f(9 * b * (1 - out)) + '"/></filter>';
   var s = paper() + blur + '<g filter="url(#ctaBlur)">' + versus(u, t) + chip("السر", 320, 700, ORANGE, 1) + '</g>' + '<rect x="-50" y="-50" width="740" height="890" fill="#2a2016" opacity="' + f(.35 * b * (1 - out)) + '"/>';
   var py = lerp(1100, 400, ph) + 900 * out, press = tp > 0 && tp < .5 ? 6 * Math.sin(Math.PI * tp * 2) : 0;
   s += CL.phone(320, py, 1.32, { tap: tp });
-  if (hk > 0) s += CL.tapHand(320 + 8, lerp(950, py - 18, hk) + press + 900 * out, 2.2);
+  if (hk > 0) s += CL.tapHand(320 + 70, lerp(950, py - 18, hk) + press + 900 * out, 2.2);
   return s;
 });
 // 10 · back to the secret: in a woman the cords stand upright, like posts side by side

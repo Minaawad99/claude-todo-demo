@@ -43,7 +43,49 @@ a(L(SUMMARY) + 0.1, 'chime', 0.35); for (let k = 0; k < 5; k++) a(L(SUMMARY) + 0
 paper(L(ASK) + 0.1); a(L(ASK) + 0.3, 'pop', 0.4);                                                       // ask box
 
 // ── this episode: one or two sounds per line, matched to what moves (see videos/tides/cues.js) ──
-// e.g. lab(5, 0.4); ding(L(6) + 1.6); scribble(L(9) + 1.2); sea(L(0), L(PROMISE) - L(0) + 0.6, 0.45);
+const CH = JSON.parse(fs.readFileSync(__dirname + '/sketch/scenes.js', 'utf8').split('\n')[0].replace(/^window\.CHUNKS = /, '').replace(/;$/, ''));
+const C = (i, j) => T[i].start + (T[i].end - T[i].start) * CH[i][j];
+const fly = t => a(t, 'whoosh', 0.1, 1.6);                   // the camera flies in or out
+const pop = (t, g) => a(t, 'pop', g || 0.3);
+const squish = (t, g) => a(t, 'slosh', g || 0.08, 0.9);       // the fat pushing up, soft
+// 0–2 · hook card: the scale beeps, her thigh inset, the man, «weight» crossed out
+a(L(0) + 0.5, 'beep', 0.12); pop(L(0) + 1.0, 0.3); pop(L(1) + 0.1, 0.3); pop(L(1) + 0.7, 0.25); paper(L(2) + 0.05); scribble(L(2) + 0.85);
+// 4 · ten women pop in, nine get circled, 9/10 lands; then the man, «rarely»
+for (let k = 0; k < 10; k++) pop(L(4) + k * 0.08, 0.16); for (let k = 0; k < 9; k++) a(L(4) + 1.0 + k * 0.07, 'tick', 0.12); ding(L(4) + 1.7); pop(C(4, 3) + 0.4, 0.3);
+// 5 · she looks at her thigh, the inset, fly in
+pop(L(5) + 0.35, 0.3); fly(C(5, 1));
+// 6 · skin and fat named, the cords grow, one room lights
+lab(6, 0.3); lab(6, C(6, 1) - L(6) + 0.2); a(C(6, 3) + 0.1, 'creak', 0.06, 1.2); ding(C(6, 4) + 0.15);
+// 7 · fly to a cord, its top anchor, down to the muscle
+fly(L(7)); lab(7, C(7, 1) - L(7) + 0.2); pop(C(7, 2) + 0.15, 0.25); fly(C(7, 3)); lab(7, C(7, 3) - L(7) + 1.1);
+// 8 · the woman and the man, «the secret»
+pop(L(8) + 0.1, 0.25); pop(C(8, 2) + 0.1, 0.3);
+// 9 · «wait a second»: blur, the phone slides up, the hand taps the link
+a(L(9) + 0.05, 'whoosh', 0.14, 0.8); paper(L(9) + 0.3); a(C(9, 3) + 0.4, 'notify', 0.35); pop(C(9, 3) + 0.35, 0.4); a(L(10) - 0.35, 'whoosh', 0.12, 0.8);
+// 10 · upright cords drawn up, the fence icon
+pop(C(10, 1) + 0.05, 0.25); for (let k = 0; k < 4; k++) a(C(10, 2) + 0.1 + k * 0.12, 'tick', 0.14); paper(C(10, 3) + 0.1);
+// 11 · the pull arrows, the fat squeezing up, fly in
+a(L(11) + 0.2, 'creak', 0.07, 1.0); squish(C(11, 2) + 0.1); fly(C(11, 3));
+// 12 · the tufted sofa: the buttons pull, the cushions puff
+paper(L(12) + 0.1); a(L(12) + 0.4, 'squeeze', 0.06, 1.0); fly(C(12, 1)); squish(C(12, 2) + 0.1, 0.07); fly(C(12, 3));
+// 13–14 · the man: the net draws in, the net icon; fly in, more fat, the surface stays flat ✓
+pop(L(13) + 0.05, 0.25); a(C(13, 1) + 0.1, 'creak', 0.06, 1.4); paper(C(13, 3) + 0.1); fly(L(14)); squish(C(14, 2) + 0.1, 0.06); scribble(C(14, 2) + 0.8);
+// 15 · «what else?» — the estrogen molecule draws itself
+pop(L(15) + 0.1, 0.3); a(C(15, 1) + 0.05, 'charge', 0.06, 1.0); ding(C(15, 1) + 0.7);
+// 16 · molecules drift to the hips and thighs, which light up; labelled
+a(C(16, 2) + 0.1, 'fizz', 0.06, 1.6); lab(16, C(16, 3) - L(16) + 0.1); lab(16, C(16, 3) - L(16) + 0.4);
+// 17 · the cords stiffen, the blood slows
+a(L(17) + 0.3, 'hum', 0.06, 1.5); lab(17, 0.3); lab(17, C(17, 1) - L(17) + 0.1);
+// 18 · the two skins measured, «thinner»; fly in
+pop(L(18) + 0.1, 0.25); a(C(18, 1) + 0.1, 'tick', 0.16); a(C(18, 1) + 0.4, 'tick', 0.16); pop(C(18, 1) + 0.7, 0.3); fly(C(18, 2));
+// 19 · the thought «fat?», then «No.» ✗
+pop(L(19) + 0.4, 0.3); scribble(C(19, 3));
+// 20 · ✓ natural; the scale goes down, the bumps soften but stay
+scribble(L(20) + 0.2); pop(C(20, 1) + 0.1, 0.25); a(C(20, 3) + 0.3, 'beep', 0.1); a(C(20, 3) + 0.4, 'fill', 0.05, 1.6); lab(20, C(20, 4) - L(20) + 0.2);
+// 21 · recap 1-2-3
+for (let j = 1; j < 4; j++) pop(C(21, j) + 0.02, 0.3);
+// 22 · the man: the hormone gauge drops, the pills, the dimples on his thigh
+a(L(22) + 0.8, 'fill', 0.05, 1.5); paper(C(22, 3) + 0.1); pop(C(22, 4) + 0.2, 0.3); ding(C(22, 4) + 0.5);
 
 // music plays only when sfx.py is run with --music, and that only when the user asked for music in this video
 const MUSIC = has('music-soft') ? 'music-soft' : null;
