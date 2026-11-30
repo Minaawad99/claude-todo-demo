@@ -35,6 +35,33 @@ var CR = (function () {
     return s;
   }
 
+  // the foot after the lateral X-ray-style plate (refs/SOURCES.md): drawn in the plate's own coordinates (heel at the left,
+  // toes at the right, dorsum up), then turned into the foot's local frame (toes up, sole to the right, ankle at 0,0)
+  var RK = .246;
+  function RL(p) { return [(p[1] - 410) * RK, -(p[0] - 235) * RK]; }
+  var FOOT_BODY = [[324, 288], [430, 316], [570, 366], [690, 424], [730, 456], [736, 600], [700, 620], [520, 614], [300, 622], [140, 646], [50, 616], [14, 530], [26, 440], [137, 318]];
+  var FOOT_TOES = [[640, 424], [700, 438], [780, 462], [880, 486], [934, 514], [946, 552], [918, 590], [800, 610], [700, 622], [640, 612]];
+  var BALL = [690, 528];
+  // bones: [polygon] or [tube: x1, y1, x2, y2, w1, w2]; "t" marks the toe bones (they curl with the toes)
+  var FOOT_BONES = [
+    { p: [[40, 470], [110, 452], [170, 420], [232, 440], [292, 424], [302, 470], [298, 522], [270, 546], [190, 562], [158, 600], [86, 606], [42, 582], [34, 522]] },     // calcaneus
+    { p: [[166, 412], [190, 366], [240, 352], [290, 366], [302, 388], [346, 384], [342, 420], [300, 426], [268, 442], [218, 446], [180, 432]] },                      // talus
+    { p: [[344, 388], [404, 386], [462, 404], [470, 430], [420, 442], [348, 432]] },                                                                                  // navicular + cuneiforms
+    { p: [[302, 430], [382, 424], [422, 460], [404, 500], [342, 530], [306, 520]] },                                                                                  // cuboid
+    { b: [466, 416, 700, 490, 26, 20] }, { b: [470, 440, 706, 514, 22, 18] }, { b: [458, 462, 690, 532, 22, 18] }, { b: [430, 488, 672, 548, 22, 18] },               // metatarsals 1–4
+    { b: [356, 530, 628, 566, 34, 20] },                                                                                                                              // metatarsal 5 with its tuberosity
+    { t: 1, b: [710, 488, 800, 500, 18, 13] }, { t: 1, b: [806, 501, 862, 508, 13, 11] }, { t: 1, b: [866, 509, 912, 520, 11, 9] },                                     // toe bones (phalanges), top row = big toe
+    { t: 1, b: [714, 516, 790, 530, 15, 11] }, { t: 1, b: [794, 531, 838, 538, 11, 9] }, { t: 1, b: [842, 539, 880, 546, 9, 8] },
+    { t: 1, b: [698, 536, 768, 552, 14, 10] }, { t: 1, b: [772, 553, 810, 560, 10, 8] }, { t: 1, b: [814, 561, 846, 568, 8, 7] },
+    { t: 1, b: [680, 552, 740, 570, 13, 10] }, { t: 1, b: [744, 571, 776, 578, 9, 8] }, { t: 1, b: [780, 579, 806, 585, 8, 7] }];
+  function tube(x1, y1, x2, y2, w1, w2) {   // a long bone: a shaft that narrows in the middle, knobbed ends
+    var dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L, pts = [];
+    [[0, 1], [.12, .8], [.5, .55], [.88, .78], [1, 1]].forEach(function (q) { var w = lerp(w1, w2, q[0]) * q[1] / 2; pts.push([x1 + dx * q[0] + nx * w, y1 + dy * q[0] + ny * w]); });
+    pts.push([x2 + dx / L * w2 * .45, y2 + dy / L * w2 * .45]);
+    [[1, 1], [.88, .78], [.5, .55], [.12, .8], [0, 1]].forEach(function (q) { var w = lerp(w1, w2, q[0]) * q[1] / 2; pts.push([x1 + dx * q[0] - nx * w, y1 + dy * q[0] - ny * w]); });
+    pts.push([x1 - dx / L * w1 * .45, y1 - dy / L * w1 * .45]);
+    return pts;
+  }
   /* ── the calf, side view (ankle at x, y; s scale) ──
      o.foot: foot angle in degrees (0 toes to the ceiling, + pointed away like under a blanket, - pulled toward you)
      o.cramp 0..1 (the belly bunches, darkens and throbs; the toes curl) · o.cut: show the inside (bone, muscle, tendon, nerve)
@@ -48,7 +75,7 @@ var CR = (function () {
     var fa = (o.foot || 0) + 14 * cr;                                   // a cramping calf points the foot further
     var throb = cr * (.06 * Math.sin(t * 13) + .04 * Math.sin(t * 7.3));
     // the heel's tendon insertion moves with the foot; the belly's junction moves toward the knee as it shortens
-    var Hloc = rot([-4, 44], fa, [0, 0]);
+    var Hloc = rot(RL([58, 452]), fa, [0, 0]);
     var short = clamp(fa / 60), slackRaw = Math.max(0, short - cr * 1.2);
     var Jx = -190 - 34 * short - 46 * cr, J = [Jx, 40];
     var thick = 58 * (1 + .22 * short + .34 * cr + throb) + 6 * (o.twitch || 0) * Math.sin(t * 40);
@@ -58,9 +85,10 @@ var CR = (function () {
     var under = [[-560, 74], [-470, 70], [bx, 40 + thick + 16], [Jx + 40, 58 + thick * .1], [-70, 44], [-18, 42]];
     var leg = sp(skinTop.concat([[18, -10], [14, 34]]).concat(under.slice().reverse()), true);
     // foot (local, toes up): body + toes that curl about the ball
-    var curl = 60 * cr + (o.curl || 0), ball = [40, -128], dor = [5, -128];
-    var footBody = [[-30, -22], [-24, -62], [-10, -100], [dor[0], dor[1]], [22, -132], [ball[0], ball[1]], [45, -100], [37, -56], [40, -14], [46, 16], [36, 44], [10, 54], [-12, 44], [-24, 24]];
-    var toes = [[14, -104], [dor[0], dor[1]], [10, -150], [18, -163], [30, -164], [38, -150], [ball[0], ball[1]], [36, -104]].map(function (p) { return rot([p[0] - ball[0], p[1] - ball[1]], curl, ball); });
+    var curl = 60 * cr + (o.curl || 0), ball = RL(BALL);
+    var footBody = FOOT_BODY.map(RL);
+    var toes = FOOT_TOES.map(function (p) { var q = RL(p); return rot([q[0] - ball[0], q[1] - ball[1]], curl, ball); });
+    function TW(q) { return WF(rot(rot([q[0] - ball[0], q[1] - ball[1]], curl, ball), fa, [0, 0])); }   // a toe point, curled and turned
     var FB = footBody.map(function (p) { return WF(rot(p, fa, [0, 0])); }), TO = toes.map(function (p) { return WF(rot(p, fa, [0, 0])); });
     var LEG = (function () { var d = sp(skinTop.concat([[18, -10], [14, 34]]).concat(under.slice().reverse()).map(W), true); return d; })();
     var sw = 2.4, s1 = "";
@@ -68,27 +96,34 @@ var CR = (function () {
     [LEG, sp(FB, true), sp(TO, true)].forEach(function (d) { s1 += path(d, INK, sw * 2, INK); });
     [LEG, sp(FB, true), sp(TO, true)].forEach(function (d) { s1 += path(d, SKIN, 0, SKIN); });
     // skin shading on the underside, toe lines and the nail of the big toe
-    var tip = rot([26 - ball[0], -164 - ball[1]], curl, ball), tipW = WF(rot(tip, fa, [0, 0]));
-    s1 += line([WF(rot(rot([20 - ball[0], -138 - ball[1]], curl, ball), fa, [0, 0])), WF(rot(rot([22 - ball[0], -158 - ball[1]], curl, ball), fa, [0, 0]))], SKIND, 1.4);
-    var nail = [[17, -156], [24, -163], [31, -160], [25, -152]].map(function (p) { return WF(rot(rot([p[0] - ball[0], p[1] - ball[1]], curl, ball), fa, [0, 0])); });
-    s1 += path(sp(nail, true), "#f4dcd0", 1.2);
+    var tip = rot((function (q) { return [q[0] - ball[0], q[1] - ball[1]]; })(RL([934, 540])), curl, ball), tipW = WF(rot(tip, fa, [0, 0]));
+    // the toes seen from the side: the little ones peeking under the big toe, a nail on the big toe
+    [[[800, 560], [870, 566], [904, 580]], [[760, 584], [820, 590]]].forEach(function (ln) { s1 += line(ln.map(function (p) { return TW(RL(p)); }), SKIND, 1.6); });
+    s1 += path(sp([[880, 498], [918, 512], [928, 530], [896, 526]].map(function (p) { return TW(RL(p)); }), true), "#f4dcd0", 1.2);
     s1 += path(sp([[-540, 62], [bx, 30 + thick + 12], [Jx + 60, 54]].map(W), false), "none", 6 * s, SKIND, ' opacity=".55"');
-    s1 += line([WF(rot([30, -40], fa, [0, 0])), WF(rot([34, -100], fa, [0, 0]))], SKIND, 3 * s, ' opacity=".5"');
+    s1 += line([[520, 600], [300, 606]].map(function (p) { return WF(rot(RL(p), fa, [0, 0])); }), SKIND, 3 * s, ' opacity=".45"');   // the sole pad
     var Jw = W(J), Hw = WF(Hloc);
     var P = { ankle: A, heel: Hw, J: W(J), belly: W([bx, 40 + thick * .45]), toe: tipW, ball: WF(rot(ball, fa, [0, 0])), knee: W([-520, 0]),
       spindle: W([bx + 30, 30 + thick * .35]), gto: [lerp(Jw[0], Hw[0], .2), lerp(Jw[1], Hw[1], .2)], nerveIn: W([-560, 92]), shin: W([-300, -50]), skinUnder: W([bx, 40 + thick + 16]) };
     var cut = "";
     if (o.cut) {
       var cid = "cc" + Math.floor(x * 7 + y * 3 + s * 100) + (o.id || "");
-      cut += '<clipPath id="' + cid + '"><path d="' + LEG + '"/><path d="' + sp(FB, true) + '"/></clipPath><g clip-path="url(#' + cid + ')">';
+      cut += '<clipPath id="' + cid + '"><path d="' + LEG + '"/><path d="' + sp(FB, true) + '"/><path d="' + sp(TO, true) + '"/></clipPath><g clip-path="url(#' + cid + ')">';
       // the cut face: paler skin, a fat layer line
       cut += path(sp([W([-570, -20]), W([-300, -18]), W([-40, -14]), WF([Hloc[0] + 30, Hloc[1] - 30]), WF([Hloc[0] + 20, Hloc[1] + 40]), W([Jx + 40, 52 + thick * .1]), W([bx, 32 + thick + 14]), W([-570, 70])], true), SKINCUT, 0);
       // tibia with the inner ankle knob
       cut += path(sp([[-580, -48], [-300, -44], [-60, -36], [-22, -38], [-8, -28], [-18, -14], [-50, -16], [-300, -22], [-580, -26]].map(W), true), BONE, 2);
       cut += line([[-500, -36], [-120, -30]].map(W), BONED, 3 * s);
-      // heel bone (calcaneus) and talus inside the foot
-      var cal = [[-12, -16], [20, -28], [40, 2], [38, 40], [10, 50], [-14, 36]].map(function (p) { return WF(rot(p, fa, [0, 0])); });
-      cut += path(sp(cal, true), BONE, 1.8) + path(sp([[-16, -26], [6, -30], [18, -18], [14, -6], [-4, -2], [-16, -10]].map(function (p) { return WF(rot(p, fa, [0, 0])); }), true), BONE, 1.6);
+      // the foot cut open: paler cut face, then every bone after the plate (the toe bones curl with the toes)
+      var shrink = function (pts, k) { var cx = 0, cy = 0; pts.forEach(function (p) { cx += p[0]; cy += p[1]; }); cx /= pts.length; cy /= pts.length; return pts.map(function (p) { return [cx + (p[0] - cx) * k, cy + (p[1] - cy) * k]; }); };
+      cut += path(sp(shrink(FOOT_BODY, .9).map(function (p) { return WF(rot(RL(p), fa, [0, 0])); }), true), SKINCUT, 0) + path(sp(shrink(FOOT_TOES, .86).map(function (p) { return TW(RL(p)); }), true), SKINCUT, 0);
+      FOOT_BONES.forEach(function (bn) {
+        var pts = bn.p || tube.apply(null, bn.b.slice(0, 4).concat([bn.b[4] * 1.45, bn.b[5] * 1.45])), map = bn.t ? function (p) { return TW(RL(p)); } : function (p) { return WF(rot(RL(p), fa, [0, 0])); };
+        cut += path(sp(pts.map(map), true), BONE, 1.4);
+        if (bn.b && !bn.t) cut += line([[bn.b[0] + (bn.b[2] - bn.b[0]) * .2, bn.b[1] + (bn.b[3] - bn.b[1]) * .2], [bn.b[0] + (bn.b[2] - bn.b[0]) * .8, bn.b[1] + (bn.b[3] - bn.b[1]) * .8]].map(map), BONED, 1.4);
+      });
+      // the fibula, thin, under the tibia, ending in the outer ankle knob
+      cut += path(sp(tube(-580, -16, -24, -10, 14, 22).map(W), true), BONE, 1.6);
       // Achilles tendon: J → heel; wavy when slack, a straight taut band otherwise
       var tp = [], n = 26, amp = 9 * slackRaw * s;
       for (var i = 0; i <= n; i++) { var u = i / n, px = lerp(Jw[0], Hw[0], u), py = lerp(Jw[1], Hw[1], u), nx = -(Hw[1] - Jw[1]), ny = Hw[0] - Jw[0], nl = Math.hypot(nx, ny) || 1; var w = Math.sin(u * Math.PI * 3) * amp * Math.sin(u * Math.PI); tp.push([px + nx / nl * w, py + ny / nl * w]); }

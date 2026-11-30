@@ -16,6 +16,9 @@
   neuromuscular control" theory (Schwellnus 2009, Br J Sports Med 43:401–408).
 
 ## Drawings
+- **Foot bones** (calcaneus, talus, navicular and cuneiforms, cuboid, metatarsals 1–5, phalanges) traced in proportion from
+  Wikimedia Commons «202111 Lateral view of bones of right foot.svg» (lateral view), redrawn in the «اسكتش» hand; the
+  toe bones curl about the metatarsal heads. The fibula added beside the tibia.
 - Calf cut-away (tibia, gastrocnemius, Achilles tendon, calcaneus, tibial nerve), after standard anatomy plates of the
   lower leg (Gray's Anatomy, lateral view); drawn in the «اسكتش» hand.
 - Spinal column and cord section after the reference `videos/_reference/tabizzay/sheets/v20.jpg` (pain video): cream
