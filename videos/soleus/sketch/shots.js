@@ -119,18 +119,20 @@ shot([24, 2], still(CW[0], CW[1], CW[2]), function (u, d, t) { return paper() + 
 // ── opening card, bumper and summary art ──
 window.SCENE = window.SCENE || {};
 SCENE.intro = function (svg, t, li) {
-  // line 0: close on his leg at the desk, calf cut open, the soleus glowing, the heel going up and down, sugar flowing in
-  // line 1: the sugar curve after eating, then the orange one at half. line 2: the whole man, still seated, no gym, no standing up
-  if (li === 0) {
-    var lift = cyc(t, 1.3), s0 = '<g transform="translate(-390 -997) scale(2.3)">' + SL.office({ x: 210, floor: 640, t: t, lift: lift, roll: true, xray: 1, sol: .55 + .45 * lift }).svg + '</g>';
-    for (var i = 0; i < 7; i++) { var u = (t * .55 + i / 7) % 1, x = 20 + u * 270, y = 330 + 50 * Math.sin(i * 2.1) * (1 - u); s0 += G("", SL.hex(x, y, 9, SL.C.SUGAR), Math.sin(u * Math.PI)); }
-    s0 += arrow(215, 540 - 40 * lift, 215, 450 - 40 * lift, ORANGE, 7, 1) + label(300, 360, 470, 150, "الحركة دي", ORANGE, ease(t / .5), 26);
+  // line 0: close on his leg at the desk, from the outside: the ball of the foot stays on the floor and the heel goes up and down
+  // line 1 («…ممكن يقل للنص»): the camera moves in closer and the calf opens: the soleus squeezing, the blood running, the sugar
+  //   leaving the blood into the muscle. line 2: the whole man, still seated, no gym, no standing up
+  var lift = cyc(t, 1.3);
+  if (li <= 1) {
+    var l1 = LN[1], kz = li === 1 ? ease((t - l1.start) / 1.6) : 0, cut = li === 1 ? ease((t - l1.start - .6) / .8) : 0;
+    var A = '<g transform="translate(-390 -997) scale(2.3)">' + SL.office({ x: 210, floor: 640, t: t, lift: lift, roll: true, xray: 0 }).svg + '</g>';
+    var B = R(-20, 630, 660, 60, "#d9cdb2", 0) + SL.line([[-20, 630], [640, 630]], INK, 2.4) + '<g transform="translate(490 630) scale(1.12)">' + SL.calf(0, 0, 1, { t: t, cut: cut, sol: .45 + .55 * lift, dimGas: 1, hideGas: .5, lift: lift, blood: cut }).svg + '</g>';
+    var s0 = kz < 1 ? G("translate(310 300) scale(" + f(1 + .5 * kz) + ") translate(-310 -300)", A, 1 - kz) : "";
+    s0 += kz > 0 ? G("", B, kz) : "";
+    if (li === 0) s0 += arrow(225, 470 - 40 * lift, 225, 390 - 40 * lift, ORANGE, 7, 1) + label(318, 300, 470, 120, "الحركة دي", ORANGE, ease(t / .5), 26) + label(345, 472, 500, 580, "المشط على الأرض", OLIVE, ease((t - .6) / .5), 20);
+    else s0 += label(240, 330, 110, 110, "السوليوس", ORANGE, ease((t - l1.start - 1.2) / .5), 24) + label(330, 280, 500, 200, "الدم", "#a5473b", ease((t - l1.start - 1.6) / .5), 22) +
+      G("", T("السكر", 120, 470, 30, ORANGE, 800) + T("بيقل للنص", 120, 510, 30, ORANGE, 800) + arrow(120, 530, 120, 590, ORANGE, 6, 1), ease((t - l1.start - 2.4) / .4));
     return s0;
-  }
-  if (li === 1) {
-    var l1 = LN[1], k1 = ease((t - l1.start) / 1.0), k2 = ease((t - l1.start - 1.1) / 1.2), k3 = ease((t - l1.start - 2.2) / .4);
-    return '<g transform="translate(40 60)">' + SL.graph(10, 60, 500, 420, k1, k2, t) + '</g>' +
-      arrow(268, 200, 268, 360, ORANGE, 7, k3) + G("", N("½", 380, 330, 120, ORANGE), k3) + G("", T("للنص", 380, 400, 34, ORANGE, 800), k3);
   }
   var l2 = LN[2], m = '<g transform="translate(-20 30)">' + SL.office({ x: 210, floor: 600, t: t, lift: cyc(t, 1.3), face: { eyes: blink(t), mouth: "smile" } }).svg + '</g>';
   var dumb = '<path d="M-40 0 H40 M-30 -18 V18 M-40 -12 V12 M30 -18 V18 M40 -12 V12" stroke="' + INK + '" stroke-width="7" stroke-linecap="round"/>';

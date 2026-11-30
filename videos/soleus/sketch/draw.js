@@ -31,12 +31,16 @@ function seatedPose(lift, t, face, lean) {
     arms: [{ sh: 52 + typing, el: 42, hand: "relaxed" }, { sh: 48 - typing, el: 46, hand: "relaxed" }], face: face || {}, head: { tilt: 4 }, outfit: "office" };
 }
 function seated(x, hipY, floor, lift, t, face, lean) {
-  // find how far the thigh must tilt up so the ball of the near foot stays on the floor while the ankle tilts
-  var base = seatedPose(lift, t, face, lean), dz = 0;
-  function toeY(d) { var p = Object.assign({}, base, { legs: [Object.assign({}, base.legs[0], { hip: 86 + d, knee: 86 + d }), base.legs[1]] }); return PERSON.side(Object.assign({ x: x, y: hipY, s: S, dir: 1 }, p)).joints.foot0[1][1]; }
-  if (lift > 0) { var lo = 0, hi = 40; for (var i = 0; i < 18; i++) { var m = (lo + hi) / 2; if (toeY(m) > floor) lo = m; else hi = m; } dz = (lo + hi) / 2; }
-  var pose = Object.assign({}, base, { legs: [Object.assign({}, base.legs[0], { hip: 86 + dz, knee: 86 + dz }), base.legs[1]] });
-  return PERSON.side(Object.assign({ x: x, y: hipY, s: S, dir: 1 }, pose));
+  // both feet flat on the floor at rest; for the push-up the ball of the near foot stays down and only the heel goes up
+  var base = seatedPose(lift, t, face, lean);
+  function P(near, far, y) { return PERSON.side(Object.assign({ x: x, y: y, s: S, dir: 1 }, base, { legs: [Object.assign({}, base.legs[0], near), Object.assign({}, base.legs[1], far)] })); }
+  function low(q) { return Math.max(q[0][1], q[1][1]); }
+  var rest = P({ hip: 86, knee: 86, ankle: 0 }, { hip: 80, knee: 74 }, hipY), y = hipY + floor - low(rest.joints.foot0);
+  // the far foot: bend its knee until its sole is on the floor too
+  var lo = 30, hi = 120; for (var i = 0; i < 22; i++) { var m = (lo + hi) / 2; if (low(P({}, { hip: 80, knee: m, ankle: 80 - m }, y).joints.foot1) > floor) lo = m; else hi = m; }
+  var far = { hip: 80, knee: (lo + hi) / 2, ankle: 80 - (lo + hi) / 2 }, dz = 0;
+  if (lift > 0) { lo = 0; hi = 40; for (var k = 0; k < 18; k++) { var d = (lo + hi) / 2; if (P({ hip: 86 + d, knee: 86 + d }, far, y).joints.foot0[1][1] > floor) lo = d; else hi = d; } dz = (lo + hi) / 2; }
+  return P({ hip: 86 + dz, knee: 86 + dz }, far, y);
 }
 function chair(x, seatY, floor) {
   var g = "";
@@ -127,6 +131,18 @@ function calf(x, floor, s, o) {
     for (var m = 0; m < 6; m++) gi += curve([[-32 - m * 11, -460], [-40 - m * 12, -380], [-46 - m * 8, -300], [-56 - m * 3, -250]].map(S2), MUSD, 1.2, ' opacity=".55"');
     gi += curve([[-50, -460], [-60, -380], [-70, -300]].map(S2), MUSL, 3, ' opacity=".7"');
     inner += G("", gi, gasK * (o.hideGas ? 1 - o.hideGas : 1));
+    // blood: an artery running down between the bones and the soleus, red cells and sugar flowing; with o.sol the sugar
+    // leaves the vessel into the working soleus
+    if (o.blood) {
+      var vb = o.blood, vx = -14;
+      inner += G("", line([[vx, -450], [vx - 2, -260], [vx - 4, -90]].map(S2), INK, 17) + line([[vx, -450], [vx - 2, -260], [vx - 4, -90]].map(S2), "#e9c2b4", 13) + line([[vx, -450], [vx - 2, -260], [vx - 4, -90]].map(S2), "#f2d6cb", 6), vb);
+      for (var rc = 0; rc < 8; rc++) { var ru = ((t * .32 + rc / 8) % 1), rp = S2([vx - 1 - 3 * ru, -440 + ru * 340]); inner += G("", '<ellipse cx="' + f(rp[0]) + '" cy="' + f(rp[1]) + '" rx="4.5" ry="7" fill="' + RBC + '" stroke="' + INK + '" stroke-width="1.1"/>', vb); }
+      for (var sg = 0; sg < 9; sg++) {
+        var su = ((t * .32 + sg / 9 + .05) % 1), sy2 = -440 + su * 340, sx2 = vx - 1 - 3 * su, out2 = sol * clamp((su - .15 - .5 * hash(sg)) * 3) * (hash(sg + 7) < .75 ? 1 : 0);
+        if (out2 > 0) { sx2 -= out2 * (40 + 30 * hash(sg + 3)); sy2 += out2 * 20; }
+        var sp2 = S2([sx2, sy2]); inner += G("", SL_hex(sp2[0], sp2[1], 4.5), vb * (1 - out2 * out2));
+      }
+    }
     // pump: blood running up the deep veins when the calf squeezes
     if (o.pump) for (var v = 0; v < 5; v++) { var uu = ((t * .7 + v / 5) % 1); var p0 = S2([-4, -40 - uu * 420]); inner += G("", '<path d="M' + f(p0[0] - 6) + ' ' + f(p0[1] + 6) + ' L' + f(p0[0]) + ' ' + f(p0[1] - 4) + ' L' + f(p0[0] + 6) + ' ' + f(p0[1] + 6) + '" stroke="' + BLUE + '" stroke-width="4" fill="none" stroke-linecap="round"/>', o.pump * Math.sin(uu * Math.PI)); }
     var id = "cl" + (++CLIPN);
@@ -172,6 +188,7 @@ function capillary(x, y, w, o) {
   if (sl > 0) for (var zz = 0; zz < 3; zz++) { var uz = ((t * .5 + zz / 3) % 1); g += G("", T("z", x + w - 40 + zz * 14 + uz * 10, fy0 - 4 - uz * 40 - zz * 8, 18 + zz * 5, "#6d6a64", 800), sl * Math.sin(uz * Math.PI)); }
   return g;
 }
+function SL_hex(x, y, r) { return hex(x, y, r, SUGAR); }
 function hex(x, y, r, col, op) {   // a glucose ring as a small hexagon
   var p = []; for (var i = 0; i < 6; i++) { var a = Math.PI / 6 + i * Math.PI / 3; p.push([x + r * Math.cos(a), y + r * Math.sin(a)]); }
   return '<path d="M' + pts(p).join(" L") + ' Z" fill="' + col + '" stroke="' + INK + '" stroke-width="1.3"' + (op != null && op < 1 ? ' opacity="' + f(op) + '"' : "") + '/>';
