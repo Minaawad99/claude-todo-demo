@@ -29,6 +29,12 @@
 - **Stories («اعملي قصة», «حكاية…») use `.claude/skills/story-2d/SKILL.md`, and every story opens on a real recording or
   real footage of the event, with more real clips inside it** (the user's rule after «عبّارة السلام 98», `videos/salam98/`):
   see its section 0a. Propose story topics only where such real material exists, and say what it is.
+- **When the user sends someone else's video and says «اعمل زيه» (remake it), always write the script our way** (the
+  skill's spine: hook question, «إيه الحكاية؟», «طب…؟» steps, myth, recap, «والأغرب…», sign-off), never a translation,
+  **and put the link-in-bio call in the middle, on a cliffhanger** (the user's rule after «السيلوليت», `videos/cellulite/`):
+  right after the biggest open question, before its answer, the narrator says «بس استنوا ثانية… لو عايزين تعملوا فيديوهات
+  زي دي، دوسوا على اللينك اللي في البايو.», the explanation drawing blurs, a hand (shared person kit, five fingers) taps a
+  phone's «link in bio», then the blur clears and «نرجع للسر:» goes straight into the answer. Not at the end.
 - Other styles only when named: `animation` (cartoon panel), `law` («لو»), the old `diagram-v1` build for the X-ray video.
 - **Every «لو» video looks like the 14 reference videos the user sent (`videos/_reference/law/`, read its README; never ask
   for them again):** full-screen 9:16 "2.5D" vector drawings (gradients, shading, soft shadows, a cut-open scene that

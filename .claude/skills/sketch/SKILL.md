@@ -60,6 +60,13 @@ Captions in short chunks: `"chunk": 3.5` in `CFG`, and `SPLIT` for any chunk ove
 9. **Sign-off:** «ودي كانت حكاية …»
 10. **Last line:** «قولولنا، عايزين تعرفوا حكاية إيه المرة الجاية؟»
 
+**Remakes («اعمل زيه» on someone else's video):** same spine, our own words, plus the **mid-video link-in-bio cliffhanger**
+(the user's rule, see `CLAUDE.md` and `videos/cellulite/`): right after the biggest «طب…؟» question, before the answer:
+«بس استنوا ثانية… لو عايزين تعملوا فيديوهات زي دي، دوسوا على اللينك اللي في البايو.» On screen the explanation drawing
+blurs (CSS `filter: blur()` eased in over about 0.4 s), a phone slides up with a profile page and its «link in bio», a hand
+from the person kit (five fingers, index straight) taps it with a ripple and a tap sound, then everything clears and the
+next line opens «نرجع للسر:» into the answer. No link line at the end.
+
 **Wording:**
 - Numbers are words in the script and digits in the caption, set with `CAPTEXT` in `episode.py`.
 - Short phrases; the template splits each line into caption chunks of about 5 words.
