@@ -61,7 +61,7 @@
   // 6 · how can one door sink a ship this size?
   shot(6, push([400, 330], [380, 330], 1.0, 1.3), function (u, d, t) { return sky("skyMorning") + R(-220, 400, 800, 500, "url(#river)", { s: 0 }) + estonia({ x: -40, y: 410, s: .78, t: t, visor: 30 + 4 * Math.sin(t) }) + label("؟", 380, 200, u, D(6) * .4, 60, YEL); });
   // 7 · why most of those asleep in the cabins never came out
-  shot(7, push([180, 330], [180, 320], 1.0, 1.1), function (u, d, t) { var s = cabinTilt(t, 0, PERSON.side({ x: 150, y: 320, s: .42, rot: -90, outfit: "home", colors: { shirt: "#3f5a7a", hair: "#c9a46a", skin: "#f0c8b0" }, face: { eyes: 0 } }).svg); return s + dust(t, 30, "#cfe4ff", .3, 4); });
+  shot(7, push([170, 340], [190, 300], 1.0, 1.3), function (u, d, t) { var s = cabinTilt(t, 2.5 * Math.sin(t * 1.3), PERSON.side({ x: 150, y: 320, s: .42, rot: -90, outfit: "home", colors: { shirt: "#3f5a7a", hair: "#c9a46a", skin: "#f0c8b0" }, face: { eyes: 0 } }).svg); return s + dust(t, 60, "#cfe4ff", .45, 4) + rain(t, 40, .2); });
   // 8 · hour by hour, from Tallinn
   shot(8, push([180, 320], [180, 330], 1.0, 1.1), function (u, d, t) { var s = sky("skyDusk") + cloudBank(t, 140, 3, 4, "#f6b070", .5) + R(-220, 380, 800, 500, "url(#seaDawn)", { s: 0 }) + R(-220, 380, 800, 30, "#6a6a70", { w: 1.6 }); for (var c = 0; c < 3; c++) s += crane(-10 + c * 150, 380, .8, "#c86a2a", t); return s + shipAt(200, 420, .55, t, { lit: 1, smoke: 1 }) + label("تالين", 180, 150, u, .4, 34, "#fff"); });
   // 9 · built in Germany in 1980; the biggest ship of the Estonian fleet (the real photograph)
@@ -93,7 +93,7 @@
   // 22 · the water poured into the car deck, by the ton
   shot(22, push([180, 336], [180, 340], 1.5, 1.35), function (u, d, t) { return cutScene(t, .78, { water: lerp(.2, .7, clamp(u / d)), list: lerp(2, 10, clamp(u / d)), hlW: 1 }) + label("بالأطنان", 180, 160, u, D(22) * .5, 24, "#fff"); });
   // 23 · imagine: asleep in a cabin below, the bed tilting, the bags flying
-  shot(23, push([180, 330], [180, 320], 1.05, 1.2), function (u, d, t) { var tl = lerp(0, 22, ease(clamp((u - .8) / 2.5))); return cabinTilt(t, tl, PERSON.front(Object.assign({}, PILG[1], { x: 150, y: 400, s: .7, legs: "sit", colors: Object.assign({}, PILG[1].colors), head: { tilt: -tl * .4 }, face: { eyes: 1.25, brows: "worried", mouth: "o" }, arms: [{ rel: [-110, 20], hand: "open", bend: 1, straight: true }, { rel: [110, 30], hand: "open", bend: -1, straight: true }] })).svg + G("translate(" + f(260 - 60 * clamp((u - 1.2) / 1)) + " " + f(330 + 40 * clamp((u - 1.2) / 1)) + ") rotate(" + f(30 * u) + ")", R(-20, -14, 40, 28, "#7a4a2a", { w: 1.4 }))); });
+  shot(23, push([170, 340], [195, 300], 1.0, 1.3), function (u, d, t) { var tl = lerp(0, 22, ease(clamp((u - .8) / 2.5))) + 4 * Math.sin(t * 1.7) * clamp((u - 2) / 1); return cabinTilt(t, tl, PERSON.front(Object.assign({}, PILG[1], { x: 150, y: 400, s: .7, legs: "sit", colors: Object.assign({}, PILG[1].colors), head: { tilt: -tl * .4 }, face: { eyes: 1.25, brows: "worried", mouth: "o" }, arms: [{ rel: [-110, 20], hand: "open", bend: 1, straight: true }, { rel: [110, 30], hand: "open", bend: -1, straight: true }] })).svg + G("translate(" + f(260 - 60 * clamp((u - 1.2) / 1)) + " " + f(330 + 40 * clamp((u - 1.2) / 1)) + ") rotate(" + f(30 * u) + ")", R(-20, -14, 40, 28, "#7a4a2a", { w: 1.4 }))) + dust(t, 60, "#cfe4ff", .45, 6) + rain(t, 30, .2); });
   // 24 · listing to starboard: twenty, thirty, forty degrees
   shot(24, push([180, 336], [180, 340], 1.3, 1.25), function (u, d, t) { var l = lerp(20, 40, clamp(u / d)); return cutScene(t, .78, { water: .9, list: l, hlW: 1, slide: .3 }) + label(Math.round(l) + "°", 180, 170, u, .2, 40, "#ff6a4a"); });
   // 25 · people climbing the tilted stairs on their hands
@@ -145,5 +145,5 @@
   // 48 · twelve years later, in the Red Sea, Al-Salam 98 sank the same way
   shot(48, push([180, 320], [180, 320], 1.0, 1.1), function (u, d, t) { return night(t, 400) + ferryN(lerp(250, 170, u / d), 400, .5, t) + seaFront(t, 401, .55) + label("عبّارة السلام 98 · 2006", 180, 180, u, .6, 20, YEL); });
   // 49 · the call to comment: dawn over the Baltic
-  shot(49, push([170, 340], [190, 320], 1.0, 1.25), function (u, d, t) { return sky("skyDawnT") + R(-220, 400, 800, 500, "url(#seaDawn)", { s: 0 }) + glints(t, 400, 40, "#f6d8b0") + G("translate(200 430)", R(-3, -26, 6, 26, "#f2c230", { w: 1.2 }) + Ci(0, 0, 8, "#f2c230", { w: 1.2 })) + dust(t, 40, "#ffe2c0", .5, 3); });
+  shot(49, push([160, 350], [200, 300], 1.0, 1.4), function (u, d, t) { return sky("skyDawnT") + R(-220, 400, 800, 500, "url(#seaDawn)", { s: 0 }) + glints(t, 400, 40, "#f6d8b0") + G("translate(200 430)", R(-3, -26, 6, 26, "#f2c230", { w: 1.2 }) + Ci(0, 0, 8, "#f2c230", { w: 1.2 })) + dust(t, 40, "#ffe2c0", .5, 3); });
 
