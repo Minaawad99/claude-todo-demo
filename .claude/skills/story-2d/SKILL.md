@@ -104,7 +104,7 @@ words already on screen: the first Salam 98 caption did both and got 6 comments 
 - One second-person line of immersion («تخيّل إنك واقف على السطح، والأرض بتميل تحت رجلك…»).
 - The climax as three short beats with «…» and a whisper («…ونزلت.»), then the number of the dead, heavy and plain.
 - One strange survival fact, the rescue, the bitter callback, what changed after (the law), the Egyptian person.
-- **The mid-video bio line (always, the user's rule):** one line in the middle of the video, about 50–65% in, placed
+- **The mid-video bio line (always, the user's rule for every skill; the same line and placement as in sketch, animation and law):** one line in the middle of the video, about 50–65% in, placed
   right after a cliffhanger so nobody leaves: the line before it opens a question that the next scene answers (in
   Titanic it would sit right after «تخيّل إنك واقف على السطح، والأرض بتميل تحت رجلك…», before the ship breaks). Then
   the bio line, then straight back into the scene:

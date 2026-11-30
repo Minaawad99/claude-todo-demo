@@ -38,13 +38,23 @@ question whether to run it in quick mode or with the full checks. Quick mode is 
   - lines 1–2: the puzzle as questions;
   - line 3: exactly «إيه الحكاية؟ هشرحهالك في دقيقة.» (in a فصحى video: «ما الحكاية؟ سأشرحها لك في دقيقة.», see section 2);
   - lines 4–22: the explanation, one idea per line, with real numbers and one surprising fact or story;
+  - in the middle of the explanation (45–65 % in), after a question line: the bio line, «نرجع لـ…», then the answer;
   - line 23: the payoff that ties back to the hook;
   - line 24: exactly «قولولنا، عايزين تعرفوا حكاية إيه المرة الجاية؟».
+- **The mid-video bio line (always, in every video, the user's rule for every skill):** one line, word for word:
+  «ولو عايز تعرف تعمل فيديوهات زي كده إزاي… دوس على اللينك اللي في البايو.»
+  - **Where:** 45–65 % into the video, right after a line that opens a question (a «طب…؟» or a cliffhanger), so the
+    viewer stays for the answer and the line never cuts a thought in half. Never in the hook, never inside an
+    explanation, never at the end.
+  - **The flow:** the question → the bio line → a short way back in («نرجع لـ…») → the answer at once.
+  - **On screen:** the drawing keeps moving behind it, a yellow pill «اللينك في البايو ↑» near the top, one soft `pop`.
+  - **Voice:** add to the style text "say the bio line warmly and quickly, like a friendly aside, then go straight back".
+  - It counts as part of the script: keep it word for word through the humanizer, in Egyptian Arabic even in a فصحى video.
 - Write numbers as words when the voice must say them («تسعة وتسعين», «ألفين وعشرين»); English terms stay
   Latin (GPS, LCD, 4K).
 - Verify every fact. Tell the user which facts are surprising and that they were checked.
 - Run the script through the `humanizer` skill before showing it (the user asks for this every time), keeping lines 3 and 24
-  word for word. Give the script in one copy-ready code block.
+  and the bio line word for word. Give the script in one copy-ready code block.
 - Commit the script, then give the user the voice settings below (the Style text in its own code block).
 
 ## 2. Voice (generated here with the Gemini TTS API: the user's choice)

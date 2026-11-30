@@ -53,12 +53,23 @@ Captions in short chunks: `"chunk": 3.5` in `CFG`, and `SPLIT` for any chunk ove
 2. **Promise:** «إيه الحكاية؟ هشرحهالك في دقيقة.»
 3. **Optional rule:** «قبل ما نشرح محتاجين نوضّح قاعدة صغيرة… خليك فاكرها.», with one law.
 4. **The steps:** each opens with a «طب…؟» question, then the answer, then a home analogy «زي…».
+   **In the middle of the steps** (45–65 % in), after a «طب…؟» line: the bio line, then «نرجع لـ…», then the answer (see below).
 5. **«ونتيجة لإيه»:** what else drives it, and what changes it.
 6. **The myth:** «وناس كتير فاكرة إن… لأ.»
 7. **The recap:** «يعني من الآخر…» in 3–4 short clauses.
 8. **The odd fact:** «والأغرب…»
 9. **Sign-off:** «ودي كانت حكاية …»
 10. **Last line:** «قولولنا، عايزين تعرفوا حكاية إيه المرة الجاية؟»
+
+- **The mid-video bio line (always, in every video, the user's rule for every skill):** one line, word for word:
+  «ولو عايز تعرف تعمل فيديوهات زي كده إزاي… دوس على اللينك اللي في البايو.»
+  - **Where:** 45–65 % into the video, right after a line that opens a question (a «طب…؟» or a cliffhanger), so the
+    viewer stays for the answer and the line never cuts a thought in half. Never in the hook, never inside an
+    explanation, never at the end.
+  - **The flow:** the question → the bio line → a short way back in («نرجع لـ…») → the answer at once.
+  - **On screen:** the drawing keeps moving behind it, a yellow pill «اللينك في البايو ↑» near the top, one soft `pop`.
+  - **Voice:** add to the style text "say the bio line warmly and quickly, like a friendly aside, then go straight back".
+  - It counts as part of the script: keep it word for word through the humanizer, in Egyptian Arabic even in a فصحى video.
 
 **Wording:**
 - Numbers are words in the script and digits in the caption, set with `CAPTEXT` in `episode.py`.

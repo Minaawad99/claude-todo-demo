@@ -18,6 +18,10 @@
   and YouTube Shorts titles, without being asked.
   The reference episode is «المد والجزر» (`videos/tides/`), the shared template `videos/_templates/sketch/`
   (its README lists the drawing helpers), the sound kit `videos/_templates/sketch/sfx/`.
+- **Every video, in every skill (sketch, animation, story-2d, law, and any skill made later), has the bio line in the
+  middle**, word for word: «ولو عايز تعرف تعمل فيديوهات زي كده إزاي… دوس على اللينك اللي في البايو.» It goes 45–65 % in, right after a line that
+  opens a question, then «نرجع لـ…» and the answer, so it never cuts the viewer's thought; a yellow pill «اللينك في البايو ↑»
+  shows during it. Details in each skill's script section.
 - **Sound without asking: sound effects only, in every video and every skill.** No background music of any kind
   unless the user asks for it for that video.
   `videos/audio/sfx.py` leaves music out unless run with `--music`; never pass it on your own.
