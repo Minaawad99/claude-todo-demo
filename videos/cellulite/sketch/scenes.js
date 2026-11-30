@@ -182,7 +182,7 @@ function cutF(o) { return CL.cut(CX0, CY0, CW, Object.assign({ sex: "f" }, o || 
 function cutM(o) { return CL.cut(CX0, CY0, CW, Object.assign({ sex: "m" }, o || {})).svg; }
 function CT(i, c) { var l = LN[i], ch = window.CHUNKS[i]; return l.start + (l.end - l.start) * (ch[c] || 0); }   // when chunk c of line i starts
 function chip(txt, x, y, col, k) { k = pop(k); if (k <= 0) return ""; var w = txt.length * 15 + 34; return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k) + ')', '<rect x="' + f(-w / 2) + '" y="-21" width="' + w + '" height="42" rx="8" fill="' + col + '"/>' + T(txt, 0, 9, 23, "#fbf8f1", 800)); }
-function thighInset(cx, cy, r, k, smooth, seed) { r *= 1 + .04 * Math.sin(window.__t * 2.4 + cx); return inset(cx, cy, r, smooth ? CL.smoothSkin(r) : CL.dimples(r, 1, seed), k); }
+function thighInset(cx, cy, r, k, smooth, seed) { r *= 1 + .04 * Math.sin(window.__t * 2.4 + cx); var ring = k > 0 ? '<circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(r + 8) + '" fill="none" stroke="' + ORANGE + '" stroke-width="3" stroke-dasharray="10 9" stroke-dashoffset="' + f(-window.__t * 40) + '" opacity="' + f(clamp(k)) + '"/>' : ''; return inset(cx, cy, r, smooth ? CL.smoothSkin(r) : CL.dimples(r, 1, seed), k) + ring; }
 function leader(x1, y1, x2, y2, k) { return k > 0 ? '<path d="M' + f(x1) + ' ' + f(y1) + ' L' + f(lerp(x1, x2, clamp(k))) + ' ' + f(lerp(y1, y2, clamp(k))) + '" stroke="' + INK + '" stroke-width="1.6" stroke-dasharray="5 5"/>' : ""; }
 function upArrows(sep, k, t, sYf) {   // the fat squeezed up between the cords
   var s = ""; for (var i = 0; i <= sep.length; i++) { var x = i === 0 ? CX0 + CW / 10 : i === sep.length ? CX0 + CW - CW / 10 : (sep[i - 1] + sep[i]) / 2, y = sYf(x) + 150 - 8 * Math.sin(t * 4 + i);

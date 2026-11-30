@@ -79,6 +79,11 @@ function cut(x0, y0, w, o) {
     }
   }
   g += cords;
+  // a vein and an artery running just above the fascia (real anatomy: the subdermal vessels lie at the base of the fat), blood running
+  var vb = function (x) { return fB - 14 + 4 * Math.sin((x - x0) * .03); }, vpts = xs.filter(function (x, i) { return i % 4 === 0; }).map(function (x) { return [x, vb(x)]; });
+  g += line(vpts, VES, 7) + line(vpts, "#f3b0a4", 3, ' stroke-dasharray="12 12" stroke-dashoffset="' + f(-now() * (o.est ? lerp(80, 25, o.est) : 80)) + '"');
+  var apts = vpts.map(function (p) { return [p[0], p[1] - 12]; });
+  g += line(apts, "#5b6f9a", 5) + line(apts, "#a9bde0", 2.2, ' stroke-dasharray="10 12" stroke-dashoffset="' + f(now() * 60) + '"');
   // pull arrows on the cords (women): the skin held down
   if (o.pull && sex === "f") sep.forEach(function (sx) { var y = dY(sx) + 40, p = cl(o.pull); g += '<g opacity="' + f(p) + '">' + line([[sx + 16, y], [sx + 16, y + 44 + 6 * Math.sin(now() * 4)]], ORANGE, 4) + '<path d="M' + f(sx + 8) + ' ' + f(y + 38 + 6 * Math.sin(now() * 4)) + ' l8 12 l8 -12" fill="none" stroke="' + ORANGE + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>'; });
   // dermis over the fat, with a vessel running through it
@@ -86,7 +91,7 @@ function cut(x0, y0, w, o) {
   g += '<path d="' + derm + '" fill="' + DER + '"/>' + line(dbot, INK, 1.8);
   var vy = function (x) { return (sY(x) + E + dY(x)) / 2 + 6; }, vp = xs.filter(function (x, i) { return i % 4 === 0; }).map(function (x) { return [x, vy(x)]; });
   var speed = o.est ? lerp(70, 22, o.est) : 70;
-  g += line(vp, VES, 6) + line(vp, "#f3b0a4", 2.4, ' stroke-dasharray="10 14" stroke-dashoffset="' + f(-now() * speed) + '"');
+  g += line(vp, VES, 7) + line(vp, "#f3b0a4", 3, ' stroke-dasharray="10 14" stroke-dashoffset="' + f(-now() * speed) + '"');
   // epidermis
   g += '<path d="' + smooth(surf) + ' L' + smooth(surf.map(function (p) { return [p[0], p[1] + E]; }).reverse()).slice(1) + ' Z" fill="' + EPI + '"/>' + line(surf.map(function (p) { return [p[0], p[1] + E]; }), EPID, 1.6);
   // outline of the cut face
