@@ -60,6 +60,17 @@ Captions in short chunks: `"chunk": 3.5` in `CFG`, and `SPLIT` for any chunk ove
 9. **Sign-off:** «ودي كانت حكاية …»
 10. **Last line:** «قولولنا، عايزين تعرفوا حكاية إيه المرة الجاية؟»
 
+
+**The mid-video bio line (always, the user's rule, the same as `story-2d`; it was missing here until «أزمة القلب»):**
+one spoken line about 50–65% into the video, right after a small cliffhanger so nobody leaves:
+- the cliffhanger: a line that opens a question the next line answers (heart attack: «بس فيه حباية صغيرة في بيتك، ممكن تفرق في الدقايق دي جامد…»);
+- the bio line, word for word: «ولو عايز تعرف تعمل فيديوهات زي كده إزاي… دوس على اللينك اللي في البايو.»;
+- back in: «نرجع لـ…» joined to the next step, which pays off the cliffhanger.
+
+On screen during the bio line the drawing keeps moving and a yellow pill «اللينك في البايو ↑» sits near the top, with one
+soft `pop`. Add to `style.txt`: "say the bio line warmly and quickly, like a friendly aside, then drop back into the
+explanation". Check for it before recording; a script without it is not finished.
+
 **Wording:**
 - Numbers are words in the script and digits in the caption, set with `CAPTEXT` in `episode.py`.
 - Short phrases; the template splits each line into caption chunks of about 5 words.
@@ -291,10 +302,6 @@ and check that the inset doesn't hide a face or a hand. Then commit and send it.
     user pastes it into the Facebook reel with Edit after it is published;
   - a short comment to pin.
 - **YouTube Shorts:** one title ending in `#shorts` and a two-line description.
-- **The bio link line, always** (the user's fixed rule after «أزمة القلب»): every description and caption above (the
-  TikTok description, the Instagram caption, the Facebook description and the YouTube description) carries this line,
-  word for word, on its own line before the hashtags:
-  `ولو عايز تعمل فيديوهات زي دي دوس على اللينك اللي في البايو`
 
 **Posting steps.** Remind the user briefly how to post:
 - **TikTok:** title, then description and hashtags in the caption; cover from the image; no ads disclosure; turn on the AI

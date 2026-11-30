@@ -106,20 +106,42 @@ shot([13, 2], still(W[0], W[1], W[2]), function (u, d, t) {
   var clock = HA.stopwatch(0, -20, 34, (t * .2) % 1), oops = T("؟", 0, 0, 60, INK, 800);
   return paper() + HA.balance(320, 300, 1.2, 1, oops, clock) + T("غلطان", 140, 620, 28, INK, 800) + T("التأخير", 500, 620, 28, ORANGE, 800) + check(140, 680, .9, at(u, .2, .4), OLIVE) + cross(500, 680, .8, at(u, .8, .4));
 });
-// 14 · step 2: if you're not allergic to aspirin and don't take a blood thinner…
-shot(14, still(W[0], W[1], W[2]), function (u, d, t) { return paper() + stepChip("2", 320, 120, at(u, 0, .3)) + HA.bottle(320, 440, 1.5); });
-function cond(txt, y, k) { return G("", '<rect x="90" y="' + (y - 28) + '" width="460" height="56" rx="10" fill="#f4ecdb" stroke="' + INK + '" stroke-width="2"/>' + T(txt, 530, y + 9, 24, INK, 800, "start") + '<rect x="110" y="' + (y - 18) + '" width="36" height="36" fill="#fff" stroke="' + INK + '" stroke-width="2"/>' + check(128, y, .6, at(k, .3, .4), OLIVE), at(k, 0, .3)); }
-shot([14, 1], still(W[0], W[1], W[2]), function (u, d, t) { return paper() + stepChip("2", 320, 120, 1) + HA.bottle(320, 330, 1) + cond("مش عندك حساسية منه", 560, u); });
-shot([14, 3], still(W[0], W[1], W[2]), function (u, d, t) { return paper() + stepChip("2", 320, 120, 1) + HA.bottle(320, 330, 1) + cond("مش عندك حساسية منه", 560, 2) + cond("مش بتاخد دوا سيولة", 650, u); });
-// 15 · chew one aspirin, about 300 mg; don't swallow it whole
+// 14 · the cliffhanger: «there's a small pill in your house that can make a big difference» — the medicine cabinet,
+//      its door opening on a glowing bottle we can't read yet
+function cabinet(t, open, reveal) {
+  var g = '<rect x="-600" y="-600" width="1840" height="1600" fill="#e9e0cb"/><rect x="-600" y="-600" width="1840" height="1600" fill="url(#grid)" opacity=".6"/>';
+  var b = HA.beat(t), glow = .35 + .35 * b;
+  g += '<rect x="150" y="220" width="340" height="400" fill="#b48a5e" stroke="' + INK + '" stroke-width="3"/><rect x="170" y="240" width="300" height="360" fill="#6b5640" stroke="' + INK + '" stroke-width="2"/>';
+  g += '<circle cx="320" cy="440" r="' + f(110 + 20 * b) + '" fill="#ffe08a" opacity="' + f(glow * open) + '" filter="url(#soft)"/>';
+  g += '<rect x="170" y="400" width="300" height="12" fill="#8f6b48" stroke="' + INK + '" stroke-width="1.6"/>';
+  g += G("", '<rect x="196" y="350" width="40" height="50" rx="4" fill="#8aa4bd" stroke="' + INK + '" stroke-width="1.6"/><rect x="404" y="330" width="44" height="70" rx="4" fill="#d8ccae" stroke="' + INK + '" stroke-width="1.6"/>', open);
+  g += G("", reveal > 0 ? appear(reveal, HA.bottle(320, 520, .55)) : '<path d="M290 470 h60 v110 h-60 Z" fill="#2a2016" opacity=".85"/>' + T("؟", 320, 550, 54, "#ffe08a", 800), open);
+  var w = 300 * (1 - .82 * open);
+  g += '<path d="M470 240 L' + f(470 - w) + ' ' + f(240 - 26 * open) + ' L' + f(470 - w) + ' ' + f(600 + 26 * open) + ' L470 600 Z" fill="#c79c6c" stroke="' + INK + '" stroke-width="2.6"/>' +
+       '<circle cx="' + f(470 - w + 18 * (1 - open)) + '" cy="420" r="7" fill="#e2c26a" stroke="' + INK + '" stroke-width="1.6"/>';
+  return g;
+}
+shot(14, still(W[0], W[1], W[2]), function (u, d, t) { return cabinet(t, at(u, .3, 1.4), 0); });
+shot([14, 2], still(W[0], W[1], W[2]), function (u, d, t) { return cabinet(t, 1, 0) + HA.stopwatch(110, 150, 50, (t * .3) % 1); });
+// 15 · the bio line: the cabinet keeps glowing behind, a yellow pill «اللينك في البايو ↑» near the top
 shot(15, still(W[0], W[1], W[2]), function (u, d, t) {
+  var k = pop(at(u, .3, .4)), bob = 4 * Math.sin(t * 3);
+  return cabinet(t, 1, 0) + HA.stopwatch(110, 150, 50, (t * .3) % 1) + G('translate(320 ' + f(110 + bob) + ') scale(' + f(k) + ')', '<rect x="-150" y="-34" width="300" height="68" rx="34" fill="#f2c230" stroke="' + INK + '" stroke-width="2.6"/>' + T("اللينك في البايو ↑", 0, 12, 32, "#1a1a1a", 900));
+});
+// 16 · back to the heart: step 2 is that pill — if you're not allergic to aspirin and don't take a blood thinner…
+shot(16, still(W[0], W[1], W[2]), function (u, d, t) { return paper() + stepChip("2", 320, 120, at(u, 0, .3)) + HA.bottle(320, 440, 1.5); });
+function cond(txt, y, k) { return G("", '<rect x="90" y="' + (y - 28) + '" width="460" height="56" rx="10" fill="#f4ecdb" stroke="' + INK + '" stroke-width="2"/>' + T(txt, 530, y + 9, 24, INK, 800, "start") + '<rect x="110" y="' + (y - 18) + '" width="36" height="36" fill="#fff" stroke="' + INK + '" stroke-width="2"/>' + check(128, y, .6, at(k, .3, .4), OLIVE), at(k, 0, .3)); }
+shot([16, 2], still(W[0], W[1], W[2]), function (u, d, t) { return paper() + stepChip("2", 320, 120, 1) + HA.bottle(320, 330, 1) + cond("مش عندك حساسية منه", 560, u); });
+shot([16, 4], still(W[0], W[1], W[2]), function (u, d, t) { return paper() + stepChip("2", 320, 120, 1) + HA.bottle(320, 330, 1) + cond("مش عندك حساسية منه", 560, 2) + cond("مش بتاخد دوا سيولة", 650, u); });
+// 15 · chew one aspirin, about 300 mg; don't swallow it whole
+shot(17, still(W[0], W[1], W[2]), function (u, d, t) {
   var ch = Math.sin(t * 9) > 0; return paper() + head2(320, 300, 5, { eyes: .8, brows: "worried", mouth: ch ? "open" : "neutral" }) + HA.pill(320, 640, .9, { crush: at(u, .8, 1) }) + numBox("300 mg", 320, 740, at(u, .3, .3), 26);
 });
-shot([15, 2], still(W[0], W[1], W[2]), function (u, d, t) { return paper() + HA.pill(320, 380, 1.6) + T("صحيحة", 320, 520, 34, INK, 800) + cross(320, 380, 1.8, at(u, .2, .5)); });
+shot([17, 2], still(W[0], W[1], W[2]), function (u, d, t) { return paper() + HA.pill(320, 380, 1.6) + T("صحيحة", 320, 520, 34, INK, 800) + cross(320, 380, 1.8, at(u, .2, .5)); });
 // 16 · why chew? it reaches the blood much faster and stops the clot from growing
-shot(16, still(W[0], W[1], W[2]), function (u, d, t) { return paper() + HA.vessel(-40, 680, 400, 120, { clot: .3 + .25 * at(u, 0, d), stuck: .3 + .4 * at(u, 0, d) }) + T("؟", 540, 170, 110, ORANGE, 800); });
-shot([16, 1], still(W[0], W[1], W[2]), function (u, d, t) { return paper() + HA.vessel(-40, 680, 400, 120, { clot: .55, stuck: .7, asp: at(u, .1, .6) }) + chip("أسرع", 150, 170, ORANGE, at(u, .3, .3), 24) + arrow(240, 170, 420, 170, ORANGE, 5, at(u, .5, .4)); });
-shot([16, 3], still(W[0], W[1], W[2]), function (u, d, t) { return paper() + HA.vessel(-40, 680, 400, 120, { clot: .55, stuck: .7, asp: 1 }) + label(330, 400, 250, 200, "الجلطة وقفت", OLIVE, at(u, .2, .5), 22); });
+shot(18, still(W[0], W[1], W[2]), function (u, d, t) { return paper() + HA.vessel(-40, 680, 400, 120, { clot: .3 + .25 * at(u, 0, d), stuck: .3 + .4 * at(u, 0, d) }) + T("؟", 540, 170, 110, ORANGE, 800); });
+shot([18, 1], still(W[0], W[1], W[2]), function (u, d, t) { return paper() + HA.vessel(-40, 680, 400, 120, { clot: .55, stuck: .7, asp: at(u, .1, .6) }) + chip("أسرع", 150, 170, ORANGE, at(u, .3, .3), 24) + arrow(240, 170, 420, 170, ORANGE, 5, at(u, .5, .4)); });
+shot([18, 3], still(W[0], W[1], W[2]), function (u, d, t) { return paper() + HA.vessel(-40, 680, 400, 120, { clot: .55, stuck: .7, asp: 1 }) + label(330, 400, 250, 200, "الجلطة وقفت", OLIVE, at(u, .2, .5), 22); });
 // 17 · step 3: sit half up, back against the wall, knees bent (side view)
 var SX = 190, SFL = 700, SIT_TILT = 14;
 function sitting(t, o) {
@@ -128,61 +150,61 @@ function sitting(t, o) {
   return PERSON.side(p);
 }
 function wall() { return paper() + '<rect x="-600" y="-600" width="1840" height="' + (SFL + 600) + '" fill="#e9e0cb"/><rect x="-600" y="' + SFL + '" width="1840" height="600" fill="#e3d7bd"/>' + HA.line([[-600, SFL], [1240, SFL]], INK, 2.4) + '<rect x="40" y="-600" width="90" height="' + (SFL + 600) + '" fill="#d8ccae" stroke="' + INK + '" stroke-width="2.4"/>'; }
-shot(17, still(W[0], W[1], W[2]), function (u, d, t) { return wall() + appear(at(u, 0, .5), sitting(t).svg) + stepChip("3", 320, 120, at(u, 0, .3)); });
-shot([17, 2], still(W[0], W[1], W[2]), function (u, d, t) { return wall() + sitting(t).svg + stepChip("3", 320, 120, 1) + label(150, 420, 120, 250, "ضهرك على الحيطة", OLIVE, at(u, 0, .5), 20); });
-shot([17, 3], fly(W, [360, 560, 1.4], 1.8), function (u, d, t) { return wall() + sitting(t).svg + stepChip("3", 320, 120, 1) + label(150, 420, 120, 250, "ضهرك على الحيطة", OLIVE, 1, 20) + label(400, 560, 520, 430, "ركبك مثنية", OLIVE, at(u, .4, .5), 18); });
+shot(19, still(W[0], W[1], W[2]), function (u, d, t) { return wall() + appear(at(u, 0, .5), sitting(t).svg) + stepChip("3", 320, 120, at(u, 0, .3)); });
+shot([19, 2], still(W[0], W[1], W[2]), function (u, d, t) { return wall() + sitting(t).svg + stepChip("3", 320, 120, 1) + label(150, 420, 120, 250, "ضهرك على الحيطة", OLIVE, at(u, 0, .5), 20); });
+shot([19, 3], fly(W, [360, 560, 1.4], 1.8), function (u, d, t) { return wall() + sitting(t).svg + stepChip("3", 320, 120, 1) + label(150, 420, 120, 250, "ضهرك على الحيطة", OLIVE, 1, 20) + label(400, 560, 520, 430, "ركبك مثنية", OLIVE, at(u, .4, .5), 18); });
 // 18 · don't lie flat; loosen the belt and collar; leave the door open for the ambulance
-shot(18, fly([360, 560, 1.4], W, 1.8), function (u, d, t) {
+shot(20, fly([360, 560, 1.4], W, 1.8), function (u, d, t) {
   var lie = PERSON.side(life(t, { x: 0, y: 0, s: .42, rot: -90, outfit: "home", face: { eyes: .6 } }));
   return wall() + sitting(t).svg + iconBox(520, 160, 170, '<g transform="translate(-10 40)">' + lie.svg + '</g>' + cross(0, 0, 1.1, at(u, .5, .5)), at(u, .2, .3));
 });
-shot([18, 1], still(W[0], W[1], W[2]), function (u, d, t) { var m = sitting(t), h = m.joints.head; return wall() + m.svg + label(SX + 14, SFL - 60, 420, 640, "فك الحزام", OLIVE, at(u, 0, .5), 20) + label(h[0] + 6, h[1] + 52, 440, 300, "والياقة", OLIVE, at(u, .4, .5), 20); });
-shot([18, 2], fly(W, [380, 393, .82], 1.8), function (u, d, t) {
+shot([20, 1], still(W[0], W[1], W[2]), function (u, d, t) { var m = sitting(t), h = m.joints.head; return wall() + m.svg + label(SX + 14, SFL - 60, 420, 640, "فك الحزام", OLIVE, at(u, 0, .5), 20) + label(h[0] + 6, h[1] + 52, 440, 300, "والياقة", OLIVE, at(u, .4, .5), 20); });
+shot([20, 2], fly(W, [380, 393, .82], 1.8), function (u, d, t) {
   return paper() + HA.room(SFL, at(u, .6, 1.4), 470) + '<rect x="40" y="-600" width="90" height="' + (SFL + 600) + '" fill="#d8ccae" stroke="' + INK + '" stroke-width="2.4"/>' + sitting(t).svg + label(560, 450, 640, 300, "مفتوح", BLUE, at(u, 1.6, .5), 22);
 });
 // 19 · then don't move at all; every step makes the heart work harder
-shot(19, still(W[0], W[1], W[2]), function (u, d, t) {
+shot(21, still(W[0], W[1], W[2]), function (u, d, t) {
   var walk = PERSON.side(life(t, Object.assign({ x: 0, y: 0, s: .32, dir: 1, outfit: "home" }, PERSON.walkPose(t * 4, 1))));
   return wall() + sitting(t, { face: { eyes: .2, brows: "neutral", mouth: "neutral" } }).svg + iconBox(520, 160, 170, '<g transform="translate(0 0)">' + walk.svg + '</g>' + cross(0, 0, 1.1, at(u, .4, .5)), at(u, .1, .3));
 });
-shot([19, 1], still(W[0], W[1], W[2]), function (u, d, t) {
+shot([21, 1], still(W[0], W[1], W[2]), function (u, d, t) {
   return wall() + sitting(t, { face: { eyes: .2, brows: "neutral", mouth: "neutral" } }).svg + iconBox(520, 160, 170, HA.heart(0, 14, .36, {}), at(u, 0, .3)) + chip("بيتعب", 520, 290, ORANGE, at(u, .4, .3), 20);
 });
 // 20 · many think coughing hard over and over will save your heart — no
-shot(20, still(W[0], W[1], W[2]), function (u, d, t) {
+shot(22, still(W[0], W[1], W[2]), function (u, d, t) {
   var cough = Math.sin(t * 7) > .2, s = "";
   for (var i = 0; i < 3; i++) { var k = (t * 2 + i / 3) % 1; s += G("", '<path d="M' + f(MX + 40 + k * 70) + ' ' + f(HY - 150 * S + i * 14) + ' q14 -8 28 0" stroke="' + INK + '" stroke-width="3" fill="none" stroke-linecap="round"/>', 1 - k); }
   return roomMan(t, { face: { eyes: cough ? .2 : .7, brows: "worried", mouth: cough ? "open" : "frown" }, nod: cough ? .15 : 0 }) + s + chip("كحّ جامد", 470, 160, "#6d6a64", at(u, .3, .3), 22);
 });
-shot([20, 3], still(W[0], W[1], W[2]), function (u, d, t) { return roomMan(t) + chip("كحّ جامد", 470, 160, "#6d6a64", 1, 22) + cross(470, 160, 1.3, at(u, 0, .5)); });
+shot([22, 3], still(W[0], W[1], W[2]), function (u, d, t) { return roomMan(t) + chip("كحّ جامد", 470, 160, "#6d6a64", 1, 22) + cross(470, 160, 1.3, at(u, 0, .5)); });
 // 21 · coughing has no evidence behind it, and wastes the ambulance's time
-shot(21, still(W[0], W[1], W[2]), function (u, d, t) {
+shot(23, still(W[0], W[1], W[2]), function (u, d, t) {
   return paper() + '<rect x="90" y="220" width="460" height="230" rx="18" fill="#e3efd9" stroke="' + INK + '" stroke-width="2.4"/>' + T("انشر الرسالة دي…", 525, 280, 24, INK, 800, "start") + T("كحّ جامد كل ثانيتين", 525, 330, 24, INK, 700, "start") + T("هيشغّل قلبك!", 525, 380, 24, INK, 700, "start") +
     cross(320, 335, 2.4, at(u, .3, .6)) + G("", T("ملهاش أي دليل", 320, 560, 38, ORANGE, 800), at(u, .9, .3));
 });
-shot([21, 2], still(W[0], W[1], W[2]), function (u, d, t) { return paper() + HA.phone(320, 400, 1.2, { k: 1, call: true }) + HA.stopwatch(500, 640, 60, (t * .25) % 1) + T("كل ثانية بتفرق", 320, 720, 28, ORANGE, 800); });
+shot([23, 2], still(W[0], W[1], W[2]), function (u, d, t) { return paper() + HA.phone(320, 400, 1.2, { k: 1, call: true }) + HA.stopwatch(500, 640, 60, (t * .25) % 1) + T("كل ثانية بتفرق", 320, 720, 28, ORANGE, 800); });
 // 22 · bottom line: call, chew, sit, stay still — four numbered boxes
 var REC = [[180, 230], [460, 230], [180, 560], [460, 560]];
 function recap(t, n) {
   var b = [HA.phone(0, 0, .55, { k: 1 }), HA.pill(0, 0, .8, {}) + HA.bottle(0, -40, .4).replace("", ""), sitting(t).svg.replace(/^/, ""), ""];
   var s = paper();
   for (var i = 0; i < 4; i++) {
-    var k = at(t - chunkT(22, Math.min(3, i + 1)) - (i === 3 ? .7 : 0), 0, .3), x = REC[i][0], y = REC[i][1];
+    var k = at(t - chunkT(24, Math.min(3, i + 1)) - (i === 3 ? .7 : 0), 0, .3), x = REC[i][0], y = REC[i][1];
     var art = i === 0 ? HA.phone(0, 0, .55, { k: 1 }) : i === 1 ? HA.pill(0, 10, .9, {}) : i === 2 ? '<g transform="translate(-' + f((SX + 70) * .38) + ' -' + f((SFL - 150) * .38) + ') scale(.38)">' + sitting(t).svg + '</g>' : '<g transform="translate(-' + f((SX + 70) * .38) + ' -' + f((SFL - 150) * .38) + ') scale(.38)">' + sitting(t, { face: { eyes: .2 } }).svg + '</g>' + T("ثابت", 0, 128, 24, ORANGE, 800);
     s += G("", '<rect x="' + (x - 125) + '" y="' + (y - 145) + '" width="250" height="290" fill="#f4ecdb" stroke="' + INK + '" stroke-width="2"/>' + G('translate(' + x + ' ' + y + ')', art) + callout(String(i + 1), x - 105, y - 125, 1, 18), k);
   }
   return s;
 }
-shot([22, 1], still(W[0], W[1], W[2]), function (u, d, t) { return recap(t); });
+shot([24, 1], still(W[0], W[1], W[2]), function (u, d, t) { return recap(t); });
 // 23 · the oddest: about one heart attack in five passes without its owner feeling it at all
 function oneIn5(k) { return appear(k, N("1", 410, 170, 70, ORANGE) + T("من", 320, 160, 44, ORANGE, 800) + N("5", 230, 170, 70, ORANGE)); }
 var H5 = [[120, 300], [320, 300], [520, 300], [220, 520], [420, 520]];
-shot(23, still(W[0], W[1], W[2]), function (u, d, t) { var s = paper(); H5.forEach(function (p, i) { s += appear(at(u, .1 + i * .15, .3), HA.heart(p[0], p[1], .45, {})); }); return s; });
-shot([23, 1], still(W[0], W[1], W[2]), function (u, d, t) {
+shot(25, still(W[0], W[1], W[2]), function (u, d, t) { var s = paper(); H5.forEach(function (p, i) { s += appear(at(u, .1 + i * .15, .3), HA.heart(p[0], p[1], .45, {})); }); return s; });
+shot([25, 1], still(W[0], W[1], W[2]), function (u, d, t) {
   var s = paper(); H5.forEach(function (p, i) { s += i === 4 ? HA.heart(p[0], p[1], .45, { block: 1, dead: .6 }) : dim(at(u, .2, .4), HA.heart(p[0], p[1], .45, {})); });
   return s + G("", '<circle cx="420" cy="520" r="120" fill="none" stroke="' + ORANGE + '" stroke-width="4" stroke-dasharray="12 8"/>', at(u, .2, .4)) + oneIn5(at(u, .4, .4));
 });
-shot([23, 2], still(W[0], W[1], W[2]), function (u, d, t) {
+shot([25, 2], still(W[0], W[1], W[2]), function (u, d, t) {
   var s = paper(); H5.forEach(function (p, i) { s += i === 4 ? HA.heart(p[0], p[1], .45, { block: 1, dead: .6 }) : dim(1, HA.heart(p[0], p[1], .45, {})); });
   return s + '<circle cx="420" cy="520" r="120" fill="none" stroke="' + ORANGE + '" stroke-width="4" stroke-dasharray="12 8"/>' + oneIn5(1) + chip("من غير أعراض", 220, 690, INK, at(u, .2, .3), 24);
 });

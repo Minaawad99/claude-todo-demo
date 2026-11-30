@@ -62,19 +62,21 @@ rec(CH(0, 11, .55), 'exhale', 0.3, 0.36, 1.0, 1.0, 'whoosh', 0.15); a(L(11) + 0.
 a(L(12) + 0.1, 'ping', 0.25); for (let k = 0; k < 3; k++) rec(CH(0, 12, .25) + 0.15 + k * 0.5, 'dial', 0.2, 1 + k, 0.16, 1.0, 'tick', 0.3);
 rec(CH(0, 12, .55), 'siren', 0.14, 1.0, 1.6, 1.0, null); scribble(CH(0, 12, .8) + 0.2);
 a(L(13) + 0.5, 'clank', 0.18); scribble(L(13) + 2.6);
-// 14–16 · step 2: the bottle, the ticks, chewing, the clot stops
-a(L(14) + 0.1, 'ping', 0.25); scribble(CH(0, 14, .25) + 0.4); scribble(CH(0, 14, .75) + 0.4);
-for (let k = 0; k < 4; k++) a(L(15) + 0.8 + k * 0.35, 'snip', 0.18); ding(L(15) + 1.3); scribble(CH(0, 15, .7) + 0.2);
-rec(L(16) + 0.1, 'water-rush', 0.12, 3, D(16), 1.0, 'fill', 0.1); a(CH(0, 16, .3) + 0.3, 'whoosh', 0.2); lab(16, 3.0);
+// 14–15 · the cliffhanger (the cabinet opens) and the bio line (the yellow pill pops)
+a(L(14) + 0.4, 'creak', 0.1); rec(L(14) + 1.0, 'heartbeat', 0.2, 0, D(14), 1.0, 'bump', 0.15); a(L(15) + 0.35, 'pop', 0.35);
+// 16–18 · step 2: the bottle, the ticks, chewing, the clot stops
+a(L(16) + 0.1, 'ping', 0.25); scribble(CH(0, 16, .45) + 0.4); scribble(CH(0, 16, .85) + 0.4);
+for (let k = 0; k < 4; k++) a(L(17) + 0.8 + k * 0.35, 'snip', 0.18); ding(L(17) + 1.3); scribble(CH(0, 17, .7) + 0.2);
+rec(L(18) + 0.1, 'water-rush', 0.12, 3, D(18), 1.0, 'fill', 0.1); a(CH(0, 18, .3) + 0.3, 'whoosh', 0.2); lab(18, 3.0);
 // 17–19 · step 3: sit down, the labels, the door opens, a slow breath
-a(L(17) + 0.1, 'ping', 0.25); a(L(17) + 0.4, 'thud', 0.2); lab(17, 1.8); lab(17, 2.8);
-scribble(L(18) + 0.8); lab(18, 1.2); lab(18, 1.6); a(CH(0, 18, .6) + 0.7, 'creak', 0.12);
-rec(L(19) + 0.6, 'exhale', 0.22, 0.36, 1.0, 1.0, 'whoosh', 0.12); scribble(L(19) + 0.7); rec(CH(0, 19, .4), 'heartbeat', 0.22, 0, 1.6, 1.0, 'bump', 0.15);
+a(L(19) + 0.1, 'ping', 0.25); a(L(19) + 0.4, 'thud', 0.2); lab(19, 1.8); lab(19, 2.8);
+scribble(L(20) + 0.8); lab(20, 1.2); lab(20, 1.6); a(CH(0, 20, .6) + 0.7, 'creak', 0.12);
+rec(L(21) + 0.6, 'exhale', 0.22, 0.36, 1.0, 1.0, 'whoosh', 0.12); scribble(L(21) + 0.7); rec(CH(0, 21, .4), 'heartbeat', 0.22, 0, 1.6, 1.0, 'bump', 0.15);
 // 20–21 · the myth: coughing, «لأ», the chain message crossed out
-rec(L(20) + 0.2, 'cough', 0.32, 0.85, 1.8, 1.0, 'pop', 0.25); scribble(CH(0, 20, .9)); paper(L(21) + 0.05); scribble(L(21) + 0.4); rec(CH(0, 21, .6), 'clock-ticking', 0.2, 0.1, 1.4, 1.0, null);
+rec(L(22) + 0.2, 'cough', 0.32, 0.85, 1.8, 1.0, 'pop', 0.25); scribble(CH(0, 22, .9)); paper(L(23) + 0.05); scribble(L(23) + 0.4); rec(CH(0, 23, .6), 'clock-ticking', 0.2, 0.1, 1.4, 1.0, null);
 // 22–23 · the recap boxes, one in five
-for (let k = 0; k < 4; k++) a(CH(0, 22, [.18, .45, .72, .9][k]) + 0.05, 'pop', 0.25);
-for (let k = 0; k < 5; k++) a(L(23) + 0.15 + k * 0.15, 'tick', 0.14); ding(CH(0, 23, .25) + 0.5); paper(CH(0, 23, .7) + 0.2);
+for (let k = 0; k < 4; k++) a(CH(0, 24, [.18, .45, .72, .9][k]) + 0.05, 'pop', 0.25);
+for (let k = 0; k < 5; k++) a(L(25) + 0.15 + k * 0.15, 'tick', 0.14); ding(CH(0, 25, .25) + 0.5); paper(CH(0, 25, .7) + 0.2);
 
 // music plays only when sfx.py is run with --music, and that only when the user asked for music in this video
 const MUSIC = has('music-soft') ? 'music-soft' : null;
