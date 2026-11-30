@@ -291,6 +291,10 @@ and check that the inset doesn't hide a face or a hand. Then commit and send it.
     user pastes it into the Facebook reel with Edit after it is published;
   - a short comment to pin.
 - **YouTube Shorts:** one title ending in `#shorts` and a two-line description.
+- **The bio link line, always** (the user's fixed rule after «أزمة القلب»): every description and caption above (the
+  TikTok description, the Instagram caption, the Facebook description and the YouTube description) carries this line,
+  word for word, on its own line before the hashtags:
+  `ولو عايز تعمل فيديوهات زي دي دوس على اللينك اللي في البايو`
 
 **Posting steps.** Remind the user briefly how to post:
 - **TikTok:** title, then description and hashtags in the caption; cover from the image; no ads disclosure; turn on the AI
