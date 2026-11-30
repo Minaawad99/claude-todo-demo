@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@700;800&family=Noto+Serif:wght@800&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#d9d0bb}svg{display:block}</style></head><body>
+<svg id="s" width="1980" height="1780" viewBox="0 0 1980 1780"><defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#d9ccb0"/></pattern><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#2a2016" stroke-width="1" opacity=".3"/></pattern></defs><g id="g"></g></svg>
+<script src="../timing.js"></script><script>window.CHUNKS = window.TIMING.lines.map(function(){return [0];});</script>
+<script src="../../_templates/people/person.js"></script>
+<script src="draw.js"></script>
+<script src="../../_templates/sketch/_helpers.js"></script>
+<script>
+var out = "", T0 = +(location.hash.slice(1) || 1.3);
+function panel(i, cap, inner) {
+  var x = 20 + (i % 3) * 660, y = 20 + Math.floor(i / 3) * 880, id = "c" + i;
+  out += '<g transform="translate(' + x + ' ' + y + ')"><clipPath id="' + id + '"><rect width="640" height="786"/></clipPath><rect width="640" height="840" fill="#eee5d0" stroke="#2a2016" stroke-width="2"/>' +
+    '<g clip-path="url(#' + id + ')">' + paper() + inner + '</g><text x="320" y="822" text-anchor="middle" style="font:800 26px \'Noto Sans Arabic\';fill:#2a2016">' + cap + '</text></g>';
+}
+var t = T0;
+panel(0, "قاعد على المكتب", SL.office({ x: 210, floor: 640, t: t, face: { mouth: "neutral" } }).svg);
+panel(1, "الكعب فوق + أشعة", SL.office({ x: 210, floor: 640, t: t, lift: 1, roll: true, xray: 1, sol: 1, face: { mouth: "smile" } }).svg);
+panel(2, "السمانة مفتوحة", SL.calf(400, 720, 1.05, { cut: 1, t: t }).svg);
+panel(3, "السوليوس منوّرة + كعب فوق", SL.calf(400, 720, 1.05, { cut: 1, sol: 1, dimGas: 1, lift: 1, t: t }).svg);
+panel(4, "عضلة شغالة بتسحب السكر", SL.capillary(60, 200, 520, { work: 1, t: t }));
+panel(5, "عضلة نايمة + تشبيهات", SL.capillary(60, 120, 520, { sleep: 1, t: t }) + G("translate(120 560)", SL.queue(t)) + G("translate(300 580)", SL.lamp(.5, t, false)) + G("translate(420 580)", SL.lamp(.7, t, true)) + SL.clock(540, 600, 50, t, .5) + SL.pie(80, 700, 40, .15, 1));
+document.getElementById("g").innerHTML = out;
+</script></body></html>
