@@ -5,7 +5,7 @@
    tibia), is broad and flat, shows on both sides below the gastrocnemius, and runs into the Achilles tendon to the heel.
    The capillary-and-fibre block is cut open the way «طب إزاي؟» v20 draws molecules passing into tissue. */
 var SL = (function () {
-var SKIN = "#e0a98a", SKIND = "#c07f62", MUS = "#c1584c", SOLM = "#8f3a30", MUSD = "#93392f", MUSL = "#e08a78", SOL = "#d0703a", TEND = "#efe3c8",
+var PANTS = "#3b3f4a", PANTSD = "#2a2d36", SKIN = "#e0a98a", SKIND = "#c07f62", MUS = "#c1584c", SOLM = "#8f3a30", MUSD = "#93392f", MUSL = "#e08a78", SOL = "#d0703a", TEND = "#efe3c8",
     BONE = "#efe6cf", BONED = "#cdbf9c", SUGAR = "#e9b949", RBC = "#b8433a", SHOE = "#2e2a26", WOODC = "#a9784d", WOODD = "#7c5434";
 function pts(a) { return a.map(function (p) { return f(p[0]) + " " + f(p[1]); }); }
 function smooth(a, close) {   // a quadratic spline through the midpoints (same as the person kit's outlines)
@@ -35,11 +35,9 @@ function seated(x, hipY, floor, lift, t, face, lean) {
   var base = seatedPose(lift, t, face, lean);
   function P(near, far, y) { return PERSON.side(Object.assign({ x: x, y: y, s: S, dir: 1 }, base, { legs: [Object.assign({}, base.legs[0], near), Object.assign({}, base.legs[1], far)] })); }
   function low(q) { return Math.max(q[0][1], q[1][1]); }
-  var rest = P({ hip: 86, knee: 86, ankle: 0 }, { hip: 80, knee: 74 }, hipY), y = hipY + floor - low(rest.joints.foot0);
+  var far = { hip: 86, knee: 86, ankle: 0 }, rest = P({ hip: 86, knee: 86, ankle: 0 }, far, hipY), y = hipY + floor - low(rest.joints.foot0), dz = 0;   // the far leg beside the near one, both feet flat
   // the far foot: bend its knee until its sole is on the floor too
-  var lo = 30, hi = 120; for (var i = 0; i < 22; i++) { var m = (lo + hi) / 2; if (low(P({}, { hip: 80, knee: m, ankle: 80 - m }, y).joints.foot1) > floor) lo = m; else hi = m; }
-  var far = { hip: 80, knee: (lo + hi) / 2, ankle: 80 - (lo + hi) / 2 }, dz = 0;
-  if (lift > 0) { lo = 0; hi = 40; for (var k = 0; k < 18; k++) { var d = (lo + hi) / 2; if (P({ hip: 86 + d, knee: 86 + d }, far, y).joints.foot0[1][1] > floor) lo = d; else hi = d; } dz = (lo + hi) / 2; }
+  if (lift > 0) { var lo = 0, hi = 40; for (var k = 0; k < 18; k++) { var d = (lo + hi) / 2; if (P({ hip: 86 + d, knee: 86 + d }, far, y).joints.foot0[1][1] > floor) lo = d; else hi = d; } dz = (lo + hi) / 2; }
   return P({ hip: 86 + dz, knee: 86 + dz }, far, y);
 }
 function chair(x, seatY, floor) {
@@ -67,9 +65,9 @@ function calfOverlay(j, xray, sol, t) {
   var s = L / 98;   // local units: knee at (0,0), ankle at (0,98); back of the leg is -x (he faces right)
   var tr = "translate(" + f(K[0]) + " " + f(K[1]) + ") rotate(" + f(-ang) + ") scale(" + f(s) + ")";
   var out = [[-16, 16], [-20, 30], [-21, 44], [-17, 60], [-11, 76], [-9, 90], [-8, 100], [9, 100], [10, 86], [11, 60], [12, 36], [13, 16]];
-  var g = shape(out, SKIN, 2.2);
-  g += curve([[-12, 72], [-9, 90]], SKIND, 1.4);
-  if (xray > 0) {
+  if (!(xray > 0)) return "";
+  var g = shape(out, PANTS, 2.2);
+  {
     var gas = [[-15, 18], [-19.5, 30], [-19, 44], [-14, 56], [-8, 60], [-5, 48], [-6, 30], [-8, 18]];
     var so = [[-8, 26], [-15, 40], [-18, 52], [-14, 66], [-10, 78], [-7, 84], [-4, 74], [-2, 54], [-3, 36]];
     var gx = G("", shape(so, mixc(SOLM, SOL, sol), 1.4) + line([[-7, 82], [-7.5, 100]], TEND, 3.2) + G("", shape(gas, MUS, 1.4), 1 - .55 * sol) +
@@ -77,7 +75,6 @@ function calfOverlay(j, xray, sol, t) {
     if (sol > 0) for (var i = 0; i < 3; i++) { var u = ((t || 0) * .8 + i / 3) % 1; gx += G("", '<circle cx="' + f(-12 + 6 * u) + '" cy="' + f(40 + 36 * u) + '" r="1.6" fill="' + SUGAR + '" stroke="' + INK + '" stroke-width=".5"/>', sol * (1 - u)); }
     g += gx;
   }
-  g += shape([[-17, 8], [-18, 18], [14, 18], [14, 8], [0, 5]], "#3b3f4a", 1.8) + line([[-16, 13], [13, 13]], "#2a2d36", 1);   // the rolled trouser cuff
   return G(tr, g);
 }
 function office(o) {
@@ -104,15 +101,15 @@ function calf(x, floor, s, o) {
   // the shank goes straight up from the ankle; the contraction thickens the soleus a little
   var c = o.sol ? .5 + .5 * (o.lift || 0) : 0, k = an;
   function S2(p) { return [k[0] + p[0], k[1] + p[1]]; }
-  var leg = [[30, -470], [34, -380], [36, -250], [32, -120], [30, -40], [26, 0], [-40, 6], [-46, -40], [-54, -110], [-76, -200], [-114 - 4 * c, -280], [-130 - 6 * c, -350], [-122, -420], [-104, -470]].map(S2);
-  g += shape(leg, SKIN, 2.6);
+  var leg = [[30, -470], [34, -380], [36, -250], [32, -120], [30, -40], [26, 0], [-40, 6], [-46, -40], [-54, -110], [-76, -200], [-114 - 4 * c, -280], [-130 - 6 * c, -350], [-124, -420], [-112, -500], [-104, -620], [30, -620], [30, -470]].map(S2);
+  var bare = o.bare; g += shape(leg, bare ? SKIN : PANTS, 2.6);
   g += '<path d="' + smooth(foot, true) + '" fill="' + SKIN + '" stroke="' + INK + '" stroke-width="2.6"/>';
   // shoe (sneaker) on the foot
   var shoe = [[-158, -4], [-160, 4], [-140, 16], [40, 14], [66, 6], [62, -12], [24, -30], [-30, -46], [-60, -54], [-96, -64], [-148, -46]].map(rot);
   g += '<path d="' + smooth(shoe, true) + '" fill="' + SHOE + '" stroke="' + INK + '" stroke-width="2.6"/>' + line([[-158, 6], [60, 6]].map(rot), "#f4f2ec", 5) +
        line([[-150, -30], [-96, -54]].map(rot), "#5a534c", 2) + line([[-40, -40], [-20, -26], [0, -30]].map(rot), "#f4f2ec", 2);
-  // sock band at the ankle
-  g += shape([[-44, -6], [-42, -26], [30, -28], [30, -4], [26, 4], [-40, 6]].map(S2), "#f4f2ec", 2);
+  if (bare) g += shape([[-44, -6], [-42, -26], [30, -28], [30, -4], [26, 4], [-40, 6]].map(S2), "#f4f2ec", 2);   // sock band
+  else g += shape([[-48, 8], [-50, -40], [34, -40], [32, 4]].map(S2), PANTS, 2.6) + line([[-46, -4], [30, -6]].map(S2), PANTSD, 1.6);   // the trouser hem over the shoe
   var cut = clamp(o.cut || 0);
   if (cut > 0) {
     // inside: the tibia (front) and the fibula, the soleus under the gastrocnemius, the Achilles tendon into the heel bone
@@ -148,10 +145,10 @@ function calf(x, floor, s, o) {
     var id = "cl" + (++CLIPN);
     g += '<clipPath id="' + id + '"><path d="' + smooth(leg, true) + '"/></clipPath>' + G("", '<g clip-path="url(#' + id + ')">' + inner + '</g>', cut) + '<path d="' + smooth(leg, true) + '" fill="none" stroke="' + INK + '" stroke-width="2.6"/>';
   } else {
-    g += curve([[-60, -440], [-96, -360], [-90, -280], [-60, -230]].map(S2), SKIND, 2) + curve([[-44, -150], [-46, -60], [-44, -10]].map(S2), SKIND, 1.6);   // calf bulge, Achilles line
+    g += bare ? curve([[-60, -440], [-96, -360], [-90, -280], [-60, -230]].map(S2), SKIND, 2) + curve([[-44, -150], [-46, -60], [-44, -10]].map(S2), SKIND, 1.6)
+      : curve([[-80, -420], [-100, -340], [-84, -260]].map(S2), PANTSD, 2.2) + curve([[10, -560], [12, -300], [10, -60]].map(S2), PANTSD, 1.6, ' opacity=".7"');   // cloth folds over the calf, the front crease
   }
-  // the trouser rolled up above
-  g += shape([[-114, -520], [-120, -470], [34, -470], [36, -520]].map(S2), "#3b3f4a", 2.4) + line([[-116, -490], [34, -490]].map(S2), "#2a2d36", 1.6);
+  if (bare) g += shape([[-114, -520], [-120, -470], [34, -470], [36, -520]].map(S2), PANTS, 2.4) + line([[-116, -490], [34, -490]].map(S2), PANTSD, 1.6);   // rolled trouser
   return { svg: G("translate(" + f(x) + " " + f(floor) + ") scale(" + s + ")", g), heel: [x + rot([-150, 14])[0] * s, floor + rot([-150, 14])[1] * s], knee: [x + (k[0]) * s, floor + (k[1] - 470) * s], ankle: [x + k[0] * s, floor + k[1] * s] };
 }
 

@@ -290,12 +290,12 @@ SCENE.intro = function (svg, t, li) {
   //   leaving the blood into the muscle. line 2: the whole man, still seated, no gym, no standing up
   var lift = cyc(t, 1.3);
   if (li <= 1) {
-    var l1 = LN[1], kz = li === 1 ? ease((t - l1.start) / 1.6) : 0, cut = li === 1 ? ease((t - l1.start - .6) / .8) : 0;
-    var A = '<g transform="translate(-390 -997) scale(2.3)">' + SL.office({ x: 210, floor: 640, t: t, lift: lift, roll: true, xray: 0 }).svg + '</g>';
+    var l1 = LN[1], zm = li === 1 ? ease((t - l1.start) / .9) : 0, kz = li === 1 ? ease((t - l1.start - .45) / .45) : 0, cut = li === 1 ? ease((t - l1.start - .9) / .8) : 0;
+    var A = '<g transform="translate(-390 -997) scale(2.3)">' + SL.office({ x: 210, floor: 640, t: t, lift: lift }).svg + '</g>';
     var B = R(-20, 630, 660, 60, "#d9cdb2", 0) + SL.line([[-20, 630], [640, 630]], INK, 2.4) + '<g transform="translate(490 630) scale(1.12)">' + SL.calf(0, 0, 1, { t: t, cut: cut, sol: .45 + .55 * lift, dimGas: 1, hideGas: .5, lift: lift, blood: cut }).svg + '</g>';
-    var s0 = kz < 1 ? G("translate(310 300) scale(" + f(1 + .5 * kz) + ") translate(-310 -300)", A, 1 - kz) : "";
+    var s0 = kz < 1 ? G("translate(320 420) scale(" + f(1 + .45 * zm) + ") translate(-320 -420)", A, 1 - kz) : "";   // fly in on the calf, then the close-up takes over
     s0 += kz > 0 ? G("", B, kz) : "";
-    if (li === 0) s0 += arrow(225, 470 - 40 * lift, 225, 390 - 40 * lift, ORANGE, 7, 1) + label(318, 300, 470, 120, "الحركة دي", ORANGE, ease(t / .5), 26) + label(345, 472, 500, 580, "المشط على الأرض", OLIVE, ease((t - .6) / .5), 20);
+    if (li === 0) s0 += arrow(282, 470 - 40 * lift, 282, 390 - 40 * lift, ORANGE, 7, 1) + label(300, 330, 460, 150, "الحركة دي", ORANGE, ease(t / .5), 26) + label(345, 472, 420, 590, "المشط على الأرض", OLIVE, ease((t - .6) / .5), 20);
     else s0 += label(240, 330, 110, 110, "السوليوس", ORANGE, ease((t - l1.start - 1.2) / .5), 24) + label(330, 280, 500, 200, "الدم", "#a5473b", ease((t - l1.start - 1.6) / .5), 22) +
       G("", T("السكر", 120, 470, 30, ORANGE, 800) + T("بيقل للنص", 120, 510, 30, ORANGE, 800) + arrow(120, 530, 120, 590, ORANGE, 6, 1), ease((t - l1.start - 2.4) / .4));
     return s0;
