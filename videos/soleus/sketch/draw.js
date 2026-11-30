@@ -97,7 +97,7 @@ function office(o) {
 function calf(x, floor, s, o) {
   o = o || {}; var t = o.t || 0, th = 32 * (o.lift || 0) * Math.PI / 180;
   // local foot frame: ball at (0,0); ankle at (-118, -70); heel back at (-150, 0)
-  function rot(p) { return [p[0] * Math.cos(th) - p[1] * Math.sin(th), p[0] * Math.sin(th) + p[1] * Math.cos(th)]; }
+  function rot(p) { if (p[0] > 0) return p; return [p[0] * Math.cos(th) - p[1] * Math.sin(th), p[0] * Math.sin(th) + p[1] * Math.cos(th)]; }   // the toes stay flat on the floor; the foot turns about the ball
   var an = rot([-118, -70]);
   var foot = [[-150, -20], [-160, 0], [-140, 14], [-40, 12], [40, 10], [62, 4], [60, -14], [20, -26], [-40, -48], [-90, -76], [-140, -64]].map(rot);
   var g = "";

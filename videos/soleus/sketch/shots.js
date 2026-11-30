@@ -60,7 +60,7 @@ shot([12, 1], still(KW[0], KW[1], KW[2]), function (u, d, t) { return paper() + 
 shot([12, 4], still(KW[0], KW[1], KW[2]), function (u, d, t) { return paper() + cap({ work: 1, fat: true, store: 1 }, t) + label(150, 215, 110, 110, "سكر", "#b8902a", 1, 20) + label(420, 236, 520, 110, "دهون", "#9a7c2a", 1, 20) + label(250, 377, 200, 560, "المخزون", "#6d6a64", at(u, 0, .4), 20) + cross(250, 377, .6, at(u, .6, .4)); });
 // 13 · like a lamp on the mains, not on a battery that runs out
 shot(13, still(CW[0], CW[1], CW[2]), function (u, d, t) {
-  var k = at(u, .2, d + 1);
+  var k = at(u, .3, 1.6);
   return paper() + G("translate(190 360) scale(3)", SL.lamp(0, t, false)) + G("translate(470 360) scale(3)", SL.lamp(k, t, true)) + T("كهربا", 230, 600, 28, BLUE, 800) + T("بطارية", 470, 600, 28, "#6d6a64", 800) +
     check(190, 660, .8, at(u, .5, .4), OLIVE) + cross(470, 660, .7, at(u, LN[13].end - LN[13].start - .8, .4));
 }, { tr: "fade" });
