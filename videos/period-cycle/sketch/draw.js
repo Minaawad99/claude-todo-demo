@@ -66,7 +66,7 @@ function uterus(cx, cy, s, o) {
   g += line(tr([[-38, 150], [38, 150]], cx, cy, s), MYOD, 2 * s) + line(tr([[-44, 200], [-52, 260]], cx, cy, s), INK, 2.4 * s) + line(tr([[44, 200], [52, 260]], cx, cy, s), INK, 2.4 * s);
   // the cavity: the lining (endometrium) as a red band whose thickness is o.lin, the space inside it
   var cav = [[-74, -78], [0, -86], [74, -78], [40, 20], [10, 92], [0, 104], [-10, 92], [-40, 20]];
-  var k = .55 - .42 * lin, inner = cav.map(function (p) { return [p[0] * k, -40 + (p[1] + 40) * (k * .9 + .1)]; });
+  var k = (.55 - .42 * lin) * (1 + .06 * Math.sin(t * 2.2)), inner = cav.map(function (p) { return [p[0] * k, -40 + (p[1] + 40) * (k * .9 + .1)]; });
   g += shape(tr(cav, cx, cy, s), ENDO, 1.8 * s) + line(tr(cav.slice(0, 3), cx, cy, s), ENDOL, 3 * s, ' opacity=".6"');
   for (var v = 0; v < 9; v++) { var vx = (rnd(v + 60) - .5) * 100 * (1 - Math.abs(v - 4) / 6), vy = -70 + rnd(v + 70) * 70; g += line(tr([[vx, vy], [vx + 6, vy + 10], [vx, vy + 20]], cx, cy, s), "#8f2f27", 1.4 * s, ' opacity=".55"'); }
   if (o.blue) g += '<path d="' + sm(tr(cav, cx, cy, s), true) + '" fill="' + BLUE + '" opacity="' + f(.28 * o.blue * (.8 + .2 * Math.sin(t * 2.4))) + '"/>';
@@ -95,11 +95,11 @@ function ovary(cx, cy, o) {
   // small follicles round the edge, each with its egg
   var SF = [[-170, -40], [-120, -110], [-40, -130], [140, -110], [190, 20], [120, 110], [20, 128], [-100, 80], [-190, 50], [60, -60], [-60, 10]];
   SF.forEach(function (p, i) {
-    var r0 = 10 + 5 * rnd(i + 9), r = r0 * (1 + 1.1 * grow) * (1 - .55 * win) * (1 + .03 * Math.sin(t * 1.6 + i));
+    var r0 = 10 + 5 * rnd(i + 9), r = r0 * (1 + 1.1 * grow) * (1 - .55 * win) * (1 + .08 * Math.sin(t * 2.2 + i));
     g += G("", circ(cx + p[0], cy + p[1], r, ANTRUM, 1.5) + circ(cx + p[0] + r * .4, cy + p[1] - r * .1, Math.max(2.5, r * .3), EGG, 1), 1 - .5 * win);
   });
   // the winner, at the upper right, bulging the surface
-  var W = [cx + 90, cy - 30], R = (18 + 24 * grow + 70 * win) * (1 + .02 * Math.sin(t * 1.4));
+  var W = [cx + 90, cy - 30], R = (18 + 24 * grow + 70 * win) * (1 + .04 * Math.sin(t * 2.4));
   if (clk <= 0) {
     if (burst < 1) {
       g += circ(W[0], W[1], R + 6, "#e8b39f", 2) + circ(W[0], W[1], R, ANTRUM, 2);
@@ -143,7 +143,7 @@ function strip(x, y, w, h, o) {
   for (var p = 0; p < 4; p++) for (var j = 0; j < lens[p]; j++, d++) {
     if (d / n > k) break;
     var lit = o.on == null || o.on === p || (o.on === -1);
-    g += '<rect x="' + f(x + d * cw + 1) + '" y="' + f(y) + '" width="' + f(cw - 2) + '" height="' + f(h) + '" rx="2" fill="' + PH[p] + '" opacity="' + (lit ? 1 : .25) + '" stroke="' + INK + '" stroke-width="1"/>';
+    g += '<rect x="' + f(x + d * cw + 1) + '" y="' + f(y) + '" width="' + f(cw - 2) + '" height="' + f(h) + '" rx="2" fill="' + PH[p] + '" opacity="' + (lit ? (o.on == null || o.on === -1 ? 1 : .78 + .22 * Math.sin(now() * 3.2 - d * .35)) : .25) + '" stroke="' + INK + '" stroke-width="1"/>';
   }
   return g;
 }
@@ -201,9 +201,9 @@ function calendar(x, y, w, o) {
   g += '<rect x="' + f(x) + '" y="' + f(y) + '" width="' + f(w) + '" height="40" rx="8" fill="' + ORANGE + '" stroke="' + INK + '" stroke-width="2.4"/>';
   g += line([[x + 40, y - 10], [x + 40, y + 10]], INK, 5) + line([[x + w - 40, y - 10], [x + w - 40, y + 10]], INK, 5);
   for (var d = 0; d < 35; d++) { var cx = x + (d % 7 + .5) * cw, cy = y + 46 + (Math.floor(d / 7) + .5) * cw, dn = d + 1; if (dn > 31) continue;
-    var st = (o.mark || {})[dn]; if (st === "ring") g += circ(cx, cy - 4, cw * .38, "none", 3, ' style="stroke:' + ORANGE + '"');
+    var st = (o.mark || {})[dn]; if (st === "ring") g += circ(cx, cy - 4, cw * (.38 + .05 * Math.sin(now() * 3.5)), "none", 3, ' style="stroke:' + ORANGE + '"');
     if (st === "fill") g += '<rect x="' + f(cx - cw * .42) + '" y="' + f(cy - cw * .42 - 4) + '" width="' + f(cw * .84) + '" height="' + f(cw * .84) + '" rx="4" fill="' + PH[0] + '" opacity=".85"/>';
-    if (st === "x") g += line([[cx - cw * .28, cy - cw * .32], [cx + cw * .28, cy + cw * .24]], "#7d7466", 2.4) + line([[cx + cw * .28, cy - cw * .32], [cx - cw * .28, cy + cw * .24]], "#7d7466", 2.4);
+    if (st === "x") g += '<rect x="' + f(cx - cw * .44) + '" y="' + f(cy - cw * .44 - 4) + '" width="' + f(cw * .88) + '" height="' + f(cw * .88) + '" rx="4" fill="#cfc4ad"/>' + line([[cx - cw * .28, cy - cw * .32], [cx + cw * .28, cy + cw * .24]], "#7d7466", 2.4) + line([[cx + cw * .28, cy - cw * .32], [cx - cw * .28, cy + cw * .24]], "#7d7466", 2.4);
     if (st === "hl") g += '<rect x="' + f(cx - cw * .45) + '" y="' + f(cy - cw * .45 - 4) + '" width="' + f(cw * .9) + '" height="' + f(cw * .9) + '" rx="4" fill="' + OLIVE + '" opacity=".35"/>';
     g += txt(String(dn), cx, cy + 3, cw * .38, st === "fill" ? CREAM : INK, 700); }
   return g;
