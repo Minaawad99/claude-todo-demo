@@ -45,36 +45,46 @@ paper(L(ASK) + 0.1); a(L(ASK) + 0.3, 'pop', 0.4);                               
 // ── this episode: one or two sounds per line, matched to what moves (see videos/tides/cues.js) ──
 // e.g. lab(5, 0.4); ding(L(6) + 1.6); scribble(L(9) + 1.2); sea(L(0), L(PROMISE) - L(0) + 0.6, 0.45);
 const CH = (i, k) => { const l = T[i]; return l.start + (l.end - l.start) * (k || 0); };   // a caption chunk's start (rough: by share of the line)
-// real recordings the user may send (px-baby-cry, px-baby-fuss, px-bed-creak, px-door-open); synthesized stand-ins meanwhile
-const cry = (t, d, g) => rec(t, 'baby-cry', g || 0.35, 0, d, 1.0, 'creak', 0.0);
-const fuss = (t, g) => rec(t, 'baby-fuss', g || 0.3, 0, 1.2, 1.0, 'pop', 0.12);
-cry(L(0) + 0.2, 2.2, 0.32);                                   // 0 · the cry at 3 a.m.
-rec(L(1) + 0.2, 'bed-creak', 0.35, 0, 1.4, 1.0, 'creak', 0.16); // 1 · the bed creaks
-a(L(3) + 0.6, 'pop', 0.3);                                    // 3 · the rule chip
-lab(4, 0.4); ding(CH(4, .75) + 0.3);                          // 4 · the night draws, the 50-minute bracket
-a(CH(5, .6), 'pop', 0.3);                                     // 5 · «النوم النشط»
-a(L(6) + 0.2, 'pop', 0.3);                                    // 6 · the question mark
-lab(7, 0.4); a(CH(7, .2), 'chime', 0.18); fuss(CH(7, .5)); cry(CH(7, .7), 1.0, 0.18);   // 7 · the brain lights, a grunt, a cry in his sleep
-a(L(8) + 0.2, 'paper', 0.3);                                  // 8 · the analogy
-a(L(9) + 0.2, 'pop', 0.3); a(CH(9, .4), 'ping', 0.25);        // 9 · ?, the stopwatch appears
+// the user's Pixabay recordings (sfx/px-*.mp3, credited in refs/SOURCES.md); three different cries so no cry repeats
+const R = (t, f, g, from, d) => rec(t, f, g, from, d, 1.0);
+R(L(0), 'night-ambience', 0.05, 2, L(SUMMARY) - L(0));          // a quiet night room under the whole story (crickets, very low)
+R(L(0) + 0.15, 'baby-cry-a', 0.34, 0, 2.4);                     // 0 · the cry at 3 a.m.
+R(L(0) + 1.2, 'heartbeat', 0.3, 0, 1.6);                        //     her heart, frozen
+R(L(1) + 0.3, 'bed-creak', 0.4, 29.3, 1.2);                     // 1 · the bed creaks
+a(L(3) + 0.6, 'pop', 0.3);                                      // 3 · the rule chip
+lab(4, 0.4); ding(CH(4, .75) + 0.3);                            // 4 · the night draws, the 50-minute bracket
+a(CH(5, .6), 'pop', 0.3);                                       // 5 · «النوم النشط»
+a(L(6) + 0.2, 'pop', 0.3);                                      // 6 · the question mark
+lab(7, 0.4); a(CH(7, .2), 'chime', 0.18);                       // 7 · the brain lights up
+R(CH(7, .5), 'baby-cry-c', 0.22, 24.4, 1.1);                    //     a grunt in his sleep
+R(CH(7, .7), 'baby-cry-c', 0.24, 13.5, 1.4);                    //     a cry with his eyes shut
+a(L(8) + 0.2, 'paper', 0.3);                                    // 8 · the analogy
+a(L(9) + 0.2, 'pop', 0.3); a(CH(9, .4), 'ping', 0.25);          // 9 · ?, the stopwatch appears
 rec(L(10) + 0.1, 'clock-ticking', 0.28, 0, L(12) - L(10) - 0.3, 1.0, 'tick', 0.1);   // 10-11 · counting to 30
-ding(L(12) - 0.4);                                            // 30
-a(L(12) + 0.2, 'pop', 0.25); lab(12, CH(12, .5) - L(12) + 1.6);    // 12 · the monitor
-a(L(13) + 0.2, 'pop', 0.3); a(CH(13, .4), 'chime', 0.25);     // 13 · the ear, «السر كله»
-a(L(14) + 0.3, 'pop', 0.4);                                   // 14 · the bio pill
-fuss(CH(15, .25), 0.22); fuss(CH(15, .45), 0.14);             // 15 · a sound… then pauses
-rec(CH(16, .5), 'car-brake', 0.3, 0, 2.2, 1.0, 'whoosh', 0.2); // 16 · the car slows
-scribble(L(17) + 0.3);                                        // 17 · ✓ leave him
-cry(L(18) + 0.4, 3.2, 0.12); cry(CH(19, .3), 2.0, 0.22);      // 18-19 · the cry builds
-a(CH(19, .75) + 0.3, 'pop', 0.35);                            // «قومي له»
-a(CH(20, .4), 'pop', 0.25);                                   // 20 · + a little more
-fuss(L(21) + 0.3, 0.2); a(CH(21, .4), 'pop', 0.3); scribble(CH(21, .85));   // 21 · «صحي!» … ✗
-rec(L(22) + 0.1, 'door-open', 0.35, 0, 1.4, 1.0, 'creak', 0.14); cry(L(22) + 1.4, 1.6, 0.3); scribble(CH(22, .4) + 0.4);   // 22 · the door, he wakes
-a(CH(23, .5) + 1.4, 'chime', 0.2);                            // 23 · «ثباتك»
-cry(L(24) + 0.2, 2.4, 0.3); a(CH(24, .5), 'ping', 0.25); a(CH(24, .75), 'pop', 0.4);   // 24 · fever, «متستنيش!»
-[.2, .4, .7].forEach(k => a(CH(25, k), 'pop', 0.3));          // 25 · the three steps
-a(L(26) + 0.8, 'sizzle', 0.0); ding(L(26) + 2.2); ding(CH(26, .7) + 1.4);   // 26 · 50%, 25%
-a(CH(27, .3), 'pop', 0.3);                                    // 27 · ?
+ding(L(12) - 0.4);                                              // 30
+R(L(12) + 0.15, 'monitor-static', 0.14, 0.2, 1.2);              // 12 · the monitor crackles on
+lab(12, CH(12, .5) - L(12) + 1.6);
+a(L(13) + 0.2, 'pop', 0.3); a(CH(13, .4), 'chime', 0.25);       // 13 · the ear, «السر كله»
+a(L(14) + 0.3, 'pop', 0.4);                                     // 14 · the bio pill
+R(CH(15, .25), 'baby-cry-c', 0.22, 3.0, 1.0);                   // 15 · a sound…
+R(CH(15, .55), 'baby-cry-c', 0.11, 6.2, 0.7);                   //      …a softer one after a pause
+a(CH(16, .5), 'whoosh', 0.18);                                  // 16 · the car slows (no recording yet)
+R(L(17) + 0.2, 'baby-breathing', 0.22, 1.1, 2.6); scribble(L(17) + 0.3);   // 17 · he breathes on, ✓ leave him
+R(L(18) + 0.4, 'baby-cry-b', 0.12, 2.0, 3.0);                   // 18-19 · the cry builds
+R(CH(19, .3), 'baby-cry-b', 0.24, 9.5, 2.2);
+R(CH(19, .75), 'baby-cry-b', 0.3, 19.0, 1.8); a(CH(19, .75) + 0.3, 'pop', 0.35);   // «قومي له»
+a(CH(20, .4), 'pop', 0.25);                                     // 20 · + a little more
+R(L(21) + 0.3, 'baby-cry-c', 0.2, 6.0, 1.1); a(CH(21, .4), 'pop', 0.3); scribble(CH(21, .85));   // 21 · «آه» → «صحي!» … ✗
+R(L(22) + 0.1, 'door-open', 0.38, 0.7, 2.0);                    // 22 · the door creaks open
+R(L(22) + 1.4, 'baby-cry-b', 0.3, 30.0, 1.8); scribble(CH(22, .4) + 0.4);   //      he wakes
+a(CH(23, .5) + 1.4, 'chime', 0.2);                              // 23 · «ثباتك»
+R(CH(23, .85), 'baby-breathing', 0.2, 6.5, 2.4);                //      he settles
+R(L(24) + 0.2, 'baby-cry-c', 0.3, 36.5, 2.6);                   // 24 · the sudden loud cry, the fever
+R(CH(24, .5), 'thermometer-beep', 0.16, 0, 0.18); R(CH(24, .5) + 0.3, 'thermometer-beep', 0.16, 0, 0.18);
+a(CH(24, .75), 'pop', 0.4);                                     //      «متستنيش!»
+[.2, .4, .7].forEach(k => a(CH(25, k), 'pop', 0.3));            // 25 · the three steps
+ding(L(26) + 2.2); ding(CH(26, .7) + 1.4);                      // 26 · 50%, 25%
+R(L(27) + 0.3, 'baby-coo', 0.2, 1.0, 2.6); a(CH(27, .3), 'pop', 0.3);   // 27 · awake for real: he babbles, ?
 
 // music plays only when sfx.py is run with --music, and that only when the user asked for music in this video
 const MUSIC = has('music-soft') ? 'music-soft' : null;
