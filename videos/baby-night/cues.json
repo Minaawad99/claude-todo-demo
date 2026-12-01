@@ -1,0 +1,558 @@
+{
+ "bed": false,
+ "cues": [
+  {
+   "t": 0.19,
+   "fx": "chime",
+   "gain": 0.3
+  },
+  {
+   "t": 5.8,
+   "fx": "ping",
+   "gain": 0.3
+  },
+  {
+   "t": 6.05,
+   "fx": "tick",
+   "gain": 0.14
+  },
+  {
+   "t": 6.37,
+   "fx": "tick",
+   "gain": 0.14
+  },
+  {
+   "t": 6.69,
+   "fx": "tick",
+   "gain": 0.14
+  },
+  {
+   "t": 7.01,
+   "fx": "tick",
+   "gain": 0.14
+  },
+  {
+   "t": 7.33,
+   "fx": "tick",
+   "gain": 0.14
+  },
+  {
+   "t": 7.29,
+   "file": "../_templates/sketch/sfx/px-swipe.mp3",
+   "gain": 0.3,
+   "from": 0.6,
+   "dur": 0.42,
+   "duck": 1
+  },
+  {
+   "t": 9.95,
+   "file": "../_templates/sketch/sfx/px-swipe.mp3",
+   "gain": 0.3,
+   "from": 0.6,
+   "dur": 0.42,
+   "duck": 1
+  },
+  {
+   "t": 13.8,
+   "file": "../_templates/sketch/sfx/px-swipe.mp3",
+   "gain": 0.3,
+   "from": 0.6,
+   "dur": 0.42,
+   "duck": 1
+  },
+  {
+   "t": 16.62,
+   "file": "../_templates/sketch/sfx/px-swipe.mp3",
+   "gain": 0.3,
+   "from": 0.6,
+   "dur": 0.42,
+   "duck": 1
+  },
+  {
+   "t": 17.76,
+   "file": "../_templates/sketch/sfx/px-swipe.mp3",
+   "gain": 0.3,
+   "from": 0.6,
+   "dur": 0.42,
+   "duck": 1
+  },
+  {
+   "t": 22.29,
+   "file": "../_templates/sketch/sfx/px-swipe.mp3",
+   "gain": 0.3,
+   "from": 0.6,
+   "dur": 0.42,
+   "duck": 1
+  },
+  {
+   "t": 24.65,
+   "file": "../_templates/sketch/sfx/px-swipe.mp3",
+   "gain": 0.3,
+   "from": 0.6,
+   "dur": 0.42,
+   "duck": 1
+  },
+  {
+   "t": 27.14,
+   "file": "../_templates/sketch/sfx/px-swipe.mp3",
+   "gain": 0.3,
+   "from": 0.6,
+   "dur": 0.42,
+   "duck": 1
+  },
+  {
+   "t": 31.17,
+   "file": "../_templates/sketch/sfx/px-swipe.mp3",
+   "gain": 0.3,
+   "from": 0.6,
+   "dur": 0.42,
+   "duck": 1
+  },
+  {
+   "t": 34.11,
+   "file": "../_templates/sketch/sfx/px-swipe.mp3",
+   "gain": 0.3,
+   "from": 0.6,
+   "dur": 0.42,
+   "duck": 1
+  },
+  {
+   "t": 37.17,
+   "file": "../_templates/sketch/sfx/px-swipe.mp3",
+   "gain": 0.3,
+   "from": 0.6,
+   "dur": 0.42,
+   "duck": 1
+  },
+  {
+   "t": 39.43,
+   "file": "../_templates/sketch/sfx/px-swipe.mp3",
+   "gain": 0.3,
+   "from": 0.6,
+   "dur": 0.42,
+   "duck": 1
+  },
+  {
+   "t": 42.62,
+   "file": "../_templates/sketch/sfx/px-swipe.mp3",
+   "gain": 0.3,
+   "from": 0.6,
+   "dur": 0.42,
+   "duck": 1
+  },
+  {
+   "t": 47.07,
+   "file": "../_templates/sketch/sfx/px-swipe.mp3",
+   "gain": 0.3,
+   "from": 0.6,
+   "dur": 0.42,
+   "duck": 1
+  },
+  {
+   "t": 50.88,
+   "file": "../_templates/sketch/sfx/px-swipe.mp3",
+   "gain": 0.3,
+   "from": 0.6,
+   "dur": 0.42,
+   "duck": 1
+  },
+  {
+   "t": 53.5,
+   "file": "../_templates/sketch/sfx/px-swipe.mp3",
+   "gain": 0.3,
+   "from": 0.6,
+   "dur": 0.42,
+   "duck": 1
+  },
+  {
+   "t": 56.95,
+   "file": "../_templates/sketch/sfx/px-swipe.mp3",
+   "gain": 0.3,
+   "from": 0.6,
+   "dur": 0.42,
+   "duck": 1
+  },
+  {
+   "t": 60.12,
+   "file": "../_templates/sketch/sfx/px-swipe.mp3",
+   "gain": 0.3,
+   "from": 0.6,
+   "dur": 0.42,
+   "duck": 1
+  },
+  {
+   "t": 63.19,
+   "file": "../_templates/sketch/sfx/px-swipe.mp3",
+   "gain": 0.3,
+   "from": 0.6,
+   "dur": 0.42,
+   "duck": 1
+  },
+  {
+   "t": 67.78,
+   "file": "../_templates/sketch/sfx/px-swipe.mp3",
+   "gain": 0.3,
+   "from": 0.6,
+   "dur": 0.42,
+   "duck": 1
+  },
+  {
+   "t": 70.1,
+   "file": "../_templates/sketch/sfx/px-swipe.mp3",
+   "gain": 0.3,
+   "from": 0.6,
+   "dur": 0.42,
+   "duck": 1
+  },
+  {
+   "t": 75.47,
+   "file": "../_templates/sketch/sfx/px-swipe.mp3",
+   "gain": 0.3,
+   "from": 0.6,
+   "dur": 0.42,
+   "duck": 1
+  },
+  {
+   "t": 79.41,
+   "file": "../_templates/sketch/sfx/px-swipe.mp3",
+   "gain": 0.3,
+   "from": 0.6,
+   "dur": 0.42,
+   "duck": 1
+  },
+  {
+   "t": 84.45,
+   "file": "../_templates/sketch/sfx/px-swipe.mp3",
+   "gain": 0.3,
+   "from": 0.6,
+   "dur": 0.42,
+   "duck": 1
+  },
+  {
+   "t": 89.35,
+   "file": "../_templates/sketch/sfx/px-swipe.mp3",
+   "gain": 0.3,
+   "from": 0.6,
+   "dur": 0.42,
+   "duck": 1
+  },
+  {
+   "t": 93.61,
+   "fx": "chime",
+   "gain": 0.35
+  },
+  {
+   "t": 93.81,
+   "fx": "tick",
+   "gain": 0.16
+  },
+  {
+   "t": 93.96,
+   "fx": "tick",
+   "gain": 0.16
+  },
+  {
+   "t": 94.11,
+   "fx": "tick",
+   "gain": 0.16
+  },
+  {
+   "t": 94.26,
+   "fx": "tick",
+   "gain": 0.16
+  },
+  {
+   "t": 94.41,
+   "fx": "tick",
+   "gain": 0.16
+  },
+  {
+   "t": 95.37,
+   "file": "../_templates/sketch/sfx/px-paper.mp3",
+   "gain": 0.4,
+   "from": 0,
+   "dur": 0.5,
+   "duck": 1
+  },
+  {
+   "t": 95.57,
+   "fx": "pop",
+   "gain": 0.4
+  },
+  {
+   "t": 0.29,
+   "fx": "creak",
+   "gain": 0,
+   "dur": 2.2
+  },
+  {
+   "t": 2.96,
+   "fx": "creak",
+   "gain": 0.16,
+   "dur": 1.4
+  },
+  {
+   "t": 7.97,
+   "fx": "pop",
+   "gain": 0.3
+  },
+  {
+   "t": 10.43,
+   "fx": "tick",
+   "gain": 0.2
+  },
+  {
+   "t": 13.06,
+   "file": "../_templates/sketch/sfx/px-ding.mp3",
+   "gain": 0.3,
+   "from": 0.1,
+   "dur": 1.4,
+   "duck": 1
+  },
+  {
+   "t": 15.27,
+   "fx": "pop",
+   "gain": 0.3
+  },
+  {
+   "t": 16.9,
+   "fx": "pop",
+   "gain": 0.3
+  },
+  {
+   "t": 18.24,
+   "fx": "tick",
+   "gain": 0.2
+  },
+  {
+   "t": 18.7,
+   "fx": "chime",
+   "gain": 0.18
+  },
+  {
+   "t": 19.99,
+   "fx": "pop",
+   "gain": 0.12,
+   "dur": 1.2
+  },
+  {
+   "t": 20.86,
+   "fx": "creak",
+   "gain": 0,
+   "dur": 1
+  },
+  {
+   "t": 22.57,
+   "fx": "paper",
+   "gain": 0.3
+  },
+  {
+   "t": 24.93,
+   "fx": "pop",
+   "gain": 0.3
+  },
+  {
+   "t": 25.64,
+   "fx": "ping",
+   "gain": 0.25
+  },
+  {
+   "t": 27.32,
+   "file": "../_templates/sketch/sfx/px-clock-ticking.mp3",
+   "gain": 0.28,
+   "from": 0,
+   "dur": 6.67,
+   "duck": 1
+  },
+  {
+   "t": 33.79,
+   "file": "../_templates/sketch/sfx/px-ding.mp3",
+   "gain": 0.3,
+   "from": 0.1,
+   "dur": 1.4,
+   "duck": 1
+  },
+  {
+   "t": 34.39,
+   "fx": "pop",
+   "gain": 0.25
+  },
+  {
+   "t": 37.21,
+   "fx": "tick",
+   "gain": 0.2
+  },
+  {
+   "t": 37.45,
+   "fx": "pop",
+   "gain": 0.3
+  },
+  {
+   "t": 38.07,
+   "fx": "chime",
+   "gain": 0.25
+  },
+  {
+   "t": 39.81,
+   "fx": "pop",
+   "gain": 0.4
+  },
+  {
+   "t": 43.76,
+   "fx": "pop",
+   "gain": 0.12,
+   "dur": 1.2
+  },
+  {
+   "t": 44.6,
+   "fx": "pop",
+   "gain": 0.12,
+   "dur": 1.2
+  },
+  {
+   "t": 48.95,
+   "fx": "whoosh",
+   "gain": 0.2,
+   "dur": 2.2
+  },
+  {
+   "t": 51.26,
+   "file": "../_templates/sketch/sfx/px-pencil-scribble.mp3",
+   "gain": 0.45,
+   "from": 0.75,
+   "dur": 0.7,
+   "duck": 1
+  },
+  {
+   "t": 53.98,
+   "fx": "creak",
+   "gain": 0,
+   "dur": 3.2
+  },
+  {
+   "t": 57.92,
+   "fx": "creak",
+   "gain": 0,
+   "dur": 2
+  },
+  {
+   "t": 59.55,
+   "fx": "pop",
+   "gain": 0.35
+  },
+  {
+   "t": 61.21,
+   "fx": "pop",
+   "gain": 0.25
+  },
+  {
+   "t": 63.57,
+   "fx": "pop",
+   "gain": 0.12,
+   "dur": 1.2
+  },
+  {
+   "t": 64.84,
+   "fx": "pop",
+   "gain": 0.3
+  },
+  {
+   "t": 66.6,
+   "file": "../_templates/sketch/sfx/px-pencil-scribble.mp3",
+   "gain": 0.45,
+   "from": 0.75,
+   "dur": 0.7,
+   "duck": 1
+  },
+  {
+   "t": 67.96,
+   "fx": "creak",
+   "gain": 0.14,
+   "dur": 1.4
+  },
+  {
+   "t": 69.26,
+   "fx": "creak",
+   "gain": 0,
+   "dur": 1.6
+  },
+  {
+   "t": 69.03,
+   "file": "../_templates/sketch/sfx/px-pencil-scribble.mp3",
+   "gain": 0.45,
+   "from": 0.75,
+   "dur": 0.7,
+   "duck": 1
+  },
+  {
+   "t": 74,
+   "fx": "chime",
+   "gain": 0.2
+  },
+  {
+   "t": 75.75,
+   "fx": "creak",
+   "gain": 0,
+   "dur": 2.4
+  },
+  {
+   "t": 77.28,
+   "fx": "ping",
+   "gain": 0.25
+  },
+  {
+   "t": 78.14,
+   "fx": "pop",
+   "gain": 0.4
+  },
+  {
+   "t": 80.41,
+   "fx": "pop",
+   "gain": 0.3
+  },
+  {
+   "t": 81.33,
+   "fx": "pop",
+   "gain": 0.3
+  },
+  {
+   "t": 82.72,
+   "fx": "pop",
+   "gain": 0.3
+  },
+  {
+   "t": 85.33,
+   "fx": "sizzle",
+   "gain": 0
+  },
+  {
+   "t": 86.73,
+   "file": "../_templates/sketch/sfx/px-ding.mp3",
+   "gain": 0.3,
+   "from": 0.1,
+   "dur": 1.4,
+   "duck": 1
+  },
+  {
+   "t": 89.05,
+   "file": "../_templates/sketch/sfx/px-ding.mp3",
+   "gain": 0.3,
+   "from": 0.1,
+   "dur": 1.4,
+   "duck": 1
+  },
+  {
+   "t": 90.53,
+   "fx": "pop",
+   "gain": 0.3
+  },
+  {
+   "t": 0,
+   "file": "../_templates/sketch/sfx/px-music-soft.mp3",
+   "gain": 0.42,
+   "from": 0,
+   "dur": 100.01,
+   "duck": 0.6
+  }
+ ]
+}
