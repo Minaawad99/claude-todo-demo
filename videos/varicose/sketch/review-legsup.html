@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@700;800;900&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#d9d0bb}svg{display:block}</style></head><body>
+<svg id="s" width="2000" height="900" viewBox="0 0 2000 900"></svg>
+<script>window.__t = 1;</script>
+<script src="../../_templates/people/person.js"></script>
+<script src="draw.js"></script>
+<script>
+var Z = VZ, INK = "#2a2016", out = "";
+function grid() { var g = ""; for (var gx = 0; gx <= 640; gx += 32) g += '<path d="M' + gx + ' 0 V786" stroke="#d9ccb0" stroke-width="1"/>'; for (var gy = 0; gy <= 786; gy += 32) g += '<path d="M0 ' + gy + ' H640" stroke="#d9ccb0" stroke-width="1"/>'; return g; }
+function panel(i, cap, inner) { var x = 20 + i * 660, id = "c" + i;
+  out += '<g transform="translate(' + x + ' 20)"><clipPath id="' + id + '"><rect width="640" height="786"/></clipPath><rect width="640" height="840" fill="#eee5d0" stroke="' + INK + '" stroke-width="2"/><g clip-path="url(#' + id + ')">' + grid() + inner + '</g><path d="M40 786 H600" stroke="' + INK + '" stroke-width="1.5"/><text x="320" y="822" text-anchor="middle" style="font:800 26px \'Noto Sans Arabic\';fill:' + INK + '">' + cap + '</text></g>'; }
+function chip(t, x, y, col) { var w = t.length * 14 + 30; return '<rect x="' + (x - w / 2) + '" y="' + (y - 21) + '" width="' + w + '" height="40" rx="8" fill="' + col + '"/><text x="' + x + '" y="' + (y + 8) + '" text-anchor="middle" style="font:800 22px \'Noto Sans Arabic\';fill:#fbf8f1">' + t + '</text>'; }
+var FL = 700, S = 1.25, SEAT = FL - 104 * S;
+// an armchair in profile (facing right): back, seat cushion, arm, legs
+function armchair(x) { return '<path d="M' + (x - 70) + ' ' + (SEAT - 250) + ' q -16 0 -18 18 L' + (x - 100) + ' ' + (SEAT + 70) + ' L' + (x - 44) + ' ' + (SEAT + 70) + ' L' + (x - 30) + ' ' + (SEAT - 226) + ' q 0 -24 -40 -24 Z" fill="#8d9256" stroke="' + INK + '" stroke-width="2.4"/>' +
+  '<rect x="' + (x - 70) + '" y="' + (SEAT - 6) + '" width="170" height="40" rx="12" fill="#a3a86a" stroke="' + INK + '" stroke-width="2.4"/><rect x="' + (x - 80) + '" y="' + (SEAT + 30) + '" width="190" height="50" rx="8" fill="#8d9256" stroke="' + INK + '" stroke-width="2.4"/>' +
+  '<rect x="' + (x - 76) + '" y="' + (FL - 24) + '" width="14" height="24" fill="#6a4a32"/><rect x="' + (x + 90) + '" y="' + (FL - 24) + '" width="14" height="24" fill="#6a4a32"/>'; }
+function arm(x) { return '<rect x="' + (x - 76) + '" y="' + (SEAT - 70) + '" width="150" height="34" rx="14" fill="#a3a86a" stroke="' + INK + '" stroke-width="2.4"/><rect x="' + (x + 50) + '" y="' + (SEAT - 40) + '" width="22" height="80" fill="#8d9256" stroke="' + INK + '" stroke-width="2"/>'; }
+function ottoman(x, h, w) { return '<rect x="' + (x - w / 2) + '" y="' + (FL - h) + '" width="' + w + '" height="' + (h - 18) + '" rx="14" fill="#b58d5c" stroke="' + INK + '" stroke-width="2.4"/><path d="M' + (x - w / 2 + 10) + ' ' + (FL - h + 16) + ' H' + (x + w / 2 - 10) + '" stroke="#8f6b40" stroke-width="2"/><rect x="' + (x - w / 2 + 12) + '" y="' + (FL - 18) + '" width="12" height="18" fill="#6a4a32"/><rect x="' + (x + w / 2 - 24) + '" y="' + (FL - 18) + '" width="12" height="18" fill="#6a4a32"/>'; }
+function seatFront(x) { return '<rect x="' + (x - 70) + '" y="' + (SEAT - 6) + '" width="170" height="40" rx="12" fill="#a3a86a" stroke="' + INK + '" stroke-width="2.4"/><rect x="' + (x - 80) + '" y="' + (SEAT + 30) + '" width="190" height="50" rx="8" fill="#8d9256" stroke="' + INK + '" stroke-width="2.4"/>'; }
+function woman(x, legs, lean, arms) { var hip = SEAT - 6 - 32 * S; return seatFront(x) + PERSON.side({ x: x, y: hip, s: S, dir: 1, lean: lean, outfit: "womanCasual", legs: legs, arms: arms || [{ sh: 28, el: 52, hand: "relaxed" }, { sh: 24, el: 48, hand: "relaxed" }], face: { mouth: "smile" }, head: { tilt: 0 } }).svg + '<clipPath id="sc' + x + legs[0].hip + '"><rect x="' + (x - 90) + '" y="' + (SEAT + 2) + '" width="220" height="120"/></clipPath><g clip-path="url(#sc' + x + legs[0].hip + ')">' + seatFront(x) + '</g>'; }
+var floor = '<path d="M0 ' + FL + ' H640" stroke="' + INK + '" stroke-width="2"/>';
+// A: an armchair, the legs straight out on an ottoman at seat height
+panel(0, "أ: رجليها على كرسي قدامها", floor + armchair(170) + ottoman(470, 104 * S + 10, 170) + woman(170, [{ hip: 88, knee: 4, ankle: -10 }, { hip: 86, knee: 6, ankle: -10 }], -6) + chip("ارفعي رجلك", 320, 90, "#4a6f8a"));
+// B: the same, legs higher than the hip on two cushions over the ottoman (what doctors advise)
+panel(1, "ب: رجليها أعلى من الوسط", floor + armchair(170) + ottoman(470, 104 * S + 10, 170) + '<rect x="400" y="' + (FL - 104 * S - 64) + '" width="150" height="40" rx="14" fill="#e6d2b8" stroke="' + INK + '" stroke-width="2"/><rect x="410" y="' + (FL - 104 * S - 100) + '" width="130" height="38" rx="14" fill="#d9c09c" stroke="' + INK + '" stroke-width="2"/>' +
+  woman(170, [{ hip: 104, knee: 14, ankle: -10 }, { hip: 102, knee: 16, ankle: -10 }], -12) + chip("ارفعي رجلك", 320, 90, "#4a6f8a"));
+// C: the arrow of blood running back up the raised legs toward the heart
+var c = floor + armchair(170) + ottoman(470, 104 * S + 10, 170) + '<rect x="400" y="' + (FL - 104 * S - 64) + '" width="150" height="40" rx="14" fill="#e6d2b8" stroke="' + INK + '" stroke-width="2"/><rect x="410" y="' + (FL - 104 * S - 100) + '" width="130" height="38" rx="14" fill="#d9c09c" stroke="' + INK + '" stroke-width="2"/>' +
+  woman(170, [{ hip: 104, knee: 14, ankle: -10 }, { hip: 102, knee: 16, ankle: -10 }], -12, [{ sh: 10, el: 30, hand: "relaxed" }, { sh: 8, el: 28, hand: "relaxed" }]);
+c += '<g transform="rotate(-101 560 470)">' + Z.arrowUp(560, 470, 300, "#4a6f8a", 14) + '</g>' + '<path d="M150 340 q -10 -24 10 -30 q 10 -4 14 8 q 4 -12 14 -8 q 20 6 10 30 l -24 26 z" fill="#c0503f" stroke="' + INK + '" stroke-width="2" transform="translate(40 110) scale(.8)"/>';
+panel(2, "ج: ونفس الوضع بسهم الدم راجع", c + chip("ارفعي رجلك", 320, 90, "#4a6f8a"));
+document.getElementById("s").innerHTML = out;
+</script></body></html>
