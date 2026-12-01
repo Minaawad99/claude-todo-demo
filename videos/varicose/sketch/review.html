@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@700;800;900&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#d9d0bb}svg{display:block}</style></head><body>
+<svg id="s" width="3320" height="1780" viewBox="0 0 3320 1780"></svg>
+<script src="../../_templates/people/person.js"></script>
+<script src="draw.js"></script>
+<script>
+var Z = VZ, C = Z.C, out = "", defs = '<filter id="blur"><feGaussianBlur stdDeviation="9"/></filter>';
+function grid() { var g = ""; for (var gx = 0; gx <= 640; gx += 32) g += '<path d="M' + gx + ' 0 V786" stroke="#d9ccb0" stroke-width="1"/>'; for (var gy = 0; gy <= 786; gy += 32) g += '<path d="M0 ' + gy + ' H640" stroke="#d9ccb0" stroke-width="1"/>'; return g; }
+function panel(i, cap, inner) {
+  var x = 20 + (i % 5) * 660, y = 20 + Math.floor(i / 5) * 880, id = "c" + i;
+  out += '<g transform="translate(' + x + ' ' + y + ')"><clipPath id="' + id + '"><rect width="640" height="786"/></clipPath><rect width="640" height="840" fill="#eee5d0" stroke="#2a2016" stroke-width="2"/>' +
+    '<g clip-path="url(#' + id + ')">' + grid() + inner + '</g><path d="M40 786 H600" stroke="#2a2016" stroke-width="1.5"/>' +
+    '<text x="320" y="822" text-anchor="middle" style="font:800 26px \'Noto Sans Arabic\';fill:#2a2016">' + cap + '</text></g>';
+}
+function inset(cx, cy, r, inner, id) { return '<clipPath id="' + id + '"><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '"/></clipPath><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#eee5d0"/><g clip-path="url(#' + id + ')">' + inner + '</g><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + C.ORANGE + '" stroke-width="5"/>'; }
+
+// 1 hook: the woman looks down at her leg; an inset on the twisted veins of her inner calf
+var w1 = PERSON.front({ x: 250, y: 452, s: 1.5, outfit: "womanSkirt", head: { tilt: 8, nod: .35 }, face: { brows: "worried", mouth: "o", look: [.2, 1] },
+  arms: [{ rel: [-6, 126], hand: "relaxed" }, { rel: [8, 126], hand: "relaxed" }] });
+var kn = w1.joints.knee[0], an = w1.joints.ankle[0], vv = [];
+for (var i = 0; i <= 12; i++) { var u = i / 12; vv.push([Z.mix ? kn[0] + (an[0] - kn[0]) * u + 11 + 3 * Math.sin(i * 1.4) : 0, kn[1] + (an[1] - kn[1]) * u * .8 + 22]); }
+panel(0, "هي الدوالي اللي في رجلك دي…", w1.svg + Z.veinStroke(vv, 3.2, { op: .85 }) + Z.line([[kn[0] + 14, kn[1] + 70], [470, 560]], C.ORANGE, 2, ' stroke-dasharray="6 6"') +
+  inset(500, 560, 120, Z.legMedial(470, -120, 1.25, { vein: "varicose" }), "in1"));
+
+// 2 the rule: down with gravity is easy, back up to the heart is against it
+panel(1, "لازم يطلع لفوق ضد الجاذبية", Z.legMedial(300, 30, 1.0, { vein: "normal", deep: true }) +
+  Z.arrowDown(500, 330, 230, C.ORANGE, 18) + Z.txt("الجاذبية", 500, 370, 24, C.ORANGE) + Z.arrowUp(300 + Z.GSV[6][0], 470, 300, C.BLUE, 16) + Z.tag(300 + Z.GSV[3][0], 30 + Z.GSV[3][1], "الوريد الصافن", C.BLUE, -1, 40) + Z.txt("للقلب ↑", 160, 120, 28, C.BLUE));
+
+// 3 the calf pump, squeezed, with the toothpaste analogy
+function tube(sq) { return Z.shape([[20, 70], [60, 54 + sq * 10], [100, 50 + sq * 16], [140, 56], [170, 64], [178, 76], [170, 88], [140, 96], [100, 102 - sq * 16], [60, 98 - sq * 10], [20, 84]], "#f6f2ea", 2) + '<rect x="176" y="68" width="16" height="16" fill="' + C.BLUE + '" stroke="#2a2016" stroke-width="1.6"/>' + Z.line([[192, 76], [214, 70], [226, 80]], "#fbf8f1", 8) + Z.line([[192, 76], [214, 70], [226, 80]], "#b9d3e0", 5); }
+panel(2, "عضلة السمانة = القلب التاني", Z.calfPump(250, 120, 1.1, 1) + Z.arrowUp(244, 300, 180, "#fbf8f1", 14) + Z.tag(354, 400, "السمانة", C.ORANGE, 1, 30) + Z.tag(196, 520, "عضمة القصبة", C.OLIVE, 1, 150) + Z.tag(244, 660, "الوريد العميق", C.BLUE, -1, 40) +
+  Z.iconBox(390, 24, 236, 170, '<g transform="translate(-6 6) scale(1.1)">' + tube(.9) + '</g>' + '<g transform="translate(118 72)">' + PERSON.hand([0, 0], 0, "fist", 1, 1.3, PERSON.colors) + '</g>', "زي المعجون"));
+
+// 4 the valves: open (blood goes up) and shut (nothing falls back), with the one-way door
+function door() { return '<rect x="70" y="20" width="80" height="100" fill="#d9b878" stroke="#2a2016" stroke-width="2"/>' + Z.line([[70, 20], [70, 120]], "#2a2016", 4) + '<path d="M150 70 A 70 50 0 0 0 110 20" stroke="' + C.ORANGE + '" stroke-width="3" fill="none"/>' + Z.check(180, 40, 12) + '<circle cx="138" cy="72" r="4" fill="#2a2016"/>'; }
+panel(3, "صمامات بتفتح لفوق بس", Z.veinCut(170, -10, 720, 120, { valves: [{ y: 230, state: "open" }, { y: 520, state: "open" }] }) + Z.veinCut(440, -10, 720, 120, { valves: [{ y: 230, state: "closed" }, { y: 520, state: "closed" }], flow: "none" }) +
+  Z.tag(214, 214, "صمام", C.OLIVE, 1, -50) + Z.txt("مفتوح", 170, 756, 30, "#4f8a7a") + Z.txt("مقفول", 440, 756, 30, C.ORANGE) + Z.arrowDown(440, 420, 80, C.ORANGE, 14) + Z.cross(440, 470, 16) +
+  Z.iconBox(250, 560, 180, 160, door(), "باب لناحية واحدة"));
+
+// 5 the leaky valve: the blood slides back, pools, the wall stretches thin and the skin bulges (after the NIH plate)
+var leak = Z.veinCut(230, -10, 806, 90, { valves: [{ y: 200, state: "leaky" }, { y: 640, state: "leaky" }], bulge: .9, bulgeY: 420, flow: "back", skin: true });
+var leakSk = 230 + 45 + 22 + 90 * .9 * .75 + 12;
+panel(4, "الصمام يضعف… والدم يتجمع", leak + Z.tag(230, 200, "صمام بايظ", C.ORANGE, -1, -40) + Z.tag(300, 460, "العرق اتمط", C.BLUE, -1, 160) + Z.tag(leakSk + 30, 420, "الجلد بيبان", C.OLIVE, 1, 200));
+
+// 6 the bio line: the drawing behind blurs; she taps the link on her phone; the yellow pill
+var w6 = PERSON.front({ x: 320, y: 478, s: 1.45, outfit: "womanCasual", head: { tilt: 4, nod: .15 }, face: { mouth: "smile", look: [-.2, .6] },
+  arms: [{ to: [312, 404], hand: "point", rot: -50 }, { to: [366, 456], hand: "relaxed", rot: -110 }] });
+panel(5, "اللينك في البايو ↑", '<g filter="url(#blur)">' + leak + '</g><rect width="640" height="786" fill="#eee5d0" opacity=".45"/>' + w6.svg + Z.phone(352, 446, .78, true) +
+  '<g transform="translate(320 60)"><rect x="-110" y="-24" width="220" height="48" rx="24" fill="#f2c230" stroke="#2a2016" stroke-width="2"/>' + Z.txt("اللينك في البايو ↑", 0, 9, 22, "#1a1a1a") + '</g>');
+
+// 7 the varicose leg, after the NIH plate and the clinical photo: twisted, knotted veins on the inner calf
+panel(6, "العرق يتمط ويتلوي ويبان", Z.legMedial(330, 30, 1.0, { vein: "varicose" }) + Z.tag(330 + 30, 30 + 470, "الدوالي", C.BLUE, 1, -60) + Z.tag(330 - 25, 30 + 610, "شعيرات", "#8a6aa8", -1, 40));
+
+// 8 the causes
+panel(7, "مين أكتر حد معرض؟", Z.iconFamily(170, 170, 1.05) + Z.txt("العيلة", 170, 340, 26, C.ORANGE) +
+  Z.iconClock(470, 140, 70) + Z.txt("الوقفة الطويلة", 470, 250, 24, "#2a2016") +
+  Z.iconScale(150, 440, 160) + Z.txt("الوزن الزيادة", 150, 560, 24, "#2a2016") +
+  Z.iconHourglass(330, 440, 120) + Z.txt("السن", 330, 560, 24, "#2a2016") +
+  Z.iconPregnant(500, 430, .95) + Z.txt("الهرمونات والحمل", 500, 610, 22, "#2a2016") + '<rect x="40" y="80" width="260" height="280" rx="14" fill="none" stroke="' + C.ORANGE + '" stroke-width="3" stroke-dasharray="10 8"/>' + Z.txt("أقوى سبب", 170, 70, 22, C.ORANGE));
+
+// 9 the treatment: a compression stocking, and the laser fiber closing the vein from inside
+panel(8, "شراب ضاغط… أو ليزر من جوه", Z.legMedial(170, 40, .9, { vein: "varicose", stocking: 1 }) + [[430, 1], [520, 1.6], [610, 2.4]].map(function (q) { var yy = 40 + q[0] * .9, L = 14 * q[1]; return Z.line([[150 - 140 * .9 - L - 20 + 120, yy], [150 - 140 * .9 + 120 - 6, yy]], C.ORANGE, 2 + q[1] * 1.6) + Z.line([[150 - 140 * .9 + 120 - 16, yy - 8], [150 - 140 * .9 + 120 - 6, yy], [150 - 140 * .9 + 120 - 16, yy + 8]], C.ORANGE, 2 + q[1]); }).join("") +
+  Z.txt("ضغط أكتر تحت", 110, 760, 20, C.ORANGE) + Z.legMedial(480, 40, .9, { vein: "varicose", cath: .55 }) + Z.tag(480 + .9 * 16, 40 + .9 * 240, "ليزر", C.ORANGE, 1, -40) + Z.tag(480 + .9 * 22, 40 + .9 * 420, "فيبر", "#2f3238", 1, 40));
+
+// 10 the odd fact: the thigh cut across, the deep veins take about 90 %
+var th = Z.thighSection(330, 420, 230);
+panel(9, "حوالي 90% بيرجع من العروق العميقة", th.svg + Z.tag(th.deep[0], th.deep[1], "عرق عميق", C.BLUE, -1, -200) + Z.tag(th.sup[0], th.sup[1], "الصافن", C.OLIVE, 1, 260) +
+  '<text x="500" y="130" text-anchor="middle" style="font:700 84px Georgia,serif;fill:' + C.ORANGE + '">90%</text>');
+document.getElementById("s").innerHTML = '<defs>' + defs + '</defs>' + out;
+</script></body></html>
