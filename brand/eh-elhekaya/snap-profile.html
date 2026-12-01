@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>إيه الحكاية؟ — Snapchat profile</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@600;800&display=block">
+<link rel="stylesheet" href="../../design-system/tokens.css">
+<style>
+  /* Snapchat shows the profile photo as a small circle: everything sits well inside it, the name as big as the circle allows. */
+  body { margin: 0; background: var(--paper); font-family: var(--font-sans); }
+  #snap { position: relative; width: 540px; height: 540px; overflow: hidden;
+    background-color: var(--paper);
+    background-image: linear-gradient(to right, var(--paper-grid) 1px, transparent 1px), linear-gradient(to bottom, var(--paper-grid) 1px, transparent 1px);
+    background-size: 45px 45px; background-position: 22px 22px; }
+  .bubble { fill: var(--paper-raised); stroke: var(--ink); stroke-linejoin: round; }
+  .shadow { fill: var(--ink); } .crown { fill: var(--ink); }
+  .q { font-family: var(--font-sans); font-weight: 800; fill: var(--heat); }
+  .name { position: absolute; left: 0; right: 0; margin: 0; text-align: center; font: 800 92px/1 var(--font-sans); color: var(--ink); white-space: nowrap; }
+  .name b { color: var(--heat); }
+</style>
+</head>
+<body>
+<div id="snap">
+  <svg viewBox="0 0 540 540" width="540" height="540" style="position:absolute;inset:0">
+    <defs>
+      <g id="mark">
+        <rect class="crown" x="84" y="4" width="32" height="10"/><rect class="crown" x="94" y="14" width="12" height="14"/>
+        <path class="shadow" d="M30 40 H182 V150 H96 L60 186 V150 H30 Z" transform="translate(8 8)"/>
+        <path class="bubble" style="stroke-width:7" d="M30 40 H182 V150 H96 L60 186 V150 H30 Z"/>
+        <text class="q" x="106" y="140" text-anchor="middle" style="font-size:120px">؟</text>
+      </g>
+    </defs>
+    <g transform="translate(176 66) scale(0.96)"><use href="#mark"/></g>
+  </svg>
+  <p class="name" style="top:296px">إيه الحكاية<b>؟</b></p>
+</div>
+</body>
+</html>
