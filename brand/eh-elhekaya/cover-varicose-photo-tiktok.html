@@ -42,8 +42,8 @@
     s += '<image href="varicose-gemini-photo.jpg" x="0" y="' + OY + '" width="' + W + '" height="' + H + '" preserveAspectRatio="none"/>';
     s += '<defs><linearGradient id="topIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1d22" stop-opacity="1"/><stop offset="1" stop-color="#1b1d22" stop-opacity="0"/></linearGradient></defs><rect y="' + OY + '" width="540" height="90" fill="url(#topIn)"/>';
     // where the veins are on her calf, and the inset with the leaky valve from the video
-    var vx = 303, vy = 668, ix = 112, iy = 560, r = 92, id = "ci";
-    s += '<ellipse cx="' + vx + '" cy="' + vy + '" rx="30" ry="58" fill="none" stroke="#c4532c" stroke-width="3.5" stroke-dasharray="7 6"/>';
+    var vx = 308, vy = 680, ix = 112, iy = 560, r = 92, id = "ci";
+    s += '<ellipse cx="' + vx + '" cy="' + vy + '" rx="36" ry="80" fill="none" stroke="#c4532c" stroke-width="3.5" stroke-dasharray="7 6"/>';
     s += Z.line([[vx - 34, vy - 10], [ix + r - 4, iy + 10]], "#c4532c", 2.5, ' stroke-dasharray="6 6"');
     s += '<circle cx="' + ix + '" cy="' + iy + '" r="' + (r + 10) + '" fill="#000" opacity=".35" filter="url(#soft)"/><clipPath id="' + id + '"><circle cx="' + ix + '" cy="' + iy + '" r="' + r + '"/></clipPath><circle cx="' + ix + '" cy="' + iy + '" r="' + r + '" fill="#eee5d0"/>' +
       '<g clip-path="url(#' + id + ')"><g transform="translate(' + ix + ' ' + iy + ') scale(.58) translate(-320 -250)">' + Z.veinCut(320, -10, 806, 150, { valves: [{ y: 220, state: "leaky" }, { y: 560, state: "closed" }], flow: "back", bulge: .35, bulgeY: 420 }) + '</g></g>' +
