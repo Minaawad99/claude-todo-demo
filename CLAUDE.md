@@ -29,6 +29,9 @@
 - **Stories («اعملي قصة», «حكاية…») use `.claude/skills/story-2d/SKILL.md`, and every story opens on a real recording or
   real footage of the event, with more real clips inside it** (the user's rule after «عبّارة السلام 98», `videos/salam98/`):
   see its section 0a. Propose story topics only where such real material exists, and say what it is.
+- **Every reel cover's text, in every skill, is the socks-cover style** (`brand/eh-elhekaya/cover-text-reference.png`): the capsule
+  «إيه الحكاية؟», a big white hook, one yellow line, a big white punch line with the key word in yellow, and a white box with dark
+  text. Use the shared `brand/eh-elhekaya/cover-text.css` (Almarai); example `cover-migraine-gemini-tiktok.html`.
 - Other styles only when named: `animation` (cartoon panel), `law` («لو»), the old `diagram-v1` build for the X-ray video.
 - **Every «لو» video looks like the 14 reference videos the user sent (`videos/_reference/law/`, read its README; never ask
   for them again):** full-screen 9:16 "2.5D" vector drawings (gradients, shading, soft shadows, a cut-open scene that

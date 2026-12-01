@@ -271,11 +271,7 @@ at 2x):
 - **Inset and tags:** one magnified inset circle on the key detail, ringed in orange, and one or two tags with the key
   numbers.
 - **Fades:** dark at the top (0–300) and the bottom (680–960).
-- **Text:** all Noto Sans Arabic.
-  - «إيه الحكاية؟» 15px at the top (y 132);
-  - the hook 900 40–42px in white (y 154);
-  - a yellow 800 24px sub-title (y 210);
-  - the punch line at y 722, 34px, with the number in yellow and a grey second line.
+- **Cover text (the user's rule after the socks cover, `brand/eh-elhekaya/cover-text-reference.png`; for every cover in every skill):** load `brand/eh-elhekaya/cover-text.css` with Almarai 700/800 and use its five blocks, top to bottom: `.ct-pill` «إيه الحكاية؟» in a dark glassy capsule (top 145); `.ct-hook` the hook, white 52px (186); `.ct-sub` one yellow line (256); `.ct-punch` the punch line, white 52px, the key word or number in `<b>` yellow (676); `.ct-box` a white rounded box with dark text for the twist or the rule (748). One short line each; numbers with a dash in `<bdi dir="ltr">`. Example: `brand/eh-elhekaya/cover-migraine-gemini-tiktok.html`. This replaces the older Noto text layout below.
 - **Safe area:** everything that matters stays inside y 120–840, which is also Instagram's 3:4 grid crop, and the text box
   is `left: 24px; right: 64px`.
 

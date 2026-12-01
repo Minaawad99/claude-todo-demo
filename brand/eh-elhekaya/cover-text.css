@@ -1,0 +1,25 @@
+/* «إيه الحكاية؟» — the cover text style for every reel cover, in every skill (the user's rule after the socks cover
+   «لو نمت بالشراب…», December 2026). Measured on that cover (1080×1920) and written here at the covers' 540×960 page size.
+   Font: Almarai 800 thickened with a same-colour text stroke (the closest match to the reference's letters: flat-topped ش teeth, wide ب, round stroke ends).
+   Load it with:
+     <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@700;800&display=block" rel="stylesheet">
+     <link href="cover-text.css" rel="stylesheet">
+   Blocks, top to bottom (everything inside the 3:4 profile-grid crop, y 120–840):
+     .ct-pill   «إيه الحكاية؟» in a dark glassy capsule                  top 145
+     .ct-hook   the hook, big and white                                   top 186
+     .ct-sub    one yellow line under it                                  top 256
+     .ct-punch  the punch line, big and white, the number in <b> (yellow) top 676
+     .ct-box    a white rounded box with dark text, the twist / the rule top 748
+   Keep each line short enough for one line (about 18 characters for .ct-hook and .ct-punch). Move a block with
+   style="top:…px" when the picture needs it; keep the order and the gaps. */
+.ct { position: absolute; left: 24px; right: 24px; margin: 0; text-align: center; font-family: 'Almarai', 'Noto Sans Arabic', sans-serif; font-weight: 800; direction: rtl; }
+.ct-pill { position: absolute; left: 50%; transform: translateX(-50%); top: 145px; margin: 0; padding: 5px 22px 8px; border-radius: 999px;
+  background: rgba(34, 36, 42, .82); border: 1.5px solid rgba(255, 255, 255, .28); color: #f1eee8;
+  font: 800 18px/1.3 'Almarai', 'Noto Sans Arabic', sans-serif; white-space: nowrap; box-shadow: 0 3px 10px rgba(0, 0, 0, .35); }
+.ct-hook { top: 186px; font-size: 52px; line-height: 1.2; color: #fff; -webkit-text-stroke: 1.6px #fff; text-shadow: 0 3px 12px rgba(0, 0, 0, .75); }
+.ct-sub { top: 256px; font-size: 33px; line-height: 1.25; color: #f7c21b; -webkit-text-stroke: 1.1px #f7c21b; text-shadow: 0 3px 10px rgba(0, 0, 0, .7); }
+.ct-punch { top: 676px; font-size: 52px; line-height: 1.2; color: #fff; -webkit-text-stroke: 1.6px #fff; text-shadow: 0 3px 12px rgba(0, 0, 0, .75); }
+.ct-punch b, .ct-hook b { color: #f7c21b; font-weight: 800; -webkit-text-stroke: 1.6px #f7c21b; }
+.ct-box { top: 748px; left: 37px; right: 37px; padding: 8px 14px 12px; border-radius: 11px; background: #fff; color: #1c1712;
+  font-size: 25px; line-height: 1.3; -webkit-text-stroke: .7px #1c1712; box-shadow: 0 4px 14px rgba(0, 0, 0, .35); }
+.ct-num { direction: ltr; unicode-bidi: isolate; }   /* numbers with a dash: write <bdi dir="ltr">15–20</bdi> so they never flip */

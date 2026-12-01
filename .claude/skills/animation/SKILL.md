@@ -211,7 +211,7 @@ code. Keep mix.wav and the mp4 in the scratchpad, not in the repo.
 ## 9. Cover and titles (when the user asks)
 
 - **Cover:** copy `brand/eh-elhekaya/cover-container-ship-tiktok.html` (the tunnel cover's layout with the title already in
-  Noto) to `cover-<slug>-tiktok.html`. **Every cover's title and sub-title are in Noto Sans Arabic, never Aref Ruqaa** (the user's
+  Noto) to `cover-<slug>-tiktok.html`. **Every cover's text follows `brand/eh-elhekaya/cover-text.css` (Almarai, below), never Aref Ruqaa** (the user's
   fixed choice). It is **full bleed**, 540×960
   (1080×1920 at 2x):
   - **the tunnel-cover palette (that cover brought about 800 thousand views, so keep to it):** dark colours leaning to
@@ -224,8 +224,7 @@ code. Keep mix.wav and the mp4 in the scratchpad, not in the repo.
     (load `timing.js` and `cartoon/scenes.js`), with the main object big in the middle, a hard-hat person from the person kit for scale and
     one or two brush tags with the key numbers, plus film grain;
   - dark fades top (`fadeT`, 0–300) and bottom (`fadeB`, 680–960) so the text reads;
-  - text: «إيه الحكاية؟» small (Noto 15px, #d9d4c8, top 132), the hook in **Noto Sans Arabic 900, 42px** white (top 154), a
-    yellow Noto 800 24px sub-title (top 214) (the user asked for Noto on the cover title, not Ruqaa; load weight 900), and the punch line at top 722 in Noto 34px with the number in yellow and a smaller grey second line;
+  - **Cover text (the user's rule after the socks cover, `brand/eh-elhekaya/cover-text-reference.png`; for every cover in every skill):** load `brand/eh-elhekaya/cover-text.css` with Almarai 700/800 and use its five blocks, top to bottom: `.ct-pill` «إيه الحكاية؟» in a dark glassy capsule (top 145); `.ct-hook` the hook, white 52px (186); `.ct-sub` one yellow line (256); `.ct-punch` the punch line, white 52px, the key word or number in `<b>` yellow (676); `.ct-box` a white rounded box with dark text for the twist or the rule (748). One short line each; numbers with a dash in `<bdi dir="ltr">`. Example: `brand/eh-elhekaya/cover-migraine-gemini-tiktok.html`. This replaces the older Noto text layout below.
   - everything that matters stays inside the 3:4 profile-grid crop (y 120–840) and away from TikTok's right-hand buttons
     (text box `left: 24px; right: 64px`).
   Shoot it with `node videos/tools/cover.js $PWD/<html> $PWD/brand/eh-elhekaya/tiktok-cover-<slug>-1080x1920.png`, look at
