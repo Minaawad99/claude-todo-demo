@@ -50,6 +50,7 @@ function veinStroke(pts, w, o) {
 var LEG_F = [[-70, 0], [-80, 60], [-80, 140], [-76, 220], [-70, 290], [-76, 318], [-78, 348], [-70, 378], [-58, 405], [-52, 460], [-46, 540], [-42, 610], [-41, 645], [-50, 668], [-80, 690], [-122, 706], [-156, 714], [-170, 722], [-168, 732], [-120, 736], [-60, 737], [0, 736], [26, 730], [36, 712], [34, 690], [24, 662], [20, 630], [22, 590], [34, 530], [56, 470], [72, 424], [74, 392], [62, 356], [56, 330], [60, 300], [68, 240], [74, 160], [76, 80], [70, 20], [62, 0]];
 // the great saphenous vein: in front of the inner ankle bone, up the inner calf, behind the inner knee, up the inner thigh, into the groin
 var GSV = [[-34, 662], [-26, 615], [-15, 560], [-3, 500], [10, 440], [22, 392], [30, 348], [26, 300], [16, 240], [4, 170], [-10, 100], [-26, 40], [-38, 6]];
+var LEGN = 0;
 function legMedial(x, y, s, o) {
   o = o || {}; var g = '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + s + ')">', t = now();
   g += shape(LEG_F, SKIN, 2.6);
@@ -58,9 +59,12 @@ function legMedial(x, y, s, o) {
   g += line([[-58, 300], [-40, 316], [-10, 322], [20, 314], [40, 296]], SKIND, 2, ' opacity=".8"') + line([[-64, 352], [-50, 372], [-30, 382]], SKIND, 1.8);   // the knee's inner bump, the kneecap's lower edge
   g += '<ellipse cx="-8" cy="664" rx="15" ry="13" fill="' + SKIND + '" opacity=".55"/>' + line([[-18, 652], [-6, 648], [6, 654]], INK, 1.2, ' opacity=".45"');   // inner ankle bone
   g += line([[-20, 736], [-50, 726], [-96, 726], [-120, 734]], SKIND, 2) + line([[-150, 712], [-146, 722]], INK, 1.2, ' opacity=".5"') + '<path d="M-170 722 q 2 -10 12 -10 q 4 6 0 12 z" fill="#f4d7c9" stroke="' + INK + '" stroke-width="1.2"/>';   // arch, toe crease, big toenail
-  g += line([[44, 420], [30, 470], [14, 540]], SKIND, 1.8, ' opacity=".8"');   // the calf's inner edge (gastrocnemius' inner head)
+  g += line([[44, 420], [30, 470], [14, 540]], SKIND, 1.8, ' opacity=".8"');
+  g += line([[-76, 150], [-70, 152]], SKIND, 1.2) + line([[-44, 718], [-40, 712]], SKIND, 1.2) + line([[-36, 700], [-30, 694]], SKIND, 1.2) + line([[14, 728], [26, 716]], SKIND, 1.4);   // small creases: front of the ankle, the heel
+  for (var hp = 0; hp < 18; hp++) { var hy = 420 + hp * 13, hx = -48 + (hy - 420) * .02 + 4 + rnd(hp) * 3; g += line([[hx, hy], [hx - 4, hy + 4]], "#b98a70", .9, ' opacity=".6"'); }   // fine hairs on the shin edge   // the calf's inner edge (gastrocnemius' inner head)
   if (o.deep) g += line(along([[-6, 700], [0, 560], [10, 430], [16, 340], [6, 200], [-14, 40], [-20, 0]], 1), "#7d8fb0", 7, ' opacity=".35" stroke-dasharray="10 9"');
-  // the vein
+  // the vein (kept inside the leg's outline)
+  var cid = 'lc' + (LEGN++); g += '<clipPath id="' + cid + '"><path d="' + P(LEG_F) + ' Z"/></clipPath><g clip-path="url(#' + cid + ')">';
   var vein = along(GSV, 6), op = o.op == null ? 1 : o.op;
   if (o.vein === "varicose") {
     var tw = vein.map(function (p, i) { var calf = clamp((p[1] - 360) / 60) * clamp((640 - p[1]) / 60), th = clamp((p[1] - 120) / 80) * clamp((300 - p[1]) / 60) * .45; var a = (calf + th) * 13 * Math.sin(i * .9); return [p[0] + a, p[1]]; });
@@ -70,13 +74,16 @@ function legMedial(x, y, s, o) {
     [[[12, 450], [44, 470], [30, 500], [58, 528], [40, 560]], [[-8, 520], [-36, 540], [-20, 566], [-40, 594]], [[22, 400], [52, 410], [46, 436]]].forEach(function (b, k) { g += veinStroke(wiggle(along(b, 3), 2.5, 1.4, k), 6, { op: op }); });
     // the knots: lumps raised under the skin, with a skin highlight
     tw.forEach(function (p, i) { if (i % 4 === 1 && p[1] > 390 && p[1] < 620) { var r = 7 + 2.5 * rnd(i) + .8 * Math.sin(t * 2 + i); g += '<ellipse cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" rx="' + f(r) + '" ry="' + f(r * 1.25) + '" fill="' + VEIN + '" stroke="' + VEIND + '" stroke-width="2" opacity="' + op + '"/><path d="M' + f(p[0] - r * .5) + ' ' + f(p[1] - r * .6) + ' q ' + f(r * .4) + ' ' + f(-r * .4) + ' ' + f(r * .9) + ' 0" stroke="' + SKINL + '" stroke-width="2" fill="none" opacity="' + op + '"/>'; } });
+    g += '<ellipse cx="-6" cy="640" rx="34" ry="44" fill="#a0694c" opacity=".22"/><ellipse cx="2" cy="660" rx="20" ry="22" fill="#8a5a40" opacity=".18"/>';   // brownish staining low on the inner ankle
     // fine spider veins near the ankle
     for (var sp = 0; sp < 5; sp++) { var sx = -30 + sp * 9, sy = 600 + rnd(sp) * 30; g += line([[sx, sy], [sx + 6, sy + 8], [sx + 2, sy + 16]], "#8a6aa8", 1.3, ' opacity=".7"'); }
   } else if (o.vein === "closed") {
     g += line(vein, "#b9a7a0", 5, ' stroke-dasharray="3 7" opacity=".9"');
   } else if (o.vein !== "none") {
     g += veinStroke(vein, 6, { op: .55 * op });
+    if (o.valveTicks) GSV.slice(1, -1).forEach(function (p, i) { if (i % 2 === 0) g += line([[p[0] - 7, p[1] + 6], [p[0], p[1] - 2], [p[0] + 7, p[1] + 6]], "#fbf8f1", 2, ' opacity=".9"'); });
   }
+  g += '</g>';
   if (o.cath != null) {   // EVLA: entry near the knee, the fiber runs up inside the vein; the stretch below the glowing tip is shut
     var k = clamp(o.cath), entry = [24, 420], up = along(GSV.slice(4), 6).filter(function (p) { return p[1] <= 420; }), tipI = Math.round(lerp(up.length - 4, 2, k));
     var path = [entry].concat(up.slice(0).reverse()).reverse();   // groin → entry
@@ -84,6 +91,9 @@ function legMedial(x, y, s, o) {
     var below = up.filter(function (p) { return p[1] >= tipP[1]; });
     g += line(below, "#b9a7a0", 9, ' opacity=".95"') + line(below, "#e4d6cc", 4);
     g += line([[90, 470], entry].concat(below.slice().reverse()), "#2f3238", 3.2);   // the fiber in its sheath
+    var pr = [-40, 150];   // the ultrasound probe held on the inner thigh, its beam fanning over the vein
+    g += '<path d="M' + f(pr[0] - 4) + ' ' + f(pr[1] - 30) + ' L' + f(pr[0] + 60) + ' ' + f(pr[1] - 70) + ' L' + f(pr[0] + 60) + ' ' + f(pr[1] + 10) + ' Z" fill="#cfe6f0" opacity=".45"/>';
+    g += '<g transform="rotate(-15 ' + pr[0] + ' ' + pr[1] + ')"><rect x="' + (pr[0] - 70) + '" y="' + (pr[1] - 20) + '" width="64" height="26" rx="8" fill="#e9e6de" stroke="' + INK + '" stroke-width="2"/><rect x="' + (pr[0] - 10) + '" y="' + (pr[1] - 24) + '" width="10" height="34" rx="3" fill="#5b5f66" stroke="' + INK + '" stroke-width="1.6"/></g>' + line([[pr[0] - 70, pr[1] - 8], [pr[0] - 110, pr[1] - 30], [pr[0] - 140, pr[1] - 80]], "#5b5f66", 4);
     g += '<circle cx="' + f(tipP[0]) + '" cy="' + f(tipP[1]) + '" r="' + f(16 + 3 * Math.sin(t * 6)) + '" fill="' + ORANGE + '" opacity=".35"/><circle cx="' + f(tipP[0]) + '" cy="' + f(tipP[1]) + '" r="6" fill="#f6c27a" stroke="' + ORANGE + '" stroke-width="2"/>';
   }
   if (o.stocking) {   // a medical compression stocking from the toes to below the knee, a band at the top
@@ -91,7 +101,9 @@ function legMedial(x, y, s, o) {
     g += '<clipPath id="stk"><rect x="-200" y="' + f(topY) + '" width="400" height="400"/></clipPath><g clip-path="url(#stk)">' + shape(LEG_F, "#e2c9a6", 2.6) +
       '<path d="' + P([[34, 690], [24, 662], [20, 630], [22, 590], [34, 530], [56, 470], [72, 424], [74, 392], [50, 400], [40, 450], [20, 520], [6, 590], [6, 640], [8, 700]]) + ' Z" fill="#c8ab84" opacity=".5"/>';
     for (var r2 = 400; r2 < 736; r2 += 9) g += line([[-90, r2], [90, r2]], "#cdb28d", 1, ' opacity=".7"');
-    g += '</g>' + (k2 > .96 ? '<path d="M-58 382 L74 386 L74 398 L-56 396 Z" fill="#c8ab84" stroke="' + INK + '" stroke-width="2"/>' : "");
+    for (var c2 = -60; c2 < 60; c2 += 12) g += line([[c2, 400], [c2 + 6, 560], [c2 * .6, 700]], "#d6bd98", 1, ' opacity=".8"');
+    g += '<path d="' + P([[6, 690], [30, 680], [36, 712], [26, 730], [4, 734]]) + ' Z" fill="#c2a27a" opacity=".7"/>' + line([[-150, 712], [-140, 736]], "#a88c66", 2);
+    g += '</g>' + (k2 > .96 ? '<path d="M-58 382 L74 386 L74 404 L-56 402 Z" fill="#c8ab84" stroke="' + INK + '" stroke-width="2"/>' + (function () { var z = ""; for (var q = -50; q < 70; q += 8) z += line([[q, 386], [q + 4, 402]], "#a88c66", 1); return z; })() : "");
   }
   return g + '</g>';
 }
@@ -106,18 +118,28 @@ function veinCut(cx, y0, h, w, o) {
   for (var i = 0; i <= n; i++) { var y = y0 + h * i / n, r = half(y), sway = B ? B * 10 * Math.sin(i * .5) : 0; L.push([cx - r - wall + sway * .3, y]); R.push([cx + r + wall + sway, y]); Li.push([cx - r + sway * .3, y]); Ri.push([cx + r + sway, y]); }
   if (o.skin) {   // the skin and the fat beside it; over a bulge the skin bulges too («Haut wölbt sich»)
     var sk = []; for (var j = 0; j <= n; j++) { var yy = y0 + h * j / n; sk.push([Math.max(cx + w / 2 + 44, R[j][0] + 22), yy]); }
-    g += '<path d="' + P(sk) + ' L700 ' + f(y0 + h) + ' L700 ' + f(y0) + ' Z" fill="' + SKIN + '"/>' + line(sk, INK, 2.4) + line(sk.map(function (p) { return [p[0] + 18, p[1]]; }), SKIND, 2, ' opacity=".7"');
+    var off = function (d) { return sk.map(function (p) { return [p[0] + d, p[1]]; }); }, band = function (a1, a2, col) { return '<path d="' + P(a1) + ' L' + P(a2.slice().reverse()).slice(1) + ' Z" fill="' + col + '"/>'; };
+    var fatL = off(-10), derm = off(70), epi = off(96), surf = off(108);
+    g += band(fatL, derm, FAT);
+    for (var fc = 0; fc < 14; fc++) { var fy = y0 + 30 + fc * h / 14, fxp = sk[Math.min(n, Math.round(fc * n / 14))][0]; g += '<circle cx="' + f(fxp + 18 + (fc % 2) * 22) + '" cy="' + f(fy) + '" r="' + f(12 + rnd(fc) * 5) + '" fill="#f4ecd0" stroke="' + FATL + '" stroke-width="1.6"/>'; }
+    g += band(derm, epi, "#efc4b4") + band(epi, surf, "#d9907d") + line(derm, "#e2ad9c", 2) + line(epi, "#c27a68", 1.6) + line(surf, INK, 2.6) + line(fatL, FATL, 2);
   }
   g += '<path d="' + P(L) + ' L' + P(R.slice().reverse()).slice(1) + ' Z" fill="' + WALL + '" stroke="' + INK + '" stroke-width="2.2"/>';
   g += '<path d="' + P(Li) + ' L' + P(Ri.slice().reverse()).slice(1) + ' Z" fill="' + (B ? mix(VEIN, POOL, B * .6) : VEIN) + '"/>';
   g += line(Li, VEIND, 2) + line(Ri, VEIND, 2);
   if (o.flow === "none") o.flowSkip = true;
-  // the blood moving: pale streaks running up the middle (or, through a leaky valve, sliding back down and swirling)
-  for (var k = 0; k < (o.flowSkip ? 0 : 7); k++) {
-    var u = ((t * .35 + k / 7) % 1), yy2 = o.flow === "back" ? lerp(y0 + 20, y0 + h - 20, u) : lerp(y0 + h - 20, y0 + 20, u), xx = cx + (rnd(k) - .5) * w * .4;
-    g += o.flow === "back" ? line([[xx, yy2 - 22], [xx + 6 * Math.sin(u * 9), yy2]], VEINL, 4, ' opacity=".8"') + '<path d="M' + f(xx - 6) + ' ' + f(yy2 - 6) + ' L' + f(xx) + ' ' + f(yy2 + 4) + ' L' + f(xx + 6) + ' ' + f(yy2 - 6) + '" stroke="' + VEINL + '" stroke-width="3" fill="none"/>'
-      : line([[xx, yy2 + 22], [xx, yy2]], VEINL, 4, ' opacity=".8"') + '<path d="M' + f(xx - 6) + ' ' + f(yy2 + 6) + ' L' + f(xx) + ' ' + f(yy2 - 4) + ' L' + f(xx + 6) + ' ' + f(yy2 + 6) + '" stroke="' + VEINL + '" stroke-width="3" fill="none"/>';
+  // the wall's layers: a thin shiny lining inside, fibres outside
+  g += line(Li.map(function (p) { return [p[0] - 3.5, p[1]]; }), "#e8eef7", 1.6) + line(Ri.map(function (p) { return [p[0] + 3.5, p[1]]; }), "#e8eef7", 1.6);
+  for (var fb = 0; fb < n; fb += 2) { g += line([[L[fb][0] + 2, L[fb][1]], [L[fb][0] + 6, L[fb][1] + 8]], "#9fb0cc", 1.1) + line([[R[fb][0] - 2, R[fb][1]], [R[fb][0] - 6, R[fb][1] + 8]], "#9fb0cc", 1.1); }
+  // the blood: red cells (discs with a pale dip) carried up the middle, or sliding back down and swirling under a bad valve
+  var cells = o.flowSkip ? 10 : 22;
+  for (var k = 0; k < cells; k++) {
+    var sp = o.flowSkip ? 0 : (o.flow === "back" ? .18 : .32), u = ((t * sp + rnd(k + 3)) % 1), yc = o.flow === "back" ? lerp(y0 + 10, y0 + h - 10, u) : lerp(y0 + h - 10, y0 + 10, u);
+    var hr = half(yc), xc = cx + (rnd(k) - .5) * 1.5 * hr + (o.flow === "back" ? hr * .35 * Math.sin(u * 14 + k) : 0), ang = (rnd(k + 7) - .5) * 120 + (o.flow === "back" ? u * 300 : 0);
+    if (o.flowSkip && (k % 2)) yc = (o.valves && o.valves[0] ? o.valves[0].y : y0) + 40 + rnd(k) * 60;
+    g += '<g transform="translate(' + f(xc) + ' ' + f(yc) + ') rotate(' + f(ang) + ')"><ellipse rx="10" ry="6" fill="#9c3f52" stroke="#5e1f30" stroke-width="1.3"/><ellipse rx="4.5" ry="2.4" fill="#c86e7c"/></g>';
   }
+  if (!o.flowSkip) for (var ar = 0; ar < 3; ar++) { var ua = ((t * .3 + ar / 3) % 1), ya = o.flow === "back" ? lerp(y0 + 60, y0 + h - 60, ua) : lerp(y0 + h - 60, y0 + 60, ua); g += o.flow === "back" ? '<path d="M' + f(cx - 10) + ' ' + f(ya - 8) + ' L' + f(cx) + ' ' + f(ya + 6) + ' L' + f(cx + 10) + ' ' + f(ya - 8) + '" stroke="#fbf8f1" stroke-width="4" fill="none" opacity=".85"/>' : '<path d="M' + f(cx - 10) + ' ' + f(ya + 8) + ' L' + f(cx) + ' ' + f(ya - 6) + ' L' + f(cx + 10) + ' ' + f(ya + 8) + '" stroke="#fbf8f1" stroke-width="4" fill="none" opacity=".85"/>'; }
   // the valves: two leaflets, each from the wall up and in; open = against the wall, closed = tips meet, leaky = a gap
   (o.valves || []).forEach(function (v) {
     var r = half(v.y), st = v.state || "open", reach = st === "closed" ? r - 1 : st === "leaky" ? r * .5 : r * .3, lift = st === "closed" ? 30 : 56, fl = st === "leaky" ? 6 * Math.sin(t * 3) : 0;
@@ -137,22 +159,34 @@ function mix(a, b, k) { var p = function (c, i) { return parseInt(c.slice(1 + i 
 function calfPump(x, y, s, k) {
   var t = now(), g = '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + s + ')">', b = k * 22;
   var out = [[-80, 0], [-84, 120], [-78, 260], [-66, 400], [-58, 520], [-56, 600], [40, 600], [60, 540], [86 + b * .3, 420], [118 + b, 260], [120 + b * .6, 150], [96, 40], [92, 0]];
-  g += shape(out, SKIN, 2.6);
-  g += '<path d="' + P([[-62, 6], [-66, 130], [-60, 260], [-48, 400], [-42, 520], [-40, 596], [-20, 596], [-22, 520], [-30, 400], [-40, 260], [-44, 130], [-40, 6]]) + ' Z" fill="' + BONE + '" stroke="' + INK + '" stroke-width="2"/>';   // tibia
-  g += line([[-52, 40], [-54, 200], [-44, 380], [-34, 560]], BONED, 2);
-  // the calf muscles: a big belly that bulges when it works, fibres running down to the Achilles tendon
-  var mus = [[30, 8], [80, 40], [104 + b * .8, 150], [104 + b, 260], [76 + b * .4, 400], [44, 500], [30, 590], [14, 590], [16, 500], [20, 400], [26, 260], [24, 120]];
-  g += shape(mus, mix(MUS, MUSD, k * .5), 2.2);
-  for (var i = 0; i < 6; i++) g += line([[34 + i * 11, 30 + i * 6], [44 + i * 10 + b * .6, 200], [40 + i * 4, 380], [28 + i * 1.5, 520]], MUSL, 1.6, ' opacity=".7"');
-  g += '<path d="' + P([[24, 470], [38, 500], [30, 590], [14, 590], [16, 500]]) + ' Z" fill="#ecdcc0" stroke="' + INK + '" stroke-width="1.6"/>';   // the Achilles tendon
-  // the deep vein between bone and muscle, pressed thin when the muscle squeezes
-  var vw = lerp(26, 11, k), vx = function (yy) { return -6 + 10 * Math.sin(yy / 160); };
-  var Lv = [], Rv = []; for (var yy = 20; yy <= 580; yy += 20) { var ww = vw * (yy > 140 && yy < 440 ? 1 : 1.25); Lv.push([vx(yy) - ww / 2, yy]); Rv.push([vx(yy) + ww / 2, yy]); }
+  var inn = out.map(function (p, i) { return [p[0] + (p[0] < 0 ? 9 : -12), p[1] + (i === 0 || i === out.length - 1 ? 0 : 0)]; });
+  g += shape(out, "#d9907d", 2.6) + '<path d="' + P(inn) + ' Z" fill="' + FAT + '"/>';   // skin, then the fat under it
+  for (var fc = 0; fc < 16; fc++) { var fy = 40 + fc * 34, fx = 66 + 50 * Math.sin(fy / 190) + (fc % 2) * 6 + b * .5 * Math.sin(fy / 190); g += '<circle cx="' + f(fx) + '" cy="' + f(fy) + '" r="' + f(7 + rnd(fc) * 3) + '" fill="#f4ecd0" stroke="' + FATL + '" stroke-width="1.2"/>'; }
+  // the shin bone (tibia) in front with its marrow line, the thin fibula behind it
+  g += '<path d="' + P([[-62, 6], [-66, 130], [-60, 260], [-48, 400], [-42, 520], [-40, 596], [-20, 596], [-22, 520], [-30, 400], [-40, 260], [-44, 130], [-40, 6]]) + ' Z" fill="' + BONE + '" stroke="' + INK + '" stroke-width="2"/>';
+  g += line([[-52, 40], [-54, 200], [-44, 380], [-34, 560]], BONED, 2.5) + '<path d="' + P([[-30, 30], [-26, 200], [-14, 400], [-6, 560], [2, 560], [-6, 400], [-18, 200], [-22, 30]]) + ' Z" fill="' + BONE + '" stroke="' + INK + '" stroke-width="1.6"/>';
+  // the calf muscles: soleus (deep, flat) under gastrocnemius (the big belly that bulges when it works), fibres down to the Achilles tendon
+  var sol = [[20, 60], [44, 80], [60 + b * .4, 200], [56 + b * .4, 360], [40, 470], [26, 500], [14, 400], [12, 220]];
+  g += shape(sol, mix(MUSD, "#7e3a33", k * .4), 1.8);
+  var gas = [[34, 8], [84, 40], [106 + b * .8, 150], [106 + b, 260], [78 + b * .4, 400], [46, 500], [30, 590], [20, 590], [28, 500], [52, 400], [62 + b * .6, 260], [58 + b * .5, 150], [44, 60]];
+  g += shape(gas, mix(MUS, MUSD, k * .45), 2.2);
+  for (var i = 0; i < 7; i++) g += line([[42 + i * 7, 26 + i * 5], [62 + i * 6 + b * .7, 170], [58 + i * 3 + b * .4, 330], [36 + i * 1.5, 500]], MUSL, 1.5, ' opacity=".75"');
+  for (var i2 = 0; i2 < 3; i2++) g += line([[24 + i2 * 9, 90], [30 + i2 * 9 + b * .3, 260], [22 + i2 * 7, 440]], "#b45a4e", 1.3, ' opacity=".8"');
+  g += '<path d="' + P([[24, 470], [40, 500], [30, 590], [14, 590], [16, 500]]) + ' Z" fill="#ecdcc0" stroke="' + INK + '" stroke-width="1.6"/>' + line([[22, 500], [22, 584]], "#d6c3a0", 1.2);   // the Achilles tendon
+  // the deep vein between bone and muscle, pressed thin when the muscle squeezes; an artery beside it
+  var vw = lerp(28, 12, k), vx = function (yy) { return 2 + 8 * Math.sin(yy / 160); };
+  g += line([[vx(0) - 16, 0], [vx(300) - 18, 300], [vx(590) - 16, 590]], ART, 6) + line([[vx(0) - 16, 0], [vx(300) - 18, 300], [vx(590) - 16, 590]], "#d97a6c", 2);
+  var Lv = [], Rv = []; for (var yy = 0; yy <= 590; yy += 20) { var ww = vw * (yy > 140 && yy < 440 ? 1 : 1.3); Lv.push([vx(yy) - ww / 2, yy]); Rv.push([vx(yy) + ww / 2, yy]); }
   g += '<path d="' + P(Lv) + ' L' + P(Rv.slice().reverse()).slice(1) + ' Z" fill="' + VEIN + '" stroke="' + VEIND + '" stroke-width="2"/>';
+  // the superficial vein in the fat at the back, joined to the deep one by a perforator vein (its own valve)
+  var sv = function (yy) { return 84 + 46 * Math.sin(yy / 190) + b * .55 * Math.sin(yy / 190); }, sp = [];
+  for (var y2 = 10; y2 <= 590; y2 += 20) sp.push([sv(y2) + 8, y2]);
+  g += line(sp, VEIND, 9) + line(sp, VEIN, 6);
+  g += line([[sv(300) + 6, 300], [60 + b * .5, 320], [vx(330) + 8, 336]], VEIND, 8) + line([[sv(300) + 6, 300], [60 + b * .5, 320], [vx(330) + 8, 336]], VEIN, 5);
   // valves: the upper one open (blood goes through), the lower one shut (nothing falls back)
-  [[120, 1], [480, 0]].forEach(function (q) { var yv = q[0], cx = vx(yv), r = 15; [-1, 1].forEach(function (sd) { var tip = q[1] ? [cx + sd * (r - 4), yv - 22] : [cx + sd * 1, yv - 12]; g += line([[cx + sd * r, yv + 8], tip], WALL, 4) + line([[cx + sd * r, yv + 8], tip], INK, 1, ' opacity=".6"'); }); });
-  // blood squeezed up: pale dashes running up the vein
-  for (var j = 0; j < 6; j++) { var u = (t * (.25 + .55 * k) + j / 6) % 1, py = lerp(440, 30, u); g += line([[vx(py), py + 14], [vx(py), py]], VEINL, 3.5, ' opacity="' + f(.4 + .5 * k) + '"'); }
+  [[120, 1], [480, 0]].forEach(function (q) { var yv = q[0], cx = vx(yv), r = vw * .62; [-1, 1].forEach(function (sd) { var tip = q[1] ? [cx + sd * (r - 4), yv - 24] : [cx + sd * 1, yv - 12]; g += line([[cx + sd * r, yv + 8], tip], WALL, 4.5) + line([[cx + sd * r, yv + 8], tip], INK, 1, ' opacity=".6"'); }); });
+  // blood squeezed up: red cells running up the vein
+  for (var j = 0; j < 9; j++) { var u = (t * (.2 + .5 * k) + j / 9) % 1, py = lerp(470, 20, u); g += '<ellipse cx="' + f(vx(py)) + '" cy="' + f(py) + '" rx="' + f(Math.min(7, vw * .3)) + '" ry="4" fill="#9c3f52" stroke="#5e1f30" stroke-width="1"/>'; }
   return g + '</g>';
 }
 
@@ -169,6 +203,8 @@ function thighSection(cx, cy, R) {
        line([[cx - M * .5, cy - M * .1], [cx - M * .3, cy + M * .4], [cx - M * .5, cy + M * .78]], MUSD, 2.2) + line([[cx - M * .3, cy + M * .4], [cx + M * .3, cy + M * .3], [cx + M * .8, cy + M * .5]], MUSD, 2.2);
   for (var i = 0; i < 26; i++) { var a = rnd(i) * 6.28, r = (.25 + .7 * rnd(i + 9)) * M; g += '<circle cx="' + f(cx + Math.cos(a) * r) + '" cy="' + f(cy + 4 + Math.sin(a) * r * .9) + '" r="1.6" fill="' + MUSD + '" opacity=".5"/>'; }
   g += '<circle cx="' + f(cx + M * .12) + '" cy="' + f(cy + 4) + '" r="' + f(M * .2) + '" fill="' + BONE + '" stroke="' + INK + '" stroke-width="2.2"/><circle cx="' + f(cx + M * .12) + '" cy="' + f(cy + 4) + '" r="' + f(M * .09) + '" fill="' + BONED + '"/>';
+  g += '<circle cx="' + f(cx + M * .05) + '" cy="' + f(cy + M * .62) + '" r="' + f(M * .07) + '" fill="#e9cf6a" stroke="' + INK + '" stroke-width="1.6"/>';   // the sciatic nerve at the back
+  g += '<path d="' + P([[cx - M * .95, cy - M * .04], [cx - M * .7, cy - M * .5], [cx - M * .2, cy - M * .88], [cx - M * .16, cy - M * .3], [cx - M * .5, cy - M * .1]]) + ' Z" fill="' + MUSL + '" opacity=".35"/>';
   // deep: femoral vein (big) and artery, inner-front, between the muscle groups
   var dv = [cx - M * .42, cy - M * .22], pulse = 1 + .05 * Math.sin(t * 6);
   g += '<circle cx="' + f(dv[0] + M * .2) + '" cy="' + f(dv[1] - M * .08) + '" r="' + f(M * .085 * pulse) + '" fill="' + ART + '" stroke="' + INK + '" stroke-width="1.8"/>';
@@ -209,7 +245,17 @@ function phone(x, y, s, lit) {
   for (var i = 0; i < 6; i++) g += '<rect x="' + (-34 + (i % 3) * 24) + '" y="' + (44 + Math.floor(i / 3) * 18) + '" width="20" height="15" fill="#d9ccb0"/>';
   return g + '</g>';
 }
-return { legMedial: legMedial, veinCut: veinCut, calfPump: calfPump, thighSection: thighSection, iconFamily: iconFamily, iconClock: iconClock, iconScale: iconScale,
+function syringe(x, y, s, ang) {
+  return '<g transform="translate(' + f(x) + ' ' + f(y) + ') rotate(' + (ang || 0) + ') scale(' + s + ')">' + line([[0, 0], [0, 40]], "#8a8f98", 2) + '<rect x="-12" y="40" width="24" height="110" rx="4" fill="#eef3f6" stroke="' + INK + '" stroke-width="2"/><rect x="-10" y="70" width="20" height="78" fill="#d7e9c8" opacity=".8"/>' +
+    [60, 80, 100, 120].map(function (q) { return line([[-12, q], [-4, q]], INK, 1.2); }).join("") + '<rect x="-20" y="150" width="40" height="8" rx="2" fill="#cfd4da" stroke="' + INK + '" stroke-width="1.6"/>' + line([[0, 158], [0, 200]], "#9aa0a8", 6) + '<rect x="-16" y="198" width="32" height="8" rx="2" fill="#cfd4da" stroke="' + INK + '" stroke-width="1.6"/></g>';
+}
+function pregnant(x, floorY, s) {   // a pregnant woman in profile from the shared kit, a hand under the belly
+  if (typeof PERSON === "undefined") return "";
+  var hipY = PERSON.sideHipY ? PERSON.sideHipY({ s: s }, floorY) : floorY - 208 * s;
+  return PERSON.side({ x: x, y: hipY, s: s, dir: 1, outfit: { base: "woman", colors: { shirt: "#d79b8e", shirtD: "#b57a6e" } }, belly: 1, lean: -4,
+    arms: [{ sh: -6, el: 62, hand: "flat" }, { sh: -4, el: 8, hand: "relaxed" }], face: { mouth: "smile" } }).svg;
+}
+return { legMedial: legMedial, syringe: syringe, pregnant: pregnant, veinCut: veinCut, calfPump: calfPump, thighSection: thighSection, iconFamily: iconFamily, iconClock: iconClock, iconScale: iconScale,
   iconHourglass: iconHourglass, iconPregnant: iconPregnant, phone: phone, tag: tag, txt: txt, line: line, shape: shape, arrowUp: arrowUp, arrowDown: arrowDown,
   cross: cross, check: check, iconBox: iconBox, veinStroke: veinStroke, along: along, wiggle: wiggle, mix: mix, GSV: GSV,
   C: { INK: INK, ORANGE: ORANGE, BLUE: BLUE, OLIVE: OLIVE, PAPER: PAPER, SKIN: SKIN, SKIND: SKIND, VEIN: VEIN, VEIND: VEIND, VEINL: VEINL, POOL: POOL } };

@@ -412,7 +412,7 @@ function sofaFront(cx, fl, w, s) {
      o.lean: trunk angle from upright (deg, + forward) · o.breath 0..1
      o.legs: [near, far], each {hip: thigh angle from straight down (+ forward), knee: flexion (+ bends the shin back), ankle: foot tilt}
      o.arms: [near, far], each {sh: upper-arm angle from straight down (+ forward), el: elbow flexion (+ brings the forearm forward/up), hand}
-     o.head: {tilt (+ nods forward)} · o.face: {eyes, brows, mouth} as in person()
+     o.head: {tilt (+ nods forward)} · o.face: {eyes, brows, mouth} as in person() · o.belly: 0..1 a pregnant belly
    Same segment lengths as person(): thigh 98, shank 98, foot 61, upper arm 74, forearm 58, hand 43; side depths chest 52,
    waist 46, seat 56, head 52 tall × 48 deep (H = 400). Drawn in local units facing right, then placed with one transform. */
 function walkPose(ph, amp) {   // a walking cycle: ph in radians, both legs and arms; amp 0..1 (0 = standing)
@@ -447,6 +447,9 @@ function personSide(o) {
   // ── trunk in profile: chest, back, the sweater's hem and collar ──
   var fr = [[-4, 27], [10, 28], [30, 25], [56, 27 + br], [80, 31 + br], [98, 30], [110, 23], [120, 13]], bk = [[121, -13], [110, -25], [88, -28], [62, -23], [38, -25], [16, -30], [-2, -29]];
   if (OF.fem) { fr = [[-4, 27], [10, 27], [30, 23], [52, 24 + br], [66, 28 + br], [74, 36 + br], [86, 38 + br], [98, 33], [110, 23], [120, 13]]; bk = [[121, -13], [110, -24], [88, -26], [62, -20], [40, -21], [18, -28], [-2, -31]]; }
+  if (o.belly) {   // pregnancy (o.belly 0..1): the front of the trunk rounds out below the chest, the top drapes over it
+    fr = fr.concat([[20, 25], [42, 24]]).sort(function (p, q) { return p[0] - q[0]; }).map(function (q) { var d = (q[0] - 40) / 30; return [q[0], q[1] + o.belly * 44 * Math.exp(-d * d)]; });
+  }
   var torso = fr.concat(bk).map(function (q) { return T(q[0], q[1]); });
   var seat = OF.fem ? '<path d="' + pPath([T(18, -27), T(2, -33), T(-16, -38), T(-36, -36), T(-54, -27), T(-66, -14), T(-60, 6), T(-10, 10), T(14, 2)], true) + '" fill="' + c.pants + '"/>' +   // the seat: filled, outlined only along the back curve
       '<path d="' + pPath([T(2, -31), T(-16, -38), T(-36, -36), T(-54, -27), T(-66, -14)], false) + '" stroke="' + INK + '" stroke-width="2.3" fill="none" stroke-linecap="round"/>' + pLine([T(-24, -32), T(-46, -26)], c.pantsD, 1.2) : "";

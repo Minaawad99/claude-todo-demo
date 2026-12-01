@@ -23,7 +23,7 @@ panel(0, "هي الدوالي اللي في رجلك دي…", w1.svg + Z.veinSt
   inset(500, 560, 120, Z.legMedial(470, -120, 1.25, { vein: "varicose" }), "in1"));
 
 // 2 the rule: down with gravity is easy, back up to the heart is against it
-panel(1, "لازم يطلع لفوق ضد الجاذبية", Z.legMedial(300, 30, 1.0, { vein: "normal", deep: true }) +
+panel(1, "لازم يطلع لفوق ضد الجاذبية", Z.legMedial(300, 30, 1.0, { vein: "normal", deep: true, valveTicks: true }) +
   Z.arrowDown(500, 330, 230, C.ORANGE, 18) + Z.txt("الجاذبية", 500, 370, 24, C.ORANGE) + Z.arrowUp(300 + Z.GSV[6][0], 470, 300, C.BLUE, 16) + Z.tag(300 + Z.GSV[3][0], 30 + Z.GSV[3][1], "الوريد الصافن", C.BLUE, -1, 40) + Z.txt("للقلب ↑", 160, 120, 28, C.BLUE));
 
 // 3 the calf pump, squeezed, with the toothpaste analogy
@@ -51,20 +51,24 @@ panel(5, "اللينك في البايو ↑", '<g filter="url(#blur)">' + leak 
 // 7 the varicose leg, after the NIH plate and the clinical photo: twisted, knotted veins on the inner calf
 panel(6, "العرق يتمط ويتلوي ويبان", Z.legMedial(330, 30, 1.0, { vein: "varicose" }) + Z.tag(330 + 30, 30 + 470, "الدوالي", C.BLUE, 1, -60) + Z.tag(330 - 25, 30 + 610, "شعيرات", "#8a6aa8", -1, 40));
 
-// 8 the causes
-panel(7, "مين أكتر حد معرض؟", Z.iconFamily(170, 170, 1.05) + Z.txt("العيلة", 170, 340, 26, C.ORANGE) +
-  Z.iconClock(470, 140, 70) + Z.txt("الوقفة الطويلة", 470, 250, 24, "#2a2016") +
-  Z.iconScale(150, 440, 160) + Z.txt("الوزن الزيادة", 150, 560, 24, "#2a2016") +
-  Z.iconHourglass(330, 440, 120) + Z.txt("السن", 330, 560, 24, "#2a2016") +
-  Z.iconPregnant(500, 430, .95) + Z.txt("الهرمونات والحمل", 500, 610, 22, "#2a2016") + '<rect x="40" y="80" width="260" height="280" rx="14" fill="none" stroke="' + C.ORANGE + '" stroke-width="3" stroke-dasharray="10 8"/>' + Z.txt("أقوى سبب", 170, 70, 22, C.ORANGE));
+// 8 the causes: the family (strongest), long standing, extra weight, age, hormones and pregnancy
+var stand = PERSON.front({ x: 530, y: 230, s: .58, outfit: "womanCasual", face: { brows: "worried", mouth: "frown" }, arms: [{ rel: [-4, 120], hand: "relaxed" }, { rel: [4, 120], hand: "relaxed" }] });
+var feetOnScale = '<ellipse cx="128" cy="452" rx="15" ry="26" fill="' + C.SKIN + '" stroke="#2a2016" stroke-width="2"/><ellipse cx="172" cy="452" rx="15" ry="26" fill="' + C.SKIN + '" stroke="#2a2016" stroke-width="2"/>';
+var old = PERSON.head([320, 450], 1.0, 0, { face: { mouth: "smile", tired: true }, _of: { hair: "long", fem: true } }, Object.assign({}, PERSON.colors, { hair: "#c9c4bd", hairL: "#e4e0da", lip: "#b8545c" })) +
+  Z.line([[290, 432], [300, 436]], "#a5785f", 1.4) + Z.line([[340, 432], [350, 428]], "#a5785f", 1.4);
+panel(7, "مين أكتر حد معرض؟", Z.iconFamily(170, 170, 1.05) + Z.txt("العيلة", 170, 340, 26, C.ORANGE) + '<rect x="40" y="80" width="260" height="280" rx="14" fill="none" stroke="' + C.ORANGE + '" stroke-width="3" stroke-dasharray="10 8"/>' + Z.txt("أقوى سبب", 170, 70, 22, C.ORANGE) +
+  '<rect x="440" y="205" width="180" height="14" fill="#b58d5c" stroke="#2a2016" stroke-width="2"/>' + stand.svg + Z.iconClock(400, 110, 44) + Z.txt("الوقفة الطويلة", 380, 260, 24, "#2a2016") +
+  Z.iconScale(150, 470, 170) + feetOnScale + Z.txt("الوزن الزيادة", 150, 560, 24, "#2a2016") +
+  old + Z.iconHourglass(392, 470, 56) + Z.txt("السن", 330, 560, 24, "#2a2016") +
+  Z.pregnant(490, 740, .62) + Z.txt("الهرمونات والحمل", 300, 740, 24, "#2a2016") + Z.line([[390, 732], [440, 700]], "#2a2016", 1.4));
 
 // 9 the treatment: a compression stocking, and the laser fiber closing the vein from inside
 panel(8, "شراب ضاغط… أو ليزر من جوه", Z.legMedial(170, 40, .9, { vein: "varicose", stocking: 1 }) + [[430, 1], [520, 1.6], [610, 2.4]].map(function (q) { var yy = 40 + q[0] * .9, L = 14 * q[1]; return Z.line([[150 - 140 * .9 - L - 20 + 120, yy], [150 - 140 * .9 + 120 - 6, yy]], C.ORANGE, 2 + q[1] * 1.6) + Z.line([[150 - 140 * .9 + 120 - 16, yy - 8], [150 - 140 * .9 + 120 - 6, yy], [150 - 140 * .9 + 120 - 16, yy + 8]], C.ORANGE, 2 + q[1]); }).join("") +
-  Z.txt("ضغط أكتر تحت", 110, 760, 20, C.ORANGE) + Z.legMedial(480, 40, .9, { vein: "varicose", cath: .55 }) + Z.tag(480 + .9 * 16, 40 + .9 * 240, "ليزر", C.ORANGE, 1, -40) + Z.tag(480 + .9 * 22, 40 + .9 * 420, "فيبر", "#2f3238", 1, 40));
+  Z.txt("ضغط أكتر تحت", 110, 760, 20, C.ORANGE) + Z.legMedial(480, 40, .9, { vein: "varicose", cath: .55 }) + Z.tag(480 + .9 * 16, 40 + .9 * 240, "ليزر", C.ORANGE, 1, -40) + Z.tag(480 + .9 * 22, 40 + .9 * 420, "فيبر", "#2f3238", 1, 40) + Z.tag(480 - .9 * 60, 40 + .9 * 150, "سونار", C.BLUE, -1, 70) + Z.syringe(600, 560, .6, 30) + Z.txt("أو حقنة", 560, 720, 20, C.OLIVE));
 
 // 10 the odd fact: the thigh cut across, the deep veins take about 90 %
 var th = Z.thighSection(330, 420, 230);
 panel(9, "حوالي 90% بيرجع من العروق العميقة", th.svg + Z.tag(th.deep[0], th.deep[1], "عرق عميق", C.BLUE, -1, -200) + Z.tag(th.sup[0], th.sup[1], "الصافن", C.OLIVE, 1, 260) +
-  '<text x="500" y="130" text-anchor="middle" style="font:700 84px Georgia,serif;fill:' + C.ORANGE + '">90%</text>');
+  '<text x="500" y="130" text-anchor="middle" style="font:700 84px Georgia,serif;fill:' + C.ORANGE + '">90%</text>' + '<text x="120" y="720" text-anchor="middle" style="font:700 44px Georgia,serif;fill:' + C.OLIVE + '">10%</text>' + Z.tag(th.deep[0] + 230 * .55, th.deep[1] + 40, "عضمة الفخد", "#8a7a5a", 1, -150) + Z.tag(330 + 4, 420 + 125, "العصب", "#a08a2a", 1, 120));
 document.getElementById("s").innerHTML = '<defs>' + defs + '</defs>' + out;
 </script></body></html>
