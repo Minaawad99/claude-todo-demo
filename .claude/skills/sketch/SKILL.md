@@ -60,6 +60,18 @@ Captions in short chunks: `"chunk": 3.5` in `CFG`, and `SPLIT` for any chunk ove
 9. **Sign-off:** «ودي كانت حكاية …»
 10. **Last line:** «قولولنا، عايزين تعرفوا حكاية إيه المرة الجاية؟»
 
+**The mid-video bio line (always, in every sketch episode; the user's rule, as in `story-2d`):** about 45–65 % in,
+right after a «طب…؟» cliffhanger whose answer comes next (varicose: «طب لو الباب ده باظ… يحصل إيه؟»):
+- the bio line, word for word: «ولو عايز تعرف تعمل فيديوهات زي كده إزاي… دوس على اللينك اللي في البايو.»;
+- back in: «نرجع لـ…» («نرجع للصمام…»), and the next line answers the cliffhanger.
+
+On screen during the bio line: the drawing behind **blurs** (eased in over about 0.4 s, `filter: blur(10px)` plus a
+light paper wash) and holds; over it the shared-kit person (dressed for the episode) holds a phone and **taps a link**
+with a `point` finger, the screen shows a profile bio with the link lighting up, and a yellow pill «اللينك في البايو ↑»
+near the top, one soft `pop` on the tap. When the line ends the blur **eases back out** (about 0.4 s) on the same
+drawing, and the story carries on. In `style.txt` add: "say the bio line warmly and quickly, like a friendly aside,
+then drop straight back into the explanation".
+
 **Wording:**
 - Numbers are words in the script and digits in the caption, set with `CAPTEXT` in `episode.py`.
 - Short phrases; the template splits each line into caption chunks of about 5 words.
