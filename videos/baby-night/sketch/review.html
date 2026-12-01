@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@700;800&family=Noto+Serif:wght@700;800&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#d9d0bb}svg{display:block}</style></head><body>
+<svg id="s" width="1980" height="3540" viewBox="0 0 1980 3540"></svg>
+<script src="../../_templates/people/person.js"></script>
+<script src="draw.js"></script>
+<script>
+window.__t = 0.8;
+var Z = BN, C = Z.C, out = "", CL = 0;
+function panel(i, cap, inner) {
+  var x = 20 + (i % 3) * 660, y = 20 + Math.floor(i / 3) * 880, id = "c" + i;
+  var grid = ""; for (var gx = 0; gx <= 640; gx += 32) grid += '<path d="M' + gx + ' 0 V786" stroke="#d9ccb0" stroke-width="1"/>'; for (var gy = 0; gy <= 786; gy += 32) grid += '<path d="M0 ' + gy + ' H640" stroke="#d9ccb0" stroke-width="1"/>';
+  out += '<g transform="translate(' + x + ' ' + y + ')"><clipPath id="' + id + '"><rect width="640" height="786"/></clipPath><rect width="640" height="840" fill="#eee5d0" stroke="#2a2016" stroke-width="2"/>' +
+    '<g clip-path="url(#' + id + ')">' + grid + inner + '</g><path d="M40 786 H600" stroke="#2a2016" stroke-width="1.5"/>' +
+    '<text x="320" y="822" text-anchor="middle" style="font:800 26px \'Noto Sans Arabic\';fill:#2a2016">' + cap + '</text></g>';
+}
+function zoom(cx, cy, z, inner) { return '<g transform="translate(320 393) scale(' + z + ') translate(' + (-cx) + ' ' + (-cy) + ')">' + inner + '</g>'; }
+function label(px, py, lx, ly, t, col) { var w = t.length * 13 + 26; return '<circle cx="' + px + '" cy="' + py + '" r="4" fill="' + col + '"/><path d="M' + px + ' ' + py + ' L' + lx + ' ' + ly + '" stroke="' + col + '" stroke-width="1.8"/><rect x="' + (lx - w / 2) + '" y="' + (ly - 20) + '" width="' + w + '" height="36" rx="8" fill="' + col + '"/>' + Z.txt(t, lx, ly + 7, 20, "#fbf8f1", 800); }
+function box(x, y, s, inner) { return '<g transform="translate(' + x + ' ' + y + ')"><rect x="' + (-s / 2) + '" y="' + (-s / 2) + '" width="' + s + '" height="' + s + '" fill="#eee5d0" stroke="#2a2016" stroke-width="2.4"/>' + inner + '</g>'; }
+function cross(x, y, s) { return '<path d="M' + (x - s) + ' ' + (y - s) + ' L' + (x + s) + ' ' + (y + s) + ' M' + (x + s) + ' ' + (y - s) + ' L' + (x - s) + ' ' + (y + s) + '" stroke="#bd552f" stroke-width="8" stroke-linecap="round"/>'; }
+var CRY = { arms: "wave", kick: 1, face: { eyes: .1, mouth: "cry", brows: "worried" } };
+// 1 · the hook: 3 a.m., the baby cries; she freezes, eyes wide
+panel(0, "عيّط الساعة 3 الفجر… متتحركيش!", Z.bedroom({ mom: { eyes: 1.25, brows: "raised", mouth: "o", look: [-.8, .2] }, baby: CRY, clockGlow: 1, hands: true }) +
+  '<g transform="translate(150 400)"><path d="M-44 -40 H44 Q52 -40 52 -32 V-8 Q52 0 44 0 H10 L0 12 L-10 0 H-44 Q-52 0 -52 -8 V-32 Q-52 -40 -44 -40 Z" fill="#fbf8f1" stroke="#2a2016" stroke-width="2"/>' + Z.txt("وااا", 0, -12, 22, C.ORANGE) + '</g>');
+// 2 · even the creak of the bed: close on the bed's corner and the bassinet
+panel(1, "حتى صوت السرير… ممكن يصحّيه", zoom(300, 470, 1.35, Z.bedroom({ mom: { eyes: 1.1, brows: "worried", mouth: "frown", look: [-.9, .3] }, baby: { kick: .6, face: { eyes: 0, mouth: "o" } }, creak: 1 })));
+// 3 · the rule: sleep in cycles of about 50 minutes
+panel(2, "بينام دورات، كل دورة حوالي 50 دقيقة", Z.hypnogram(150, 250, 440, 250, 1, { bracket: 1, stir: 1 }) +
+  box(110, 110, 150, PERSON.baby({ x: 0, y: 14, s: .5, view: "top", face: { eyes: 0 } }).svg));
+// 4 · active sleep: the body asleep, the brain busy
+panel(3, "جسمه نايم… بس دماغه شغالة", zoom(150, 470, 2.05, Z.bassinet(30, 420, 230, 96, PERSON.baby({ x: 142, y: 498, s: .78, view: "side", kick: .7, face: { eyes: 0, mouth: "o" } }).svg)) +
+  '<circle cx="455" cy="190" r="125" fill="#eee5d0" stroke="#bd552f" stroke-width="4"/>' + Z.brain(455, 185, 1.45, 1) + '<path d="M300 300 L215 360" stroke="#bd552f" stroke-width="3" stroke-dasharray="6 6"/>' +
+  label(170, 409, 130, 220, "دماغه شغالة", C.ORANGE) + label(440, 560, 470, 690, "جسمه نايم", C.OLIVE));
+// 5 · the analogy: like someone talking in his sleep
+panel(4, "زي ما حد بيتكلم وهو بيحلم", Z.sleepTalker(320, 420, 2));
+// 6 · the 30-second test: lie still and count
+panel(5, "اثبتي مكانك، وعدّي لحد 30", zoom(442, 470, 1.7, Z.bedroom({ mom: { eyes: 1, brows: "neutral", look: [.2, -.9] } })) +
+  Z.thought(430, 170, 92, Z.num("17", 0, 30, 84, C.ORANGE), 1, 400, 330) + Z.stopwatch(110, 150, 78, 17));
+// 7 · the monitor instead of running in
+panel(6, "امسكي المونيتور بدل ما تجري عليه", Z.monitor(320, 380, 1.55, .4, { face: { eyes: 0 } }));
+// 8 · what you listen for: asleep vs awake, over 30 seconds
+panel(7, "نايم: الصوت بيبعد… صاحي: بيقرّب", Z.trace(110, 250, 470, Z.ASLEEP.ts, Z.ASLEEP.as, 1, C.BLUE) + Z.trace(110, 470, 470, Z.AWAKE.ts, Z.AWAKE.as, 1, C.ORANGE) + Z.timeAxis(110, 590, 470, 1) +
+  box(60, 250, 84, PERSON.baby({ x: 0, y: 6, s: .3, view: "top", face: { eyes: 0 } }).svg) + box(60, 470, 84, PERSON.baby({ x: 0, y: 6, s: .3, view: "top", arms: "wave", face: { eyes: .1, mouth: "cry", brows: "worried" } }).svg) +
+  Z.txt("نايم", 140, 180, 26, C.BLUE) + Z.txt("صاحي", 140, 400, 26, C.ORANGE) + Z.txt("ثانية", 580, 660, 16, C.GREY, 800, "end"));
+// 9 · like a car slowing down
+panel(8, "زي عربية بتهدّي لحد ما تقف", Z.slowingCar(70, 450, 470, 1) + Z.txt("بتهدّي…", 320, 260, 34, C.ORANGE));
+// 10 · the myth: going in is what wakes him
+panel(9, "ساعات دخولك عليه هو اللي بيصحّيه", Z.doorway(420, 150, 1) + '<g transform="translate(-10 20)">' + Z.bassinet(30, 420, 230, 96, PERSON.baby({ x: 142, y: 498, s: .78, view: "side", face: { eyes: 1, mouth: "cry", brows: "worried" }, arms: "wave", kick: 1 }).svg) + '</g>' +
+  PERSON.front({ x: 492, y: 382, s: .95, outfit: "womanCasual", face: { eyes: 1, mouth: "frown", brows: "worried", look: [-.8, .3] }, head: { turn: -.4 }, arms: [{ to: [430, 330], straight: true, hand: "open" }, { rel: [8, 92], hand: "relaxed" }] }).svg + cross(180, 340, 34));
+// 11 · when not to wait
+panel(10, "لو سخن أو تعبان… متستنيش", '<ellipse cx="300" cy="460" rx="190" ry="240" fill="#fbf8f1" stroke="#b7c3c8" stroke-width="4"/>' + PERSON.baby({ x: 300, y: 500, s: 1.5, view: "top", arms: "wave", kick: 1, face: { eyes: .1, mouth: "cry", brows: "worried" }, colors: { skin: "#f2b39a" } }).svg + Z.thermometer(540, 300, 1.2, .85) + '<rect x="210" y="690" width="220" height="56" rx="10" fill="#bd552f"/>' + Z.txt("متستنيش!", 320, 728, 30, "#fbf8f1"));
+// 12 · the oddest: half of a baby's sleep is active sleep; a quarter of a grown-up's
+panel(11, "البيبي نص نومه نشط… الكبار الربع", Z.pie(170, 470, 120, .5, 1) + Z.pie(470, 470, 120, .25, 1) + box(170, 220, 130, PERSON.baby({ x: 0, y: 10, s: .45, view: "top", face: { eyes: 0 } }).svg) +
+  box(470, 220, 130, PERSON.head([0, 6], 1.7, 0, { face: { eyes: 0 } }, PERSON.colors)) + Z.num("50%", 170, 650, 52, C.ORANGE) + Z.num("25%", 470, 650, 52, C.ORANGE));
+document.getElementById("s").innerHTML = out;
+</script></body></html>
