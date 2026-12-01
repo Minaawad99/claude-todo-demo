@@ -120,12 +120,34 @@ shot([21, 1], still(320, 393, 1), function (u, d, t) {
   var ph = t * 4.2, floor = 700, s = 1.35, pose = PERSON.walkPose(ph, 1), hip = PERSON.sideHipY({ s: s, legs: pose.legs }, floor);
   return paper() + '<path d="M0 ' + floor + ' H640" stroke="' + INK + '" stroke-width="2"/>' + PERSON.side(Object.assign({ x: 320, y: hip, s: s, dir: -1, outfit: "womanCasual", face: { mouth: "smile", eyes: blink(t) } }, pose)).svg + chip("امشي", 320, 90, BLUE, at(u, .1, .4));
 });
-shot([21, 2], still(320, 393, 1), function (u, d, t) {   // lying on the sofa, the legs raised on cushions above the heart, the blood running back
-  var sofa = '<rect x="40" y="520" width="560" height="110" rx="18" fill="#8d9256" stroke="' + INK + '" stroke-width="2.4"/><rect x="40" y="470" width="80" height="160" rx="18" fill="#a3a86a" stroke="' + INK + '" stroke-width="2.4"/><rect x="520" y="470" width="80" height="160" rx="18" fill="#a3a86a" stroke="' + INK + '" stroke-width="2.4"/><rect x="60" y="630" width="20" height="30" fill="#6a4a32"/><rect x="560" y="630" width="20" height="30" fill="#6a4a32"/>';
-  var cush = '<rect x="400" y="430" width="120" height="50" rx="16" fill="#e6d2b8" stroke="' + INK + '" stroke-width="2"/><rect x="410" y="390" width="110" height="46" rx="16" fill="#d9c09c" stroke="' + INK + '" stroke-width="2"/>';
-  var me = PERSON.side({ x: 300, y: 505, s: 1.05, dir: 1, rot: -90, outfit: "womanCasual", breath: br(t), legs: [{ hip: 22, knee: 6, ankle: 0 }, { hip: 20, knee: 8, ankle: 0 }], arms: [{ sh: 10, el: 20, hand: "relaxed" }, { sh: 8, el: 18, hand: "relaxed" }], face: { mouth: "smile", eyes: blink(t) } }).svg;
-  return paper() + sofa + cush + me + chip("ارفعي رجلك", 320, 90, BLUE, at(u, .1, .4)) + G('rotate(-90 330 380)', Z.arrowUp(330, 440, 130, BLUE, 14), at(u, .4, .5));
-});
+// sitting back in an armchair, the legs up on cushions over an ottoman (higher than the hip): the blood runs back
+// along the legs to the heart — a vein seen through, red cells moving in it, chevrons running along the arrow
+var LU = { FL: 700, S: 1.25 }; LU.SEAT = LU.FL - 104 * LU.S;
+function armchair(x) { var SE = LU.SEAT, FL = LU.FL; return '<path d="M' + (x - 70) + ' ' + (SE - 250) + ' q -16 0 -18 18 L' + (x - 100) + ' ' + (SE + 70) + ' L' + (x - 44) + ' ' + (SE + 70) + ' L' + (x - 30) + ' ' + (SE - 226) + ' q 0 -24 -40 -24 Z" fill="#8d9256" stroke="' + INK + '" stroke-width="2.4"/>' + seatFront(x) +
+  '<rect x="' + (x - 76) + '" y="' + (FL - 24) + '" width="14" height="24" fill="#6a4a32"/><rect x="' + (x + 90) + '" y="' + (FL - 24) + '" width="14" height="24" fill="#6a4a32"/>'; }
+function seatFront(x) { var SE = LU.SEAT; return '<rect x="' + (x - 70) + '" y="' + (SE - 6) + '" width="170" height="40" rx="12" fill="#a3a86a" stroke="' + INK + '" stroke-width="2.4"/><rect x="' + (x - 80) + '" y="' + (SE + 30) + '" width="190" height="50" rx="8" fill="#8d9256" stroke="' + INK + '" stroke-width="2.4"/>'; }
+function ottoman(x, h, w) { var FL = LU.FL; return '<rect x="' + (x - w / 2) + '" y="' + (FL - h) + '" width="' + w + '" height="' + (h - 18) + '" rx="14" fill="#b58d5c" stroke="' + INK + '" stroke-width="2.4"/><path d="M' + (x - w / 2 + 10) + ' ' + (FL - h + 16) + ' H' + (x + w / 2 - 10) + '" stroke="#8f6b40" stroke-width="2"/><rect x="' + (x - w / 2 + 12) + '" y="' + (FL - 18) + '" width="12" height="18" fill="#6a4a32"/><rect x="' + (x + w / 2 - 24) + '" y="' + (FL - 18) + '" width="12" height="18" fill="#6a4a32"/>'; }
+function legsUp(u, t) {
+  var FL = LU.FL, S = LU.S, SE = LU.SEAT, x = 170, hip = SE - 6 - 32 * S;
+  var cush = '<rect x="400" y="' + (FL - 104 * S - 64) + '" width="150" height="40" rx="14" fill="#e6d2b8" stroke="' + INK + '" stroke-width="2"/><rect x="410" y="' + (FL - 104 * S - 100) + '" width="130" height="38" rx="14" fill="#d9c09c" stroke="' + INK + '" stroke-width="2"/>';
+  var me = PERSON.side({ x: x, y: hip, s: S, dir: 1, lean: -12, outfit: "womanCasual", breath: br(t), legs: [{ hip: 104, knee: 14, ankle: -10 }, { hip: 102, knee: 16, ankle: -10 }], arms: [{ sh: 10, el: 30, hand: "relaxed" }, { sh: 8, el: 28, hand: "relaxed" }], face: { mouth: "smile", eyes: blink(t) } });
+  var J = me.joints, hd = J.head, heartP = [hd[0] + 20, hd[1] + 100];
+  // the vein through the leg and up the body: ankle → knee → hip → chest
+  var path = [[J.ankle[0] - 6, J.ankle[1] + 4], [J.knee[0], J.knee[1] + 8], [x + 30, hip + 2], [x + 22, hip - 60], [heartP[0] - 4, heartP[1] + 30], heartP];
+  var Ls = [], tot = 0; for (var i = 1; i < path.length; i++) { var l = Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]); Ls.push(l); tot += l; }
+  function along(f) { var d = f * tot; for (var i = 0; i < Ls.length; i++) { if (d <= Ls[i]) { var k = d / Ls[i]; return [lerp(path[i][0], path[i + 1][0], k), lerp(path[i][1], path[i + 1][1], k)]; } d -= Ls[i]; } return path[path.length - 1]; }
+  var vk = at(u, .1, .4), pd = "M" + path.map(function (p) { return f(p[0]) + " " + f(p[1]); }).join(" L");
+  var vein = G("", '<path d="' + pd + '" stroke="#3c5482" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/><path d="' + pd + '" stroke="#7d96c4" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>', vk);
+  var cells = ""; for (var c = 0; c < 9; c++) { var fr = (t * .32 + c / 9) % 1, p = along(fr), q = along(Math.min(1, fr + .01)), ang = Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI; cells += '<g transform="translate(' + f(p[0]) + ' ' + f(p[1]) + ') rotate(' + f(ang) + ')"><ellipse rx="6.5" ry="4" fill="#9c3f52" stroke="#5e1f30" stroke-width="1"/><ellipse rx="2.8" ry="1.5" fill="#c86e7c"/></g>'; }
+  // the arrow above the legs, from the feet toward the body, with chevrons running along it
+  var a0 = [J.ankle[0] + 10, J.ankle[1] - 70], a1 = [J.knee[0] - 110, J.knee[1] - 66], ak = at(u, .25, .45), ang2 = Math.atan2(a1[1] - a0[1], a1[0] - a0[0]) * 180 / Math.PI + 90;
+  var arrow = G('rotate(' + f(ang2) + ' ' + f(a0[0]) + ' ' + f(a0[1]) + ')', Z.arrowUp(a0[0], a0[1], Math.hypot(a1[0] - a0[0], a1[1] - a0[1]) * ak + 1, BLUE, 16), ak);
+  var chev = ""; if (ak > .9) for (var h = 0; h < 4; h++) { var fr2 = ((t * .7 + h / 4) % 1) * .82, cx = lerp(a0[0], a1[0], fr2), cy = lerp(a0[1], a1[1], fr2); chev += G('translate(' + f(cx) + ' ' + f(cy) + ') rotate(' + f(ang2) + ')', '<path d="M-7 4 L0 -4 L7 4" stroke="#fbf8f1" stroke-width="3" fill="none" stroke-linecap="round"/>', Math.sin(fr2 / .82 * Math.PI)); }
+  return '<path d="M0 ' + FL + ' H640" stroke="' + INK + '" stroke-width="2"/>' + armchair(x) + ottoman(470, 104 * S + 10, 170) + cush + me.svg +
+    '<clipPath id="lsf' + (++CLIPN) + '"><rect x="' + (x - 90) + '" y="' + (SE + 2) + '" width="220" height="120"/></clipPath><g clip-path="url(#lsf' + CLIPN + ')">' + seatFront(x) + '</g>' +
+    vein + G("", cells, vk) + heart(heartP[0], heartP[1], .5, t) + arrow + chev;
+}
+shot([21, 2], still(320, 393, 1), function (u, d, t) { return paper() + legsUp(u, t) + chip("ارفعي رجلك", 320, 90, BLUE, at(u, .1, .4)); });
 shot([21, 3], still(320, 393, 1), function (u, d, t) { var k = at(u, .1, 1.6); return paper() + Z.legMedial(300, 30, 1.0, { vein: "varicose", stocking: .02 + .98 * k }) + chip("الشراب الضاغط", 470, 110, BLUE, at(u, 1.2, .4)) +
   [[430, 1], [520, 1.6], [610, 2.4]].map(function (q) { var yy = 30 + q[0], L = 14 * q[1]; return G("", Z.line([[200 - L, yy], [244, yy]], ORANGE, 2 + q[1] * 1.6) + Z.line([[234, yy - 8], [244, yy], [234, yy + 8]], ORANGE, 2 + q[1]), at(u, 1.6, .4)); }).join(""); });
 // 22 · if it gets worse, the doctor closes the bad vein: an injection, a laser from inside, or surgery
