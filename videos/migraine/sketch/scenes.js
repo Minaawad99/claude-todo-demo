@@ -1,0 +1,409 @@
+window.CHUNKS = [[0.0, 0.4194], [0.0, 0.25, 0.7692], [0.0, 0.1268, 0.4225, 0.662, 0.8169], [0.0], [0.0, 0.1552, 0.4483, 0.7414], [0.0, 0.1967, 0.4262, 0.5902], [0.0, 0.5556], [0.0, 0.4286], [0.0, 0.4324, 0.7027], [0.0, 0.5532], [0.0, 0.1905, 0.381, 0.6984], [0.0, 0.5122], [0.0], [0.0, 0.1471, 0.5, 0.7647], [0.0, 0.1702, 0.4894], [0.0, 0.5366], [0.0, 0.6731], [0.0, 0.1294, 0.3647, 0.4941, 0.7294, 0.8588], [0.0, 0.2188, 0.4062, 0.6406, 0.875], [0.0, 0.2, 0.5692, 0.8], [0.0, 0.3654, 0.8269], [0.0, 0.2375, 0.375, 0.6375, 0.7875], [0.0, 0.1304, 0.4058, 0.4928, 0.7391], [0.0, 0.2308, 0.4, 0.6154], [0.0, 0.2, 0.3364, 0.4818, 0.6091, 0.7727], [0.0], [0.0, 0.6304]];
+/* «إيه الحكاية؟» — «الرسم الهندسي» drawing helpers. build.py puts this file in front of the episode's shots.js, so every
+   name here is in scope for the shots. The panel world is 640×786 (portrait, the panel's own aspect); a shot's camera
+   [cx, cy, zoom] picks what is in view. Everything is redrawn every frame from t, so the render is deterministic.
+   Rules from the reference (videos/_reference/tabizzay/STYLE.md):
+   - no hard cuts: a shot crossfades into the next (tr: "fade"), or the camera flies into a detail ("in") or back out ("out");
+   - the frame never shakes (user's rule after viewers complained): the camera holds still and moves only in eased ~1.8 s flies in or out (fly / still); motion comes from the drawing (pulses, flows, things appearing);
+   - a thing appears grey and faint first, then takes its colour (appear); the part being talked about takes the accent
+     colour, often swept along its length (sweep), while the rest dims (dim). */
+var LN = window.TIMING.lines;
+function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+function ease(x) { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+function lerp(a, b, k) { return a + (b - a) * k; }
+function pop(u) { if (u <= 0) return 0; if (u < 0.22) return 1.1 * ease(u / 0.22); if (u < 0.36) return lerp(1.1, 1, (u - 0.22) / 0.14); return 1; }
+function hash(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function f(n) { return (+n).toFixed(1); }
+// k ramps 0→1 over dur seconds starting at u0 (u = seconds into the shot)
+function at(u, u0, dur) { return ease((u - u0) / (dur || 0.4)); }
+
+// palette measured from the reference videos
+var INK = "#2a2016", PAPER = "#eee5d0", ORANGE = "#bd552f", BLUE = "#4a6f8a", OLIVE = "#5e653a",
+    SKIN = "#d9a186", SKIN2 = "#b77a5c", BROWN = "#8f4f34", BEIGE = "#d8ccae", GREY = "#c6c6c0", KHAKI = "#c0b49c", TAN = "#ddd2b8", MUTE = "#8f8576";
+
+// ── primitives ──
+function R(x, y, w, h, fill, sw, rx, ex) { return '<rect x="' + f(x) + '" y="' + f(y) + '" width="' + f(w) + '" height="' + f(h) + '"' + (rx ? ' rx="' + rx + '"' : "") + ' fill="' + fill + '" stroke="' + INK + '" stroke-width="' + (sw == null ? 2 : sw) + '"' + (ex || "") + '/>'; }
+function C(x, y, r, fill, sw) { return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" fill="' + fill + '" stroke="' + INK + '" stroke-width="' + (sw == null ? 2 : sw) + '"/>'; }
+function P(d, fill, sw, ex) { return '<path d="' + d + '" fill="' + (fill || "none") + '" stroke="' + INK + '" stroke-width="' + (sw == null ? 2 : sw) + '" stroke-linejoin="round"' + (ex || "") + '/>'; }
+function T(text, x, y, sz, col, w, anchor) { return '<text x="' + f(x) + '" y="' + f(y) + '" text-anchor="' + (anchor || "middle") + '" style="font:' + (w || 700) + ' ' + sz + 'px Noto Sans Arabic;fill:' + (col || INK) + '">' + text + '</text>'; }
+function N(text, x, y, sz, col, anchor) { return '<text x="' + f(x) + '" y="' + f(y) + '" text-anchor="' + (anchor || "middle") + '" style="font:800 ' + sz + 'px Noto Serif;fill:' + (col || INK) + ';direction:ltr">' + text + '</text>'; }
+function paper() { return '<rect x="-2000" y="-2000" width="4640" height="4800" fill="' + PAPER + '"/><rect x="-2000" y="-2000" width="4640" height="4800" fill="url(#grid)"/>'; }
+function hatch(d) { return '<path d="' + d + '" fill="url(#hatch)" stroke="none"/>'; }
+function G(tr, inner, op) { return '<g' + (tr ? ' transform="' + tr + '"' : "") + (op != null && op < 1 ? ' opacity="' + op.toFixed(3) + '"' : "") + '>' + inner + '</g>'; }
+
+// ── the motion vocabulary ──
+// appear: grey and faint first, then full colour (reference: every new thing). k 0..1
+function appear(k, inner) { k = clamp(k); if (k <= 0) return ""; return '<g opacity="' + (0.3 + 0.7 * k).toFixed(3) + '" style="filter:saturate(' + k.toFixed(3) + ')">' + inner + '</g>'; }
+// dim: the parts not being talked about fade back to a ghost. k 0..1 (1 = dimmed)
+function dim(k, inner) { k = clamp(k); return '<g opacity="' + (1 - 0.65 * k).toFixed(3) + '" style="filter:saturate(' + (1 - 0.8 * k).toFixed(3) + ')">' + inner + '</g>'; }
+// sweep: show `inner` only inside a box that grows from one side (a colour running along a shaft, a fill rising). dir: "r" "l" "u" "d"
+var CLIPN = 0;
+function sweep(x, y, w, h, k, dir, inner) {
+  k = clamp(k); if (k <= 0) return ""; var id = "sw" + (++CLIPN), cx = x, cy = y, cw = w, ch = h;
+  if (dir === "l") { cx = x + w * (1 - k); cw = w * k; } else if (dir === "u") { cy = y + h * (1 - k); ch = h * k; } else if (dir === "d") ch = h * k; else cw = w * k;
+  return '<clipPath id="' + id + '"><rect x="' + f(cx) + '" y="' + f(cy) + '" width="' + f(cw) + '" height="' + f(ch) + '"/></clipPath><g clip-path="url(#' + id + ')">' + inner + '</g>';
+}
+// draw: a line drawing itself along its path. k 0..1
+function draw(d, k, col, w, ex) { k = clamp(k); if (k <= 0) return ""; return '<path d="' + d + '" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + (1 - k).toFixed(4) + '" fill="none" stroke="' + (col || INK) + '" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round"' + (ex || "") + '/>'; }
+// leader-line label: dot on the part, the line draws out, then the name fades in. Name coloured like the caption key word.
+function label(px, py, lx, ly, text, col, k, sz) {
+  k = clamp(k == null ? 1 : k); if (k <= 0) return ""; col = col || INK; sz = sz || 20;
+  var ex = lerp(px, lx, clamp(k * 1.6)), ey = lerp(py, ly, clamp(k * 1.6)), left = lx < px, tx = lx + (left ? -7 : 7), ty = ly + sz * 0.35;
+  var s = '<circle cx="' + f(px) + '" cy="' + f(py) + '" r="3.5" fill="' + INK + '"/><path d="M' + f(px) + ' ' + f(py) + ' L' + f(ex) + ' ' + f(ey) + '" stroke="' + INK + '" stroke-width="1.3"/>';
+  if (k > 0.55) s += '<g opacity="' + f(clamp((k - 0.55) / 0.3)) + '">' + T(text, tx, ty, sz, col, 700, left ? "start" : "end") + '</g>';   // RTL: "start" is the right-hand end
+  return s;
+}
+function callout(n, x, y, k, r) { k = pop(k == null ? 1 : k); if (k <= 0) return ""; r = r || 15; return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k) + ')', '<circle r="' + r + '" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="1.6"/>' + N(n, 0, r * 0.38, r * 1.05, INK)); }
+// ✗ for the wrong idea, ✓ for the right one: both write themselves in
+function cross(x, y, s, k) { k = clamp(k == null ? 1 : k); if (k <= 0) return ""; s = s || 1; return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + s + ')', draw("M-26 -26 L26 26", k * 2, ORANGE, 9) + draw("M26 -26 L-26 26", k * 2 - 1, ORANGE, 9)); }
+function check(x, y, s, k, col) { k = clamp(k == null ? 1 : k); if (k <= 0) return ""; s = s || 1; return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + s + ')', draw("M-24 2 L-8 18 L26 -20", k, col || INK, 7)); }
+// a number counting up, formatted with thousands commas: count(24000000000, k)
+function count(to, k, dec) { var v = to * ease(k); return v.toFixed(dec || 0).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+// a big serif number with its unit under it (reference: «100 / كيلو في الساعة», «0 / موجة زيادة في الثانية»)
+function bigNum(text, unit, x, y, k, col, sz) { k = clamp(k == null ? 1 : k); if (k <= 0) return ""; sz = sz || 56; return appear(k, N(text, x, y, sz, col || INK) + (unit ? T(unit, x, y + sz * 0.5, sz * 0.32, INK, 600) : "")); }
+// a number in a framed box (reference: «0 / موجة في الثانية» in a thin box, «100,000 V» dark tag when dark=true)
+function numBox(text, x, y, k, sz, dark) {
+  k = pop(k == null ? 1 : k); if (k <= 0) return ""; sz = sz || 26; var w = text.length * sz * 0.6 + 28;
+  return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k) + ')', '<rect x="' + f(-w / 2) + '" y="' + f(-sz) + '" width="' + f(w) + '" height="' + f(sz * 1.6) + '" fill="' + (dark ? INK : PAPER) + '" stroke="' + INK + '" stroke-width="1.6"/>' + N(text, 0, sz * 0.36, sz, dark ? "#fff" : INK));
+}
+// a small framed thumbnail in a top corner for the analogy (reference: the iron, the water heater, the bottle)
+function iconBox(x, y, s, inner, k) { k = pop(k == null ? 1 : k); if (k <= 0) return ""; return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k) + ')', '<rect x="' + f(-s / 2) + '" y="' + f(-s / 2) + '" width="' + s + '" height="' + s + '" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="1.6"/>' + inner); }
+// a magnified inset circle showing `inner` (drawn around 0,0)
+function inset(cx, cy, r, inner, k) { k = pop(k == null ? 1 : k); if (k <= 0) return ""; var id = "in" + (++CLIPN); return G('translate(' + f(cx) + ' ' + f(cy) + ') scale(' + f(k) + ')', '<clipPath id="' + id + '"><circle r="' + r + '"/></clipPath><circle r="' + r + '" fill="' + PAPER + '"/><g clip-path="url(#' + id + ')">' + inner + '</g><circle r="' + r + '" fill="none" stroke="' + INK + '" stroke-width="2.2"/>'); }
+function arrow(x1, y1, x2, y2, col, w, p) {
+  p = clamp(p == null ? 1 : p); if (p <= 0) return ""; var xe = lerp(x1, x2, p), ye = lerp(y1, y2, p), a = Math.atan2(ye - y1, xe - x1), h = (w || 3) * 3.2;
+  return '<path d="M' + f(x1) + ' ' + f(y1) + ' L' + f(xe - Math.cos(a) * h * 0.6) + ' ' + f(ye - Math.sin(a) * h * 0.6) + '" stroke="' + (col || INK) + '" stroke-width="' + (w || 3) + '" stroke-linecap="round"/><path d="M' + f(xe) + ' ' + f(ye) + ' L' + f(xe - Math.cos(a - 0.45) * h) + ' ' + f(ye - Math.sin(a - 0.45) * h) + ' L' + f(xe - Math.cos(a + 0.45) * h) + ' ' + f(ye - Math.sin(a + 0.45) * h) + ' Z" fill="' + (col || INK) + '" stroke="' + INK + '" stroke-width="1"/>';
+}
+// a wave travelling from (x1,y1) to (x2,y2); phase moves with t; p = how far it has got
+function wave(x1, y1, x2, y2, t, col, a, wl, p, sw) {
+  p = clamp(p == null ? 1 : p); if (p <= 0) return ""; var dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, d = "";
+  for (var s = 0; s <= len * p; s += 4) { var o = Math.sin(s / (wl || 22) * Math.PI * 2 - t * 9) * (a || 7); d += (s ? " L" : "M") + f(x1 + ux * s - uy * o) + " " + f(y1 + uy * s + ux * o); }
+  return '<path d="' + d + '" stroke="' + (col || BLUE) + '" stroke-width="' + (sw || 3) + '" fill="none" stroke-linecap="round"/>';
+}
+
+// ── shots ──
+// shot(start, cam, draw, opt): start = a script line index, or [line, chunk] to start on a caption chunk inside a line.
+// cam(u, d) → [cx, cy, zoom]; draw(u, d, t) → SVG. u = seconds into the shot, d = its length.
+// opt.tr = "fade" (default) | "in" (fly into the old shot's centre while crossfading) | "out" (the new shot starts tight and pulls back).
+var SH = [], HUD = [];
+function startOf(s) { if (typeof s === "number") return s >= LN.length ? window.TIMING.duration + 2 : LN[s].start; var l = LN[s[0]], c = window.CHUNKS[s[0]]; return l.start + (l.end - l.start) * (c[s[1]] || 0); }
+function shot(start, cam, draw, opt) { SH.push({ a: startOf(start), cam: cam, draw: draw, tr: (opt && opt.tr) || "fade" }); SH.sort(function (p, q) { return p.a - q.a; }); }
+// hud(from, to, draw): something that stays put on top of the panel across shots (rule chips, status pills, a checklist).
+// draw(u, t) in panel units, not moved by the camera. from / to like shot starts; to is exclusive.
+function hud(from, to, draw) { HUD.push({ a: startOf(from), b: startOf(to), draw: draw }); }
+// camera helpers: push from zoom z1 to z2 around (x,y); pan from (x1,y1) to (x2,y2) at zoom z
+function push(x, y, z1, z2) { return function (u, d) { var k = ease(u / d); return [x, y, lerp(z1, z2, k)]; }; }
+function pan(x1, y1, x2, y2, z) { return function (u, d) { var k = ease(u / d); return [lerp(x1, x2, k), lerp(y1, y2, k), z || 1]; }; }
+// fly(from, to, dur): the «طب إزاي؟» camera move, measured frame by frame in the bypass video: the frame holds dead still,
+// then flies in one eased (slow-fast-slow) move of about 1.8 s to a new [cx, cy, zoom] (×1.2–2.4 in onto the part being
+// talked about, or back out ×0.4–0.8), then holds still again. No drift, no wobble. from / to are [cx, cy, zoom].
+function fly(a, b, dur) { dur = dur || 1.8; return function (u) { var k = ease(u / dur); return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), a[2] * Math.pow(b[2] / a[2], k)]; }; }
+function still(x, y, z) { return function () { return [x, y, z || 1]; }; }
+var XF = 0.45;   // crossfade length (s)
+window.SCENE = window.SCENE || {};
+window.__t = 0;
+window.SCENE.panel = function (A, B, t) {
+  window.__t = t; CLIPN = 0; var i = 0; while (i < SH.length - 1 && SH[i + 1].a <= t) i++;
+  function render(k, extraZ, op) {
+    var sh = SH[k], next = k + 1 < SH.length ? SH[k + 1].a : window.TIMING.duration + 2, u = t - sh.a, d = Math.max(0.6, next - sh.a);
+    var c = sh.cam(u, d), cx = c[0], cy = c[1], z = c[2] * extraZ;   // dead-still frame between moves, as measured in «طب إزاي؟» (the user's rule: no shake, it tired viewers' eyes). The life qa.py needs comes from the drawing itself
+    return '<g opacity="' + op.toFixed(3) + '"><g transform="translate(320 393) scale(' + z.toFixed(4) + ') translate(' + f(-cx) + ' ' + f(-cy) + ')">' + sh.draw(u, d, t) + '</g></g>';
+  }
+  var cur = SH[i], u = t - cur.a, x = i > 0 && u < XF ? ease(u / XF) : 1;
+  if (x < 1) {   // crossfade: the old shot under, the new one fading in on top
+    var zo = cur.tr === "in" ? 1 + 0.9 * x : cur.tr === "out" ? 1 - 0.3 * x : 1, zi = cur.tr === "in" ? lerp(0.7, 1, x) : cur.tr === "out" ? lerp(1.6, 1, x) : 1;
+    A.innerHTML = render(i - 1, zo, 1); B.innerHTML = render(i, zi, x);
+  } else { A.innerHTML = render(i, 1, 1); B.innerHTML = ""; }
+  var h = ""; HUD.forEach(function (q) { if (t >= q.a && t < q.b) { var k = Math.min(ease((t - q.a) / 0.35), ease((q.b - t) / 0.35)); h += '<g opacity="' + k.toFixed(3) + '">' + q.draw(t - q.a, t) + '</g>'; } });
+  B.innerHTML += h + '<rect x="0" y="0" width="640" height="786" filter="url(#paperN)" pointer-events="none"/>';
+};
+
+// ── shared drawings from the reference episode «المد والجزر» (videos/tides/sketch) ──
+// materials: sand bed, timber, sea (side + top), globe ocean / land, moon
+var SAND_TOP = "#e6d3a3", SAND_SIDE = "#d2b77e", STRATA = "#bfa168", WET = "#cbb58a", WOOD = "#a9784d", WOOD_D = "#7c5434",
+    SEA_TOP = "#9fb7c3", SEA_SIDE = "#6f8ea2", OCEAN = "#b9c9cc", LAND = "#a7ad6c", MOONC = "#d3cdbf";
+// a globe with REAL coastlines (Natural Earth via ../../lib/geo.min.js, loaded by default): globe(cx, cy, r, lon, lat, {dot: [lon, lat], land}).
+// Ocean + graticule + olive land + hatched night side + a thin atmosphere ring, like the reference. lat 72 ≈ seen from above the North Pole.
+function globe(cx, cy, r, lon, lat, op) {
+  op = op || {}; var g = GEO.globe(cx, cy, r, lon, lat), id = "gc" + (++CLIPN);
+  var s = '<clipPath id="' + id + '"><circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(r) + '"/></clipPath>';
+  s += '<circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(r + 6) + '" fill="#cdd8d6" stroke="' + INK + '" stroke-width="1.2"/>';
+  s += '<path d="' + g.sphere + '" fill="' + OCEAN + '"/><path d="' + g.grat + '" fill="none" stroke="#eef2ec" stroke-width="1.3" opacity=".85"/>';
+  s += '<path d="' + g.land + '" fill="' + (op.land || LAND) + '" stroke="' + INK + '" stroke-width="1.7" stroke-linejoin="round"/>';
+  // shade: hatching on the night side (lower right), like the reference
+  s += '<g clip-path="url(#' + id + ')"><path fill-rule="evenodd" d="M' + f(cx - r - 10) + ' ' + f(cy - r - 10) + ' h' + f(2 * r + 20) + ' v' + f(2 * r + 20) + ' h' + f(-2 * r - 20) + ' Z M' + f(cx - r * .28 + r * 1.06) + ' ' + f(cy - r * .2) + ' a' + f(r * 1.06) + ' ' + f(r * 1.06) + ' 0 1 0 ' + f(-2 * r * 1.06) + ' 0 a' + f(r * 1.06) + ' ' + f(r * 1.06) + ' 0 1 0 ' + f(2 * r * 1.06) + ' 0 Z" fill="url(#hatch)"/>' +
+       '<path fill-rule="evenodd" d="M' + f(cx - r - 10) + ' ' + f(cy - r - 10) + ' h' + f(2 * r + 20) + ' v' + f(2 * r + 20) + ' h' + f(-2 * r - 20) + ' Z M' + f(cx - r * .28 + r * 1.06) + ' ' + f(cy - r * .2) + ' a' + f(r * 1.06) + ' ' + f(r * 1.06) + ' 0 1 0 ' + f(-2 * r * 1.06) + ' 0 a' + f(r * 1.06) + ' ' + f(r * 1.06) + ' 0 1 0 ' + f(2 * r * 1.06) + ' 0 Z" fill="' + INK + '" opacity=".07"/></g>';
+  s += '<circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(r) + '" fill="none" stroke="' + INK + '" stroke-width="3"/>';
+  if (op.dot) { var p = g.project(op.dot); var vis = GEO_visible(op.dot, lon, lat); if (p && vis) s += C(p[0], p[1], 8, INK, 2) + C(p[0], p[1], 3, "#fff", 0); }
+  return s;
+}
+function GEO_visible(ll, lon, lat) {   // is (lon,lat) on the near side of a globe centred on (lon0,lat0)?
+  var r = Math.PI / 180, a = ll[0] * r, b = ll[1] * r, a0 = lon * r, b0 = lat * r;
+  return Math.sin(b0) * Math.sin(b) + Math.cos(b0) * Math.cos(b) * Math.cos(a - a0) > 0.05;
+}
+// the Moon: grey disc, craters, hatched shadow side
+function moon(x, y, r) {
+  var s = '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" fill="' + MOONC + '" stroke="' + INK + '" stroke-width="' + f(Math.max(1.4, r * .06)) + '"/>';
+  [[-.35, -.3, .2], [.25, -.1, .14], [-.05, .35, .17], [.4, .38, .1], [-.45, .2, .09]].forEach(function (c) { s += '<circle cx="' + f(x + c[0] * r) + '" cy="' + f(y + c[1] * r) + '" r="' + f(c[2] * r) + '" fill="#bfb8a8" stroke="' + INK + '" stroke-width="' + f(Math.max(.8, r * .03)) + '"/>'; });
+  return s + '<path d="M' + f(x + r * .2) + ' ' + f(y - r * .98) + ' A' + f(r) + ' ' + f(r) + ' 0 0 1 ' + f(x + r * .2) + ' ' + f(y + r * .98) + ' A' + f(r * .8) + ' ' + f(r) + ' 0 0 0 ' + f(x + r * .2) + ' ' + f(y - r * .98) + ' Z" fill="url(#hatch)"/>';
+}
+// the Sun (the reference shows it partly off-panel): rays turn slowly with t
+function sun(x, y, r, t) {
+  var s = "", k; for (k = 0; k < 16; k++) { var a = k / 16 * Math.PI * 2 + t * .15, r1 = r * 1.12, r2 = r * (k % 2 ? 1.3 : 1.45); s += '<path d="M' + f(x + Math.cos(a) * r1) + ' ' + f(y + Math.sin(a) * r1) + ' L' + f(x + Math.cos(a) * r2) + ' ' + f(y + Math.sin(a) * r2) + '" stroke="' + ORANGE + '" stroke-width="5" stroke-linecap="round"/>'; }
+  return s + C(x, y, r, "#d98a4a", 2.4) + '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r * .78) + '" fill="#e2a062"/>';
+}
+// a water bulge round a globe: an ellipse stretched along angle ang (deg); k 0..1 how much; it breathes a little with the panel time
+function bulge(cx, cy, r, k, ang, col) { k = k * (1 + .04 * Math.sin(window.__t * 2.2)); return '<ellipse cx="' + f(cx) + '" cy="' + f(cy) + '" rx="' + f(r * (1.04 + .42 * k)) + '" ry="' + f(r * (1.04 + .03 * k)) + '" transform="rotate(' + f(ang || 0) + ' ' + f(cx) + ' ' + f(cy) + ')" fill="' + (col || "#5f7f97") + '" stroke="' + INK + '" stroke-width="2.4"/>'; }
+// a dimension line with end ticks that draws itself, and its value in serif under it
+function measure(x1, y1, x2, y2, k, text, sz) {
+  k = clamp(k); if (k <= 0) return ""; var a = Math.atan2(y2 - y1, x2 - x1), nx = -Math.sin(a) * 9, ny = Math.cos(a) * 9;
+  var s = draw("M" + f(x1) + " " + f(y1) + " L" + f(x2) + " " + f(y2), k, INK, 2.2) + '<path d="M' + f(x1 - nx) + ' ' + f(y1 - ny) + ' l' + f(2 * nx) + ' ' + f(2 * ny) + '" stroke="' + INK + '" stroke-width="2.2"/>';
+  if (k > .95) s += '<path d="M' + f(x2 - nx) + ' ' + f(y2 - ny) + ' l' + f(2 * nx) + ' ' + f(2 * ny) + '" stroke="' + INK + '" stroke-width="2.2"/>';
+  return s + (text ? '<g opacity="' + f(clamp(k * 2 - 1)) + '">' + N(text, (x1 + x2) / 2, (y1 + y2) / 2 + (sz || 40) * 1.2, sz || 40) + '</g>' : "");
+}
+// an Arabic word in a framed box (numBox is for digits in serif; tag is for words like «أعلى مد»)
+function tag(text, x, y, k, sz, col) { k = pop(k == null ? 1 : k); if (k <= 0) return ""; sz = sz || 30; var w = text.length * sz * .55 + 34; return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k) + ')', '<rect x="' + f(-w / 2) + '" y="' + f(-sz * 1.05) + '" width="' + f(w) + '" height="' + f(sz * 1.65) + '" fill="#f4ecdb" stroke="' + INK + '" stroke-width="2"/>' + T(text, 0, sz * .3, sz, col || INK, 800)); }
+
+// ── «الصداع النصفي» — shots. The hook is the 3D clip (../hook/); this page opens on the bumper.
+// Reference before drawing (videos/_reference/README.md): v04 (head in profile, skull cut open, the brain inside, tan brain
+// with gyri, cerebellum, brainstem) and v20 (pain: «the brain itself feels nothing», a probe touching the brain; a nerve
+// to the skin). People from the shared person kit. Camera: the «طب إزاي؟» move (hold dead still, fly ~1.8 s, hold).
+var BONE = "#efe3c8", BRAIN = "#dca996", BRAIND = "#b97c68", NERVE = "#e6c766", NERVED = "#b8963a", RED = "#b8473a", REDL = "#d9776a",
+    ICE = "#bcd8ea", ICED = "#7fa9c6", MEN = "#9aa86e";
+var HEADPATH = "M250 40 C380 30 482 92 490 200 C496 282 470 332 452 380 L452 800 L250 800 L250 560 C250 522 232 492 202 472 C172 456 142 452 122 442 C102 432 96 406 110 392 C100 382 96 366 106 356 C94 350 92 336 102 326 C96 312 92 302 86 292 C60 287 50 270 70 255 C86 222 110 182 116 150 C122 110 162 52 250 40 Z";
+var SKULL = "M124 236 C112 150 168 62 262 56 C372 50 470 112 474 214 C476 268 462 312 440 344";
+var BRAINP = "M150 238 C140 160 192 96 272 88 C364 82 444 134 448 214 C450 262 434 290 402 296 C360 300 330 290 300 290 C250 288 190 280 150 238 Z";
+var V1 = "M286 312 C246 300 196 262 160 232 C150 222 140 206 132 190", V2 = "M282 322 C240 322 190 306 118 292", V3 = "M290 326 C274 362 226 402 152 424",
+    VMEN = "M298 306 C304 276 300 252 292 232", TRUNK = "M362 302 C340 306 320 310 300 314";
+var VES = ["M300 296 C296 250 282 200 252 150", "M290 246 C320 206 362 176 404 156", "M272 196 C252 176 222 166 190 170", "M262 166 C262 136 270 116 286 102"];
+var CAR = "M330 800 L324 562", CARI = "M324 562 C332 500 346 440 352 384 C354 344 344 314 332 298", CARE = "M324 562 C302 522 272 484 238 456 C216 436 208 404 206 372";
+var HC = [300, 410, 1], BR = [292, 200, 1.75], NV = [250, 300, 1.6], NK = [320, 600, 1.7];
+function pulse(t, rate) { return Math.max(0, 1 - ((t * (rate || 1.25)) % 1) * 3); }        // a heartbeat about every 0.8 s
+function life(t) { return Math.sin(t * 1.6); }
+function tube(d, w, col, extra) { return '<path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="' + f(w + 4) + '" stroke-linecap="round" stroke-linejoin="round"/><path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + f(w) + '" stroke-linecap="round" stroke-linejoin="round"' + (extra || "") + '/>'; }
+function flow(d, w, col, t, speed, op) { return G("", '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + f(w) + '" stroke-linecap="round" stroke-dasharray="3 15" stroke-dashoffset="' + f(-t * (speed || 40)) + '"/>', op == null ? 1 : op); }
+function star(x, y, r, col, k) { k = clamp(k); if (k <= 0) return ""; var d = ""; for (var i = 0; i < 16; i++) { var a = i * Math.PI / 8, rr = i % 2 ? r * .45 : r; d += (i ? "L" : "M") + f(x + Math.cos(a) * rr * k) + " " + f(y + Math.sin(a) * rr * k); } return '<path d="' + d + 'Z" fill="' + (col || ORANGE) + '" stroke="' + INK + '" stroke-width="1.6"/>'; }
+function chip(txt, x, y, col, k) { k = pop(k); if (k <= 0) return ""; var w = txt.length * 13 + 30; return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k) + ')', '<rect x="' + f(-w / 2) + '" y="-19" width="' + w + '" height="38" rx="8" fill="' + col + '"/>' + T(txt, 0, 8, 20, "#fbf8f1", 800)); }
+
+// ── the head in profile (faces left), after the throat drawing of «لو حد شرق قدامك» and v04's cut-open head.
+// o: cut (skull open, brain), men (meninges highlight 0..1), ves (vessels 0..1), wide (vessels widen 0..1), nerve (0..1),
+//    br [k1,k2,k3] (face branches lit), sig (signals running, 0..1; slow 0..1), car (carotid 0..1), cold (0..1), pack (0..1),
+//    pain (temple throb 0..1), eye ("open" | "closed"), probe (0..1), dimFace
+function head(t, o) {
+  o = o || {}; var s = P(HEADPATH, SKIN, 2.6) + '<path d="' + HEADPATH + '" fill="url(#hatch)" opacity=".16"/>';
+  // ear, eye, brow, nostril, lips
+  s += P("M372 244 C392 236 410 252 408 278 C406 300 396 318 380 322 C370 312 378 300 372 288 C364 276 362 254 372 244 Z", SKIN2, 2) + '<path d="M380 256 C394 262 396 284 386 300" fill="none" stroke="' + INK + '" stroke-width="1.6"/>';
+  var eo = o.eye === "open";
+  s += eo ? '<path d="M118 222 Q138 206 158 220 Q140 232 118 222 Z" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2"/><circle cx="132" cy="220" r="6" fill="#4a3426"/>' : '<path d="M118 222 Q138 232 158 220" fill="none" stroke="' + INK + '" stroke-width="2.4"/>';
+  s += '<path d="M112 200 Q138 ' + (o.brow ? 186 : 192) + ' 166 200" fill="none" stroke="' + INK + '" stroke-width="3.4" stroke-linecap="round"/><path d="M84 286 Q96 292 104 284" fill="none" stroke="' + INK + '" stroke-width="1.8"/><path d="M104 340 Q120 344 134 338" fill="none" stroke="' + INK + '" stroke-width="2"/>';
+  if (o.cut) {
+    // skull band, meninges, brain with gyri, cerebellum, brainstem
+    s += '<path d="' + SKULL + '" fill="none" stroke="' + INK + '" stroke-width="26" stroke-linecap="round"/><path d="' + SKULL + '" fill="none" stroke="' + BONE + '" stroke-width="21" stroke-linecap="round"/>';
+    s += P("M140 250 C126 160 180 76 266 72 C366 66 458 124 460 214 C462 262 450 300 430 330 L300 330 Z", "#c9b48f", 0);
+    var mk = clamp(o.men || 0);
+    s += '<path d="' + BRAINP + '" fill="none" stroke="' + (mk > 0 ? OLIVE : "#a79c78") + '" stroke-width="' + f(8 + 6 * mk) + '"/>';
+    s += P(BRAINP, BRAIN, 2.2);
+    ["M180 220 C200 196 190 170 214 150", "M222 120 C236 146 260 140 262 168 C264 196 240 204 246 230", "M300 100 C292 130 318 148 300 176 C286 200 312 220 300 248", "M352 104 C340 136 370 150 360 182 C350 210 380 226 372 256",
+     "M408 140 C396 166 422 186 410 212 C402 232 420 250 416 270", "M196 260 C230 250 260 268 296 262", "M330 274 C350 262 380 270 400 262", "M168 182 C186 172 200 178 210 168", "M250 112 C266 120 280 112 290 120"].forEach(function (d) {
+      s += '<path d="' + d + '" fill="none" stroke="' + BRAIND + '" stroke-width="2.2" stroke-linecap="round"/>'; });
+    s += P("M352 284 C350 320 356 360 366 430 L398 430 C392 360 392 320 392 290 Z", BRAIN, 2) + '<ellipse cx="414" cy="306" rx="44" ry="27" fill="' + BRAIN + '" stroke="' + INK + '" stroke-width="2"/>';
+    for (var i = 0; i < 4; i++) s += '<path d="M' + (382 + i * 2) + ' ' + (292 + i * 9) + ' C404 ' + (288 + i * 10) + ' 430 ' + (290 + i * 10) + ' ' + (452 - i * 3) + ' ' + (300 + i * 7) + '" fill="none" stroke="' + BRAIND + '" stroke-width="1.6"/>';
+    if (mk > 0) s += '<path d="' + BRAINP + '" fill="none" stroke="' + MEN + '" stroke-width="' + f(6 * mk) + '" opacity=".9"/>';
+    // vessels on the meninges
+    var vk = clamp(o.ves || 0), ww = 3 + 4 * clamp(o.wide || 0), pl = pulse(t);
+    if (vk > 0) VES.forEach(function (d, j) { s += G("", '<path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="' + f(ww + 3 + (o.wide ? 2 * pl : 0)) + '" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + f(1 - clamp(vk * 1.4 - j * .15)) + '"/><path d="' + d + '" fill="none" stroke="' + RED + '" stroke-width="' + f(ww + (o.wide ? 2 * pl : 0)) + '" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + f(1 - clamp(vk * 1.4 - j * .15)) + '"/>'); });
+    if (o.inflame) VES.forEach(function (d) { s += G("", '<path d="' + d + '" fill="none" stroke="' + ORANGE + '" stroke-width="22" stroke-linecap="round" opacity=".22"/>', o.inflame); });
+  }
+  // the trigeminal nerve: trunk from the brainstem, the ganglion, three branches to the face, one up to the meninges
+  var nk = clamp(o.nerve || 0);
+  if (nk > 0) {
+    var br = o.br || [1, 1, 1];
+    s += G("", tube(TRUNK, 7, NERVE) + tube(VMEN, 4, NERVE) + [V1, V2, V3].map(function (d, j) { return tube(d, 5, br[j] > 0 ? NERVE : "#d9cfae", ' pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + f(1 - clamp(nk * 1.3 - j * .1)) + '"'); }).join("") +
+      '<ellipse cx="292" cy="316" rx="17" ry="11" fill="' + NERVE + '" stroke="' + INK + '" stroke-width="2"/>', 1);
+    [V1, V2, V3].forEach(function (d, j) { if ((o.br || [0, 0, 0])[j] > 0 && o.glow) s += G("", '<path d="' + d + '" fill="none" stroke="' + ORANGE + '" stroke-width="11" stroke-linecap="round" opacity=".35"/>', o.br[j]); });
+    if (o.sig) { var sp = 70 - 52 * clamp(o.slow || 0), col = o.slow ? (o.slow > .5 ? BLUE : ORANGE) : ORANGE, w = 6 - 2.5 * clamp(o.slow || 0);
+      [V1, V2, V3, VMEN].forEach(function (d) { s += G("", '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + f(w) + '" stroke-linecap="round" stroke-dasharray="2 22" stroke-dashoffset="' + f(t * sp) + '"/>', o.sig); }); }
+  }
+  // the carotid arteries in the neck: common, internal (to the brain), external (to the face)
+  var ck = clamp(o.car || 0);
+  if (ck > 0) {
+    s += G("", tube(CAR + " " + CARI.replace("M324 562", "L324 562"), 9, RED) + tube(CARE, 7, RED), ck);
+    if (o.cold) { var cd = CAR + " " + CARI.replace("M324 562", "L324 562"); s += G("", '<path d="' + cd + '" fill="none" stroke="' + BLUE + '" stroke-width="9" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + f(1 - o.cold) + '"/><path d="' + CARE + '" fill="none" stroke="' + BLUE + '" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + f(1 - clamp(o.cold * 1.2 - .2)) + '"/>', ck); }
+    s += flow(CAR + " " + CARI.replace("M324 562", "L324 562"), 4, "#f4d6cf", t, 46, ck * .9) + flow(CARE, 3, "#f4d6cf", t, 40, ck * .9);
+  }
+  // the ice pack on the side of the neck, over the artery, wrapped in a towel
+  if (o.pack) s += G("translate(0 " + f(40 * (1 - ease(o.pack))) + ")", pack(318, 612, 1, -8), clamp(o.pack * 2));
+  // pain at the temple
+  if (o.pain) { var pp = pulse(t); s += G("", '<circle cx="226" cy="196" r="' + f(26 + 30 * pp) + '" fill="' + ORANGE + '" opacity="' + f(.18 + .25 * pp) + '"/>' + star(226, 196, 24 + 8 * pp, ORANGE, 1), o.pain); }
+  if (o.probe) { var py = lerp(-40, 118, ease(o.probe)); s += '<path d="M' + f(330 + (118 - py) * .2) + ' ' + f(py - 160) + ' L330 ' + f(py) + '" stroke="' + GREY + '" stroke-width="7" stroke-linecap="round"/><path d="M' + f(330 + (118 - py) * .2) + ' ' + f(py - 160) + ' L330 ' + f(py) + '" stroke="' + INK + '" stroke-width="1.4" fill="none"/>' + C(330, py, 4, INK, 0); }
+  return s;
+}
+// the ice pack: a bag of ice wrapped in a striped towel, ice cubes peeking out at the top
+function pack(x, y, sc, rot) {
+  var s = '<rect x="-34" y="-64" width="68" height="128" rx="22" fill="#eef2f4" stroke="' + INK + '" stroke-width="2.4"/>';
+  s += '<path d="M-34 -40 H34 M-34 -32 H34 M-34 40 H34 M-34 48 H34" stroke="' + BLUE + '" stroke-width="3"/>';
+  s += R(-26, -84, 18, 18, ICE, 2, 3) + R(-4, -88, 18, 18, ICE, 2, 3) + R(12, -80, 16, 16, ICE, 2, 3);
+  return G("translate(" + f(x) + " " + f(y) + ") rotate(" + (rot || 0) + ") scale(" + sc + ")", s);
+}
+// the close-up: one vessel on the meninges with a nerve ending wrapped round it (lines 8–10)
+// o: release (CGRP dots 0..1), wide (0..1), inflame (0..1), beat (show heartbeat bulges), hurt (nerve flashes on each beat)
+function vessel(t, o) {
+  o = o || {}; var s = "", wv = 50 + 36 * clamp(o.wide || 0), cy = 470;
+  var bulge = function (x) { if (!o.beat) return 0; var ph = ((t * 1.25) % 1) * 900 - 120; return 18 * Math.exp(-Math.pow((x - ph) / 60, 2)); };
+  var top = "M-40 " + f(cy - wv), bot = "M-40 " + f(cy + wv);
+  for (var x = -40; x <= 680; x += 20) { top += " L" + x + " " + f(cy - wv - bulge(x)); bot += " L" + x + " " + f(cy + wv + bulge(x)); }
+  if (o.inflame) s += G("", '<rect x="-60" y="' + f(cy - wv - 70) + '" width="760" height="' + f(2 * wv + 140) + '" fill="' + ORANGE + '" opacity=".18"/>' + [0, 1, 2, 3, 4, 5, 6].map(function (i) { var xx = 40 + i * 95, yy = cy - wv - 36 + (i % 2) * (2 * wv + 72); return '<path d="M' + xx + ' ' + yy + ' q8 -12 0 -24 t0 -24" stroke="' + ORANGE + '" stroke-width="3" fill="none" opacity="' + f(.5 + .5 * Math.sin(t * 3 + i)) + '"/>'; }).join(""), o.inflame);
+  s += '<path d="' + top + " L680 " + f(cy + wv) + bot.replace("M-40 " + f(cy + wv), "").split(" L").reverse().map(function (q, i) { return q ? " L" + q : ""; }).join("") + ' Z" fill="#e9b3a8"/>';
+  s += '<rect x="-60" y="' + f(cy - wv * .62) + '" width="760" height="' + f(wv * 1.24) + '" fill="' + RED + '" opacity=".85"/>';
+  for (var i = 0; i < 9; i++) { var bx = ((i * 97 + t * 70) % 760) - 60, by = cy + ((i * 37) % 50 - 25) * wv / 60; s += '<ellipse cx="' + f(bx) + '" cy="' + f(by) + '" rx="13" ry="8" fill="#d9605a" stroke="' + INK + '" stroke-width="1.4"/>'; }
+  s += '<path d="' + top + '" fill="none" stroke="' + INK + '" stroke-width="3"/><path d="' + bot + '" fill="none" stroke="' + INK + '" stroke-width="3"/>';
+  // the nerve: comes down from above and branches into endings that touch the vessel wall
+  var ny = cy - wv - 6, ends = [150, 260, 380, 490], fork = [320, 200];
+  s += tube("M320 -20 C320 60 320 140 " + fork[0] + " " + fork[1], 14, NERVE);
+  ends.forEach(function (ex, j) {
+    var d = "M" + fork[0] + " " + fork[1] + " C" + f(fork[0] + (ex - fork[0]) * .4) + " " + f(fork[1] + 40) + " " + f(ex) + " " + f(ny - 90) + " " + f(ex) + " " + f(ny - 4);
+    s += tube(d, 6, NERVE) + '<circle cx="' + ex + '" cy="' + f(ny - 4) + '" r="9" fill="' + NERVE + '" stroke="' + INK + '" stroke-width="2"/>';
+    if (o.hurt) { var ph = ((t * 1.25) % 1) * 900 - 120, near = Math.exp(-Math.pow((ex - ph) / 70, 2)); s += star(ex, ny - 14, 26, ORANGE, near * o.hurt); }
+  });
+  if (o.release) for (var k = 0; k < 28; k++) { var e = ends[k % 4], life = ((t * .45 + k * .137) % 1), dx = (hash(k) - .5) * 70, dy = 10 + life * (wv * .6 + 50);
+    s += G("", '<circle cx="' + f(e + dx * life) + '" cy="' + f(ny - 6 + dy) + '" r="5" fill="' + ORANGE + '" stroke="' + INK + '" stroke-width="1.2"/>', o.release * Math.sin(Math.PI * life)); }
+  return s;
+}
+// the finger analogy (line 11): a cut fingertip, a feather touching it, a pain star
+function finger(t, k) {
+  var s = '<path d="M700 330 L250 330 C200 330 170 360 170 400 C170 440 200 470 250 470 L700 470 Z" fill="' + SKIN + '" stroke="' + INK + '" stroke-width="2.6"/>';
+  s += '<path d="M188 372 C196 346 220 340 246 344 L258 400 L246 452 C220 456 196 452 188 428 Z" fill="#f2d2c0" stroke="' + INK + '" stroke-width="2"/>';
+  s += '<path d="M330 352 C360 344 372 400 360 446" fill="none" stroke="' + INK + '" stroke-width="1.6"/><path d="M450 350 C470 360 470 440 452 452" fill="none" stroke="' + INK + '" stroke-width="1.6"/>';
+  s += '<path d="M282 352 L300 448" stroke="' + RED + '" stroke-width="6" stroke-linecap="round"/><path d="M282 352 L300 448" stroke="' + INK + '" stroke-width="1.2" fill="none"/>' + '<circle cx="292" cy="400" r="40" fill="' + ORANGE + '" opacity=".2"/>';
+  var fy = lerp(150, 318, ease(k)), sw = 6 * Math.sin(t * 2);
+  s += G("translate(" + f(300 + sw) + " " + f(fy) + ") rotate(-28)", '<path d="M0 0 C-30 -40 -26 -120 0 -170 C26 -120 30 -40 0 0 Z" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2"/><path d="M0 10 L0 -160" stroke="' + INK + '" stroke-width="1.6"/>' +
+    [-140, -110, -80, -50, -20].map(function (y) { return '<path d="M0 ' + y + ' L-18 ' + (y - 16) + ' M0 ' + y + ' L18 ' + (y - 16) + '" stroke="' + INK + '" stroke-width="1" />'; }).join(""));
+  return s;
+}
+// a clock face with a sweeping wedge (minutes elapsed out of 60)
+function clock(x, y, r, min) { var a = min / 60 * Math.PI * 2, ex = x + Math.sin(a) * r * .9, ey = y - Math.cos(a) * r * .9;
+  return C(x, y, r, "#fbf8f1", 2.4) + (min > 0 ? '<path d="M' + x + ' ' + y + ' L' + x + ' ' + f(y - r * .9) + ' A' + f(r * .9) + ' ' + f(r * .9) + ' 0 ' + (min > 30 ? 1 : 0) + ' 1 ' + f(ex) + ' ' + f(ey) + ' Z" fill="' + ICE + '" opacity=".8"/>' : "") +
+    [0, 1, 2, 3].map(function (i) { var b = i * Math.PI / 2; return '<path d="M' + f(x + Math.sin(b) * r * .78) + ' ' + f(y - Math.cos(b) * r * .78) + ' L' + f(x + Math.sin(b) * r * .92) + ' ' + f(y - Math.cos(b) * r * .92) + '" stroke="' + INK + '" stroke-width="2.4"/>'; }).join("") +
+    '<path d="M' + x + ' ' + y + ' L' + f(ex) + ' ' + f(ey) + '" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>' + C(x, y, 4, INK, 0); }
+// a pain meter: a vertical bar with a level
+function meter(x, y, h, k) { return R(x - 16, y, 32, h, "#fbf8f1", 2.2, 6) + R(x - 12, y + 4 + (h - 8) * (1 - k), 24, (h - 8) * k, k > .5 ? ORANGE : "#e0a35e", 0, 4) + T("الوجع", x, y + h + 26, 16, INK, 800); }
+// a sitting person in pain, a hand on the temple; or holding the ice to the side of the neck
+function sufferer(x, fl, s, t, o) {
+  o = o || {}; var y = fl - 114 * s, sw = Math.sin(t * 1.3), relief = o.relief || 0;
+  var base = { x: x, y: y, s: s, legs: "sit", slump: .5 - .4 * relief, outfit: "casual", breath: (Math.sin(t * 1.7) + 1) / 2, head: { tilt: (o.ice ? 8 : 12) * (1 - relief) + 2 * sw, turn: .25, nod: .05 },
+    face: { eyes: (t * 1000) % 3700 < 130 ? .05 : (o.ice ? .55 + .45 * relief : .3), brows: relief > .5 ? "neutral" : "worried", mouth: relief > .6 ? "smile" : relief > .3 ? "neutral" : "frown", tired: relief < .5 } };
+  var gh = PERSON.front(base).joints.head;
+  base.arms = [{ to: [x - 40 * s, y + 2 * s], hand: "relaxed", bend: 1, rot: 70 },
+    o.ice ? { to: [gh[0] + 30 * s, gh[1] + 66 * s], bend: 1, hand: "relaxed", front: true, rot: -100 } : { to: [gh[0] + 24 * s, gh[1] - 8 * s], bend: 1, hand: "flat", front: true, rot: -168, palm: true }];
+  var p = PERSON.front(base), hs = p.svg;
+  if (o.ice) { var q = p.joints.head; hs = hs.replace(/$/, "") + pack(q[0] + 17 * s, q[1] + 52 * s, .24 * s, 14); }
+  if (o.pain) { var pp = pulse(t), hp = p.joints.head; hs += star(hp[0] - 26 * s, hp[1] - 16 * s, (14 + 6 * pp) * s, ORANGE, o.pain); }
+  return PERSON.sofaFront ? PERSON.sofaFront(x, fl + 4, 270 * s, s) + hs : hs;
+}
+function floorLine(y) { return '<path d="M-200 ' + y + ' H840" stroke="' + INK + '" stroke-width="2.4"/>' + R(-200, y, 1040, 400, "#e3d7bd", 0) + '<rect x="-200" y="' + y + '" width="1040" height="400" fill="url(#hatch)" opacity=".3"/>'; }
+function chocolate(x, y, sc) { var s = R(-70, -40, 140, 80, "#6b3f2a", 2.4, 6); for (var i = 0; i < 4; i++) for (var j = 0; j < 2; j++) s += R(-62 + i * 32, -32 + j * 34, 28, 30, "#7d4b33", 1.4, 3); s += '<path d="M-70 -40 L-10 -40 L-30 40 L-70 40 Z" fill="#c9a24c" stroke="' + INK + '" stroke-width="2.4"/>' + T("شوكولا", -40, 6, 10, INK, 800); return G("translate(" + x + " " + y + ") scale(" + sc + ")", s); }
+function pill(x, y, sc) { return G("translate(" + x + " " + y + ") rotate(-30) scale(" + sc + ")", '<rect x="-34" y="-14" width="68" height="28" rx="14" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2.4"/><path d="M0 -14 V14" stroke="' + INK + '" stroke-width="2"/><rect x="-32" y="-12" width="32" height="24" rx="12" fill="' + ORANGE + '"/>'); }
+// the neck cut across (inset): windpipe at the front (top), spine at the back, the two carotids just under the skin
+function neckCut(t) { var pp = pulse(t);
+  return '<ellipse cx="0" cy="0" rx="96" ry="84" fill="' + SKIN + '" stroke="' + INK + '" stroke-width="2.4"/>' + '<ellipse cx="0" cy="44" rx="30" ry="24" fill="' + BONE + '" stroke="' + INK + '" stroke-width="2"/>' +
+    '<circle cx="0" cy="-52" r="20" fill="#e9e4d8" stroke="' + INK + '" stroke-width="2"/><circle cx="0" cy="-52" r="11" fill="#c9d6dc" stroke="' + INK + '" stroke-width="1.4"/>' +
+    [-1, 1].map(function (sd) { return '<circle cx="' + (sd * 58) + '" cy="-30" r="' + f(12 + 2.5 * pp) + '" fill="' + RED + '" stroke="' + INK + '" stroke-width="2"/><circle cx="' + (sd * 76) + '" cy="-14" r="9" fill="' + BLUE + '" stroke="' + INK + '" stroke-width="1.6"/>'; }).join("") +
+    T("قدّام", 0, -94 + 0, 14, INK, 800); }
+
+// ═════ shots ═════
+// 1 · before we explain, a small rule — the whole head, closed
+shot(1, still(HC[0], HC[1], HC[2]), function (u, d, t) { return paper() + appear(at(u, 0, .6), head(t, { eye: "open" })) + tag("قاعدة صغيرة", 470, 120, at(u, .6, .3), 22, ORANGE); });
+// 2 · the brain feels no pain at all — open the skull; a surgeon's probe touches it and the patient is awake
+shot(2, still(HC[0], HC[1], HC[2]), function (u, d, t) { var k = at(u, 0, .9); return paper() + G("", head(t, { eye: "open" }), 1 - k) + G("", head(t, { cut: 1, eye: "open" }), k) + label(300, 180, 470, 90, "المخ", OLIVE, at(u, .8, .5), 18); });
+shot([2, 1], still(HC[0], HC[1], HC[2]), function (u, d, t) { return paper() + head(t, { cut: 1, eye: "open" }) + label(300, 180, 470, 90, "المخ", OLIVE, 1, 18) + chip("مبيحسّش بالوجع", 470, 150, ORANGE, at(u, .1, .3)); });
+shot([2, 2], fly(HC, BR, 1.8), function (u, d, t) { return paper() + head(t, { cut: 1, eye: "open", probe: at(u, .6, 1.2) }); });
+shot([2, 4], still(BR[0], BR[1], BR[2]), function (u, d, t) { return paper() + head(t, { cut: 1, eye: "open", probe: 1, brow: 1 }) + tag("صاحي", 168, 170, at(u, .1, .3), 16, OLIVE) + check(400, 120, .7, at(u, .5, .5), OLIVE); });
+// 3 · so where does the pain come from?
+shot(3, fly(BR, HC, 1.8), function (u, d, t) { return paper() + head(t, { cut: 1, eye: "closed" }) + G("", T("؟", 520, 230, 130, ORANGE, 800), at(u, .5, .3)); });
+// 4 · from the membrane wrapping the brain, and the blood vessels running in it
+shot(4, fly(HC, BR, 1.8), function (u, d, t) { return paper() + head(t, { cut: 1, men: at(u, .4, 1.2) }) + label(330, 92, 420, 60, "الغشا", OLIVE, at(u, 1.4, .5), 15); });
+shot([4, 2], still(BR[0], BR[1], BR[2]), function (u, d, t) { return paper() + head(t, { cut: 1, men: 1, ves: at(u, 0, 1.2) }) + label(330, 92, 420, 60, "الغشا", OLIVE, 1, 15) + label(404, 156, 380, 300, "أوعية دموية", RED, at(u, .9, .5), 15); });
+// 5 · round the vessels, a big nerve: the trigeminal
+shot(5, fly(BR, NV, 1.8), function (u, d, t) { return paper() + head(t, { cut: 1, men: 1, ves: 1, nerve: at(u, .3, 1.4) }); });
+shot([5, 3], still(NV[0], NV[1], NV[2]), function (u, d, t) { return paper() + head(t, { cut: 1, men: 1, ves: 1, nerve: 1 }) + label(292, 316, 380, 390, "العصب ثلاثي التوائم", NERVED, at(u, .1, .6), 13) + callout("3", 330, 250, at(u, .9, .3), 14); });
+// 6 · the sense wire of your face and your whole head: the three branches light up in turn
+shot(6, fly(NV, HC, 1.8), function (u, d, t) { var b = [at(u, .3, .4), at(u, .8, .4), at(u, 1.3, .4)]; return paper() + head(t, { cut: 1, men: 1, ves: 1, nerve: 1, br: b, glow: 1, sig: at(u, 1.6, .5) }) + callout("1", 150, 172, b[0], 14) + callout("2", 104, 282, b[1], 14) + callout("3", 140, 440, b[2], 14); });
+// 7 · what happens in an attack? — him on the sofa, a hand on his temple
+shot(7, still(320, 393, 1), function (u, d, t) { return paper() + floorLine(640) + sufferer(320, 640, 1.25, t, { pain: at(u, .3, .3) }); });
+// 8 · the nerve gets excited and sprays a substance: CGRP — the close-up of one vessel with the nerve round it
+shot(8, still(320, 393, 1), function (u, d, t) { return paper() + appear(at(u, 0, .5), vessel(t, { hurt: 0 })) + label(320, 120, 440, 70, "العصب", NERVED, at(u, .4, .5), 16) + label(560, 470, 560, 620, "وعاء دموي", RED, at(u, .6, .5), 16); });
+shot([8, 1], still(320, 393, 1), function (u, d, t) { return paper() + vessel(t, { release: at(u, .1, .6) }) + label(320, 120, 440, 70, "العصب", NERVED, 1, 16); });
+shot([8, 2], still(320, 393, 1), function (u, d, t) { return paper() + vessel(t, { release: 1 }) + label(320, 120, 440, 70, "العصب", NERVED, 1, 16) + tag("CGRP", 150, 260, at(u, .1, .3), 22, ORANGE); });
+// 9 · it widens the vessels and inflames around them
+shot(9, still(320, 393, 1), function (u, d, t) { return paper() + vessel(t, { release: 1, wide: at(u, .1, 1.4) }) + tag("CGRP", 150, 260, 1, 22, ORANGE) + arrow(600, 470, 600, 360, ORANGE, 4, at(u, .5, .5)) + arrow(600, 470, 600, 580, ORANGE, 4, at(u, .5, .5)); });
+shot([9, 1], still(320, 393, 1), function (u, d, t) { return paper() + vessel(t, { release: 1, wide: 1, inflame: at(u, .1, .8) }) + tag("التهاب", 150, 260, at(u, .3, .3), 22, ORANGE); });
+// 10 · the nerve turns oversensitive: an ordinary heartbeat feels like a blow
+shot(10, still(320, 393, 1), function (u, d, t) { return paper() + vessel(t, { release: .5, wide: 1, inflame: 1, beat: 1 }) + chip("حساس زيادة", 470, 120, ORANGE, at(u, .3, .3)); });
+shot([10, 2], still(320, 393, 1), function (u, d, t) { var pp = pulse(t); return paper() + vessel(t, { release: .5, wide: 1, inflame: 1, beat: 1, hurt: 1 }) + chip("حساس زيادة", 470, 120, ORANGE, 1) + iconBox(110, 120, 130, '<g transform="scale(' + f(1 + .12 * pp) + ')"><path d="M0 34 C-40 6 -46 -16 -32 -30 C-18 -44 -2 -36 0 -22 C2 -36 18 -44 32 -30 C46 -16 40 6 0 34 Z" fill="' + RED + '" stroke="' + INK + '" stroke-width="2.4"/></g>', at(u, 0, .3)); });
+shot([10, 3], still(320, 393, 1), function (u, d, t) { return paper() + floorLine(640) + sufferer(320, 640, 1.25, t, { pain: 1 }) + G("", T("خبطة!", 470, 150, 40, ORANGE, 800), pulse(t)); });
+// 11 · like a cut finger: any light touch hurts
+shot(11, still(320, 393, 1), function (u, d, t) { var k = at(u, .3, 1.2); return paper() + finger(t, k) + star(292, 330, 34 + 6 * pulse(t, 1.6), ORANGE, at(u, 1.5, .3)) + G("", T("لمسة خفيفة", 470, 600, 26, INK, 800), at(u, 1.2, .3)); });
+// 12 · so what does the ice do?
+shot(12, still(320, 393, 1), function (u, d, t) { return paper() + pack(250, 420, 2.2 + .03 * life(t), -6) + G("", T("؟", 470, 300, 150, BLUE, 800), at(u, .3, .3)); });
+// 13 · the two arteries in the front of your neck carry most of the blood to your head
+shot(13, still(HC[0], HC[1], HC[2]), function (u, d, t) { return paper() + head(t, { cut: 1, eye: "closed", car: at(u, .2, 1) }) + label(326, 700, 470, 720, "الشريان السباتي", RED, at(u, .8, .5), 15); });
+shot([13, 2], still(HC[0], HC[1], HC[2]), function (u, d, t) { return paper() + head(t, { cut: 1, eye: "closed", car: 1 }) + label(326, 700, 470, 720, "الشريان السباتي", RED, 1, 15) + arrow(520, 640, 520, 360, RED, 5, at(u, .1, .8)) + chip("معظم الدم", 520, 320, RED, at(u, .7, .3)); });
+// 14 · and close to the skin: that's why you feel your pulse there — fly to the neck, the neck cut across
+shot(14, fly(HC, NK, 1.8), function (u, d, t) { return paper() + head(t, { cut: 1, eye: "closed", car: 1 }); });
+shot([14, 1], still(NK[0], NK[1], NK[2]), function (u, d, t) { return paper() + head(t, { cut: 1, eye: "closed", car: 1 }) + inset(430, 500, 72, G("scale(.72)", neckCut(t)), at(u, 0, .4)) + label(388, 478, 330, 420, "تحت الجلد", OLIVE, at(u, .5, .5), 11); });
+shot([14, 2], still(NK[0], NK[1], NK[2]), function (u, d, t) { var pp = pulse(t); return paper() + head(t, { cut: 1, eye: "closed", car: 1 }) + inset(430, 500, 72, G("scale(.72)", neckCut(t)), 1) + wave(250, 720, 420, 720, t, RED, 10 + 8 * pp, 40, at(u, .2, .5), 3) + T("نبضك", 340, 760, 16, RED, 800); });
+// 15 · the idea: the blood cools a little on its way up
+shot(15, fly(NK, HC, 1.8), function (u, d, t) { return paper() + head(t, { cut: 1, eye: "closed", car: 1, pack: at(u, .2, .6), cold: at(u, .9, 1.6) }); });
+shot([15, 1], still(HC[0], HC[1], HC[2]), function (u, d, t) { var k = at(u, 0, 1.2); return paper() + head(t, { cut: 1, eye: "closed", car: 1, pack: 1, cold: .9 + .1 * k }) + arrow(520, 640, 520, 360, BLUE, 5, at(u, .1, .8)) + chip("بيبرد شوية", 520, 320, BLUE, at(u, .6, .3)); });
+// 16 · cold also slows the nerve signals, so the pain arrives weaker
+shot(16, still(HC[0], HC[1], HC[2]), function (u, d, t) { return paper() + head(t, { cut: 1, men: 1, ves: 1, nerve: 1, br: [1, 1, 1], sig: 1, car: 1, pack: 1, cold: 1 }) + chip("الإشارة", 140, 110, ORANGE, at(u, .2, .3)); });
+shot([16, 1], still(HC[0], HC[1], HC[2]), function (u, d, t) { var k = at(u, .1, 1.4); return paper() + head(t, { cut: 1, men: 1, ves: 1, nerve: 1, br: [1, 1, 1], sig: 1, slow: k, car: 1, pack: 1, cold: 1 }) + chip("أبطأ وأضعف", 140, 110, BLUE, at(u, .6, .3)); });
+// 17 · in a trial, people put a frozen wrap on their neck at the start of an attack; the pain dropped after half an hour
+var CLK = [520, 150];
+shot(17, still(320, 393, 1), function (u, d, t) { return paper() + floorLine(640) + sufferer(300, 640, 1.25, t, { pain: 1 }) + tag("تجربة", 520, 120, at(u, .1, .3), 20, INK); });
+shot([17, 1], still(320, 393, 1), function (u, d, t) { return paper() + floorLine(640) + sufferer(300, 640, 1.25, t, { ice: 1, pain: 1 - at(u, .4, 1) * .3 }) + tag("تجربة", 520, 120, 1, 20, INK); });
+shot([17, 4], still(320, 393, 1), function (u, d, t) { var k = at(u, 0, d + .6); return paper() + floorLine(640) + sufferer(300, 640, 1.25, t, { ice: 1, relief: k, pain: 1 - k }) + iconBox(CLK[0], CLK[1], 140, clock(0, 0, 50, 30 * k), at(u, 0, .3)) + meter(560, 300, 160, 1 - .6 * k) + G("", numBox("30", 520, 260, 1, 22), at(u, d - .6, .3)); });
+// 18 · gently, no pressing, wrapped in a towel, 15–20 minutes at most
+function towelBox(k) { return iconBox(160, 280, 220, pack(0, 0, 1.05, 0) + T("بهدوء", 0, 98, 18, OLIVE, 800), k); }
+function pressBox(t, k) { var push = 6 * Math.sin(t * 5); return iconBox(480, 280, 220, '<path d="M-90 40 C-40 22 40 22 90 40 L90 70 L-90 70 Z" fill="' + SKIN + '" stroke="' + INK + '" stroke-width="2"/>' + pack(0, -8 + push * .3, .55, 90) + G("translate(0 " + f(push) + ")", PERSON.hand([0, -96], Math.PI / 2, "flat", 1, 1.5, PERSON.colors)) + T("ضغط", 0, 98, 18, ORANGE, 800), k); }
+shot(18, still(320, 393, 1), function (u, d, t) { return paper() + towelBox(at(u, 0, .3)) + check(250, 170, .8, at(u, .5, .5), OLIVE); });
+shot([18, 1], still(320, 393, 1), function (u, d, t) { return paper() + towelBox(1) + check(250, 170, .8, 1, OLIVE) + pressBox(t, at(u, 0, .3)) + cross(560, 170, .8, at(u, .5, .5)); });
+shot([18, 2], still(320, 393, 1), function (u, d, t) { return paper() + towelBox(1) + check(250, 170, .8, 1, OLIVE) + pressBox(t, 1) + cross(560, 170, .8, 1) + label(150, 300, 120, 470, "فوطة", BLUE, at(u, .1, .5), 18); });
+shot([18, 3], still(320, 393, 1), function (u, d, t) { var k = at(u, 0, d + 1); return paper() + clock(320, 400, 150, 20 * k) + bigNum("15–20", "دقيقة بالكتير", 320, 660, at(u, .2, .4), ORANGE, 52); });
+// 19 · the earlier you catch the attack, the better the ice and the painkiller work — the pain curve over time
+function curve(k, early) { var d = "M60 640", y; for (var x = 60; x <= 60 + 520 * k; x += 10) { var q = (x - 60) / 520; y = early && q > .25 ? 640 - 300 * (1 / (1 + Math.exp(-(.25 - .45) * 14))) * Math.max(.25, 1 - (q - .25) * 1.6) : 640 - 300 / (1 + Math.exp(-(q - .45) * 14)); d += " L" + x + " " + f(y); } return d; }
+function axes() { return '<path d="M60 260 V640 H600" fill="none" stroke="' + INK + '" stroke-width="2.4"/>' + T("الوجع", 70, 240, 16, INK, 800, "end") + T("الوقت", 590, 676, 16, INK, 800); }
+shot(19, still(320, 450, 1), function (u, d, t) { return paper() + axes() + draw(curve(1, false), at(u, .1, 1.6), ORANGE, 5); });
+shot([19, 1], still(320, 450, 1), function (u, d, t) { return paper() + axes() + G("", draw(curve(1, false), 1, ORANGE, 5), .35) + draw(curve(1, true), at(u, .5, 1.4), BLUE, 5) + chip("بدري", 190, 470, OLIVE, at(u, .1, .3)) + '<path d="M190 490 V600" stroke="' + OLIVE + '" stroke-width="2" stroke-dasharray="6 6"/>'; });
+shot([19, 2], still(320, 450, 1), function (u, d, t) { return paper() + axes() + G("", draw(curve(1, false), 1, ORANGE, 5), .35) + draw(curve(1, true), 1, BLUE, 5) + chip("بدري", 190, 470, OLIVE, 1) + pack(420, 190, .7, -10) + pill(520, 200, 1.1) + check(330, 150, .8, at(u, .3, .5), OLIVE); });
+// 20 · many think a migraine is just a bad headache. No.
+shot(20, still(320, 393, 1), function (u, d, t) { return paper() + floorLine(640) + sufferer(320, 640, 1.25, t, { pain: .6 }) + tag("مجرد صداع جامد", 320, 150, at(u, .2, .3), 26, INK) + cross(320, 150, 1.2, at(u, 1.6, .5)); });
+// 21 · a disease of the nerves; it can start a whole day before the pain: yawning, a craving for sweets — a timeline
+function timeline(k) { return '<path d="M40 560 H600" stroke="' + INK + '" stroke-width="3"/>' + [120, 520].map(function (x, i) { return '<path d="M' + x + ' 548 V572" stroke="' + INK + '" stroke-width="3"/>' + T(i ? "النوبة" : "قبلها بيوم", x, 610, 20, i ? ORANGE : INK, 800); }).join("") + G("", '<path d="M120 560 H520" stroke="' + ORANGE + '" stroke-width="6" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + f(1 - k) + '"/>', 1); }
+function face(x, y, sz, fc, k) { return iconBox(x, y, sz, '<clipPath id="fc' + (++CLIPN) + '"><rect x="' + f(-sz / 2 + 3) + '" y="' + f(-sz / 2 + 3) + '" width="' + f(sz - 6) + '" height="' + f(sz - 6) + '"/></clipPath><g clip-path="url(#fc' + CLIPN + ')">' + PERSON.head([0, sz * .1], sz / 80, 2 * Math.sin(window.__t * 1.1), { face: fc }, PERSON.colors) + '</g>', k); }
+shot(21, still(320, 393, 1), function (u, d, t) { return paper() + head(t, { cut: 1, eye: "closed", nerve: 1, br: [1, 1, 1], sig: 1 }) + chip("مرض في الأعصاب", 470, 110, OLIVE, at(u, .3, .3)); });
+shot([21, 1], still(320, 393, 1), function (u, d, t) { return paper() + timeline(at(u, .2, d + 1)); });
+shot([21, 3], still(320, 393, 1), function (u, d, t) { var y = Math.sin(t * 1.5) > 0; return paper() + timeline(1) + face(150, 360, 180, { mouth: y ? "yawn" : "neutral", eyes: y ? 0 : .7 }, at(u, 0, .3)) + T("تتاوب", 150, 480, 20, INK, 800) + star(520, 470, 22 + 6 * pulse(t), ORANGE, 1); });
+shot([21, 4], still(320, 393, 1), function (u, d, t) { return paper() + timeline(1) + face(150, 360, 180, { mouth: "neutral", eyes: .7 }, 1) + T("تتاوب", 150, 480, 20, INK, 800) + iconBox(400, 330, 180, chocolate(0, 0, 1.05) + T("للحلو", 0, 78, 18, INK, 800), at(u, 0, .3)) + star(520, 470, 22 + 6 * pulse(t), ORANGE, 1); });
+// 22 · the worst headache of your life, suddenly: not a migraine — go to the ER now
+shot(22, still(320, 450, 1), function (u, d, t) { var k = at(u, .4, .5); return paper() + axes() + draw("M60 630 L300 630 L" + f(300 + 10 * k) + " " + f(630 - 360 * k) + " L600 " + f(630 - 360 * k), at(u, .1, 1.2), RED, 6) + G("", T("فجأة", 360, 220, 30, RED, 800), at(u, 1, .3)); });
+shot([22, 3], still(320, 393, 1), function (u, d, t) { var b = Math.sin(t * 6) > 0; return paper() + iconBox(320, 360, 280, '<rect x="-90" y="-70" width="180" height="140" rx="10" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2.4"/><path d="M-22 -50 H22 V-14 H58 V30 H22 V66 H-22 V30 H-58 V-14 H-22 Z" fill="' + (b ? RED : "#d9776a") + '" stroke="' + INK + '" stroke-width="2"/>', at(u, 0, .3)) + T("مش صداع نصفي", 320, 600, 28, INK, 800); });
+shot([22, 4], still(320, 393, 1), function (u, d, t) { var b = Math.sin(t * 6) > 0; return paper() + iconBox(320, 360, 280, '<rect x="-90" y="-70" width="180" height="140" rx="10" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2.4"/><path d="M-22 -50 H22 V-14 H58 V30 H22 V66 H-22 V30 H-58 V-14 H-22 Z" fill="' + (b ? RED : "#d9776a") + '" stroke="' + INK + '" stroke-width="2"/>', 1) + tag("الطوارئ فورًا", 320, 600, at(u, .1, .3), 30, RED); });
+// 23 · bottom line: the nerve flares (1), the vessels widen (2), the ice on the neck calms them (3)
+shot(23, still(HC[0], HC[1], HC[2]), function (u, d, t) { return paper() + head(t, { cut: 1, men: 1, ves: 1, nerve: 1, br: [1, 1, 1], sig: 1 }) + callout("1", 292, 286, at(u, .2, .3), 18); });
+shot([23, 2], still(HC[0], HC[1], HC[2]), function (u, d, t) { return paper() + head(t, { cut: 1, men: 1, ves: 1, wide: 1, inflame: .6, nerve: 1, br: [1, 1, 1], sig: 1 }) + callout("1", 292, 286, 1, 18) + callout("2", 404, 130, at(u, .1, .3), 18); });
+shot([23, 3], still(HC[0], HC[1], HC[2]), function (u, d, t) { return paper() + head(t, { cut: 1, men: 1, ves: 1, wide: 1 - at(u, .6, 1.2), nerve: 1, br: [1, 1, 1], sig: 1, slow: at(u, .6, 1.2), car: 1, pack: at(u, 0, .5), cold: at(u, .3, 1.2) }) + callout("1", 292, 286, 1, 18) + callout("2", 404, 130, 1, 18) + callout("3", 400, 620, at(u, .2, .3), 18); });
+// 24 · the oddest: the chocolate you blame is probably innocent; the attack had started and made you want it
+shot(24, still(320, 393, 1), function (u, d, t) { return paper() + chocolate(320, 330, 2.2 + .02 * life(t)); });
+shot([24, 2], still(320, 393, 1), function (u, d, t) { return paper() + chocolate(180, 300, 1.3) + arrow(300, 300, 420, 300, ORANGE, 5, at(u, 0, .5)) + T("النوبة", 500, 312, 30, ORANGE, 800); });
+shot([24, 3], still(320, 393, 1), function (u, d, t) { return paper() + chocolate(180, 300, 1.3) + arrow(300, 300, 420, 300, ORANGE, 5, 1) + T("النوبة", 500, 312, 30, ORANGE, 800) + cross(360, 300, 1, at(u, 0, .5)) + tag("بريئة", 180, 440, at(u, .4, .3), 26, OLIVE); });
+shot([24, 4], still(320, 393, 1), function (u, d, t) { return paper() + T("النوبة", 500, 312, 30, ORANGE, 800) + chocolate(180, 300, 1.3) + arrow(420, 350, 300, 350, OLIVE, 5, at(u, .3, .6)) + tag("بريئة", 180, 440, 1, 26, OLIVE) + G("", T("بدأت الأول", 500, 352, 20, INK, 800), at(u, 0, .3)); });
+
+// ── bumper and summary art ──
+window.SCENE = window.SCENE || {};
+SCENE.intro = function () { return ""; };
+SCENE.bumper = function (u, t) { return G("translate(22 22) scale(.3)", P(HEADPATH, SKIN, 6)) + G("translate(22 22) scale(.3)", '<circle cx="226" cy="196" r="' + f(30 + 26 * pulse(t)) + '" fill="' + ORANGE + '" opacity=".35"/>' + star(226, 196, 34, ORANGE, 1) + pack(318, 612, 1, -8)); };
+SCENE.outro = function (svg, u, t) {
+  return '<g transform="translate(120 -12) scale(.36)">' + head(t, { cut: 1, men: 1, ves: 1, nerve: 1, br: [1, 1, 1], car: 1, pack: 1, cold: 1 }) + '</g>' +
+    callout("1", 225, 100, ease(u / .3)) + callout("2", 270, 45, ease(u / .3 - .5)) + callout("3", 245, 200, ease(u / .3 - 1)) + callout("4", 270, 250, ease(u / .3 - 1.5));
+};

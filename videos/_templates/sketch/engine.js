@@ -67,7 +67,7 @@
   window.renderAt = function (t) {
     var tSum = st(SUM), tCta = st(CTA);
     // intro card
-    var iOp = t < introEnd ? 1 : 1 - clamp((t - introEnd) / XF);   // linear: an eased fade parks at both ends
+    var iOp = D.introLines === 0 ? 0 : t < introEnd ? 1 : 1 - clamp((t - introEnd) / XF);   // linear: an eased fade parks at both ends; introLines 0 = the episode opens on the bumper (its hook is a separate clip, e.g. the 3D hook in videos/migraine)
     show(intro, iOp);
     if (iOp > 0) { chrome($("introChrome"), ease(t / 0.5)); $("introArt").style.transform = "none"; var li = renderHook(t); if (S.intro) $("introArt").innerHTML = S.intro($("introArt"), t, li) || $("introArt").innerHTML; }
     // bumper
