@@ -3,7 +3,7 @@ name: animation
 description: |
   Make an «إيه الحكاية؟» explainer video in the "animation" (cartoon-panel) style, end to end: script, voice
   settings, reference research, 25–29 animated shots, sound effects, 1080×1920 60fps render, QA, full-bleed reel cover and
-  TikTok/Facebook/YouTube Shorts titles. This is the default for every new video (built like the Suez Canal tunnel video). Use when the user says "بطريقة الانيميشن", "بالانيميشن", "الأسلوب الكارتون",
+  TikTok/Facebook/YouTube Shorts/Snapchat titles. This is the default for every new video (built like the Suez Canal tunnel video). Use when the user says "بطريقة الانيميشن", "بالانيميشن", "الأسلوب الكارتون",
   "animation style", or asks for a new «إيه الحكاية؟» video without naming another style.
 ---
 
@@ -233,4 +233,4 @@ code. Keep mix.wav and the mp4 in the scratchpad, not in the repo.
 - **Titles** (run them through the `humanizer` skill too, each in its own code block): TikTok gets 3 hook titles to choose
   from, plus a short description with hashtags (#إيه_الحكاية first). Facebook gets one title, plus a longer description
   with 3–4 emoji bullet points of what the video covers and the closing question. YouTube Shorts gets one title ending in
-  #shorts and a two-line description.
+  #shorts and a two-line description. **Snapchat Spotlight** (the «إيه الحكاية؟» Snapchat page `eh.elhekaya`, aimed at a Gulf audience): one short hook title (under about 80 characters, Egyptian Arabic that a Gulf viewer reads easily; a Gulf word like «شي» or «وش» is fine), then 3–5 hashtags: `#إيه_الحكاية` first, the topic, and Gulf tags only where they fit (`#السعودية`, `#الامارات`, `#الكويت`, `#هل_تعلم`).

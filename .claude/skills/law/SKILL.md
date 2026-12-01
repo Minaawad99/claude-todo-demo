@@ -7,7 +7,7 @@ description: >
   and the script shape «لو… يبقى عندك…» → «بس المشكلة إن…» → «عشان كده…» → «وده اسمه…» → «والغريب إن…» → «ومبروك عليك،
   عملت … بنفسك» in casual Cairo Egyptian Arabic. Covers topic choice, script, Gemini voice, alignment, the scene on the
   shared kit, joint-correct acting, checks, sound effects (no music), 1080×1920 render, qa.py, the reel cover and the
-  TikTok / Instagram+Facebook / YouTube Shorts titles. Use when the user says "لو", "بأسلوب لو", "بطريقة لو",
+  TikTok / Instagram+Facebook / YouTube Shorts / Snapchat titles. Use when the user says "لو", "بأسلوب لو", "بطريقة لو",
   "اعملها بنفسك", "زي فيديو القبو", "زي فيديو الطاقة الشمسية", "build-along" or "law style".
 ---
 
@@ -221,7 +221,7 @@ restart). Send the mp4 with SendUserFile; keep mixes and mp4s in the scratchpad,
   `node videos/tools/cover.js $PWD/<html> $PWD/brand/eh-elhekaya/tiktok-cover-<slug>-1080x1920.png`, look, fix, send.
 - **Titles** in `videos/<slug>/titles.md` and in the reply, each in its own code block: TikTok 3 hook titles + a short
   description with hashtags (#إيه_الحكاية first); Instagram (shared to Facebook) one title + a longer description with 3–4
-  emoji bullets and the closing question; YouTube Shorts one title ending in #shorts + a two-line description.
+  emoji bullets and the closing question; YouTube Shorts one title ending in #shorts + a two-line description; **Snapchat Spotlight** (the «إيه الحكاية؟» Snapchat page `eh.elhekaya`, aimed at a Gulf audience): one short hook title (under about 80 characters, Egyptian Arabic that a Gulf viewer reads easily; a Gulf word like «شي» or «وش» is fine), then 3–5 hashtags: `#إيه_الحكاية` first, the topic, and Gulf tags only where they fit (`#السعودية`, `#الامارات`, `#الكويت`, `#هل_تعلم`).
 
 ## 11. Git
 

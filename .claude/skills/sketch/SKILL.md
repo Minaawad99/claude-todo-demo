@@ -3,7 +3,7 @@ name: sketch
 description: >
   Make an «إيه الحكاية؟» explainer video in the user's «اسكتش» style, end to end: script, voice, real-shape drawings, sound
   effects only (no background music unless the user asks for it for that video), 1080×1920 60 fps render that passes qa.py, then the reel cover and the TikTok / Instagram+Facebook /
-  YouTube Shorts titles, every time. Cream graph-paper card, close-up technical drawings (real
+  YouTube Shorts / Snapchat Spotlight titles, every time. Cream graph-paper card, close-up technical drawings (real
   coastline globes, side cuts, isometric machines) with leader-line labels, one short caption chunk at a time under a rule,
   no hard cuts, a word-by-word hook card, a stopwatch bumper, a summary card and ask box. The reference episode is
   «المد والجزر» (videos/tides). Built on videos/_templates/sketch. Use when the user says "اسكتش", "بأسلوب الاسكتش",
@@ -291,6 +291,7 @@ and check that the inset doesn't hide a face or a hand. Then commit and send it.
     user pastes it into the Facebook reel with Edit after it is published;
   - a short comment to pin.
 - **YouTube Shorts:** one title ending in `#shorts` and a two-line description.
+- **Snapchat Spotlight** (the «إيه الحكاية؟» Snapchat page `eh.elhekaya`, aimed at a Gulf audience): one short hook title (under about 80 characters, Egyptian Arabic that a Gulf viewer reads easily; a Gulf word like «شي» or «وش» is fine), then 3–5 hashtags: `#إيه_الحكاية` first, the topic, and Gulf tags only where they fit (`#السعودية`, `#الامارات`, `#الكويت`, `#هل_تعلم`).
 
 **Posting steps.** Remind the user briefly how to post:
 - **TikTok:** title, then description and hashtags in the caption; cover from the image; no ads disclosure; turn on the AI
@@ -298,5 +299,7 @@ and check that the inset doesn't hide a face or a hand. Then commit and send it.
 - **Instagram:** Reel; cover from the camera roll (the 3:4 crop is safe); Share to Facebook, choosing the channel's page;
   AI label; highest quality.
 - **Facebook:** don't upload it to the page again.
+- **Snapchat:** the original file without the TikTok watermark, to Spotlight and My Story · public; title and hashtags in
+  the Spotlight description; post in the Gulf evening (about 9 pm–1 am Saudi time).
 
 The older «الرسم الهندسي» build (`videos/_templates/diagram-v1/`, `videos/xray-diagram/`) stays only for the X-ray video.

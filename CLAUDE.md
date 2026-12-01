@@ -14,8 +14,8 @@
 - **New videos are made in the «اسكتش» style unless the user names another:** `.claude/skills/sketch/SKILL.md`.
   **Locked for every sketch episode:** the drawing style of «لو حد شرق قدامك» (`videos/choking/`) with people from the
   shared person kit; **no background music** (narrator plus sound effects only, unless the user asks for music in that video); Claude makes the effects and asks the user
-  for any real recording it needs; and every video ends with the reel cover and the TikTok, Instagram (shared to Facebook)
-  and YouTube Shorts titles, without being asked.
+  for any real recording it needs; and every video ends with the reel cover and the TikTok, Instagram (shared to Facebook),
+  YouTube Shorts and Snapchat Spotlight titles, without being asked.
   The reference episode is «المد والجزر» (`videos/tides/`), the shared template `videos/_templates/sketch/`
   (its README lists the drawing helpers), the sound kit `videos/_templates/sketch/sfx/`.
 - **Sound without asking: sound effects only, in every video and every skill.** No background music of any kind
@@ -41,3 +41,8 @@
   Claude account that opens this repo gets them. When the user types `/graphify`, use `.claude/skills/graphify/SKILL.md`
   before doing anything else. The LinkedIn skills were taken out of the repo on purpose (they cost tokens in every
   video session); they stay on the account itself (`anthropic-skills:linkedin-*`).
+- **Every video in every skill ends with a Snapchat Spotlight title too**, next to the TikTok, Instagram+Facebook and
+  YouTube Shorts ones, without being asked. **Snapchat Spotlight** (the «إيه الحكاية؟» Snapchat page `eh.elhekaya`, aimed at a Gulf audience): one short hook title (under about 80 characters, Egyptian Arabic that a Gulf viewer reads easily; a Gulf word like «شي» or «وش» is fine), then 3–5 hashtags: `#إيه_الحكاية` first, the topic, and Gulf tags only where they fit (`#السعودية`, `#الامارات`, `#الكويت`, `#هل_تعلم`).
+  The Snapchat page is set up (name «إيه الحكاية؟», profile picture `brand/eh-elhekaya/snap-profile-1080.png`, a saved
+  story «اعمل زيها» with the Gumroad bundle link); remind the user to post the original file without the TikTok watermark,
+  to Spotlight and My Story · public, in the Gulf evening (about 9 pm–1 am Saudi time).
