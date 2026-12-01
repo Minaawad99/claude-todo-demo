@@ -92,7 +92,7 @@ function bedroom(o) {
 }
 function window_(x, y, w, h, t) {
   var g = rect(x - 10, y - 10, w + 20, h + 20, CREAM, 2.4, 4) + rect(x, y, w, h, NIGHT, 2);
-  for (var i = 0; i < 9; i++) { var sx = x + 14 + ((i * 53) % (w - 28)), sy = y + 16 + ((i * 37) % (h - 40)), tw = .55 + .45 * Math.sin(t * 1.3 + i * 1.7); g += '<circle cx="' + f(sx) + '" cy="' + f(sy) + '" r="' + f(1.4 + (i % 3) * .6) + '" fill="#f5efd8" opacity="' + f(tw) + '"/>'; }
+  for (var i = 0; i < 9; i++) { var sx = x + 14 + ((i * 53) % (w - 28)), sy = y + 16 + ((i * 37) % (h - 40)), tw = .35 + .65 * Math.abs(Math.sin(t * 2.2 + i * 1.7)); g += '<circle cx="' + f(sx) + '" cy="' + f(sy) + '" r="' + f(1.4 + (i % 3) * .6) + '" fill="#f5efd8" opacity="' + f(tw) + '"/>'; }
   g += '<circle cx="' + (x + w - 52) + '" cy="' + (y + 54) + '" r="24" fill="' + MOON + '"/><circle cx="' + (x + w - 42) + '" cy="' + (y + 46) + '" r="22" fill="' + NIGHT + '"/>';
   g += '<path d="M' + (x + w / 2) + ' ' + y + ' V' + (y + h) + ' M' + x + ' ' + (y + h / 2) + ' H' + (x + w) + '" stroke="' + CREAM + '" stroke-width="6"/>';
   g += shape([[x - 24, y - 20], [x + 26, y - 20], [x + 14, y + 90], [x + 30, y + h + 30], [x - 24, y + h + 30]], "#c98f6f", 2) + line([[x - 4, y - 10], [x + 4, y + h + 20]], "#a8735a", 1.4) +
@@ -103,7 +103,7 @@ function window_(x, y, w, h, t) {
 function clock(cx, cy, label, glow) {
   var g = rect(cx - 74, cy + 34, 148, 10, WOOD, 2, 3);
   g += rect(cx - 60, cy - 34, 120, 68, "#2b2f36", 2.4, 12) + rect(cx - 50, cy - 24, 100, 46, "#15181d", 1.4, 6);
-  g += '<text x="' + cx + '" y="' + (cy + 14) + '" text-anchor="middle" style="font:700 36px \'Courier New\',monospace;fill:#ff5a4a;letter-spacing:1px" opacity="' + f(.85 + .15 * (glow || 0)) + '">' + label + '</text>';
+  g += '<text x="' + cx + '" y="' + (cy + 14) + '" text-anchor="middle" direction="ltr" unicode-bidi="bidi-override" style="direction:ltr;unicode-bidi:bidi-override;font:700 36px \'Courier New\',monospace;fill:#ff5a4a;letter-spacing:1px" opacity="' + f(.85 + .15 * (glow || 0)) + '">' + (Math.floor(now() * 2) % 2 ? label : label.replace(':', ' ')) + '</text>';
   return g;
 }
 
@@ -123,7 +123,7 @@ function stopwatch(cx, cy, r, sec, opt) {
 
 // ── a thought bubble with a number (her silent count) ──
 function thought(x, y, r, inner, k, toX, toY) {
-  if (k <= 0) return ""; var s = ease(k) * (k < .25 ? 1.08 : 1), g = '';
+  if (k <= 0) return ""; var s = ease(k) * (k < .25 ? 1.08 : 1) * (1 + .035 * Math.sin(now() * 3.2)), g = '';
   var cl = [[0, -1], [.7, -.75], [1, 0], [.72, .72], [0, 1], [-.72, .72], [-1, 0], [-.7, -.75]], d = '';
   cl.forEach(function (p, i) { var q = cl[(i + 1) % cl.length]; if (!i) d += 'M' + f(p[0] * r) + ' ' + f(p[1] * r); d += ' Q' + f((p[0] + q[0]) * r * .75) + ' ' + f((p[1] + q[1]) * r * .75) + ' ' + f(q[0] * r) + ' ' + f(q[1] * r); });
   g += '<path d="' + d + ' Z" fill="' + CREAM + '" stroke="' + INK + '" stroke-width="2.4"/>' + inner;
@@ -147,6 +147,7 @@ function hypnogram(x, y, w, h, k, o) {
     g += '<path d="M' + f(s[0]) + ' ' + f(s[1]) + ' H' + f(x2) + '" stroke="' + col + '" stroke-width="7" stroke-linecap="round"/>';
     if (i + 1 < segs.length && sgk >= 1) g += '<path d="M' + f(s[2]) + ' ' + f(s[3]) + ' V' + f(segs[i + 1][1]) + '" stroke="' + INK + '" stroke-width="2"/>';
   }
+  if (k > 0 && k < 1) { var si = Math.min(segs.length - 1, Math.floor(shown)), sk = shown - si, sg = segs[si], ph2 = (now() * 1.5) % 1; g += '<circle cx="' + f(sg[0] + (sg[2] - sg[0]) * sk) + '" cy="' + f(sg[1]) + '" r="' + f(10 + 46 * ph2) + '" fill="none" stroke="' + ORANGE + '" stroke-width="3" opacity="' + f(1 - ph2) + '"/>'; }
   for (var m = 0; m <= 3; m++) g += line([[x + m * cw, y + h + 14], [x + m * cw, y + h + 26]], INK, 2) + txt(m * 50 + "", x + m * cw, y + h + 54, 18, INK, 800);
   g += txt("دقيقة", x + w, y + h + 82, 16, GREY, 800, "end");
   if (o.stir) for (var c2 = 0; c2 < 2; c2++) { var sx = x + (c2 + 1) * cw - 4, sk = clamp(o.stir * 2 - c2); if (sk > 0) g += G('translate(' + f(sx) + ' ' + f(lv.wake - 6) + ') scale(' + f(ease(sk)) + ')', '<path d="M-36 -40 H36 Q44 -40 44 -32 V-8 Q44 0 36 0 H8 L0 10 L-8 0 H-36 Q-44 0 -44 -8 V-32 Q-44 -40 -36 -40 Z" fill="' + CREAM + '" stroke="' + INK + '" stroke-width="2"/>' + txt("واا", 0, -12, 18, ORANGE, 800)); }
@@ -207,6 +208,7 @@ function trace(x, y, w, ts, as, p, col, o) {
     for (var j = 0; j < n; j++) { var hh = a * 46 * (0.35 + 0.65 * Math.abs(Math.sin(j * 1.9 + i))) * (1 - Math.abs(j - n / 2) / (n * .75)); g += '<path d="M' + f(bx + j * 3.4) + ' ' + f(y - hh) + ' V' + f(y + hh) + '" stroke="' + col + '" stroke-width="2.2" stroke-linecap="round"/>'; }
   });
   g += '<path d="M' + f(px) + ' ' + (y - 58) + ' V' + (y + 58) + '" stroke="' + INK + '" stroke-width="1.4" stroke-dasharray="4 4"/><circle cx="' + f(px) + '" cy="' + y + '" r="5" fill="' + CREAM + '" stroke="' + INK + '" stroke-width="2"/>';
+  var ph = (t * 1.3) % 1; if (p > 0 && p < 1) g += '<circle cx="' + f(px) + '" cy="' + y + '" r="' + f(10 + 50 * ph) + '" fill="none" stroke="' + col + '" stroke-width="3" opacity="' + f(1 - ph) + '"/>';
   return g;
 }
 var ASLEEP = { ts: [.5, 3.5, 9.5, 20.5], as: [1, .7, .45, .22] }, AWAKE = { ts: [.5, 6, 10.5, 14, 17, 19.5, 21.8, 23.8, 25.6, 27.2, 28.6], as: [.35, .38, .45, .5, .58, .64, .72, .8, .88, .95, 1] };
@@ -259,7 +261,7 @@ function pie(cx, cy, r, frac, k, col) {
 function ear(cx, cy, s, k) {
   var g = shape([[cx + 10 * s, cy - 60 * s], [cx + 40 * s, cy - 48 * s], [cx + 46 * s, cy - 10 * s], [cx + 30 * s, cy + 24 * s], [cx + 22 * s, cy + 52 * s], [cx, cy + 64 * s], [cx - 18 * s, cy + 50 * s], [cx - 10 * s, cy + 30 * s], [cx - 22 * s, cy + 6 * s], [cx - 26 * s, cy - 30 * s], [cx - 12 * s, cy - 56 * s]], "#e0a98a", 2.4);
   g += line([[cx - 8 * s, cy - 34 * s], [cx + 16 * s, cy - 40 * s], [cx + 26 * s, cy - 14 * s], [cx + 10 * s, cy + 6 * s], [cx + 2 * s, cy + 22 * s]], "#c07f62", 3 * s);
-  for (var i = 0; i < 3; i++) { var kk = clamp(k * 3 - i); if (kk > 0) g += G('', '<path d="M' + f(cx - 50 * s - i * 22 * s) + ' ' + f(cy - 30 * s - i * 12 * s) + ' Q' + f(cx - 70 * s - i * 26 * s) + ' ' + f(cy) + ' ' + f(cx - 50 * s - i * 22 * s) + ' ' + f(cy + 30 * s + i * 12 * s) + '" stroke="' + BLUE + '" stroke-width="' + f(4 * s) + '" fill="none" stroke-linecap="round"/>', kk); }
+  for (var i = 0; i < 3; i++) { var kk = clamp(k * 3 - i) * (.55 + .45 * Math.sin(now() * 4 - i * 1.3)); if (kk > 0) g += G('', '<path d="M' + f(cx - 50 * s - i * 22 * s) + ' ' + f(cy - 30 * s - i * 12 * s) + ' Q' + f(cx - 70 * s - i * 26 * s) + ' ' + f(cy) + ' ' + f(cx - 50 * s - i * 22 * s) + ' ' + f(cy + 30 * s + i * 12 * s) + '" stroke="' + BLUE + '" stroke-width="' + f(4 * s) + '" fill="none" stroke-linecap="round"/>', kk); }
   return g;
 }
 // ── a sleeping grown-up's head on a pillow, talking in his sleep (the analogy) ──
@@ -269,7 +271,7 @@ function sleepTalker(cx, cy, s) {
   var bx = cx + 10 * s, by = cy - 96 * s, bw = 104 * s, bh = 46 * s;
   g += '<path d="M' + f(bx) + ' ' + f(by) + ' h' + f(bw) + ' q' + f(10 * s) + ' 0 ' + f(10 * s) + ' ' + f(10 * s) + ' v' + f(bh - 20 * s) + ' q0 ' + f(10 * s) + ' ' + f(-10 * s) + ' ' + f(10 * s) + ' h' + f(-bw + 40 * s) + ' l' + f(-24 * s) + ' ' + f(22 * s) + ' l' + f(4 * s) + ' ' + f(-22 * s) + ' h' + f(-20 * s) + ' q' + f(-10 * s) + ' 0 ' + f(-10 * s) + ' ' + f(-10 * s) + ' v' + f(-bh + 20 * s) + ' q0 ' + f(-10 * s) + ' ' + f(10 * s) + ' ' + f(-10 * s) + ' z" fill="' + CREAM + '" stroke="' + INK + '" stroke-width="2.2"/>';
   g += txt(Math.sin(t * 3) > 0 ? "بلا بلا…" : "مممم…", bx + bw / 2, by + bh * .66, 15 * s, INK, 800);
-  g += txt("z", cx - 70 * s, cy - 50 * s, 18 * s, BLUE, 800) + txt("z", cx - 84 * s, cy - 70 * s, 13 * s, BLUE, 800);
+  for (var zi = 0; zi < 3; zi++) { var zp = (t * .5 + zi / 3) % 1; g += G('', txt("z", cx - 64 * s - zp * 30 * s, cy - 40 * s - zp * 60 * s, (12 + zp * 10) * s, BLUE, 800), 1 - zp); }
   return g;
 }
 return { bedroom: bedroom, momInBed: momInBed, bassinet: bassinet, window_: window_, clock: clock, stopwatch: stopwatch, thought: thought, hypnogram: hypnogram,
