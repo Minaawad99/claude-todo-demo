@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>إيه الحكاية؟ — Snapchat link story</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@600;800&display=block">
+<link rel="stylesheet" href="../../design-system/tokens.css">
+<style>
+  /* 540×960 rendered at 2x = 1080×1920. Snapchat puts its link card in the lower third: keep that area clear. */
+  body { margin: 0; font-family: var(--font-sans); }
+  #s { position: relative; width: 540px; height: 960px; overflow: hidden; background-color: var(--paper);
+    background-image: linear-gradient(to right, var(--paper-grid) 1px, transparent 1px), linear-gradient(to bottom, var(--paper-grid) 1px, transparent 1px);
+    background-size: 36px 36px; background-position: 18px 18px; }
+  .bubble { fill: var(--paper-raised); stroke: var(--ink); stroke-linejoin: round; }
+  .shadow, .crown { fill: var(--ink); }
+  .q { font-family: var(--font-sans); font-weight: 800; fill: var(--heat); }
+  p { position: absolute; left: 0; right: 0; margin: 0; text-align: center; color: var(--ink); }
+  .h { font: 800 48px/1.3 var(--font-sans); }
+  .h b { color: var(--heat); }
+  .s { font: 600 25px/1.6 var(--font-sans); color: var(--ink-muted); }
+  .tag { display: inline-block; font: 800 24px/1 var(--font-sans); background: var(--heat); color: #fff; padding: 12px 20px; border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+  .arrow { font: 800 70px/1 var(--font-sans); color: var(--heat); }
+</style>
+</head>
+<body>
+<div id="s">
+  <svg viewBox="0 0 540 960" width="540" height="960" style="position:absolute;inset:0">
+    <defs><g id="mark">
+      <rect class="crown" x="84" y="4" width="32" height="10"/><rect class="crown" x="94" y="14" width="12" height="14"/>
+      <path class="shadow" d="M30 40 H182 V150 H96 L60 186 V150 H30 Z" transform="translate(8 8)"/>
+      <path class="bubble" style="stroke-width:7" d="M30 40 H182 V150 H96 L60 186 V150 H30 Z"/>
+      <text class="q" x="106" y="140" text-anchor="middle" style="font-size:120px">؟</text>
+    </g></defs>
+    <g transform="translate(190 80) scale(0.82)"><use href="#mark"/></g>
+  </svg>
+  <p style="top:268px"><span class="tag">🎬 حزمة فيديوهات الأنيميشن</span></p>
+  <p class="h" style="top:350px">تبي تسوي فيديوهات<br>زي <b>«إيه الحكاية؟»</b></p>
+  <p class="h" style="top:494px;font-size:44px">بالذكاء الاصطناعي؟</p>
+  <p class="s" style="top:568px">كل اللي تحتاجه في حزمة وحدة</p>
+  <p class="arrow" style="top:640px">👇</p>
+  <p class="s" style="top:722px;font-weight:800;color:var(--ink)">دوس على اللينك</p>
+</div>
+</body>
+</html>
