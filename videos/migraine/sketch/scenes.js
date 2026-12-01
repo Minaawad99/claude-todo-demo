@@ -172,12 +172,41 @@ var BONE = "#efe3c8", BRAIN = "#dca996", BRAIND = "#b97c68", NERVE = "#e6c766", 
     ICE = "#bcd8ea", ICED = "#7fa9c6", MEN = "#9aa86e";
 var HEADPATH = "M250 40 C380 30 482 92 490 200 C496 282 470 332 452 380 L452 800 L250 800 L250 560 C250 522 232 492 202 472 C172 456 142 452 122 442 C102 432 96 406 110 392 C100 382 96 366 106 356 C94 350 92 336 102 326 C96 312 92 302 86 292 C60 287 50 270 70 255 C86 222 110 182 116 150 C122 110 162 52 250 40 Z";
 var SKULL = "M124 236 C112 150 168 62 262 56 C372 50 470 112 474 214 C476 268 462 312 440 344";
-var BRAINP = "M150 238 C140 160 192 96 272 88 C364 82 444 134 448 214 C450 262 434 290 402 296 C360 300 330 290 300 290 C250 288 190 280 150 238 Z";
-var V1 = "M286 312 C246 300 196 262 160 232 C150 222 140 206 132 190", V2 = "M282 322 C240 322 190 306 118 292", V3 = "M290 326 C274 362 226 402 152 424",
-    VMEN = "M298 306 C304 276 300 252 292 232", TRUNK = "M362 302 C340 306 320 310 300 314";
-var VES = ["M300 296 C296 250 282 200 252 150", "M290 246 C320 206 362 176 404 156", "M272 196 C252 176 222 166 190 170", "M262 166 C262 136 270 116 286 102"];
-var CAR = "M330 800 L324 562", CARI = "M324 562 C332 500 346 440 352 384 C354 344 344 314 332 298", CARE = "M324 562 C302 522 272 484 238 456 C216 436 208 404 206 372";
-var HC = [300, 410, 1], BR = [292, 200, 1.75], NV = [250, 300, 1.6], NK = [320, 600, 1.7];
+// The brain is traced from Gray's Anatomy plate 720 (median sagittal section, Wikimedia Commons, public domain): landmark
+// points in the plate's pixels (600×526, frontal pole at the left), mapped into the head with GM(): x' = 140 + 0.575·(x − 32),
+// y' = 76 + 0.575·(y − 55). Smooth closed/open curves through them (Catmull-Rom → cubic Béziers).
+function GM(p) { return [140 + .575 * (p[0] - 32), 76 + .575 * (p[1] - 55)]; }
+function smooth(pts, closed) {
+  var q = pts.map(GM), n = q.length, d = "M" + f(q[0][0]) + " " + f(q[0][1]);
+  for (var i = 0; i < (closed ? n : n - 1); i++) {
+    var p0 = q[(i - 1 + n) % n], p1 = q[i], p2 = q[(i + 1) % n], p3 = q[(i + 2) % n];
+    if (!closed) { if (i === 0) p0 = p1; if (i + 2 >= n) p3 = p2; }
+    d += " C" + f(p1[0] + (p2[0] - p0[0]) / 6) + " " + f(p1[1] + (p2[1] - p0[1]) / 6) + " " + f(p2[0] - (p3[0] - p1[0]) / 6) + " " + f(p2[1] - (p3[1] - p1[1]) / 6) + " " + f(p2[0]) + " " + f(p2[1]);
+  }
+  return d + (closed ? " Z" : "");
+}
+var CEREBRUM = smooth([[34, 250], [42, 190], [70, 140], [120, 100], [190, 70], [260, 56], [330, 54], [400, 66], [460, 90], [515, 125], [555, 170], [582, 225], [592, 280], [585, 322], [555, 332], [500, 314], [440, 302], [380, 298], [335, 292], [300, 300], [268, 326], [248, 362], [226, 384], [195, 380], [160, 362], [120, 340], [78, 320], [48, 292]], true);
+var CALLOSUM = smooth([[150, 272], [140, 240], [162, 212], [212, 195], [282, 188], [352, 192], [410, 210], [442, 240], [432, 264], [410, 258], [388, 238], [340, 222], [280, 218], [216, 224], [182, 242], [174, 264], [186, 284], [166, 292]], true);
+var STEM = smooth([[292, 290], [336, 292], [352, 330], [350, 382], [340, 424], [334, 474], [332, 528], [288, 528], [284, 474], [268, 432], [248, 402], [242, 362], [254, 324]], true);
+var PONS = smooth([[256, 330], [300, 318], [344, 336], [342, 392], [300, 410], [252, 400], [244, 364]], true);
+var CEREB = smooth([[350, 318], [400, 306], [470, 304], [530, 318], [572, 346], [588, 392], [578, 440], [545, 478], [490, 500], [430, 500], [386, 482], [358, 450], [348, 410], [346, 360]], true);
+var ARBOR = [[[376, 420], [420, 380], [470, 360], [520, 350]], [[420, 380], [440, 330]], [[400, 405], [470, 410], [540, 405]], [[410, 430], [470, 455], [520, 470]], [[470, 360], [500, 330]], [[470, 410], [520, 430]]].map(function (q) { return smooth(q, false); });
+var SULCI = [[[96, 282], [104, 220], [150, 168], [235, 140], [330, 136], [400, 142], [440, 150], [462, 112]],      // cingulate
+  [[508, 104], [498, 170], [472, 248]], [[472, 248], [520, 266], [586, 292]],                                       // parieto-occipital, calcarine
+  [[70, 190], [100, 160], [96, 124]], [[150, 90], [176, 124], [160, 150]], [[216, 70], [232, 104], [214, 128]], [[300, 58], [296, 96], [312, 118]],
+  [[370, 64], [356, 100], [376, 124]], [[430, 84], [452, 116], [432, 140]], [[530, 150], [512, 186], [540, 214], [560, 240]], [[548, 290], [520, 280]],
+  [[60, 240], [90, 250]], [[200, 300], [230, 330]], [[120, 300], [150, 320]], [[510, 210], [480, 210]]].map(function (q) { return smooth(q, false); });
+var BRAINP = CEREBRUM;
+// nerve and arteries placed to the traced brain: the trigeminal leaves the side of the pons (its ganglion just in front),
+// V1 to the eye and forehead, V2 to the cheek, V3 to the jaw; the internal carotid climbs to the skull base beside the
+// pituitary, the external one goes to the face; the spinal cord carries on down the back of the neck.
+var GAN = GM([232, 352]);
+var V1 = "M" + f(GAN[0]) + " " + f(GAN[1]) + " C230 252 190 236 162 228 C148 222 138 206 132 190", V2 = "M" + f(GAN[0]) + " " + f(GAN[1] + 4) + " C222 266 172 276 118 288", V3 = "M" + f(GAN[0] + 4) + " " + f(GAN[1] + 6) + " C250 300 220 372 152 424",
+    VMEN = "M" + f(GAN[0] + 6) + " " + f(GAN[1] - 6) + " C266 236 270 214 274 196", TRUNK = "M" + f(GM([258, 350])[0]) + " " + f(GM([258, 350])[1]) + " L" + f(GAN[0]) + " " + f(GAN[1]);
+var VES = ["M272 242 C268 204 258 172 238 132", "M266 200 C300 172 348 152 404 142", "M252 164 C232 150 206 146 182 156", "M244 140 C246 118 258 104 276 96"];
+var CAR = "M300 800 L298 560", CARI = "M298 560 C304 500 304 440 296 390 C290 350 284 314 276 " + f(GM([240, 340])[1]), CARE = "M298 560 C280 522 256 488 234 458 C214 432 206 404 204 372";
+var CORD = "M" + f(GM([310, 528])[0]) + " " + f(GM([310, 528])[1]) + " C312 400 330 470 344 560 L352 800";
+var HC = [300, 410, 1], BR = [300, 200, 1.75], NV = [240, 262, 1.6], NK = [320, 600, 1.7];
 function pulse(t, rate) { return Math.max(0, 1 - ((t * (rate || 1.25)) % 1) * 3); }        // a heartbeat about every 0.8 s
 function life(t) { return Math.sin(t * 1.6); }
 function tube(d, w, col, extra) { return '<path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="' + f(w + 4) + '" stroke-linecap="round" stroke-linejoin="round"/><path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + f(w) + '" stroke-linecap="round" stroke-linejoin="round"' + (extra || "") + '/>'; }
@@ -192,7 +221,7 @@ function chip(txt, x, y, col, k) { k = pop(k); if (k <= 0) return ""; var w = tx
 function head(t, o) {
   o = o || {}; var s = P(HEADPATH, SKIN, 2.6) + '<path d="' + HEADPATH + '" fill="url(#hatch)" opacity=".16"/>';
   // ear, eye, brow, nostril, lips
-  s += P("M372 244 C392 236 410 252 408 278 C406 300 396 318 380 322 C370 312 378 300 372 288 C364 276 362 254 372 244 Z", SKIN2, 2) + '<path d="M380 256 C394 262 396 284 386 300" fill="none" stroke="' + INK + '" stroke-width="1.6"/>';
+  s += P("M352 238 C372 230 390 246 388 272 C386 294 376 312 360 316 C350 306 358 294 352 282 C344 270 342 248 352 238 Z", SKIN2, 2) + '<path d="M360 250 C374 256 376 278 366 294" fill="none" stroke="' + INK + '" stroke-width="1.6"/>';
   var eo = o.eye === "open";
   s += eo ? '<path d="M118 222 Q138 206 158 220 Q140 232 118 222 Z" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2"/><circle cx="132" cy="220" r="6" fill="#4a3426"/>' : '<path d="M118 222 Q138 232 158 220" fill="none" stroke="' + INK + '" stroke-width="2.4"/>';
   s += '<path d="M112 200 Q138 ' + (o.brow ? 186 : 192) + ' 166 200" fill="none" stroke="' + INK + '" stroke-width="3.4" stroke-linecap="round"/><path d="M84 286 Q96 292 104 284" fill="none" stroke="' + INK + '" stroke-width="1.8"/><path d="M104 340 Q120 344 134 338" fill="none" stroke="' + INK + '" stroke-width="2"/>';
@@ -201,13 +230,13 @@ function head(t, o) {
     s += '<path d="' + SKULL + '" fill="none" stroke="' + INK + '" stroke-width="26" stroke-linecap="round"/><path d="' + SKULL + '" fill="none" stroke="' + BONE + '" stroke-width="21" stroke-linecap="round"/>';
     s += P("M140 250 C126 160 180 76 266 72 C366 66 458 124 460 214 C462 262 450 300 430 330 L300 330 Z", "#c9b48f", 0);
     var mk = clamp(o.men || 0);
-    s += '<path d="' + BRAINP + '" fill="none" stroke="' + (mk > 0 ? OLIVE : "#a79c78") + '" stroke-width="' + f(8 + 6 * mk) + '"/>';
-    s += P(BRAINP, BRAIN, 2.2);
-    ["M180 220 C200 196 190 170 214 150", "M222 120 C236 146 260 140 262 168 C264 196 240 204 246 230", "M300 100 C292 130 318 148 300 176 C286 200 312 220 300 248", "M352 104 C340 136 370 150 360 182 C350 210 380 226 372 256",
-     "M408 140 C396 166 422 186 410 212 C402 232 420 250 416 270", "M196 260 C230 250 260 268 296 262", "M330 274 C350 262 380 270 400 262", "M168 182 C186 172 200 178 210 168", "M250 112 C266 120 280 112 290 120"].forEach(function (d) {
-      s += '<path d="' + d + '" fill="none" stroke="' + BRAIND + '" stroke-width="2.2" stroke-linecap="round"/>'; });
-    s += P("M352 284 C350 320 356 360 366 430 L398 430 C392 360 392 320 392 290 Z", BRAIN, 2) + '<ellipse cx="414" cy="306" rx="44" ry="27" fill="' + BRAIN + '" stroke="' + INK + '" stroke-width="2"/>';
-    for (var i = 0; i < 4; i++) s += '<path d="M' + (382 + i * 2) + ' ' + (292 + i * 9) + ' C404 ' + (288 + i * 10) + ' 430 ' + (290 + i * 10) + ' ' + (452 - i * 3) + ' ' + (300 + i * 7) + '" fill="none" stroke="' + BRAIND + '" stroke-width="1.6"/>';
+    s += '<path d="' + CEREBRUM + '" fill="none" stroke="' + (mk > 0 ? OLIVE : "#a79c78") + '" stroke-width="' + f(8 + 6 * mk) + '"/>';
+    s += tube(CORD, 14, BRAIN) + P(CEREB, "#c98f7e", 2) + ARBOR.map(function (d) { return '<path d="' + d + '" fill="none" stroke="#f6e7dc" stroke-width="3.2" stroke-linecap="round"/>'; }).join("");
+    for (var i = 0; i < 5; i++) s += '<path d="' + smooth([[362 + i * 4, 338 + i * 30], [440, 322 + i * 34], [520, 330 + i * 30], [570 - i * 6, 360 + i * 24]], false) + '" fill="none" stroke="' + BRAIND + '" stroke-width="1.3" opacity=".8"/>';
+    s += P(STEM, BRAIN, 2) + P(PONS, "#e4b8a6", 1.8) + '<path d="' + smooth([[262, 340], [300, 330], [336, 344]], false) + '" fill="none" stroke="' + BRAIND + '" stroke-width="1.2"/><path d="' + smooth([[258, 372], [300, 364], [340, 372]], false) + '" fill="none" stroke="' + BRAIND + '" stroke-width="1.2"/>';
+    s += P(CEREBRUM, BRAIN, 2.2);
+    SULCI.forEach(function (d) { s += '<path d="' + d + '" fill="none" stroke="' + BRAIND + '" stroke-width="2.2" stroke-linecap="round"/>'; });
+    s += P(CALLOSUM, "#f3e6d6", 2) + '<ellipse cx="' + f(GM([300, 262])[0]) + '" cy="' + f(GM([300, 262])[1]) + '" rx="' + f(48 * .575) + '" ry="' + f(24 * .575) + '" fill="#c98f7e" stroke="' + INK + '" stroke-width="1.6"/>';
     if (mk > 0) s += '<path d="' + BRAINP + '" fill="none" stroke="' + MEN + '" stroke-width="' + f(6 * mk) + '" opacity=".9"/>';
     // vessels on the meninges
     var vk = clamp(o.ves || 0), ww = 3 + 4 * clamp(o.wide || 0), pl = pulse(t);
@@ -219,7 +248,7 @@ function head(t, o) {
   if (nk > 0) {
     var br = o.br || [1, 1, 1];
     s += G("", tube(TRUNK, 7, NERVE) + tube(VMEN, 4, NERVE) + [V1, V2, V3].map(function (d, j) { return tube(d, 5, br[j] > 0 ? NERVE : "#d9cfae", ' pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + f(1 - clamp(nk * 1.3 - j * .1)) + '"'); }).join("") +
-      '<ellipse cx="292" cy="316" rx="17" ry="11" fill="' + NERVE + '" stroke="' + INK + '" stroke-width="2"/>', 1);
+      '<ellipse cx="' + f(GAN[0]) + '" cy="' + f(GAN[1]) + '" rx="15" ry="10" fill="' + NERVE + '" stroke="' + INK + '" stroke-width="2"/>', 1);
     [V1, V2, V3].forEach(function (d, j) { if ((o.br || [0, 0, 0])[j] > 0 && o.glow) s += G("", '<path d="' + d + '" fill="none" stroke="' + ORANGE + '" stroke-width="11" stroke-linecap="round" opacity=".35"/>', o.br[j]); });
     if (o.sig) { var sp = 70 - 52 * clamp(o.slow || 0), col = o.slow ? (o.slow > .5 ? BLUE : ORANGE) : ORANGE, w = 6 - 2.5 * clamp(o.slow || 0);
       [V1, V2, V3, VMEN].forEach(function (d) { s += G("", '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + f(w) + '" stroke-linecap="round" stroke-dasharray="2 22" stroke-dashoffset="' + f(t * sp) + '"/>', o.sig); }); }
@@ -232,10 +261,10 @@ function head(t, o) {
     s += flow(CAR + " " + CARI.replace("M324 562", "L324 562"), 4, "#f4d6cf", t, 46, ck * .9) + flow(CARE, 3, "#f4d6cf", t, 40, ck * .9);
   }
   // the ice pack on the side of the neck, over the artery, wrapped in a towel
-  if (o.pack) s += G("translate(0 " + f(40 * (1 - ease(o.pack))) + ")", pack(318, 612, 1, -8), clamp(o.pack * 2));
+  if (o.pack) s += G("translate(0 " + f(40 * (1 - ease(o.pack))) + ")", pack(296, 612, 1, -4), clamp(o.pack * 2));
   // pain at the temple
   if (o.pain) { var pp = pulse(t); s += G("", '<circle cx="226" cy="196" r="' + f(26 + 30 * pp) + '" fill="' + ORANGE + '" opacity="' + f(.18 + .25 * pp) + '"/>' + star(226, 196, 24 + 8 * pp, ORANGE, 1), o.pain); }
-  if (o.probe) { var py = lerp(-40, 118, ease(o.probe)); s += '<path d="M' + f(330 + (118 - py) * .2) + ' ' + f(py - 160) + ' L330 ' + f(py) + '" stroke="' + GREY + '" stroke-width="7" stroke-linecap="round"/><path d="M' + f(330 + (118 - py) * .2) + ' ' + f(py - 160) + ' L330 ' + f(py) + '" stroke="' + INK + '" stroke-width="1.4" fill="none"/>' + C(330, py, 4, INK, 0); }
+  if (o.probe) { var py = lerp(-40, 84, ease(o.probe)); s += '<path d="M' + f(330 + (84 - py) * .2) + ' ' + f(py - 160) + ' L330 ' + f(py) + '" stroke="' + GREY + '" stroke-width="7" stroke-linecap="round"/><path d="M' + f(330 + (84 - py) * .2) + ' ' + f(py - 160) + ' L330 ' + f(py) + '" stroke="' + INK + '" stroke-width="1.4" fill="none"/>' + C(330, py, 4, INK, 0); }
   return s;
 }
 // the ice pack: a bag of ice wrapped in a striped towel, ice cubes peeking out at the top
@@ -293,11 +322,13 @@ function sufferer(x, fl, s, t, o) {
   var base = { x: x, y: y, s: s, legs: "sit", slump: .5 - .4 * relief, outfit: "casual", breath: (Math.sin(t * 1.7) + 1) / 2, head: { tilt: (o.ice ? 8 : 12) * (1 - relief) + 2 * sw, turn: .25, nod: .05 },
     face: { eyes: (t * 1000) % 3700 < 130 ? .05 : (o.ice ? .55 + .45 * relief : .3), brows: relief > .5 ? "neutral" : "worried", mouth: relief > .6 ? "smile" : relief > .3 ? "neutral" : "frown", tired: relief < .5 } };
   var gh = PERSON.front(base).joints.head;
-  base.arms = [{ to: [x - 40 * s, y + 2 * s], hand: "relaxed", bend: 1, rot: 70 },
-    o.ice ? { to: [gh[0] + 30 * s, gh[1] + 66 * s], bend: 1, hand: "relaxed", front: true, rot: -100 } : { to: [gh[0] + 24 * s, gh[1] - 8 * s], bend: 1, hand: "flat", front: true, rot: -168, palm: true }];
-  var p = PERSON.front(base), hs = p.svg;
-  if (o.ice) { var q = p.joints.head; hs = hs.replace(/$/, "") + pack(q[0] + 17 * s, q[1] + 52 * s, .24 * s, 14); }
-  if (o.pain) { var pp = pulse(t), hp = p.joints.head; hs += star(hp[0] - 26 * s, hp[1] - 16 * s, (14 + 6 * pp) * s, ORANGE, o.pain); }
+  // arms checked on a pose sheet (joints bend the real way): in pain, the near hand flat on the temple, fingers up, elbow out;
+  // with the ice, the far hand crosses the chest, elbow down, palm on the side of the neck holding the pack
+  base.arms = o.ice ? [{ to: [gh[0] + 18 * s, gh[1] + 40 * s], bend: 1, hand: "flat", front: true, rot: -50 }, { to: [x + 40 * s, y + 2 * s], hand: "relaxed", bend: -1, rot: 110 }]
+                    : [{ to: [x - 40 * s, y + 2 * s], hand: "relaxed", bend: 1, rot: 70 }, { to: [gh[0] + 22 * s, gh[1] - 4 * s], bend: 1, hand: "flat", front: true, rot: -95, palm: true }];
+  var p = PERSON.front(base), hs = p.svg, q = p.joints.head;
+  if (o.ice) hs += pack(q[0] + 21 * s, q[1] + 38 * s, .2 * s, -20);
+  if (o.pain) { var pp = pulse(t); hs += star(q[0] - 24 * s, q[1] - 14 * s, (13 + 5 * pp) * s, ORANGE, o.pain); }
   return PERSON.sofaFront ? PERSON.sofaFront(x, fl + 4, 270 * s, s) + hs : hs;
 }
 function floorLine(y) { return '<path d="M-200 ' + y + ' H840" stroke="' + INK + '" stroke-width="2.4"/>' + R(-200, y, 1040, 400, "#e3d7bd", 0) + '<rect x="-200" y="' + y + '" width="1040" height="400" fill="url(#hatch)" opacity=".3"/>'; }
@@ -325,7 +356,7 @@ shot(4, fly(HC, BR, 1.8), function (u, d, t) { return paper() + head(t, { cut: 1
 shot([4, 2], still(BR[0], BR[1], BR[2]), function (u, d, t) { return paper() + head(t, { cut: 1, men: 1, ves: at(u, 0, 1.2) }) + label(330, 92, 420, 60, "الغشا", OLIVE, 1, 15) + label(404, 156, 380, 300, "أوعية دموية", RED, at(u, .9, .5), 15); });
 // 5 · round the vessels, a big nerve: the trigeminal
 shot(5, fly(BR, NV, 1.8), function (u, d, t) { return paper() + head(t, { cut: 1, men: 1, ves: 1, nerve: at(u, .3, 1.4) }); });
-shot([5, 3], still(NV[0], NV[1], NV[2]), function (u, d, t) { return paper() + head(t, { cut: 1, men: 1, ves: 1, nerve: 1 }) + label(292, 316, 380, 390, "العصب ثلاثي التوائم", NERVED, at(u, .1, .6), 13) + callout("3", 330, 250, at(u, .9, .3), 14); });
+shot([5, 3], still(NV[0], NV[1], NV[2]), function (u, d, t) { return paper() + head(t, { cut: 1, men: 1, ves: 1, nerve: 1 }) + label(255, 247, 380, 330, "العصب ثلاثي التوائم", NERVED, at(u, .1, .6), 13) + callout("3", 296, 214, at(u, .9, .3), 14); });
 // 6 · the sense wire of your face and your whole head: the three branches light up in turn
 shot(6, fly(NV, HC, 1.8), function (u, d, t) { var b = [at(u, .3, .4), at(u, .8, .4), at(u, 1.3, .4)]; return paper() + head(t, { cut: 1, men: 1, ves: 1, nerve: 1, br: b, glow: 1, sig: at(u, 1.6, .5) }) + callout("1", 150, 172, b[0], 14) + callout("2", 104, 282, b[1], 14) + callout("3", 140, 440, b[2], 14); });
 // 7 · what happens in an attack? — him on the sofa, a hand on his temple
@@ -346,12 +377,12 @@ shot(11, still(320, 393, 1), function (u, d, t) { var k = at(u, .3, 1.2); return
 // 12 · so what does the ice do?
 shot(12, still(320, 393, 1), function (u, d, t) { return paper() + pack(250, 420, 2.2 + .03 * life(t), -6) + G("", T("؟", 470, 300, 150, BLUE, 800), at(u, .3, .3)); });
 // 13 · the two arteries in the front of your neck carry most of the blood to your head
-shot(13, still(HC[0], HC[1], HC[2]), function (u, d, t) { return paper() + head(t, { cut: 1, eye: "closed", car: at(u, .2, 1) }) + label(326, 700, 470, 720, "الشريان السباتي", RED, at(u, .8, .5), 15); });
-shot([13, 2], still(HC[0], HC[1], HC[2]), function (u, d, t) { return paper() + head(t, { cut: 1, eye: "closed", car: 1 }) + label(326, 700, 470, 720, "الشريان السباتي", RED, 1, 15) + arrow(520, 640, 520, 360, RED, 5, at(u, .1, .8)) + chip("معظم الدم", 520, 320, RED, at(u, .7, .3)); });
+shot(13, still(HC[0], HC[1], HC[2]), function (u, d, t) { return paper() + head(t, { cut: 1, eye: "closed", car: at(u, .2, 1) }) + label(299, 700, 470, 720, "الشريان السباتي", RED, at(u, .8, .5), 15); });
+shot([13, 2], still(HC[0], HC[1], HC[2]), function (u, d, t) { return paper() + head(t, { cut: 1, eye: "closed", car: 1 }) + label(299, 700, 470, 720, "الشريان السباتي", RED, 1, 15) + arrow(520, 640, 520, 360, RED, 5, at(u, .1, .8)) + chip("معظم الدم", 520, 320, RED, at(u, .7, .3)); });
 // 14 · and close to the skin: that's why you feel your pulse there — fly to the neck, the neck cut across
 shot(14, fly(HC, NK, 1.8), function (u, d, t) { return paper() + head(t, { cut: 1, eye: "closed", car: 1 }); });
 shot([14, 1], still(NK[0], NK[1], NK[2]), function (u, d, t) { return paper() + head(t, { cut: 1, eye: "closed", car: 1 }) + inset(430, 500, 72, G("scale(.72)", neckCut(t)), at(u, 0, .4)) + label(388, 478, 330, 420, "تحت الجلد", OLIVE, at(u, .5, .5), 11); });
-shot([14, 2], still(NK[0], NK[1], NK[2]), function (u, d, t) { var pp = pulse(t); return paper() + head(t, { cut: 1, eye: "closed", car: 1 }) + inset(430, 500, 72, G("scale(.72)", neckCut(t)), 1) + wave(250, 720, 420, 720, t, RED, 10 + 8 * pp, 40, at(u, .2, .5), 3) + T("نبضك", 340, 760, 16, RED, 800); });
+shot([14, 2], still(NK[0], NK[1], NK[2]), function (u, d, t) { var pp = pulse(t); return paper() + head(t, { cut: 1, eye: "closed", car: 1 }) + inset(430, 500, 72, G("scale(.72)", neckCut(t)), 1) + wave(150, 520, 240, 520, t, RED, 10 + 8 * pp, 40, at(u, .2, .5), 3) + T("نبضك", 195, 566, 18, RED, 800); });
 // 15 · the idea: the blood cools a little on its way up
 shot(15, fly(NK, HC, 1.8), function (u, d, t) { return paper() + head(t, { cut: 1, eye: "closed", car: 1, pack: at(u, .2, .6), cold: at(u, .9, 1.6) }); });
 shot([15, 1], still(HC[0], HC[1], HC[2]), function (u, d, t) { var k = at(u, 0, 1.2); return paper() + head(t, { cut: 1, eye: "closed", car: 1, pack: 1, cold: .9 + .1 * k }) + arrow(520, 640, 520, 360, BLUE, 5, at(u, .1, .8)) + chip("بيبرد شوية", 520, 320, BLUE, at(u, .6, .3)); });
@@ -390,9 +421,9 @@ shot(22, still(320, 450, 1), function (u, d, t) { var k = at(u, .4, .5); return 
 shot([22, 3], still(320, 393, 1), function (u, d, t) { var b = Math.sin(t * 6) > 0; return paper() + iconBox(320, 360, 280, '<rect x="-90" y="-70" width="180" height="140" rx="10" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2.4"/><path d="M-22 -50 H22 V-14 H58 V30 H22 V66 H-22 V30 H-58 V-14 H-22 Z" fill="' + (b ? RED : "#d9776a") + '" stroke="' + INK + '" stroke-width="2"/>', at(u, 0, .3)) + T("مش صداع نصفي", 320, 600, 28, INK, 800); });
 shot([22, 4], still(320, 393, 1), function (u, d, t) { var b = Math.sin(t * 6) > 0; return paper() + iconBox(320, 360, 280, '<rect x="-90" y="-70" width="180" height="140" rx="10" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2.4"/><path d="M-22 -50 H22 V-14 H58 V30 H22 V66 H-22 V30 H-58 V-14 H-22 Z" fill="' + (b ? RED : "#d9776a") + '" stroke="' + INK + '" stroke-width="2"/>', 1) + tag("الطوارئ فورًا", 320, 600, at(u, .1, .3), 30, RED); });
 // 23 · bottom line: the nerve flares (1), the vessels widen (2), the ice on the neck calms them (3)
-shot(23, still(HC[0], HC[1], HC[2]), function (u, d, t) { return paper() + head(t, { cut: 1, men: 1, ves: 1, nerve: 1, br: [1, 1, 1], sig: 1 }) + callout("1", 292, 286, at(u, .2, .3), 18); });
-shot([23, 2], still(HC[0], HC[1], HC[2]), function (u, d, t) { return paper() + head(t, { cut: 1, men: 1, ves: 1, wide: 1, inflame: .6, nerve: 1, br: [1, 1, 1], sig: 1 }) + callout("1", 292, 286, 1, 18) + callout("2", 404, 130, at(u, .1, .3), 18); });
-shot([23, 3], still(HC[0], HC[1], HC[2]), function (u, d, t) { return paper() + head(t, { cut: 1, men: 1, ves: 1, wide: 1 - at(u, .6, 1.2), nerve: 1, br: [1, 1, 1], sig: 1, slow: at(u, .6, 1.2), car: 1, pack: at(u, 0, .5), cold: at(u, .3, 1.2) }) + callout("1", 292, 286, 1, 18) + callout("2", 404, 130, 1, 18) + callout("3", 400, 620, at(u, .2, .3), 18); });
+shot(23, still(HC[0], HC[1], HC[2]), function (u, d, t) { return paper() + head(t, { cut: 1, men: 1, ves: 1, nerve: 1, br: [1, 1, 1], sig: 1 }) + callout("1", 255, 247, at(u, .2, .3), 18); });
+shot([23, 2], still(HC[0], HC[1], HC[2]), function (u, d, t) { return paper() + head(t, { cut: 1, men: 1, ves: 1, wide: 1, inflame: .6, nerve: 1, br: [1, 1, 1], sig: 1 }) + callout("1", 255, 247, 1, 18) + callout("2", 404, 130, at(u, .1, .3), 18); });
+shot([23, 3], still(HC[0], HC[1], HC[2]), function (u, d, t) { return paper() + head(t, { cut: 1, men: 1, ves: 1, wide: 1 - at(u, .6, 1.2), nerve: 1, br: [1, 1, 1], sig: 1, slow: at(u, .6, 1.2), car: 1, pack: at(u, 0, .5), cold: at(u, .3, 1.2) }) + callout("1", 255, 247, 1, 18) + callout("2", 404, 130, 1, 18) + callout("3", 350, 640, at(u, .2, .3), 18); });
 // 24 · the oddest: the chocolate you blame is probably innocent; the attack had started and made you want it
 shot(24, still(320, 393, 1), function (u, d, t) { return paper() + chocolate(320, 330, 2.2 + .02 * life(t)); });
 shot([24, 2], still(320, 393, 1), function (u, d, t) { return paper() + chocolate(180, 300, 1.3) + arrow(300, 300, 420, 300, ORANGE, 5, at(u, 0, .5)) + T("النوبة", 500, 312, 30, ORANGE, 800); });
@@ -405,5 +436,5 @@ SCENE.intro = function () { return ""; };
 SCENE.bumper = function (u, t) { return G("translate(22 22) scale(.3)", P(HEADPATH, SKIN, 6)) + G("translate(22 22) scale(.3)", '<circle cx="226" cy="196" r="' + f(30 + 26 * pulse(t)) + '" fill="' + ORANGE + '" opacity=".35"/>' + star(226, 196, 34, ORANGE, 1) + pack(318, 612, 1, -8)); };
 SCENE.outro = function (svg, u, t) {
   return '<g transform="translate(120 -12) scale(.36)">' + head(t, { cut: 1, men: 1, ves: 1, nerve: 1, br: [1, 1, 1], car: 1, pack: 1, cold: 1 }) + '</g>' +
-    callout("1", 225, 100, ease(u / .3)) + callout("2", 270, 45, ease(u / .3 - .5)) + callout("3", 245, 200, ease(u / .3 - 1)) + callout("4", 270, 250, ease(u / .3 - 1.5));
+    callout("1", 196, 82, ease(u / .3)) + callout("2", 272, 40, ease(u / .3 - .5)) + callout("3", 246, 250, ease(u / .3 - 1)) + callout("4", 258, 196, ease(u / .3 - 1.5));
 };
