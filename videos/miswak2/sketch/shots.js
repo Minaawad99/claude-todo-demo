@@ -89,31 +89,38 @@ shot(13, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) {
   return paper() + G("", brushBig(170, 300, 1.1) + Z.chip(170, 420, "بتوصل", BLUE), at(u, 0, .4)) + G("", Z.stick(380, 300, 600, 300, 26, { fray: 1 }) + Z.chip(490, 420, "طبيعي", OLIVE), at(u, .6, .4)) +
     arrow(170, 470, 300, 580, ORANGE, 5, at(u, d * .55, .5)) + arrow(490, 470, 340, 580, ORANGE, 5, at(u, d * .55, .5)) + G("", T("؟", 320, 700, 120, ORANGE, 800), at(u, d * .75, .3));
 });
-// 14 · Smart Miswak: bristles kneaded with miswak powder and silica (the product photo, the real brush clip)
-shot(14, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + brand() + G("", Z.photo(PR + "mizuha-powder.jpg", 250, 400, 360, 360, -2), at(u, 0, .4)) + vid("green", u - .8, 500, 520, 170, 302, 4, at(u, .8, .4)) + G("", Z.tag(250, 300, "بودرة المسواك", ORANGE, 1, -90), at(u, d * .55, .3)); });
+// 14 · in Japan they joined the two: the miswak made into a brush (the brush and the stick slide together and become one)
+shot(14, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) {
+  var k = at(u, d * .45, 1.1);
+  return paper() + G("", Z.chip(320, 150, "اليابان", OLIVE) + '<circle cx="230" cy="150" r="16" fill="#fff" stroke="' + INK + '" stroke-width="2"/><circle cx="230" cy="150" r="7" fill="#bc002d"/>', at(u, .1, .3)) +
+    G("", brushBig(170 + 120 * k, 330, 1.1) + Z.stick(380 - 110 * k, 330, 600 - 110 * k, 330, 26, { fray: 1 }), 1 - k) +
+    G("", G("translate(120 520)", Z.brushSide(0, 0, 400, { miswak: true, dark: true, taper: true, h: 70, col: "#7fc08a" })) + Z.chip(320, 680, "المسواك على هيئة فرشاة", ORANGE), k);
+});
+// 15 · bristles kneaded with miswak powder and silica, now in Egypt at Smart Miswak (the product photo, the real brush clip)
+shot(15, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + brand() + G("", Z.chip(320, 720, "متوفرة في مصر", ORANGE), at(u, d * .6, .3)) + G("", Z.photo(PR + "mizuha-powder.jpg", 250, 400, 360, 360, -2), at(u, 0, .4)) + vid("green", u - .8, 500, 520, 170, 302, 4, at(u, .8, .4)) + G("", Z.tag(250, 300, "بودرة المسواك", ORANGE, 1, -90), at(u, d * .55, .3)); });
 // 15 · fine at the tip like a pencil point, into the gaps and down to the gum line
-shot(15, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { var s = Math.sin(t * 2) * 2; return paper() + brand() + G("", Z.bristle(200, 640, 420, 70, false) + Z.chip(200, 700, "عادية", "#6d6a64"), at(u, 0, .4)) + G('translate(' + f(s) + ' 0)', G("", Z.bristle(440, 640, 420, 70, true) + Z.chip(440, 700, "مدبّبة", ORANGE), at(u, .4, .4))) + iconBox(110, 110, 170, Z.pencil(0, 0, .9, -30), at(u, .9, .4)); });
-shot([15, 2], fly(FULL, [300, 470, 1.25], 1.8), function (u, d, t) { return paper() + bass(t) + label(262, 512, 120, 600, "خط اللثة", OLIVE, at(u, 1, .5), 22) + iconBox(150, 260, 190, G("scale(.6)", Z.frontTeeth(0, 70, 110, 190, true)) + T("بين السنان", 0, 82, 17, ORANGE), at(u, 1.4, .4)); });
+shot(16, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { var s = Math.sin(t * 2) * 2; return paper() + brand() + G("", Z.bristle(200, 640, 420, 70, false) + Z.chip(200, 700, "عادية", "#6d6a64"), at(u, 0, .4)) + G('translate(' + f(s) + ' 0)', G("", Z.bristle(440, 640, 420, 70, true) + Z.chip(440, 700, "مدبّبة", ORANGE), at(u, .4, .4))) + iconBox(110, 110, 170, Z.pencil(0, 0, .9, -30), at(u, .9, .4)); });
+shot([16, 2], fly(FULL, [300, 470, 1.25], 1.8), function (u, d, t) { return paper() + bass(t) + label(262, 512, 120, 600, "خط اللثة", OLIVE, at(u, 1, .5), 22) + iconBox(150, 260, 190, G("scale(.6)", Z.frontTeeth(0, 70, 110, 190, true)) + T("بين السنان", 0, 82, 17, ORANGE), at(u, 1.4, .4)); });
 // 16 · soft, so you don't have to press (the real brush bending under a finger)
-shot(16, fly([300, 470, 1.25], FULL, 1.8), function (u, d, t) { return paper() + brand() + vid("bend", u, 320, 400, 330, 586, -2, at(u, .2, .4)) + G("", Z.chip(320, 740, "ناعمة", OLIVE), at(u, .8, .3)); });
+shot(17, fly([300, 470, 1.25], FULL, 1.8), function (u, d, t) { return paper() + brand() + vid("bend", u, 320, 400, 330, 586, -2, at(u, .2, .4)) + G("", Z.chip(320, 740, "ناعمة", OLIVE), at(u, .8, .3)); });
 // 17 · many think pressing hard cleans better. No.
-shot(17, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + myth(t, 1, 0) + G("", Z.chip(120, 730, "ضغط جامد", "#6d6a64"), at(u, .3, .3)) + cross(110, 260, 1, at(u, d * .7, .5)); });
+shot(18, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + myth(t, 1, 0) + G("", Z.chip(120, 730, "ضغط جامد", "#6d6a64"), at(u, .3, .3)) + cross(110, 260, 1, at(u, d * .7, .5)); });
 // 18 · dentists advise a light hand and a soft brush, changed every three months (the host explains; calendars)
-shot(18, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + hostUp([[0, pose("explain")], [d * .5, pose("thumbs", { armN: [70, -60, "thumbs", -40] })]], u, t, 200) + G("", Z.chip(500, 250, "حركة خفيفة", OLIVE), at(u, .3, .3)) + G("", Z.chip(500, 310, "فرشاة ناعمة", OLIVE), at(u, d * .3, .3)) + G("", Z.calendar(520, 470, 1.4, "3 شهور"), at(u, d * .6, .3)); });
+shot(19, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + hostUp([[0, pose("explain")], [d * .5, pose("thumbs", { armN: [70, -60, "thumbs", -40] })]], u, t, 200) + G("", Z.chip(500, 250, "حركة خفيفة", OLIVE), at(u, .3, .3)) + G("", Z.chip(500, 310, "فرشاة ناعمة", OLIVE), at(u, d * .3, .3)) + G("", Z.calendar(520, 470, 1.4, "3 شهور"), at(u, d * .6, .3)); });
 // 19 · bottom line: the brush reaches, the miswak is natural, here both in one thing
-shot(19, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) {
+shot(20, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) {
   var k = at(u, d * .55, .8);
   return paper() + brand() + G("", brushBig(170 + 100 * k, 300, 1.1) + Z.stick(380 - 100 * k, 300, 600 - 100 * k, 300, 26, { fray: 1 }), 1 - k) + G("", Z.photo(PR + "mizuha-powder.jpg", 320, 380, 330, 330, -2), k) + G("", Z.chip(320, 620, "الاتنين في حاجة واحدة", ORANGE), at(u, d * .8, .3));
 });
 // 20 · the oddest: rinsing with water after the paste washes off the fluoride that protects your teeth; just spit
-shot(20, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + tube(230, 250, .95, 1) + shield(470, 260, at(u, .3, .4)) + G("", glass(200, 560) + cross(200, 560, 1.1, at(u, d * .35, .5)), at(u, d * .25, .3)) + G("", Z.chip(460, 600, "تِفّ بس", OLIVE) + check(460, 520, 1, at(u, d * .8, .4), OLIVE), at(u, d * .7, .3)); });
+shot(21, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + tube(230, 250, .95, 1) + shield(470, 260, at(u, .3, .4)) + G("", glass(200, 560) + cross(200, 560, 1.1, at(u, d * .35, .5)), at(u, d * .25, .3)) + G("", Z.chip(460, 600, "تِفّ بس", OLIVE) + check(460, 520, 1, at(u, d * .8, .4), OLIVE), at(u, d * .7, .3)); });
 // 21 · that was the story of the brush and the miswak (the host, thumbs up, with the brush)
-shot(21, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + brand() + hostUp([[0, hold("show", { mouth: "smile" })]], u, t, 260); });
+shot(22, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + brand() + hostUp([[0, hold("show", { mouth: "smile" })]], u, t, 260); });
 // 22-23 · the offer: send the word «مسواك» in a message and get 10% off, for a limited time
-shot(22, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) {
+shot(23, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) {
   return paper() + brand() + G("", '<rect x="70" y="150" width="500" height="560" rx="24" fill="#fbf8f1" stroke="' + ORANGE + '" stroke-width="5" stroke-dasharray="14 10"/>' + T("عرض خاص", 320, 230, 46, ORANGE, 800) + T("لمتابعين الفيديو", 320, 280, 28, INK, 800), at(u, 0, .4)) + vid("pocket", u - .6, 320, 480, 230, 300, 0, at(u, .6, .4));
 });
-shot(23, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) {
+shot(24, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) {
   return paper() + brand() + '<rect x="70" y="150" width="500" height="560" rx="24" fill="#fbf8f1" stroke="' + ORANGE + '" stroke-width="5" stroke-dasharray="14 10"/>' + T("عرض خاص", 320, 230, 46, ORANGE, 800) + T("لمتابعين الفيديو", 320, 280, 28, INK, 800) +
     bubble(320, 380, 260, "مسواك", at(u, .2, .4)) + G("", N("10%", 320, 540, 110, ORANGE) + T("خصم", 320, 600, 30, INK, 800), at(u, d * .4, .4)) + G("", Z.chip(320, 670, "لفترة محدودة", INK), at(u, d * .75, .3));
 });

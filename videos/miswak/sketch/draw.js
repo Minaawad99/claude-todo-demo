@@ -157,7 +157,7 @@ function brushSide(x, y, L, o) {
   // the head (a rounded slab), the neck narrowing, then the handle widening; translucent plastic with a highlight
   var hd = [[x - 8, y], [x - 4, y - 11], [x + hw, y - 11], [x + hw + 40, y - 6], [x + hw + 80, y - 7], [x + L, y - 13], [x + L + 12, y + 1], [x + L, y + 15], [x + hw + 80, y + 9], [x + hw + 40, y + 6], [x + hw, y + 11], [x - 4, y + 11]];
   s += '<path d="' + PC(hd) + '" fill="' + col + '" fill-opacity=".85" stroke="' + INK + '" stroke-width="2"/>' + line([[x + 6, y - 5], [x + hw, y - 5], [x + hw + 40, y - 2], [x + L - 10, y - 6]], "#ffffff", 2.5, ' opacity=".55"');
-  var bc = o.miswak ? FIB : "#f4f1ea", bd = o.miswak ? FIBD : "#d9d4ca", n = 8;
+  var bc = o.dark ? "#b7854c" : o.miswak ? FIB : "#f4f1ea", bd = o.dark ? "#7a5230" : o.miswak ? FIBD : "#d9d4ca", n = 8;   // o.dark: the caramel bristles that read against paper (the product)
   if (hgt > 0) for (var i = 0; i < n; i++) {
     var bx = x + 8 + i * (hw - 16) / (n - 1), by = y + dir * 11, top = by + dir * hgt, b2 = bend * 20 * (i % 2 ? 1 : .8), m = o.hard ? 5 : 7;
     for (var q = 0; q < m; q++) { var dx = (q - (m - 1) / 2) * (o.hard ? 3.2 : 2.2), tipx = bx + dx * 1.25 + b2, tipy = top + (o.taper ? dir * 4 * Math.abs(q - (m - 1) / 2) * -.5 : 0);
