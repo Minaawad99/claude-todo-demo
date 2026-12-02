@@ -1,4 +1,4 @@
-window.CHUNKS = [[0.0, 0.4839], [0.0, 0.4222], [0.0, 0.4138, 0.6379], [0.0, 0.4194], [0.0, 0.3409], [0.0], [0.0, 0.2553, 0.4468, 0.734], [0.0, 0.3778, 0.6], [0.0, 0.3377, 0.7273], [0.0], [0.0, 0.5106], [0.0, 0.5833], [0.0, 0.4082, 0.7347], [0.0, 0.4878], [0.0, 0.3562, 0.6575], [0.0, 0.3478, 0.6522], [0.0, 0.7209], [0.0, 0.6486], [0.0, 0.3404, 0.6809], [0.0, 0.3889, 0.6852], [0.0, 0.1961, 0.3235, 0.6765], [0.0, 0.381, 0.6508], [0.0, 0.2533, 0.4667, 0.7333], [0.0], [0.0, 0.3182, 0.5606], [0.0, 0.5593, 0.7797], [0.0, 0.6304]];
+window.CHUNKS = [[0.0, 0.4839], [0.0, 0.4222], [0.0, 0.4138, 0.6379], [0.0, 0.4194], [0.0, 0.3409], [0.0], [0.0, 0.2553, 0.4468, 0.734], [0.0, 0.3778, 0.6], [0.0, 0.3377], [0.0], [0.0, 0.5106], [0.0, 0.5833], [0.0, 0.4082, 0.7347], [0.0, 0.4878], [0.0, 0.3562, 0.6575], [0.0, 0.3478, 0.6522], [0.0, 0.7209], [0.0, 0.6486], [0.0, 0.3404, 0.6809], [0.0, 0.3889, 0.6852], [0.0, 0.1961, 0.3235, 0.6765], [0.0, 0.381, 0.6508], [0.0, 0.2533, 0.4667, 0.7333], [0.0], [0.0, 0.3182, 0.5606], [0.0, 0.5593, 0.7797], [0.0, 0.6304]];
 /* «إيه الحكاية؟» — «الرسم الهندسي» drawing helpers. build.py puts this file in front of the episode's shots.js, so every
    name here is in scope for the shots. The panel world is 640×786 (portrait, the panel's own aspect); a shot's camera
    [cx, cy, zoom] picks what is in view. Everything is redrawn every frame from t, so the render is deterministic.
@@ -235,15 +235,17 @@ shot(5, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + 
 shot(6, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + hostUp([[0, hold("show", { brows: "worried", mouth: "neutral" })]], u, t, 165) + G("translate(0 " + f(6 * Math.sin(t * 2.2)) + ")", tube(450, 380, 1, 0)) + G("", Z.chip(450, 480, "معجون في كل مرة", ORANGE), at(u, .4, .3)); });
 shot([6, 1], fly(FULL, [320, 470, 1.15], 1.8), function (u, d, t) { return paper() + myth(t, 1, 0) + label(90, 410, 220, 330, "نايلون", INK, at(u, .6, .5), 22); });
 shot([6, 2], still(320, 470, 1.15), function (u, d, t) { return paper() + myth(t, 1, 0) + label(90, 410, 220, 330, "نايلون", INK, 1, 22) + G("", Z.chip(130, 700, "إيد تقيلة", ORANGE), at(u, 0, .3)) + label(110, 535, 250, 620, "اللثة", "#b5544a", at(u, .5, .5), 22); });
-// 7 · the miswak: a root or a twig of the Arak tree
-shot(7, fly([320, 470, 1.15], FULL, 1.8), function (u, d, t) {
-  var root = Z.line([[320, 560], [300, 640], [250, 700], [200, 730]], "#b3804f", 12) + Z.line([[300, 640], [360, 710], [420, 740]], "#b3804f", 9);
-  return paper() + ground() + Z.shrub(320, 560, 1.05) + G("", root, at(u, .5, .5)) + label(470, 330, 540, 260, "الأراك", OLIVE, at(u, 1.2, .5), 22) + label(250, 700, 120, 760, "جدر", BROWN, at(u, d * .55, .4), 20) + label(150, 380, 70, 300, "فرع", BROWN, at(u, d * .7, .4), 20);
-});
-// 8 · natural substances like silica, polishing the tooth gently
-shot(8, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + G("translate(0 " + f(5 * Math.sin(t * 2)) + ")", Z.stick(100, 300, 520, 300, 34, { fray: 1 })) + G("", tube(320, 520, .9, 0) + cross(320, 520, 1.4, at(u, .5, .5)), at(u, .3, .3)) + G("", Z.chip(320, 660, "مش محتاج معجون", OLIVE), at(u, .9, .3)); });
-shot([8, 1], still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + Z.stick(80, 640, 470, 520, 44, { fray: 1 }) + G("", magFibres(at(u, .2, d)), at(u, 0, .4)) + label(330, 300, 220, 360, "سيليكا", BLUE, at(u, .8, .5), 22); });
-// 9-10 · its drawback: the fibres harden after two days and you keep cutting the end
+// 7-8 · the miswak's side, as real-looking footage the user made in Gemini (refs/gemini, frames in ../clips): the Arak tree,
+//      a root dug up, the chewed tip opening into fibres; then the fibres gliding along a dental model, the teeth turning glossy
+var GCLIPS = { tree: 238, jaw: 238 };
+function full(name, from, u, k) {   // a Gemini clip filling the panel; from = seconds into the clip at the shot's start
+  k = clamp(k == null ? 1 : k); if (k <= 0) return ""; var i = Math.max(1, Math.min(GCLIPS[name], 1 + Math.floor((from + Math.max(0, u)) * 30)));
+  return G("", '<image href="../clips/' + name + '/' + ("00" + i).slice(-3) + '.jpg" x="-40" y="-40" width="720" height="866" preserveAspectRatio="xMidYMid slice"/>' +
+    '<rect x="16" y="16" width="118" height="30" rx="6" fill="#00000055"/>' + T("مشهد توضيحي", 75, 37, 15, "#ffffff", 700), k);
+}
+shot(7, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + full("tree", 0, u, at(u, 0, .35)) + G("", Z.chip(500, 120, "الأراك", OLIVE), at(u, .6, .3)); });
+shot(8, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + full("tree", 3.6, u) + G("", Z.chip(320, 680, "مش محتاج معجون", OLIVE), at(u, .4, .3)); });
+shot([8, 1], still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + full("jaw", 1.4, u, at(u, 0, .3)) + G("", Z.chip(320, 120, "سيليكا طبيعية", BLUE), at(u, .5, .3)); });
 shot(9, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + Z.stick(110, 330, 470, 330, 30, { fray: 1, dry: at(u, 0, d) }) + G("", T("؟", 540, 300, 120, ORANGE, 800), at(u, .1, .3)); });
 shot(10, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + two(t, at(u, 0, .5), at(u, d * .45, .5)) + G("", Z.scissors(150, 620, .9, .5 + .5 * Math.abs(Math.sin(t * 5)), -70), at(u, d * .45, .3)); });
 // 11 · hard to reach the back teeth and the inside

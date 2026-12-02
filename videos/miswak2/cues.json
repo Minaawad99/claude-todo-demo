@@ -275,27 +275,19 @@
    "gain": 0.25
   },
   {
-   "t": 20.05,
-   "fx": "tick",
-   "gain": 0.2
+   "t": 19.35,
+   "fx": "pop",
+   "gain": 0.25
   },
   {
-   "t": 20.46,
-   "fx": "tick",
-   "gain": 0.2
-  },
-  {
-   "t": 22.1,
-   "file": "../_templates/sketch/sfx/px-pencil-scribble.mp3",
-   "gain": 0.45,
-   "from": 0.75,
-   "dur": 0.7,
-   "duck": 1
+   "t": 22,
+   "fx": "pop",
+   "gain": 0.25
   },
   {
    "t": 23.65,
-   "fx": "tick",
-   "gain": 0.2
+   "fx": "ping",
+   "gain": 0.22
   },
   {
    "t": 28.4,

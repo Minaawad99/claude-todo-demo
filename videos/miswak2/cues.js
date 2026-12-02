@@ -46,7 +46,7 @@ paper(L(ASK) + 0.1); a(L(ASK) + 0.3, 'pop', 0.4);                               
 a(L(1) + 0.1, 'pop', 0.3); a(L(2) + 0.4, 'pop', 0.35);                                         // «ولا», the comment bubble
 a(L(4) + 0.5, 'pop', 0.25); scribble(L(4) + D(4) * .6);      // the arch, the paste, ✓
 a(L(5) + 0.15, 'pop', 0.3); a(L(6) + 0.4, 'pop', 0.3); lab(6, D(6) * .35); a(L(6) + D(6) * .5, 'pop', 0.25);
-lab(7, 1.3); lab(7, D(7) * .6); scribble(L(8) + 0.5); lab(8, D(8) * .45);
+a(L(7) + .6, 'pop', 0.25); a(L(8) + .4, 'pop', 0.25); a(L(8) + D(8) * .45, 'ping', 0.22);
 a(L(10) + D(10) * .5, 'snip', 0.4); a(L(10) + D(10) * .7, 'snip', 0.35); scribble(L(11) + .4); scribble(L(11) + .7);
 a(L(12) + D(12) * .6, 'whoosh', 0.25); a(L(12) + D(12) * .78, 'ping', 0.25);
 a(L(13) + D(13) * .45, 'ping', 0.25); a(L(13) + D(13) * .5, 'whoosh', 0.25);                    // the idea, the stick becomes a brush
