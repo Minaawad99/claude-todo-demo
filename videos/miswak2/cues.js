@@ -44,9 +44,9 @@ paper(L(ASK) + 0.1); a(L(ASK) + 0.3, 'pop', 0.4);                               
 
 // ── this episode: one or two sounds per line, matched to what moves (see videos/tides/cues.js) ──
 a(L(1) + 0.1, 'pop', 0.3); a(L(2) + 0.4, 'pop', 0.35);                                         // «ولا», the comment bubble
-a(L(4) + 0.5, 'pop', 0.25); a(L(4) + D(4) * .6, 'pop', 0.3); scribble(L(4) + D(4) * .65);      // the arch, the paste, ✓
-a(L(5) + 0.15, 'pop', 0.3); lab(6, 0.7); a(L(6) + D(6) * .5, 'pop', 0.25);
-lab(7, 1.3); lab(7, D(7) * .6); lab(8, 0.9);
+a(L(4) + 0.5, 'pop', 0.25); scribble(L(4) + D(4) * .6);      // the arch, the paste, ✓
+a(L(5) + 0.15, 'pop', 0.3); a(L(6) + 0.4, 'pop', 0.3); lab(6, D(6) * .35); a(L(6) + D(6) * .5, 'pop', 0.25);
+lab(7, 1.3); lab(7, D(7) * .6); scribble(L(8) + 0.5); lab(8, D(8) * .45);
 a(L(10) + D(10) * .5, 'snip', 0.4); a(L(10) + D(10) * .7, 'snip', 0.35); scribble(L(11) + .4); scribble(L(11) + .7);
 a(L(12) + D(12) * .6, 'whoosh', 0.25); a(L(12) + D(12) * .78, 'ping', 0.25);
 a(L(13) + D(13) * .45, 'ping', 0.25); a(L(13) + D(13) * .5, 'whoosh', 0.25);                    // the idea, the stick becomes a brush
@@ -55,7 +55,7 @@ a(L(15) + 0.1, 'pop', 0.3); ding(L(15) + 0.9);                                  
 lab(16, 0.5); lab(17, 1.0); scribble(L(18) + D(18) * .75);
 a(L(19) + .3, 'pop', 0.25); a(L(19) + D(19) * .4, 'pop', 0.25); a(L(20) + D(20) * .55, 'pop', 0.25); a(L(20) + D(20) * .75, 'pop', 0.25);
 a(L(21) + .2, 'pop', 0.3); a(L(21) + D(21) * .4, 'pop', 0.3); a(L(21) + D(21) * .75, 'pop', 0.3);
-scribble(L(22) + D(22) * .35); scribble(L(22) + D(22) * .8); a(L(22) + D(22) * .3, 'pop', 0.25);
+paper(L(22) + D(22) * .2); a(L(20) + D(20) * .8, 'pop', 0.3); scribble(L(20) + D(20) * .82);
 paper(L(24) + 0.1); a(L(24) + .7, 'pop', 0.3); a(L(25) + .2, 'pop', 0.35); ding(L(25) + D(25) * .4); a(L(25) + D(25) * .72, 'pop', 0.3);   // the offer card
 
 // music plays only when sfx.py is run with --music, and that only when the user asked for music in this video
