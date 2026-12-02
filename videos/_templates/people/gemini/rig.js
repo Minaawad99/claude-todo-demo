@@ -45,7 +45,14 @@ function seg(name, A, ang, ja, jb, st, fromY, toY) { var s = SZ[name], phi = Mat
   return '<g transform="translate(' + f(A[0]) + ' ' + f(A[1]) + ') rotate(' + f(ang) + ') scale(' + f(st || 1) + ' 1) rotate(' + f(-phi) + ') translate(' + f(-ja[0]) + ' ' + f(-ja[1]) + ')">' + inner + '</g>'; }
 function end(A, ang, ja, jb, st) { var L = Math.hypot(jb[0] - ja[0], jb[1] - ja[1]) * (st || 1); return [A[0] + Math.cos(ang * R) * L, A[1] + Math.sin(ang * R) * L]; }
 var GRIP = { "hand-grip": [119.6, 286.6, -80.3], "hand2-grip": [118.2, 286.5, -80.4] };   // the grip axis of the empty fist (grip-axis.json)
-function hand(kind, W, ang, two, prop) { var h = HAND[kind] || HAND.relaxed, s = (two ? HS2 : HS)[kind] || HS.relaxed, nm = (two ? "hand2-" : "hand-") + (HAND[kind] ? kind : "relaxed");
+// holding a brush or a miswak up to show it: the back of the hand to the viewer, the palm toward him, fingers wrapped round
+// the handle (from the Gemini hands sheet, recoloured to his skin; the brush is the product's green with dark bristles)
+var HOLD = { holdbrush: [[66, 548], -56, .5], holdmiswak: [[66, 548], -56, .5] };
+function hand(kind, W, ang, two, prop) {
+  if (HOLD[kind]) { var hh = HOLD[kind], fib = "";
+    if (kind === "holdmiswak") for (var q = 0; q < 14; q++) { var sx = 212 + q * 1.6, sp = (q - 6.5) * 2.2; fib += '<path d="M' + f(sx) + ' 122 Q' + f(sx + sp * .4) + ' 100 ' + f(sx + sp + Math.sin(q) * 2) + ' 78" stroke="' + (q % 3 ? "#f2e6c8" : "#d8c497") + '" stroke-width="3.2" fill="none" stroke-linecap="round"/>'; }
+    return '<g transform="translate(' + f(W[0]) + ' ' + f(W[1]) + ') rotate(' + f(ang - hh[1]) + ') scale(' + f(.86 * hh[2]) + ') translate(' + f(-hh[0][0]) + ' ' + f(-hh[0][1]) + ')">' + fib + img("hand-" + kind, 292, 567) + '</g>'; }
+  var h = HAND[kind] || HAND.relaxed, s = (two ? HS2 : HS)[kind] || HS.relaxed, nm = (two ? "hand2-" : "hand-") + (HAND[kind] ? kind : "relaxed");
   var inner = img(nm, s[0], s[1]);
   // a prop held in the fist: the stick passes through the closed fingers (drawn under the empty fist), x along the stick
   if (kind === "grip" && prop) { var g = GRIP[nm]; inner = '<g transform="translate(' + g[0] + ' ' + g[1] + ') rotate(' + g[2] + ')">' + prop + '</g>' + img(nm + "-empty", s[0], s[1]); }
@@ -53,11 +60,11 @@ function hand(kind, W, ang, two, prop) { var h = HAND[kind] || HAND.relaxed, s =
 function facePart(name, at, sc) { var s = FS[name]; if (!s) return ""; return '<g transform="translate(' + f(at[0] - s[0] * sc / 2) + ' ' + f(at[1] - s[1] * sc / 2) + ') scale(' + f(sc) + ')">' + img(name, s[0], s[1]) + '</g>'; }
 var PRESET = {
   stand: { lean: 0, head: 0, armN: [100, 96, "relaxed"], armF: [82, 86, "relaxed"], legN: [92, 90], legF: [86, 89], eyes: "open", brows: "neutral", mouth: "smile" },
-  sad: { lean: -2, head: 8, armN: [80, -60, "grip", 35], armF: [84, 88, "relaxed"], legN: [92, 90], legF: [86, 89], eyes: "half", brows: "worried", mouth: "frown" },
+  sad: { lean: -2, head: 8, armN: [80, -60, "holdmiswak", 0], armF: [84, 88, "relaxed"], legN: [92, 90], legF: [86, 89], eyes: "half", brows: "worried", mouth: "frown" },
   think: { lean: 0, head: -6, armN: [98, -52, "fist", -30], armF: [84, 88, "relaxed"], legN: [92, 90], legF: [86, 89], eyes: "open", brows: "raised", mouth: "neutral" },
   pointUp: { lean: 2, head: -8, armN: [100, 96, "relaxed"], armF: [-50, -92, "point"], legN: [92, 90], legF: [86, 89], eyes: "open", brows: "raised", mouth: "o" },
   explain: { lean: 0, head: 4, armN: [110, 15, "palm", -20], armF: [72, -5, "palm", 10], legN: [92, 90], legF: [86, 89], eyes: "open", brows: "neutral", mouth: "open" },
-  show: { lean: 1, head: -4, armN: [70, -70, "grip", 40], armF: [84, 88, "relaxed"], legN: [92, 90], legF: [86, 89], eyes: "open", brows: "raised", mouth: "smile" },
+  show: { lean: 1, head: -4, armN: [78, -55, "holdbrush", 0], armF: [84, 88, "relaxed"], legN: [92, 90], legF: [86, 89], eyes: "open", brows: "raised", mouth: "smile" },
   thumbs: { lean: 0, head: 4, armN: [100, 96, "relaxed"], armF: [75, -45, "thumbs", -45], legN: [92, 90], legF: [86, 89], eyes: "open", brows: "neutral", mouth: "smile" },
   surprised: { lean: -3, head: -6, armN: [140, -120, "palm"], armF: [40, -60, "palm"], legN: [94, 90], legF: [84, 89], eyes: "open", brows: "raised", mouth: "wide" },
   shrug: { lean: 0, head: 6, armN: [115, 35, "palm", -40], armF: [65, 145, "palm", 40], legN: [92, 90], legF: [86, 89], eyes: "open", brows: "worried", mouth: "neutral" }
