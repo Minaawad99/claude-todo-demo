@@ -78,6 +78,9 @@ PERSON.rigJoints(pose, x, feetY, height, t)                         // + wristN 
 - A pose is angles (90 = down, -90 = up): `armN` (near arm) / `armF` (far arm) = [upper arm, forearm, hand, hand offset,
   prop svg], `legN` / `legF`, `lean`, `head`, `eyes`, `brows`, `mouth`; `talk: 0..1` picks the mouth from the voice level.
 - He blinks by himself; the episode passes the voice loudness (`voice-env.js`, `window.VENV`, 30 per second) so his mouth
-  follows the narrator. A prop held in a fist goes in `armN[4]` and is drawn under the fingers.
+  follows the narrator. A held prop goes in `armN[4]` with the hand `"grip"`: the painted stick was removed from the gripping hand
+  (`rig/hand-grip-empty.png`, axis in `rig/grip-axis.json`), so the prop passes through the closed fist with the fingers
+  wrapped in front. Draw props at real size along +x (the hand is ~214 px long): `MW.heldBrush()` (a toothbrush ≈ one hand
+  length, dark caramel bristles that read against skin and paper) and `MW.heldMiswak()` in `videos/miswak/sketch/draw.js`.
 - `videos/miswak/sketch/shots.js` (`puppet`, `puppetPose`, `pose`, `withProp`) shows keyed poses, a throw, a held brush.
 - The still sprites (`host-*.png`) stay for far-away figures and covers.

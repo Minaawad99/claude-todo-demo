@@ -44,16 +44,20 @@ function seg(name, A, ang, ja, jb, st, fromY, toY) { var s = SZ[name], phi = Mat
   if (fromY != null || toY != null) { var y0 = fromY || 0, y1 = toY || s[1], id = "rgc" + (++CLIPID); inner = '<clipPath id="' + id + '"><rect x="0" y="' + y0 + '" width="' + s[0] + '" height="' + (y1 - y0) + '"/></clipPath><g clip-path="url(#' + id + ')">' + inner + '</g>'; }   // only rows y0..y1 of the part (the rolled cuff; the forearm without its end cap)
   return '<g transform="translate(' + f(A[0]) + ' ' + f(A[1]) + ') rotate(' + f(ang) + ') scale(' + f(st || 1) + ' 1) rotate(' + f(-phi) + ') translate(' + f(-ja[0]) + ' ' + f(-ja[1]) + ')">' + inner + '</g>'; }
 function end(A, ang, ja, jb, st) { var L = Math.hypot(jb[0] - ja[0], jb[1] - ja[1]) * (st || 1); return [A[0] + Math.cos(ang * R) * L, A[1] + Math.sin(ang * R) * L]; }
-function hand(kind, W, ang, two) { var h = HAND[kind] || HAND.relaxed, s = (two ? HS2 : HS)[kind] || HS.relaxed, nm = (two ? "hand2-" : "hand-") + (HAND[kind] ? kind : "relaxed");
-  return '<g transform="translate(' + f(W[0]) + ' ' + f(W[1]) + ') rotate(' + f(ang - h[1]) + ') scale(.86) translate(' + f(-h[0][0]) + ' ' + f(-h[0][1]) + ')">' + img(nm, s[0], s[1]) + '</g>'; }
+var GRIP = { "hand-grip": [119.6, 286.6, -80.3], "hand2-grip": [118.2, 286.5, -80.4] };   // the grip axis of the empty fist (grip-axis.json)
+function hand(kind, W, ang, two, prop) { var h = HAND[kind] || HAND.relaxed, s = (two ? HS2 : HS)[kind] || HS.relaxed, nm = (two ? "hand2-" : "hand-") + (HAND[kind] ? kind : "relaxed");
+  var inner = img(nm, s[0], s[1]);
+  // a prop held in the fist: the stick passes through the closed fingers (drawn under the empty fist), x along the stick
+  if (kind === "grip" && prop) { var g = GRIP[nm]; inner = '<g transform="translate(' + g[0] + ' ' + g[1] + ') rotate(' + g[2] + ')">' + prop + '</g>' + img(nm + "-empty", s[0], s[1]); }
+  return '<g transform="translate(' + f(W[0]) + ' ' + f(W[1]) + ') rotate(' + f(ang - h[1]) + ') scale(.86) translate(' + f(-h[0][0]) + ' ' + f(-h[0][1]) + ')">' + inner + '</g>'; }
 function facePart(name, at, sc) { var s = FS[name]; if (!s) return ""; return '<g transform="translate(' + f(at[0] - s[0] * sc / 2) + ' ' + f(at[1] - s[1] * sc / 2) + ') scale(' + f(sc) + ')">' + img(name, s[0], s[1]) + '</g>'; }
 var PRESET = {
   stand: { lean: 0, head: 0, armN: [100, 96, "relaxed"], armF: [82, 86, "relaxed"], legN: [92, 90], legF: [86, 89], eyes: "open", brows: "neutral", mouth: "smile" },
-  sad: { lean: -2, head: 8, armN: [78, -96, "fist", 0], armF: [84, 88, "relaxed"], legN: [92, 90], legF: [86, 89], eyes: "half", brows: "worried", mouth: "frown" },
+  sad: { lean: -2, head: 8, armN: [80, -60, "grip", 35], armF: [84, 88, "relaxed"], legN: [92, 90], legF: [86, 89], eyes: "half", brows: "worried", mouth: "frown" },
   think: { lean: 0, head: -6, armN: [98, -52, "fist", -30], armF: [84, 88, "relaxed"], legN: [92, 90], legF: [86, 89], eyes: "open", brows: "raised", mouth: "neutral" },
   pointUp: { lean: 2, head: -8, armN: [100, 96, "relaxed"], armF: [-50, -92, "point"], legN: [92, 90], legF: [86, 89], eyes: "open", brows: "raised", mouth: "o" },
   explain: { lean: 0, head: 4, armN: [110, 15, "palm", -20], armF: [72, -5, "palm", 10], legN: [92, 90], legF: [86, 89], eyes: "open", brows: "neutral", mouth: "open" },
-  show: { lean: 1, head: -4, armN: [60, -100, "fist", 0], armF: [84, 88, "relaxed"], legN: [92, 90], legF: [86, 89], eyes: "open", brows: "raised", mouth: "smile" },
+  show: { lean: 1, head: -4, armN: [70, -70, "grip", 40], armF: [84, 88, "relaxed"], legN: [92, 90], legF: [86, 89], eyes: "open", brows: "raised", mouth: "smile" },
   thumbs: { lean: 0, head: 4, armN: [100, 96, "relaxed"], armF: [75, -45, "thumbs", -45], legN: [92, 90], legF: [86, 89], eyes: "open", brows: "neutral", mouth: "smile" },
   surprised: { lean: -3, head: -6, armN: [140, -120, "palm"], armF: [40, -60, "palm"], legN: [94, 90], legF: [84, 89], eyes: "open", brows: "raised", mouth: "wide" },
   shrug: { lean: 0, head: 6, armN: [115, 35, "palm", -40], armF: [65, 145, "palm", 40], legN: [92, 90], legF: [86, 89], eyes: "open", brows: "worried", mouth: "neutral" }
@@ -77,10 +81,10 @@ function build(p, x, fy, h, t, wantJoints) {
   var shN = TT(tor.shN), shF = TT(tor.shF), nk = TT(tor.neck);
   var FST = 1.16;   // the forearm part is drawn short: stretch it to the real forearm length (0.146 H against the upper arm's 0.186 H)
   function arm(A, sh, nm, two) { var u = nm === "A" ? J.uarmA : J.uarmB, fr = nm === "A" ? J.farmA : J.farmB, el = end(sh, A[0], u[0], u[1]), wr0 = end(el, A[1], fr[0], fr[1], FST), wr = end(el, A[1], fr[0], fr[1], FST * .9);
-    var ha = A[1] + (A[3] || 0), prop = A[4] ? '<g transform="translate(' + f(wr[0]) + ' ' + f(wr[1]) + ') rotate(' + f(ha) + ') translate(62 0)">' + A[4] + '</g>' : "";   // the grip is ~62 px past the wrist, in the curled fingers
+    var ha = A[1] + (A[3] || 0), gripProp = A[2] === "grip" ? A[4] : null, prop = A[4] && !gripProp ? '<g transform="translate(' + f(wr[0]) + ' ' + f(wr[1]) + ') rotate(' + f(ha) + ') translate(62 0)">' + A[4] + '</g>' : "";   // the grip is ~62 px past the wrist, in the curled fingers
     // upper arm, then hand and forearm over it (a bent arm folds in front), then the rolled cuff again round the elbow
     var cuffY = nm === "A" ? 248 : 244;
-    return { svg: seg("uarm" + nm, sh, A[0], u[0], u[1]) + prop + hand(A[2] || "relaxed", wr, ha, two) + seg("farm" + nm, el, A[1], fr[0], fr[1], FST, null, nm === "A" ? 176 : 160) + seg("uarm" + nm, sh, A[0], u[0], u[1], 1, cuffY), wr: wr, el: el, ha: ha }; }
+    return { svg: seg("uarm" + nm, sh, A[0], u[0], u[1]) + prop + hand(A[2] || "relaxed", wr, ha, two, gripProp) + seg("farm" + nm, el, A[1], fr[0], fr[1], FST, null, nm === "A" ? 176 : 160) + seg("uarm" + nm, sh, A[0], u[0], u[1], 1, cuffY), wr: wr, el: el, ha: ha }; }
   function leg(L, hip, nm) { if (Math.abs(L[0] - L[1]) < 8) return seg("leg" + nm, hip, (L[0] + L[1]) / 2, J["leg" + nm][0], J["leg" + nm][1]);
     var th = J["thigh" + nm], sh = J["shin" + nm], kn = end(hip, L[0], th[0], th[1]);
     return seg("shin" + nm, kn, L[1], sh[0], sh[1]) + seg("thigh" + nm, hip, L[0], th[0], th[1]); }

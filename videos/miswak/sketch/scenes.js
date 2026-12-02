@@ -172,10 +172,10 @@ var CLIPS = { green: 81, bend: 87, pouch: 69, pocket: 84, bag: 72, box: 90, fing
 
 // ── the host as a puppet (gemini/rig.js): poses tween, he blinks, and his mouth follows the narrator ──
 function voiceAt(t) { var i = Math.floor(t * 30); return (window.VENV && window.VENV[i]) || 0; }
-var MISWAK_P = Z.stick(0, -150, 0, 110, 22, { fray: .9 });
-var BRUSH_P = '<g transform="rotate(-90) scale(.9)">' + Z.brushSide(-150, 0, 215, { miswak: true, taper: true, h: 30, col: "#9cc79a" }) + '</g>';
+var MISWAK_P = Z.heldMiswak({ dry: .6 });
+var BRUSH_P = Z.heldBrush();
 function pose(name, extra) { var p = PERSON.rigPose(name); for (var k in (extra || {})) p[k] = extra[k]; return p; }
-function withProp(p, prop) { p = JSON.parse(JSON.stringify(p)); p.armN = p.armN.slice(0, 4); while (p.armN.length < 4) p.armN.push(0); p.armN.push(prop); return p; }
+function withProp(p, prop) { p = JSON.parse(JSON.stringify(p)); p.armN = p.armN.slice(0, 4); while (p.armN.length < 4) p.armN.push(0); if (prop) p.armN[2] = "grip"; p.armN.push(prop); return p; }   // held props go through the empty gripping fist
 // keys: [[u, pose], …] in seconds into the shot; each key eases in over 0.45 s. o.talk: lip-sync to the voice
 function puppetPose(keys, u, t, o) {
   o = o || {}; var p = keys[0][1];
@@ -262,7 +262,7 @@ shot([17, 2], still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return pape
 shot(18, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + myth(t, 1, at(u, 0, .5)) + Z.chip(120, 730, "خشنة", "#6d6a64") + cross(110, 260, 1, 1) + check(420, 260, 1.2, at(u, .6, .5), OLIVE) + G("", Z.chip(430, 730, "ناعمة", OLIVE), at(u, .6, .3)); });
 shot([18, 2], still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + brand() + vid("bend", u, 320, 400, 330, 586, -2, at(u, 0, .4)) + Z.chip(320, 740, "ناعمة", OLIVE); });
 // 19 · and you can use it without paste when you're out: at work or travelling (the host shows the brush; then the bag)
-shot(19, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + brand() + puppet([[0, withProp(pose("show"), BRUSH_P)], [d * .6, withProp(pose("show", { armN: [70, -70, "fist", 0], head: 4 }), BRUSH_P)]], u, t, 420, 775, 660, { talk: true }) + iconBox(110, 190, 160, '<rect x="-56" y="-30" width="112" height="76" rx="8" fill="#8d5d35" stroke="' + INK + '" stroke-width="2"/><rect x="-22" y="-44" width="44" height="16" rx="5" fill="none" stroke="' + INK + '" stroke-width="4"/>' + T("الشغل", 0, 70, 17), at(u, 1.6, .4)); });
+shot(19, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + brand() + puppet([[0, withProp(pose("show"), BRUSH_P)], [d * .6, withProp(pose("show", { armN: [76, -62, "grip", 36], head: 4 }), BRUSH_P)]], u, t, 420, 775, 660, { talk: true }) + iconBox(110, 190, 160, '<rect x="-56" y="-30" width="112" height="76" rx="8" fill="#8d5d35" stroke="' + INK + '" stroke-width="2"/><rect x="-22" y="-44" width="44" height="16" rx="5" fill="none" stroke="' + INK + '" stroke-width="4"/>' + T("الشغل", 0, 70, 17), at(u, 1.6, .4)); });
 shot([19, 3], still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + brand() + vid("bag", u, 320, 410, 330, 586, 2, at(u, 0, .4)); });
 // 20 · a kids' size, and a small one with a cap for your pocket (the pouch, the pink pocket brush)
 shot(20, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + brand() + vid("pouch", u, 320, 410, 330, 586, -2, at(u, 0, .4)) + G("", Z.chip(320, 740, "مقاس أطفال", OLIVE), at(u, .4, .3)); });

@@ -192,6 +192,22 @@ function bristle(x, y, h, w, taper) {
 function pencil(x, y, s, a) { return G('translate(' + f(x) + ' ' + f(y) + ') rotate(' + f(a || 0) + ') scale(' + f(s) + ')', poly([[-60, -9], [30, -9], [30, 9], [-60, 9]], "#e9b949", 2) + poly([[30, -9], [58, 0], [30, 9]], "#ecd7ac", 2) + poly([[49, -3.3], [58, 0], [49, 3.3]], INK, 0) + poly([[-72, -9], [-60, -9], [-60, 9], [-72, 9]], "#d58d81", 2) + line([[-55, 0], [26, 0]], "#c9962a", 2)); }
 function calendar(x, y, s, txt, k) { return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(s) + ')', '<rect x="-40" y="-34" width="80" height="70" rx="6" fill="' + CREAM + '" stroke="' + INK + '" stroke-width="2.4"/><rect x="-40" y="-34" width="80" height="18" fill="' + ORANGE + '" stroke="' + INK + '" stroke-width="2.4"/>' + line([[-24, -42], [-24, -28]], INK, 4) + line([[24, -42], [24, -28]], INK, 4) + T(txt, 0, 20, txt.length > 4 ? 15 : 22, INK)); }
 function bin(x, y, s) { return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(s) + ')', poly([[-46, -80], [46, -80], [38, 0], [-38, 0]], "#8a8f96", 2.2) + line([[-20, -66], [-17, -12]], "#6d7279", 2.4) + line([[0, -66], [0, -12]], "#6d7279", 2.4) + line([[20, -66], [17, -12]], "#6d7279", 2.4) + '<rect x="-52" y="-92" width="104" height="14" rx="4" fill="#9aa0a7" stroke="' + INK + '" stroke-width="2.2"/>'); }
+// props for the host's gripping hand (gemini/rig.js): drawn along +x (toward the head / the chewed end), centred where the
+// fist closes. Sizes are in the hand sprite's pixels: the whole hand is ~214 long, so a real toothbrush (≈ one hand
+// length) is ~220 and a miswak stick (≈ 15–20 cm) ~240.
+function heldBrush(o) {
+  o = o || {}; var col = o.col || "#7fc08a", br = o.bristle || "#b7854c", brD = "#7a5230", s = "";
+  // handle: from the end below the fist to the neck, a slim translucent plastic bar with a highlight
+  s += '<path d="M-78 -7 Q-86 0 -78 7 L60 6 Q90 4 112 4 L112 -4 Q90 -4 60 -6 Z" fill="' + col + '" fill-opacity=".92" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>' + line([[-70, -3], [56, -3]], "#ffffff", 2.4, ' opacity=".55"');
+  // head
+  s += '<path d="M108 -5 L150 -6 Q160 0 150 7 L108 6 Z" fill="' + col + '" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>';
+  // bristles: dense tufts on one side of the head, caramel with darker tips, outlined so they read against skin and paper
+  var tufts = ""; for (var i = 0; i < 6; i++) { var x = 112 + i * 7; tufts += line([[x, -7], [x - .5, -24]], br, 5.2) + line([[x - .5, -19], [x - .6, -25]], brD, 5.2); }
+  s += '<path d="M108 -6 L152 -7 L152 -27 L108 -27 Z" fill="' + br + '" stroke="' + INK + '" stroke-width="2.4" stroke-linejoin="round"/>' + tufts + line([[108, -26], [152, -26]], INK, 1.4);
+  for (var k = 0; k < 6; k++) s += line([[110 + k * 7.2, -9], [110 + k * 7.2, -25]], INK, .8, ' opacity=".45"');
+  return s;
+}
+function heldMiswak(o) { o = o || {}; return stick(150, 0, -80, 0, o.w || 17, { fray: o.fray == null ? .9 : o.fray, dry: o.dry || 0 }); }
 function img(href, x, y, w, h, ex) { return '<image href="' + href + '" x="' + f(x) + '" y="' + f(y) + '" width="' + f(w) + '" height="' + f(h) + '" preserveAspectRatio="xMidYMid slice"' + (ex || "") + '/>'; }
 // a real photo in a taped paper frame (the sketch card stays the page; the clip sits on it)
 var CLIPN = 0;
@@ -207,5 +223,5 @@ function logo(href, x, y, w) { var h = w * .34; return '<rect x="' + f(x - w / 2
 return { C: { INK: INK, ORANGE: ORANGE, BLUE: BLUE, OLIVE: OLIVE, PAPER: PAPER, CREAM: CREAM, GUM: GUM, ENAMEL: ENAMEL, FIB: FIB, BRUSH: BRUSH, SILICA: SILICA, LEAF: LEAF, BERRY: BERRY, BARK: BARK, WOOD: WOOD },
   f: f, P: P, line: line, blob: blob, poly: poly, T: T, G: G, tag: tag, chip: chip, box: box, cross: cross, check: check, arrow: arrow, rnd: rnd,
   stick: stick, scissors: scissors, leaf: leaf, berries: berries, branch: branch, shrub: shrub, tooth: tooth, jawCut: jawCut, arch: arch,
-  brushSide: brushSide, brushEnd: brushEnd, frontTeeth: frontTeeth, bristle: bristle, pencil: pencil, calendar: calendar, bin: bin, img: img, photo: photo, logo: logo };
+  brushSide: brushSide, heldBrush: heldBrush, heldMiswak: heldMiswak, brushEnd: brushEnd, frontTeeth: frontTeeth, bristle: bristle, pencil: pencil, calendar: calendar, bin: bin, img: img, photo: photo, logo: logo };
 })();
