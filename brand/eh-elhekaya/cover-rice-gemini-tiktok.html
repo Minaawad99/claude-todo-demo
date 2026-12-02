@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>TikTok cover — leftover rice (Gemini photo)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* the «الرز البايت» reel cover on the photorealistic Gemini picture the user made from our prompt (rice-gemini-art.jpg,
+     1536×2752: the picture sits in y 605–2147, dark bands above and below). Full bleed 540×960 (1080×1920 at 2x).
+     Text in our fonts and colours in the dark bands; everything that matters stays inside y 120–840 and away from the
+     right-hand buttons. */
+  body { margin: 0; background: #000; }
+  .cover { position: relative; width: 540px; height: 960px; overflow: hidden; background: #1b1d22; }
+  .art { position: absolute; inset: 0; width: 540px; height: 960px; object-fit: cover; }
+  .fade { position: absolute; left: 0; right: 0; }
+  .t { position: absolute; left: 24px; right: 64px; margin: 0; text-align: center; text-shadow: 0 3px 10px rgba(0,0,0,.7); }
+</style></head><body>
+<div class="cover">
+  <img class="art" src="rice-gemini-art.jpg">
+  <div class="fade" style="top:0;height:250px;background:linear-gradient(#000f 0%,#000d 55%,#0008 80%,#0000)"></div>
+  <div class="fade" style="top:720px;height:240px;background:linear-gradient(#0000,#0008 18%,#000d 35%,#000f 60%)"></div>
+  <p class="t" style="top:92px;font:600 15px 'Noto Sans Arabic';color:#d9d4c8">إيه الحكاية؟</p>
+  <p class="t" style="top:116px;font:900 38px/1.22 'Noto Sans Arabic';color:#fff">الرز البايت…<br><span style="color:#f2c230">ممكن يسمّمك!</span></p>
+  <p class="t" style="top:764px;font:800 30px/1.35 'Noto Sans Arabic';color:#fff">الغلطان مش الميكرويف…<br><span style="color:#f2c230">الغلطان الحلّة!</span></p>
+</div>
+</body></html>
