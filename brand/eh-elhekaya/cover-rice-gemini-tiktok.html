@@ -1,23 +1,32 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>TikTok cover — leftover rice (Gemini photo)</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
   /* the «الرز البايت» reel cover on the photorealistic Gemini picture the user made from our prompt (rice-gemini-art.jpg,
-     1536×2752: the picture sits in y 605–2147, dark bands above and below). Full bleed 540×960 (1080×1920 at 2x).
-     Text in our fonts and colours in the dark bands; everything that matters stays inside y 120–840 and away from the
-     right-hand buttons. */
+     1536×2752: the picture in y 605–2147, dark bands above and below). Full bleed 540×960 (1080×1920 at 2x).
+     Type after the user's sample (the «لو نمت بالشراب» cover): Cairo Black, a dark «إيه الحكاية؟» pill, a white headline
+     with its second line in yellow, a big white line with the number in yellow, and a white rounded box with dark text.
+     Everything that matters stays inside y 120–840 and away from the right-hand buttons. */
   body { margin: 0; background: #000; }
-  .cover { position: relative; width: 540px; height: 960px; overflow: hidden; background: #1b1d22; }
+  .cover { position: relative; width: 540px; height: 960px; overflow: hidden; background: #0d0f13; }
   .art { position: absolute; inset: 0; width: 540px; height: 960px; object-fit: cover; }
   .fade { position: absolute; left: 0; right: 0; }
-  .t { position: absolute; left: 24px; right: 64px; margin: 0; text-align: center; text-shadow: 0 3px 10px rgba(0,0,0,.7); }
+  .c { position: absolute; left: 0; right: 0; text-align: center; margin: 0; font-family: 'Cairo', sans-serif; }
+  .pill { display: inline-block; padding: 3px 20px 6px; border-radius: 22px; background: rgba(40,42,48,.85); border: 1.5px solid rgba(255,255,255,.35); color: #fff; font-weight: 800; font-size: 16px; }
+  .h1 { color: #fff; font-weight: 900; font-size: 46px; line-height: 1.15; text-shadow: 0 3px 12px rgba(0,0,0,.65); }
+  .h2 { color: #f6c21c; font-weight: 900; font-size: 34px; line-height: 1.2; text-shadow: 0 3px 12px rgba(0,0,0,.65); }
+  .big { color: #fff; font-weight: 900; font-size: 40px; line-height: 1.15; text-shadow: 0 3px 12px rgba(0,0,0,.7); }
+  .big b { color: #f6c21c; font-weight: 900; }
+  .box { display: inline-block; background: #fff; color: #17140f; border-radius: 12px; padding: 4px 22px 8px; font-weight: 800; font-size: 24px; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
 </style></head><body>
 <div class="cover">
   <img class="art" src="rice-gemini-art.jpg">
-  <div class="fade" style="top:0;height:250px;background:linear-gradient(#000f 0%,#000d 55%,#0008 80%,#0000)"></div>
-  <div class="fade" style="top:720px;height:240px;background:linear-gradient(#0000,#0008 18%,#000d 35%,#000f 60%)"></div>
-  <p class="t" style="top:92px;font:600 15px 'Noto Sans Arabic';color:#d9d4c8">إيه الحكاية؟</p>
-  <p class="t" style="top:116px;font:900 38px/1.22 'Noto Sans Arabic';color:#fff">الرز البايت…<br><span style="color:#f2c230">ممكن يسمّمك!</span></p>
-  <p class="t" style="top:764px;font:800 30px/1.35 'Noto Sans Arabic';color:#fff">الغلطان مش الميكرويف…<br><span style="color:#f2c230">الغلطان الحلّة!</span></p>
+  <div class="fade" style="top:0;height:330px;background:linear-gradient(#0d0f13 0%,#0d0f13e6 45%,#0d0f1399 72%,#0d0f1300)"></div>
+  <div class="fade" style="top:600px;height:360px;background:linear-gradient(#0d0f1300,#0d0f13a6 28%,#0d0f13ee 52%,#0d0f13 75%)"></div>
+  <p class="c" style="top:104px"><span class="pill">إيه الحكاية؟</span></p>
+  <p class="c h1" style="top:144px">الرز البايت…</p>
+  <p class="c h2" style="top:200px">ممكن يسمّمك!</p>
+  <p class="c big" style="top:686px">السم بيستحمل <b>126</b> درجة</p>
+  <p class="c" style="top:752px"><span class="box">الغلطان مش الميكرويف… الغلطان الحلّة!</span></p>
 </div>
 </body></html>
