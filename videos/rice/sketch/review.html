@@ -1,0 +1,82 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@700;800&family=Noto+Serif:wght@800&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#d9d0bb}svg{display:block}</style></head><body>
+<svg id="s" width="1980" height="4440" viewBox="0 0 1980 4440"></svg>
+<script src="../../_templates/people/person.js"></script>
+<script src="draw.js"></script>
+<script>
+window.__t = 1.3;
+var Z = RZ, C = Z.C, out = "", INK = "#2a2016", ORANGE = "#bd552f", BLUE = "#4a6f8a", OLIVE = "#5e653a";
+function T(t, x, y, sz, col, w) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" style="font:' + (w || 800) + ' ' + sz + 'px Noto Sans Arabic;fill:' + (col || INK) + '">' + t + '</text>'; }
+function tag(t, x, y, col) { var w = t.length * 15 + 30; return '<rect x="' + (x - w / 2) + '" y="' + (y - 22) + '" width="' + w + '" height="40" rx="8" fill="' + (col || INK) + '"/>' + T(t, x, y + 8, 22, "#fbf8f1"); }
+function lab(px, py, lx, ly, t, col) { return '<circle cx="' + px + '" cy="' + py + '" r="4" fill="' + INK + '"/><path d="M' + px + ' ' + py + ' L' + lx + ' ' + ly + '" stroke="' + INK + '" stroke-width="1.6"/>' + T(t, lx + (lx < px ? -6 : 6), ly + 7, 21, col || INK, 800).replace('text-anchor="middle"', 'text-anchor="' + (lx < px ? "end" : "start") + '"'); }
+function xmark(x, y, s) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M-26 -26 L26 26 M26 -26 L-26 26" stroke="' + ORANGE + '" stroke-width="9" stroke-linecap="round"/></g>'; }
+function vmark(x, y, s) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M-24 2 L-8 18 L26 -20" stroke="' + OLIVE + '" stroke-width="8" fill="none" stroke-linecap="round"/></g>'; }
+function box(x, y, s, inner) { return '<g transform="translate(' + x + ' ' + y + ')"><rect x="' + (-s / 2) + '" y="' + (-s / 2) + '" width="' + s + '" height="' + s + '" fill="#eee5d0" stroke="' + INK + '" stroke-width="1.6"/>' + inner + '</g>'; }
+function panel(i, cap, inner) {
+  var x = 20 + (i % 3) * 660, y = 20 + Math.floor(i / 3) * 880, id = "c" + i;
+  var grid = ""; for (var gx = 0; gx <= 640; gx += 32) grid += '<path d="M' + gx + ' 0 V786" stroke="#ddd2b8" stroke-width="1"/>'; for (var gy = 0; gy <= 786; gy += 32) grid += '<path d="M0 ' + gy + ' H640" stroke="#ddd2b8" stroke-width="1"/>';
+  out += '<g transform="translate(' + x + ' ' + y + ')"><clipPath id="' + id + '"><rect width="640" height="786"/></clipPath><rect width="640" height="840" fill="#eee5d0" stroke="#2a2016" stroke-width="2"/>' +
+    '<g clip-path="url(#' + id + ')"><rect width="640" height="786" fill="#eee5d0"/>' + grid + inner + '</g><path d="M40 786 H600" stroke="#2a2016" stroke-width="1.5"/>' +
+    '<text x="320" y="822" text-anchor="middle" style="font:800 26px \'Noto Sans Arabic\';fill:#2a2016">' + (i + 1) + ' · ' + cap + '</text></g>';
+}
+var D = Z.defs();
+// temperature fields
+function potT(Tc, Te) { return function (x, y) { var d = Math.min(1, Math.hypot((x - 320) / 140, (y - 470) / 90)); return Tc + (Te - Tc) * d * d; }; }
+// 1 hook: a man about to eat yesterday's rice — stop!
+var hx = 330, hy = 700, hs = 2.2;
+var man = PERSON.front({ x: hx, y: hy, s: hs, legs: "stand", outfit: "home", face: { mouth: "o", eyes: 1.15, brows: "raised", look: [.5, -.1] },
+  arms: [{ to: [hx - 30 * hs, hy - 50 * hs], hand: "relaxed", bend: 1, front: true }, { to: [hx + 30 * hs, hy - 50 * hs], hand: "relaxed", bend: -1, front: true }] });
+// both hands hold the bowl at the belly, a spoon stuck in the rice
+panel(0, "استنى! إوعى تاكله", D + Z.wall(640) + man.svg + '<path d="M' + (hx + 20) + ' ' + (hy - 150) + ' L' + (hx + 70) + ' ' + (hy - 215) + '" stroke="#a8a399" stroke-width="7" stroke-linecap="round"/>' + Z.plate(hx, hy - 118, 1.05, {}) +
+  Z.counter(640, null) + xmark(520, 150, 1.5) + tag("بايت من امبارح", 150, 140, ORANGE));
+// 2 danger: the warning, poisoning
+panel(1, "ممكن يبقى خطر على حياتك", D + Z.wall(560) + Z.counter(560, null) + Z.plate(320, 540, 1.6, {}) + Z.warn(320, 250, 2.2) + tag("تسمم", 320, 420, ORANGE));
+// 3 the rule: the danger zone 8–63
+panel(2, "منطقة الخطر: من 8 لـ 63", D + Z.thermo(250, 110, 520, 40, { band: 1, bw: 60 }) + T("منطقة", 450, 330, 34, ORANGE) + T("الخطر", 450, 376, 34, ORANGE) +
+  T("سخن", 450, 170, 24, INK, 700) + T("تلاجة", 450, 650, 24, BLUE, 700) + '<path d="M300 352 L380 352" stroke="' + ORANGE + '" stroke-width="3"/>');
+// 4 the grains, close, with the sleeping spores
+var g4 = "";
+[[170, 300, 260, -18], [430, 250, 250, 12], [300, 470, 280, 4], [140, 620, 240, 22], [470, 600, 260, -10]].forEach(function (q) { g4 += Z.grain(q[0], q[1], q[2], q[3]); });
+g4 += Z.spore(230, 296, 1, -18) + Z.spore(470, 244, .9, 12) + Z.spore(340, 470, 1, 4) + Z.spore(150, 616, .9, 22);
+panel(3, "باسيلس سيريوس… نايمة جوه جرثومة", D + g4 + lab(340, 470, 500, 380, "جرثومة", OLIVE) + tag("Bacillus cereus", 320, 80, OLIVE));
+// 5 boiling: the ordinary bacteria die, the spore comes out whole
+var b5 = D + Z.wall(560) + Z.counter(560, 180, 460) + Z.flame(320, 556, 240, 1) + Z.pot(320, 552, { w: 320, h: 230, lid: 0, lvl: .78, T: function () { return 100; }, steam: 1 });
+var ins5 = '<clipPath id="i5"><circle r="120"/></clipPath><circle r="120" fill="#e9f0f4"/><g clip-path="url(#i5)">' + Z.bac(-40, -40, .9, 20, { dead: 1 }) + Z.bac(50, 50, .8, -30, { dead: 1 }) + Z.spore(30, -30, 1.5, 0) + '</g><circle r="120" fill="none" stroke="' + ORANGE + '" stroke-width="4"/>';
+panel(4, "الغليان بيموّتها… والجرثومة سليمة", b5 + '<g transform="translate(440 190)">' + ins5 + '</g>' + xmark(360, 110, .6) + vmark(520, 110, .8) + Z.thermo(70, 200, 300, 100, { read: true }));
+// 6 it wakes up and multiplies, ×2 every half hour
+var b6 = D + Z.spore(150, 200, 1.6, 0, { crack: 1 }) + Z.bac(260, 210, 1, 0) + '<path d="M196 200 L214 206" stroke="' + INK + '" stroke-width="2"/>';
+var gen = [[1, 380], [2, 480], [4, 600]]; var b6b = "";
+for (var n = 0; n < 8; n++) b6b += Z.bac(130 + (n % 4) * 120, 430 + Math.floor(n / 4) * 90 + (n % 2) * 20, .9, (n * 37) % 60 - 30);
+panel(5, "تصحى… وتتكاثر كل نص ساعة", b6 + b6b + Z.clock(520, 160, 60, 6.5, { arc: .5 }) + T("30 دقيقة", 520, 255, 22, ORANGE) + T("1 → 2 → 4 → 8", 320, 700, 34, INK));
+// 7 the toxin; fire kills the bacteria, the toxin stays
+var b7 = D + Z.bac(220, 280, 1.4, -10, { dead: 1 }) + Z.bac(430, 330, 1.2, 25, { dead: 1 }) + xmark(220, 200, .7) + xmark(430, 250, .7) + lab(430, 330, 330, 160, "البكتيريا ماتت", INK) + Z.flame(320, 700, 420, 1.4);
+for (var k = 0; k < 10; k++) b7 += Z.toxin(120 + (k * 53) % 400, 470 + (k * 37) % 140, 1.3, 1);
+panel(6, "السم… النار مابتأثرش فيه", b7 + lab(150, 560, 90, 460, "السم", ORANGE) + "");
+// 8 the bio line: the kitchen blurred behind, a hand taps the link
+var bg8 = '<g filter="url(#rzBlur)" opacity=".75">' + Z.wall(560) + Z.counter(560, 180, 460) + Z.pot(320, 552, { w: 320, h: 230, cut: false }) + '</g><rect width="640" height="786" fill="#eee5d0" opacity=".35"/>';
+var arm = '<path d="M300 800 L318 560 L372 566 L390 800 Z" fill="#a9c3dc" stroke="#2a2016" stroke-width="2.4"/>' + PERSON.hand([344, 540], -1.62, "point", 1, 3.0, PERSON.colors);
+panel(7, "دوس على اللينك اللي في البايو", D + bg8 + Z.phone(320, 380, 1.4, { tap: 1 }) + arm + '<rect x="200" y="40" width="240" height="44" rx="22" fill="#e9b949" stroke="' + INK + '" stroke-width="2"/>' + T("اللينك في البايو ↑", 320, 70, 22, INK, 900));
+// 9 the big closed pot at night: heat trapped like a blanket, the centre stays in the danger zone
+var b9 = D + Z.wall(560) + Z.nightWin(400, 60, 180, 140, 1) + Z.counter(560, 160, 480) + Z.pot(320, 552, { w: 340, h: 250, lid: 1, T: potT(55, 30), trap: 1, grain: true }) + Z.thermo(80, 230, 270, 55, { band: 1 });
+panel(8, "الحلّة المقفولة بتحبس السخونية", b9 + '<g transform="translate(250 120)"><rect x="-60" y="-60" width="120" height="120" fill="#eee5d0" stroke="' + INK + '" stroke-width="1.6"/>' + Z.blanket(.9) + '</g>' + lab(320, 485, 190, 660, "حبة في النص", INK));
+// 10 the wide tray: the heat leaves fast
+var b10 = D + Z.wall(560) + Z.counter(560, null) + Z.tray(320, 548, 440, { T: function () { return 30; }, steam: 1, out: 1 }) + Z.thermo(70, 200, 300, 22, { band: 1, read: true });
+panel(9, "صينية واسعة… السخونية تطلع بسرعة", b10 + tag("صينية واسعة", 320, 600, OLIVE));
+// 11 the graph: pot vs tray, hours in the danger zone
+var potC = function (h) { return 8 + 87 * Math.exp(-h / 4.2); }, trayC = function (h) { return h < 1 ? 95 - 60 * h : Math.max(4, 35 * Math.exp(-(h - 1) * 2.2) + 4); };
+panel(10, "ساعات جوه منطقة الخطر", D + Z.graph(110, 170, 470, 420, 10, [{ fn: potC, col: ORANGE }, { fn: trayC, col: BLUE }], { step: 2, xlab: "ساعات" }) +
+  T("الحلّة", 470, 330, 26, ORANGE) + T("الصينية", 220, 560, 26, BLUE) + '<g transform="translate(560 120) scale(.3)">' + Z.pot(0, 0, { w: 300, h: 200, cut: false }) + '</g>');
+// 12 the fridge within an hour (the myth: wait till it cools ✗)
+panel(11, "ماتستناش أكتر من ساعة", D + Z.wall(700) + Z.fridge(260, 720, 1.25, { item: 1 }) + Z.clock(530, 170, 66, 1, { arc: 1 / 12 * 12 * 0 + .999, arcCol: BLUE }) + T("ساعة", 530, 270, 28, BLUE));
+// 13 recap icons
+var r13 = D + box(170, 200, 200, Z.tray(0, 40, 160, {}) ) + box(470, 200, 200, '<g transform="translate(0 90) scale(.42)">' + Z.fridge(0, 0, 1, { item: 1 }) + '</g>') +
+  box(170, 520, 200, '<rect x="-56" y="-50" width="112" height="100" rx="8" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2.4"/><rect x="-56" y="-50" width="112" height="26" fill="' + ORANGE + '" stroke="' + INK + '" stroke-width="2.4"/>' + T("يوم", 0, 30, 30, INK)) +
+  box(470, 520, 200, '<g transform="translate(0 60) scale(.55)">' + Z.microwave(0, 0, 1, { on: true, steam: 1 }) + '</g>');
+panel(12, "برّده… تلاجة… يوم… مرة واحدة", r13 + '<circle cx="60" cy="110" r="18" fill="#eee5d0" stroke="' + INK + '" stroke-width="1.6"/>' + T("1", 60, 118, 20, INK));
+// 14 the odd fact: fried rice syndrome
+var b14 = D + Z.wall(560) + Z.counter(560, 140, 500) + Z.flame(320, 556, 260, 1.2) + Z.wok(300, 470, 1.1) + Z.sunIcon(130, 120, 34) + '<path d="M190 120 H450" stroke="' + INK + '" stroke-width="2.4" stroke-dasharray="10 8"/>' + Z.moonIcon(510, 120, 34);
+panel(13, "«متلازمة الرز المقلي»", b14 + tag("متلازمة الرز المقلي", 320, 230, ORANGE));
+// 15 not the microwave, the pot
+panel(14, "الغلطان مش الميكرويف… الحلّة", D + Z.wall(560) + Z.counter(560, null) + Z.microwave(170, 540, .75, { on: true }) + vmark(170, 330, 1.3) + Z.pot(470, 552, { w: 220, h: 160, cut: false }) + xmark(470, 300, 1.5));
+document.getElementById("s").innerHTML = out;
+</script></body></html>
