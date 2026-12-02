@@ -37,7 +37,7 @@ elif mode == "video":
         a, b = span(c); d = b - a; x, y, w, h = C["rects"][c["rect"]]
         args += ["-ss", str(c["ss"]), "-t", f"{d:.3f}", "-i", os.path.join(HERE, c["src"])]
         fd = c.get("fade", 0.12 if c["rect"] == "intro" else 0.3)
-        fade = f",fade=t=in:st=0:d={fd}:alpha=1,fade=t=out:st={d - fd:.3f}:d={fd}:alpha=1" if fd else f",fade=t=out:st={d - .25:.3f}:d=.25:alpha=1"
+        fade = f",fade=t=in:st=0:d={fd}:alpha=1,fade=t=out:st={d - fd:.3f}:d={fd}:alpha=1" if fd else f",fade=t=out:st={d - 0.25:.3f}:d=0.25:alpha=1"
         fl.append(f"[{k + 1}:v]fps=60,scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},format=yuva420p{fade},setpts=PTS-STARTPTS+{a:.3f}/TB[c{k}]")
         fl.append(f"[{last}][c{k}]overlay={x}:{y}:eof_action=pass:enable='between(t,{a:.3f},{b:.3f})'[v{k}]"); last = f"v{k}"
     args += ["-filter_complex", ";".join(fl), "-map", f"[{last}]", "-map", "0:a", "-c:v", "libx264", "-profile:v", "high", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p", "-r", "60", "-c:a", "copy", "-movflags", "+faststart", out]
