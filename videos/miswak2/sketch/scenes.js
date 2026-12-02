@@ -284,14 +284,14 @@ shot(21, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() +
 shot([21, 1], still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + brand() + vid("pocket", u, 320, 410, 330, 586, -2, at(u, 0, .4)) + G("", Z.chip(320, 740, "بغطا للجيب", ORANGE), at(u, .3, .3)); });
 shot([21, 2], still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + brand() + vid("bag", u, 320, 410, 330, 586, 2, at(u, 0, .4)) + G("", Z.chip(320, 740, "في الشنطة", ORANGE), at(u, .3, .3)); });
 // 22 · the oddest: rinsing with water after the paste washes off the fluoride; just spit
-shot(22, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + tube(230, 250, .95, 1) + shield(470, 260, at(u, .3, .4)) + G("", glass(200, 560) + cross(200, 560, 1.1, at(u, d * .35, .5)), at(u, d * .25, .3)) + G("", Z.chip(460, 600, "تِفّ بس", OLIVE) + check(460, 520, 1, at(u, d * .8, .4), OLIVE), at(u, d * .7, .3)); });
+shot(22, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + tube(230, 250, .95, 1) + shield(470, 260, at(u, .3, .4) * (1 + .05 * Math.sin(t * 3))) + G("", G("rotate(" + f(3 * Math.sin(t * 2.6)) + " 200 630)", glass(200, 560)) + cross(200, 560, 1.1, at(u, d * .35, .5)), at(u, d * .25, .3)) + G("", Z.chip(460, 600, "تِفّ بس", OLIVE) + check(460, 520, 1, at(u, d * .8, .4), OLIVE), at(u, d * .7, .3)); });
 // 23 · that was the story of the brush and the miswak (the host with the brush)
 shot(23, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + brand() + hostUp([[0, hold("show", { mouth: "smile" })]], u, t, 260); });
 // 24-25 · the offer: send the word «مسواك» in a message and get 10% off, for a limited time
 function offerCard() { return '<rect x="70" y="150" width="500" height="560" rx="24" fill="#fbf8f1" stroke="' + ORANGE + '" stroke-width="5" stroke-dasharray="14 10"/>' + T("عرض خاص", 320, 230, 46, ORANGE, 800) + T("لمتابعين الفيديو", 320, 280, 28, INK, 800); }
 shot(24, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return paper() + brand() + G("", offerCard(), at(u, 0, .4)) + vid("pocket", u - .6, 320, 480, 230, 300, 0, at(u, .6, .4)); });
 shot(25, still(FULL[0], FULL[1], FULL[2]), function (u, d, t) {
-  return paper() + brand() + offerCard() + bubble(320, 380, 260, "مسواك", at(u, .2, .4)) + G("", N("10%", 320, 540, 110, ORANGE) + T("خصم", 320, 600, 30, INK, 800), at(u, d * .28, .4)) + G("", Z.chip(320, 670, "لفترة محدودة", INK), at(u, d * .72, .3));
+  return paper() + brand() + offerCard() + bubble(320, 380 + 5 * Math.sin(t * 2.5), 260, "مسواك", at(u, .2, .4)) + G("translate(320 560) scale(" + f(1 + .04 * Math.sin(t * 3.2)) + ") translate(-320 -560)", N("10%", 320, 540, 110, ORANGE) + T("خصم", 320, 600, 30, INK, 800), at(u, d * .28, .4)) + G("", Z.chip(320, 670, "لفترة محدودة", INK), at(u, d * .72, .3));
 });
 
 // ── opening card, bumper and summary art ──
@@ -301,8 +301,8 @@ SCENE.intro = function (svg, t, li) {
   // line 2: the host with the brush, a comment bubble
   var s = "", k;
   if (li === 0) s += Z.branch([[700, 40], [560, 70], [450, 130], [370, 220], [330, 320]], { w: 10, leaf: 58, berries: true }) + Z.branch([[700, 280], [600, 280], [520, 310], [470, 370]], { w: 8, leaf: 48, ph: 2 }) + Z.stick(140, 540, 350, 360, 26, { fray: 1 }) + Z.line([[350, 360], [362, 342], [378, 310]], "#d6cbb0", 9);
-  if (li === 1) { k = ease((t - LN[1].start) / .4); s += G("", Z.stick(330, 250, 590, 250, 28, { fray: 1 }) + G("translate(170 470) scale(1.9)", Z.heldBrush()) + T("ولا", 300, 380, 60, ORANGE, 800), k); }
-  if (li >= 2) { var u2 = t - LN[2].start; s += G("", puppet([[0, hold("show", { brows: "raised" })]], u2, t, 150, 1100, 1140, { talk: true }) + bubble(440, 70, 300, "الفرشاة؟ المسواك؟", ease((u2 - .3) / .4)), ease(u2 / .4)); }
+  if (li === 1) { k = ease((t - LN[1].start) / .4); var b1 = 6 * Math.sin(t * 2.2); s += G("", G("translate(0 " + f(b1) + ")", Z.stick(330, 250, 590, 250, 28, { fray: 1 })) + G("translate(170 " + f(470 - b1) + ") scale(1.9)", Z.heldBrush()) + G("translate(300 380) scale(" + f(1 + .06 * Math.sin(t * 3)) + ")", T("ولا", 0, 0, 60, ORANGE, 800)), k); }
+  if (li >= 2) { var u2 = t - LN[2].start; s += G("", puppet([[0, hold("show", { brows: "raised" })]], u2, t, 150, 1100, 1140, { talk: true }) + bubble(440, 70 + 6 * Math.sin(t * 2.4), 300, "الفرشاة؟ المسواك؟", ease((u2 - .3) / .4)), ease(u2 / .4)); }
   return s;
 };
 SCENE.bumper = function (u, t) { return G("translate(20 120) scale(.55)", Z.heldBrush()) + Z.stick(100, 60, 170, 20, 12, { fray: 1 }); };
