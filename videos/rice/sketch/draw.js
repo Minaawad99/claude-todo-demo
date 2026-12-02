@@ -118,7 +118,8 @@ function bac(x, y, s, rot, o) {
   if (!dead) for (var i = 0; i < 4; i++) { var ax = -30 + i * 20; g += Pth("M" + ax + " " + (i % 2 ? 14 : -14) + " q6 " + f((i % 2 ? 10 : -10) + wob) + " 0 " + f(i % 2 ? 20 : -20) + " t0 " + f(i % 2 ? 18 : -18), null, 1.4, ' stroke="' + BACD + '"'); }
   g += R(-40, -14, 80, 28, col, 2.4, 14) + Pth("M-28 -5 H26", null, 2, ' stroke="' + mix("#b3ba78", "#d6d2c6", dead) + '" stroke-width="4"');
   if (dead) g += Pth("M-6 -16 L4 -2 L-4 6 L6 16", null, 2.4) ;
-  g = Gp("translate(" + f(x) + " " + f(y) + ") rotate(" + f(rot || 0) + ") scale(" + f(s) + ")", g, 1 - .35 * dead);
+  var jx = dead ? 0 : 5 * s * Math.sin(t * 1.8 + x * .7), jy = dead ? 0 : 4 * s * Math.cos(t * 1.5 + y * .5);
+  g = Gp("translate(" + f(x + jx) + " " + f(y + jy) + ") rotate(" + f((rot || 0) + (dead ? 0 : 6 * Math.sin(t * 1.2 + x))) + ") scale(" + f(s) + ")", g, 1 - .35 * dead);
   if (o.toxin > 0) { for (var j = 0; j < 6; j++) { var u = (t * .4 + j / 6) % 1, a = j * 1.05 + rot * .02, r = (40 + 50 * u) * s; g += toxin(x + Math.cos(a) * r, y + Math.sin(a) * r, s * .8, cl(o.toxin) * (u < .15 ? u / .15 : 1)); } }
   return g;
 }
@@ -226,7 +227,8 @@ function clock(cx, cy, r, hrs, o) {
 // a warning triangle with «!»
 function warn(cx, cy, s) { return Gp("translate(" + f(cx) + " " + f(cy) + ") scale(" + f(s) + ")", Pth("M0 -46 L50 40 H-50 Z", "#e9b949", 3.4) + R(-5, -18, 10, 34, INK, 0, 4) + '<circle cy="28" r="6" fill="' + INK + '"/>'); }
 // a window with the night sky and the moon (behind the stove at night)
-function nightWin(x, y, w, h, k) { var g = R(x, y, w, h, mix("#cfe0ee", "#2c3446", k), 3) + Pth("M" + f(x + w / 2) + " " + y + " V" + f(y + h) + " M" + x + " " + f(y + h / 2) + " H" + f(x + w), null, 3); if (k > .3) g += Gp("", '<circle cx="' + f(x + w * .72) + '" cy="' + f(y + h * .28) + '" r="16" fill="#f1e6c0"/><circle cx="' + f(x + w * .78) + '" cy="' + f(y + h * .24) + '" r="14" fill="' + mix("#cfe0ee", "#2c3446", k) + '"/>', cl((k - .3) / .4)); return g; }
+function nightWin(x, y, w, h, k) { var g = R(x, y, w, h, mix("#cfe0ee", "#2c3446", k), 3) + Pth("M" + f(x + w / 2) + " " + y + " V" + f(y + h) + " M" + x + " " + f(y + h / 2) + " H" + f(x + w), null, 3); if (k > .3) { for (var si = 0; si < 6; si++) g += '<circle cx="' + f(x + 12 + rnd(si) * (w * .5)) + '" cy="' + f(y + 10 + rnd(si + 7) * (h - 20)) + '" r="' + f(1.5 + 1.5 * Math.abs(Math.sin(now() * 2 + si))) + '" fill="#f1e6c0" opacity="' + f(cl(k) * .9) + '"/>'; }
+  if (k > .3) g += Gp("", '<circle cx="' + f(x + w * .72) + '" cy="' + f(y + h * .28) + '" r="16" fill="#f1e6c0"/><circle cx="' + f(x + w * .78) + '" cy="' + f(y + h * .24) + '" r="14" fill="' + mix("#cfe0ee", "#2c3446", k) + '"/>', cl((k - .3) / .4)); return g; }
 // a blanket (analogy thumbnail): folded quilt with stitching
 function blanket(s) { return Gp("scale(" + f(s) + ")", Pth("M-50 -20 Q0 -40 50 -20 L56 30 Q0 14 -56 30 Z", "#d79b8e", 2.4) + Pth("M-44 -6 Q0 -22 44 -6 M-48 10 Q0 -4 48 10", null, 1.6, ' stroke-dasharray="5 5"') + Pth("M-30 -44 q8 -12 0 -22 M0 -48 q8 -12 0 -22 M30 -44 q8 -12 0 -22", null, 3, ' stroke="' + ORANGE + '"')); }
 // a phone in a hand, the bio link: o.tap 0..1 (finger down), o.glow

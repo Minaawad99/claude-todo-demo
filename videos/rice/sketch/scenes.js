@@ -178,7 +178,7 @@ function boilPot(t, o) { o = o || {}; var fl = o.flame == null ? 1.3 : o.flame;
 function micro(k, inner) { return G("translate(500 170) scale(.8)", '<clipPath id="mic"><circle r="120"/></clipPath><circle r="120" fill="#e9f0f4"/><g clip-path="url(#mic)">' + inner + '</g><circle r="120" fill="none" stroke="' + ORANGE + '" stroke-width="4"/>', k); }
 // the closed pot at night (lines 12–17)
 function nightPot(t, o) { o = o || {};
-  return kitchen({ hob: true, win: o.win == null ? 1 : o.win }) + Z.pot(320, 552, { w: 340, h: 250, lid: 1, T: potT(o.Tc || 55, o.Te || 30), trap: o.trap || 0, grain: o.grain, steam: o.steam == null ? .6 : o.steam }); }
+  return kitchen({ hob: true, win: o.win == null ? 1 : o.win }) + Z.pot(320, 552, { w: 340, h: 250, lid: 1, T: potT(o.Tc || 55, o.Te || 30), trap: o.trap || 0, grain: o.grain, steam: o.steam == null ? .9 : Math.max(.6, o.steam) }); }
 // a bacterium cloud in the rice (line 17): count n olive rods scattered in the pot
 function bugsIn(n, t) { var s = ""; for (var i = 0; i < n; i++) s += Z.bac(190 + (hash(i) * 260), 380 + hash(i + 40) * 140, .28, hash(i + 9) * 180); return s; }
 function chip(txt, x, y, col, k) { k = pop(k); if (k <= 0) return ""; var w = txt.length * 13 + 30; return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k) + ')', '<rect x="' + f(-w / 2) + '" y="-20" width="' + w + '" height="40" rx="8" fill="' + col + '"/>' + T(txt, 0, 8, 21, "#fbf8f1", 800)); }
@@ -186,12 +186,12 @@ function chip(txt, x, y, col, k) { k = pop(k); if (k <= 0) return ""; var w = tx
 // 4 · the rule: a thermometer, 8 to 63 degrees is the danger zone
 shot(4, still(320, 393, 1), function (u, d, t) { return stage(Z.thermo(250, 110, 520, 100 - 60 * at(u, .3, 2.5), { band: 0 }) + G("", T("قاعدة", 470, 200, 40, INK, 800), at(u, .2, .4)) + numBox("1", 470, 270, at(u, .5, .3), 30)); });
 shot([4, 4], still(320, 393, 1), function (u, d, t) {
-  var k = at(u, 0, 1.4); return stage(Z.thermo(250, 110, 520, 40 + 3 * Math.sin(t * 2), { band: k, bw: 60 }) + G("", T("8°", 450, 600, 34, ORANGE, 800), at(u, .1, .3)) + G("", T("63°", 450, 240, 34, ORANGE, 800), at(u, 1.1, .3)));
+  var k = at(u, 0, 1.4); return stage(Z.thermo(250, 110, 520, 40 + 3 * Math.sin(t * 2), { band: k, bw: 60 }) + G("", T("8°", 450, 600, 34, ORANGE, 800), at(u, .1, .3)) + G("", T("63°", 450, 240, 34, ORANGE, 800), at(u, 1.1, .3)) + arrow(420 + 8 * Math.sin(t * 3), 600 - 10, 330, 590, ORANGE, 3, at(u, .2, .3)));
 });
 shot([4, 6], still(320, 393, 1), function (u, d, t) {
   var p = .5 + .5 * Math.sin(t * 4);
   return stage(Z.thermo(250, 110, 520, 40 + 3 * Math.sin(t * 2), { band: 1, bw: 60 }) + G("", T("منطقة", 460, 380, 40, ORANGE) + T("الخطر", 460, 430, 40, ORANGE), at(u, 0, .3)) + Z.warn(460, 270, .7 + .05 * p) +
-    T("سخن", 470, 150, 26, INK, 700) + T("تلاجة", 470, 680, 26, BLUE, 700));
+    T("سخن", 470, 150, 26, INK, 700) + T("تلاجة", 470, 680, 26, BLUE, 700) + arrow(400 + 10 * Math.sin(t * 3), 300, 330 + 10 * Math.sin(t * 3), 300, ORANGE, 4, 1) + arrow(400 + 10 * Math.sin(t * 3), 560, 330 + 10 * Math.sin(t * 3), 560, ORANGE, 4, 1));
 });
 // 5 · why rice? — grains, close, and a big «؟»
 var GR = [[170, 300, 260, -18], [430, 250, 250, 12], [300, 470, 280, 4], [140, 620, 240, 22], [470, 600, 260, -10]];
@@ -220,7 +220,7 @@ shot([7, 2], still(320, 393, 1), function (u, d, t) {
 shot(8, still(320, 393, 1), function (u, d, t) {
   var c = at(u, .4, d + 1.4), Tn = 100 - 45 * c;
   return stage(boilPot(t, { flame: 1.3 * (1 - at(u, .2, .4)), boil: 1 - at(u, .2, 1), steam: 1 - .6 * c, T: function () { return Tn; } }) + Z.thermo(70, 230, 280, Tn, { band: at(u, .9, .6) }) + N(Math.round(Tn) + "°", 70, 205, 26, Tn < 63 ? ORANGE : INK) +
-    micro(1, Z.spore(0, 0, 2 + .1 * Math.sin(t * 6) * c, 0, { crack: 0 })) + G("", T("؟", 160, 120, 90, ORANGE, 800), 1 - at(u, .8, .4)));
+    micro(1, Z.spore(0, 0, 2 + .18 * Math.sin(t * 5), 6 * Math.sin(t * 2), { crack: 0 })) + G("", T("؟", 160, 120, 90, ORANGE, 800), 1 - at(u, .8, .4)));
 });
 // 9 · it wakes… multiplies… doubling about every half hour
 function colony(n, t, k) { var s = "", P = [[0, 0], [0, 40], [70, -20], [70, 20], [-70, -20], [-70, 20], [0, -40], [130, 0]]; for (var i = 0; i < n; i++) s += G("", Z.bac(-40 + P[i][0] * 1.2, 380 + P[i][1] * 3, .8, (i * 47) % 70 - 35), i === n - 1 ? k : 1); return s; }
@@ -320,17 +320,17 @@ shot([20, 5], fly(MID, [470, 540, 1.8], 1.8), function (u, d, t) { return recap(
 // 21 · the oddest: this poisoning has a name in medical books: «fried rice syndrome»
 function book(k) { return G("", '<path d="M-150 -90 Q-75 -110 0 -86 Q75 -110 150 -90 V100 Q75 80 0 104 Q-75 80 -150 100 Z" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2.6"/><path d="M0 -86 V104" stroke="' + INK + '" stroke-width="2"/>' +
   [0, 1, 2, 3, 4].map(function (i) { return '<path d="M-130 ' + (-56 + i * 26) + ' H-24 M24 ' + (-56 + i * 26) + ' H130" stroke="#c6c6c0" stroke-width="5"/>'; }).join(""), k); }
-shot(21, still(320, 393, 1), function (u, d, t) { return stage(G("translate(320 430)", book(at(u, .3, .4))) + G("", T("؟!", 320, 200, 90, ORANGE, 800), at(u, 0, .3))); });
-shot([21, 3], still(320, 393, 1), function (u, d, t) { return stage(G("translate(320 430)", book(1)) + tag("متلازمة الرز المقلي", 320, 230, at(u, 0, .3), 30, ORANGE) + G("translate(320 430) scale(.55)", Z.wok(0, 0, 1)) + Z.steamUp(320, 410, 120, 5, 1, 120, 10)); });
+shot(21, still(320, 393, 1), function (u, d, t) { return stage(G("translate(320 430) rotate(" + f(1.5 * Math.sin(t * 1.4)) + ")", book(at(u, .3, .4))) + G("", T("؟!", 320, 200, 90, ORANGE, 800), at(u, 0, .3))); });
+shot([21, 3], still(320, 393, 1), function (u, d, t) { return stage(G("translate(320 430)", book(1)) + tag("متلازمة الرز المقلي", 320, 230, at(u, 0, .3), 30, ORANGE) + G("translate(320 430) scale(.55)", Z.wok(0, 0, 1)) + Z.steamUp(320, 410, 160, 8, 1, 180, 14)); });
 // 22 · restaurants boiled the rice in the morning, left it out all day, and fried it for customers at night
 function sky(k) { return Z.sunIcon(130, 110, 32) + G("", '<path d="M190 110 H450" stroke="' + INK + '" stroke-width="2.4" stroke-dasharray="10 8"/>', k) + G("", Z.moonIcon(510, 110, 32), k); }
 shot([22, 1], still(320, 393, 1), function (u, d, t) { return stage(kitchen({ hob: true }) + Z.sunIcon(130, 110, 32) + Z.flame(320, 556, 240, 1.3) + Z.pot(320, 528, { w: 300, h: 210, lid: 0, lvl: .55, T: function () { return 100; }, steam: 1, boil: 1 })); });
 shot([22, 2], still(320, 393, 1), function (u, d, t) { var k = at(u, 0, d); return stage(kitchen() + sky(k) + Z.pot(320, 552, { w: 300, h: 210, lid: 0, lvl: .55, T: potT(70 - 40 * k, 50 - 25 * k), steam: 1 - k }) + G("", bugsIn(Math.floor(30 * k), t), 1)); });
 shot([22, 3], still(320, 393, 1), function (u, d, t) { return stage(kitchen({ hob: true }) + sky(1) + Z.flame(320, 556, 260, 1.4) + Z.wok(300, 500, 1.1) + Z.steamUp(300, 470, 220, 7, 1, 150, 14)); });
 // 23 · it's not the microwave… it's the pot
-shot(23, still(320, 393, 1), function (u, d, t) { return stage(kitchen() + Z.microwave(170, 540, .75, { on: true, steam: 1 }) + Z.pot(470, 552, { w: 220, h: 160, cut: false, lid: 1 })); });
-shot([23, 1], still(320, 393, 1), function (u, d, t) { return stage(kitchen() + Z.microwave(170, 540, .75, { on: true, steam: 1 }) + Z.pot(470, 552, { w: 220, h: 160, cut: false, lid: 1 }) + check(170, 330, 1.3, at(u, .1, .4), OLIVE)); });
-shot([23, 2], still(320, 393, 1), function (u, d, t) { return stage(kitchen() + Z.microwave(170, 540, .75, { on: true, steam: 1 }) + Z.pot(470, 552, { w: 220, h: 160, cut: false, lid: 1 }) + check(170, 330, 1.3, 1, OLIVE) + cross(470, 300, 1.5, at(u, .1, .4)) + G("", '<circle cx="470" cy="470" r="' + f(150 + 4 * Math.sin(t * 4)) + '" fill="none" stroke="' + ORANGE + '" stroke-width="4"/>', at(u, .3, .3))); });
+shot(23, still(320, 393, 1), function (u, d, t) { return stage(kitchen() + Z.microwave(170, 540, .75, { on: true, steam: 1 }) + Z.steamUp(150, 420, 100, 5, 1, 120, 12) + Z.pot(470, 552, { w: 220, h: 160, cut: false, lid: 1 })); });
+shot([23, 1], still(320, 393, 1), function (u, d, t) { return stage(kitchen() + Z.microwave(170, 540, .75, { on: true, steam: 1 }) + Z.steamUp(150, 420, 100, 5, 1, 120, 12) + Z.pot(470, 552, { w: 220, h: 160, cut: false, lid: 1 }) + check(170, 330, 1.3, at(u, .1, .4), OLIVE)); });
+shot([23, 2], still(320, 393, 1), function (u, d, t) { return stage(kitchen() + Z.microwave(170, 540, .75, { on: true, steam: 1 }) + Z.steamUp(150, 420, 100, 5, 1, 120, 12) + Z.pot(470, 552, { w: 220, h: 160, cut: false, lid: 1 }) + check(170, 330, 1.3, 1, OLIVE) + cross(470, 300, 1.5, at(u, .1, .4)) + G("", '<circle cx="470" cy="470" r="' + f(150 + 4 * Math.sin(t * 4)) + '" fill="none" stroke="' + ORANGE + '" stroke-width="4"/>', at(u, .3, .3))); });
 
 // ── opening card, bumper and summary art ──
 window.SCENE = window.SCENE || {};
@@ -338,14 +338,14 @@ function hookMan(t, face, o) {
   var hx = 304, hy = 640, hs = 2.1, br = (Math.sin(t * 1.7) + 1) / 2;
   var man = PERSON.front({ x: hx, y: hy, s: hs, legs: "stand", outfit: "home", breath: br, head: { tilt: 2 * Math.sin(t * .9) }, face: Object.assign({ eyes: Math.sin(t * 2.3) > .97 ? .05 : 1 }, face),
     arms: [{ to: [hx - 30 * hs, hy - 50 * hs], hand: "relaxed", bend: 1, front: true }, { to: [hx + 30 * hs, hy - 50 * hs], hand: "relaxed", bend: -1, front: true }] });
-  return Z.wall(600) + man.svg + '<path d="M' + (hx + 20) + ' ' + (hy - 140) + ' L' + (hx + 66) + ' ' + (hy - 200) + '" stroke="#a8a399" stroke-width="7" stroke-linecap="round"/>' + Z.plate(hx, hy - 110, 1.0, {}) + Z.counter(600, null);
+  return Z.wall(600) + man.svg + '<path d="M' + (hx + 20) + ' ' + (hy - 140) + ' L' + (hx + 66) + ' ' + (hy - 200) + '" stroke="#a8a399" stroke-width="7" stroke-linecap="round"/>' + Z.plate(hx, hy - 110, 1.0, {}) + Z.steamUp(hx - 60, hy - 150, 60, 4, .8, 70, 10) + Z.counter(600, null);
 }
 SCENE.intro = function (svg, t, li) {
   // line 0: he is about to eat yesterday's rice — ✗. line 1: the warning (poisoning). line 2: the microwave is crossed out
   var s = D(), l0 = LN[0], u0 = t - l0.start;
   if (li === 0) s += hookMan(t, { mouth: u0 < 1.2 ? "smile" : "o", eyes: u0 < 1.2 ? 1 : 1.2, brows: u0 < 1.2 ? "neutral" : "raised" }) + chip("بايت من امبارح", 150, 120, ORANGE, ease((u0 - .9) / .3)) + cross(500, 130, 1.4, ease((u0 - 1.6) / .4));
   if (li === 1) { var u1 = t - LN[1].start; s += hookMan(t, { mouth: "frown", brows: "worried" }) + Z.warn(500, 130, .9 * pop(u1 / .4)) + chip("تسمم", 150, 120, ORANGE, ease(u1 / .3)); }
-  if (li === 2) { var u2 = t - LN[2].start; s += Z.wall(600) + Z.counter(600, null) + Z.microwave(304, 590, 1.1, { on: true, steam: 1, time: "1:00" }) + cross(304, 380, 1.8, ease((u2 - 1.2) / .4)); }
+  if (li === 2) { var u2 = t - LN[2].start; s += Z.wall(600) + Z.counter(600, null) + Z.microwave(304, 590, 1.1, { on: true, steam: 1, time: "1:00" }) + Z.steamUp(304, 380, 160, 5, 1, 120, 14) + cross(304, 380, 1.8, ease((u2 - 1.2) / .4)); }
   return s;
 };
 SCENE.bumper = function (u, t) { return D() + '<rect x="0" y="150" width="180" height="60" fill="#d9d2c2"/>' + Z.flame(90, 152, 90, 1) + Z.pot(90, 140, { w: 110, h: 76, lid: 0, lvl: .6, T: function () { return 100; }, boil: 1, steam: .9 }); };
