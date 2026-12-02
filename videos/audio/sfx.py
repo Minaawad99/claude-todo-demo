@@ -270,6 +270,16 @@ def fx_rotor(d=4.0, rate=6.5):   # main rotor "chop": low thumps per blade pass 
 def fx_windmill(d=3.0):          # rotor coasting without the engine: slower chop, airy
     return fx_rotor(d, 4.2) * 0.6 + lp_fast(noise(int(d * SR)), 1200, 1) * 0.3 * env(int(d * SR), .5, .5)
 
+def fx_boil(d=3.0):           # a pot at a rolling boil: dense low bubbles over a soft rumble
+    return (bubbles(d, rate=34, lo=180, hi=700, decay=False) * 0.8 + lp_fast(noise(int(d * SR)), 300) * 0.25 * env(int(d * SR), 0.3, 0.4)).astype(np.float32)
+def fx_crickets(d=4.0):       # night: crickets chirping in short trains of 4.6 kHz pulses
+    n = int(d * SR); x = np.zeros(n, np.float32); tt = t_(0.012)
+    for k in range(int(d * 3)):
+        t0 = rng.uniform(0, max(0.01, d - 0.3)); f0 = rng.uniform(4300, 4900)
+        for j in range(4):
+            s = int((t0 + j * 0.03) * SR); p = (np.sin(2 * np.pi * f0 * tt) * np.hanning(len(tt))).astype(np.float32)
+            if s + len(p) < n: x[s:s + len(p)] += p * rng.uniform(.4, 1)
+    return x * 0.5
 FX = {k[3:]: v for k, v in globals().items() if k.startswith("fx_")}
 
 # ── music bed: soft chords + plucks, 84 bpm, voice band carved out ──

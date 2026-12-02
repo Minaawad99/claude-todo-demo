@@ -67,6 +67,11 @@ Captions in short chunks: `"chunk": 3.5` in `CFG`, and `SPLIT` for any chunk ove
 - Run the script through the `humanizer` skill. Keep the series devices above word for word.
 - Give the script in one copy-ready code block, then commit it.
 
+**The bio line (the user's rule, every video):** about 50–65 % in, after a small cliffhanger, «ولو عايز تعرف تعمل فيديوهات زي
+كده إزاي… دوس على اللينك اللي في البايو.» then «نرجع لـ…». On screen (the user's look, «الرز البايت»): when the line starts the
+episode's drawing blurs behind, a phone slides up and a hand (person kit) taps the link, with the yellow «اللينك في البايو ↑»
+pill; on «نرجع لـ…» the phone drops away and the blur clears. Code: `blurred()` and `bioHand()` in `videos/rice/sketch/shots.js`.
+
 ## 2. Voice
 
 **Settings:** Puck, model `gemini-3.8-flash-tts`, temperature 1:

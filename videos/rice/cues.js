@@ -43,7 +43,57 @@ a(L(SUMMARY) + 0.1, 'chime', 0.35); for (let k = 0; k < 5; k++) a(L(SUMMARY) + 0
 paper(L(ASK) + 0.1); a(L(ASK) + 0.3, 'pop', 0.4);                                                       // ask box
 
 // ── this episode: one or two sounds per line, matched to what moves (see videos/tides/cues.js) ──
-// e.g. lab(5, 0.4); ding(L(6) + 1.6); scribble(L(9) + 1.2); sea(L(0), L(PROMISE) - L(0) + 0.6, 0.45);
+// recordings the user is asked for (rice/sfx/px-<name>.mp3); until they arrive, each plays its synthesized stand-in
+const C = (i, k) => { const l = T[i], ch = JSON.parse(fs.readFileSync(__dirname + '/sketch/scenes.js', 'utf8').split('\n')[0].replace('window.CHUNKS = ', '').replace(/;$/, ''))[i]; return l.start + (l.end - l.start) * (ch[k] || 0); };
+const boil = (t, dur, g) => rec(t, 'boiling', g || 0.32, 0.5, dur, 1.0, 'boil', 0.3);
+const steam = (t, dur, g) => a(t, 'steam', g || 0.12, dur);
+// 0 «استنى!»: a record scratch stops the hook; the X writes itself; spoon on the bowl
+rec(L(0) + 0.02, 'record-scratch', 0.5, 0, 0.9, 1.0, 'whoosh', 0.35); rec(L(0) + 0.9, 'spoon', 0.35, 0, 0.6, 1.0, 'clink', 0.18); scribble(L(0) + 1.6);
+// 1 the warning sign, «تسمم»
+a(L(1) + 0.05, 'pop', 0.35); a(L(1) + 0.3, 'beep', 0.18);
+// 2 the microwave hums, then crossed out
+rec(L(2) + 0.05, 'microwave', 0.3, 0, 1.4, 1.0, 'hum', 0.12); scribble(L(2) + 1.2);
+// 4 the rule: the thermometer falls, the band fills, the warning
+a(L(4) + 0.4, 'pop', 0.3); lab(4, 3.0); ding(C(4, 6) + 0.1);
+// 5 «؟» over the grains
+a(L(5) + 0.3, 'pop', 0.3);
+// 6 the field, the bacteria appear, the tag, the fly in, «جرثومة»
+lab(6, 0.15); for (let k = 0; k < 4; k++) rec(C(6, 1) + 0.1 + k * 0.25, 'bubble-pop', 0.25, 0, 0.3, 1.0, 'pop', 0.18);
+paper(C(6, 2)); a(C(6, 3), 'whoosh', 0.22); a(C(6, 4) + 0.1, 'tick', 0.2);
+// 7 the gas lights, the pot boils, the microbes: ✗ and ✓
+rec(L(7) + 0.02, 'gas-ignite', 0.4, 0, 1.0, 1.0, 'spark', 0.25); boil(L(7) + 0.3, L(8) - L(7) + 0.6); steam(L(7) + 0.5, 3.0);
+a(C(7, 1), 'pop', 0.3); scribble(C(7, 1) + 0.8); scribble(C(7, 2) + 0.3);
+// 8 the flame goes off, the bubbling fades, the thermometer falls into the danger zone
+a(L(8) + 0.2, 'whoosh', 0.18); a(L(8) + 1.0, 'tick', 0.2);
+// 9 the spore cracks, then each split pops
+a(L(9) + 0.05, 'snip', 0.3); for (let k = 0; k < 4; k++) rec(C(9, 1) + k * 0.55, 'bubble-pop', 0.3, 0, 0.3, 1.0, 'pop', 0.25);
+rec(C(9, 1), 'clock-ticking', 0.22, 0, 3.0, 1.0, 'tick', 0.1); ding(C(9, 3) + 0.4);
+// 10 the poison comes off; the flame under it
+for (let k = 0; k < 6; k++) a(L(10) + 0.3 + k * 0.22, 'drip', 0.16); rec(C(10, 1) + 0.1, 'gas-ignite', 0.3, 0, 1.0, 1.0, 'sizzle', 0.2);
+// 11 the heat climbs; the bacteria die (✗ ✗), the poison stays (✓)
+a(L(11) + 0.2, 'sizzle', 0.16, 2.0); scribble(C(11, 2) + 0.5); scribble(C(11, 2) + 0.7); scribble(C(11, 3) + 0.6);
+// 12 the bin… ✗; night falls: crickets
+a(L(12) + 0.3, 'clank', 0.18); scribble(C(12, 2)); rec(C(12, 3) + 0.3, 'crickets', 0.22, 0, L(13) - C(12, 3) + 0.2, 1.0, 'crickets', 0.12);
+// 13 the bio line: blur whoosh, the phone slides up, the tap; 14 back to the pot
+a(L(13) + 0.02, 'whoosh', 0.3); rec(C(13, 2) + 0.5, 'phone-tap', 0.45, 0, 0.4, 1.0, 'notify', 0.25);
+a(L(14) + 0.02, 'whoosh', 0.28); rec(L(14) + 0.1, 'pot-lid', 0.35, 0, 0.8, 1.0, 'clank', 0.15);
+// 15–17 the closed pot at night: crickets, the trapped heat, the clock running through the night
+rec(L(15), 'crickets', 0.18, 2, L(18) - L(15), 1.0, 'crickets', 0.1); steam(L(15) + 0.4, 2.0, 0.08); paper(C(15, 3));
+a(L(16) + 0.1, 'whoosh', 0.2); lab(16, 1.4); rec(C(16, 2), 'clock-ticking', 0.25, 0, L(18) - C(16, 2), 1.0, 'tick', 0.1);
+for (let k = 0; k < 6; k++) rec(C(17, 2) + k * 0.35, 'bubble-pop', 0.22, 0, 0.3, 1.0, 'pop', 0.16);
+// 18 the rice poured onto the tray, the steam leaves, the graph draws
+rec(L(18) + 0.4, 'pour-rice', 0.4, 0, 1.6, 1.0, 'toner', 0.2); steam(C(18, 2), 2.2, 0.14); a(C(18, 3) + 0.1, 'whoosh', 0.18); lab(18, (C(18, 3) - L(18)) + 1.3);
+// 19 waiting: the clock; ✗; the fridge opens, the tray goes in
+rec(L(19), 'clock-ticking', 0.25, 0, C(19, 3) - L(19), 1.0, 'tick', 0.1); scribble(C(19, 3) + 0.05);
+rec(C(19, 4), 'fridge', 0.45, 0, 2.2, 1.0, 'thud', 0.2); ding(C(19, 4) + 0.9);
+// 20 the recap: a pop per box, the microwave beeps at the end
+for (let k = 1; k <= 4; k++) a(C(20, k) + 0.05, 'pop', 0.32); rec(C(20, 5) + 0.6, 'microwave', 0.35, 0, 1.2, 1.0, 'beep', 0.2);
+// 21 the book, the name
+paper(L(21) + 0.3); ding(C(21, 3) + 0.1); rec(C(21, 3) + 0.3, 'sizzle', 0.25, 0, 1.4, 1.0, 'sizzle', 0.14);
+// 22 morning boil, the day passes, the night fry
+boil(C(22, 1), 1.8, 0.26); rec(C(22, 2), 'clock-ticking', 0.2, 0, 1.8, 1.0, 'tick', 0.08); rec(C(22, 3), 'sizzle', 0.4, 0, L(23) - C(22, 3) + 0.3, 1.0, 'sizzle', 0.2);
+// 23 ✓ the microwave, ✗ the pot
+scribble(C(23, 1) + 0.1); scribble(C(23, 2) + 0.1); ding(C(23, 2) + 0.5);
 
 // music plays only when sfx.py is run with --music, and that only when the user asked for music in this video
 const MUSIC = has('music-soft') ? 'music-soft' : null;
