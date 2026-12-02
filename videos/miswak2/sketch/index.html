@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>الفرشاة ولا المسواك؟ — إيه الحكاية؟</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&family=Noto+Serif:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  /* «إيه الحكاية؟» — the «الرسم الهندسي» look, measured from 20 reference videos (videos/_reference/tabizzay/STYLE.md).
+     360×640 canvas (render.js SCALE 3 → 1080×1920). Reference sizes are at 720 wide, so here they are halved.
+     Phases, all driven by TIMING: intro card (hook lines) → bumper (promise line) → panel + captions → summary card → ask box. */
+  :root { --paper: #eee5d0; --ink: #2a2016; --mute: #8f8576; --orange: #bd552f; --blue: #4a6f8a; --olive: #5e653a; --tan: #ddd2b8; }
+  html, body { margin: 0; background: var(--paper); }
+  .canvas { position: relative; width: 360px; height: 640px; background: var(--paper); overflow: hidden; font-family: "Noto Sans Arabic", sans-serif; color: var(--ink); }
+  .layer { position: absolute; inset: 0; }
+  /* the main card: one 1px frame 14px in, the panel fills its top, a rule, the caption */
+  #frame { position: absolute; left: 14px; top: 14px; width: 332px; height: 612px; box-sizing: border-box; border: 1.1px solid var(--ink); }
+  .panel { position: absolute; left: 15px; top: 15px; width: 330px; height: 405px; overflow: hidden; }
+  .panel svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #rule { position: absolute; left: 32px; right: 32px; top: 431px; border-top: .6px solid var(--ink); }
+  #wm { position: absolute; left: 0; right: 0; top: 440px; text-align: center; font: 500 8.5px "Noto Sans Arabic"; color: #b3a995; }
+  #cap { position: absolute; left: 30px; right: 30px; top: 458px; text-align: center; font: 700 14px/1.75 "Noto Sans Arabic", sans-serif; }
+  .k-o { color: var(--orange); } .k-b { color: var(--blue); } .k-g { color: var(--olive); } .k-gr { color: var(--mute); }
+  .k-u { text-decoration: underline; text-decoration-thickness: 1.2px; text-underline-offset: 4px; }
+  /* cards (intro + summary): paper, double frame drawn as SVG so it can draw itself in, crop marks outside the corners */
+  .card { position: absolute; inset: 0; background: var(--paper); display: none; }
+  .card .chrome { position: absolute; inset: 0; width: 360px; height: 640px; }
+  .logo { position: absolute; right: 30px; top: 28px; display: flex; align-items: center; gap: 4px; font: 500 8px "Noto Sans Arabic"; color: #6f6556; }
+  .logo svg { width: 11px; height: 11px; }
+  #intro .cat { position: absolute; left: 0; right: 0; top: 100px; text-align: center; font: 600 8px "Noto Sans Arabic"; color: var(--orange); }
+  #intro .r { position: absolute; left: 157px; width: 46px; border-top: .6px solid var(--ink); }
+  #intro .hook { position: absolute; left: 26px; right: 26px; top: 124px; min-height: 80px; text-align: center; font: 800 17px/1.6 "Noto Sans Arabic"; }
+  #intro .hook span { transition: none; }
+  #introArt { position: absolute; left: 28px; top: 236px; width: 304px; height: 330px; }
+  #bumper { position: absolute; inset: 0; display: none; background: var(--paper); }
+  #bumper svg { position: absolute; left: 90px; top: 98px; width: 180px; height: 200px; }
+  #bumper .name { position: absolute; left: 0; right: 0; top: 310px; text-align: center; font: 700 22px "Noto Sans Arabic"; }
+  #bumper .sub { position: absolute; left: 0; right: 0; top: 352px; text-align: center; font: 600 9.5px "Noto Sans Arabic"; }
+  /* summary card */
+  #outro .q { position: absolute; left: 28px; right: 28px; top: 50px; font: 800 12.5px/1.55 "Noto Sans Arabic"; }
+  #outro .art { position: absolute; left: 28px; right: 28px; top: 98px; height: 140px; background: var(--tan); overflow: hidden; }
+  #outro .art svg { width: 100%; height: 100%; display: block; }
+  #outro .leg { position: absolute; left: 28px; right: 28px; top: 246px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 10px; font: 600 7.5px "Noto Sans Arabic"; }
+  #outro .leg b { display: inline-grid; place-items: center; width: 10px; height: 10px; border: .8px solid var(--ink); border-radius: 50%; font: 700 6px "Noto Serif"; margin-left: 4px; vertical-align: -2px; }
+  #outro .stat { position: absolute; left: 28px; right: 28px; top: 290px; display: flex; align-items: center; gap: 9px; }
+  #outro .stat .n { font: 800 34px/1 "Noto Serif", serif; color: var(--orange); direction: ltr; white-space: nowrap; }
+  #outro .stat .t { font: 700 8px/1.55 "Noto Sans Arabic"; }
+  #outro .pts { position: absolute; left: 28px; right: 28px; top: 342px; border-top: .6px solid var(--ink); padding-top: 7px; font: 600 7.5px/1.75 "Noto Sans Arabic"; }
+  #outro .more { margin-top: 5px; font: 500 6.8px/1.6 "Noto Sans Arabic"; color: var(--mute); }
+  #outro .ask { position: absolute; left: 34px; right: 34px; top: 448px; height: 120px; border: 1px solid var(--ink); text-align: center; display: none; }
+  #outro .ask::after { content: ""; position: absolute; inset: 3px; border: .5px solid var(--ink); }
+  #outro .ask .l1 { margin-top: 20px; font: 600 9px "Noto Sans Arabic"; }
+  #outro .ask .l2 { margin-top: 6px; font: 700 12px "Noto Sans Arabic"; }
+  #outro .ask .l3 { margin-top: 8px; font: 700 13px "Noto Sans Arabic"; color: var(--orange); }
+  #outro .ask .blank { display: inline-block; width: 64px; border-bottom: 1.2px solid var(--orange); margin: 0 4px; position: relative; height: 14px; vertical-align: -2px; }
+  #outro .ask .caret { position: absolute; left: 4px; bottom: 2px; width: 1.4px; height: 13px; background: var(--ink); }
+</style></head>
+<body>
+<div class="canvas">
+  <div class="layer" id="main">
+    <div class="panel"><svg id="panelA" viewBox="0 0 640 786" preserveAspectRatio="xMidYMid slice"></svg><svg id="panelB" viewBox="0 0 640 786" preserveAspectRatio="xMidYMid slice"></svg></div>
+    <div id="frame"></div><div id="rule"></div><div id="wm"></div><div id="cap"></div>
+  </div>
+  <div class="card" id="intro"><svg class="chrome" id="introChrome"></svg>
+    <div class="logo"><span>إيه الحكاية؟</span><svg viewBox="0 0 200 200"><use href="#mark"/></svg></div>
+    <div class="cat">صحة وعادات</div><div class="r" style="top:118px"></div><div class="hook" id="hook"></div><div class="r" id="hookRule" style="top:214px"></div>
+    <svg id="introArt" viewBox="0 0 608 660"></svg></div>
+  <div id="bumper"><svg id="bumperArt" viewBox="0 0 180 200"></svg><div class="name">إيه الحكاية؟</div><div class="sub">هشرحهالك في <span class="k-o">دقيقة.</span></div></div>
+  <div class="card" id="outro"><svg class="chrome" id="outroChrome"></svg>
+    <div class="logo"><span>إيه الحكاية؟</span><svg viewBox="0 0 200 200"><use href="#mark"/></svg></div>
+    <div class="q">الفرشاة ولا المسواك؟</div><div class="art"><svg id="outroArt" viewBox="0 0 600 280"></svg></div><div class="leg"><span><b>1</b>الفرشاة بتوصل</span><span><b>2</b>المسواك طبيعي</span><span><b>3</b>الاتنين في حاجة واحدة</span></div><div class="stat"><div class="n" dir="ltr">2</div><div class="t">دقيقتين،<br>مرتين في اليوم</div></div><div class="pts">1. الفرشاة بتوصل لكل السنان، بس الخشنة مع الضغط ممكن تجرح اللثة.<br>2. المسواك فيه سيليكا طبيعية، بس أليافه بتقسى ومش بيوصل لورا.<br>3. ميّل الفرشاة ناحية اللثة، خفّف إيدك، وتف المعجون من غير مضمضة.<div class="more">عرض: ابعت كلمة «مسواك» لسمارت مسواك وخد خصم 10%.</div></div>
+    <div class="ask" id="ask"><div class="l1">قولولنا…</div><div class="l2">عايزين تعرفوا</div><div class="l3">حكاية<span class="blank"><span class="caret" id="caret"></span></span>؟</div></div>
+  </div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="mark"><rect x="84" y="4" width="32" height="10" fill="#2a2016"/><rect x="94" y="14" width="12" height="14" fill="#2a2016"/><path d="M30 40 H182 V150 H96 L60 186 V150 H30 Z" transform="translate(8 8)" fill="#2a2016"/><path d="M30 40 H182 V150 H96 L60 186 V150 H30 Z" fill="#f4ecdb" stroke="#2a2016" stroke-width="9" stroke-linejoin="round"/><text x="106" y="140" text-anchor="middle" style="font:800 120px Noto Sans Arabic;fill:#bd552f">؟</text></g>
+  <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2a2016" stroke-width="1" opacity=".15"/></pattern>
+  <pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0 H0 V48" stroke="#e1d5ba" stroke-width="1.3" fill="none"/></pattern>
+  <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="paperN"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .4  0 0 0 0 .35  0 0 0 0 .3  0 0 0 .05 0"/></filter>
+</defs></svg>
+<script src="../timing.js"></script>
+<script>window.DATA = {"caps": [[{"f": 0.0, "h": "يا ترى إيه الأحسن لسنانك…"}, {"f": 0.5652, "h": "<span class=\"k-b\">الفرشاة</span> ولا <span class=\"k-g\">المسواك؟</span>"}], [{"f": 0.0, "h": "اكتب إجابتك في <span class=\"k-u\">الكومنت</span>"}, {"f": 0.6389, "h": "قبل ما تكمّل."}], [{"f": 0.0, "h": "لأن الإجابة غالبًا مش"}, {"f": 0.6111, "h": "اللي في دماغك."}], [{"f": 0.0, "h": "إيه الحكاية؟"}, {"f": 0.4194, "h": "هشرحهالك في دقيقة."}], [{"f": 0.0, "h": "نبدأ بالفرشاة:"}, {"f": 0.1899, "h": "ميزتها إنها <span class=\"k-b\">بتوصل</span> لكل السنان،"}, {"f": 0.5696, "h": "ومعاها المعجون"}, {"f": 0.7595, "h": "اللي فيه <span class=\"k-b\">الفلورايد.</span>"}], [{"f": 0.0, "h": "طب عيبها إيه؟"}], [{"f": 0.0, "h": "شعيراتها <span class=\"k-gr\">نايلون،</span>"}, {"f": 0.2464, "h": "ولو خشنة ومعاها إيد تقيلة،"}, {"f": 0.6377, "h": "ممكن <span class=\"k-o\">تجرح</span> اللثة مع الوقت."}], [{"f": 0.0, "h": "والمسواك؟ ده جدر"}, {"f": 0.3778, "h": "أو فرع من"}, {"f": 0.6, "h": "شجرة اسمها <span class=\"k-g\">الأراك.</span>"}], [{"f": 0.0, "h": "ميزته إن فيه مواد"}, {"f": 0.3051, "h": "طبيعية زي <span class=\"k-b\">السيليكا،</span>"}, {"f": 0.6441, "h": "بتلمّع السنة بالراحة."}], [{"f": 0.0, "h": "ومنظمة الصحة <span class=\"k-g\">العالمية</span> نفسها"}, {"f": 0.5957, "h": "شجّعت على استخدامه."}], [{"f": 0.0, "h": "طب عيبه إيه؟"}], [{"f": 0.0, "h": "أليافه <span class=\"k-o\">بتقسى</span> بعد يومين،"}, {"f": 0.5106, "h": "ولازم تقص طرفه كل شوية."}], [{"f": 0.0, "h": "وصعب توصل بيه <span class=\"k-o\">للضروس</span>"}, {"f": 0.5833, "h": "اللي ورا ولجوه."}], [{"f": 0.0, "h": "يعني الفرشاة <span class=\"k-b\">بتوصل،</span>"}, {"f": 0.4082, "h": "والمسواك <span class=\"k-g\">طبيعي…</span>"}, {"f": 0.7347, "h": "طب ليه نختار؟"}], [{"f": 0.0, "h": "فرشاة <span class=\"k-u\">سمارت</span> <span class=\"k-u\">مسواك</span>"}, {"f": 0.3051, "h": "شعيراتها معجونة"}, {"f": 0.5763, "h": "ببودرة المسواك والسيليكا."}], [{"f": 0.0, "h": "<span class=\"k-o\">ورفيعة</span> من الطرف"}, {"f": 0.2623, "h": "زي سن القلم،"}, {"f": 0.4754, "h": "فبتدخل بين السنان"}, {"f": 0.7705, "h": "ولحد خط <span class=\"k-g\">اللثة.</span>"}], [{"f": 0.0, "h": "<span class=\"k-g\">وناعمة،</span> فمش محتاج"}, {"f": 0.5455, "h": "تضغط عشان تنضف."}], [{"f": 0.0, "h": "وناس كتير فاكرة"}, {"f": 0.3404, "h": "إن الضغط الجامد"}, {"f": 0.6809, "h": "بينضف أكتر. <span class=\"k-o\">لأ.</span>"}], [{"f": 0.0, "h": "أطباء السنان بينصحوا بالحركة"}, {"f": 0.3919, "h": "<span class=\"k-g\">الخفيفة</span> والفرشاة <span class=\"k-g\">الناعمة،</span>"}, {"f": 0.7432, "h": "وتغيّرها كل <span class=\"k-o\">3</span> شهور."}], [{"f": 0.0, "h": "يعني من الآخر:"}, {"f": 0.2055, "h": "الفرشاة بتوصل،"}, {"f": 0.411, "h": "والمسواك طبيعي،"}, {"f": 0.6301, "h": "وهنا الاتنين في حاجة واحدة."}], [{"f": 0.0, "h": "والأغرب إن المضمضة بالمية"}, {"f": 0.2989, "h": "بعد المعجون"}, {"f": 0.4368, "h": "بتشيل الفلورايد"}, {"f": 0.6207, "h": "اللي بيحمي سنانك،"}, {"f": 0.8276, "h": "فالأحسن <span class=\"k-o\">تتف</span> بس."}], [{"f": 0.0, "h": "ودي كانت حكاية الفرشاة والمسواك."}], [{"f": 0.0, "h": "والفيديو ده بالتعاون"}, {"f": 0.3182, "h": "مع سمارت مسواك،"}, {"f": 0.5606, "h": "وعاملين عرض لمتابعين الفيديو:"}], [{"f": 0.0, "h": "ابعتلهم كلمة <span class=\"k-o\">«مسواك»</span> في الرسايل،"}, {"f": 0.5593, "h": "وخد خصم <span class=\"k-o\">10%،</span>"}, {"f": 0.7797, "h": "لفترة محدودة."}], [{"f": 0.0, "h": "قولولنا، عايزين تعرفوا حكاية"}, {"f": 0.6304, "h": "إيه المرة الجاية؟"}]], "hook": [[{"w": "يا", "c": "", "f": 0.0}, {"w": "ترى", "c": "", "f": 0.0652}, {"w": "إيه", "c": "", "f": 0.1522}, {"w": "الأحسن", "c": "", "f": 0.2391}, {"w": "لسنانك…", "c": "", "f": 0.3913}, {"w": "الفرشاة", "c": "k-b", "f": 0.5652}, {"w": "ولا", "c": "", "f": 0.7391}, {"w": "المسواك؟", "c": "k-g", "f": 0.8261}], [{"w": "اكتب", "c": "", "f": 0.0}, {"w": "إجابتك", "c": "", "f": 0.1389}, {"w": "في", "c": "", "f": 0.3333}, {"w": "الكومنت", "c": "k-u", "f": 0.4167}, {"w": "قبل", "c": "", "f": 0.6389}, {"w": "ما", "c": "", "f": 0.75}, {"w": "تكمّل.", "c": "", "f": 0.8333}], [{"w": "لأن", "c": "", "f": 0.0}, {"w": "الإجابة", "c": "", "f": 0.1111}, {"w": "غالبًا", "c": "", "f": 0.3333}, {"w": "مش", "c": "", "f": 0.5278}, {"w": "اللي", "c": "", "f": 0.6111}, {"w": "في", "c": "", "f": 0.75}, {"w": "دماغك.", "c": "", "f": 0.8333}]], "introLines": 3, "promise": 3, "summary": 24, "cta": 24, "watermark": ""};</script>
+<script src="../../_templates/people/person.js"></script><script src="../../_templates/people/gemini/sprites.js"></script><script src="../../_templates/people/gemini/rig.js"></script><script src="../voice-env.js"></script><script src="../../miswak/sketch/draw.js"></script>
+<script src="scenes.js"></script>
+<script src="../../_templates/sketch/engine.js"></script>
+</body></html>
