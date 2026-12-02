@@ -19,6 +19,12 @@ function Gp(tr, inner, op) { return '<g' + (tr ? ' transform="' + tr + '"' : "")
 // temperature → colour of the rice (the reference colours a level by what it is: hot cream, danger orange, cold blue)
 function tcol(T) { return T >= 63 ? RICE : T > 8 ? mix(RICE, WARM, cl((63 - T) / 30) * .9 + .1) : mix(RICE, COLD, .8); }
 
+// a puff of steam: soft cream cloud of overlapping circles, faint outline; it grows and fades as it rises (u 0..1)
+function puff(x, y, r, op) { if (op <= 0) return ""; var c = "", o = [[0, 0, 1], [-.7, .25, .72], [.7, .2, .78], [-.3, -.5, .7], [.4, -.45, .66]];
+  o.forEach(function (q) { c += '<circle cx="' + f(x + q[0] * r) + '" cy="' + f(y + q[1] * r) + '" r="' + f(r * q[2]) + '" fill="#f4f1ea" stroke="#b9b2a2" stroke-width="1.4"/>'; });
+  o.forEach(function (q) { c += '<circle cx="' + f(x + q[0] * r) + '" cy="' + f(y + q[1] * r) + '" r="' + f(r * q[2] - 1.4) + '" fill="#f4f1ea"/>'; });
+  return Gp("", c, op); }
+function steamUp(cx, y0, spread, n, k, rise, r0) { var s = "", t = now(); for (var i = 0; i < n; i++) { var u = (t * .28 + i / n) % 1, x = cx + (rnd(i * 5) - .5) * spread + Math.sin(t * 1.3 + i) * 8 * u; s += puff(x, y0 - u * (rise || 150), (r0 || 14) * (.6 + u * 1.1), cl(k) * Math.min(1, u * 5) * Math.min(1, (1 - u) * 1.6)); } return s; }
 // ── the kitchen, side view ──
 function wall(y2) { var s = R(-400, -400, 1440, y2 + 400, TILE, 0); for (var y = y2; y > -400; y -= 64) s += '<path d="M-400 ' + y + ' H1040" stroke="' + TILEL + '" stroke-width="2"/>'; for (var x = -400; x < 1040; x += 64) s += '<path d="M' + x + ' -400 V' + y2 + '" stroke="' + TILEL + '" stroke-width="2"/>'; return s; }
 // counter with the hob: top at y, the dark stove glass from x1 to x2
@@ -57,6 +63,14 @@ function pot(cx, by, o) {
     s += Pth("M" + f(x) + " " + f(y) + " V" + f(by - 10) + " Q" + f(x) + " " + by + " " + f(x + 10) + " " + by + " H" + f(x + w - 10) + " Q" + f(x + w) + " " + by + " " + f(x + w) + " " + f(by - 10) + " V" + f(y) + " Z", STEELD, 2.4);
     s += R(x + 8, y, w - 16, h - 8, "#fbf8f1", 0);
     s += '<g clip-path="url(#' + id + ')">' + R(x, ry, w, h, RICE, 0) + riceFill(x + 8, ry, w - 16, by - ry, o.T, o.seed, o.big) + '</g>';
+    if (o.boil > 0) {   // boiling water over the rice: a wavy surface, bubbles rising from the bottom and popping
+      var bk = cl(o.boil), wy = ry - 30 * bk, sd = "M" + f(x + 8) + " " + f(by);
+      for (var q = 0; q <= 24; q++) { var qx = x + 8 + (w - 16) * q / 24; sd += " L" + f(qx) + " " + f(wy + Math.sin(q * 1.3 + t * 7) * 3.5 * bk + Math.sin(q * .5 - t * 4) * 2 * bk); }
+      s += '<g clip-path="url(#' + id + 'w)"><path d="' + sd.replace("M" + f(x + 8) + " " + f(by), "M" + f(x + 8) + " " + f(ry)) + ' L' + f(x + w - 8) + ' ' + f(ry) + ' Z" fill="#9fc0d6" fill-opacity=".7" stroke="' + BLUE + '" stroke-width="2"/>' + R(x + 8, ry, w - 16, by - ry - 8, "#9fc0d6", 0, 0, ' opacity=".22"');
+      for (var bI = 0; bI < 18; bI++) { var bu = (t * (.55 + rnd(bI) * .5) + rnd(bI * 7)) % 1, bx = x + 20 + rnd(bI * 3) * (w - 40) + Math.sin(t * 5 + bI) * 3, byy = by - 12 - bu * (by - 12 - wy); s += '<circle cx="' + f(bx) + '" cy="' + f(byy) + '" r="' + f((3 + 6 * bu) * bk) + '" fill="#eef6fb" stroke="' + BLUE + '" stroke-width="1.3"/>'; }
+      s += '</g>';
+      s = s.replace('<clipPath id="' + id + '">', '<clipPath id="' + id + 'w"><rect x="' + f(x + 8) + '" y="' + f(y) + '" width="' + f(w - 16) + '" height="' + f(h - 8) + '"/></clipPath><clipPath id="' + id + '">');
+    }
     s += Pth("M" + f(x + 8) + " " + f(ry) + " H" + f(x + w - 8), null, 1.6);
     // the cut face: hatched wall thickness on both sides
     s += R(x, y, 8, h - 8, STEEL, 1.4) + R(x + w - 8, y, 8, h - 8, STEEL, 1.4) + R(x, by - 8, w, 8, STEEL, 1.4);
@@ -71,7 +85,7 @@ function pot(cx, by, o) {
   // lid
   var lk = o.lid == null ? 1 : o.lid;
   if (lk > 0) { var ly = y - 6 - (1 - lk) * 120, lx = (1 - lk) * 60; s += Gp("translate(" + f(lx) + " 0)", Pth("M" + f(x - 8) + " " + f(ly + 6) + " Q" + f(cx) + " " + f(ly - 36) + " " + f(x + w + 8) + " " + f(ly + 6) + " Z", STEEL, 2.4) + R(cx - 16, ly - 40, 32, 18, STOVED, 2, 5), lk); }
-  if (o.steam > 0) { for (var j = 0; j < 3; j++) { var u = (t * .35 + j / 3) % 1, sx = cx - 50 + j * 50; s += Gp("", Pth("M" + f(sx) + " " + f(y - 20 - u * 90) + " q14 -16 0 -32 t0 -32", null, 4, ' stroke="#b8b2a4"'), cl(o.steam) * (1 - u) * (u * 4 > 1 ? 1 : u * 4)); } }
+  if (o.steam > 0) s += lk > .5 ? steamUp(cx + w * .45, y - 14, 20, 4, o.steam * .8, 110, 10) + steamUp(cx - w * .45, y - 14, 20, 3, o.steam * .6, 100, 9) : steamUp(cx, y - 10, w * .8, 10, o.steam, 220, 24);
   return s;
 }
 // a thermometer reading val °C, scale 0–100; band 8–63 hatched orange «منطقة الخطر»; o.band 0..1, o.labels
@@ -117,21 +131,73 @@ function tray(cx, by, w, o) {
   s += '<clipPath id="' + id + '"><rect x="' + f(x + 6) + '" y="' + f(by - h + 8) + '" width="' + f(w - 12) + '" height="' + f(h - 12) + '"/></clipPath>';
   s += Pth("M" + f(x - 10) + " " + f(by - h) + " L" + f(x) + " " + f(by) + " H" + f(x + w) + " L" + f(x + w + 10) + " " + f(by - h), STEEL, 2.4) + R(x + 2, by - h + 6, w - 4, h - 10, "#fbf8f1", 0);
   s += '<g clip-path="url(#' + id + ')">' + riceFill(x + 6, by - h + 10, w - 12, h - 14, o.T, 7) + '</g>' + Pth("M" + f(x - 14) + " " + f(by - h) + " H" + f(x + w + 14), null, 3);
-  if (o.steam > 0) for (var j = 0; j < 5; j++) { var u = (t * .45 + j / 5) % 1, sx = x + 30 + j * (w - 60) / 4; s += Gp("", Pth("M" + f(sx) + " " + f(by - h - 10 - u * 120) + " q12 -14 0 -28 t0 -28", null, 4, ' stroke="#b8b2a4"'), cl(o.steam) * (1 - u) * cl(u * 4)); }
+  if (o.steam > 0) s += steamUp(cx, by - h - 6, w * .9, 10, o.steam, 170, 14);
   if (o.out > 0) for (var k = 0; k < 4; k++) { var u2 = (t * .5 + k / 4) % 1, ax = x + 40 + k * (w - 80) / 3; s += Gp("", Pth("M" + f(ax) + " " + f(by - h - 6 - u2 * 70) + " v-22 m-8 8 l8 -8 l8 8", null, 3, ' stroke="' + BLUE + '"'), cl(o.out) * (1 - u2)); }
   return s;
 }
-// the fridge, front, door open on the right (shelves, a pot on the middle shelf if o.item). cx, by base, s scale
-function fridge(cx, by, s, o) {
-  o = o || {}; var w = 220 * s, h = 400 * s, x = cx - w / 2, y = by - h, g = "", t = now();
-  g += R(x, y, w, h, "#f5f2ea", 2.4, 10) + R(x + 10 * s, y + 10 * s, w - 20 * s, h * .3 - 10 * s, "#dfe8ee", 1.6, 4) + R(x + 10 * s, y + h * .3 + 6 * s, w - 20 * s, h * .7 - 16 * s, "#e6eef3", 1.6, 4);
-  [.18, .52, .72].forEach(function (k) { g += Pth("M" + f(x + 10 * s) + " " + f(y + h * k + (k > .3 ? 20 * s : 0)) + " H" + f(x + w - 10 * s), null, 2); });
-  g += R(x + 30 * s, y + h * .18 - 34 * s, 34 * s, 34 * s, "#f1d9a6", 1.6, 3) + R(x + 140 * s, y + h * .18 - 54 * s, 26 * s, 54 * s, "#fbf8f1", 1.6, 4) + R(x + 30 * s, y + h * .72 + 20 * s - 40 * s, 60 * s, 40 * s, "#cfe0c0", 1.6, 6);
-  if (o.item) g += Gp("", R(x + 34 * s, y + h * .52 + 20 * s - 22 * s, 150 * s, 22 * s, STEEL, 2, 3) + R(x + 40 * s, y + h * .52 + 20 * s - 28 * s, 138 * s, 8 * s, RICE, 1.4, 3), cl(o.item));
-  g += Pth("M" + f(x + w) + " " + f(y + 4) + " L" + f(x + w + 70 * s) + " " + f(y - 20 * s) + " V" + f(by + 20 * s) + " L" + f(x + w) + " " + f(by - 4), "#ece8de", 2.4);
-  for (var i = 0; i < 4; i++) { var u = (t * .3 + i / 4) % 1; g += Gp("", Tx("❄", x + w * (.2 + .2 * i), y + h * .45 - u * 30 * s, 22 * s, "#8fb0c6", 700), (1 - u) * .8); }
-  return g;
+// ── the fridge, three-quarter (after our «التلاجة» 3D episode and real fridges): a box seen from the upper right, the door
+// swung open, the inside lit, glass shelves, real food on them. cx = front centre, by = floor, s = scale. o.item 0..1 the
+// rice tray on the middle shelf (ringed when o.ring), o.light 0..1, o.cold 0..1 cold air curling out
+var DX = 58, DY = -34;   // the depth direction of the box (up and right)
+function ibox(x, by, w, h, d, cf, ct, cs, sw) {   // an upright box: front face, top, right side
+  var dx = DX * d, dy = DY * d, t = by - h;
+  return Pth("M" + f(x + w) + " " + f(by) + " L" + f(x + w + dx) + " " + f(by + dy) + " V" + f(t + dy) + " L" + f(x + w) + " " + f(t) + " Z", cs, sw || 1.8) +
+    Pth("M" + f(x) + " " + f(t) + " L" + f(x + dx) + " " + f(t + dy) + " H" + f(x + w + dx) + " L" + f(x + w) + " " + f(t) + " Z", ct, sw || 1.8) + R(x, t, w, h, cf, sw || 1.8);
 }
+function cyl(cx, by, r, h, col, colD, top, sw) {   // an upright cylinder: body, bottom curve, top ellipse
+  var ry = r * .34;
+  return Pth("M" + f(cx - r) + " " + f(by - h) + " V" + f(by) + " A" + f(r) + " " + f(ry) + " 0 0 0 " + f(cx + r) + " " + f(by) + " V" + f(by - h), col, sw || 1.8) +
+    R(cx + r * .35, by - h + 2, r * .45, h - 2, colD, 0, 0, ' opacity=".55"') + '<ellipse cx="' + f(cx) + '" cy="' + f(by - h) + '" rx="' + f(r) + '" ry="' + f(ry) + '" fill="' + (top || col) + '" stroke="' + INK + '" stroke-width="' + (sw || 1.8) + '"/>';
+}
+function fruit(x, y, r, col, leaf) { return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" fill="' + col + '" stroke="' + INK + '" stroke-width="1.6"/><ellipse cx="' + f(x - r * .35) + '" cy="' + f(y - r * .35) + '" rx="' + f(r * .28) + '" ry="' + f(r * .18) + '" fill="#fff" opacity=".55"/>' + (leaf ? Pth("M" + f(x) + " " + f(y - r) + " q6 -8 12 -6 q-4 8 -12 6", "#7f9a4a", 1.2) : ""); }
+function fridge(cx, by, s, o) {
+  o = o || {}; var t = now(), g = "", W = 240, H = 440, id = "fz" + (++CLN), L = o.light == null ? 1 : o.light;
+  var BODY = "#f4f1ea", SIDE = "#d6d0c3", TOP = "#e9e4d8", BACK = "#e4eef4", WALL = "#cddde8", FLOOR = "#d9e6ee", GLASS = "#cfe3ee";
+  var dX = DX * .92, dY = DY * .92;
+  // outside: right side, top, front frame
+  g += Pth("M" + W + " " + H + " L" + f(W + DX) + " " + f(H + DY) + " V" + f(DY) + " L" + W + " 0 Z", SIDE, 2.4) + Pth("M0 0 L" + DX + " " + DY + " H" + f(W + DX) + " L" + W + " 0 Z", TOP, 2.4) + R(0, 0, W, H, BODY, 2.6, 6);
+  // inside, clipped to the opening
+  var x1 = 14, y1 = 14, x2 = W - 14, y2 = H - 14;
+  g += '<clipPath id="' + id + '"><rect x="' + x1 + '" y="' + y1 + '" width="' + (x2 - x1) + '" height="' + (y2 - y1) + '"/></clipPath><g clip-path="url(#' + id + ')">';
+  g += R(x1 + dX, y1 + dY, x2 - x1, y2 - y1, BACK, 1.6) +                                                       // back wall
+    Pth("M" + x1 + " " + y1 + " L" + f(x1 + dX) + " " + f(y1 + dY) + " V" + f(y2 + dY) + " L" + x1 + " " + y2 + " Z", WALL, 1.6) +   // left wall
+    Pth("M" + x1 + " " + y2 + " L" + f(x1 + dX) + " " + f(y2 + dY) + " H" + f(x2 + dX) + " L" + x2 + " " + y2 + " Z", FLOOR, 1.6);    // floor
+  // the lamp and its light
+  g += R(x1 + dX + 70, y1 + dY + 4, 60, 10, "#fff6d6", 1.4, 4) + Gp("", Pth("M" + f(x1 + dX + 70) + " " + f(y1 + dY + 14) + " L" + x1 + " " + f(y2 - 40) + " H" + x2 + " L" + f(x1 + dX + 130) + " " + f(y1 + dY + 14) + " Z", "#fff3c4", 0), .32 * L);
+  function shelf(y) { return Pth("M" + x1 + " " + y + " L" + f(x1 + dX) + " " + f(y + dY) + " H" + f(x2 + dX) + " L" + x2 + " " + y + " Z", GLASS, 1.4, ' fill-opacity=".75"') + R(x1, y, x2 - x1, 6, "#b9d2df", 1.6); }
+  var S1 = 150, S2 = 280, S3 = 340;
+  // top shelf: milk carton, a jar, eggs in their tray
+  g += shelf(S1);
+  g += ibox(34, S1 - 6, 34, 64, .4, "#fbf8f1", "#f0ece2", "#ddd8cc") + Pth("M34 " + (S1 - 70) + " L51 " + (S1 - 84) + " L68 " + (S1 - 70), "#fbf8f1", 1.6) + R(34, S1 - 44, 34, 14, "#4a6f8a", 1.2);   // milk
+  g += cyl(104, S1 - 10, 16, 40, "#c0563a", "#8f3c28", "#e2c58a") + R(88, S1 - 54, 32, 8, "#e2c58a", 1.4, 2);   // jam jar
+  g += ibox(132, S1 - 8, 70, 14, .35, "#e8dcc0", "#efe6d0", "#d3c6a6");
+  for (var e = 0; e < 4; e++) g += '<ellipse cx="' + f(144 + e * 16 + 6) + '" cy="' + f(S1 - 28) + '" rx="8" ry="10" fill="#f7ecd8" stroke="' + INK + '" stroke-width="1.4"/>';
+  // middle shelf: cheese, tomatoes, a bowl of grapes — and the rice tray when it goes in
+  g += shelf(S2);
+  g += fruit(188, S2 - 22, 14, "#c94a3a", true) + fruit(210, S2 - 16, 12, "#d4553f", true);
+  for (var gp = 0; gp < 9; gp++) g += '<circle cx="' + f(154 + (gp % 3) * 9 + (gp > 5 ? 4 : 0)) + '" cy="' + f(S2 - 20 - Math.floor(gp / 3) * 8) + '" r="5.5" fill="#7d4f8a" stroke="' + INK + '" stroke-width="1"/>';
+  if (o.item > 0) { var ik = cl(o.item); g += Gp("translate(" + f((1 - ik) * -160) + " 0)", ibox(30, S2 - 8, 118, 16, .45, STEEL, "#eee9dd", STEELD) + riceTop(30, S2 - 26, 118), ik);
+    if (o.ring) g += '<ellipse cx="102" cy="' + f(S2 - 26) + '" rx="' + f(84 + 3 * Math.sin(t * 3)) + '" ry="34" fill="none" stroke="' + ORANGE + '" stroke-width="3.4" stroke-dasharray="10 7"/>'; }
+  else g += Pth("M36 " + (S2 - 8) + " H86 L76 " + (S2 - 36) + " Z", "#e9c54a", 1.6) + Pth("M86 " + (S2 - 8) + " L100 " + (S2 - 16) + " L90 " + (S2 - 44) + " L76 " + (S2 - 36) + " Z", "#d2ab31", 1.6) + '<circle cx="58" cy="' + (S2 - 18) + '" r="4" fill="#d2ab31"/><circle cx="72" cy="' + (S2 - 26) + '" r="3" fill="#d2ab31"/>';
+  // bottom: the crisper drawer, vegetables behind its clear front
+  g += shelf(S3);
+  g += Pth("M40 " + (y2 - 16) + " q-4 -40 24 -54 q30 -6 34 20 q6 30 -10 34 Z", "#7fa15a", 1.6) + Pth("M60 " + (y2 - 50) + " q10 18 6 32", null, 1.4) + fruit(122, y2 - 30, 16, "#9cbc5a", true) + fruit(150, y2 - 24, 15, "#c94a3a", true) + Pth("M168 " + (y2 - 18) + " L214 " + (y2 - 54) + " L220 " + (y2 - 46) + " Z", "#e08a3c", 1.6) + Pth("M214 " + (y2 - 54) + " l10 -10 m-6 8 l4 -14", null, 1.6, ' stroke="#5f8a3a"');
+  g += R(20, S3 + 14, W - 40, y2 - S3 - 14, "#cfe3ee", 1.8, 4, ' fill-opacity=".35"') + R(W / 2 - 30, S3 + 22, 60, 8, "#b9d2df", 1.2, 4);
+  g += '</g>';
+  // the opening's frame shadow, and the door swung open on the right with its shelves and bottles
+  g += R(x1, y1, x2 - x1, y2 - y1, "none", 2.4);
+  var dw = 118, d0 = [W, 4], d1 = [W + dw, 40], d2 = [W + dw, H + 12], d3 = [W, H - 4];
+  g += Pth("M" + d0 + " L" + d1 + " L" + d2 + " L" + d3 + " Z", "#eef2f4", 2.6) + Pth("M" + (W + 10) + " 18 L" + (W + dw - 10) + " 50 L" + (W + dw - 10) + " " + (H - 4) + " L" + (W + 10) + " " + (H - 14) + " Z", "#e2eaef", 1.6);
+  [[90, ["#4a6f8a", "#fbf8f1"]], [230, ["#e08a3c", "#c94a3a", "#7f9a4a"]], [360, ["#cfe3ee", "#cfe3ee"]]].forEach(function (bn, bi) {
+    var by0 = bn[0], n = bn[1].length;
+    bn[1].forEach(function (col, k) { var bx = W + 30 + k * (80 / n) + 8, byy = by0 + 10 + (bx - W) * .3; g += Pth("M" + f(bx - 9) + " " + f(byy) + " V" + f(byy - 52) + " q0 -8 6 -12 v-14 h6 v14 q6 4 6 12 V" + f(byy) + " Z", col, 1.6) + R(bx - 9, byy - 36, 18, 12, "#fbf8f1", 1, 0, ' opacity=".8"'); });
+    g += Pth("M" + (W + 14) + " " + f(by0 + 4) + " L" + (W + dw - 12) + " " + f(by0 + 34) + " V" + f(by0 + 58) + " L" + (W + 14) + " " + f(by0 + 28) + " Z", "#d5e3ea", 1.8, ' fill-opacity=".85"');
+  });
+  // cold air curling out of the open door
+  if (o.cold > 0) for (var c = 0; c < 3; c++) { var u = (t * .35 + c / 3) % 1; g += Gp("", Pth("M" + f(30 + c * 60) + " " + f(H - 20 + u * 30) + " q20 " + f(12 + 10 * u) + " " + f(40 + 30 * u) + " 4 t" + f(40 + 30 * u) + " -2", null, 3.4, ' stroke="#8fb4cc" stroke-dasharray="8 6"'), cl(o.cold) * (1 - u) * cl(u * 4)); }
+  return Gp("translate(" + f(cx - W / 2 * s) + " " + f(by - H * s) + ") scale(" + f(s) + ")", g);
+}
+function riceTop(x, y, w) { var g = ""; for (var i = 0; i < 18; i++) g += '<ellipse cx="' + f(x + 12 + (i % 9) * (w - 4) / 9 + (i > 8 ? 14 : 0)) + '" cy="' + f(y + 4 - (i > 8 ? 8 : 0)) + '" rx="6" ry="2.6" fill="' + RICE + '" stroke="' + RICED + '" stroke-width="1"/>'; return g; }
 // the microwave, front. cx, by, s; o.on (light inside, plate turning), o.steam, o.time text
 function microwave(cx, by, s, o) {
   o = o || {}; var w = 300 * s, h = 180 * s, x = cx - w / 2, y = by - h, t = now(), g = "";
@@ -203,5 +269,5 @@ function defs() {   // hatch patterns this episode uses (put once in each frame)
 }
 return { C: { INK: INK, ORANGE: ORANGE, BLUE: BLUE, OLIVE: OLIVE, RICE: RICE, STEEL: STEEL, STOVE: STOVE, BAC: BAC }, mix: mix, tcol: tcol, wall: wall, counter: counter, flame: flame, pot: pot, thermo: thermo,
   grain: grain, spore: spore, bac: bac, toxin: toxin, tray: tray, fridge: fridge, microwave: microwave, plate: plate, clock: clock, warn: warn, nightWin: nightWin,
-  blanket: blanket, phone: phone, wok: wok, sunIcon: sunIcon, moonIcon: moonIcon, graph: graph, defs: defs, riceFill: riceFill };
+  blanket: blanket, phone: phone, wok: wok, sunIcon: sunIcon, moonIcon: moonIcon, graph: graph, defs: defs, riceFill: riceFill, steamUp: steamUp, puff: puff, ibox: ibox, cyl: cyl };
 })();
