@@ -50,10 +50,11 @@ lab(7, 1.3); lab(7, D(7) * .6); lab(8, 0.9); scribble(L(9) + D(9) * .5);
 a(L(11) + D(11) * .5, 'snip', 0.4); a(L(11) + D(11) * .7, 'snip', 0.35); scribble(L(12) + .4); scribble(L(12) + .7);
 a(L(13) + D(13) * .6, 'whoosh', 0.25); a(L(13) + D(13) * .78, 'ping', 0.25);
 a(L(14) + D(14) * .45, 'whoosh', 0.3); ding(L(14) + D(14) * .75); paper(L(15) + 0.1); a(L(15) + .8, 'pop', 0.3); lab(16, 0.5); a(L(17) + 0.3, 'pop', 0.3);
-scribble(L(18) + D(18) * .7); a(L(19) + .3, 'pop', 0.25); a(L(19) + D(19) * .3, 'pop', 0.25); paper(L(19) + D(19) * .6);
-a(L(20) + D(20) * .55, 'whoosh', 0.3); ding(L(20) + D(20) * .8);
-scribble(L(21) + D(21) * .35); scribble(L(21) + D(21) * .8); a(L(21) + D(21) * .3, 'pop', 0.25);
-paper(L(23) + 0.1); a(L(23) + .7, 'pop', 0.3); a(L(24) + .2, 'pop', 0.35); ding(L(24) + D(24) * .4); a(L(24) + D(24) * .75, 'pop', 0.3);   // the offer card
+a(L(18) + .1, 'pop', 0.3); a(L(18) + D(18) * .4, 'pop', 0.3); a(L(18) + D(18) * .75, 'pop', 0.3);
+scribble(L(19) + D(19) * .7); a(L(20) + .3, 'pop', 0.25); a(L(20) + D(20) * .3, 'pop', 0.25); paper(L(20) + D(20) * .6);
+a(L(21) + D(21) * .55, 'whoosh', 0.3); ding(L(21) + D(21) * .8);
+scribble(L(22) + D(22) * .35); scribble(L(22) + D(22) * .8); a(L(22) + D(22) * .3, 'pop', 0.25);
+paper(L(24) + 0.1); a(L(24) + .7, 'pop', 0.3); a(L(25) + .2, 'pop', 0.35); ding(L(25) + D(25) * .4); a(L(25) + D(25) * .75, 'pop', 0.3);   // the offer card
 
 // music plays only when sfx.py is run with --music, and that only when the user asked for music in this video
 const MUSIC = has('music-soft') ? 'music-soft' : null;
