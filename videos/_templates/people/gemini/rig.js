@@ -32,7 +32,7 @@ var J = {
 var HAND = { relaxed: [[63, 205], -90], fist: [[60, 150], -90], palm: [[70, 205], -90], point: [[63, 212], -90], thumbs: [[8, 112], 0], grip: [[14, 332], -20] };
 var HS = { relaxed: [126, 214], fist: [121, 157], palm: [141, 214], point: [126, 220], thumbs: [160, 164], grip: [179, 377] };
 var HS2 = { relaxed: [126, 213], fist: [118, 150], palm: [141, 215], point: [126, 220], thumbs: [159, 164], grip: [177, 377] };
-var FACE = { eyeL: [147, 205, .72], eyeR: [236, 203, .5], browL: [145, 168, .72], browR: [243, 167, .5], mouth: [190, 292, .66] };
+var FACE = { eyeL: [148, 205, .64], eyeR: [231, 204, .62], browL: [146, 168, .66], browR: [235, 167, .62], mouth: [190, 292, .66] };   // both eyes the same size (the user's rule)
 var FS = { "eyeL-open": [72, 44], "eyeR-open": [72, 44], "eyeL-half": [73, 51], "eyeR-half": [74, 50], "eyeL-closed": [73, 20], "eyeR-closed": [72, 21], "eyeL-angry": [102, 66], "eyeR-angry": [103, 67],
   "browL-neutral": [103, 33], "browR-neutral": [103, 34], "browL-raised": [102, 41], "browR-raised": [103, 41], "browL-worried": [108, 45], "browR-worried": [108, 46],
   "mouth-smile": [122, 38], "mouth-neutral": [111, 14], "mouth-open": [105, 47], "mouth-wide": [102, 70], "mouth-o": [83, 96], "mouth-small": [55, 58], "mouth-frown": [110, 37] };
@@ -106,7 +106,7 @@ function build(p, x, fy, h, t, wantJoints) {
   if (eyes === "open" && ((t + 0.37) % 3.6) < .13) eyes = "closed";   // a blink
   var mouth = p.mouth; if (p.talk != null) mouth = p.talk > .62 ? "wide" : p.talk > .4 ? "open" : p.talk > .18 ? "small" : (p.mouthRest || "neutral");
   // cover the drawn eyes, brows and mouth with skin, then draw the acting ones
-  face += '<ellipse cx="147" cy="200" rx="40" ry="32" fill="' + SKIN + '"/><ellipse cx="238" cy="198" rx="22" ry="30" fill="' + SKIN + '"/><ellipse cx="190" cy="297" rx="48" ry="18" fill="' + SKIN + '"/>';
+  face += '<ellipse cx="147" cy="200" rx="40" ry="32" fill="' + SKIN + '"/><ellipse cx="238" cy="198" rx="30" ry="32" fill="' + SKIN + '"/><ellipse cx="190" cy="297" rx="48" ry="18" fill="' + SKIN + '"/>';
   face += facePart("eyeL-" + eyes, [FACE.eyeL[0], FACE.eyeL[1]], FACE.eyeL[2]) + facePart("eyeR-" + eyes, [FACE.eyeR[0], FACE.eyeR[1]], FACE.eyeR[2]);
   if (eyes !== "angry") face += facePart("browL-" + (p.brows || "neutral"), [FACE.browL[0], FACE.browL[1]], FACE.browL[2]) + facePart("browR-" + (p.brows || "neutral"), [FACE.browR[0], FACE.browR[1]], FACE.browR[2]);
   face += facePart("mouth-" + (mouth || "smile"), [FACE.mouth[0], FACE.mouth[1]], FACE.mouth[2]);
