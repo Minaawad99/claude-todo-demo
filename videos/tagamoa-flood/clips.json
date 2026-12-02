@@ -1,0 +1,12 @@
+{
+ "rects": {"full": [0, 0, 1080, 1920], "intro": [120, 729, 840, 849], "panel": [101, 107, 878, 943]},
+ "clips": [
+  {"name": "coldopen", "src": "clips-src/fb_1152707594146113.mp4", "ss": 1.5, "from": 0, "to": 4.6, "rect": "full", "vol": 1.0, "fade": 0.0, "credit": "المنصة"},
+  {"name": "hook0", "src": "clips-src/fb_1152707594146113.mp4", "ss": 8.0, "from": [0, 0], "to": [1, 0], "rect": "intro", "vol": 0.22, "credit": "المنصة"},
+  {"name": "hook1", "src": "clips-src/fb_1152707594146113.mp4", "ss": 26.0, "from": [1, 0], "to": [2, 0], "rect": "intro", "vol": 0.22, "credit": "المنصة"},
+  {"name": "hook2", "src": "clips-src/fb_2187317981853886.mp4", "ss": 4.6, "from": [2, 0], "to": [3, 0], "rect": "intro", "vol": 0.22, "credit": "فيسبوك (عبر المنصة)"},
+  {"name": "teseen", "src": "clips-src/fb_1152707594146113.mp4", "ss": 32.0, "from": [4, 0], "to": [5, 0], "rect": "panel", "vol": 0.2, "credit": "المنصة"},
+  {"name": "villa", "src": "clips-src/fb_1684679109720378.mp4", "ss": 3.0, "from": [5, 1], "to": [6, 0], "rect": "panel", "vol": 0.0, "credit": "المصري اليوم"},
+  {"name": "current", "src": "clips-src/fb_1152707594146113.mp4", "ss": 18.6, "from": [20, 3], "to": [21, 0], "rect": "panel", "vol": 0.22, "credit": "المنصة"}
+ ]
+}
