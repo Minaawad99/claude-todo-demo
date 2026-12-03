@@ -140,7 +140,7 @@ var CY = (function () {
   function wheel(cx, cy, r, act, o) {
     o = o || {}; var s = ellOf(cx, cy, r * 2 + 18, "#fbf8f1", 2, 140);
     for (var i = 0; i < 4; i++) {
-      var a0 = -Math.PI / 2 + i * Math.PI / 2, a1 = a0 + Math.PI / 2, on = act == null || act === i, k = (o.k && o.k[i]) || 0, mid = (a0 + a1) / 2, ox = Math.cos(mid) * 10 * k, oy = Math.sin(mid) * 10 * k;
+      var a0 = -Math.PI / 2 + i * Math.PI / 2, a1 = a0 + Math.PI / 2, on = act == null || act === i, k = ((o.k && o.k[i]) || 0) + (act === i ? .45 + .45 * Math.sin((window.__t || 0) * 2.6) : 0), mid = (a0 + a1) / 2, ox = Math.cos(mid) * 10 * k, oy = Math.sin(mid) * 10 * k;
       s += at_(ox, oy, 1, arc(cx, cy, r * 2, r * 2, a0 + .02, a1 - .02, true, { fill: on ? WK[i].col : "#d8cfbd", sw: 2, seed: 150 + i }));
       var lx = cx + ox + Math.cos(mid) * r * .6, ly = cy + oy + Math.sin(mid) * r * .6;
       s += T(String(i + 1), lx, ly + r * .07, r * .3, on ? "#fbf8f1" : "#8c8273", 800);
@@ -169,6 +169,8 @@ var CY = (function () {
     if (sh.e) s += G("", crv(est, C.est, 181), sh.e);
     if (sh.p) s += G("", crv(pro, C.pro, 182), sh.p);
     if (sh.a) s += G("", crv(andr, C.andr, 183), sh.a);
+    var rr = o.hi || [1, 28], dd = rr[0] + (rr[1] - rr[0]) * (((window.__t || 0) * .35) % 1);
+    if (dd <= up) [[est, sh.e, C.est], [pro, sh.p, C.pro], [andr, sh.a, C.andr]].forEach(function (q) { if (q[1] > .5) s += '<circle cx="' + f(x0 + w * (dd - 1) / 27) + '" cy="' + f(y0 - h * q[0](dd)) + '" r="9" fill="' + q[2] + '" stroke="' + INK + '" stroke-width="2.2"/>'; });
     return s;
   }
   function gy(fn, d, y0, h) { return y0 - h * fn(d); }
@@ -203,7 +205,7 @@ var CY = (function () {
   }
   function thermo(x, y, s, k) {   // a clinical thermometer with its mercury at k
     return at_(x, y, s, rect(-12, -200, 24, 200, { fill: "#fbf8f1", sw: 2, seed: 260 }) + ell(0, 14, 40, 40, { fill: C.red, sw: 2, seed: 261 }) +
-      '<rect x="-5" y="' + f(-190 * k) + '" width="10" height="' + f(190 * k + 8) + '" fill="' + C.red + '"/>' + [0, 1, 2, 3, 4, 5].map(function (i) { return '<path d="M12 ' + f(-30 - i * 30) + ' h10" stroke="' + INK + '" stroke-width="1.6"/>'; }).join(""));
+      '<rect x="-5" y="' + f(-190 * k) + '" width="10" height="' + f(190 * k + 8) + '" fill="' + C.red + '"/>' + [0, 1, 2].map(function (i) { var u = (((window.__t || 0) * .6) + i / 3) % 1; return '<path d="M' + f(-60 + i * 60) + ' ' + f(-40 - u * 150) + ' q10 -12 0 -24 t0 -24" stroke="' + C.red + '" stroke-width="4" fill="none" stroke-linecap="round" opacity="' + f(1 - u) + '"/>'; }).join("") + [0, 1, 2, 3, 4, 5].map(function (i) { return '<path d="M12 ' + f(-30 - i * 30) + ' h10" stroke="' + INK + '" stroke-width="1.6"/>'; }).join(""));
   }
   function camera(x, y, s, flash) {
     return at_(x, y, s, rect(-60, -40, 120, 80, { fill: "#4a4540", sw: 2.2, seed: 270 }) + rect(-30, -54, 40, 16, { fill: "#4a4540", sw: 2, seed: 271 }) + ell(4, 0, 54, 54, { fill: "#2a2522", sw: 2, seed: 272 }) + ell(4, 0, 30, 30, { fill: BLUE, sw: 1.6, seed: 273 }) +
@@ -221,7 +223,7 @@ var CY = (function () {
     o = o || {}; var t = window.__t || 0, s = o.s || 6.2, br = .5 + .5 * Math.sin(t * 1.5);
     var blink = (Math.sin(t * 2.3 + 1) > .985) ? .05 : 1;
     var fc = Object.assign({ eyes: blink }, o.face || {}); if (blink < 1) fc.eyes = .05;
-    var P = PERSON.front({ x: 0, y: 0, s: s, outfit: WOMAN, legs: "stand", breath: br, face: fc, head: { tilt: o.tilt || 0 }, arms: o.arms, colors: Object.assign({}, WCOL, o.colors || {}) });
+    var P = PERSON.front({ x: 0, y: 0, s: s, outfit: WOMAN, legs: "stand", breath: br, face: fc, head: { tilt: (o.tilt || 0) + 3.5 * Math.sin(t * .9) }, lean: 1.6 * Math.sin(t * .7), arms: o.arms, colors: Object.assign({}, WCOL, o.colors || {}) });
     var hc = P.joints.head, g = P.svg, hs = s;   // head local units scale with s
     var L = function (u, v) { return [hc[0] + u * hs, hc[1] + v * hs]; };
     var ov = "";
@@ -245,7 +247,7 @@ var CY = (function () {
   }
   // a mirror frame around the portrait (the hook)
   function mirror(cx, cy, w, h) { return ell(cx, cy, w + 26, h + 26, { fill: "#c9a27a", sw: 2.4, seed: 280 }) + ell(cx, cy, w, h, { fill: "#dfe8ea", sw: 2, seed: 281 }); }
-  function mirrorClip(cx, cy, w, h, inner) { var id = "mc" + (++CLIPN); return '<clipPath id="' + id + '"><ellipse cx="' + f(cx) + '" cy="' + f(cy) + '" rx="' + f(w / 2) + '" ry="' + f(h / 2) + '"/></clipPath><g clip-path="url(#' + id + ')">' + inner + '</g>'; }
+  function mirrorClip(cx, cy, w, h, inner) { var id = "mc" + (++CLIPN), gx = cx - w + ((((window.__t || 0) * .45) % 1) * w * 2.4); return '<clipPath id="' + id + '"><ellipse cx="' + f(cx) + '" cy="' + f(cy) + '" rx="' + f(w / 2) + '" ry="' + f(h / 2) + '"/></clipPath><g clip-path="url(#' + id + ')">' + inner + '<path d="M' + f(gx) + ' ' + f(cy - h) + ' l70 0 l-160 ' + f(h * 2) + ' l-70 0 Z" fill="#ffffff" opacity=".28"/></g>'; }
 
   return { C: C, WK: WK, rough: { path: path, poly: poly, curve: curve, line: line, ell: ell, rect: rect, arc: arc, closedCurve: closedCurve },
            skin: skin, wheel: wheel, graph: graph, est: est, pro: pro, andr: andr, gy: gy, pumpBottle: pumpBottle, jar: jar, tube: tube, dropper: dropper,
