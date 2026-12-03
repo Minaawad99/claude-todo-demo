@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>TikTok cover — wisdom tooth (sketch style)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* the reel cover for «ضرس العقل», full bleed 540×960 (1080×1920 at 2x), the choking cover's layout: dark slate, one warm
+     glow, the episode's own drawing (the jaw cut open, the wisdom tooth stuck tilted against the molar in front), an inset on
+     the stuck tooth. Everything that matters stays inside y 120–840. */
+  body { margin: 0; background: #000; }
+  .cover { position: relative; width: 540px; height: 960px; overflow: hidden; background: #000; }
+  #art { position: absolute; inset: 0; width: 540px; height: 960px; }
+  .t { position: absolute; left: 24px; right: 64px; margin: 0; text-align: center; text-shadow: 0 3px 10px rgba(0,0,0,.6); }
+</style></head><body>
+<div class="cover">
+  <svg id="art" viewBox="0 0 540 960"></svg>
+  <p class="t" style="top:132px;font:600 15px 'Noto Sans Arabic';color:#d9d4c8">إيه الحكاية؟</p>
+  <p class="t" style="top:154px;font:900 40px/1.2 'Noto Sans Arabic';color:#fff">ليه ضرس العقل بيتأخر؟</p>
+  <p class="t" style="top:210px;font:800 24px/1.3 'Noto Sans Arabic';color:#f2c230">ولما يطلع… مابيلاقيش مكان!</p>
+  <p class="t" style="top:722px;font:800 34px/1.35 'Noto Sans Arabic';color:#fff">بيبدأ يتعمل على <span style="color:#f2c230">9</span> سنين<br><span style="font-size:24px;color:#d9d4c8">وبيطلع بعد العشرين</span></p>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0 H0 V48" stroke="#dccfb2" stroke-width="1.2" fill="none"/></pattern>
+  <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="paperN"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .4  0 0 0 0 .35  0 0 0 0 .3  0 0 0 .06 0"/></filter>
+</defs></svg>
+<script src="../../videos/_templates/people/person.js"></script>
+<script src="../../videos/wisdom-tooth/sketch/draw.js"></script>
+<script>
+  (function () {
+    var s = "", jaw = function () { return WT.jaw(330, 330, 1, { room: 190, inflame: 0, m2: { decay: 0 }, m3: { crown: 1, root: 1, rise: .4, tilt: 40, dx: 22 } }); };
+    s += '<rect width="540" height="960" fill="#1b1d22"/><rect width="540" height="960" fill="url(#grid)" opacity=".18"/>';
+    s += '<circle cx="270" cy="470" r="240" fill="#ffd27a" opacity=".35" filter="url(#soft)"/><circle cx="270" cy="470" r="140" fill="#ffe08a" opacity=".3" filter="url(#soft)"/>';
+    // the jaw cut open, big; clipped to a rounded card so the bone doesn't run off as a slab
+    s += '<clipPath id="card"><rect x="10" y="270" width="520" height="420" rx="18"/></clipPath><g clip-path="url(#card)"><rect x="10" y="270" width="520" height="420" fill="#eee5d0"/><g transform="translate(40 60) scale(.98)">' + jaw() + '</g></g>';
+    s += '<rect x="10" y="270" width="520" height="420" rx="18" fill="none" stroke="#2a2016" stroke-width="3"/>';
+    // the inset on the stuck tooth: where it jams against the molar in front
+    var ix = 420, iy = 575, cx = 180, cy = 470, z = 2.1;
+    s += '<clipPath id="ins"><circle cx="' + ix + '" cy="' + iy + '" r="92"/></clipPath><circle cx="' + ix + '" cy="' + iy + '" r="96" fill="#eee5d0" stroke="#c4532c" stroke-width="6"/>' +
+         '<g clip-path="url(#ins)"><rect x="' + (ix - 100) + '" y="' + (iy - 100) + '" width="200" height="200" fill="#eee5d0"/><g transform="translate(' + ix + ' ' + iy + ') scale(' + z + ') translate(' + (-cx) + ' ' + (-cy) + ')"><g transform="translate(40 60) scale(.98)">' + jaw() + '</g></g></g>';
+    s += '<circle cx="180" cy="470" r="34" fill="none" stroke="#c4532c" stroke-width="4"/><path d="M212 482 L328 556" stroke="#c4532c" stroke-width="3" stroke-dasharray="6 5"/>';
+    s += '<g transform="translate(110 320)"><rect x="-66" y="-22" width="132" height="38" rx="5" fill="#c4532c"/><text x="0" y="6" text-anchor="middle" style="font:800 21px Noto Sans Arabic;fill:#fff">مفيش مكان</text></g>';
+    s += '<g transform="translate(400 320)"><rect x="-56" y="-20" width="112" height="34" rx="5" fill="#f4ecdb" stroke="#2a2016" stroke-width="2"/><text x="0" y="5" text-anchor="middle" style="font:800 20px Noto Serif;fill:#c4532c;direction:ltr">17–25</text></g>';
+    s += '<defs><linearGradient id="fadeT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".95"/><stop offset=".75" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>' +
+         '<linearGradient id="fadeB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".3" stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity=".95"/></linearGradient></defs>';
+    s += '<rect width="540" height="300" fill="url(#fadeT)" opacity=".85"/><rect y="680" width="540" height="280" fill="url(#fadeB)"/>';
+    document.getElementById("art").innerHTML = s + '<rect width="540" height="960" filter="url(#paperN)"/>';
+  })();
+</script>
+</body></html>
