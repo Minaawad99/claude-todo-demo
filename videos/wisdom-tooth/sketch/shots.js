@@ -141,8 +141,8 @@ shot([24, 4], still(FULL[0], FULL[1], FULL[2]), function (u, d, t) { return pape
 window.SCENE = window.SCENE || {};
 SCENE.intro = function (svg, t, li) {
   // line 0: a young man, mouth open, his arch of teeth beside him. line 1: the four at the back glow. line 2: «؟» they may never come
-  var s = PERSON.head([190, 330 + 2 * Math.sin(t * 1.6)], 4.6, -3 + 2 * Math.sin(t), { face: { mouth: li >= 2 ? "o" : "open", eyes: blink(t), brows: li >= 1 ? "raised" : "neutral", look: [.5, -.1] } }, PERSON.colors);
-  s += '<g transform="translate(460 300)">' + '<rect x="-130" y="-170" width="260" height="300" fill="#f6f0e2" stroke="' + INK + '" stroke-width="2.4"/>' + WT.arch(0, 10, .62, { hi: li >= 1 ? clamp((t - LN[1].start) / .4) : 0, m3: li >= 2 ? .25 + .2 * Math.sin(t * 3) : 1 }) + '</g>';
+  var s = PERSON.head([190 + 4 * Math.sin(t * .9), 330 + 6 * Math.sin(t * 1.6)], 4.6, -3 + 5 * Math.sin(t * 1.2), { face: { mouth: li >= 2 ? "o" : "open", eyes: blink(t), brows: li >= 1 ? "raised" : "neutral", look: [.5, -.1] } }, PERSON.colors);
+  s += '<g transform="translate(460 300)">' + '<rect x="-130" y="-170" width="260" height="300" fill="#f6f0e2" stroke="' + INK + '" stroke-width="2.4"/>' + WT.arch(0, 10, .62, { hi: li >= 1 ? clamp((t - LN[1].start) / .4) : .5 + .5 * Math.sin(t * 3), m3: li >= 2 ? .25 + .2 * Math.sin(t * 3) : 1 }) + '</g>';
   if (li >= 1) s += T("4", 460, 520, 60, ORANGE, 800);
   return s;
 };
