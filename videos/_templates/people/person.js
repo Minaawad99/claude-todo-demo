@@ -19,6 +19,8 @@
      o.face: {eyes (0 closed .. 1 open, 1.25 wide), look [dx, dy] (-1..1), brows: "neutral" | "raised" | "worried" | "angry",
              mouth: "neutral" | "smile" | "grin" | "open" | "o" | "frown" | "yawn", tired: bool}
      o.colors: {shirt, shirtD, pants, pantsD, hair, skin, skinD, socks}
+     o.back: true draws him from behind (back of the head, nape, the back of the shirt; no face) · o.shrug: [left, right] raises a
+             shoulder (units, + up; in a back view index 0 is the viewer's left, his left shoulder)
    returns {svg, joints}: joints has the shoulder, elbow, wrist, hip, knee, ankle points and the head centre. */
 (function () {
 // own small helpers, so the kit works in any skill (sketch, animation, story-2d, law…) without the sketch helpers loaded
@@ -163,6 +165,14 @@ function pHead(hc, s, rot, o, c) {
   }
   if (!LH) g += ear(-1) + ear(1);
   g += '<path d="' + pPath(shape, true) + '" fill="' + c.skin + '" stroke="' + INK + '" stroke-width="2.2"/>';
+  if (o.back) {   // from behind: the hair covers the head down to the nape, a soft hairline, the ears' backs; no face
+    var bh = LH ? [[-21, 24], [-22.5, 2], [-22, -16], [-16, -30], [-5, -35.5], [5, -35.5], [16, -30], [22, -16], [22.5, 2], [21, 24], [10, 27], [0, 26], [-10, 27]]
+                : [[-19.6, 4], [-20.6, -14], [-15, -28.5], [-3, -32.5], [10, -31.5], [19, -22], [20.2, -6], [19.2, 6], [15, 14], [8, 17.5], [3, 15.5], [0, 17.5], [-3, 15.5], [-8, 17.5], [-15, 14]];
+    g += '<path d="' + pPath(bh, true) + '" fill="' + c.hair + '" stroke="' + INK + '" stroke-width="1.9" stroke-linejoin="round"/>';
+    g += pLine([[-2, -30], [-1, -22], [1, -12]], c.hairL, 1.2) + pLine([[-12, -24], [-13, -12], [-11, 0]], c.hairL, 1.1) + pLine([[10, -26], [12, -14], [11, -2]], c.hairL, 1.1) + pLine([[-6, 6], [-4, 12]], c.hairL, 1) + pLine([[6, 6], [4, 12]], c.hairL, 1);
+    g += pHat(o._of && o._of.hat, c, false);
+    return G("translate(" + f(hc[0]) + " " + f(hc[1]) + ") rotate(" + f(rot) + ") scale(" + f(s) + ")", g);
+  }
   // shading: the far cheek and jaw, a soft shadow under the hair line
   g += '<path d="M' + f(X(9)) + ' -12 C' + f(X(17)) + ' -6 ' + f(X(16)) + ' 12 ' + f(X(6)) + ' 23 C' + f(X(13)) + ' 18 17 8 18.4 -2 C18.4 -9 16 -13 ' + f(X(9)) + ' -12 Z" fill="' + c.skinD + '" opacity=".45"/>';
   // hair: a full dark cap with a short fringe, a few lighter strands
@@ -283,11 +293,15 @@ function person(o) {
     svg += pLine([T(-10, 0), T(-40, 0)], INK, 1.8 * s) + pLine([T(-14, -26), T(-30, -34)], c.pantsD, 1.2 * s) + pLine([T(-14, 26), T(-30, 34)], c.pantsD, 1.2 * s);
   } else
   svg += '<path d="' + pPath([T(-8, -40), T(10, -38), T(10, 38), T(-8, 40), T(-16, 0)], true) + '" fill="' + c.pants + '" stroke="' + INK + '" stroke-width="' + f(2.2 * s) + '"/>';
-  var tor = [T(wy, -37), T(30, -33 - br * .3), T(70, -38 - br * .4), T(96, -42), T(hSh + 2, -46 + 2 * sl), T(hSh + 8, -30), T(hNeck + 2, -13), T(hNeck + 2, 13), T(hSh + 8, 30), T(hSh + 2, 46 - 2 * sl), T(96, 42), T(70, 38 + br * .4), T(30, 33 + br * .3), T(wy, 37)];
+  var BK = !!o.back, SR = o.shrug || [0, 0];
+  var tor = [T(wy, -37), T(30, -33 - br * .3), T(70, -38 - br * .4), T(96 + SR[0] * .3, -42), T(hSh + 2 + SR[0], -46 + 2 * sl), T(hSh + 8 + SR[0] * .7, -30), T(hNeck + 2 + SR[0] * .2, -13), T(hNeck + 2 + SR[1] * .2, 13), T(hSh + 8 + SR[1] * .7, 30), T(hSh + 2 + SR[1], 46 - 2 * sl), T(96 + SR[1] * .3, 42), T(70, 38 + br * .4), T(30, 33 + br * .3), T(wy, 37)];
   if (OF.fem) tor = [T(wy, -36), T(28, -31 - br * .3), T(60, -34 - br * .4), T(92, -41), T(hSh, -45 + 2 * sl), T(hSh + 6, -33), T(hNeck + 2, -12), T(hNeck + 2, 12), T(hSh + 6, 33), T(hSh, 45 - 2 * sl), T(92, 41), T(60, 34 + br * .4), T(28, 31 + br * .3), T(wy, 36)];   // the same joints; softer shoulders, a slight waist
   svg += '<path d="' + pPath(tor, true) + '" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="' + f(2.4 * s) + '"/>';
   svg += '<path d="' + pPath([T(hSh, 22), T(90, 36), T(50, 33), T(wy + 6, 34), T(wy + 6, 22), T(50, 24), T(86, 22)], true) + '" fill="' + c.shirtD + '" opacity=".55"/>';   // shaded far side
-  if (OF.fem) {   // the bust under the sweater: a soft shadow and the lower curve of each side, nothing more
+  if (BK) {   // the back of the shirt: the two shoulder blades under the cloth, the spine's groove, a fold at the small of the back
+    [-1, 1].forEach(function (sd) { svg += '<path d="' + pPath([T(hSh - 6 + SR[sd < 0 ? 0 : 1] * .6, sd * 10), T(hSh - 16 + SR[sd < 0 ? 0 : 1] * .5, sd * 26), T(80, sd * 27), T(66, sd * 16)], false) + '" stroke="' + c.shirtD + '" stroke-width="' + f(1.4 * s) + '" fill="none" stroke-linecap="round"/>'; });
+    svg += pLine([T(hNeck - 10, 0), T(64, 0), T(30, 0)], c.shirtD, 1.2 * s) + pLine([T(26, -18), T(18, -8)], c.shirtD, 1.2 * s) + pLine([T(24, 20), T(16, 10)], c.shirtD, 1.2 * s);
+  } else if (OF.fem) {   // the bust under the sweater: a soft shadow and the lower curve of each side, nothing more
     [-1, 1].forEach(function (sd) {
       svg += '<path d="' + pPath([T(94, sd * 31), T(82, sd * 29), T(75, sd * 18), T(77, sd * 7), T(84, sd * 3)], false) + '" stroke="' + c.shirtD + '" stroke-width="' + f(5 * s) + '" fill="none" opacity=".45" stroke-linecap="round"/>';
       svg += '<path d="' + pPath([T(88, sd * 30), T(79, sd * 26), T(75, sd * 17), T(77, sd * 9)], false) + '" stroke="' + c.shirtD + '" stroke-width="' + f(1.6 * s) + '" fill="none" stroke-linecap="round"/>';
@@ -299,7 +313,7 @@ function person(o) {
   svg += '<path d="M' + hem.map(function (p) { return f(p[0]) + " " + f(p[1]); }).join(" L") + ' Z" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="' + f(2 * s) + '"/>';
   if (OF.top === "sweater") for (var r = -32; r <= 32; r += 4) svg += pLine([T(wy + 1, r), T(wy + 8, r)], c.shirtD, .9 * s);
   else svg += pLine([T(wy + 2, -34), T(wy + 2, 34)], c.shirtD, 1.1 * s);
-  if (OF.top === "shirt") {   // button placket, buttons, a chest pocket
+  if (OF.top === "shirt" && !BK) {   // button placket, buttons, a chest pocket
     svg += pLine([T(hNeck - 6, 1.5), T(wy + 9, 1.5)], c.shirtD, 1.2 * s);
     for (var bh = 96; bh > 14; bh -= 20) { var bp = T(bh, 4.5); svg += '<circle cx="' + f(bp[0]) + '" cy="' + f(bp[1]) + '" r="' + f(1.7 * s) + '" fill="' + c.button + '" stroke="' + INK + '" stroke-width="' + f(.8 * s) + '"/>'; }
     svg += '<path d="M' + [T(96, -30), T(96, -14), T(78, -14), T(78, -30)].map(function (p) { return f(p[0]) + " " + f(p[1]); }).join(" L") + ' Z" fill="none" stroke="' + c.shirtD + '" stroke-width="' + f(1.2 * s) + '"/>';
@@ -308,10 +322,10 @@ function person(o) {
   var nb = [T(hNeck - 2, -14), T(hNeck + 4, -12), T(hNeck + 4, 12), T(hNeck - 2, 14)];
   var hc0 = T(166 - 10 * sl - 26 * nod + br, 0), tilt = (hd.tilt || 0) + (o.lean || 0);
   svg += '<path d="M' + f(T(hNeck - 4, -11)[0]) + ' ' + f(T(hNeck - 4, -11)[1]) + ' L' + f(hc0[0] - 10 * s) + ' ' + f(hc0[1] + 18 * s) + ' L' + f(hc0[0] + 10 * s) + ' ' + f(hc0[1] + 18 * s) + ' L' + f(T(hNeck - 4, 11)[0]) + ' ' + f(T(hNeck - 4, 11)[1]) + ' Z" fill="' + c.skin + '" stroke="' + INK + '" stroke-width="' + f(2 * s) + '"/>';
-  svg += '<path d="M' + f(T(hNeck - 1, -11)[0]) + ' ' + f(T(hNeck - 1, -11)[1]) + ' Q' + f(T(hNeck + 6, 0)[0]) + ' ' + f(T(hNeck + 6, 0)[1]) + ' ' + f(T(hNeck - 1, 11)[0]) + ' ' + f(T(hNeck - 1, 11)[1]) + '" stroke="' + c.skinD + '" stroke-width="' + f(4 * s) + '" fill="none" opacity=".6"/>';
-  svg += '<path d="' + pPath([T(hNeck - 4, -17), T(hNeck + 2, -15), T(hNeck - 5, 0), T(hNeck + 2, 15), T(hNeck - 4, 17), T(hNeck - 9, 0)], true) + '" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="' + f(2 * s) + '"/>';
+  if (!BK) svg += '<path d="M' + f(T(hNeck - 1, -11)[0]) + ' ' + f(T(hNeck - 1, -11)[1]) + ' Q' + f(T(hNeck + 6, 0)[0]) + ' ' + f(T(hNeck + 6, 0)[1]) + ' ' + f(T(hNeck - 1, 11)[0]) + ' ' + f(T(hNeck - 1, 11)[1]) + '" stroke="' + c.skinD + '" stroke-width="' + f(4 * s) + '" fill="none" opacity=".6"/>';
+  svg += '<path d="' + pPath(BK ? [T(hNeck - 4, -17), T(hNeck + 3, -15), T(hNeck + 4, 0), T(hNeck + 3, 15), T(hNeck - 4, 17), T(hNeck - 2, 0)] : [T(hNeck - 4, -17), T(hNeck + 2, -15), T(hNeck - 5, 0), T(hNeck + 2, 15), T(hNeck - 4, 17), T(hNeck - 9, 0)], true) + '" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="' + f(2 * s) + '"/>';
   if (OF.top === "sweater") svg += pLine([T(hNeck - 4.5, -13), T(hNeck - 8, 0), T(hNeck - 4.5, 13)], c.shirtD, 1.1 * s);
-  if (OF.top === "shirt") {
+  if (OF.top === "shirt" && !BK) {
     if (OF.tie) svg += '<path d="' + pPath([T(hNeck - 5, -3), T(hNeck - 5, 3), T(hNeck - 10, 2.5), T(hNeck - 10, -2.5)], true) + '" fill="' + c.tie + '" stroke="' + INK + '" stroke-width="' + f(1.4 * s) + '"/>' +
                        '<path d="M' + [T(hNeck - 10, -2.5), T(hNeck - 10, 2.5), T(62, 6), T(56, 0), T(62, -6)].map(function (p) { return f(p[0]) + " " + f(p[1]); }).join(" L") + ' Z" fill="' + c.tie + '" stroke="' + INK + '" stroke-width="' + f(1.4 * s) + '" stroke-linejoin="round"/>';
     [-1, 1].forEach(function (sd) { svg += '<path d="M' + [T(hNeck + 3, sd * 3), T(hNeck + 3, sd * 15), T(hNeck - 12, sd * 9), T(hNeck - 6, sd * 2)].map(function (p) { return f(p[0]) + " " + f(p[1]); }).join(" L") + ' Z" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="' + f(1.6 * s) + '" stroke-linejoin="round"/>'; });
@@ -330,11 +344,11 @@ function person(o) {
     svg += '<path d="M' + [T(-18, sd * 20), T(-18, sd * 40), T(-40, sd * 40), T(-40, sd * 20)].map(function (p) { return f(p[0]) + " " + f(p[1]); }).join(" L") + ' Z" fill="none" stroke="' + c.coatD + '" stroke-width="' + f(1.4 * s) + '"/>' + pLine([T(60, sd * 40), T(-50, sd * 44)], c.coatD, 1.2 * s);
   });
   J.head = hc0;
-  var headSvg = pHead(hc0, s, tilt, o, c);
+  var headSvg = pHead(hc0, s, tilt, o, c);   // o.back draws the back of the head
   // ── arms: sleeve to the wrist with a ribbed cuff, the hand ──
   var arms = o.arms || [{}, {}], armSvg = ["", ""];
   [-1, 1].forEach(function (sd, i) {
-    var A = arms[i] || {}, sp = T(hSh + 3, sd * 40);   // shoulder joint at 0.818H (119 units above the hip joints, less a slump)
+    var A = arms[i] || {}, sp = T(hSh + 3 + SR[i], sd * 40);   // shoulder joint at 0.818H (119 units above the hip joints, less a slump)
     var tg = A.to || (A.rel ? [sp[0] + A.rel[0] * s, sp[1] + A.rel[1] * s] : [sp[0] + sd * 10 * s, sp[1] + 128 * s]);
     // straight: a reaching arm (a stretch overhead) is one straight line from the shoulder through the elbow to the wrist
     if (A.straight) { var rdx = tg[0] - sp[0], rdy = tg[1] - sp[1], rdl = Math.hypot(rdx, rdy) || 1; tg = [sp[0] + rdx / rdl * 132 * s, sp[1] + rdy / rdl * 132 * s]; }
