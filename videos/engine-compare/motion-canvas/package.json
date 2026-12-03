@@ -1,0 +1,2 @@
+{ "name": "braces-motion-canvas", "private": true, "type": "module",
+  "scripts": { "start": "vite", "render": "node render.mjs" } }

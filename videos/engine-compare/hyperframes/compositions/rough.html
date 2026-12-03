@@ -1,0 +1,62 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #eee5d0; font-family: "Noto Sans Arabic", sans-serif; color: #2a2016; }
+    #rough-frame { position: absolute; left: 42px; top: 42px; right: 42px; bottom: 42px; border: 3px solid #2a2016; }
+    #rough-tag { position: absolute; left: 0; right: 0; top: 70px; text-align: center; font: 700 30px "Noto Sans Arabic"; color: #6f6556; direction: ltr; }
+    #rough-title { position: absolute; left: 60px; right: 60px; top: 230px; text-align: center; font: 900 60px/1.5 "Noto Sans Arabic"; }
+    #rough-title span { color: #bd552f; }
+    #rough-art { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .rough-lab { font: 700 44px "Noto Sans Arabic"; }
+  </style>
+  <div id="root" data-composition-id="rough" data-width="1080" data-height="1920">
+    <div id="rough-frame"></div>
+    <div id="rough-tag">Rough.js</div>
+    <div id="rough-title">العضم <span>بيتهد</span> قدامها…<br>وبيتبني وراها</div>
+    <svg id="rough-art" viewBox="0 0 1080 1920">
+      <g transform="translate(0,-120)">
+        <g id="rough-bone"></g>
+        <g id="rough-new"></g>
+        <g id="rough-tooth"></g>
+        <g id="rough-wire"></g>
+        <g id="rough-eat"></g>
+        <g id="rough-arrow"></g>
+        <text id="rough-l1" x="790" y="1620" text-anchor="middle" class="rough-lab" fill="#bd552f" opacity="0">بيتهد</text>
+        <text id="rough-l2" x="300" y="1620" text-anchor="middle" class="rough-lab" fill="#5e653a" opacity="0">بيتبني</text>
+      </g>
+    </svg>
+  </div>
+  <script>
+    // Rough.js draws the same cut-away as the other scenes in a hand-drawn line. A fixed seed on every
+    // shape keeps each frame identical, so the render is deterministic.
+    const svg = document.getElementById("rough-art");
+    const rc = rough.svg(svg);
+    const ink = "#2a2016";
+    const put = (id, node) => document.getElementById(id).appendChild(node);
+    put("rough-bone", rc.rectangle(190, 900, 700, 600, { seed: 3, bowing: 2, roughness: 2.6, stroke: ink, strokeWidth: 4, fill: "#b8a983", fillStyle: "hachure", hachureGap: 16, fillWeight: 2.5 }));
+    put("rough-bone", rc.path("M190 900 Q350 850 430 880 L650 880 Q730 850 890 900 L890 940 L190 940 Z", { seed: 4, roughness: 2.4, stroke: ink, strokeWidth: 3, fill: "#e2b9a6", fillStyle: "solid" }));
+    put("rough-new", rc.rectangle(420, 935, 60, 420, { seed: 5, roughness: 2.2, stroke: "#5e653a", strokeWidth: 3, fill: "#5e653a", fillStyle: "cross-hatch", hachureGap: 12 }));
+    put("rough-tooth", rc.path("M432 900 L474 1368 Q540 1440 606 1368 L648 900", { seed: 6, roughness: 2.0, stroke: "#4a6f8a", strokeWidth: 12 }));
+    put("rough-tooth", rc.path("M430 700 Q430 640 490 640 L590 640 Q650 640 650 700 L640 900 L600 1360 Q540 1420 480 1360 L440 900 Z", { seed: 7, bowing: 3, roughness: 2.2, stroke: ink, strokeWidth: 5, fill: "#fbf7ee", fillStyle: "solid" }));
+    put("rough-tooth", rc.rectangle(505, 730, 70, 60, { seed: 8, roughness: 2.0, stroke: ink, strokeWidth: 3, fill: "#bd552f", fillStyle: "solid" }));
+    put("rough-wire", rc.line(120, 760, 960, 760, { seed: 9, roughness: 2.5, stroke: ink, strokeWidth: 6 }));
+    [[690, 1000], [682, 1110], [666, 1220], [650, 1320]].forEach(([x, y], i) =>
+      put("rough-eat", rc.circle(x, y, 34, { seed: 10 + i, roughness: 2.3, stroke: "#bd552f", strokeWidth: 3, fill: "#bd552f", fillStyle: "zigzag", hachureGap: 6 })));
+    put("rough-arrow", rc.linearPath([[690, 600], [880, 600]], { seed: 20, stroke: "#bd552f", strokeWidth: 8, roughness: 2.2 }));
+    put("rough-arrow", rc.linearPath([[850, 570], [890, 600], [850, 630]], { seed: 21, stroke: "#bd552f", strokeWidth: 8, roughness: 2.2 }));
+
+    // draw every stroke in, like a pen on paper
+    const strokes = svg.querySelectorAll("#rough-bone path, #rough-tooth path, #rough-wire path");
+    strokes.forEach((p) => { const L = Math.ceil(p.getTotalLength()); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#rough-title", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0);
+    tl.fromTo(strokes, { strokeDashoffset: (i, el) => el.style.strokeDasharray }, { strokeDashoffset: 0, duration: 0.9, stagger: 0.02, ease: "power1.inOut" }, 0.1);
+    tl.fromTo("#rough-tooth", { x: 0 }, { x: 60, duration: 2.2, ease: "sine.inOut" }, 1.3);
+    tl.fromTo("#rough-eat", { opacity: 0, x: 0 }, { opacity: 1, x: 60, duration: 2.2, ease: "sine.inOut" }, 1.3);
+    tl.fromTo("#rough-new", { opacity: 0, scaleX: 0, transformOrigin: "0% 50%" }, { opacity: 1, scaleX: 1, duration: 2.2, ease: "sine.inOut" }, 1.3);
+    tl.fromTo("#rough-arrow", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.1);
+    tl.fromTo("#rough-l1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.5);
+    tl.fromTo("#rough-l2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.8);
+    window.__timelines["rough"] = tl;
+  </script>
+</template>

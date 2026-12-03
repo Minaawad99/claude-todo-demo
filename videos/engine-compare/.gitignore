@@ -1,0 +1,4 @@
+node_modules
+.hyperframes/
+motion-canvas/output/
+*.log
