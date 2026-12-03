@@ -70,7 +70,7 @@ over her). Add real photos as «صورة حقيقية» cards (`photoCard()`), a
 being asked (the user's rule): the subject drawn from its real reference photo (say "use the attached photo as the
 reference for the shape" and tell them to attach it), the key moment, the channel's cel-shaded look, 9:16, top and
 bottom quarters left empty for the titles, and "Strictly no text anywhere in the image". Build the cover on their
-picture as in `brand/eh-elhekaya/cover-salam98-tiktok.html`; until it arrives, a frame from the film stands in.
+picture as in `brand/eh-elhekaya/cover-salam98-tiktok.html`, with the text laid out as in `brand/eh-elhekaya/COVER-TEXT.md` (Cairo, pill, yellow key word, white box: every cover since the braces video); until it arrives, a frame from the film stands in.
 
 **The captions (TikTok and Instagram).** Two lines at most, because the platform shows only those: line 1 makes them
 watch to a moment (Salam 98: «الصندوق الأسود سجّل آخر دقايق في العبّارة… اسمع اللي اتقال عند 2:14»), line 2 is a

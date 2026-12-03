@@ -276,11 +276,7 @@ at 2x):
 - **Inset and tags:** one magnified inset circle on the key detail, ringed in orange, and one or two tags with the key
   numbers.
 - **Fades:** dark at the top (0–300) and the bottom (680–960).
-- **Text:** all Noto Sans Arabic.
-  - «إيه الحكاية؟» 15px at the top (y 132);
-  - the hook 900 40–42px in white (y 154);
-  - a yellow 800 24px sub-title (y 210);
-  - the punch line at y 722, 34px, with the number in yellow and a grey second line.
+- **Text:** The cover text (pill, headline, sub-line, bottom line, white box, all in **Cairo**) follows `brand/eh-elhekaya/COVER-TEXT.md`, the user's fixed layout for every cover since the braces video; copy the text blocks of `cover-braces-gemini-tiktok.html`.
 - **Safe area:** everything that matters stays inside y 120–840, which is also Instagram's 3:4 grid crop, and the text box
   is `left: 24px; right: 64px`.
 

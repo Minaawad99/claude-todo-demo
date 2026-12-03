@@ -211,8 +211,7 @@ code. Keep mix.wav and the mp4 in the scratchpad, not in the repo.
 ## 9. Cover and titles (when the user asks)
 
 - **Cover:** copy `brand/eh-elhekaya/cover-container-ship-tiktok.html` (the tunnel cover's layout with the title already in
-  Noto) to `cover-<slug>-tiktok.html`. **Every cover's title and sub-title are in Noto Sans Arabic, never Aref Ruqaa** (the user's
-  fixed choice). It is **full bleed**, 540×960
+  Noto) to `cover-<slug>-tiktok.html`. **Never Aref Ruqaa on a cover**; the text layout and font are in `brand/eh-elhekaya/COVER-TEXT.md`. It is **full bleed**, 540×960
   (1080×1920 at 2x):
   - **the tunnel-cover palette (that cover brought about 800 thousand views, so keep to it):** dark colours leaning to
     black at the top and the bottom: a dark slate or night sky under the top fade, deep water or dark ground going almost
@@ -224,8 +223,7 @@ code. Keep mix.wav and the mp4 in the scratchpad, not in the repo.
     (load `timing.js` and `cartoon/scenes.js`), with the main object big in the middle, a hard-hat person from the person kit for scale and
     one or two brush tags with the key numbers, plus film grain;
   - dark fades top (`fadeT`, 0–300) and bottom (`fadeB`, 680–960) so the text reads;
-  - text: «إيه الحكاية؟» small (Noto 15px, #d9d4c8, top 132), the hook in **Noto Sans Arabic 900, 42px** white (top 154), a
-    yellow Noto 800 24px sub-title (top 214) (the user asked for Noto on the cover title, not Ruqaa; load weight 900), and the punch line at top 722 in Noto 34px with the number in yellow and a smaller grey second line;
+  - text: The cover text (pill, headline, sub-line, bottom line, white box, all in **Cairo**) follows `brand/eh-elhekaya/COVER-TEXT.md`, the user's fixed layout for every cover since the braces video; copy the text blocks of `cover-braces-gemini-tiktok.html`. (This replaces the older Noto title rule.)
   - everything that matters stays inside the 3:4 profile-grid crop (y 120–840) and away from TikTok's right-hand buttons
     (text box `left: 24px; right: 64px`).
   Shoot it with `node videos/tools/cover.js $PWD/<html> $PWD/brand/eh-elhekaya/tiktok-cover-<slug>-1080x1920.png`, look at

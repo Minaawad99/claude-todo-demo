@@ -18,6 +18,9 @@
   and YouTube Shorts titles, without being asked.
   The reference episode is «المد والجزر» (`videos/tides/`), the shared template `videos/_templates/sketch/`
   (its README lists the drawing helpers), the sound kit `videos/_templates/sketch/sfx/`.
+- **Every reel cover, in every skill, writes its text the same way** (the user's rule after the braces cover):
+  `brand/eh-elhekaya/COVER-TEXT.md`: Cairo font, the dark «إيه الحكاية؟» pill, a big white headline with the key word in
+  yellow, a yellow sub-line, a big bottom line and a white rounded box with the key fact.
 - **Sound without asking: sound effects only, in every video and every skill.** No background music of any kind
   unless the user asks for it for that video.
   `videos/audio/sfx.py` leaves music out unless run with `--music`; never pass it on your own.

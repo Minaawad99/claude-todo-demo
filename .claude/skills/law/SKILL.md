@@ -214,10 +214,7 @@ restart). Send the mp4 with SendUserFile; keep mixes and mp4s in the scratchpad,
 
 - **Cover** `brand/eh-elhekaya/cover-<slug>-tiktok.html` (copy `cover-solar-building-tiktok.html`): 540×960, the video's own
   scene (load timing.js, the kit, the episode's scene.js, `K.setLine(<last line>)`) zoomed on the finished build with the
-  man reacting and one or two pills with the key numbers; dark fades top (0–330) and bottom (660–960); text in Noto Sans
-  Arabic: «إيه الحكاية؟» 15 px at 132, the hook title 900 34–42 px at 154 (one line), a yellow 800 24 px sub-title at 214,
-  the surprise punch line 800 34 px at 722 with the number in yellow (Arabic digits «١٦٪» so it reads right-to-left) and a
-  grey 24 px second line. Keep all text inside y 120–840 and `left: 24px; right: 64px`.
+  man reacting and one or two pills with the key numbers; dark fades top (0–330) and bottom (660–960); text: The cover text (pill, headline, sub-line, bottom line, white box, all in **Cairo**) follows `brand/eh-elhekaya/COVER-TEXT.md`, the user's fixed layout for every cover since the braces video; copy the text blocks of `cover-braces-gemini-tiktok.html`. Keep all text inside y 120–840 and `left: 24px; right: 64px`.
   `node videos/tools/cover.js $PWD/<html> $PWD/brand/eh-elhekaya/tiktok-cover-<slug>-1080x1920.png`, look, fix, send.
 - **Titles** in `videos/<slug>/titles.md` and in the reply, each in its own code block: TikTok 3 hook titles + a short
   description with hashtags (#إيه_الحكاية first); Instagram (shared to Facebook) one title + a longer description with 3–4
