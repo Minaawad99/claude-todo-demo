@@ -148,7 +148,25 @@ function ouch(x, y, r, col) { col = col || RED; var g = "", t = now(); for (var 
 function plumb(T, floorY, col) { var c = T(40, 0); return '<circle cx="' + f(c[0]) + '" cy="' + f(c[1]) + '" r="9" fill="' + (col || ORANGE) + '" stroke="' + INK + '" stroke-width="2"/>' + '<path d="M' + f(c[0]) + ' ' + f(c[1] + 9) + ' V' + f(floorY) + '" stroke="' + (col || ORANGE) + '" stroke-width="2.4" stroke-dasharray="8 6"/>' + '<path d="M' + f(c[0] - 9) + ' ' + f(floorY) + ' L' + f(c[0] + 9) + ' ' + f(floorY) + ' L' + f(c[0]) + ' ' + f(floorY - 12) + ' Z" fill="' + (col || ORANGE) + '"/>'; }
 function floor(y, x0, x1) { var g = line([[x0, y], [x1, y]], INK, 2.4); for (var x = x0 + 10; x < x1; x += 22) g += line([[x, y + 2], [x - 12, y + 14]], "#b9ab8c", 1.4); return g; }
 
+// a backpack seen from behind, alone (bumper, recap, the bag in the air), centred on (cx, cy), k = scale
+function icon(cx, cy, k) {
+  var T = function (h, x) { return [cx + x * k, cy - h * k]; };
+  var g = '<path d="' + P([T(52, -34), T(60, -18), T(62, 0), T(60, 18), T(52, 34), T(-40, 36), T(-50, 26), T(-52, 0), T(-50, -26), T(-40, -36)], true) + '" fill="' + BAG + '" stroke="' + INK + '" stroke-width="' + f(3 * k) + '"/>';
+  g += '<path d="' + P([T(6, -28), T(10, 0), T(6, 28), T(-42, 28), T(-46, 0), T(-42, -28)], true) + '" fill="' + BAGL + '" stroke="' + INK + '" stroke-width="' + f(2.4 * k) + '"/>';
+  g += line([T(6, -26), T(10, 0), T(6, 26)], "#d9cfa8", 2 * k, ' stroke-dasharray="' + f(4 * k) + ' ' + f(3 * k) + '"') + '<path d="' + P([T(62, -10), T(76, 0), T(62, 10)]) + '" stroke="' + INK + '" stroke-width="' + f(4 * k) + '" fill="none"/>';
+  return g;
+}
+// the phone with the link button, for the bio line; tap 0..1 = the finger pressing
+function phone(x, y, tap) {
+  var g = '<rect x="' + (x - 100) + '" y="' + (y - 190) + '" width="200" height="380" rx="26" fill="' + INK + '"/><rect x="' + (x - 88) + '" y="' + (y - 170) + '" width="176" height="340" rx="16" fill="#f6f0e2"/>' +
+    '<circle cx="' + x + '" cy="' + (y - 110) + '" r="34" fill="' + ORANGE + '"/>' + txt(x, y - 98, "؟", 34, "#fbf8f1") + '<rect x="' + (x - 68) + '" y="' + (y - 52) + '" width="136" height="12" rx="6" fill="#cfc6b0"/><rect x="' + (x - 48) + '" y="' + (y - 30) + '" width="96" height="10" rx="5" fill="#cfc6b0"/>' +
+    '<rect x="' + (x - 68) + '" y="' + (y + 10) + '" width="136" height="44" rx="10" fill="' + (tap > .5 ? "#3a5a72" : BLUE) + '"/>' + txt(x, y + 40, "اللينك", 20, "#fbf8f1");
+  if (tap > 0) g += '<circle cx="' + (x + 15) + '" cy="' + (y + 32) + '" r="' + f(10 + 22 * tap) + '" fill="none" stroke="#e9b949" stroke-width="4" opacity="' + f(1 - tap * .7) + '"/>';
+  g += PERSON.hand([x + 62, y + 120 - 20 * Math.sin(tap * Math.PI)], -2.1, "point", 1, 2.2, PERSON.colors);
+  return g;
+}
+
 return { C: { INK: INK, ORANGE: ORANGE, BLUE: BLUE, OLIVE: OLIVE, RED: RED, MUS: MUS, MUSD: MUSD, BAG: BAG, PAPER: PAPER }, OUT: OUT,
-  back: back, bagSide: bagSide, bucket: bucket, shopBag: shopBag, ouch: ouch, plumb: plumb, floor: floor, frame: frame,
+  back: back, icon: icon, phone: phone, bagSide: bagSide, bucket: bucket, shopBag: shopBag, ouch: ouch, plumb: plumb, floor: floor, frame: frame,
   tag: tag, txt: txt, arrow: arrow, cross: cross, check: check, iconBox: iconBox, line: line, shape: shape, P: P };
 })();
