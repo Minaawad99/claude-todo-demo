@@ -1,0 +1,2 @@
+{ "name": "person-sfx-motion-canvas", "private": true, "type": "module",
+  "scripts": { "start": "vite", "render": "node render.mjs", "mix": "node mix-sfx.cjs" } }

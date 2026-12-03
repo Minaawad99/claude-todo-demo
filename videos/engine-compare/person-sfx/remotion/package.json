@@ -1,0 +1,2 @@
+{ "name": "person-sfx-remotion", "private": true,
+  "scripts": { "studio": "remotion studio src/index.ts", "render": "remotion render src/index.ts PersonSfx ../out/remotion.mp4" } }
