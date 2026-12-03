@@ -70,7 +70,7 @@ function toothCut(o) {
   var tooth = "";
   var sock = pathOf(Ls.concat([[cx, 694]]).concat(Rs.slice().reverse()));
   tooth += '<path d="' + sock + '" fill="none" stroke="' + (o.squeeze ? "#8e8a86" : PDL) + '" stroke-width="' + f(16 - 8 * (o.squeeze || 0)) + '" stroke-linejoin="round"' + (o.pdl ? ' opacity="1"' : "") + '/>';
-  if (o.pdl) tooth += '<path d="' + sock + '" fill="none" stroke="' + BLUE + '" stroke-width="' + f(16 + 4 * Math.sin(t * 3)) + '" stroke-opacity="' + (.35 * o.pdl).toFixed(2) + '" stroke-linejoin="round"/>';
+  if (o.pdl) tooth += '<path d="' + sock + '" fill="none" stroke="' + BLUE + '" stroke-width="' + f(16 + 6 * Math.sin(t * 4)) + '" stroke-opacity="' + (.35 * o.pdl).toFixed(2) + '" stroke-linejoin="round"/>';
   tooth += '<path d="' + toothPath(cx) + '" fill="' + DENTIN + '" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>' +
     '<path d="' + enamelPath(cx) + '" fill="' + ENAMEL + '" stroke="none"/><path d="' + toothPath(cx) + '" fill="none" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>' +
     '<path d="' + pulpPath(cx) + '" fill="' + PULP + '" stroke="' + INK + '" stroke-width="1.4"/>' + '<path d="' + pulpPath(cx) + '" fill="#f3b3a3" opacity="' + (.45 * Math.pow(Math.max(0, Math.sin(t * 2.6)), 3)).toFixed(3) + '"/>';
@@ -97,7 +97,7 @@ function bracket(cx, y, k) {   // a metal bracket bonded on the crown: base pad,
     '<rect x="' + f(cx - 30) + '" y="' + f(y - 6) + '" width="60" height="12" fill="' + STEELD + '" stroke="' + INK + '" stroke-width="1.4"/>';
 }
 function bracketTie(cx, y) { return '<path d="M' + f(cx - 26) + ' ' + f(y - 8) + ' Q' + f(cx) + ' ' + f(y - 16) + ' ' + f(cx + 26) + ' ' + f(y - 8) + ' M' + f(cx - 26) + ' ' + f(y + 8) + ' Q' + f(cx) + ' ' + f(y + 16) + ' ' + f(cx + 26) + ' ' + f(y + 8) + '" stroke="#9aa6b0" stroke-width="3" fill="none"/>'; }
-function forceArrow(x, y, k, t) { k = clamp(k); if (k <= 0) return ""; var L = 110 * k, w = 6 + 2 * Math.sin(t * 4);
+function forceArrow(x, y, k, t) { k = clamp(k); if (k <= 0) return ""; var L = 110 * k * (1 + .08 * Math.sin(t * 5)), w = 7 + 3 * Math.sin(t * 5);
   return '<path d="M' + f(x) + ' ' + f(y) + ' L' + f(x + L) + ' ' + f(y) + '" stroke="' + ORANGE + '" stroke-width="' + f(w) + '" stroke-linecap="round"/><path d="M' + f(x + L - 18) + ' ' + f(y - 16) + ' L' + f(x + L + 4) + ' ' + f(y) + ' L' + f(x + L - 18) + ' ' + f(y + 16) + '" stroke="' + ORANGE + '" stroke-width="' + f(w) + '" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'; }
 
 // ── a row of front teeth seen from the front: crowns over the gum, roots in the cut-away bone ───────────────────────
