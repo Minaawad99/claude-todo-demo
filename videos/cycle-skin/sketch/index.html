@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>ليه بشرتك بتتغير كل أسبوع؟ — إيه الحكاية؟</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&family=Noto+Serif:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  /* «إيه الحكاية؟» — the «الرسم الهندسي» look, measured from 20 reference videos (videos/_reference/tabizzay/STYLE.md).
+     360×640 canvas (render.js SCALE 3 → 1080×1920). Reference sizes are at 720 wide, so here they are halved.
+     Phases, all driven by TIMING: intro card (hook lines) → bumper (promise line) → panel + captions → summary card → ask box. */
+  :root { --paper: #eee5d0; --ink: #2a2016; --mute: #8f8576; --orange: #bd552f; --blue: #4a6f8a; --olive: #5e653a; --tan: #ddd2b8; }
+  html, body { margin: 0; background: var(--paper); }
+  .canvas { position: relative; width: 360px; height: 640px; background: var(--paper); overflow: hidden; font-family: "Noto Sans Arabic", sans-serif; color: var(--ink); }
+  .layer { position: absolute; inset: 0; }
+  /* the main card: one 1px frame 14px in, the panel fills its top, a rule, the caption */
+  #frame { position: absolute; left: 14px; top: 14px; width: 332px; height: 612px; box-sizing: border-box; border: 1.1px solid var(--ink); }
+  .panel { position: absolute; left: 15px; top: 15px; width: 330px; height: 405px; overflow: hidden; }
+  .panel svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #rule { position: absolute; left: 32px; right: 32px; top: 431px; border-top: .6px solid var(--ink); }
+  #wm { position: absolute; left: 0; right: 0; top: 440px; text-align: center; font: 500 8.5px "Noto Sans Arabic"; color: #b3a995; }
+  #cap { position: absolute; left: 30px; right: 30px; top: 458px; text-align: center; font: 700 14px/1.75 "Noto Sans Arabic", sans-serif; }
+  .k-o { color: var(--orange); } .k-b { color: var(--blue); } .k-g { color: var(--olive); } .k-gr { color: var(--mute); }
+  .k-u { text-decoration: underline; text-decoration-thickness: 1.2px; text-underline-offset: 4px; }
+  /* cards (intro + summary): paper, double frame drawn as SVG so it can draw itself in, crop marks outside the corners */
+  .card { position: absolute; inset: 0; background: var(--paper); display: none; }
+  .card .chrome { position: absolute; inset: 0; width: 360px; height: 640px; }
+  .logo { position: absolute; right: 30px; top: 28px; display: flex; align-items: center; gap: 4px; font: 500 8px "Noto Sans Arabic"; color: #6f6556; }
+  .logo svg { width: 11px; height: 11px; }
+  #intro .cat { position: absolute; left: 0; right: 0; top: 100px; text-align: center; font: 600 8px "Noto Sans Arabic"; color: var(--orange); }
+  #intro .r { position: absolute; left: 157px; width: 46px; border-top: .6px solid var(--ink); }
+  #intro .hook { position: absolute; left: 26px; right: 26px; top: 124px; min-height: 80px; text-align: center; font: 800 17px/1.6 "Noto Sans Arabic"; }
+  #intro .hook span { transition: none; }
+  #introArt { position: absolute; left: 28px; top: 236px; width: 304px; height: 330px; }
+  #bumper { position: absolute; inset: 0; display: none; background: var(--paper); }
+  #bumper svg { position: absolute; left: 90px; top: 98px; width: 180px; height: 200px; }
+  #bumper .name { position: absolute; left: 0; right: 0; top: 310px; text-align: center; font: 700 22px "Noto Sans Arabic"; }
+  #bumper .sub { position: absolute; left: 0; right: 0; top: 352px; text-align: center; font: 600 9.5px "Noto Sans Arabic"; }
+  /* summary card */
+  #outro .q { position: absolute; left: 28px; right: 28px; top: 50px; font: 800 12.5px/1.55 "Noto Sans Arabic"; }
+  #outro .art { position: absolute; left: 28px; right: 28px; top: 98px; height: 140px; background: var(--tan); overflow: hidden; }
+  #outro .art svg { width: 100%; height: 100%; display: block; }
+  #outro .leg { position: absolute; left: 28px; right: 28px; top: 246px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 10px; font: 600 7.5px "Noto Sans Arabic"; }
+  #outro .leg b { display: inline-grid; place-items: center; width: 10px; height: 10px; border: .8px solid var(--ink); border-radius: 50%; font: 700 6px "Noto Serif"; margin-left: 4px; vertical-align: -2px; }
+  #outro .stat { position: absolute; left: 28px; right: 28px; top: 290px; display: flex; align-items: center; gap: 9px; }
+  #outro .stat .n { font: 800 34px/1 "Noto Serif", serif; color: var(--orange); direction: ltr; white-space: nowrap; }
+  #outro .stat .t { font: 700 8px/1.55 "Noto Sans Arabic"; }
+  #outro .pts { position: absolute; left: 28px; right: 28px; top: 342px; border-top: .6px solid var(--ink); padding-top: 7px; font: 600 7.5px/1.75 "Noto Sans Arabic"; }
+  #outro .more { margin-top: 5px; font: 500 6.8px/1.6 "Noto Sans Arabic"; color: var(--mute); }
+  #outro .ask { position: absolute; left: 34px; right: 34px; top: 448px; height: 120px; border: 1px solid var(--ink); text-align: center; display: none; }
+  #outro .ask::after { content: ""; position: absolute; inset: 3px; border: .5px solid var(--ink); }
+  #outro .ask .l1 { margin-top: 20px; font: 600 9px "Noto Sans Arabic"; }
+  #outro .ask .l2 { margin-top: 6px; font: 700 12px "Noto Sans Arabic"; }
+  #outro .ask .l3 { margin-top: 8px; font: 700 13px "Noto Sans Arabic"; color: var(--orange); }
+  #outro .ask .blank { display: inline-block; width: 64px; border-bottom: 1.2px solid var(--orange); margin: 0 4px; position: relative; height: 14px; vertical-align: -2px; }
+  #outro .ask .caret { position: absolute; left: 4px; bottom: 2px; width: 1.4px; height: 13px; background: var(--ink); }
+</style></head>
+<body>
+<div class="canvas">
+  <div class="layer" id="main">
+    <div class="panel"><svg id="panelA" viewBox="0 0 640 786" preserveAspectRatio="xMidYMid slice"></svg><svg id="panelB" viewBox="0 0 640 786" preserveAspectRatio="xMidYMid slice"></svg></div>
+    <div id="frame"></div><div id="rule"></div><div id="wm"></div><div id="cap"></div>
+  </div>
+  <div class="card" id="intro"><svg class="chrome" id="introChrome"></svg>
+    <div class="logo"><span>إيه الحكاية؟</span><svg viewBox="0 0 200 200"><use href="#mark"/></svg></div>
+    <div class="cat">جمال وصحة</div><div class="r" style="top:118px"></div><div class="hook" id="hook"></div><div class="r" id="hookRule" style="top:214px"></div>
+    <svg id="introArt" viewBox="0 0 608 660"></svg></div>
+  <div id="bumper"><svg id="bumperArt" viewBox="0 0 180 200"></svg><div class="name">إيه الحكاية؟</div><div class="sub">هشرحهالك في <span class="k-o">دقيقة.</span></div></div>
+  <div class="card" id="outro"><svg class="chrome" id="outroChrome"></svg>
+    <div class="logo"><span>إيه الحكاية؟</span><svg viewBox="0 0 200 200"><use href="#mark"/></svg></div>
+    <div class="q">ليه بشرتك بتتغير كل أسبوع؟</div><div class="art"><svg id="outroArt" viewBox="0 0 600 280"></svg></div><div class="leg"><span><b>1</b>ناشف</span><span><b>2</b>منوّر</span><span><b>3</b>دهني</span><span><b>4</b>حبوب</span></div><div class="stat"><div class="n" dir="ltr">28</div><div class="t">يوم، 4 أسابيع،<br>ولكل أسبوع هرمون</div></div><div class="pts">1. الأسبوع الأول الهرمونات واطية: غسول هادي وكريم تقيل.<br>2. الإستروجين بيعلى: أحسن أسبوع للتقشير والصور.<br>3. بعد التبويض الدهون بتزيد، وقبل الدورة الحبوب بتطلع في الدقن والفك.<div class="more">معلومة زيادة: حرارة جسمك بتعلى لحد نص درجة بعد التبويض.</div></div>
+    <div class="ask" id="ask"><div class="l1">قولولنا…</div><div class="l2">عايزين تعرفوا</div><div class="l3">حكاية<span class="blank"><span class="caret" id="caret"></span></span>؟</div></div>
+  </div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="mark"><rect x="84" y="4" width="32" height="10" fill="#2a2016"/><rect x="94" y="14" width="12" height="14" fill="#2a2016"/><path d="M30 40 H182 V150 H96 L60 186 V150 H30 Z" transform="translate(8 8)" fill="#2a2016"/><path d="M30 40 H182 V150 H96 L60 186 V150 H30 Z" fill="#f4ecdb" stroke="#2a2016" stroke-width="9" stroke-linejoin="round"/><text x="106" y="140" text-anchor="middle" style="font:800 120px Noto Sans Arabic;fill:#bd552f">؟</text></g>
+  <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2a2016" stroke-width="1" opacity=".15"/></pattern>
+  <pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0 H0 V48" stroke="#e1d5ba" stroke-width="1.3" fill="none"/></pattern>
+  <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="paperN"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .4  0 0 0 0 .35  0 0 0 0 .3  0 0 0 .05 0"/></filter>
+</defs></svg>
+<script src="../timing.js"></script>
+<script>window.DATA = {"caps": [[{"f": 0.0, "h": "فيه أسبوع في الشهر"}, {"f": 0.322, "h": "بتبصي في المراية،"}, {"f": 0.6271, "h": "تلاقي وشك <span class=\"k-o\">منوّر</span> لوحده…"}], [{"f": 0.0, "h": "وبعدها بأسبوعين،"}, {"f": 0.2698, "h": "الحبوب تطلع"}, {"f": 0.4603, "h": "في نفس المكان بالظبط:"}, {"f": 0.8095, "h": "<span class=\"k-o\">الدقن</span> <span class=\"k-o\">والفك.</span>"}], [{"f": 0.0, "h": "ده مش <span class=\"k-u\">صدفة،</span>"}, {"f": 0.4, "h": "ومش الكريم الجديد."}], [{"f": 0.0, "h": "إيه الحكاية؟"}, {"f": 0.4194, "h": "هشرحهالك في دقيقة."}], [{"f": 0.0, "h": "قبل ما نشرح"}, {"f": 0.0992, "h": "محتاجين نوضّح قاعدة صغيرة…"}, {"f": 0.3223, "h": "خليكي فاكراها:"}, {"f": 0.4463, "h": "الدورة حوالي <span class=\"k-o\">28</span> يوم،"}, {"f": 0.6198, "h": "يعني <span class=\"k-o\">4</span> أسابيع،"}, {"f": 0.7438, "h": "وكل أسبوع"}, {"f": 0.8264, "h": "له <span class=\"k-b\">هرمون</span> شايل الليلة."}], [{"f": 0.0, "h": "طب الأسبوع <span class=\"k-o\">الأول،</span>"}, {"f": 0.5, "h": "أيام الدورة نفسها؟"}], [{"f": 0.0, "h": "الهرمونات كلها واطية،"}, {"f": 0.3188, "h": "فالجلد بيبقى <span class=\"k-o\">ناشف،</span>"}, {"f": 0.5942, "h": "<span class=\"k-o\">وباهت،</span>"}, {"f": 0.6957, "h": "<span class=\"k-o\">وحساس</span> أكتر من العادي."}], [{"f": 0.0, "h": "زي زرعة نسيتي <span class=\"k-u\">تسقيها.</span>"}], [{"f": 0.0, "h": "عشان كده الأسبوع ده:"}, {"f": 0.3333, "h": "غسول <span class=\"k-b\">هادي،</span>"}, {"f": 0.5079, "h": "وكريم مرطب <span class=\"k-b\">تقيل،</span>"}, {"f": 0.7778, "h": "ومن غير <span class=\"k-gr\">تقشير.</span>"}], [{"f": 0.0, "h": "طب الأسبوع <span class=\"k-o\">التاني؟</span>"}, {"f": 0.475, "h": "هنا <span class=\"k-b\">الإستروجين</span> بيعلى."}], [{"f": 0.0, "h": "والإستروجين بيخلي الجلد"}, {"f": 0.2963, "h": "يمسك <span class=\"k-b\">المية،</span>"}, {"f": 0.4444, "h": "ويبني <span class=\"k-g\">كولاجين</span> أكتر…"}, {"f": 0.6914, "h": "فوشك يبقى"}, {"f": 0.8148, "h": "في أحسن <span class=\"k-o\">حالاته.</span>"}], [{"f": 0.0, "h": "ده أحسن أسبوع <span class=\"k-o\">للتقشير،</span>"}, {"f": 0.561, "h": "وللمناسبات والصور."}], [{"f": 0.0, "h": "طب الأسبوع <span class=\"k-o\">التالت؟</span>"}, {"f": 0.3115, "h": "بعد التبويض،"}, {"f": 0.5246, "h": "هرمون اسمه <span class=\"k-g\">البروجسترون</span>"}, {"f": 0.9016, "h": "بيعلى."}], [{"f": 0.0, "h": "ومعاه غدد <span class=\"k-o\">الدهون</span>"}, {"f": 0.2237, "h": "بتشتغل أكتر،"}, {"f": 0.3947, "h": "والجلد بينفخ سنة،"}, {"f": 0.6316, "h": "فيضغط على <span class=\"k-u\">المسام</span>"}, {"f": 0.8553, "h": "وتبان <span class=\"k-o\">أوسع.</span>"}], [{"f": 0.0, "h": "الأسبوع ده:"}, {"f": 0.2553, "h": "غسول فيه <span class=\"k-b\">ساليسيليك</span> أسيد،"}, {"f": 0.7872, "h": "وكريم <span class=\"k-b\">أخف.</span>"}], [{"f": 0.0, "h": "بس الأسبوع <span class=\"k-o\">الرابع…</span>"}, {"f": 0.4318, "h": "هو اللي بيعمل كل المشاكل."}], [{"f": 0.0, "h": "ولو عايز تعرف"}, {"f": 0.1972, "h": "تعمل فيديوهات زي كده إزاي…"}, {"f": 0.5775, "h": "دوس على اللينك"}, {"f": 0.7887, "h": "اللي في البايو."}], [{"f": 0.0, "h": "نرجع للأسبوع <span class=\"k-o\">الرابع.</span>"}], [{"f": 0.0, "h": "قبل الدورة على طول،"}, {"f": 0.3279, "h": "الإستروجين والبروجسترون"}, {"f": 0.7213, "h": "<span class=\"k-o\">بيقعوا</span> مرة واحدة."}], [{"f": 0.0, "h": "فالهرمونات <span class=\"k-o\">الذكورية،</span>"}, {"f": 0.2917, "h": "اللي موجودة عند كل ست"}, {"f": 0.5972, "h": "بنسبة صغيرة،"}, {"f": 0.7778, "h": "بتبقى هي <span class=\"k-o\">الأعلى.</span>"}], [{"f": 0.0, "h": "ودي بتزوّد الدهون،"}, {"f": 0.2794, "h": "فالمسام <span class=\"k-o\">تتسد،</span>"}, {"f": 0.4853, "h": "والحبوب تطلع غالبًا"}, {"f": 0.7794, "h": "في <span class=\"k-o\">الدقن</span> <span class=\"k-o\">والفك.</span>"}], [{"f": 0.0, "h": "الحل هنا:"}, {"f": 0.1786, "h": "بنزويل بيروكسايد"}, {"f": 0.4821, "h": "على <span class=\"k-u\">الحباية</span> بس،"}, {"f": 0.7679, "h": "أو <span class=\"k-b\">لزقة</span> حبوب."}], [{"f": 0.0, "h": "وستات كتير فاكرة"}, {"f": 0.2787, "h": "إن الحل إنها تغيّر <span class=\"k-u\">الروتين</span>"}, {"f": 0.7213, "h": "كله كل أسبوع."}, {"f": 0.9508, "h": "<span class=\"k-o\">لأ.</span>"}], [{"f": 0.0, "h": "خلي الأساسيات <span class=\"k-g\">ثابتة</span> كل يوم:"}, {"f": 0.3294, "h": "غسول، ومرطب،"}, {"f": 0.4824, "h": "وواقي شمس…"}, {"f": 0.6118, "h": "وزوّدي حاجة <span class=\"k-o\">واحدة</span> بس"}, {"f": 0.8588, "h": "حسب الأسبوع."}], [{"f": 0.0, "h": "ولو الحبوب بتيجي جامدة"}, {"f": 0.2674, "h": "كل شهر من غير ما تفوّت،"}, {"f": 0.5465, "h": "روحي <span class=\"k-g\">لدكتورة</span> <span class=\"k-g\">جلدية،</span>"}, {"f": 0.7791, "h": "عندها حلول هرمونية."}], [{"f": 0.0, "h": "يعني من الآخر:"}, {"f": 0.2344, "h": "أسبوع <span class=\"k-b\">ناشف،</span>"}, {"f": 0.4219, "h": "أسبوع <span class=\"k-o\">منوّر،</span>"}, {"f": 0.625, "h": "أسبوع <span class=\"k-g\">دهني،</span>"}, {"f": 0.8125, "h": "وأسبوع <span class=\"k-o\">حبوب.</span>"}], [{"f": 0.0, "h": "والأغرب إن نفس البروجسترون ده"}, {"f": 0.4286, "h": "بيرفع حرارة جسمك"}, {"f": 0.6714, "h": "لحد <span class=\"k-o\">½</span> <span class=\"k-o\">درجة</span>"}, {"f": 0.8286, "h": "بعد التبويض."}], [{"f": 0.0, "h": "ودي كانت حكاية بشرتك والدورة."}], [{"f": 0.0, "h": "قولولنا، عايزين تعرفوا حكاية"}, {"f": 0.6304, "h": "إيه المرة الجاية؟"}]], "hook": [[{"w": "فيه", "c": "", "f": 0.0}, {"w": "أسبوع", "c": "", "f": 0.0678}, {"w": "في", "c": "", "f": 0.1695}, {"w": "الشهر", "c": "", "f": 0.2203}, {"w": "بتبصي", "c": "", "f": 0.322}, {"w": "في", "c": "", "f": 0.4237}, {"w": "المراية،", "c": "", "f": 0.4746}, {"w": "تلاقي", "c": "", "f": 0.6271}, {"w": "وشك", "c": "", "f": 0.7288}, {"w": "منوّر", "c": "k-o", "f": 0.7966}, {"w": "لوحده…", "c": "", "f": 0.8983}], [{"w": "وبعدها", "c": "", "f": 0.0}, {"w": "بأسبوعين،", "c": "", "f": 0.1111}, {"w": "الحبوب", "c": "", "f": 0.2698}, {"w": "تطلع", "c": "", "f": 0.381}, {"w": "في", "c": "", "f": 0.4603}, {"w": "نفس", "c": "", "f": 0.5079}, {"w": "المكان", "c": "", "f": 0.5714}, {"w": "بالظبط:", "c": "", "f": 0.6825}, {"w": "الدقن", "c": "k-o", "f": 0.8095}, {"w": "والفك.", "c": "k-o", "f": 0.9048}], [{"w": "ده", "c": "", "f": 0.0}, {"w": "مش", "c": "", "f": 0.1}, {"w": "صدفة،", "c": "k-u", "f": 0.2}, {"w": "ومش", "c": "", "f": 0.4}, {"w": "الكريم", "c": "", "f": 0.5333}, {"w": "الجديد.", "c": "", "f": 0.7667}]], "introLines": 3, "promise": 3, "summary": 27, "cta": 28, "watermark": ""};</script>
+<script src="../../_templates/people/person.js"></script><script src="../../lib/rough.min.js"></script><script src="draw.js"></script>
+<script src="scenes.js"></script>
+<script src="../../_templates/sketch/engine.js"></script>
+</body></html>
