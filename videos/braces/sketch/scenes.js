@@ -199,9 +199,14 @@ function rPoly(pts, o) { return roughShape("polygon", [pts], o); }
 // analogies (the sofa, the pole in the sand, the rubber band) with the hand-drawn pen (rough*, Rough.js).
 // Camera: the «طب إزاي؟» move: the frame holds dead still on one drawing, then flies (~1.8 s) in onto the part being
 // talked about and later back out. Calm life only on what is being said: the wire's glow, the cells at work, the fibres.
-var TC = [320, 445, 1], RS = [392, 500, 1.9], LS = [250, 500, 1.9], NK = [320, 330, 1.6], AR = [320, 450, 1], BR8 = [320, 300, 1.7];
+var TC = [320, 445, 1], RS = [392, 500, 1.9], LS = [250, 500, 1.9], NK = [320, 330, 1.6], AR = [320, 450, 1], BR8 = [320, 330, 1.35];
 var DOC = { outfit: "doctor" };
 function chip(txt, x, y, col, k) { k = pop(k); if (k <= 0) return ""; var w = txt.length * 15 + 30; return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k) + ')', '<rect x="' + f(-w / 2) + '" y="-20" width="' + w + '" height="40" rx="8" fill="' + col + '"/>' + T(txt, 0, 9, 22, "#fbf8f1", 800)); }
+function numUnit(num, unit, x, y, k, sz) {   // a number and its unit as separate runs (Noto Serif digits are LTR): the number on the right, read first
+  k = pop(k == null ? 1 : k); if (k <= 0) return ""; sz = sz || 32; var nw = num.length * sz * .62, uw = unit.length * sz * .42, w = nw + uw + sz * 1.1;
+  return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k) + ')', '<rect x="' + f(-w / 2) + '" y="' + f(-sz * .9) + '" width="' + f(w) + '" height="' + f(sz * 1.45) + '" fill="#f4ecdb" stroke="' + INK + '" stroke-width="2"/>' +
+    N(num, w / 2 - sz * .35 - nw / 2, sz * .3, sz, ORANGE) + T(unit, -w / 2 + sz * .35 + uw / 2, sz * .22, sz * .68, INK, 800));
+}
 function tc(o) { return BR.toothCut(o); }
 function ar(o) { return BR.arch(o); }
 function blink(t, ph) { return ((t + (ph || 0)) * 1000) % 3400 < 130 ? .05 : 1; }
@@ -214,7 +219,7 @@ function doctor(hx, fl, s, t, pt, face) {
 }
 function face(x, y, sz, fc, k, extra) {   // a face in a framed box (iconBox look): it breathes and blinks
   return iconBox(x, y, sz, '<clipPath id="fc' + (++CLIPN) + '"><rect x="' + f(-sz / 2 + 3) + '" y="' + f(-sz / 2 + 3) + '" width="' + f(sz - 6) + '" height="' + f(sz - 6) + '"/></clipPath><g clip-path="url(#fc' + CLIPN + ')">' +
-    PERSON.head([0, sz * .08 + 2 * Math.sin(window.__t * 1.6)], sz / 80, 2 * Math.sin(window.__t * 1.1), { face: Object.assign({}, fc, { eyes: blink(window.__t) * (fc.eyes || 1) }) }) + (extra || "") + '</g>', k);
+    PERSON.head([0, sz * .08 + 2 * Math.sin(window.__t * 1.6)], sz / 80, 2 * Math.sin(window.__t * 1.1), { face: Object.assign({}, fc, { eyes: blink(window.__t) * (fc.eyes || 1) }) }, PERSON.colors) + (extra || "") + '</g>', k);
 }
 
 // 4 · the rule: a tooth isn't glued into the bone, it hangs in it by a ligament about 0.2 mm thick
@@ -282,15 +287,15 @@ shot([11, 2], still(AR[0], AR[1], AR[2]), function (u, d, t) { var n = (Math.sin
 shot(12, still(TC[0], TC[1], TC[2]), function (u, d, t) { return paper() + appear(at(u, 0, .5), tc({ force: at(u, .4, .6) })) + T("؟", 540, 120, 90, ORANGE, 800); });
 // 13 · on the side it presses, cells eat the bone and open a way
 shot(13, fly(TC, RS, 1.8), function (u, d, t) { return paper() + tc({ force: 1, dx: 4 }); });
-shot([13, 3], still(RS[0], RS[1], RS[2]), function (u, d, t) { return paper() + tc({ force: 1, dx: 4 + 6 * at(u, 0, d), clasts: at(u, 0, 1.2) }) + label(402, 470, 500, 380, "خلايا بتاكل العضم", ORANGE, at(u, .6, .4), 11); });
-shot([13, 4], still(RS[0], RS[1], RS[2]), function (u, d, t) { return paper() + tc({ force: 1, dx: 10 + 6 * at(u, 0, d), clasts: 1 }) + label(402, 470, 500, 380, "خلايا بتاكل العضم", ORANGE, 1, 11); });
+shot([13, 3], still(RS[0], RS[1], RS[2]), function (u, d, t) { return paper() + tc({ force: 1, dx: 4 + 6 * at(u, 0, d), clasts: at(u, 0, 1.2) }) + label(402, 470, 460, 370, "خلايا بتاكل العضم", ORANGE, at(u, .6, .4), 11); });
+shot([13, 4], still(RS[0], RS[1], RS[2]), function (u, d, t) { return paper() + tc({ force: 1, dx: 10 + 6 * at(u, 0, d), clasts: 1 }) + label(402, 470, 460, 370, "خلايا بتاكل العضم", ORANGE, 1, 11); });
 // 14 · on the other side, other cells build new bone behind it
 shot(14, fly(RS, LS, 1.8), function (u, d, t) { return paper() + tc({ force: 1, dx: 16, clasts: 1, newBone: at(u, .6, 1) }); });
 shot([14, 2], still(LS[0], LS[1], LS[2]), function (u, d, t) { return paper() + tc({ force: 1, dx: 16 + 4 * at(u, 0, d), clasts: 1, newBone: 1 }) + label(255, 470, 150, 380, "عضم جديد", OLIVE, at(u, 0, .4), 12); });
 // 15 · like pushing a pole through sand: it opens in front and fills behind (hand-drawn)
 function sand(u, t, k) {   // a pole pushed through sand, seen from the side: a heap in front, a filling track behind
   var px = 230 + 160 * k, s = rRect(40, 430, 560, 200, { fill: "#e6d3a3", fillStyle: "hachure", hachureGap: 8, hachureAngle: -30, roughness: 1.4, stroke: INK });
-  s += rPath("M" + f(px + 16) + " 430 Q" + f(px + 50) + " " + f(392 - 10 * k) + " " + f(px + 96) + " 430", { fill: "#d2b77e", fillStyle: "solid", roughness: 1.2 });
+  s += rPath("M" + f(px + 16) + " 430 Q" + f(px + 50) + " " + f(370 - 20 * k) + " " + f(px + 96) + " 430", { fill: "#d2b77e", fillStyle: "solid", roughness: 1.2 });
   if (k > 0) s += rPath("M230 430 L" + f(px - 18) + " 430", { stroke: OLIVE, strokeWidth: 3, roughness: 1.2 }) + T("بتتردم", (230 + px) / 2 - 10, 470, 18, OLIVE, 800);
   s += rRect(px - 14, 250, 28, 300, { fill: "#a9784d", fillStyle: "solid", roughness: 1.1 }) + arrow(px - 120, 300, px - 30, 300, ORANGE, 5, 1);
   return s + T("بتتفتح", px + 60, 380, 18, ORANGE, 800);
@@ -300,8 +305,8 @@ shot([15, 1], still(320, 430, 1), function (u, d, t) { return paper() + sand(u, 
 shot([15, 2], still(320, 430, 1), function (u, d, t) { return paper() + sand(u, t, 1); });
 // 16 · so the tooth walks about 1 mm a month
 shot(16, still(TC[0], TC[1], TC[2]), function (u, d, t) { return paper() + tc({ force: 1, dx: 20, clasts: 1, newBone: 1 }); });
-shot([16, 1], still(TC[0], TC[1], TC[2]), function (u, d, t) { return paper() + tc({ force: 1, dx: 20 + 8 * at(u, 0, d), clasts: 1, newBone: 1 }) + numBox("1 ملّي", 320, 110, at(u, 0, .3), 32); });
-shot([16, 2], still(TC[0], TC[1], TC[2]), function (u, d, t) { return paper() + tc({ force: 1, dx: 28, clasts: 1, newBone: 1 }) + numBox("1 ملّي", 320, 110, 1, 32) + chip("كل شهر", 320, 170, INK, at(u, 0, .3)); });
+shot([16, 1], still(TC[0], TC[1], TC[2]), function (u, d, t) { return paper() + tc({ force: 1, dx: 20 + 8 * at(u, 0, d), clasts: 1, newBone: 1 }) + numUnit("1", "ملّي", 320, 110, at(u, 0, .3), 34); });
+shot([16, 2], still(TC[0], TC[1], TC[2]), function (u, d, t) { return paper() + tc({ force: 1, dx: 28, clasts: 1, newBone: 1 }) + numUnit("1", "ملّي", 320, 110, 1, 34) + chip("كل شهر", 320, 170, INK, at(u, 0, .3)); });
 // 17 · «if the bone is built behind the tooth… what pulls it back?»
 shot(17, still(TC[0], TC[1], TC[2]), function (u, d, t) { return paper() + tc({ dx: 28, newBone: 1, wire: false, bracket: false }); });
 shot([17, 1], still(TC[0], TC[1], TC[2]), function (u, d, t) { return paper() + tc({ dx: 28, newBone: 1, wire: false, bracket: false }) + T("؟", 140, 230, 120, ORANGE, 800) + arrow(300, 200, 170, 200, ORANGE, 5, at(u, .2, .5)); });
@@ -332,7 +337,7 @@ function band(u, t, k) {   // a rubber band stretched between two pegs, then let
 shot([20, 4], still(320, 430, 1), function (u, d, t) { return paper() + band(u, t, at(u, .6, .5)) + tag("زي الأستيك", 320, 220, at(u, 0, .3), 26, ORANGE); });
 // 21 · and it can take a year or more until they get used to the new place
 shot(21, still(NK[0], NK[1], NK[2]), function (u, d, t) { return paper() + tc({ dx: 28, newBone: 1, wire: false, bracket: false, fibres: { left: .9 - .6 * at(u, .3, d) } }); });
-shot([21, 1], fly(NK, TC, 1.8), function (u, d, t) { return paper() + tc({ dx: 28, newBone: 1, wire: false, bracket: false, fibres: { left: .3 } }) + numBox("+1 سنة", 320, 110, at(u, .6, .3), 32); });
+shot([21, 1], fly(NK, TC, 1.8), function (u, d, t) { return paper() + tc({ dx: 28, newBone: 1, wire: false, bracket: false, fibres: { left: .3 } }) + tag("سنة أو أكتر", 320, 110, at(u, .6, .3), 26, BLUE); });
 // 22 · so the doctor gives you a retainer: a thin wire glued behind the teeth, or a clear tray you wear at night
 shot(22, fly(TC, AR, 1.8), function (u, d, t) { return paper() + G("", tc({ dx: 28, newBone: 1, wire: false, bracket: false }), 1 - at(u, 0, .6)) + appear(at(u, .6, .6), ar({ k: 1, brackets: 0, wire: 0 })); });
 shot([22, 1], still(AR[0], AR[1], AR[2]), function (u, d, t) { return paper() + ar({ k: 1, brackets: 0, wire: 0 }) + tag("مثبّت", 320, 150, at(u, 0, .3), 28, OLIVE); });
@@ -346,19 +351,19 @@ shot([23, 3], still(TC[0], TC[1], TC[2]), function (u, d, t) { return paper() + 
 shot([23, 4], still(TC[0], TC[1], TC[2]), function (u, d, t) { return paper() + tc({ force: 1 }) + chip("أسرع؟", 320, 110, INK, 1) + cross(320, 110, 1, at(u, 0, .5)); });
 // 24 · a hard pull chokes the ligament, and the tooth stops until it comes back to life
 shot(24, fly(TC, RS, 1.8), function (u, d, t) { return paper() + tc({ force: 1, squeeze: at(u, .3, 1) }); });
-shot([24, 1], still(RS[0], RS[1], RS[2]), function (u, d, t) { return paper() + tc({ force: 1, squeeze: 1 }) + label(402, 470, 500, 380, "الرباط اتخنق", "#6d6a64", at(u, 0, .4), 12); });
-shot([24, 2], still(RS[0], RS[1], RS[2]), function (u, d, t) { return paper() + tc({ force: 1, squeeze: 1 }) + label(402, 470, 500, 380, "الرباط اتخنق", "#6d6a64", 1, 12) + chip("السنة واقفة", 390, 640, INK, at(u, 0, .3)); });
+shot([24, 1], still(RS[0], RS[1], RS[2]), function (u, d, t) { return paper() + tc({ force: 1, squeeze: 1 }) + label(396, 470, 470, 380, "الرباط اتخنق", "#6d6a64", at(u, 0, .4), 12); });
+shot([24, 2], still(RS[0], RS[1], RS[2]), function (u, d, t) { return paper() + tc({ force: 1, squeeze: 1 }) + label(396, 470, 470, 380, "الرباط اتخنق", "#6d6a64", 1, 12) + chip("السنة واقفة", 390, 640, INK, at(u, 0, .3)); });
 shot([24, 3], still(RS[0], RS[1], RS[2]), function (u, d, t) { var b = at(u, 0, d); return paper() + tc({ force: .4, squeeze: 1 - b, pdl: b }); });
 // 25 · the recap, numbered on the one cut: wire, bone eaten, new bone, gum fibres… and the retainer
 shot(25, fly(RS, TC, 1.8), function (u, d, t) { return paper() + tc({ dx: 20, force: .5, clasts: 1, newBone: 1 }); });
-shot([25, 1], still(TC[0], TC[1], TC[2]), function (u, d, t) { return paper() + tc({ dx: 20, force: .5, clasts: 1, newBone: 1 }) + callout("1", 90, 228, at(u, 0, .3), 18); });
-shot([25, 2], still(TC[0], TC[1], TC[2]), function (u, d, t) { return paper() + tc({ dx: 20, force: .5, clasts: 1, newBone: 1 }) + callout("1", 90, 228, 1, 18) + callout("2", 440, 470, at(u, 0, .3), 18) + callout("3", 220, 470, at(u, .6, .3), 18); });
-shot([25, 3], still(TC[0], TC[1], TC[2]), function (u, d, t) { return paper() + tc({ dx: 20, force: .5, clasts: 1, newBone: 1, fibres: { left: .7 } }) + callout("1", 90, 228, 1, 18) + callout("2", 440, 470, 1, 18) + callout("3", 220, 470, 1, 18) + callout("4", 170, 300, at(u, 0, .3), 18); });
-shot([25, 5], still(TC[0], TC[1], TC[2]), function (u, d, t) { return paper() + tc({ dx: 20, clasts: 1, newBone: 1, fibres: { left: .3 }, wire: false, bracket: false }) + callout("1", 90, 228, 1, 18) + callout("2", 440, 470, 1, 18) + callout("3", 220, 470, 1, 18) + callout("4", 170, 300, 1, 18) + tag("مثبّت", 320, 110, at(u, 0, .3), 26, OLIVE); });
+shot([25, 1], still(TC[0], TC[1], TC[2]), function (u, d, t) { return paper() + tc({ dx: 20, pdl: .8, force: .5, clasts: 1, newBone: 1 }) + callout("1", 90, 228, at(u, 0, .3), 18); });
+shot([25, 2], still(TC[0], TC[1], TC[2]), function (u, d, t) { return paper() + tc({ dx: 20, pdl: .8, force: .5, clasts: 1, newBone: 1 }) + callout("1", 90, 228, 1, 18) + callout("2", 440, 470, at(u, 0, .3), 18) + callout("3", 220, 470, at(u, .6, .3), 18); });
+shot([25, 3], fly(TC, [250, 360, 1.5], 1.8), function (u, d, t) { return paper() + tc({ dx: 20, pdl: .8, force: .5, clasts: 1, newBone: 1, fibres: { left: .7 } }) + callout("1", 90, 228, 1, 18) + callout("2", 440, 470, 1, 18) + callout("3", 220, 470, 1, 18) + callout("4", 170, 300, at(u, 0, .3), 18); });
+shot([25, 5], fly([250, 360, 1.5], TC, 1.8), function (u, d, t) { return paper() + tc({ dx: 20, pdl: .8, clasts: 1, newBone: 1, fibres: { left: .3 }, wire: false, bracket: false }) + callout("1", 90, 228, 1, 18) + callout("2", 440, 470, 1, 18) + callout("3", 220, 470, 1, 18) + callout("4", 170, 300, 1, 18) + tag("مثبّت", 320, 110, at(u, 0, .3), 26, OLIVE); });
 // 26 · the oddest: your teeth move all your life… even without braces, so the retainer may stay for life
 shot(26, fly(TC, AR, 1.8), function (u, d, t) { return paper() + G("", tc({ dx: 20, newBone: 1, wire: false, bracket: false }), 1 - at(u, 0, .6)) + appear(at(u, .6, .6), ar({ k: 1, brackets: 0, wire: 0 })); });
-shot([26, 1], still(AR[0], AR[1], AR[2]), function (u, d, t) { var a = at(u, 0, d); return paper() + ar({ k: 1, brackets: 0, wire: 0, age: .5 * a }) + numBox(Math.round(20 + 50 * a) + " سنة", 320, 130, 1, 30); });
-shot([26, 2], still(AR[0], AR[1], AR[2]), function (u, d, t) { return paper() + ar({ k: 1, brackets: 0, wire: 0, age: .5 }) + numBox("70 سنة", 320, 130, 1, 30) + chip("من غير تقويم", 320, 200, INK, at(u, 0, .3)); });
+shot([26, 1], still(AR[0], AR[1], AR[2]), function (u, d, t) { var a = at(u, 0, d); return paper() + ar({ k: 1, brackets: 0, wire: 0, age: .5 * a }) + numUnit(String(Math.round(20 + 50 * a)), "سنة", 320, 130, 1, 32); });
+shot([26, 2], still(AR[0], AR[1], AR[2]), function (u, d, t) { return paper() + ar({ k: 1, brackets: 0, wire: 0, age: .5 }) + numUnit("70", "سنة", 320, 130, 1, 32) + chip("من غير تقويم", 320, 200, INK, at(u, 0, .3)); });
 shot([26, 3], still(AR[0], AR[1], AR[2]), function (u, d, t) { var b = at(u, .2, 1.2); return paper() + ar({ k: 1, brackets: 0, wire: 0, age: .5 * (1 - b), retainer: at(u, 0, .8) }) + tag("مثبّت", 320, 150, at(u, 0, .3), 28, OLIVE); });
 shot([26, 5], still(AR[0], AR[1], AR[2]), function (u, d, t) { return paper() + ar({ k: 1, brackets: 0, wire: 0, retainer: 1 }) + tag("العمر كله", 320, 150, at(u, 0, .3), 30, ORANGE); });
 
