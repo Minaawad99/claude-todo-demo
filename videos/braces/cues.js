@@ -43,7 +43,28 @@ a(L(SUMMARY) + 0.1, 'chime', 0.35); for (let k = 0; k < 5; k++) a(L(SUMMARY) + 0
 paper(L(ASK) + 0.1); a(L(ASK) + 0.3, 'pop', 0.4);                                                       // ask box
 
 // ── this episode: one or two sounds per line, matched to what moves (see videos/tides/cues.js) ──
-// e.g. lab(5, 0.4); ding(L(6) + 1.6); scribble(L(9) + 1.2); sea(L(0), L(PROMISE) - L(0) + 0.6, 0.45);
+// soft: a tick per label, pops for things that appear, a ding on each key number, the pencil on ✗
+lab(4, 0.4); scribble(L(4) + D(4) * 0.5); ding(L(4) + D(4) * 0.85);                                     // the ligament, 0.2 mm
+lab(6, 0.5); for (let k = 0; k < 5; k++) a(L(6) + D(6) * 0.62 + k * 0.15, 'pop', 0.22); scribble(L(6) + D(6) * 0.9);   // five on a sofa for three
+a(L(7) + D(7) * 0.15, 'pop', 0.3); a(L(7) + D(7) * 0.35, 'pop', 0.3); a(L(7) + D(7) * 0.6, 'pop', 0.3); a(L(7) + D(7) * 0.85, 'whoosh', 0.15);
+a(L(8) + 0.2, 'pop', 0.3);                                                                              // the doctor
+for (let k = 0; k < 6; k++) a(L(9) + 0.4 + k * 0.3, 'tick', 0.18); a(L(9) + D(9) * 0.6, 'whoosh', 0.15, 1.2); lab(9, D(9) * 0.8);   // brackets, the wire
+a(L(10) + D(10) * 0.3, 'whoosh', 0.12); ding(L(10) + D(10) * 0.72);                                     // the warm mouth: the arch comes back
+a(L(11) + 0.4, 'whoosh', 0.1, 1.5);
+a(L(12) + 0.3, 'pop', 0.3); for (let k = 0; k < 5; k++) a(L(13) + D(13) * 0.55 + k * 0.2, 'snip', 0.14); lab(13, D(13) * 0.8);   // cells eat bone
+lab(14, D(14) * 0.5); for (let k = 0; k < 4; k++) a(L(14) + D(14) * 0.6 + k * 0.2, 'tick', 0.14);
+a(L(15) + 0.3, 'whoosh', 0.18, 1.4); a(L(15) + D(15) * 0.5, 'slosh', 0.12);                             // the pole through the sand
+ding(L(16) + D(16) * 0.4);                                                                              // 1 mm a month
+a(L(17) + D(17) * 0.5, 'pop', 0.3);
+paper(L(18) + 0.1); for (let k = 0; k < 3; k++) a(L(18) + D(18) * 0.55 + k * 0.4, 'tick', 0.2);         // the bio line: taps on the link
+paper(L(19) + 0.1); lab(19, D(19) * 0.75);
+a(L(20) + D(20) * 0.4, 'whoosh', 0.12); a(L(20) + D(20) * 0.85, 'snip', 0.3);                           // the rubber band snaps back
+paper(L(21) + D(21) * 0.3);
+paper(L(22) + 0.1); lab(22, D(22) * 0.4); a(L(22) + D(22) * 0.7, 'whoosh', 0.12); lab(22, D(22) * 0.9);   // the retainers
+a(L(23) + D(23) * 0.45, 'pop', 0.3); scribble(L(23) + D(23) * 0.88);                                    // harder? no
+lab(24, D(24) * 0.3); a(L(24) + D(24) * 0.6, 'pop', 0.25);
+for (const q of [0.15, 0.3, 0.42, 0.55]) lab(25, D(25) * q); a(L(25) + D(25) * 0.8, 'pop', 0.3);         // the recap: 1 2 3 4, the retainer
+for (let k = 0; k < 6; k++) a(L(26) + 0.6 + k * 0.25, 'tick', 0.12); a(L(26) + D(26) * 0.85, 'pop', 0.3);   // the years count up
 
 // music plays only when sfx.py is run with --music, and that only when the user asked for music in this video
 const MUSIC = has('music-soft') ? 'music-soft' : null;
