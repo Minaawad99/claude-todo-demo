@@ -70,7 +70,7 @@ function jaw(x0, y0, s, o) {
   g += line([[760, bot - 12], [300, bot], [room - 40, bot + 6], [room - 160, bot]], boned, 6) + line([[room - 4, crest + 8], [room - 22, 20], [room - 44, -80], [room - 64, -200]], boned, 5);
   for (var i = 0; i < 90; i++) { var bx = room - 120 + rnd(i) * (760 - room + 120), by = crest + 30 + rnd(i + 99) * (bot - crest - 50); g += '<ellipse cx="' + f(bx) + '" cy="' + f(by) + '" rx="' + f(3 + rnd(i + 7) * 5) + '" ry="' + f(2 + rnd(i + 3) * 3) + '" fill="none" stroke="' + boned + '" stroke-width="1.4"/>'; }
   // the nerve canal (the inferior alveolar nerve) running along the bone under the roots
-  if (o.canal !== false) { var cn = [[room - 120, -40], [room - 60, 150], [room, 238], [300, 262], [760, 262]]; g += line(cn, xr ? "#4f5359" : "#b99a63", 16) + line(cn, xr ? "#7a7f86" : "#f3e3bd", 11) + line(cn, xr ? "#9a9fa6" : NERVE, 3.4); }
+  if (o.canal !== false) { var cn = [[room - 120, -40], [room - 60, 150], [room, 238], [300, 262], [760, 262]]; g += line(cn, xr ? "#4f5359" : "#b99a63", 16) + line(cn, xr ? "#7a7f86" : "#f3e3bd", 11) + line(cn, xr ? "#9a9fa6" : NERVE, 3.4) + line(cn, xr ? "#c9cdd2" : "#c8453c", 5, ' stroke-dasharray="12 22" stroke-dashoffset="' + f(-now() * 46) + '" opacity=".85"'); }   // the nerve and its vessel: a calm pulse running along the canal
   // the teeth (premolars on the right, then M1, M2, M3 to the back)
   function put(x, y, w, t, inner, op) { return '<g transform="translate(' + f(x) + ' ' + f(y) + ') rotate(' + f(t || 0) + ')"' + (op != null ? ' opacity="' + op + '"' : '') + '>' + inner + '</g>'; }
   if (o.pm !== false) { g += put(556, 4, 64, 0, molar(64, { single: true, xray: xr })) + put(488, 2, 68, 0, molar(68, { single: true, xray: xr })); }
