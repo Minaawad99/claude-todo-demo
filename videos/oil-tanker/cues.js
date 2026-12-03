@@ -2,7 +2,9 @@
 // Recorded sounds (sfx/px-*.mp3) are Pixabay sound effects (Pixabay Content License) from the sketch kit
 // (videos/_templates/sketch/sfx): ocean waves, a ding, rushing water, a swipe, a wind gust.
 global.window = {}; eval(require('fs').readFileSync(__dirname + '/timing.js', 'utf8'));
-const T = window.TIMING.lines, L = i => i >= T.length ? window.TIMING.duration : T[i].start, D = i => L(i + 1) - L(i), c = [];
+// The offsets below were written on the first, slower voice (line starts OLD); each cue is moved into its line at the same share of it.
+const OLD = [0.0, 5.44, 11.3, 16.05, 20.58, 27.83, 33.16, 38.04, 44.45, 50.05, 53.88, 58.39, 62.31, 67.99, 73.52, 76.66, 84.86, 88.64, 93.58, 98.08, 102.27, 108.3, 111.16, 114.93, 117.52, 120.33];
+const T = window.TIMING.lines, N = i => i >= T.length ? window.TIMING.duration : T[i].start, L = i => OLD[i], D = i => L(i + 1) - L(i), c = [];
 const a = (t, fx, gain, dur) => c.push(Object.assign({ t: +t.toFixed(2), fx, gain }, dur ? { dur } : {}));
 const rec = (t, file, gain, from, dur, duck) => c.push(Object.assign({ t: +Math.max(0, t).toFixed(2), file: 'sfx/px-' + file + '.mp3', gain: +(gain * 1.2).toFixed(2), from: from || 0 }, dur ? { dur: +dur.toFixed(2) } : {}, duck != null ? { duck } : {}));
 for (let i = 1; i < T.length; i++) if (i !== 15) a(L(i) - 0.08, 'whoosh', 0.3);
@@ -54,5 +56,6 @@ a(L(22) + 0.6, 'servo', 0.3); a(L(22) + 0.7, 'pop', 0.6); a(L(22) + 1.2, 'spin',
 // 23 payoff
 a(L(23) + 0.3, 'bell', 0.35); a(L(23) + 0.4, 'chime', 0.5); for (let k = 0; k < 6; k++) a(L(23) + 0.3 + k * 0.25, 'pop', 0.35);
 a(L(24) + 0.4, 'pop', 0.7); a(L(24) + 0.5, 'chime', 0.5);
+for (const q of c) { let i = 0; while (i < T.length - 1 && OLD[i + 1] <= q.t) i++; const r = (N(i + 1) - N(i)) / (OLD[i + 1] - OLD[i]); q.t = +(N(i) + (q.t - OLD[i]) * r).toFixed(2); if (q.dur) q.dur = +(q.dur * r).toFixed(2); }
 require('fs').writeFileSync(__dirname + '/cues.json', JSON.stringify({ bed: false, cues: c }, null, 1));
 console.log(c.length + ' cues');

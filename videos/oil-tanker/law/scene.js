@@ -5,7 +5,9 @@
    cranes amidships) and a VLCC in dry dock (bulbous bow, flat bottom). World units are the 1080×1920 frame at zoom 1. */
 (function () {
   var K = window.LAW, clamp = K.clamp, ease = K.ease, lerp = K.lerp, hash = K.hash, f = K.f, R = K.R, P = K.P, F = K.F, C = K.C, T = K.T, INK = K.INK;
-  var pill = K.pill, xmark = K.xmark, vmark = K.vmark, ring = K.ring, shot = K.shot, has = K.has;
+  var OLD = [0.0, 5.44, 11.3, 16.05, 20.58, 27.83, 33.16, 38.04, 44.45, 50.05, 53.88, 58.39, 62.31, 67.99, 73.52, 76.66, 84.86, 88.64, 93.58, 98.08, 102.27, 108.3, 111.16, 114.93, 117.52, 121.83];   // line starts of the first voice (120.3 s, + the kit's 1.5 s tail)
+  var pill = K.pill, xmark = K.xmark, vmark = K.vmark, ring = K.ring, shot = function (line, c0, c1, draw) {   // every shot was timed on the first, slower voice: stretch its clock to the line's new length
+    K.shot(line, c0, c1, function (u, d, t) { var r = (OLD[line + 1] - OLD[line]) / Math.max(0.3, K.L(line + 1) - K.L(line)); return draw(u * r, d * r, t); }); }, has = K.has;
   var SAILOR = { base: "worker", top: "tshirt", over: null, hat: "hardhat", feet: "boots",
     colors: { shirt: "#e2702a", shirtD: "#b8561c", pants: "#e2702a", pantsD: "#b8561c", hat: "#f4f2ec", hatD: "#cfcac0" } };
   // the kit's act() with the sailor's coveralls and a default scale for the ship
