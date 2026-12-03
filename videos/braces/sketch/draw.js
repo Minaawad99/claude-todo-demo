@@ -46,7 +46,7 @@ function fibres(cx, dx, stretch, side, t) {
   var s = "", n = 3; stretch = stretch || 0;
   for (var i = 0; i < n; i++) {
     var y = 318 + i * 14, x0 = cx + dx + side * 66, x1 = cx + side * (150 + i * 14) + (side < 0 ? 0 : 0), coils = 7, pts = [];
-    for (var c = 0; c <= coils * 2; c++) { var u = c / (coils * 2), amp = (c % 2 ? 1 : -1) * (6 - 4 * stretch) * (c === 0 || c === coils * 2 ? 0 : 1); pts.push([lerp(x0, x1, u), y + amp + (stretch > .4 ? Math.sin(t * 9 + i) * 1.2 : 0)]); }
+    for (var c = 0; c <= coils * 2; c++) { var u = c / (coils * 2), amp = (c % 2 ? 1 : -1) * (6 - 4 * stretch) * (c === 0 || c === coils * 2 ? 0 : 1); pts.push([lerp(x0, x1, u), y + amp + Math.sin(t * (stretch > .4 ? 9 : 2.4) + i + c * .5) * (stretch > .4 ? 1.4 : 1.1)]); }
     s += '<path d="' + pathOf(pts) + '" fill="none" stroke="' + (stretch > .3 ? ORANGE : "#a8607a") + '" stroke-width="' + f(2.6 + stretch) + '" stroke-linejoin="round" stroke-linecap="round"/>';
   }
   return s;
@@ -73,7 +73,7 @@ function toothCut(o) {
   if (o.pdl) tooth += '<path d="' + sock + '" fill="none" stroke="' + BLUE + '" stroke-width="' + f(16 + 4 * Math.sin(t * 3)) + '" stroke-opacity="' + (.35 * o.pdl).toFixed(2) + '" stroke-linejoin="round"/>';
   tooth += '<path d="' + toothPath(cx) + '" fill="' + DENTIN + '" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>' +
     '<path d="' + enamelPath(cx) + '" fill="' + ENAMEL + '" stroke="none"/><path d="' + toothPath(cx) + '" fill="none" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>' +
-    '<path d="' + pulpPath(cx) + '" fill="' + PULP + '" stroke="' + INK + '" stroke-width="1.4"/>';
+    '<path d="' + pulpPath(cx) + '" fill="' + PULP + '" stroke="' + INK + '" stroke-width="1.4"/>' + '<path d="' + pulpPath(cx) + '" fill="#f3b3a3" opacity="' + (.45 * Math.pow(Math.max(0, Math.sin(t * 2.6)), 3)).toFixed(3) + '"/>';
   if (o.bracket !== false) tooth += bracket(cx, 250, 1);
   s += G("translate(" + f(dx) + " 0)", tooth);
   if (o.clasts > 0) for (var c = 0; c < 5; c++) {
@@ -139,11 +139,12 @@ function arch(o) {
   if (o.wire > 0) {   // the arch wire threads through every slot: bent where the teeth are crooked
     var d = "M50 " + f(wpts[0][1]) + " L" + wpts.map(function (p) { return f(p[0]) + " " + f(p[1]); }).join(" L") + " L590 " + f(wpts[wpts.length - 1][1]);
     s += '<path d="' + d + '" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + (1 - clamp(o.wire)).toFixed(3) + '" stroke="' + WIRE + '" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>' +
-      '<path d="' + d + '" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + (1 - clamp(o.wire)).toFixed(3) + '" stroke="#eef1f3" stroke-width="1.4" fill="none" stroke-linejoin="round"/>';
+      '<path d="' + d + '" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + (1 - clamp(o.wire)).toFixed(3) + '" stroke="#eef1f3" stroke-width="1.4" fill="none" stroke-linejoin="round"/>' + (o.wire >= 1 ? '<path d="' + d + '" pathLength="100" stroke-dasharray="6 94" stroke-dashoffset="' + f(-((t * 22) % 100)) + '" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>' : '');
   }
   if (o.retainer > 0) {   // bonded retainer: a thin wire glued on the back of the teeth, seen through them
     var rk = clamp(o.retainer), rx = 320 + (-2.5) * sp, rl = 5 * sp;
     s += '<path d="M' + f(rx) + ' 360 L' + f(rx + rl) + ' 360" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + (1 - rk).toFixed(3) + '" stroke="' + BLUE + '" stroke-width="4" fill="none" stroke-linecap="round"/>';
+    if (rk >= 1) s += '<path d="M' + f(rx) + ' 360 L' + f(rx + rl) + ' 360" pathLength="100" stroke-dasharray="7 93" stroke-dashoffset="' + f(-((t * 22) % 100)) + '" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
     for (var r = 0; r < n; r++) if (rk * n > r) s += '<circle cx="' + f(rx + r * sp) + '" cy="360" r="7" fill="#dfe8ee" stroke="' + BLUE + '" stroke-width="1.8"/>';
   }
   if (o.tray > 0) {   // clear tray: one see-through shell over all the crowns
@@ -162,7 +163,7 @@ function wireTop(cx, cy, bend, heat, t) {
     var j = bend * (Math.sin(u * 23) * 26 + Math.sin(u * 9 + 1) * 14) * Math.sin(u * Math.PI); pts.push([x + j * Math.cos(a) * .6, y - j * Math.sin(a)]); }
   var d = pathOf(pts), s = "";
   if (heat > 0) s += '<path d="' + d + '" stroke="' + ORANGE + '" stroke-width="' + f(22 + 4 * Math.sin(t * 3)) + '" stroke-opacity="' + (.22 * heat).toFixed(2) + '" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
-  return s + '<path d="' + d + '" stroke="' + INK + '" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="' + d + '" stroke="' + WIRE + '" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="' + d + '" stroke="#eef1f3" stroke-width="1.6" fill="none"/>';
+  return s + '<path d="' + d + '" stroke="' + INK + '" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="' + d + '" stroke="' + WIRE + '" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="' + d + '" stroke="#eef1f3" stroke-width="1.6" fill="none"/><path d="' + d + '" pathLength="100" stroke-dasharray="6 94" stroke-dashoffset="' + f(-((t * 20) % 100)) + '" stroke="#ffffff" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
 }
 function heatWaves(cx, cy, t, k) { var s = ""; if (k <= 0) return s; for (var i = 0; i < 3; i++) { var u = (t * .6 + i / 3) % 1, x = cx - 60 + i * 60, y = cy - u * 80;
   s += '<path d="M' + f(x) + ' ' + f(y) + ' q10 -12 0 -24 t0 -24" stroke="' + ORANGE + '" stroke-width="4" fill="none" stroke-linecap="round" opacity="' + (k * Math.sin(u * Math.PI)).toFixed(2) + '"/>'; } return s; }
