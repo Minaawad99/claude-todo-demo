@@ -13,13 +13,14 @@
      o.lean (deg, + leans to the viewer's right) · o.slump (0..1: shoulders drop, head sinks) · o.breath (0..1)
      o.legs: "stand" | "sit" | {k: [[dx,dy],[dx,dy]], a: [[dx,dy],[dx,dy]]} knee and ankle offsets from each hip joint (units)
      o.arms: [viewer-left arm, viewer-right arm], each {to: [x, y] wrist target in world coords | rel: [dx, dy] from the
-             shoulder in units, bend: ±1 (elbow side), hand: "open" | "relaxed" | "flat" | "fist" | "point" | "thumb",
+             shoulder in units, bend: ±1 (elbow side), hand: "open" | "relaxed" | "flat" | "fist" | "point" | "thumb" | "hang" (a hanging hand seen from the thumb side; the default for a hanging arm),
              rot: hand angle in deg (default: along the forearm), palm: true to show the palm}
      o.head: {tilt (deg), turn (-1..1, three-quarter turn), nod (0..1, chin to chest)}
      o.face: {eyes (0 closed .. 1 open, 1.25 wide), look [dx, dy] (-1..1), brows: "neutral" | "raised" | "worried" | "angry",
              mouth: "neutral" | "smile" | "grin" | "open" | "o" | "frown" | "yawn", tired: bool}
      o.colors: {shirt, shirtD, pants, pantsD, hair, skin, skinD, socks}
      o.back: true draws him from behind (back of the head, nape, the back of the shirt; no face) · o.shrug: [left, right] raises a
+     o.overTorso(T, joints, shrug): an svg string drawn over the trunk and under the arms and the head (anatomy seen through the shirt)
              shoulder (units, + up; in a back view index 0 is the viewer's left, his left shoulder)
    returns {svg, joints}: joints has the shoulder, elbow, wrist, hip, knee, ankle points and the head centre. */
 (function () {
@@ -103,13 +104,13 @@ function pShade(pts, ws, col, s, k) {
 // ── the hand: wrist point w, direction ang (radians, wrist → fingertips), side ±1 puts the thumb on one side ──
 // palm 24 long, 16 wide at the wrist and 21 across the knuckles; fingers index 17 · middle 19 · ring 18 · little 14 in three
 // tapering joints (45 / 30 / 25 %), each finger thinner at the tip with a nail; the thumb grows out of the palm's heel.
-function pHand(w, ang, kind, side, s, colors, palm) {
-  var c = colors || PSN, ca = Math.cos(ang), sa = Math.sin(ang);
-  function P(x, y) { y *= side; return [w[0] + (x * ca - y * sa) * s, w[1] + (x * sa + y * ca) * s]; }
+function pHand(w, ang, kind, side, s, colors, palm, back) {
+  var c = colors || PSN, ca = Math.cos(ang), sa = Math.sin(ang), SQ = kind === "hang" ? .5 : 1;
+  function P(x, y) { y *= side * SQ; return [w[0] + (x * ca - y * sa) * s, w[1] + (x * sa + y * ca) * s]; }
   // per finger: [spread angle (deg), curl 0..1]; then the thumb: [angle, curl]
   var F = { open: [[-15, 0], [-5, .02], [5, .04], [15, .06], [-60, 0]], relaxed: [[-7, .32], [-2, .38], [3, .44], [8, .52], [-36, .15]],
             flat: [[-3, .02], [-1, .02], [1, .03], [3, .05], [-22, .02]], fist: [[0, 1], [0, 1], [0, 1], [0, 1], [24, .35]],
-            point: [[-3, 0], [0, 1], [0, 1], [0, 1], [18, .3]], thumb: [[0, 1], [0, 1], [0, 1], [0, 1], [-90, 0]] }[kind] || null;
+            point: [[-3, 0], [0, 1], [0, 1], [0, 1], [18, .3]], hang: [[-3, .3], [-1, .36], [1, .42], [3, .5], [-14, .2]], thumb: [[0, 1], [0, 1], [0, 1], [0, 1], [-90, 0]] }[kind] || null;
   F = F || [[-7, .32], [-2, .38], [3, .44], [8, .52], [-36, .15]];
   var bases = [[22, -7.4], [23.6, -2.5], [23, 2.4], [21, 6.9]], lens = [17, 19, 18, 14], wds = [4.9, 5.1, 4.8, 4.2], out = "", fing = "", nails = "";
   function chain(bx, by, a0, len, wd, curl, nail) {
@@ -127,7 +128,7 @@ function pHand(w, ang, kind, side, s, colors, palm) {
   for (var i = 3; i >= 0; i--) fing += chain(bases[i][0], bases[i][1], F[i][0], lens[i], wds[i], F[i][1], !palm);
   // the palm: narrower at the wrist, the heel of the hand, outlined on its two sides only so the fingers flow out of it
   var pp = [[-1, -7.5], [6, -9.5], [14, -10.2], [22.5, -9.4], [25, -4], [25, 4], [22.5, 9.3], [14, 10.6], [5, 9.6], [-1, 7.5]].map(function (p) { return P(p[0], p[1]); });
-  var thumbFront = kind === "fist" || kind === "point", thumbSvg = "";
+  var thumbFront = kind === "fist" || kind === "point" || (kind === "hang" && !back), thumbSvg = "";
   out += fing + '{THUMB_BACK}<path d="' + pPath(pp, true) + '" fill="' + c.skin + '"/>';
   out += '<path d="' + pPath(pp.slice(0, 4), false) + '" fill="none" stroke="' + INK + '" stroke-width="' + f(2.2 * s) + '" stroke-linecap="round"/><path d="' + pPath(pp.slice(6), false) + '" fill="none" stroke="' + INK + '" stroke-width="' + f(2.2 * s) + '" stroke-linecap="round"/>';
   if (F[0][1] > .9 || F[1][1] > .9) out += '<path d="' + pPath([P(21, -8), P(24.5, -3), P(24.5, 3), P(21, 8)], false) + '" stroke="' + INK + '" stroke-width="' + f(1.6 * s) + '" fill="none"/>';
@@ -343,6 +344,7 @@ function person(o) {
     svg += '<path d="M' + [T(hNeck + 2, sd * 15), T(92, sd * 26), T(86, sd * 9)].map(function (p) { return f(p[0]) + " " + f(p[1]); }).join(" L") + '" fill="' + c.coatD + '" stroke="' + INK + '" stroke-width="' + f(1.6 * s) + '" stroke-linejoin="round"/>';
     svg += '<path d="M' + [T(-18, sd * 20), T(-18, sd * 40), T(-40, sd * 40), T(-40, sd * 20)].map(function (p) { return f(p[0]) + " " + f(p[1]); }).join(" L") + ' Z" fill="none" stroke="' + c.coatD + '" stroke-width="' + f(1.4 * s) + '"/>' + pLine([T(60, sd * 40), T(-50, sd * 44)], c.coatD, 1.2 * s);
   });
+  J.torso = tor; if (o.overTorso) svg += o.overTorso(T, J, SR);
   J.head = hc0;
   var headSvg = pHead(hc0, s, tilt, o, c);   // o.back draws the back of the head
   // ── arms: sleeve to the wrist with a ribbed cuff, the hand ──
@@ -359,9 +361,19 @@ function person(o) {
     var ap = [sp0, L2p(sp, el, .3, 0), L2p(sp, el, .75, 0), el, L2p(el, cuff, .35, 0), cuff], aw = [27 * s, 24.5 * s, 21.5 * s, 20.5 * s, 20 * s, 16.5 * s];
     var coat = OF.over === "labcoat", sc = coat ? c.coat : c.shirt, scD = coat ? c.coatD : c.shirtD, sleeve;
     if (OF.top === "tshirt" && !coat) {   // bare arm, the short sleeve over its top
-      var bare = [sp0, L2p(sp, el, .3, 0), L2p(sp, el, .75, 0), el, L2p(el, wr, .35, 0), wr], bw = [24 * s, 21 * s, 18 * s, 16.5 * s, 17 * s, 13 * s];
-      var sv = [sp0, L2p(sp, el, .25, 0), L2p(sp, el, .5, 0)], sw2 = [28 * s, 26 * s, 25 * s];
-      sleeve = pLimbDraw(pLimb(bare, bw, false), c.skin, s, pShade(bare, bw, c.skinD, s, .45), 2.2) + pLimbDraw(pLimb(sv, sw2, false), sc, s, "", 2.3);
+      var bare = [L2p(sp, el, .12, 0), L2p(sp, el, .3, 0), L2p(sp, el, .75, 0), el, L2p(el, wr, .35, 0), wr], bw = [22 * s, 21 * s, 18 * s, 16.5 * s, 17 * s, 13 * s];   // starts inside the sleeve
+      // the short sleeve: from the shoulder seam on the trunk, over the round of the shoulder, down the arm to the hem and
+      // back up into the armpit; outlined on the outside and the hem only, so it flows out of the shirt's shoulder line
+      var ux = el[0] - sp[0], uy = el[1] - sp[1], ul = Math.hypot(ux, uy) || 1; ux /= ul; uy /= ul;
+      var nx = -uy, ny = ux; if (nx * rt[0] * sd + ny * rt[1] * sd < 0) { nx = -nx; ny = -ny; }
+      var Lh = 34 * s, S = function (a, b) { return [sp[0] + ux * a * s + nx * b * s, sp[1] + uy * a * s + ny * b * s]; };
+      var seam = T(hSh + 8 + SR[i] * .7, sd * 30), pit = T(hSh - 30 + SR[i] * .5, sd * 33);
+      var outer = [seam, T(hSh + 5 + SR[i], sd * 39), S(-3, 9), S(Lh * .45 / s, 13.5), S(Lh / s, 13)], hemP = [S(Lh / s, 13), S(Lh / s + 1.5, 0), S(Lh / s, -12.5)], inner = [S(Lh / s, -12.5), S(Lh * .55 / s, -12), pit];
+      var ring = outer.concat(hemP.slice(1), inner.slice(1));
+      sleeve = pLimbDraw(pLimb(bare, bw, false), c.skin, s, pShade(bare, bw, c.skinD, s, .45), 2.2) +
+        '<path d="' + pPath(ring, true) + '" fill="' + sc + '"/>' + '<path d="' + pPath(outer, false) + '" stroke="' + INK + '" stroke-width="' + f(2.3 * s) + '" fill="none" stroke-linecap="round"/>' +
+        '<path d="' + pPath(hemP.concat(inner.slice(1, 2)), false) + '" stroke="' + INK + '" stroke-width="' + f(2.2 * s) + '" fill="none" stroke-linecap="round"/>' +
+        '<path d="' + pPath([S(Lh / s - 5, 11), S(Lh / s - 4, -10)], false) + '" stroke="' + scD + '" stroke-width="' + f(1.1 * s) + '" fill="none"/>' + pLine([S(4, 4), S(Lh / s - 8, 8)], scD, 2.4 * s, ' opacity=".5"');
     } else sleeve = pLimbDraw(pLimb(ap, aw, false), sc, s, pShade(ap, aw, scD, s), 2.3);
     // fabric bunching at the elbow: more folds the more the arm is bent, on the inside of the bend
     // the inside of the bend points from the elbow toward the middle of shoulder and wrist; folds sit there, inside the sleeve
@@ -373,7 +385,7 @@ function person(o) {
     var cp = [cuff, [wr[0] + dx / dl * 1.5 * s, wr[1] + dy / dl * 1.5 * s]], cuffSvg = OF.top === "tshirt" && !coat ? "" : pLimbDraw(pLimb(cp, [17.5 * s, 16.5 * s], false), coat ? c.shirt : sc, s, "", 2), rib = "";
     if (OF.top === "sweater" && !coat) for (var qq = -6; qq <= 6; qq += 3) { var nx2 = -dy / dl, ny2 = dx / dl; rib += pLine([[cuff[0] + nx2 * qq * s, cuff[1] + ny2 * qq * s], [cuff[0] + nx2 * qq * s + dx / dl * 8 * s, cuff[1] + ny2 * qq * s + dy / dl * 8 * s]], c.shirtD, .9 * s); }
     var ha = A.rot != null ? A.rot * Math.PI / 180 : Math.atan2(dy, dx), side = A.side || (sd * (Math.cos(ha) >= 0 ? -1 : 1));
-    var hand = pHand([wr[0] - Math.cos(ha) * 1 * s, wr[1] - Math.sin(ha) * 1 * s], ha, A.hand || "relaxed", side, s, c, A.palm);
+    var hand = pHand([wr[0] - Math.cos(ha) * 1 * s, wr[1] - Math.sin(ha) * 1 * s], ha, A.hand || (A.to || A.rel ? "relaxed" : "hang"), side, s, c, A.palm, BK);
     if (OF.top === "tshirt" && !coat) folds = "";
     armSvg[i] = sleeve + folds.replace(new RegExp(c.shirtD, "g"), scD) + hand + cuffSvg + rib;
   });

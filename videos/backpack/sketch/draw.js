@@ -28,55 +28,76 @@ function iconBox(x, y, w, h, inner) { return '<rect x="' + f(x) + '" y="' + f(y)
 function frame(o) { var s = o.s || 1, l = (o.lean || 0) * Math.PI / 180, up = [Math.sin(l), -Math.cos(l)], rt = [Math.cos(l), Math.sin(l)];
   return function (h, x) { return [o.x + (up[0] * h + rt[0] * x) * s, o.y + (up[1] * h + rt[1] * x) * s]; }; }
 
-// a man seen from behind; o: {x, y, s, lean, shrug, arms, bag: "one" | "two" | null, spine, trap, erector, look}
-//   spine: {bend} the column drawn through the shirt, bend = lateral curve (units, + bulges to the viewer's right)
-//   trap / erector: [left colour, right colour] (viewer's left/right) — the muscles through the shirt, by load
+// a man seen from behind; o: {x, y, s, lean, shrug, arms, bag: "one" | "two" | null, spine, trap, erector}
+//   spine: {bend} the skeleton through the shirt (column, ribs, shoulder blades, iliac crests); bend = lateral curve (units, + bulges to the viewer's right)
+//   trap / erector: [left colour, right colour] (viewer's left/right) — the muscles over the bones, coloured by load
 function back(o) {
-  var po = Object.assign({ outfit: OUT, back: true, breath: .5 + .5 * Math.sin(now() * 2.2) }, o), T = frame(o), s = o.s || 1, g = "";
-  var SR = o.shrug || [0, 0], body = PERSON.front(po), J = body.joints;
-  var bagBack = o.bag ? bagRear(o, T, J, SR) : "";
+  var po = Object.assign({ outfit: OUT, back: true, breath: .5 + .5 * Math.sin(now() * 2.2) }, o), T = frame(o), g = "";
+  if (o.spine || o.trap || o.erector) po.overTorso = function (Tp, J, SR) { return anatomy(o, Tp, SR, J.torso); };
+  var body = PERSON.front(po), J = body.joints;
   g += body.svg;
-  if (o.spine || o.trap || o.erector) g += through(o, T, SR);
-  g += bagBack;
+  if (o.bag) g += bagRear(o, T, J, o.shrug || [0, 0]);
   return { svg: g, J: J, T: T };
 }
-// the anatomy seen through the shirt: a pale window, then the muscles and the spine
-function through(o, T, SR) {
-  var g = "", s = o.s || 1, bend = (o.spine && o.spine.bend) || 0;
-  var cx = function (h) { var t = (h + 6) / 140; return bend * Math.sin(Math.PI * Math.max(0, Math.min(1, t))); };
-  if (o.spine) { var wl = [], wr = []; for (var h0 = 2; h0 <= 140; h0 += 12) { wl.push(T(h0, cx(h0) - 15)); wr.unshift(T(h0, cx(h0) + 15)); }
-    g += '<path d="' + P(wl.concat(wr), true) + '" fill="' + XR + '" opacity=".55"/>'; }
-  if (o.erector) [-1, 1].forEach(function (sd, i) {   // erector spinae beside the column + the quadratus lumborum below the ribs
-    var col = o.erector[i], er = [], er2 = [];
-    for (var h = 0; h <= 104; h += 8) { er.push(T(h, cx(h) + sd * 6)); er2.unshift(T(h, cx(h) + sd * (h < 50 ? 18 - (50 - h) * .06 : 18 - (h - 50) * .12))); }
-    g += '<path d="' + P(er.concat(er2), true) + '" fill="' + col + '" stroke="' + INK + '" stroke-width="' + f(1.4 * s) + '"/>';
-    for (var hh = 14; hh <= 94; hh += 16) g += line([T(hh, cx(hh) + sd * 8), T(hh + 8, cx(hh) + sd * 13)], "rgba(42,32,22,.35)", 1 * s);
-  });
-  if (o.trap) [-1, 1].forEach(function (sd, i) {   // the trapezius: occiput, along the neck to the shoulder tip, back down to T12
-    var sr = SR[i], col = o.trap[i];
-    var tp = [T(140, sd * 2), T(132, sd * 9), T(122 + sr * .5, sd * 20), T(117 + sr, sd * 34), T(115 + sr, sd * 42), T(108 + sr * .7, sd * 38), T(98 + sr * .4, sd * 26), T(80, sd * 16), T(58, sd * 7), T(40, sd * 1)];
-    g += shape(tp, col, 1.6 * s, ' opacity=".93"');
-    g += line([T(130, sd * 6), T(116 + sr * .8, sd * 32)], "rgba(42,32,22,.35)", 1 * s) + line([T(112 + sr * .5, sd * 14), T(104 + sr * .5, sd * 34)], "rgba(42,32,22,.3)", 1 * s) + line([T(92, sd * 6), T(76, sd * 14)], "rgba(42,32,22,.3)", 1 * s);
-  });
-  if (o.spine) {   // the column: sacrum, 5 lumbar, 12 thoracic, 7 cervical, with discs between
-    var sac = [T(4, cx(4) - 8), T(12, cx(12) - 10), T(12, cx(12) + 10), T(4, cx(4) + 8), T(-2, cx(-2))];
-    g += shape(sac, BONE, 1.6 * s);
-    var hs = [], h = 12; for (var v = 0; v < 24; v++) { var size = v < 5 ? 7 : v < 17 ? 5.2 : 4; hs.push([h, size, v < 5 ? 9 : v < 17 ? 7 : 5.5]); h += size + 1.6; }
-    var top = h, k = 138 / top;   // fit the column between the sacrum and the skull
-    hs.forEach(function (q, v) {
-      var hc = 10 + (q[0] - 12) * k + q[1] * k / 2, w = q[2], hh = q[1] * k / 2, a = T(hc, cx(hc));
-      var p = [T(hc - hh, cx(hc) - w), T(hc + hh, cx(hc) - w), T(hc + hh, cx(hc) + w), T(hc - hh, cx(hc) + w)];
-      g += '<path d="M' + p.map(function (z) { return f(z[0]) + " " + f(z[1]); }).join(" L") + ' Z" fill="' + BONE + '" stroke="' + INK + '" stroke-width="' + f(1.2 * s) + '" stroke-linejoin="round"/>';
-      g += line([T(hc, cx(hc) - w - 3), T(hc, cx(hc) - w)], BONED, 2 * s) + line([T(hc, cx(hc) + w), T(hc, cx(hc) + w + 3)], BONED, 2 * s);
-    });
-  }
+// ── the back's anatomy, after Gray's Anatomy plates 409 (superficial back: trapezius) and 389 (deep back: erector spinae,
+// ribs, column, pelvis); levels in trunk units (H = 400, the hip joints at h 0): sacrum −8…28, L5–L1 28…64, T12–T1 64…121,
+// C7–C1 121…150, scapula T2–T7 (h 112…80), iliac crest top h 32 ──
+var CLIP = 0, SKINX = "#efcdb6", SKINXD = "#ddb093";
+function anatomy(o, T, SR, torso) {
+  var s = o.s || 1, bend = (o.spine && o.spine.bend) || 0, id = "bk" + (++CLIP), g = "";
+  var cx = function (h) { var t = (h + 8) / 158; return bend * Math.sin(Math.PI * Math.max(0, Math.min(1, t))); };
+  var A = function (h, x) { return T(h, cx(h) + x); };   // a point that follows the column's curve
+  var W = function (n) { return f(n * s); };
+  var bone = function (pts, close, w) { var d = P(pts, close); return close ? '<path d="' + d + '" fill="' + BONE + '" stroke="' + INK + '" stroke-width="' + W(w || 1.3) + '" stroke-linejoin="round"/>'
+    : '<path d="' + d + '" stroke="' + INK + '" stroke-width="' + W((w || 4) + 2.4) + '" fill="none" stroke-linecap="round"/><path d="' + d + '" stroke="' + BONE + '" stroke-width="' + W(w || 4) + '" fill="none" stroke-linecap="round"/>'; };
+  // the window: the trunk outline (plus the neck) shows the body under the shirt
+  var neck = [T(118, -12), T(152, -10), T(152, 10), T(118, 12)];
+  g += '<clipPath id="' + id + '"><path d="' + P(torso, true) + '"/><path d="M' + neck.map(function (q) { return f(q[0]) + " " + f(q[1]); }).join(" L") + ' Z"/></clipPath><g clip-path="url(#' + id + ')">';
+  g += '<path d="' + P(torso, true) + '" fill="' + SKINX + '"/>';
+  // ribs: 12 pairs from the column out and down (widest at the 7th–8th), 11 and 12 short and floating
+  var RW = [26, 31, 35, 38, 41, 43, 44, 44, 42, 38, 30, 22];
+  for (var r = 0; r < 12; r++) { var h = 121 - r * 4.75 - 2; [-1, 1].forEach(function (sd) {
+    var w = RW[r], d = r > 9 ? 4 : 10;
+    g += bone([A(h, sd * 7), A(h + 1.5, sd * 13), T(h - 1, sd * (w * .7)), T(h - d * .9, sd * w), T(h - d * 1.8, sd * (w - 2))], false, 3.2); }); }
+  // shoulder blades: a triangle with rounded corners, the spine of the scapula ridge up to the acromion; a shrug lifts it
+  [-1, 1].forEach(function (sd, i) { var u = SR[i] * .85;
+    g += bone([T(112 + u, sd * 15), T(84 + u * .6, sd * 18), T(78 + u * .5, sd * 23), T(92 + u * .7, sd * 33), T(108 + u, sd * 40), T(114 + u, sd * 37), T(115 + u, sd * 24)], true, 1.5);
+    g += line([T(84 + u * .6, sd * 20), T(110 + u, sd * 37)], BONED, 1.2 * s);
+    g += bone([T(104 + u, sd * 16), T(110 + u, sd * 28), T(117 + u, sd * 41), T(120 + u, sd * 46)], false, 4.2); });
+  // iliac crests and the sacrum
+  [-1, 1].forEach(function (sd) { g += bone([T(4, sd * 9), T(22, sd * 16), T(32, sd * 26), T(30, sd * 36), T(20, sd * 41), T(2, sd * 42), T(-6, sd * 30)], true, 1.6); });
+  g += bone([A(28, -11), A(28, 11), A(14, 8), A(-2, 4), A(-8, 0), A(-2, -4), A(14, -8)], true, 1.5);
+  for (var k = 0; k < 4; k++) [-1, 1].forEach(function (sd) { var q = A(22 - k * 7, sd * 5); g += '<circle cx="' + f(q[0]) + '" cy="' + f(q[1]) + '" r="' + W(1.4) + '" fill="' + INK + '"/>'; });
+  // the column, seen from behind: laminae, transverse processes, the spinous process pointing down
+  var V = []; for (var v = 0; v < 5; v++) V.push([28 + v * 7.2 + 3.6, 7.2, "L"]); for (v = 0; v < 12; v++) V.push([64 + v * 4.75 + 2.4, 4.75, "T"]); for (v = 0; v < 7; v++) V.push([121 + v * 4.15 + 2, 4.15, "C"]);
+  V.forEach(function (q) { var h = q[0], d = q[1] / 2, t = q[2], tw = t === "L" ? 15 : t === "T" ? 10 : 7.5, lw = t === "L" ? 7 : t === "T" ? 5.5 : 4.5;
+    g += bone([A(h + d * .2, -tw), A(h + d * .7, -tw + 2), A(h + d * .5, -lw), A(h + d * .95, 0), A(h + d * .5, lw), A(h + d * .7, tw - 2), A(h + d * .2, tw), A(h - d * .2, tw - 1), A(h - d * .4, lw), A(h - d * .95, 0), A(h - d * .4, -lw), A(h - d * .2, -tw + 1)], true, 1.1);
+    var sp = t === "L" ? [A(h + d * .5, -2.6), A(h + d * .5, 2.6), A(h - d * .9, 2.4), A(h - d * 1.1, 0), A(h - d * .9, -2.4)] : [A(h + d * .4, -2), A(h + d * .4, 2), A(h - d * 1.2, .9), A(h - d * 1.5, 0), A(h - d * 1.2, -.9)];
+    g += '<path d="' + P(sp, true) + '" fill="#fbf7ec" stroke="' + INK + '" stroke-width="' + W(1) + '"/>'; });
+  // muscles over the bones: the erector spinae (three strands each side, sacrum → neck), then the trapezius
+  if (o.erector) [-1, 1].forEach(function (sd, i) { var col = o.erector[i], L = [], R = [];
+    for (var h = 0; h <= 142; h += 6) { var wi = h < 40 ? 14 - (40 - h) * .1 : h < 120 ? 14 - (h - 40) * .06 : 9.2 - (h - 120) * .2; L.push(A(h, sd * 4)); R.unshift(A(h, sd * (4 + wi))); }
+    g += '<path d="' + P(L.concat(R), true) + '" fill="' + col + '" stroke="' + INK + '" stroke-width="' + W(1.4) + '" opacity=".95"/>';
+    [.33, .66].forEach(function (k) { var ln = []; for (var h = 6; h <= 140; h += 8) { var wi = h < 40 ? 14 - (40 - h) * .1 : h < 120 ? 14 - (h - 40) * .06 : 9.2 - (h - 120) * .2; ln.push(A(h, sd * (4 + wi * k))); } g += line(ln, "rgba(42,32,22,.45)", 1 * s); });
+    for (var h = 10; h <= 130; h += 9) { var wi = h < 40 ? 14 - (40 - h) * .1 : 14 - (h - 40) * .06; g += line([A(h, sd * 6), A(h + 7, sd * (3 + wi * .8))], "rgba(255,255,255,.25)", .9 * s); } });
+  if (o.trap) [-1, 1].forEach(function (sd, i) { var col = o.trap[i], u = SR[i];
+    var tp = [A(152, sd * 1.5), T(152, sd * 7), T(140, sd * 11), T(128 + u * .6, sd * 22), T(122 + u, sd * 36), T(120 + u, sd * 46), T(116 + u, sd * 42), T(112 + u * .9, sd * 34), T(106 + u * .8, sd * 25), T(94 + u * .4, sd * 19), T(78, sd * 11), A(64, sd * 1.5)];
+    g += '<path d="' + P(tp, true) + '" fill="' + col + '" stroke="' + INK + '" stroke-width="' + W(1.6) + '" opacity=".96"/>';
+    for (var k = 0; k < 11; k++) { var a = k / 10, from = A(150 - a * 86, sd * 2), to = a < .35 ? T(126 + u - a * 10 + u * .2, sd * (24 + a * 50)) : a < .55 ? T(116 + u, sd * (40 - (a - .35) * 40)) : T(109 + u * .8 - (a - .55) * 20, sd * (28 - (a - .55) * 22));
+      g += line([from, [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2 + 1.5 * s], to], "rgba(42,32,22,.35)", 1 * s); }
+    // the tendinous diamond over C7–T3, as in the plate
+    g += '<path d="' + P([A(130, 0), A(122, sd * 6), A(110, 0)], false) + '" stroke="#fbf1e6" stroke-width="' + W(2) + '" fill="none" opacity=".8"/>'; });
+  if (o.trap || o.erector) V.forEach(function (q) { var p = A(q[0] - q[1] * .5, 0); g += '<ellipse cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" rx="' + W(2) + '" ry="' + W(1.6) + '" fill="#fbf7ec" stroke="' + INK + '" stroke-width="' + W(.9) + '"/>'; });
+  // a faint wash of the shirt over everything, so it still reads as seen through his T-shirt
+  g += '<path d="' + P(torso, true) + '" fill="' + OUT.colors.shirt + '" opacity=".12"/></g>';
+  g += '<path d="' + P(torso, true) + '" fill="none" stroke="' + INK + '" stroke-width="' + W(2.2) + '"/>';
   return g;
 }
 // a backpack from behind. "one": hung on the viewer's right shoulder by one strap, the bag behind the right side of the back;
 // "two": centred, both straps. Real size: 45 × 30 × 15 cm on a 175 cm man → 103 × 69 units.
 function bagRear(o, T, J, SR) {
   var s = o.s || 1, one = o.bag === "one", low = o.low, g = "";
-  var bx = one ? 44 : 0, top = low ? 50 : 104, bot = top - 103, hw = 34;
+  var bx = one ? 56 : 0, top = low ? 50 : 104, bot = top - 103, hw = 34;
   if (one) { var swing = 3 * Math.sin(now() * 1.6); bx += swing * .3; }
   var c = function (h, x) { return T(h, bx + x); };
   var body = [c(top - 4, -hw + 6), c(top + 6, -hw * .5), c(top + 8, 0), c(top + 6, hw * .5), c(top - 4, hw - 6), c(top - 20, hw), c(bot + 12, hw + 1), c(bot, hw - 8), c(bot - 2, 0), c(bot, -hw + 8), c(bot + 12, -hw - 1), c(top - 20, -hw)];
