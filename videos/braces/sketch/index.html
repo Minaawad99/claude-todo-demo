@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>إزاي التقويم بيحرّك سنانك؟ — إيه الحكاية؟</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&family=Noto+Serif:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  /* «إيه الحكاية؟» — the «الرسم الهندسي» look, measured from 20 reference videos (videos/_reference/tabizzay/STYLE.md).
+     360×640 canvas (render.js SCALE 3 → 1080×1920). Reference sizes are at 720 wide, so here they are halved.
+     Phases, all driven by TIMING: intro card (hook lines) → bumper (promise line) → panel + captions → summary card → ask box. */
+  :root { --paper: #eee5d0; --ink: #2a2016; --mute: #8f8576; --orange: #bd552f; --blue: #4a6f8a; --olive: #5e653a; --tan: #ddd2b8; }
+  html, body { margin: 0; background: var(--paper); }
+  .canvas { position: relative; width: 360px; height: 640px; background: var(--paper); overflow: hidden; font-family: "Noto Sans Arabic", sans-serif; color: var(--ink); }
+  .layer { position: absolute; inset: 0; }
+  /* the main card: one 1px frame 14px in, the panel fills its top, a rule, the caption */
+  #frame { position: absolute; left: 14px; top: 14px; width: 332px; height: 612px; box-sizing: border-box; border: 1.1px solid var(--ink); }
+  .panel { position: absolute; left: 15px; top: 15px; width: 330px; height: 405px; overflow: hidden; }
+  .panel svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #rule { position: absolute; left: 32px; right: 32px; top: 431px; border-top: .6px solid var(--ink); }
+  #wm { position: absolute; left: 0; right: 0; top: 440px; text-align: center; font: 500 8.5px "Noto Sans Arabic"; color: #b3a995; }
+  #cap { position: absolute; left: 30px; right: 30px; top: 458px; text-align: center; font: 700 14px/1.75 "Noto Sans Arabic", sans-serif; }
+  .k-o { color: var(--orange); } .k-b { color: var(--blue); } .k-g { color: var(--olive); } .k-gr { color: var(--mute); }
+  .k-u { text-decoration: underline; text-decoration-thickness: 1.2px; text-underline-offset: 4px; }
+  /* cards (intro + summary): paper, double frame drawn as SVG so it can draw itself in, crop marks outside the corners */
+  .card { position: absolute; inset: 0; background: var(--paper); display: none; }
+  .card .chrome { position: absolute; inset: 0; width: 360px; height: 640px; }
+  .logo { position: absolute; right: 30px; top: 28px; display: flex; align-items: center; gap: 4px; font: 500 8px "Noto Sans Arabic"; color: #6f6556; }
+  .logo svg { width: 11px; height: 11px; }
+  #intro .cat { position: absolute; left: 0; right: 0; top: 100px; text-align: center; font: 600 8px "Noto Sans Arabic"; color: var(--orange); }
+  #intro .r { position: absolute; left: 157px; width: 46px; border-top: .6px solid var(--ink); }
+  #intro .hook { position: absolute; left: 26px; right: 26px; top: 124px; min-height: 80px; text-align: center; font: 800 17px/1.6 "Noto Sans Arabic"; }
+  #intro .hook span { transition: none; }
+  #introArt { position: absolute; left: 28px; top: 236px; width: 304px; height: 330px; }
+  #bumper { position: absolute; inset: 0; display: none; background: var(--paper); }
+  #bumper svg { position: absolute; left: 90px; top: 98px; width: 180px; height: 200px; }
+  #bumper .name { position: absolute; left: 0; right: 0; top: 310px; text-align: center; font: 700 22px "Noto Sans Arabic"; }
+  #bumper .sub { position: absolute; left: 0; right: 0; top: 352px; text-align: center; font: 600 9.5px "Noto Sans Arabic"; }
+  /* summary card */
+  #outro .q { position: absolute; left: 28px; right: 28px; top: 50px; font: 800 12.5px/1.55 "Noto Sans Arabic"; }
+  #outro .art { position: absolute; left: 28px; right: 28px; top: 98px; height: 140px; background: var(--tan); overflow: hidden; }
+  #outro .art svg { width: 100%; height: 100%; display: block; }
+  #outro .leg { position: absolute; left: 28px; right: 28px; top: 246px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 10px; font: 600 7.5px "Noto Sans Arabic"; }
+  #outro .leg b { display: inline-grid; place-items: center; width: 10px; height: 10px; border: .8px solid var(--ink); border-radius: 50%; font: 700 6px "Noto Serif"; margin-left: 4px; vertical-align: -2px; }
+  #outro .stat { position: absolute; left: 28px; right: 28px; top: 290px; display: flex; align-items: center; gap: 9px; }
+  #outro .stat .n { font: 800 34px/1 "Noto Serif", serif; color: var(--orange); direction: ltr; white-space: nowrap; }
+  #outro .stat .t { font: 700 8px/1.55 "Noto Sans Arabic"; }
+  #outro .pts { position: absolute; left: 28px; right: 28px; top: 342px; border-top: .6px solid var(--ink); padding-top: 7px; font: 600 7.5px/1.75 "Noto Sans Arabic"; }
+  #outro .more { margin-top: 5px; font: 500 6.8px/1.6 "Noto Sans Arabic"; color: var(--mute); }
+  #outro .ask { position: absolute; left: 34px; right: 34px; top: 448px; height: 120px; border: 1px solid var(--ink); text-align: center; display: none; }
+  #outro .ask::after { content: ""; position: absolute; inset: 3px; border: .5px solid var(--ink); }
+  #outro .ask .l1 { margin-top: 20px; font: 600 9px "Noto Sans Arabic"; }
+  #outro .ask .l2 { margin-top: 6px; font: 700 12px "Noto Sans Arabic"; }
+  #outro .ask .l3 { margin-top: 8px; font: 700 13px "Noto Sans Arabic"; color: var(--orange); }
+  #outro .ask .blank { display: inline-block; width: 64px; border-bottom: 1.2px solid var(--orange); margin: 0 4px; position: relative; height: 14px; vertical-align: -2px; }
+  #outro .ask .caret { position: absolute; left: 4px; bottom: 2px; width: 1.4px; height: 13px; background: var(--ink); }
+</style></head>
+<body>
+<div class="canvas">
+  <div class="layer" id="main">
+    <div class="panel"><svg id="panelA" viewBox="0 0 640 786" preserveAspectRatio="xMidYMid slice"></svg><svg id="panelB" viewBox="0 0 640 786" preserveAspectRatio="xMidYMid slice"></svg></div>
+    <div id="frame"></div><div id="rule"></div><div id="wm"></div><div id="cap"></div>
+  </div>
+  <div class="card" id="intro"><svg class="chrome" id="introChrome"></svg>
+    <div class="logo"><span>إيه الحكاية؟</span><svg viewBox="0 0 200 200"><use href="#mark"/></svg></div>
+    <div class="cat">صحة</div><div class="r" style="top:118px"></div><div class="hook" id="hook"></div><div class="r" id="hookRule" style="top:214px"></div>
+    <svg id="introArt" viewBox="0 0 608 660"></svg></div>
+  <div id="bumper"><svg id="bumperArt" viewBox="0 0 180 200"></svg><div class="name">إيه الحكاية؟</div><div class="sub">هشرحهالك في <span class="k-o">دقيقة.</span></div></div>
+  <div class="card" id="outro"><svg class="chrome" id="outroChrome"></svg>
+    <div class="logo"><span>إيه الحكاية؟</span><svg viewBox="0 0 200 200"><use href="#mark"/></svg></div>
+    <div class="q">إيه اللي يمنع سنانك ترجع؟</div><div class="art"><svg id="outroArt" viewBox="0 0 600 280"></svg></div><div class="leg"><span><b>1</b>السلك</span><span><b>2</b>عضم بيتشال</span><span><b>3</b>عضم جديد</span><span><b>4</b>ألياف اللثة</span></div><div class="stat"><div class="n" dir="ltr">1</div><div class="t">ملّي في الشهر تقريبًا،<br>أسرع من كده الرباط بيتخنق</div></div><div class="pts">1. السلك فاكر شكله، ودفا البُق بيرجّعه لقوس مظبوط فيشدّ السنان.<br>2. العضم بيتشال قدام السنة وبيتبني وراها، فالسنة بتمشي.<br>3. ألياف اللثة بتشدّ لورا، عشان كده المثبّت.<div class="more">معلومة زيادة: السنان بتتحرك طول العمر، حتى من غير تقويم.</div></div>
+    <div class="ask" id="ask"><div class="l1">قولولنا…</div><div class="l2">عايزين تعرفوا</div><div class="l3">حكاية<span class="blank"><span class="caret" id="caret"></span></span>؟</div></div>
+  </div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="mark"><rect x="84" y="4" width="32" height="10" fill="#2a2016"/><rect x="94" y="14" width="12" height="14" fill="#2a2016"/><path d="M30 40 H182 V150 H96 L60 186 V150 H30 Z" transform="translate(8 8)" fill="#2a2016"/><path d="M30 40 H182 V150 H96 L60 186 V150 H30 Z" fill="#f4ecdb" stroke="#2a2016" stroke-width="9" stroke-linejoin="round"/><text x="106" y="140" text-anchor="middle" style="font:800 120px Noto Sans Arabic;fill:#bd552f">؟</text></g>
+  <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2a2016" stroke-width="1" opacity=".15"/></pattern>
+  <pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0 H0 V48" stroke="#e1d5ba" stroke-width="1.3" fill="none"/></pattern>
+  <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="paperN"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .4  0 0 0 0 .35  0 0 0 0 .3  0 0 0 .05 0"/></filter>
+</defs></svg>
+<script src="../timing.js"></script>
+<script>window.DATA = {"caps": [[{"f": 0.0, "h": "لو شلت <span class=\"k-o\">التقويم</span>"}, {"f": 0.4545, "h": "من سنانك النهارده…"}], [{"f": 0.0, "h": "إيه اللي يمنعها"}, {"f": 0.4444, "h": "ترجع لمكانها <span class=\"k-u\">القديم؟</span>"}], [{"f": 0.0, "h": "والغريب إن اللي بيشدّها <span class=\"k-o\">لورا…</span>"}, {"f": 0.6522, "h": "جوه بُقّك أصلًا."}], [{"f": 0.0, "h": "إيه الحكاية؟"}, {"f": 0.4194, "h": "هشرحهالك في دقيقة."}], [{"f": 0.0, "h": "بس عشان نفهم"}, {"f": 0.2364, "h": "ليه بترجع…"}, {"f": 0.4364, "h": "لازم نعرف الأول"}, {"f": 0.7273, "h": "هي اتحركت إزاي."}], [{"f": 0.0, "h": "قبل ما نشرح"}, {"f": 0.1008, "h": "محتاجين نوضّح"}, {"f": 0.2185, "h": "<span class=\"k-b\">قاعدة</span> صغيرة…"}, {"f": 0.3277, "h": "خليك فاكرها:"}, {"f": 0.437, "h": "السنة <span class=\"k-o\">مش</span> لازقة"}, {"f": 0.563, "h": "في العضم…"}, {"f": 0.6471, "h": "دي متعلّقة فيه"}, {"f": 0.7731, "h": "<span class=\"k-b\">برباط</span> تُخنه"}, {"f": 0.8739, "h": "حوالي <span class=\"k-o\">0.2</span> ملّي."}], [{"f": 0.0, "h": "طب ليه السنان"}, {"f": 0.4242, "h": "بتطلع معووجة أصلًا؟"}], [{"f": 0.0, "h": "ساعات الفك"}, {"f": 0.1507, "h": "بيبقى <span class=\"k-o\">صغير</span>"}, {"f": 0.3014, "h": "على مقاس السنان،"}, {"f": 0.5342, "h": "<span class=\"k-o\">فتتزاحم…</span>"}, {"f": 0.6575, "h": "زي <span class=\"k-o\">5</span> قاعدين"}, {"f": 0.8219, "h": "على كنبة لـ3."}], [{"f": 0.0, "h": "وساعات من عادة"}, {"f": 0.1613, "h": "زي مص <span class=\"k-u\">الصباع،</span>"}, {"f": 0.3118, "h": "أو التنفّس من <span class=\"k-u\">البُق،</span>"}, {"f": 0.5376, "h": "أو سنة <span class=\"k-u\">لبني</span>"}, {"f": 0.6667, "h": "وقعت بدري،"}, {"f": 0.7849, "h": "فجارتها مالت مكانها."}], [{"f": 0.0, "h": "طب التقويم بيعمل إيه؟"}], [{"f": 0.0, "h": "الدكتور بيلزق"}, {"f": 0.1842, "h": "<span class=\"k-g\">براكت</span> صغيرة"}, {"f": 0.3421, "h": "على كل سنة،"}, {"f": 0.5, "h": "ويعدّي فيها <span class=\"k-g\">سلك</span>"}, {"f": 0.7105, "h": "من النيكل والتيتانيوم."}], [{"f": 0.0, "h": "السلك ده"}, {"f": 0.0938, "h": "<span class=\"k-o\">فاكر</span> <span class=\"k-o\">شكله…</span>"}, {"f": 0.2083, "h": "مهما تلوّيه"}, {"f": 0.3333, "h": "عشان يدخل"}, {"f": 0.4375, "h": "في السنان المعووجة،"}, {"f": 0.6458, "h": "<span class=\"k-o\">دفا</span> بُقّك بيخلّيه"}, {"f": 0.8333, "h": "يرجع لقوس مظبوط."}], [{"f": 0.0, "h": "فيفضل يشدّ السنان"}, {"f": 0.4865, "h": "<span class=\"k-b\">بالراحة…</span>"}, {"f": 0.7297, "h": "ليل ونهار."}], [{"f": 0.0, "h": "طب إزاي السنة"}, {"f": 0.4667, "h": "بتمشي جوه العضم؟"}], [{"f": 0.0, "h": "في الناحية"}, {"f": 0.1667, "h": "اللي السنة"}, {"f": 0.3333, "h": "بتضغط عليها،"}, {"f": 0.5303, "h": "خلايا <span class=\"k-o\">بتاكل</span> <span class=\"k-o\">العضم</span>"}, {"f": 0.803, "h": "وتفتحلها سكة…"}], [{"f": 0.0, "h": "وفي الناحية التانية،"}, {"f": 0.3889, "h": "خلايا تانية"}, {"f": 0.6111, "h": "بتبني <span class=\"k-g\">عضم</span> <span class=\"k-g\">جديد</span>"}, {"f": 0.8889, "h": "وراها."}], [{"f": 0.0, "h": "زي ما تزق"}, {"f": 0.1724, "h": "<span class=\"k-u\">عمود</span> في الرملة…"}, {"f": 0.4483, "h": "الرملة بتتفتح قدامه"}, {"f": 0.7931, "h": "وتتردم وراه."}], [{"f": 0.0, "h": "وكده السنة بتمشي"}, {"f": 0.4359, "h": "حوالي <span class=\"k-o\">1</span> ملّي"}, {"f": 0.7692, "h": "في الشهر."}], [{"f": 0.0, "h": "طب ما دام العضم"}, {"f": 0.32, "h": "اتبنى ورا السنة…"}, {"f": 0.66, "h": "إيه اللي <span class=\"k-o\">يرجّعها؟</span>"}], [{"f": 0.0, "h": "ولو عايز تعرف"}, {"f": 0.1972, "h": "تعمل فيديوهات"}, {"f": 0.3944, "h": "زي كده إزاي…"}, {"f": 0.5775, "h": "دوس على اللينك"}, {"f": 0.7887, "h": "اللي في البايو."}], [{"f": 0.0, "h": "نرجع لسؤالنا:"}, {"f": 0.2188, "h": "اللي بيشدّ السنة لورا"}, {"f": 0.5625, "h": "هو <span class=\"k-o\">ألياف</span> <span class=\"k-o\">اللثة</span>"}, {"f": 0.7969, "h": "اللي حواليها."}], [{"f": 0.0, "h": "الألياف دي"}, {"f": 0.1642, "h": "لسه <span class=\"k-o\">فاكرة</span>"}, {"f": 0.3134, "h": "المكان القديم…"}, {"f": 0.5373, "h": "وبتشدّ السنة ناحيته"}, {"f": 0.8358, "h": "زي <span class=\"k-u\">الأستيك.</span>"}], [{"f": 0.0, "h": "وممكن تاخد"}, {"f": 0.2, "h": "<span class=\"k-b\">سنة</span> أو أكتر"}, {"f": 0.4182, "h": "لحد ما تتعوّد"}, {"f": 0.6727, "h": "على المكان الجديد."}], [{"f": 0.0, "h": "عشان كده"}, {"f": 0.1071, "h": "الدكتور بيديك <span class=\"k-g\">مثبّت:</span>"}, {"f": 0.3571, "h": "يا سلك رفيع"}, {"f": 0.5, "h": "لازق ورا السنان،"}, {"f": 0.7024, "h": "يا طقم <span class=\"k-b\">شفاف</span>"}, {"f": 0.8452, "h": "تلبسه بالليل."}], [{"f": 0.0, "h": "وناس كتير فاكرة"}, {"f": 0.25, "h": "إن كل ما الدكتور"}, {"f": 0.5156, "h": "يشدّ جامد"}, {"f": 0.6719, "h": "السنان تمشي <span class=\"k-u\">أسرع…</span>"}, {"f": 0.9531, "h": "<span class=\"k-o\">لأ.</span>"}], [{"f": 0.0, "h": "الشدّ الجامد"}, {"f": 0.2321, "h": "<span class=\"k-o\">بيخنق</span> <span class=\"k-b\">الرباط،</span>"}, {"f": 0.4821, "h": "والسنة بتقف"}, {"f": 0.6964, "h": "لحد ما يرجع يعيش."}], [{"f": 0.0, "h": "يعني من الآخر:"}, {"f": 0.1471, "h": "<span class=\"k-g\">سلك</span> فاكر شكله،"}, {"f": 0.2941, "h": "<span class=\"k-g\">عضم</span> بيتهد ويتبني،"}, {"f": 0.4706, "h": "<span class=\"k-o\">ألياف</span> فاكرة"}, {"f": 0.5882, "h": "المكان القديم…"}, {"f": 0.7353, "h": "<span class=\"k-g\">ومثبّت</span> بيمسكها"}, {"f": 0.8824, "h": "لحد ما تنسى."}], [{"f": 0.0, "h": "والأغرب إن سنانك"}, {"f": 0.1809, "h": "بتتحرك طول <span class=\"k-o\">عمرك…</span>"}, {"f": 0.3617, "h": "حتى من غير تقويم،"}, {"f": 0.5532, "h": "عشان كده المثبّت"}, {"f": 0.734, "h": "ممكن يفضل معاك"}, {"f": 0.8936, "h": "<span class=\"k-o\">العمر</span> <span class=\"k-o\">كله.</span>"}], [{"f": 0.0, "h": "ودي كانت حكاية التقويم."}], [{"f": 0.0, "h": "قولولنا، عايزين تعرفوا حكاية"}, {"f": 0.6304, "h": "إيه المرة الجاية؟"}]], "hook": [[{"w": "لو", "c": "", "f": 0.0}, {"w": "شلت", "c": "", "f": 0.0909}, {"w": "التقويم", "c": "k-o", "f": 0.2121}, {"w": "من", "c": "", "f": 0.4545}, {"w": "سنانك", "c": "", "f": 0.5455}, {"w": "النهارده…", "c": "", "f": 0.7273}], [{"w": "إيه", "c": "", "f": 0.0}, {"w": "اللي", "c": "", "f": 0.1111}, {"w": "يمنعها", "c": "", "f": 0.25}, {"w": "ترجع", "c": "", "f": 0.4444}, {"w": "لمكانها", "c": "", "f": 0.5833}, {"w": "القديم؟", "c": "k-u", "f": 0.8056}], [{"w": "والغريب", "c": "", "f": 0.0}, {"w": "إن", "c": "", "f": 0.1739}, {"w": "اللي", "c": "", "f": 0.2391}, {"w": "بيشدّها", "c": "", "f": 0.3478}, {"w": "لورا…", "c": "k-o", "f": 0.5217}, {"w": "جوه", "c": "", "f": 0.6522}, {"w": "بُقّك", "c": "", "f": 0.7391}, {"w": "أصلًا.", "c": "", "f": 0.8696}]], "introLines": 3, "promise": 3, "summary": 28, "cta": 29, "watermark": ""};</script>
+<script src="../../_templates/people/person.js"></script><script src="../../lib/rough.min.js"></script><script src="draw.js"></script>
+<script src="scenes.js"></script>
+<script src="../../_templates/sketch/engine.js"></script>
+</body></html>

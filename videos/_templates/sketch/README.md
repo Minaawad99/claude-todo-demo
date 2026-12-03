@@ -73,6 +73,7 @@ cp videos/tides/sketch/{episode.py,shots.js} videos/<الحلقة>/sketch/   # �
 | `inset(…)` | دايرة تكبير على تفصيلة |
 | `arrow`، `wave`، `callout` | أسهم، وموجات ماشية، وأرقام في دواير ①② |
 | `hud(من, لحد, draw)` | حاجات ثابتة فوق اللوحة طول جزء من الحلقة: قاعدة، أو حالة، أو قايمة ✓ |
+| `rRect`، `rPath`، `rLine`، `rCircle`، `rEllipse`، `rPoly` | **رسم كأنه باليد (Rough.js)** لمشهد محتاج إحساس القلم: خط مهزوز وتظليل بخطوط (`fillStyle`: `hachure` أو `cross-hatch` أو `zigzag` أو `solid`). `k` من 0 لـ 1 بيخلّي القلم يرسم الشكل قدامك. كل شكل ليه seed ثابت، فمابيترعشش من فريم للتاني. المكتبة `lib/rough.min.js` بتتحمّل لوحدها |
 
 الألوان كلها مقاسة من الفيديوهات المرجع: `INK` و`PAPER` و`ORANGE` و`BLUE` و`OLIVE` و`SKIN` و`BEIGE` و`GREY` و`KHAKI` و`TAN`.
 

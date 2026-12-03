@@ -144,6 +144,11 @@ python3 ../map_timing.py voice-raw.wav raw-timing.json voice.wav timing.js --max
     - big serif numbers that count up (`count`, `bigNum`, `numBox`);
     - Arabic words in a box (`tag`);
     - dimension lines (`measure`).
+  - **The hand-drawn pen (Rough.js, installed for every episode after the engine tests of «التقويم»):** for one or two
+    scenes that should feel drawn by hand (a process explained step by step, a before/after), draw with `rRect`, `rPath`,
+    `rLine`, `rCircle`, `rEllipse`, `rPoly` from `_helpers.js` (`lib/rough.min.js` loads by default). Hatched fills
+    (`fillStyle: "hachure"`, `"cross-hatch"`), `roughness` 1.4–2.2, and `k` to draw the shape in. Keep the rest of the
+    episode in the clean sketch line; people stay the person kit.
 - **People: the shared person kit, always** (the user's fixed rule after the person demo, for every skill). Load
   `videos/_templates/people/person.js` (the template's `build.py` always loads it) and read its `README.md`. `PERSON.front()` gives the front or three-quarter view,
   `PERSON.side()` the profile, for walking and for lying flat on the back with `rot: -90`.

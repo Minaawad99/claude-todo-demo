@@ -162,3 +162,34 @@ function measure(x1, y1, x2, y2, k, text, sz) {
 }
 // an Arabic word in a framed box (numBox is for digits in serif; tag is for words like «أعلى مد»)
 function tag(text, x, y, k, sz, col) { k = pop(k == null ? 1 : k); if (k <= 0) return ""; sz = sz || 30; var w = text.length * sz * .55 + 34; return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k) + ')', '<rect x="' + f(-w / 2) + '" y="' + f(-sz * 1.05) + '" width="' + f(w) + '" height="' + f(sz * 1.65) + '" fill="#f4ecdb" stroke="' + INK + '" stroke-width="2"/>' + T(text, 0, sz * .3, sz, col || INK, 800)); }
+
+// ── Rough.js: the hand-drawn pen (lib/rough.min.js, MIT; build.py always loads it) ─────────────────────────────
+// For a scene that should feel drawn by hand. Each shape gets a fixed seed (from its own arguments unless o.seed is
+// given), so it looks the same in every frame and the render stays deterministic. Results are cached.
+//   rRect(x, y, w, h, o) · rPath(d, o) · rLine(x1, y1, x2, y2, o) · rCircle(cx, cy, diameter, o) · rEllipse(cx, cy, w, h, o) · rPoly(pts, o)
+//   o: the Rough.js options (stroke, strokeWidth, fill, fillStyle "hachure" | "cross-hatch" | "zigzag" | "solid" | "dots",
+//      hachureGap, hachureAngle, fillWeight, roughness ~1–2.5, bowing) and k (0..1): the pen draws the shape in.
+var ROUGH_G = null, ROUGH_CACHE = {};
+function roughShape(kind, args, o) {
+  if (!window.rough) return "";
+  ROUGH_G = ROUGH_G || rough.generator();
+  o = o || {};
+  var k = o.k == null ? 1 : clamp(o.k); if (k <= 0) return "";
+  var opt = Object.assign({ stroke: INK, strokeWidth: 2, roughness: 1.6 }, o); delete opt.k;
+  var key = kind + JSON.stringify(args) + JSON.stringify(opt), paths = ROUGH_CACHE[key];
+  if (!paths) {
+    if (opt.seed == null) { var h = 7; for (var i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) % 2147483; opt.seed = 1 + h; }
+    paths = ROUGH_CACHE[key] = ROUGH_G.toPaths(ROUGH_G[kind].apply(ROUGH_G, args.concat([opt])));
+  }
+  var dash = k < 1 ? ' pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + (1 - k).toFixed(4) + '"' : "";
+  return paths.map(function (p) {
+    return '<path d="' + p.d + '" stroke="' + p.stroke + '" stroke-width="' + p.strokeWidth + '" fill="' + (p.fill || "none") + '"' +
+      (p.fill && p.fill !== "none" ? ' fill-opacity="' + k.toFixed(3) + '"' : dash) + ' stroke-linecap="round" stroke-linejoin="round"/>';
+  }).join("");
+}
+function rRect(x, y, w, h, o) { return roughShape("rectangle", [x, y, w, h], o); }
+function rPath(d, o) { return roughShape("path", [d], o); }
+function rLine(x1, y1, x2, y2, o) { return roughShape("line", [x1, y1, x2, y2], o); }
+function rCircle(cx, cy, d, o) { return roughShape("circle", [cx, cy, d], o); }
+function rEllipse(cx, cy, w, h, o) { return roughShape("ellipse", [cx, cy, w, h], o); }
+function rPoly(pts, o) { return roughShape("polygon", [pts], o); }
