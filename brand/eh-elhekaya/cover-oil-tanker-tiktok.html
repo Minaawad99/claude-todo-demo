@@ -78,11 +78,11 @@
 <script src="../../videos/oil-tanker/law/scene.js"></script>
 <script>
   var K = window.LAW, TK = window.__tanker, t = 3.3; K.setLine(24);
-  var m = K.man({ x: 860, y: TK.D, f: -1, pose: K.POSES.cheer, mood: "happy", t: 1.2, s: 0.78,
+  var m = K.man({ x: 1000, y: TK.D, f: -1, pose: K.POSES.cheer, mood: "happy", t: 1.2, s: 0.78,
     outfit: { base: "worker", top: "tshirt", hat: "hardhat", feet: "boots", colors: { shirt: "#e2702a", shirtD: "#b8561c", pants: "#e2702a", pantsD: "#b8561c", hat: "#f4f2ec", hatD: "#cfcac0" } } });
   var s = TK.world(t, TK.S(t, { smoke: 1, spin: 4, oil: 0.85 }), m);
-  s += K.pill("مليونين برميل", 900, 1330, 5, 0, { col: "#7fe08a", sz: 52, down: false }) + K.pill("٣٣٠ متر", 930, 560, 5, 0, { col: "#ffd23a", sz: 52 });
-  document.getElementById("art").innerHTML = '<g transform="translate(540 960) scale(0.92) translate(-640 -930)">' + s + '</g>';
+  s += K.arrowH(900, 1370, -30, "#ffd23a", 12, 1) + K.arrowH(900, 1370, 1830, "#ffd23a", 12, 1) + K.pill("مليونين برميل", 1420, 700, 5, 0, { col: "#7fe08a", sz: 60 }) + K.pill("٣٣٠ متر", 900, 1470, 5, 0, { col: "#ffd23a", sz: 76, down: false });
+  document.getElementById("art").innerHTML = '<g transform="translate(540 960) scale(0.58) translate(-900 -1080)">' + s + '</g>';
   window.READY = true;
 </script>
 </body></html>

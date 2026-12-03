@@ -24,8 +24,8 @@
 
   // ───────────────────────── set 1: the ship, cut open along its length ─────────────────────────
   var WL = 1000;                                  // the sea surface (world)
-  var X0 = 0, X1 = 2400, DK = 830, KL = 1240, H = KL - DK, PT = 16;
-  var TX0 = 600, TX1 = 2160, NT = 5, TW = (TX1 - TX0) / NT, DB = 36, MID = 1380;
+  var X0 = 0, X1 = 1800, DK = 830, KL = 1300, H = KL - DK, PT = 16;
+  var TX0 = 600, TX1 = 1580, NT = 5, TW = (TX1 - TX0) / NT, DB = 40, MID = 1090;
   var TOP = DK + PT, BOT = KL - PT;
   function hullD(a, b, d, k) { var h = k - d;
     return "M" + f(a) + " " + f(d) + " L" + f(b) + " " + f(d - 0.07 * h) + " L" + f(b - 0.2 * h) + " " + f(k - 0.35 * h) + " Q" + f(b + 0.03 * h) + " " + f(k - 0.25 * h) + " " + f(b - 0.1 * h) + " " + f(k - 0.06 * h) +
@@ -45,7 +45,7 @@
     return s;
   }
   function seaBack(t) {
-    var s = R(-2400, WL, 7200, 2400, "url(#sea)", { sw: 0 }), SB = 1640;
+    var s = R(-2400, WL, 7200, 2400, "url(#sea)", { sw: 0 }), SB = 1760;
     for (var r = 0; r < 6; r++) s += F("M" + f(-600 + r * 700 + Math.sin(t * 0.3 + r) * 30) + " " + WL + " l140 0 l-300 " + (SB - WL) + " l-90 0 Z", "#ffffff", { sw: 0, op: 0.04 });
     for (var k = 0; k < 9; k++) { var fx = ((k * 610 + t * (40 + hash(k) * 50)) % 5200) - 2000, fy = 1350 + hash(k + 2) * 230; s += F("M" + f(fx) + " " + f(fy) + " q30 -18 60 0 q-30 18 -60 0 Z M" + f(fx) + " " + f(fy) + " l-22 -12 l0 24 Z", "#f2a63a", { sw: 2, op: 0.8 }); }
     s += F("M-2400 " + SB + " Q-1200 " + (SB - 40) + " 0 " + SB + " T2400 " + SB + " T4800 " + SB + " L4800 3400 L-2400 3400 Z", "#d9c08a", { sw: 3 });
@@ -114,8 +114,8 @@
     s += P("M552 " + (KL - 104) + " V" + (DK - 30), "#6a737c", 12);
     // ballast tanks: aft peak and fore peak, filled with sea water
     if (o.tanksB) { var bl = clamp(o.ballast == null ? 0 : o.ballast);
-      s += R(30, 880, 190, 400, "#b9c4cc", { sw: 3 }) + R(TX1 + 6, 860, 260, 400, "#b9c4cc", { sw: 3 });
-      if (bl > 0) s += R(30, lerp(KL, 880, bl), 190, 400, "url(#ballast)", { sw: 0, op: 0.9 }) + R(TX1 + 6, lerp(KL, 860, bl), 260, 400, "url(#ballast)", { sw: 0, op: 0.9 }); }
+      s += R(30, 880, 190, 460, "#b9c4cc", { sw: 3 }) + R(TX1 + 6, 860, 240, 460, "#b9c4cc", { sw: 3 });
+      if (bl > 0) s += R(30, lerp(KL, 880, bl), 190, 460, "url(#ballast)", { sw: 0, op: 0.9 }) + R(TX1 + 6, lerp(KL, 860, bl), 240, 460, "url(#ballast)", { sw: 0, op: 0.9 }); }
     // the cargo space
     var bot = o.dbl ? BOT - DB : BOT, lv = clamp(o.oil == null ? 0.9 : o.oil);
     function tank(x0, x1, slope, wob) {
@@ -154,7 +154,7 @@
     s += '</g>';
     // deck: plate, rail, the manifold amidships with its two hose cranes
     s += P("M" + X0 + " " + DK + " L" + X1 + " " + f(DK - 0.07 * H), INK, 8) + P("M" + X0 + " " + DK + " L" + X1 + " " + f(DK - 0.07 * H), "#9aa3ab", 5);
-    for (var r2 = 0; r2 < 46; r2++) { var rx = 120 + r2 * 48; s += P("M" + rx + " " + f(DK - 0.07 * H * rx / X1 - 2) + " v-16", "#e8ecef", 3); }
+    for (var r2 = 0; r2 < 34; r2++) { var rx = 120 + r2 * 48; s += P("M" + rx + " " + f(DK - 0.07 * H * rx / X1 - 2) + " v-16", "#e8ecef", 3); }
     s += P("M120 " + (DK - 18) + " L" + (X1 - 40) + " " + f(DK - 0.07 * H - 18), "#e8ecef", 3);
     s += P("M" + (MID - 40) + " " + DK + " V" + (DK - 70) + " L" + (MID + 30) + " " + (DK - 100), "#f4f2ec", 8) + P("M" + (MID + 60) + " " + DK + " V" + (DK - 60) + " L" + (MID + 120) + " " + (DK - 90), "#f4f2ec", 8);
     // the inert-gas main from the boiler along the deck, with a drop into every tank
@@ -177,21 +177,21 @@
   }
   // the whole ship placed in the world: rise (up), roll angle, hogging bend; the man is drawn inside so he moves with it
   function shipAt(t, o, manSvg) {
-    var dy = -(o.rise || 0), inner = ship(t, o) + (manSvg || "");
+    var dy = -(o.rise || 0) + 6 * Math.sin(t * 1.4), inner = ship(t, o) + (manSvg || "");
     if (o.hog) { var a = o.hog;
       return '<g transform="translate(0 ' + f(dy) + ')"><g clip-path="url(#halfL)"><g transform="rotate(' + f(-a) + ' ' + MID + ' ' + KL + ')">' + inner + '</g></g><g clip-path="url(#halfR)"><g transform="rotate(' + f(a) + ' ' + MID + ' ' + KL + ')">' + ship(t, o) + '</g></g></g>'; }
-    return '<g transform="translate(0 ' + f(dy) + ') rotate(' + f(o.rot || 0) + ' 1200 ' + WL + ')">' + inner + '</g>';
+    return '<g transform="translate(0 ' + f(dy) + ') rotate(' + f(o.rot || 0) + ' 900 ' + WL + ')">' + inner + '</g>';
   }
   function world(t, o, manSvg, extra) { return skyFar(t) + seaBack(t) + (o.shore ? shore(t, o) : "") + shipAt(t, o, manSvg) + (extra || "") + seaFront(t, o.scroll); }
   // the terminal behind the ship for lines 16–17: two shore tanks and the hose from the manifold
   function shore(t, o) {
     var s = R(-2000, WL - 60, 6600, 60, "#cdbf9a", { sw: 0, op: 0.9 });
-    s += '<g filter="url(#sh)">' + R(1500, WL - 420, 300, 360, "url(#white)") + F("M1500 " + (WL - 420) + " Q1650 " + (WL - 480) + " 1800 " + (WL - 420) + " Z", "#d9dde2") + R(1880, WL - 360, 240, 300, "url(#white)") + '</g>';
-    s += P("M1520 " + (WL - 300) + " H1780", "#c7321f", 8);
+    s += '<g filter="url(#sh)">' + R(1240, WL - 420, 300, 360, "url(#white)") + F("M1240 " + (WL - 420) + " Q1390 " + (WL - 480) + " 1540 " + (WL - 420) + " Z", "#d9dde2") + R(1580, WL - 360, 220, 300, "url(#white)") + '</g>';
+    s += P("M1260 " + (WL - 300) + " H1520", "#c7321f", 8);
     return s;
   }
   function hose(t, flow) {
-    var d = "M" + (MID + 120) + " " + (DK - 90) + " Q" + (MID + 200) + " " + (DK - 300) + " 1560 " + (WL - 380);
+    var d = "M" + (MID + 120) + " " + (DK - 90) + " Q" + (MID + 160) + " " + (DK - 300) + " 1300 " + (WL - 380);
     var s = P(d, INK, 22) + P(d, "#2a2522", 15);
     if (flow > 0) s += P(d, "#5a3a1a", 9, ' stroke-dasharray="20 18" stroke-dashoffset="' + f(-t * 120 * flow) + '"');
     return s;
@@ -301,74 +301,88 @@
     s += act(u, [[0, { x: 1400, y: BD - 24, f: -1, p: "stand", mood: "worry" }], [2.3, { x: 1400, y: BD - 24, f: -1, p: "shock", mood: "shock" }], [3.2, { x: 1430, y: BD - 24, f: -1, p: "cover", mood: "shock" }]], t, 0.6) + '</g>';
     return s + seaFront(t) + xmark(1060, 700, u, 2.6, 0.8) + pill("بيشرب البترول", 1200, 640, u, 0.8, { bg: "#c7321f", sz: 34 });
   });
+  // the whole-ship camera, and the magnifier under the ship that zooms on the part this line is about
+  var CW = [900, 1350, 0.56], CW2 = [900, 1340, 0.59], MGX = 900, MGY = 1860, MGR = 520;
+  function mag(t, inner, fx, fy, m, k) {
+    k = clamp(k == null ? 1 : k); if (k <= 0) return "";
+    var sc = K.pop(k), dx = fx - MGX, dy = fy - MGY, dl = Math.hypot(dx, dy) || 1, ex = MGX + dx / dl * MGR * sc, ey = MGY + dy / dl * MGR * sc, rr = MGR / m;
+    var s = P("M" + f(ex) + " " + f(ey) + " L" + f(fx - dx / dl * rr) + " " + f(fy - dy / dl * rr), "#fff", 8, ' opacity="' + f(k) + '"') + C(fx, fy, rr, "none", { st: "#fff", sw: 7, op: k });
+    s += '<g transform="translate(' + MGX + ' ' + MGY + ') scale(' + f(sc) + ') translate(' + (-MGX) + ' ' + (-MGY) + ')">';
+    s += '<clipPath id="mgc"><circle cx="' + MGX + '" cy="' + MGY + '" r="' + MGR + '"/></clipPath><g filter="url(#sh)">' + C(MGX, MGY, MGR + 10, "#fff", { st: INK, sw: 5 }) + '</g>';
+    s += '<g clip-path="url(#mgc)"><g transform="translate(' + MGX + ' ' + MGY + ') scale(' + f(m) + ') translate(' + f(-fx) + ' ' + f(-fy) + ')">' + inner + '</g></g>';
+    return s + C(MGX, MGY, MGR, "none", { st: INK, sw: 6 }) + C(MGX, MGY, MGR + 8, "none", { st: "#fff", sw: 10 }) + '</g>';
+  }
+  function magPill(text, u, u0, o) { o = o || {}; return pill(text, MGX, MGY - MGR - 40, u, u0, Object.assign({ sz: 54 }, o)); }
+
   // 4 — so you build it all of steel, 330 metres long, carrying two million barrels
-  shot(4, [1200, 960, 1.3], [1200, 1160, 0.45], function (u, d, t) {
-    var g = ease(clamp((u - 0.3) / 2.0)), sx = lerp(0.21, 1, g), sy = lerp(0.46, 1, g);
+  shot(4, [1200, 960, 1.3], CW, function (u, d, t) {
+    var g = ease(clamp((u - 0.3) / 2.0)), sx = lerp(0.28, 1, g), sy = lerp(0.34, 1, g), tx = lerp(300, 0, g);
     var s = skyFar(t) + seaBack(t);
     if (g < 0.4) s += '<g opacity="' + f(1 - g / 0.4) + '">' + boat(t, { open: 1, oil: 1, soak: 1 }) + '</g>';
-    var m = act(u, [[0, { x: 1300, y: D, f: 1, p: "cheer", mood: "happy" }], [3.5, { x: 1300, y: D, f: 1, p: "thumbs", mood: "proud" }]], t, 0.6);
-    s += '<g transform="translate(1200 ' + WL + ') scale(' + f(sx) + ' ' + f(sy) + ') translate(-1200 ' + (-WL) + ')" opacity="' + f(clamp(g * 3)) + '">' + shipAt(t, S(t, { oil: g }), g > 0.9 ? m : "") + '</g>';
+    var m = act(u, [[0, { x: 1000, y: D, f: 1, p: "cheer", mood: "happy" }], [3.5, { x: 1000, y: D, f: 1, p: "thumbs", mood: "proud" }]], t, 0.6);
+    s += '<g transform="translate(' + f(tx) + ' 0) translate(900 ' + WL + ') scale(' + f(sx) + ' ' + f(sy) + ') translate(-900 ' + (-WL) + ')" opacity="' + f(clamp(g * 3)) + '">' + shipAt(t, S(t, { oil: g }), g > 0.9 ? m : "") + '</g>';
     s += seaFront(t);
     var k2 = clamp((u - 2.6) / 0.6);
-    s += K.arrowH(1200, 620, 0, "#ffd23a", 14, k2) + K.arrowH(1200, 620, 2400, "#ffd23a", 14, k2);
-    return s + pill("تلتمية وتلاتين متر", 1200, 520, u, 2.8, { col: "#ffd23a", sz: 80 }) + pill("مليونين برميل", 1300, 1420, u, 3.6, { col: "#7fe08a", sz: 76, down: false });
+    s += K.arrowH(900, 560, -40, "#ffd23a", 14, k2) + K.arrowH(900, 560, 1840, "#ffd23a", 14, k2);
+    return s + pill("تلتمية وتلاتين متر", 900, 470, u, 2.8, { col: "#ffd23a", sz: 78 }) + pill("مليونين برميل", 900, 1640, u, 3.6, { col: "#7fe08a", sz: 76, down: false });
   });
   // 5 — but oil sloshing in one big tank tips the ship until it capsizes
-  shot(5, [1380, 1120, 0.68], [1380, 1100, 0.76], function (u, d, t) {
+  shot(5, CW, CW2, function (u, d, t) {
     var k = clamp((u - 0.05) / 2.6), rot = Math.sin(t * 2.2) * 5 * k, sl = -rot * 0.05 - Math.sin(t * 2.2 - 0.6) * 0.12 * k;
-    var m = act(u, [[0, { x: 1300, y: D, f: 1, p: "stand", mood: "n" }], [1.6, { x: 1300, y: D, f: 1, p: "shock", mood: "shock" }]], t, 0.6);
-    var s = world(t, S(t, { rot: rot, slope: sl, slosh: 14 * k }), m);
-    return s + xmark(1700, 560, u, 2.8, 1.6) + pill("هتتقلب!", 1200, 480, u, 2.4, { bg: "#c7321f", sz: 80 });
+    var m = act(u, [[0, { x: 1000, y: D, f: 1, p: "stand", mood: "n" }], [1.6, { x: 1000, y: D, f: 1, p: "shock", mood: "shock" }]], t, 0.6);
+    var w = world(t, S(t, { rot: rot, slope: sl, slosh: 14 * k }), m);
+    return w + mag(t, w, 1000, 1010, 1.9, u / 0.4) + magPill("هتتقلب!", u, 2.4, { bg: "#c7321f" }) + xmark(1500, 640, u, 2.8, 1.4);
   });
   // 6 — so you divide it with steel walls into small tanks, each closed on itself
-  shot(6, [1380, 1100, 0.76], [1380, 1110, 0.7], function (u, d, t) {
-    var m = act(u, [[0, { x: 1100, y: D, f: 1, p: "hammer", mood: "n" }], [2.8, { x: 1100, y: D, f: 1, p: "thumbs", mood: "happy" }]], t, 0.6);
-    var s = world(t, S(t, { bulk: clamp((u - 0.3) / 2.0), slope: 0.02 * Math.sin(t * 2) }), m);
-    return s + pill("تانكات", 1380, 640, u, 1.6, { col: "#ffd23a", sz: 80 }) + ring(TX0 + TW * 2, 1010, 200, u, 1.4, t);
+  shot(6, CW2, CW, function (u, d, t) {
+    var m = act(u, [[0, { x: 960, y: D, f: 1, p: "hammer", mood: "n" }], [2.8, { x: 960, y: D, f: 1, p: "thumbs", mood: "happy" }]], t, 0.6);
+    var w = world(t, S(t, { bulk: clamp((u - 0.3) / 2.0), slope: 0.02 * Math.sin(t * 2) }), m);
+    return w + mag(t, w, TX0 + TW * 2, 1040, 1.8, u / 0.4) + magPill("تانكات", u, 1.6, { col: "#ffd23a" }) + ring(TX0 + TW * 2, 1060, 160, u, 1.4, t);
   });
   // 7 — but the ship is so long that waves lift its middle and drop its ends: it can snap in two
-  shot(7, [1200, 1200, 0.5], [1380, 1140, 0.62], function (u, d, t) {
+  shot(7, [900, 1380, 0.53], [900, 1330, 0.6], function (u, d, t) {
     var k = ease(clamp((u - 0.15) / 2.6)), hog = (3.2 + 0.6 * Math.sin(t * 2.4)) * k;
-    var m = act(u, [[0, { x: 960, y: D, f: 1, mood: "n" }], [1.4, { x: 1100, y: D, f: 1, p: "stand", mood: "n" }], [2.4, { x: 1100, y: D, f: 1, p: "shock", mood: "shock" }]], t, 0.6);
-    var wave = F("M-400 " + WL + " Q" + (MID - 500) + " " + WL + " " + MID + " " + f(WL - 160 * k * (1 + 0.2 * Math.sin(t * 3))) + " Q" + (MID + 500) + " " + WL + " 3000 " + WL + " L3000 1400 L-400 1400 Z", "#2a6f9f", { sw: 0 });
-    var s = skyFar(t) + seaBack(t) + wave + shipAt(t, S(t, { hog: hog, rise: (60 + 14 * Math.sin(t * 3)) * k }), m) + seaFront(t);
-    if (k > 0.7) s += P("M" + (MID - 10) + " " + (DK - 40) + " l20 30 l-24 26 l18 30", "#d8352a", 10);
-    return s + K.arrowV(MID, 1500, 1260, "#ffd23a", 14, k) + K.arrowV(200, 700, 900, "#d8352a", 14, k) + K.arrowV(2300, 700, 900, "#d8352a", 14, k) + pill("هتتكسر نصين!", 1300, 460, u, 2.8, { bg: "#c7321f", sz: 80 });
+    var m = act(u, [[0, { x: 860, y: D, f: 1, mood: "n" }], [1.4, { x: 1000, y: D, f: 1, p: "stand", mood: "n" }], [2.4, { x: 1000, y: D, f: 1, p: "shock", mood: "shock" }]], t, 0.6);
+    var wave = F("M-600 " + WL + " Q" + (MID - 500) + " " + WL + " " + MID + " " + f(WL - 180 * k * (1 + 0.2 * Math.sin(t * 3))) + " Q" + (MID + 500) + " " + WL + " 2600 " + WL + " L2600 1500 L-600 1500 Z", "#2a6f9f", { sw: 0 });
+    var w = skyFar(t) + seaBack(t) + wave + shipAt(t, S(t, { hog: hog, rise: (60 + 14 * Math.sin(t * 3)) * k }), m) + seaFront(t);
+    if (k > 0.7) w += P("M" + (MID - 10) + " " + (DK - 60) + " l20 30 l-24 26 l18 30", "#d8352a", 10);
+    var s = w + K.arrowV(MID, 1560, 1340, "#ffd23a", 14, k) + K.arrowV(120, 640, 880, "#d8352a", 14, k) + K.arrowV(1700, 640, 880, "#d8352a", 14, k);
+    return s + mag(t, w, MID, DK - 20, 2.0, (u - 1.6) / 0.4) + magPill("هتتكسر نصين!", u, 2.8, { bg: "#c7321f" });
   });
   // 8 — so you weld steel ribs along it inside, bracing it like a spine
-  shot(8, [880, 1080, 1.25], [1900, 1080, 1.2], function (u, d, t) {
+  shot(8, CW, CW2, function (u, d, t) {
     var rk = clamp((u - 0.2) / 3.4), xe = lerp(TX0, TX1, rk);
     var m = act(u, [[0, { x: TX0 + 40, y: D, f: 1, p: "crouch", mood: "n" }], [3.6, { x: xe - 20, y: D, f: 1, p: "crouch", mood: "n" }], [4.4, { x: xe - 20, y: D, f: 1, p: "thumbs", mood: "happy" }]], t, 0.6);
-    var s = world(t, S(t, { ribs: rk }), m);
-    if (rk < 1) for (var k = 0; k < 8; k++) { var p = (t * 3 + hash(k)) % 1; s += C(xe + Math.cos(k) * p * 60, 1000 - p * 80 + Math.sin(k * 2) * 30, 6, "#ffe46a", { op: 1 - p }); }
-    return s + pill("ضلوع حديد", xe - 60, 700, u, 1.0, { col: "#ffd23a", sz: 50 }) + pill("زي العمود الفقري", xe - 60, 1420, u, 2.6, { col: "#7fe08a", sz: 40, down: false });
+    var w = world(t, S(t, { ribs: rk }), m);
+    if (rk < 1) for (var k = 0; k < 8; k++) { var p = (t * 3 + hash(k)) % 1; w += C(xe + Math.cos(k) * p * 60, 1000 - p * 80 + Math.sin(k * 2) * 30, 6, "#ffe46a", { op: 1 - p }); }
+    return w + mag(t, w, Math.min(xe, TX1 - 120), 1030, 2.0, u / 0.4) + magPill("ضلوع حديد", u, 1.0, { col: "#ffd23a" }) + pill("زي العمود الفقري", 900, 2420, u, 2.6, { col: "#7fe08a", sz: 46, down: false });
   });
   // 9 — but coming back empty she rides so high that the propeller comes out of the water
-  shot(9, [450, 1040, 1.1], [330, 980, 1.25], function (u, d, t) {
-    var dr = clamp((u - 0.2) / 1.4), rise = 210 * ease(clamp((u - 0.6) / 1.4));
+  shot(9, CW, CW2, function (u, d, t) {
+    var dr = clamp((u - 0.2) / 1.4), rise = 260 * ease(clamp((u - 0.6) / 1.4));
     var m = act(u, [[0, { x: 520, y: D, f: -1, p: "stand", mood: "n" }], [2.2, { x: 520, y: D, f: -1, p: "worry", mood: "worry" }]], t, 0.6);
-    var s = world(t, S(t, { oil: 0.9 * (1 - dr), rise: rise, spin: 9 }), m);
-    if (rise > 170) for (var k = 0; k < 14; k++) { var p = (t * 1.5 + hash(k)) % 1; s += C(34 + Math.cos(k * 2.3) * p * 160, KL - 110 - rise - p * 60 + p * p * 160, 7, "#dff2fc", { op: 1 - p }); }
-    return s + pill("الرفّاص برّه المية!", 330, 1280, u, 2.0, { bg: "#c7321f", sz: 40, down: false }) + xmark(170, 1180, u, 2.4, 0.7);
+    var w = world(t, S(t, { oil: 0.9 * (1 - dr), rise: rise, spin: 9 }), m);
+    if (rise > 220) for (var k = 0; k < 14; k++) { var p = (t * 1.5 + hash(k)) % 1; w += C(34 + Math.cos(k * 2.3) * p * 160, KL - 110 - rise - p * 60 + p * p * 160, 7, "#dff2fc", { op: 1 - p }); }
+    return w + mag(t, w, 120, KL - 110 - rise * ease(clamp((u - 0.6) / 1.4)) * 0 - rise + 0, 2.2, u / 0.4) + magPill("الرفّاص برّه المية!", u, 2.0, { bg: "#c7321f", sz: 46 });
   });
   // 10 — so you build separate tanks you fill with sea water on the way back: the ballast
-  shot(10, [600, 1100, 0.7], [1200, 1180, 0.48], function (u, d, t) {
-    var bl = clamp((u - 0.8) / 2.4), rise = 210 * (1 - bl * 0.75);
+  shot(10, CW2, CW, function (u, d, t) {
+    var bl = clamp((u - 0.8) / 2.4), rise = 260 * (1 - bl * 0.75);
     var m = act(u, [[0, { x: 520, y: D, f: 1, p: "reach", mood: "n" }], [3.0, { x: 520, y: D, f: 1, p: "thumbs", mood: "happy" }]], t, 0.6);
-    var s = world(t, S(t, { oil: 0, rise: rise, tanksB: 1, ballast: bl, spin: 6 }), m);
-    s += K.arrowV(120, 1300, 1100, "#5fb0e6", 14, clamp(u - 0.6)) + K.arrowV(2280, 1300, 1100, "#5fb0e6", 14, clamp(u - 0.6));
-    return s + pill("الصابورة", 1200, 560, u, 2.8, { col: "#9fd6ff", sz: 86 });
+    var w = world(t, S(t, { oil: 0, rise: rise, tanksB: 1, ballast: bl, spin: 6 }), m);
+    w += K.arrowV(120, 1380, 1160, "#5fb0e6", 14, clamp(u - 0.6)) + K.arrowV(1700, 1380, 1160, "#5fb0e6", 14, clamp(u - 0.6));
+    return w + mag(t, w, 160, 1060 - rise, 1.9, (u - 0.6) / 0.4) + magPill("الصابورة", u, 2.8, { col: "#9fd6ff" });
   });
   // 11 — but if she hits a rock, the steel tears open and the oil floods the sea
-  shot(11, [1560, 1180, 1.05], [1560, 1220, 1.12], function (u, d, t) {
+  shot(11, CW, CW2, function (u, d, t) {
     var rk = ease(clamp((u - 0.3) / 1.2)), leak = clamp((u - 1.6) / 2.0);
-    var m = act(u, [[0, { x: 1550, y: D, f: 1, p: "stand", mood: "n" }], [1.6, { x: 1550, y: D, f: 1, p: "shock", mood: "shock" }]], t, 0.6);
-    var rock = F("M1400 1700 Q1480 " + f(lerp(1700, 1170, rk)) + " 1580 " + f(lerp(1700, 1150, rk)) + " Q1680 " + f(lerp(1700, 1190, rk)) + " 1760 1700 Z", "#6a6258", { fl: "sh" });
+    var m = act(u, [[0, { x: 1200, y: D, f: 1, p: "stand", mood: "n" }], [1.6, { x: 1200, y: D, f: 1, p: "shock", mood: "shock" }]], t, 0.6);
+    var rock = F("M1100 1760 Q1180 " + f(lerp(1760, 1230, rk)) + " 1280 " + f(lerp(1760, 1210, rk)) + " Q1380 " + f(lerp(1760, 1250, rk)) + " 1460 1760 Z", "#6a6258", { fl: "sh" });
     var ex = "";
-    if (rk > 0.9) ex += F("M1530 " + (KL - 6) + " l30 -40 l24 30 l30 -44 l20 54 Z", "#120c06", { sw: 3 });
-    for (var k = 0; k < 18; k++) { var p = (t * 0.25 + hash(k)) % 1 * leak; if (p <= 0) continue; ex += C(1580 + (hash(k + 3) - 0.5) * 700 * p, KL + 40 + p * 160 - hash(k) * 300 * p, 30 + p * 70, "#120c06", { op: 0.6 * (1 - p * 0.5) }); }
-    var s = world(t, S(t, {}), m, rock + ex);
-    return s + xmark(1700, 1330, u, 1.6, 0.9) + pill("البترول في البحر!", 1560, 700, u, 2.2, { bg: "#c7321f", sz: 46 });
+    if (rk > 0.9) ex += F("M1230 " + (KL - 6) + " l30 -40 l24 30 l30 -44 l20 54 Z", "#120c06", { sw: 3 });
+    for (var k = 0; k < 18; k++) { var p = (t * 0.25 + hash(k)) % 1 * leak; if (p <= 0) continue; ex += C(1280 + (hash(k + 3) - 0.5) * 700 * p, KL + 40 + p * 160 - hash(k) * 300 * p, 30 + p * 70, "#120c06", { op: 0.6 * (1 - p * 0.5) }); }
+    var w = world(t, S(t, {}), m, rock + ex);
+    return w + mag(t, w, 1270, KL - 20, 2.0, (u - 0.2) / 0.4) + magPill("البترول في البحر!", u, 2.2, { bg: "#c7321f", sz: 48 });
   });
   // 12 — so you build a second hull inside the first, about two metres apart: the double hull
   shot(12, [640, 900, 1.0], [640, 820, 1.05], function (u, d, t) {
@@ -380,16 +394,16 @@
     return s + pill("بترول", 200, 700, u, 0.8, { sz: 40, down: false }) + pill("الهيكل المزدوج", 560, 1440, u, 3.0, { col: "#7fe08a", sz: 44, down: false }) + vmark(300, 1060, u, 3.6, 0.8);
   });
   // 13 — but there's a bigger danger: vapour sits above the oil, and with air it's a bomb waiting for a spark
-  shot(13, [1080, 1040, 1.2], [1040, 1020, 1.32], function (u, d, t) {
+  shot(13, CW, CW2, function (u, d, t) {
     var v = clamp((u - 0.4) / 1.6), spark = u > 3.6 && u < 4.4;
-    var m = act(u, [[0, { x: 1200, y: D, f: 1, p: "stand", mood: "n" }], [2.4, { x: 1200, y: D, f: 1, p: "worry", mood: "worry" }], [3.8, { x: 1220, y: D, f: 1, p: "cover", mood: "shock" }]], t, 0.6);
-    var s = world(t, S(t, { oil: 0.72, vapor: v }), m);
-    if (spark) s += C(1000, DK + 60, 60 + 30 * Math.sin(t * 40), "#ffe46a", { op: 0.8 }) + C(1000, DK + 60, 200, "url(#hot)");
-    return s + pill("بخار", 860, 780, u, 1.0, { col: "#d8e05a", sz: 40 }) + pill("قنبلة!", 1060, 650, u, 3.4, { bg: "#c7321f", sz: 64 });
+    var m = act(u, [[0, { x: 1000, y: D, f: 1, p: "stand", mood: "n" }], [2.4, { x: 1000, y: D, f: 1, p: "worry", mood: "worry" }], [3.8, { x: 1020, y: D, f: 1, p: "cover", mood: "shock" }]], t, 0.6);
+    var w = world(t, S(t, { oil: 0.72, vapor: v }), m);
+    if (spark) w += C(900, DK + 60, 60 + 30 * Math.sin(t * 40), "#ffe46a", { op: 0.8 }) + C(900, DK + 60, 200, "url(#hot)");
+    return w + mag(t, w, 900, DK + 70, 2.2, u / 0.4) + magPill("بخار", u, 1.0, { col: "#d8e05a" }) + pill("قنبلة!", 900, 520, u, 3.4, { bg: "#c7321f", sz: 90 });
   });
   // 14 — the bio line: blur the episode, a hand taps the link
   shot(14, [540, 960, 1.0], [540, 960, 1.02], function (u, d, t) {
-    var bk = clamp(u / 0.4), s = '<g transform="translate(540 960) scale(0.85) translate(-1100 -900)"><g filter="url(#blur8)">' + world(t, S(t, { oil: 0.72, vapor: 1 }), "") + '</g></g>';
+    var bk = clamp(u / 0.4), s = '<g transform="translate(540 960) scale(0.56) translate(-900 -1350)"><g filter="url(#blur8)">' + world(t, S(t, { oil: 0.72, vapor: 1 }), "") + '</g></g>';
     s += R(-200, -200, 1500, 2400, "#0a1424", { sw: 0, op: 0.35 * bk });
     var k = ease(clamp((u - 0.3) / 0.5));
     s += '<g transform="translate(0 ' + f((1 - k) * 800) + ')">' + bioHand(u, t) + '</g>';
@@ -397,25 +411,27 @@
     return s + '<g transform="translate(540 560) scale(' + f(K.pop(pk)) + ')" filter="url(#sh)">' + R(-250, -50, 500, 100, "#ffd23a", { rx: 50, st: INK, sw: 4 }) + T("اللينك في البايو ↑", 0, 18, 46, "#1a1a1a") + '</g>';
   });
   // 15 — back to the bomb: you pump the boiler's cleaned smoke over the oil, oxygen under 5 %: the inert gas
-  shot(15, [560, 1020, 1.1], [1150, 1040, 0.9], function (u, d, t) {
+  shot(15, CW2, CW, function (u, d, t) {
     var ip = clamp((u - 0.6) / 2.2), g = clamp((u - 2.6) / 2.4);
-    var m = act(u, [[0, { x: 420, y: D, f: 1, p: "reach", mood: "n" }], [1.4, { x: 420, y: D, f: 1 }], [3.4, { x: 1000, y: D, f: 1, p: "point", mood: "n" }], [5.6, { x: 1000, y: D, f: 1, p: "thumbs", mood: "happy" }]], t, 0.6);
-    var s = world(t, S(t, { oil: 0.72, vapor: 1 - g, inert: g, inertPipe: ip, gasFlow: ip > 0.2, smoke: 1 }), m);
-    return s + pill("أكسجين أقل من ٥٪", 1150, 640, u, 3.4, { col: "#7fe08a", sz: 48 }) + pill("الغاز الخامل", 1150, 1430, u, 5.2, { col: "#ffd23a", sz: 56, down: false });
+    var m = act(u, [[0, { x: 420, y: D, f: 1, p: "reach", mood: "n" }], [1.4, { x: 420, y: D, f: 1 }], [3.4, { x: 900, y: D, f: 1, p: "point", mood: "n" }], [5.6, { x: 900, y: D, f: 1, p: "thumbs", mood: "happy" }]], t, 0.6);
+    var w = world(t, S(t, { oil: 0.72, vapor: 1 - g, inert: g, inertPipe: ip, gasFlow: ip > 0.2, smoke: 1 }), m);
+    var fx = lerp(330, TX0 + TW * 1.5, clamp((u - 0.6) / 2.6));
+    return w + mag(t, w, fx, DK - 10, 2.0, u / 0.4) + magPill("أكسجين أقل من ٥٪", u, 3.4, { col: "#7fe08a", sz: 48 }) + pill("الغاز الخامل", 900, 2420, u, 5.2, { col: "#ffd23a", sz: 56, down: false });
   });
   // 16 — but when you arrive, heavy oil is thick and won't move
-  shot(16, [1350, 960, 0.95], [1330, 940, 1.05], function (u, d, t) {
-    var m = act(u, [[0, { x: 1150, y: D, f: 1, p: "push", mood: "n" }], [2.2, { x: 1150, y: D, f: 1, p: "worry", mood: "worry" }]], t, 0.6);
-    var s = world(t, S(t, { oil: 0.72, shore: 1, pump: 0.15 }), m, hose(t, 0.08));
-    var dr = (t * 0.3) % 1; s += C(1560, WL - 380 + dr * 40, 10, "#2a1a0a", { op: 1 - dr });
-    return s + pill("تخين!", 1340, 1420, u, 1.4, { bg: "#c7321f", sz: 64, down: false }) + xmark(1000, 1170, u, 2.2, 0.8);
+  shot(16, CW, CW2, function (u, d, t) {
+    var m = act(u, [[0, { x: 1000, y: D, f: 1, p: "push", mood: "n" }], [2.2, { x: 1000, y: D, f: 1, p: "worry", mood: "worry" }]], t, 0.6);
+    var w = world(t, S(t, { oil: 0.72, shore: 1, pump: 0.15 }), m, hose(t, 0.08));
+    var dr = (t * 0.3) % 1; w += C(1300, WL - 380 + dr * 40, 10, "#2a1a0a", { op: 1 - dr });
+    return w + mag(t, w, 560, KL - 120, 2.0, u / 0.4) + magPill("تخين!", u, 1.4, { bg: "#c7321f" }) + xmark(560, KL - 260, u, 2.2, 0.7);
   });
   // 17 — so you run steam pipes along the tank bottoms to heat it, and giant pumps pull it ashore
-  shot(17, [1250, 1000, 0.85], [1050, 1040, 0.72], function (u, d, t) {
+  shot(17, CW2, CW, function (u, d, t) {
     var c = clamp((u - 0.3) / 1.6), pm = clamp((u - 2.2) / 1.0), lv = 0.72 - 0.3 * clamp((u - 2.6) / 2.4);
-    var m = act(u, [[0, { x: 1150, y: D, f: 1, p: "reach", mood: "n" }], [3.2, { x: 1150, y: D, f: 1, p: "thumbs", mood: "happy" }]], t, 0.6);
-    var s = world(t, S(t, { oil: lv, shore: 1, coils: c, pump: pm }), m, hose(t, pm));
-    return s + pill("مواسير بخار", 1250, 1440, u, 0.8, { col: "#ff9a6a", sz: 52, down: false }) + pill("طلمبات", 560, 1330, u, 2.4, { col: "#ffd23a", sz: 52, down: false }) + ring(552, KL - 70, 70, u, 2.3, t);
+    var m = act(u, [[0, { x: 1000, y: D, f: 1, p: "reach", mood: "n" }], [3.2, { x: 1000, y: D, f: 1, p: "thumbs", mood: "happy" }]], t, 0.6);
+    var w = world(t, S(t, { oil: lv, shore: 1, coils: c, pump: pm }), m, hose(t, pm));
+    var fx = u < 2.2 ? TX0 + 160 : 560, fy = u < 2.2 ? KL - 80 : KL - 110;
+    return w + mag(t, w, fx, fy, 2.0, u / 0.4) + magPill(u < 2.2 ? "مواسير بخار" : "طلمبات", u, 0.8, { col: u < 2.2 ? "#ff9a6a" : "#ffd23a" });
   });
   // 18 — the odd thing: many think a giant tanker goes through the Suez Canal full, no problem
   shot(18, [560, 1000, 1.0], [600, 900, 1.15], function (u, d, t) {
@@ -447,23 +463,24 @@
     return s + pill("خفيفة", 900, 1100, u, 0.4, { col: "#9fd6ff", sz: 40 }) + vmark(X(29.6), Y(31.2) - 90, u, 2.5, 0.7);
   });
   // 22 — what's left: a rudder, a big propeller, and the bridge right at the back
-  shot(22, [380, 900, 0.95], [330, 960, 1.05], function (u, d, t) {
+  shot(22, CW, CW2, function (u, d, t) {
     var m = act(u, [[0, { x: 560, y: D, f: -1, p: "pointUp", mood: "n" }], [2.6, { x: 560, y: D, f: -1, p: "cheer", mood: "happy" }]], t, 0.6);
-    var s = world(t, S(t, { rudder: clamp((u - 0.4) / 0.7), bigProp: clamp((u - 1.0) / 0.7), house: clamp((u - 1.6) / 1.0), spin: 4, smoke: 1 }), m);
-    return s + pill("دفّة", -60, 1300, u, 0.7, { col: "#ffd23a", sz: 44, down: false }) + pill("رفّاص كبير", 200, 1360, u, 1.3, { col: "#ffd23a", sz: 44, down: false }) + pill("كوبري القيادة", 240, 330, u, 2.4, { col: "#ffd23a", sz: 48 });
+    var w = world(t, S(t, { rudder: clamp((u - 0.4) / 0.7), bigProp: clamp((u - 1.0) / 0.7), house: clamp((u - 1.6) / 1.0), spin: 4, smoke: 1 }), m);
+    var fx = u < 1.6 ? 20 : 240, fy = u < 1.6 ? KL - 120 : DK - 220;
+    return w + mag(t, w, fx, fy, 1.7, u / 0.4) + magPill(u < 1.0 ? "دفّة" : u < 1.6 ? "رفّاص كبير" : "كوبري القيادة", u, 0.5, { col: "#ffd23a" });
   });
   // 23 — congratulations, you built an oil tanker yourself
-  shot(23, [900, 1080, 0.7], [1200, 1180, 0.48], function (u, d, t) {
-    var m = act(u, [[0, { x: 1300, y: D, f: 1, p: "cheer", mood: "happy" }], [1.6, { x: 1300, y: D, f: 1, p: "thumbs", mood: "proud" }]], t, 0.6);
+  shot(23, CW2, [900, 1250, 0.53], function (u, d, t) {
+    var m = act(u, [[0, { x: 1000, y: D, f: 1, p: "cheer", mood: "happy" }], [1.6, { x: 1000, y: D, f: 1, p: "thumbs", mood: "proud" }]], t, 0.6);
     var s = world(t, S(t, { smoke: 1, spin: 4, scroll: t * 120 }), m);
-    for (var k = 0; k < 8; k++) { var p = (t * 0.7 + k / 8) % 1; s += C(2400 + p * 80, WL - 10 + (hash(k) - 0.5) * 30, 12 + p * 20, "#ffffff", { op: 0.8 * (1 - p) }); }
-    return s + K.confetti(t, 200, 2200, 300, 1200) + pill("مبروك!", 1200, 480, u, 0.4, { col: "#7fe08a", sz: 110 });
+    for (var k = 0; k < 8; k++) { var p = (t * 0.7 + k / 8) % 1; s += C(1800 + p * 80, WL - 10 + (hash(k) - 0.5) * 30, 12 + p * 20, "#ffffff", { op: 0.8 * (1 - p) }); }
+    return s + K.confetti(t, 0, 1800, 200, 1300) + pill("مبروك!", 900, 420, u, 0.4, { col: "#7fe08a", sz: 110 });
   });
   // 24 — outro
-  shot(24, [1200, 1180, 0.48], [1200, 1160, 0.51], function (u, d, t) {
-    var m = act(u, [[0, { x: 1300, y: D, f: 1, p: "wave", mood: "happy" }]], t, 0.6);
+  shot(24, [900, 1250, 0.53], [900, 1260, 0.56], function (u, d, t) {
+    var m = act(u, [[0, { x: 1000, y: D, f: 1, p: "wave", mood: "happy" }]], t, 0.6);
     var s = world(t, S(t, { smoke: 1, spin: 4, scroll: t * 120 }), m);
-    return s + pill("قولولنا!", 1200, 480, u, 0.4, { col: "#ffd23a", sz: 110 });
+    return s + pill("قولولنا!", 900, 420, u, 0.4, { col: "#ffd23a", sz: 110 });
   });
   window.__tanker = { world: world, S: S, act: act, D: D, WL: WL };
 })();
