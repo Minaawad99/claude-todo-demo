@@ -3,8 +3,8 @@
 // one drawing, then flies (eased, ~1.8 s) onto the part being talked about and back out. Life is in the drawing: he
 // breathes, the bag swings a little, the loaded muscle glows, pain marks throb.
 var FL = 727, RELAX = "#d9b3a6", CO = BP.C;
-var W = [320, 393, 1], NECK = [355, 262, 2.0], SHL = [395, 250, 1.9], LOW = [320, 345, 1.75];
-function glow(t) { return Math.sin(t * 4) > 0 ? CO.ORANGE : "#cf6a43"; }                 // the loaded muscle pulses
+var W = [320, 393, 1], CM = [320, 340, 1.3], MID = [330, 330, 1.22], NECK = [355, 262, 2.0], SHL = [395, 250, 1.9], LOW = [320, 345, 1.75];
+function glow(t) { var q = .5 + .5 * Math.sin(t * 4), A = [189, 85, 47], B = [226, 128, 84]; return "rgb(" + A.map(function (v, i) { return Math.round(v + (B[i] - v) * q); }).join(",") + ")"; }   // the loaded muscle breathes
 // the man from behind; k 0..1 = how far the bag has gone onto one shoulder (lean, shrug, curve all follow)
 function man(o, k) {
   k = k == null ? 0 : clamp(k);
@@ -16,12 +16,13 @@ function scene(h) { return paper() + BP.floor(FL, 60, 600) + h.svg; }
 function tagK(h, a, b, s, col, side, dy, k) { var q = h.T(a, b); return appear(k, BP.tag(q[0], q[1], s, col, side, dy)); }
 function chip(txt, x, y, col, k) { k = pop(k); if (k <= 0) return ""; var w = txt.length * 14 + 34; return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k) + ')', '<rect x="' + f(-w / 2) + '" y="-22" width="' + w + '" height="44" rx="10" fill="' + col + '" stroke="' + INK + '" stroke-width="2"/>' + T(txt, 0, 9, 24, "#fbf8f1", 800)); }
 function qmark(x, y, k, sz) { return appear(k, T("؟", x, y, sz || 120, ORANGE, 800)); }
-function ouchK(x, y, r, k) { return k > 0 ? G("", BP.ouch(x, y, r * (.6 + .4 * k)), clamp(k)) : ""; }
+function ouchK(x, y, r, k) { return k > 0 ? G("", BP.ouch(x, y, r * (.6 + .4 * k) * (1 + .14 * Math.sin((window.__t || 0) * 5 + x))), clamp(k)) : ""; }   // pain marks throb
 function clock(x, y, t, k) { var a = t * 1.4; return iconBox(x, y, 120, '<circle r="40" fill="#fbf8f1" stroke="' + INK + '" stroke-width="3"/>' + BP.line([[0, 0], [Math.sin(a) * 30, -Math.cos(a) * 30]], INK, 3) + BP.line([[0, 0], [Math.sin(a / 12) * 20, -Math.cos(a / 12) * 20]], INK, 4), k); }
 
 // 4 · «قبل ما نشرح… قاعدة صغيرة… جسمك عايز مركز تقله فوق رجليه»
-shot(4, still(W[0], W[1], W[2]), function (u, d, t) { return scene(man({ spine: { bend: 0 } }, 0)); });
-shot([4, 3], still(W[0], W[1], W[2]), function (u, d, t) { var h = man({}, 0); return scene(h) + appear(at(u, .1, .5), BP.plumb(h.T, FL)) + tagK(h, 40, 6, "مركز التقل", ORANGE, 1, 40, at(u, .5, .4)); });
+shot(4, still(W[0], W[1], W[2]), function (u, d, t) { var h = man({ spine: { bend: 0 } }, 0), c = h.T(40, 6); return scene(h) + appear(at(u, .2, .4), '<circle cx="' + f(c[0]) + '" cy="' + f(c[1]) + '" r="' + f(14 + 5 * Math.sin(t * 4)) + '" fill="none" stroke="' + ORANGE + '" stroke-width="4"/><circle cx="' + f(c[0]) + '" cy="' + f(c[1]) + '" r="6" fill="' + ORANGE + '"/>'); });
+shot([4, 2], fly(W, CM, 1.8), function (u, d, t) { var h = man({ spine: { bend: 0 } }, 0), c = h.T(40, 6); return scene(h) + '<circle cx="' + f(c[0]) + '" cy="' + f(c[1]) + '" r="' + f(14 + 5 * Math.sin(t * 4)) + '" fill="none" stroke="' + ORANGE + '" stroke-width="4"/><circle cx="' + f(c[0]) + '" cy="' + f(c[1]) + '" r="6" fill="' + ORANGE + '"/>'; });
+shot([4, 3], fly(CM, W, 1.8), function (u, d, t) { var h = man({}, 0); return scene(h) + appear(at(u, .1, .5), BP.plumb(h.T, FL)) + tagK(h, 40, 6, "مركز التقل", ORANGE, 1, 40, at(u, .5, .4)); });
 hud([4, 1], 6, function (u, t) { return chip("القاعدة: التقل فوق رجليك", 320, 70, INK, ease(u / .4)); });
 // 5 · without a bag both sides work the same, the column straight
 shot(5, fly(W, LOW, 1.8), function (u, d, t) { return scene(man({ erector: [OLIVE, OLIVE] }, 0)); });
@@ -84,24 +85,24 @@ shot([14, 3], still(LOW[0], LOW[1], LOW[2]), function (u, d, t) {
 });
 // 15 · the heavier and longer, the more they tire; by evening: a tight neck, a sore back, a headache
 shot(15, fly(LOW, W, 1.8), function (u, d, t) { return scene(man({ erector: [glow(t), RELAX], trap: [RELAX, glow(t)] }, 1)) + chip("تقيلة", 520, 470, ORANGE, at(u, .4, .3)); });
-shot([15, 1], still(W[0], W[1], W[2]), function (u, d, t) { return scene(man({ erector: [glow(t), RELAX], trap: [RELAX, glow(t)] }, 1)) + chip("تقيلة", 520, 470, ORANGE, 1) + clock(540, 120, t * 3, at(u, 0, .3)); });
+shot([15, 1], still(W[0], W[1], W[2]), function (u, d, t) { return scene(man({ erector: [glow(t), RELAX], trap: [RELAX, glow(t)] }, 1)) + chip("تقيلة", 520, 470, ORANGE, 1) + clock(495, 150, t * 3, at(u, 0, .3)); });
 function tired(u, t, li) {
   var o = { x: 320, y: 430, s: 1.35, outfit: BP.OUT, slump: .4, head: { tilt: 8 }, breath: .5 + .5 * Math.sin(t * 1.6), face: { mouth: "frown", brows: "worried", eyes: Math.sin(t * 2.3) > .95 ? .05 : .55, tired: true } };
   var p = PERSON.front(o), hd = p.joints.head;
   return { svg: paper() + BP.floor(FL + 4, 60, 600) + p.svg, hd: hd, hip: p.joints.hip[0] };
 }
-shot([15, 3], still(W[0], W[1], W[2]), function (u, d, t) { var m = tired(u, t); return m.svg + clock(540, 120, t * 3, 1); });
-shot([15, 4], still(W[0], W[1], W[2]), function (u, d, t) { var m = tired(u, t); return m.svg + clock(540, 120, t * 3, 1) + ouchK(m.hd[0] + 36, m.hd[1] + 66, 40, at(u, 0, .3)); });
-shot([15, 5], still(W[0], W[1], W[2]), function (u, d, t) { var m = tired(u, t); return m.svg + clock(540, 120, t * 3, 1) + ouchK(m.hd[0] + 36, m.hd[1] + 66, 40, 1) + ouchK(m.hip[0] - 40, m.hip[1] - 40, 40, at(u, 0, .3)); });
-shot([15, 6], still(W[0], W[1], W[2]), function (u, d, t) { var m = tired(u, t); return m.svg + clock(540, 120, t * 3, 1) + ouchK(m.hd[0] + 36, m.hd[1] + 66, 40, 1) + ouchK(m.hip[0] - 40, m.hip[1] - 40, 40, 1) + ouchK(m.hd[0] - 10, m.hd[1] - 60, 40, at(u, 0, .3)); });
+shot([15, 3], fly(W, MID, 1.8), function (u, d, t) { var m = tired(u, t); return m.svg + clock(495, 150, t * 3, 1); });
+shot([15, 4], still(MID[0], MID[1], MID[2]), function (u, d, t) { var m = tired(u, t); return m.svg + clock(495, 150, t * 3, 1) + ouchK(m.hd[0] + 36, m.hd[1] + 66, 40, at(u, 0, .3)); });
+shot([15, 5], still(MID[0], MID[1], MID[2]), function (u, d, t) { var m = tired(u, t); return m.svg + clock(495, 150, t * 3, 1) + ouchK(m.hd[0] + 36, m.hd[1] + 66, 40, 1) + ouchK(m.hip[0] - 40, m.hip[1] - 40, 40, at(u, 0, .3)); });
+shot([15, 6], still(MID[0], MID[1], MID[2]), function (u, d, t) { var m = tired(u, t); return m.svg + clock(495, 150, t * 3, 1) + ouchK(m.hd[0] + 36, m.hd[1] + 66, 40, 1) + ouchK(m.hip[0] - 40, m.hip[1] - 40, 40, 1) + ouchK(m.hd[0] - 10, m.hd[1] - 60, 40, at(u, 0, .3)); });
 // 16 · the fix: both shoulders, the load split in half, the back straight again
 shot(16, still(W[0], W[1], W[2]), function (u, d, t) { return scene(man({ erector: [RELAX, RELAX] }, 1)) + qmark(540, 160, at(u, .1, .3)); });
 shot([16, 1], still(W[0], W[1], W[2]), function (u, d, t) { var k = 1 - at(u, 0, 1); return scene(man({ bag: "two", lean: -5 * k, shrug: [0, 9 * k], spine: { bend: 7 * k } }, 0)); });
-shot([16, 2], still(W[0], W[1], W[2]), function (u, d, t) {
-  var h = man({ bag: "two" }, 0); return scene(h) + [0, 1].map(function (i) { var sh = h.J.sh[i]; return appear(at(u, i * .3, .4), BP.arrow([sh[0], sh[1] - 110], [sh[0], sh[1] - 30], OLIVE, 5) + T("½", sh[0], sh[1] - 124, 34, OLIVE, 800)); }).join("");
+shot([16, 2], fly(W, MID, 1.8), function (u, d, t) {
+  var h = man({ bag: "two" }, 0); return scene(h) + [0, 1].map(function (i) { var sh = h.J.sh[i]; return appear(at(u, i * .3, .4), BP.arrow([sh[0], sh[1] - 110 + 6 * Math.sin(t * 3)], [sh[0], sh[1] - 30 + 6 * Math.sin(t * 3)], OLIVE, 5) + T("½", sh[0], sh[1] - 124, 34, OLIVE, 800)); }).join("");
 });
-shot([16, 3], still(W[0], W[1], W[2]), function (u, d, t) {
-  var h = man({ bag: "two" }, 0); return scene(h) + [0, 1].map(function (i) { var sh = h.J.sh[i]; return BP.arrow([sh[0], sh[1] - 110], [sh[0], sh[1] - 30], OLIVE, 5) + T("½", sh[0], sh[1] - 124, 34, OLIVE, 800); }).join("") + appear(at(u, .1, .4), BP.plumb(h.T, FL, OLIVE)) + check(550, 110, 1.2, at(u, .5, .5), OLIVE);
+shot([16, 3], still(MID[0], MID[1], MID[2]), function (u, d, t) {
+  var h = man({ bag: "two" }, 0); return scene(h) + [0, 1].map(function (i) { var sh = h.J.sh[i]; return BP.arrow([sh[0], sh[1] - 110 + 6 * Math.sin(t * 3)], [sh[0], sh[1] - 30 + 6 * Math.sin(t * 3)], OLIVE, 5) + T("½", sh[0], sh[1] - 124, 34, OLIVE, 800); }).join("") + appear(at(u, .1, .4), BP.plumb(h.T, FL, OLIVE)) + check(530, 130, 1.2, at(u, .5, .5), OLIVE);
 });
 // 17 · like two supermarket bags, one in each hand
 function bags(u, t, kx) {
@@ -186,6 +187,7 @@ SCENE.intro = function (svg, t, li) {
   if (li >= 2) { var l2 = LN[2], a = function (dt) { return ease((t - l2.start - dt) / .3); };
     s += ouchK(h.T(140, 14)[0], h.T(140, 14)[1], 36, a(.6)) + ouchK(h.T(40, -26)[0], h.T(40, -26)[1], 36, a(1.4)) + ouchK(h.J.head[0], h.J.head[1] - 70, 36, a(2.6));
     s += iconBox(90, 100, 150, '<clipPath id="fc9"><rect x="-72" y="-72" width="144" height="144"/></clipPath><g clip-path="url(#fc9)">' + PERSON.head([0, 10], 1.9, -6, { face: { mouth: "frown", eyes: Math.sin(t * 2.3) > .96 ? .05 : .8, brows: "worried", look: [.4, .2] } }, PERSON.colors) + '</g>', a(0)); }
+  if (li >= 2) { var z = 1 + .22 * ease((t - LN[2].start - 2.9) / 1.8), c = h.T(120, 0); if (z > 1) s = '<g transform="translate(' + f(c[0]) + ' ' + f(c[1]) + ') scale(' + f(z) + ') translate(' + f(-c[0]) + ' ' + f(-c[1]) + ')">' + s + '</g>'; }
   return s;
 };
 SCENE.bumper = function (u, t) { return BP.icon(90, 105 + 3 * Math.sin(t * 2), 1.15); };
