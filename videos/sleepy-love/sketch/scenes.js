@@ -359,7 +359,7 @@ function bedSleeper(t, snore) {
   s += PERSON.side(o).svg;
   s += P("M" + (BX + 170) + " " + (TOP - 30) + " C" + (BX + 260) + " " + (TOP - 70) + " " + (BX + 420) + " " + (TOP - 70) + " " + (BX + BW - 10) + " " + (TOP - 24) + " L" + (BX + BW - 10) + " " + TOP + " L" + (BX + 170) + " " + TOP + " Z", "#a9b9c8", 2.4);   // the blanket
   if (snore) for (var i = 0; i < 3; i++) { var p = (t * .9 + i / 3) % 1; s += G("", T("خ", BX + 70 + p * 30, TOP - 80 - p * 90, 22 + 16 * p, ORANGE, 800), Math.sin(p * Math.PI)); }
-  s += zzz(BX + 110, TOP - 70, t, 30);
+  if (!snore) s += zzz(BX + 110, TOP - 70, t, 30);
   return s;
 }
 function airway(cl, t) {   // sagittal head and throat in an inset: cl 0..1 = the tongue falls back and shuts the airway
@@ -467,10 +467,10 @@ hud([6, 1], 10, function (u, t) { var L = window.TIMING.lines; return gauge(560,
 // 7 · so why do you stay awake all day? — the office
 shot(7, still(320, 430, 1), function (u, d, t) { return paper() + desk(t) + G("", '<g transform="rotate(' + f(9 * Math.sin(t * 2.4)) + ' 130 230)">' + T("؟", 130, 270, 120, ORANGE, 800) + '</g>', at(u, .3, .3)); });
 // 8 · work, traffic, money — all things the brain has to guard you from
-shot(8, still(320, 430, 1), function (u, d, t) { return paper() + desk(t) + iconBox(100, 150, 130, papers(0, 0, 1), at(u, 0, .3)); });
-shot([8, 1], still(320, 430, 1), function (u, d, t) { return paper() + desk(t) + iconBox(100, 150, 130, papers(0, 0, 1), 1) + iconBox(240, 150, 130, car(0, 6, .9), at(u, 0, .3)); });
-shot([8, 2], still(320, 430, 1), function (u, d, t) { return paper() + desk(t) + iconBox(100, 150, 130, papers(0, 0, 1), 1) + iconBox(240, 150, 130, car(0, 6, .9), 1) + iconBox(380, 150, 130, bill(0, 0, 1), at(u, 0, .3)); });
-shot([8, 3], still(320, 430, 1), function (u, d, t) { return paper() + desk(t) + iconBox(100, 150, 130, papers(0, 0, 1), 1) + iconBox(240, 150, 130, car(0, 6, .9), 1) + iconBox(380, 150, 130, bill(0, 0, 1), 1) + siren(320, 300, t, at(u, 0, .4)); });
+shot(8, fly([320, 430, 1], [320, 424, 1.05], 2.0), function (u, d, t) { return paper() + desk(t) + iconBox(100, 150, 130, papers(0, 0, 1), at(u, 0, .3)); });
+shot([8, 1], still(320, 424, 1.05), function (u, d, t) { return paper() + desk(t) + iconBox(100, 150, 130, papers(0, 0, 1), 1) + iconBox(240, 150, 130, car(0, 6, .9), at(u, 0, .3)); });
+shot([8, 2], still(320, 424, 1.05), function (u, d, t) { return paper() + desk(t) + iconBox(100, 150, 130, papers(0, 0, 1), 1) + iconBox(240, 150, 130, car(0, 6, .9), 1) + iconBox(380, 150, 130, bill(0, 0, 1), at(u, 0, .3)); });
+shot([8, 3], still(320, 424, 1.05), function (u, d, t) { return paper() + desk(t) + iconBox(100, 150, 130, papers(0, 0, 1), 1) + iconBox(240, 150, 130, car(0, 6, .9), 1) + iconBox(380, 150, 130, bill(0, 0, 1), 1) + siren(320, 300, t, at(u, 0, .4)); });
 // 9 · like a soldier at the gate, not allowed to sit
 shot(9, still(320, 430, 1), function (u, d, t) { return paper() + guardScene(t, 0); });
 shot([9, 1], still(400, 470, 1.25), function (u, d, t) { return paper() + guardScene(t, 0) + cross(480, 560, .9, at(u, .2, .5)); });
@@ -492,8 +492,8 @@ shot([13, 2], still(320, 430, 1), function (u, d, t) { return paper() + guardSce
 hud([13, 2], 14, function (u, t) { return gauge(560, 90, .12, t); });
 // 14 · a study in Germany: couples who sleep side by side — the bed from above (the user's plan view), then the sleep graph
 var BEDZ = function (t) { return zzz(196, 226, t, 34); };
-shot(14, still(320, 400, 1), function (u, d, t) { return paper() + bedTop(t) + BEDZ(t) + tag("ألمانيا · 2020", 320, 40, at(u, .2, .3), 24, INK); });
-shot([14, 2], fly([320, 400, 1], [320, 300, 1.45], 1.8), function (u, d, t) { return paper() + bedTop(t) + BEDZ(t) + tag("ألمانيا · 2020", 320, 40, 1, 24, INK); });
+shot(14, fly([320, 400, 1], [320, 392, 1.07], 2.2), function (u, d, t) { return paper() + bedTop(t) + BEDZ(t) + tag("ألمانيا · 2020", 320, 40, at(u, .2, .3), 24, INK); });
+shot([14, 2], fly([320, 392, 1.07], [320, 300, 1.45], 1.8), function (u, d, t) { return paper() + bedTop(t) + BEDZ(t) + tag("ألمانيا · 2020", 320, 40, 1, 24, INK); });
 shot([14, 3], still(320, 400, 1), function (u, d, t) { return paper() + tag("ألمانيا · 2020", 320, 110, 1, 24, INK) + T("نوم لوحده", 300, 220, 24, INK, 800) + hypno(110, 260, 480, 150, ALONE, at(u, 0, .9)) +
   T("جنب مراته", 300, 490, 24, BLUE, 800) + hypno(110, 530, 480, 150, TOGETHER, at(u, .5, 1.4)); });
 shot([14, 4], still(320, 400, 1), function (u, d, t) { return paper() + tag("ألمانيا · 2020", 320, 110, 1, 24, INK) + dim(.7, T("نوم لوحده", 300, 220, 24, INK, 800) + hypno(110, 260, 480, 150, ALONE, 1)) +
@@ -515,11 +515,11 @@ shot([18, 3], CP, function (u, d, t) { return paper() + room(t) + couple(t, { te
 shot(19, CP, function (u, d, t) { var c = couple(t, { doze: 1, wife: "frown" }); return paper() + room(t) + c.svg + zzz(c.man[0] + 20, c.man[1] - 50, t, 26) + bubble(460, 240, 200, 70, T("زهقان مني؟", 0, 9, 24, INK, 800), at(u, .2, .3), [430, 300]); });
 shot([19, 3], CP, function (u, d, t) { var c = couple(t, { doze: 1, wife: "frown" }); return paper() + room(t) + c.svg + bubble(460, 240, 200, 70, T("زهقان مني؟", 0, 9, 24, INK, 800), 1, [430, 300]) + cross(460, 240, 1.4, at(u, .1, .5)); });
 // 20 · it means his body decided this is the one place it doesn't need to guard — the bed from above, she watches him sleep
-shot(20, still(320, 400, 1), function (u, d, t) { return paper() + bedTop(t) + BEDZ(t); });
-shot([20, 2], fly([320, 400, 1], [320, 250, 1.6], 1.8), function (u, d, t) { return paper() + bedTop(t) + BEDZ(t) + tag("المكان الوحيد", 320, 74, at(u, .6, .3), 26, BLUE) + shield(470, 74, .45, at(u, .9, .3)); });
+shot(20, fly([320, 400, 1], [320, 392, 1.07], 2.2), function (u, d, t) { return paper() + bedTop(t) + BEDZ(t); });
+shot([20, 2], fly([320, 392, 1.07], [320, 250, 1.6], 1.8), function (u, d, t) { return paper() + bedTop(t) + BEDZ(t) + tag("المكان الوحيد", 320, 74, at(u, .6, .3), 26, BLUE) + shield(470, 74, .45, at(u, .9, .3)); });
 // 21 · but if he dozes everywhere, with loud snoring: maybe sleep apnoea — see a doctor
-shot(21, still(320, 430, 1), function (u, d, t) { return paper() + bedSleeper(t, false) + iconBox(120, 150, 130, papers(0, 0, .8), at(u, 0, .3)) + iconBox(320, 150, 130, car(0, 6, .8, "#8fa7bd"), at(u, .3, .3)) + T("في كل حتة", 520, 160, 24, ORANGE, 800); });
-shot([21, 2], still(320, 430, 1), function (u, d, t) { return paper() + bedSleeper(t, true) + label(170, 470, 300, 260, "شخير عالي", ORANGE, at(u, .2, .5), 22); });
+shot(21, fly([320, 430, 1], [320, 440, 1.07], 2.2), function (u, d, t) { return paper() + bedSleeper(t, false) + iconBox(120, 150, 130, papers(0, 0, .8), at(u, 0, .3)) + iconBox(320, 150, 130, car(0, 6, .8, "#8fa7bd"), at(u, .3, .3)) + T("في كل حتة", 520, 160, 24, ORANGE, 800); });
+shot([21, 2], fly([320, 440, 1.07], [320, 430, 1], 1.4), function (u, d, t) { return paper() + bedSleeper(t, true) + label(170, 470, 300, 260, "شخير عالي", ORANGE, at(u, .2, .5), 22); });
 shot([21, 3], still(320, 430, 1), function (u, d, t) { return paper() + dim(.4, bedSleeper(t, true)) + inset(440, 270, 170, G("scale(.85)", airway(at(u, .5, 1.2) * (.8 + .2 * Math.sin(t * 2)), t)), at(u, 0, .3)) + tag("الزور بيقفل", 440, 90, at(u, 1, .3), 22, ORANGE) + label(474, 304, 520, 340, "اللسان", INK, at(u, .6, .5), 16); });
 shot([21, 5], still(320, 430, 1), function (u, d, t) {
   var doc = PERSON.front({ x: 0, y: 0, s: .38, legs: "stand", outfit: "doctor", breath: br(t), face: { eyes: blink(t), mouth: "smile" }, arms: [{ to: [-30, 30], hand: "relaxed", bend: 1 }, { to: [30, -40], hand: "point", bend: -1 }] }).svg;
