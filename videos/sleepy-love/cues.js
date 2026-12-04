@@ -11,6 +11,7 @@
 //   space-drone     «Industrial Pulse Drone» (27456)                0.3–29.9 s, very low        → globes, space
 //   ocean-waves     «Ocean Waves» (Dragon Studio 376898)            0.2–22 s                    → sea, beach
 //   water-rush      «Above Rushing Water» (61158)                   from 3 s                    → water moving
+//   snore / quack   sleepy-love/sfx: «male snoring» (audiopapkin 297875), «duck quack» (freesound_community 40345)
 //   wind-gust       «Wind Gust» (Dragon Studio 386158)              0.25–4.76 s                 → wind
 // NO MUSIC: the user removed the background music for good (after «لو حد شرق قدامك»). Sound effects only; ask the user
 // for any real recording a moment needs (Pixabay search terms) and put it in <episode>/sfx/px-<name>.mp3.
@@ -49,8 +50,8 @@ const C = (i, j) => T[i].start + (T[i].end - T[i].start) * CH[i][j];
 const fly = t => a(t, 'whoosh', 0.1, 1.6);                   // the camera flies in or out
 const pop = (t, g) => a(t, 'pop', g || 0.3);
 const alarm = (t, g) => a(t, 'beep', g || 0.1);             // the alarm (soft, under the voice)
-const snore = (t, g) => a(t, 'snore', g || 0.22, 1.6);
-const quack = (t, g) => a(t, 'quack', g || 0.22);
+const snore = (t, g, from) => rec(t, 'snore', g || 0.4, from == null ? 4.45 : from, 4.2, 1.0, 'snore', 0.22);   // «male snoring» (audiopapkin 297875): one full breath
+const quack = (t, g) => rec(t, 'quack', g || 0.35, 0.27, 0.26, 1.0, 'quack', 0.22);   // «duck quack» (freesound_community 40345): one quack
 // 0–2 · hook: the desk and its alarm; the sofa, his eyes close, her bubble
 alarm(L(0) + 0.5); alarm(L(0) + 1.6); a(L(1) + 0.1, 'whoosh', 0.1, 1.0); pop(C(1, 1) + 0.6, 0.25); pop(L(2) + 0.6, 0.35);
 // 4 · the rule
@@ -88,7 +89,7 @@ pop(L(19) + 0.5, 0.3); scribble(C(19, 3) + 0.3);
 // 20 · the only place: the bed, fly in, the shield
 fly(C(20, 2)); a(C(20, 2) + 1.0, 'chime', 0.22);
 // 21 · everywhere + loud snoring → apnoea: the snore, the airway closes, the doctor
-pop(L(21) + 0.4, 0.25); snore(C(21, 2) + 0.1); snore(C(21, 2) + 1.9, 0.18); pop(C(21, 3) + 0.2, 0.3); lab(21, C(21, 4) - L(21) + 0.2); pop(C(21, 5) + 0.2, 0.3);
+pop(L(21) + 0.4, 0.25); snore(C(21, 2) + 0.1); pop(C(21, 3) + 0.2, 0.3); lab(21, C(21, 4) - L(21) + 0.2); pop(C(21, 5) + 0.2, 0.3);
 // 22 · recap: numbered steps
 fly(L(22)); for (let j = 1; j < 4; j++) pop(C(22, j) + 0.1, 0.3);
 // 23–24 · the ducks: a quack, the fly to the edge duck, half its brain lights up; back out, both eyes shut

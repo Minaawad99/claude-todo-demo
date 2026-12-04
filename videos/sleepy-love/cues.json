@@ -573,15 +573,11 @@
   },
   {
    "t": 70.23,
-   "fx": "snore",
-   "gain": 0.22,
-   "dur": 1.6
-  },
-  {
-   "t": 72.03,
-   "fx": "snore",
-   "gain": 0.18,
-   "dur": 1.6
+   "file": "sfx/px-snore.mp3",
+   "gain": 0.4,
+   "from": 4.45,
+   "dur": 4.2,
+   "duck": 1
   },
   {
    "t": 71.31,
@@ -621,13 +617,19 @@
   },
   {
    "t": 79.35,
-   "fx": "quack",
-   "gain": 0.22
+   "file": "sfx/px-quack.mp3",
+   "gain": 0.35,
+   "from": 0.27,
+   "dur": 0.26,
+   "duck": 1
   },
   {
    "t": 79.7,
-   "fx": "quack",
-   "gain": 0.18
+   "file": "sfx/px-quack.mp3",
+   "gain": 0.18,
+   "from": 0.27,
+   "dur": 0.26,
+   "duck": 1
   },
   {
    "t": 81.14,
@@ -653,8 +655,11 @@
   },
   {
    "t": 86.12,
-   "fx": "quack",
-   "gain": 0.14
+   "file": "sfx/px-quack.mp3",
+   "gain": 0.14,
+   "from": 0.27,
+   "dur": 0.26,
+   "duck": 1
   },
   {
    "t": 0,
