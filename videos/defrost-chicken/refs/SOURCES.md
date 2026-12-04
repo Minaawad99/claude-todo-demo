@@ -9,3 +9,6 @@
 - Shape of a whole raw chicken: Openverse photos «Trussed chicken» / «trussed chicken @ home» (CC) and Wikimedia Commons
   «Whole raw chicken - Japan Dec 22 2019.jpeg»; contact sheet `ref-raw-chicken.jpg`.
 - Kitchen drawn in the hand of «طب إزاي؟» v19 (tiled wall, counter, cabinets).
+- Voice: Gemini TTS, Puck, `gemini-3.8-flash-tts`, temperature 1 (`style.txt`); pauses capped at 0.2 s.
+- Sound: the «اسكتش» kit (`videos/_templates/sketch/sfx/`: Paper Flipping, Paper Slide Short, Pencil on Paper Scribble 2,
+  Minimal Ding, Clock Ticking Down, Above Rushing Water, all Pixabay) plus `audio/sfx.py` synthesized effects. No music.

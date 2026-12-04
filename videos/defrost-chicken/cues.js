@@ -44,6 +44,31 @@ paper(L(ASK) + 0.1); a(L(ASK) + 0.3, 'pop', 0.4);                               
 
 // ── this episode: one or two sounds per line, matched to what moves (see videos/tides/cues.js) ──
 // e.g. lab(5, 0.4); ding(L(6) + 1.6); scribble(L(9) + 1.2); sea(L(0), L(PROMISE) - L(0) + 0.6, 0.45);
+const tick8 = (t, dur, g) => rec(t, 'clock-ticking', g || 0.22, 0, Math.min(8.4, dur), 1.0, 'tick', 0.12);
+a(L(0) + 1.0, 'clank', 0.18); a(L(0) + 1.1, 'thud', 0.22);                  // the plate set on the marble
+a(L(1) + 0.3, 'fizz', 0.12, 1.2);                                            // frost crackle on the cut
+a(L(2) + 0.5, 'pop', 0.35);                                                  // the «!»
+paper(L(4) + 0.2);                                                           // the rule: the thermometer laid down
+a(L(5) + 0.4, 'pop', 0.2); ding(L(5) + D(5) * 0.55); lab(5, D(5) * 0.8);   // asleep… the zone fills… its tag
+a(L(6) + D(6) * 0.6, 'wipe', 0.3);                                           // the knife line: cut it in two
+ding(L(7) + 0.4); lab(7, D(7) * 0.6);                                        // 08:00, the kitchen 20°
+tick8(L(8), D(8) + D(9), 0.2);                                               // the clock runs while the heat comes in
+a(L(8) + D(8) * 0.55, 'beep', 0.12);                                         // the microwave (rice) box
+a(L(9) + D(9) * 0.55, 'drip', 0.3); a(L(9) + D(9) * 0.75, 'drip', 0.25);     // the ice cube melting
+lab(10, D(10) * 0.65);                                                       // the outside reading boxed
+ding(L(11) + D(11) * 0.25); a(L(11) + D(11) * 0.5, 'pop', 0.3);              // 8°, «منطقة الخطر»
+for (let k = 0; k < 4; k++) a(L(12) + D(12) * 0.45 + k * 0.45, 'pop', 0.22); // the colony doubles
+tick8(L(13), D(13), 0.26);                                                   // waiting for four o'clock
+a(L(14) + 0.2, 'notify', 0.3); a(L(14) + 1.2, 'tick', 0.25); a(L(14) + 2.3, 'tick', 0.25);   // the bio: phone, taps
+a(L(15) + D(15) * 0.6, 'drip', 0.3);                                         // the last ice melts
+ding(L(16) + D(16) * 0.45);                                                  // «قرب 5 ساعات»
+a(L(17) + 0.3, 'thud', 0.2); a(L(17) + 0.5, 'hum', 0.08, 1.6);               // the fridge door, its hum
+ding(L(18) + 0.4);                                                           // 4°
+a(L(19) + 0.6, 'whoosh', 0.22); a(L(19) + 1.6, 'thud', 0.18);                // freezer → fridge
+a(L(20) + 0.3, 'slosh', 0.3); a(L(20) + D(20) * 0.55, 'tick', 0.2);          // the bowl, the timer
+a(L(21) + 0.2, 'sizzle', 0.12, 1.6); scribble(L(21) + D(21) * 0.45);         // the flame, the ✗ on the bacteria
+for (let k = 0; k < 3; k++) a(L(22) + 0.3 + k * 0.6, 'tick', 0.2);           // callouts 1 2 3
+rec(L(23) + 0.4, 'water-rush', 0.22, 3, D(23) - 0.4, 1.0, 'spray', 0.2); a(L(23) + D(23) * 0.45, 'splash', 0.25);   // the tap, the splash
 
 // music plays only when sfx.py is run with --music, and that only when the user asked for music in this video
 const MUSIC = has('music-soft') ? 'music-soft' : null;
