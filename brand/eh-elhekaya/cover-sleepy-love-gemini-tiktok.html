@@ -1,42 +1,52 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>TikTok cover — sleepy-love (Gemini photo)</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@800&family=Cairo:wght@800&display=swap" rel="stylesheet">
 <style>
-  /* the sleepy-love reel cover on the user's realistic Gemini image (sleepy-love-gemini-art.jpg), in the locked «اسكتش»
-     cover layout (sketch SKILL.md §7, from cover-choking-tiktok.html): «إيه الحكاية؟» 15px at y 132, a white 900 40px hook at
-     y 154, a yellow 800 24px sub-title at y 210, one orange-ringed inset on the key detail (the brain with the alarm off,
-     drawn with the episode's own helpers) and a red tag, the punch line at y 722 (34px, key word in yellow, grey second line).
-     Full bleed 540×960 (1080×1920 at 2x); everything that matters inside y 120–840, text box left 24 / right 64. */
+  /* the sleepy-love reel cover on the user's realistic Gemini image, in the writing style the user pointed to (the acne
+     cover): the photo over a blurred copy of itself, a dark «إيه الحكاية؟» pill, a huge heavy rounded headline (Baloo
+     Bhaijaan 2 800) in white with the key words in yellow, a yellow sub-line, one big orange-ringed inset (the brain with the
+     alarm off, drawn with the episode's own helpers), a second big headline low down and a white pill with the answer.
+     Full bleed 540×960 (1080×1920 at 2x); everything that matters inside y 120–840. */
   body { margin: 0; background: #000; }
   .cover { position: relative; width: 540px; height: 960px; overflow: hidden; background: #000; }
-  .art { position: absolute; inset: 0; width: 540px; height: 960px; object-fit: cover; }
+  .bg { position: absolute; inset: -40px; width: 620px; height: 1040px; object-fit: cover; filter: blur(22px) brightness(.55); }
+  .ph { position: absolute; left: 0; top: 190px; width: 540px; height: 617px; object-fit: cover; }
   #ov { position: absolute; inset: 0; width: 540px; height: 960px; }
   .fade { position: absolute; left: 0; right: 0; }
-  .t { position: absolute; left: 24px; right: 64px; margin: 0; text-align: center; text-shadow: 0 3px 10px rgba(0,0,0,.7); }
+  .h { position: absolute; left: 14px; right: 14px; margin: 0; text-align: center; font-family: 'Baloo Bhaijaan 2'; font-weight: 800; color: #fff;
+       text-shadow: 0 3px 0 rgba(0,0,0,.35), 0 4px 14px rgba(0,0,0,.75); }
+  .y { color: #f2c230; }
+  .pill { position: absolute; left: 50%; transform: translateX(-50%); font: 800 17px 'Cairo'; color: #fff; background: #1b1d22;
+          border: 1.5px solid rgba(255,255,255,.18); border-radius: 22px; padding: 4px 26px 6px; white-space: nowrap; }
+  .ans { position: absolute; left: 38px; right: 38px; top: 752px; height: 48px; border-radius: 14px; background: #fff;
+         font: 800 23px/48px 'Cairo'; color: #1b1d22; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,.45); }
 </style></head><body>
 <div class="cover">
-  <img class="art" src="sleepy-love-gemini-art.jpg">
-  <div class="fade" style="top:0;height:300px;background:linear-gradient(#000f 0%,#000e 50%,#000b 69%,#0006 80%,#0000)"></div>
-  <div class="fade" style="top:640px;height:320px;background:linear-gradient(#0000,#0008 18%,#000d 35%,#000f 60%)"></div>
+  <img class="bg" src="sleepy-love-gemini-photo.jpg">
+  <img class="ph" src="sleepy-love-gemini-photo.jpg">
+  <div class="fade" style="top:150px;height:110px;background:linear-gradient(#0000,#0004 40%,#0000)"></div>
+  <div class="fade" style="top:640px;height:170px;background:linear-gradient(#0000,#0007 60%,#0009)"></div>
   <svg id="ov" viewBox="0 0 540 960"></svg>
-  <p class="t" style="top:132px;font:600 15px 'Noto Sans Arabic';color:#d9d4c8">إيه الحكاية؟</p>
-  <p class="t" style="top:154px;font:900 40px/1.2 'Noto Sans Arabic';color:#fff">ليه بتنعس جنبها؟</p>
-  <p class="t" style="top:210px;font:800 24px/1.3 'Noto Sans Arabic';color:#f2c230">وهي فاكراك زهقت منها!</p>
-  <p class="t" style="top:722px;font:800 34px/1.35 'Noto Sans Arabic';color:#fff">مش زهق… ده <span style="color:#f2c230">أمان</span><br><span style="font-size:24px;color:#d9d4c8">مخك بيطفي جهاز الإنذار جنبها!</span></p>
+  <div class="pill" style="top:144px">إيه الحكاية؟</div>
+  <p class="h" style="top:186px;font-size:50px;line-height:1.2">بتنعس <span class="y">جنب مراتك</span></p>
+  <p class="h y" style="top:252px;font-size:26px;line-height:1.3">وهي فاكراك زهقت منها… هقولك ليه</p>
+  <p class="h" style="top:676px;font-size:52px;line-height:1.2">مش زهق… <span class="y">ده أمان!</span></p>
+  <div class="ans">مخك بيطفي جهاز الإنذار جنبها</div>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="glo" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
 </defs></svg>
 <script src="../../videos/sleepy-love/timing.js"></script>
 <script src="../../videos/_templates/people/person.js"></script>
 <script src="../../videos/sleepy-love/sketch/scenes.js"></script>
 <script>
   (function () {
-    var t = 3.2, s = "", ix = 78, iy = 648, k = .25;
-    // the inset: the brain with the fear centre calm and the alarm switched off, the mechanism the video teaches
-    s += '<circle cx="' + ix + '" cy="' + iy + '" r="78" fill="#ffd27a" opacity=".25" filter="url(#soft)"/>' +
-         inset(ix, iy, 58, '<g transform="scale(' + k + ') translate(-320 -400)">' + brainCircle(320, 400, 250, t, { oxy: 1, amyg: .3 }) + '</g>', 1);
-    s += '<g transform="translate(' + (ix - 12) + ' ' + (iy - 84) + ')"><rect x="-54" y="-20" width="108" height="34" rx="5" fill="#c4532c"/><text x="0" y="5" text-anchor="middle" style="font:800 16px Noto Sans Arabic;fill:#fff">الإنذار طافي</text></g>';
+    var t = 3.2, cx = 440, cy = 636, r = 86, k = r / 250;
+    var s = '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r + 10) + '" fill="#f39a2b" opacity=".55" filter="url(#glo)"/>' +
+      '<clipPath id="ic"><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '"/></clipPath>' +
+      '<g clip-path="url(#ic)"><rect x="' + (cx - r) + '" y="' + (cy - r) + '" width="' + 2 * r + '" height="' + 2 * r + '" fill="#f4ecdb"/>' +
+      '<g transform="translate(' + cx + ' ' + cy + ') scale(' + (k * 1.12) + ') translate(-320 -400)">' + brainCircle(320, 400, 250, t, { oxy: 1, amyg: .3 }) + '</g></g>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#f08a1e" stroke-width="9"/>';
     document.getElementById("ov").innerHTML = s;
   })();
 </script>
