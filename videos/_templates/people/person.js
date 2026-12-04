@@ -15,7 +15,7 @@
      o.arms: [viewer-left arm, viewer-right arm], each {to: [x, y] wrist target in world coords | rel: [dx, dy] from the
              shoulder in units, bend: ±1 (elbow side), hand: "open" | "relaxed" | "flat" | "fist" | "point" | "thumb",
              rot: hand angle in deg (default: along the forearm), palm: true to show the palm}
-     o.head: {tilt (deg), turn (-1..1, three-quarter turn), nod (0..1, chin to chest)}
+     o.head: {tilt (deg), turn (-1..1, three-quarter turn), nod (0..1, chin to chest)} · o.lying: lying on the back seen from above (long hair spreads on the pillow)
      o.face: {eyes (0 closed .. 1 open, 1.25 wide), look [dx, dy] (-1..1), brows: "neutral" | "raised" | "worried" | "angry",
              mouth: "neutral" | "smile" | "grin" | "open" | "o" | "frown" | "yawn", tired: bool}
      o.colors: {shirt, shirtD, pants, pantsD, hair, skin, skinD, socks}
@@ -150,7 +150,16 @@ function pHead(hc, s, rot, o, c) {
   var shape = [[0, -27.5], [12, -26], [18.4, -15], [18.8, -2], [17, 9], [12.5, 18.5], [6, 24.5], [0, 26.2], [-6, 24.5], [-12.5, 18.5], [-17, 9], [-18.8, -2], [-18.4, -15], [-12, -26]].map(function (p) { return [p[0] - tr * (p[0] > 0 ? 1.5 : -.5), p[1]]; });
   var ear = function (sd) { var ex = sd * (18.6 - tr * sd * 1.4); return '<path d="M' + f(ex) + ' -5 C' + f(ex + sd * 6) + ' -8 ' + f(ex + sd * 6.5) + ' 6 ' + f(ex + sd * .5) + ' 8 Z" fill="' + c.skin + '" stroke="' + INK + '" stroke-width="1.6" stroke-linejoin="round"/><path d="M' + f(ex + sd * 1.5) + ' -2 C' + f(ex + sd * 4) + ' -3 ' + f(ex + sd * 4) + ' 3 ' + f(ex + sd * 1.5) + ' 4" stroke="' + c.skinD + '" stroke-width="1.1" fill="none"/>'; };
   var LH = o._of && o._of.hair === "long", FEM = o._of && o._of.fem;
-  if (LH) {   // long hair, back layer: one full mass behind the head that falls past the shoulders in soft waves, spreading out
+  if (LH && o.lying) {   // long hair of someone lying on the back, seen from above (o.lying): it does not fall on the chest, it spreads
+    // out on the pillow round the head, past the crown and to both sides, in soft waves that end by the jaw
+    [-1, 1].forEach(function (sd) {
+      var k = sd > 0 ? 1 - tr * .3 : 1 + tr * .15, P2 = function (x, y) { return [sd * x * k, y]; };
+      var m = [P2(0, -46), P2(12, -47), P2(24, -43), P2(33, -36), P2(36, -30), P2(41, -24), P2(44, -12), P2(42, -4), P2(46, 6), P2(43, 16), P2(37, 22), P2(33, 30), P2(26, 27),
+               P2(22, 32), P2(18, 22), P2(12, 24), P2(0, 22)];
+      g += '<path d="' + pPath(m, true) + '" fill="' + c.hair + '" stroke="' + INK + '" stroke-width="1.9" stroke-linejoin="round"/>';
+      g += pLine([P2(8, -42), P2(22, -38), P2(34, -26), P2(39, -10)], c.hairL, 1.3) + pLine([P2(28, -22), P2(36, -4), P2(38, 14)], c.hairL, 1.1) + pLine([P2(26, 4), P2(30, 20)], c.hairL, .9);
+    });
+  } else if (LH) {   // long hair, back layer: one full mass behind the head that falls past the shoulders in soft waves, spreading out
     // toward the ends, which split into tapered clumps; a gap in the middle lets the neck and the chest show
     [-1, 1].forEach(function (sd) {
       var k = sd > 0 ? 1 - tr * .3 : 1 + tr * .15, P2 = function (x, y) { return [sd * x * k, y]; };

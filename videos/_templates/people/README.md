@@ -65,6 +65,9 @@ its own `person()`, so in `story-2d` always call `PERSON.front` / `PERSON.side`.
    - front or three-quarter for sitting, standing, reaching and reacting;
    - side view for walking, bending and lying down. Lying on a bed or sofa is flat on the back
      (`PERSON.side({... rot: -90})`), head on the pillow, not propped up;
+   - lying on the back seen from straight above (a bed in plan view): `PERSON.front({ ..., lying: true })`, head on the pillow,
+     arms by the sides; with `hair: "long"` the hair spreads on the pillow round the head instead of falling on the chest
+     (`videos/sleepy-love`, `bedTop()`);
    - walking uses `walkPose` and `sideHipY`. The leg on the floor stays straight, the other bends just after it leaves
      the floor, and the arms swing against the legs.
 7. **Alive in every frame**: breathing (`breath`), a small head sway, blinks. He is never frozen through a line.
