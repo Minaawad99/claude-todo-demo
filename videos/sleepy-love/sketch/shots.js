@@ -23,6 +23,11 @@ function room(t, night) {
   s += R(70, 120, 150, 170, night === false ? "#cfe0e8" : "#3b4a63", 3) + '<path d="M145 120 V290 M70 205 H220" stroke="' + INK + '" stroke-width="3"/>';
   if (night !== false) s += '<circle cx="186" cy="156" r="15" fill="#efe6c8"/><circle cx="193" cy="150" r="13" fill="#3b4a63"/>' + [[98, 150], [120, 240], [190, 250], [104, 270]].map(function (p, i) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + f(1.8 + .8 * Math.sin(t * 2 + i)) + '" fill="#efe6c8"/>'; }).join("");
   s += R(62, 290, 166, 10, "#c9b48c", 2);
+  // curtains either side of the window, swaying a little in the draught from the window
+  [[52, -1, 0], [238, 1, 1.7]].forEach(function (c) { var x = c[0], d = c[1], sw = 14 * Math.sin(t * 1.25 + c[2]), sw2 = 8 * Math.sin(t * 1.25 + c[2] + .9);
+    s += P("M" + (x - 24) + " 108 L" + (x + 24) + " 108 C" + f(x + 26 + sw2) + " 190 " + f(x + 30 + sw) + " 260 " + f(x + 28 + sw) + " 330 L" + f(x - 28 + sw) + " 330 C" + f(x - 26 + sw2) + " 250 " + (x - 22) + " 180 " + (x - 24) + " 108 Z", "#b9654e", 2.2) +
+      '<path d="M' + x + ' 112 C' + f(x + 2 + sw2) + ' 200 ' + f(x + 4 + sw) + ' 270 ' + f(x + sw) + ' 328" stroke="#8f4a38" stroke-width="2" fill="none"/>'; });
+  s += '<path d="M24 106 H266" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>';
   // floor lamp on the right, its warm glow breathing
   s += '<ellipse cx="580" cy="300" rx="' + f(70 + 4 * Math.sin(t * 1.3)) + '" ry="60" fill="#f2d48a" opacity=".35"/>' + P("M548 260 L612 260 L596 210 L564 210 Z", "#e9c98a", 2.2) + '<path d="M580 260 V' + FL + '" stroke="' + INK + '" stroke-width="4"/>' + '<ellipse cx="580" cy="' + FL + '" rx="26" ry="6" fill="' + INK + '"/>';
   return s;
