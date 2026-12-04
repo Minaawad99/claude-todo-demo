@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#fff}svg{display:block}</style></head><body>
+<svg id="s" width="1940" height="2380" viewBox="0 0 1940 2380"></svg>
+<script>window.__t = 1.3;</script>
+<script src="../_templates/people/person.js"></script>
+<script src="sketch/draw.js"></script>
+<script>
+var P = "#eee5d0", I = "#2a2016";
+function card(i, inner, title) { var x = (i % 3) * 650, y = Math.floor(i / 3) * 796; return '<g transform="translate(' + x + ' ' + y + ')"><clipPath id="c' + i + '"><rect width="640" height="786"/></clipPath><g clip-path="url(#c' + i + ')"><rect width="640" height="786" fill="' + P + '"/><rect width="640" height="786" fill="url(#grid)"/>' + inner + '</g><rect width="640" height="786" fill="none" stroke="' + I + '" stroke-width="2"/><text x="10" y="776" style="font:700 18px Noto Sans Arabic;fill:#999">' + (title || "") + '</text></g>'; }
+var defs = '<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#d8ccb0" stroke-width="1"/></pattern></defs>';
+var mom = PERSON.front({ x: 175, y: 560, s: 1.0, outfit: { base: "woman", over: "apron", colors: { apron: "#f4f2ec" } }, face: { mouth: "smile", look: [.3, .5] }, arms: [{ to: [120, 462], hand: "relaxed" }, { to: [262, 420], hand: "open", straight: true }] }).svg;
+var out = defs;
+out += card(0, CK.kitchen({ h: 8, front: false }) + mom + CK.kitchenFront({}) + CK.plate(370, 452, 250) + CK.chicken(370, 410, .85, { ice: 1 }), "1 المطبخ + ماما");
+out += card(1, '<g transform="translate(320 400) scale(2)">' + CK.chicken(0, 0, 1, { ice: 0 }) + '</g>', "2 الفرخة (سايحة)");
+out += card(2, '<g transform="translate(320 400) scale(2)">' + CK.chicken(0, 0, 1, { ice: 1 }) + '</g>', "3 الفرخة (متلجة)");
+var st = CK.sim(12.12);
+out += card(3, CK.readout(320, 150, st, "12:07") + CK.cutChicken(320, 430, 1.9, st, { arrows: 1, probe: 1 }) + CK.legend(320, 690), "4 مقطوعة 12:07");
+var st2 = CK.sim(8);
+out += card(4, CK.readout(320, 150, st2, "08:00") + CK.cutChicken(320, 430, 1.9, st2, { probe: 1 }) + CK.legend(320, 690), "5 مقطوعة 08:00");
+var st3 = CK.sim(15.92);
+out += card(5, CK.readout(320, 150, st3, "15:55") + CK.cutChicken(320, 430, 1.9, st3, { arrows: 1, probe: 1 }) + CK.legend(320, 690), "6 مقطوعة 15:55");
+out += card(6, CK.thermo(300, 120, 480, { danger: 1, fridge: 1, fill: 19, bulb: "#bd552f", marks: [[19, "على الرخامة", "#bd552f", 1], [4, "في التلاجة", "#4a6f8a", 1]] }), "7 الترمومتر");
+out += card(7, CK.colony(200, 300, 1, 1.6, 0) + CK.colony(450, 300, 8, 1.4, 3) + CK.ricePlate(320, 600, 1.5), "8 بكتيريا + طبق الرز");
+out += card(8, CK.fridgeOpen(320, 400, 1.15, { ice: .3 }), "9 التلاجة");
+document.getElementById("s").innerHTML = out;
+</script></body></html>
