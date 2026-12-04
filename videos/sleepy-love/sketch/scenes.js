@@ -390,32 +390,47 @@ function bedTop(t, o) {
   o = o || {}; var s = "", i, tl = o.tilt == null ? 1 : o.tilt;
   s += '<rect x="-400" y="-400" width="1440" height="1600" fill="#d9c39b"/>';                                     // wood floor, planks from above
   for (i = -6; i < 20; i++) s += '<path d="M' + (i * 48) + ' -400 V1200" stroke="#c4aa7c" stroke-width="2"/>' + '<path d="M' + (i * 48) + ' ' + (60 + (i * 137) % 300) + ' h48 M' + (i * 48) + ' ' + (420 + (i * 211) % 300) + ' h48" stroke="#c4aa7c" stroke-width="2"/>';
+  s += '<rect x="-400" y="-400" width="1440" height="452" fill="#c2a878"/>';                                       // the wall, cut (plan): hatched band
+  for (i = -20; i < 40; i++) s += '<path d="M' + (i * 22) + ' 52 L' + (i * 22 + 52) + ' 0" stroke="#a88f62" stroke-width="2"/>';
+  s += '<path d="M-400 52 H1040" stroke="' + INK + '" stroke-width="3.2"/>' + '<rect x="-400" y="52" width="1440" height="44" fill="#e6d6b4"/>';   // the wall's face, seen a little from in front
+  s += '<rect x="-400" y="88" width="1440" height="8" fill="#b89c6e"/><path d="M-400 96 H1040" stroke="' + INK + '" stroke-width="2.4"/>';         // skirting board
+  s += '<path d="M-400 0 H1040" stroke="' + INK + '" stroke-width="2.4"/>';
   s += R(80, 250, 480, 520, "#b5735a", 2.2, 6) + R(94, 264, 452, 492, "none", 1.4, 4).replace('stroke="#2a2016"', 'stroke="#e9d3b8"');   // rug
   s += '<rect x="148" y="122" width="364" height="612" rx="12" fill="#2a2016" opacity=".16"/>';                   // soft shadow under the bed
   s += R(132, 96, 376, 34, "#7c5434", 2.4, 6) + R(140, 128, 360, 596, "#a9784d", 2.4, 8);                         // headboard, frame
   s += R(150, 134, 340, 580, "#f4efe4", 2, 6);                                                                    // mattress sheet
-  function stand(x, lamp) { var g = R(x - 40, 104, 80, 78, "#a9784d", 2.2, 4) + '<path d="M' + (x - 32) + ' 112 H' + (x + 32) + '" stroke="#7c5434" stroke-width="2"/>';
-    return g + (lamp ? '<circle cx="' + x + '" cy="143" r="' + f(46 + 3 * Math.sin(t * 1.3)) + '" fill="#f2d48a" opacity=".35"/>' + C(x, 143, 22, "#efe0b8", 2.2) + C(x, 143, 7, "#c9962a", 1.6) : ""); }
-  s += stand(88, true) + stand(552, true) + R(530, 160, 24, 14, "#3b3f4a", 1.6, 3) + C(76, 168, 8, "#cfe0e8", 1.6);   // a phone, a glass of water
+  function phoneTop(x, y, lit) { return R(x - 11, y - 19, 22, 38, "#2b2a2e", 1.8, 4) + '<rect x="' + (x - 8) + '" y="' + (y - 15) + '" width="16" height="29" rx="2" fill="' + (lit ? "#9fc0d6" : "#4a4e58") + '"/>' + '<circle cx="' + x + '" cy="' + (y - 17) + '" r="1.2" fill="#8f98a2"/>'; }
+  function stand(x, side) {   // a bedside table against the wall: lamp at the back, phone at the front
+    var g = '<rect x="' + (x - 38) + '" y="104" width="84" height="84" rx="4" fill="#2a2016" opacity=".14"/>' + R(x - 42, 100, 84, 84, "#a9784d", 2.2, 4) + '<path d="M' + (x - 34) + ' 108 H' + (x + 34) + '" stroke="#7c5434" stroke-width="2"/>';
+    var lx = x - side * 14;
+    g += '<circle cx="' + lx + '" cy="130" r="' + f(40 + 3 * Math.sin(t * 1.3)) + '" fill="#f2d48a" opacity=".3"/>' + C(lx, 130, 19, "#efe0b8", 2.2) + C(lx, 130, 6, "#c9962a", 1.6);
+    return g + phoneTop(x + side * 16, 158, false);
+  }
+  s += stand(88, -1) + stand(552, 1);   // a phone on each side
   s += '<ellipse cx="104" cy="560" rx="14" ry="26" fill="#6e889f" stroke="' + INK + '" stroke-width="2"/><ellipse cx="128" cy="566" rx="14" ry="26" fill="#6e889f" stroke="' + INK + '" stroke-width="2"/>';   // slippers
-  s += R(166, 148, 146, 82, "#fbf8f1", 2.2, 22) + R(328, 148, 146, 82, "#fbf8f1", 2.2, 22);                      // pillows
-  s += '<path d="M190 200 q20 -14 40 0 M352 200 q20 -14 40 0" stroke="#d9cfbd" stroke-width="2" fill="none"/>';
+  s += R(196, 148, 120, 82, "#fbf8f1", 2.2, 22) + R(324, 148, 120, 82, "#fbf8f1", 2.2, 22);                      // pillows
+  s += '<path d="M214 204 q18 -12 34 0 M392 204 q18 -12 34 0" stroke="#d9cfbd" stroke-width="2" fill="none"/>';
   function lying(x, who, tilt, face, arm0) {   // lying flat on the back = the kit's front view; head centre put on the pillow
     var base = Object.assign({ x: x, y: 0, s: .9, legs: "stand", breath: br(t + x), head: { tilt: tilt, turn: tilt > 0 ? .25 : -.25 }, face: face,
       arms: [arm0 || { rel: [-26, 150], hand: "relaxed", bend: 1 }, { rel: [26, 150], hand: "relaxed", bend: -1 }] }, who);
-    var hy = PERSON.front(base).joints.head[1]; base.y = 190 - hy; return PERSON.front(base).svg;
+    var hy = PERSON.front(base).joints.head[1]; base.y = 190 - hy; return PERSON.front(base);
   }
-  s += P("M370 218 C358 196 360 160 390 152 C420 146 434 174 428 204 C438 216 438 236 426 244 C410 238 376 238 360 244 C352 236 356 224 370 218 Z", "#3b2519", 2);   // her hair spread on the pillow
-  s += '<path d="M374 186 q-8 26 -4 50 M424 186 q8 26 2 50" stroke="#7a5238" stroke-width="2" fill="none"/>';
-  s += lying(250, MAN, 10 * tl, { eyes: o.awake || 0, mouth: "neutral", brows: "neutral", tired: true });   // he is asleep
-  var herHand = o.hand !== false ? { to: [258, 286], hand: "relaxed", bend: -1 } : null;          // her own arm, from her shoulder, the hand on his chest
-  s += lying(392, WIFE, -12 * tl, { eyes: blink(t, 1.3), look: [-.8, .1], mouth: "smile", brows: "neutral" }, herHand);   // she is awake, looking at him
+  s += G("translate(-16 0)", P("M370 218 C358 196 360 160 390 152 C420 146 434 174 428 204 C438 216 438 236 426 244 C410 238 376 238 360 244 C352 236 356 224 370 218 Z", "#3b2519", 2) +   // her hair spread on the pillow
+    '<path d="M374 186 q-8 26 -4 50 M424 186 q8 26 2 50" stroke="#7a5238" stroke-width="2" fill="none"/>');
+  s += lying(262, MAN, 10 * tl, { eyes: o.awake || 0, mouth: "neutral", brows: "neutral", tired: true }).svg;   // he is asleep
+  var herHand = o.hand !== false ? { to: [292, 280], hand: "flat", bend: -1, front: true } : null;          // her own arm, from her shoulder, the hand on his chest
+  var her = lying(378, WIFE, -12 * tl, { eyes: blink(t, 1.3), look: [-.8, .1], mouth: "smile", brows: "neutral" }, herHand); s += her.svg;   // she is awake, looking at him
   var b = 1.5 * Math.sin(t * 1.6);                                                                                // the blanket rises with the breath
   s += P("M144 300 C210 " + f(290 - b) + " 280 " + f(292 + b) + " 320 298 C360 " + f(292 - b) + " 430 " + f(290 + b) + " 496 300 L500 690 C470 704 420 700 380 706 C320 712 250 702 200 708 C170 710 150 700 140 690 Z", "#8fa7bd", 2.6);
   s += P("M144 300 C210 " + f(290 - b) + " 280 " + f(292 + b) + " 320 298 C360 " + f(292 - b) + " 430 " + f(290 + b) + " 496 300 L497 326 C430 " + f(316 + b) + " 360 " + f(318 - b) + " 320 324 C280 " + f(318 + b) + " 210 " + f(316 - b) + " 143 326 Z", "#f4efe4", 2.2);   // the sheet folded over the top
   for (i = 0; i < 6; i++) s += '<path d="M' + (166 + i * 52) + ' 340 L' + (150 + i * 52 + 40) + ' 690" stroke="#7f97ad" stroke-width="1.4" stroke-dasharray="6 6" fill="none"/>';   // quilt stitching
-  s += '<path d="M250 340 C' + f(246 + b) + ' 460 254 560 246 680 M392 340 C' + f(396 - b) + ' 460 388 560 394 680" stroke="#a9bccd" stroke-width="10" stroke-linecap="round" fill="none" opacity=".7"/>';   // the two bodies under it
+  s += '<path d="M262 340 C' + f(258 + b) + ' 460 266 560 258 680 M378 340 C' + f(382 - b) + ' 460 374 560 380 680" stroke="#a9bccd" stroke-width="10" stroke-linecap="round" fill="none" opacity=".7"/>';   // the two bodies under it
   s += '<path d="M320 334 C318 460 324 580 320 690" stroke="#6e889f" stroke-width="3" fill="none" opacity=".6"/>';                                 // the dip between them
+  if (herHand) {   // her arm lies on top of the blanket: draw her again, masked to the arm from the shoulder to the fingertips
+    var J = her.joints, a = J.sh[0], e = J.el[0], w = J.wr[0], L = Math.hypot(w[0] - e[0], w[1] - e[1]) || 1, tip = [w[0] + (w[0] - e[0]) / L * 44, w[1] + (w[1] - e[1]) / L * 44], id = "arm" + (++CLIPN);
+    s += '<mask id="' + id + '" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1440" height="1600"><path d="M' + f(a[0] - 4) + ' ' + f(a[1] + 6) + ' L' + f(e[0]) + ' ' + f(e[1]) + ' L' + f(w[0]) + ' ' + f(w[1]) + ' L' + f(tip[0]) + ' ' + f(tip[1]) + '" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" fill="none"/></mask>';
+    s += '<g mask="url(#' + id + ')">' + her.svg + '</g>';
+  }
   return s;
 }
 
