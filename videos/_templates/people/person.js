@@ -13,7 +13,7 @@
      o.lean (deg, + leans to the viewer's right) · o.slump (0..1: shoulders drop, head sinks) · o.breath (0..1)
      o.legs: "stand" | "sit" | {k: [[dx,dy],[dx,dy]], a: [[dx,dy],[dx,dy]]} knee and ankle offsets from each hip joint (units)
      o.arms: [viewer-left arm, viewer-right arm], each {to: [x, y] wrist target in world coords | rel: [dx, dy] from the
-             shoulder in units, bend: ±1 (elbow side), hand: "open" | "relaxed" | "flat" | "fist" | "point" | "thumb",
+             shoulder in units, bend: ±1 (elbow side), hand: "open" | "relaxed" | "flat" | "fist" | "point" | "thumb" | "pinch" | "grip",
              rot: hand angle in deg (default: along the forearm), palm: true to show the palm}
      o.head: {tilt (deg), turn (-1..1, three-quarter turn), nod (0..1, chin to chest)}
      o.face: {eyes (0 closed .. 1 open, 1.25 wide), look [dx, dy] (-1..1), brows: "neutral" | "raised" | "worried" | "angry",
@@ -107,7 +107,11 @@ function pHand(w, ang, kind, side, s, colors, palm) {
   // per finger: [spread angle (deg), curl 0..1]; then the thumb: [angle, curl]
   var F = { open: [[-15, 0], [-5, .02], [5, .04], [15, .06], [-60, 0]], relaxed: [[-7, .32], [-2, .38], [3, .44], [8, .52], [-36, .15]],
             flat: [[-3, .02], [-1, .02], [1, .03], [3, .05], [-22, .02]], fist: [[0, 1], [0, 1], [0, 1], [0, 1], [24, .35]],
-            point: [[-3, 0], [0, 1], [0, 1], [0, 1], [18, .3]], thumb: [[0, 1], [0, 1], [0, 1], [0, 1], [-90, 0]] }[kind] || null;
+            point: [[-3, 0], [0, 1], [0, 1], [0, 1], [18, .3]],
+            // pinch: index and thumb tips meet (holding a needle or a thread), the other fingers curl loosely
+            pinch: [[-10, .42], [-2, .78], [3, .84], [9, .88], [-4, .12]],
+            // grip: fingers wrapped round a wheel rim or a handle, thumb over the top
+            grip: [[-4, .78], [-1, .82], [2, .84], [6, .86], [8, .3]], thumb: [[0, 1], [0, 1], [0, 1], [0, 1], [-90, 0]] }[kind] || null;
   F = F || [[-7, .32], [-2, .38], [3, .44], [8, .52], [-36, .15]];
   var bases = [[22, -7.4], [23.6, -2.5], [23, 2.4], [21, 6.9]], lens = [17, 19, 18, 14], wds = [4.9, 5.1, 4.8, 4.2], out = "", fing = "", nails = "";
   function chain(bx, by, a0, len, wd, curl, nail) {
@@ -125,7 +129,7 @@ function pHand(w, ang, kind, side, s, colors, palm) {
   for (var i = 3; i >= 0; i--) fing += chain(bases[i][0], bases[i][1], F[i][0], lens[i], wds[i], F[i][1], !palm);
   // the palm: narrower at the wrist, the heel of the hand, outlined on its two sides only so the fingers flow out of it
   var pp = [[-1, -7.5], [6, -9.5], [14, -10.2], [22.5, -9.4], [25, -4], [25, 4], [22.5, 9.3], [14, 10.6], [5, 9.6], [-1, 7.5]].map(function (p) { return P(p[0], p[1]); });
-  var thumbFront = kind === "fist" || kind === "point", thumbSvg = "";
+  var thumbFront = kind === "fist" || kind === "point" || kind === "pinch" || kind === "grip", thumbSvg = "";
   out += fing + '{THUMB_BACK}<path d="' + pPath(pp, true) + '" fill="' + c.skin + '"/>';
   out += '<path d="' + pPath(pp.slice(0, 4), false) + '" fill="none" stroke="' + INK + '" stroke-width="' + f(2.2 * s) + '" stroke-linecap="round"/><path d="' + pPath(pp.slice(6), false) + '" fill="none" stroke="' + INK + '" stroke-width="' + f(2.2 * s) + '" stroke-linecap="round"/>';
   if (F[0][1] > .9 || F[1][1] > .9) out += '<path d="' + pPath([P(21, -8), P(24.5, -3), P(24.5, 3), P(21, 8)], false) + '" stroke="' + INK + '" stroke-width="' + f(1.6 * s) + '" fill="none"/>';
@@ -505,7 +509,13 @@ function personSide(o) {
 function sideHipY(o, floorY) { var p = personSide(Object.assign({}, o, { y: 0 })), lo = -1e9; ["foot0", "foot1"].forEach(function (k) { p.joints[k].forEach(function (q) { lo = Math.max(lo, q[1]); }); }); return floorY - lo; }
 
 // export: window.PERSON for every skill; plain globals too where the name is free (the story kit has its own person())
-var API = { outfits: OUTFITS, front: person, side: personSide, walkPose: walkPose, sideHipY: sideHipY, mix: personMix, sofaFront: sofaFront, hand: pHand, head: pHead, colors: PSN,
+// o.line (front/side) or the hand's 8th argument: a multiplier for every outline and crease, so a big close-up (s = 4…10,
+// a hand filling the frame) keeps outlines as thin as the scene around it instead of growing with s
+function thinLines(svg, k) { return !k || k === 1 ? svg : svg.replace(/stroke-width="([\d.]+)"/g, function (m, v) { return 'stroke-width="' + f(v * k) + '"'; }); }
+function frontL(o) { var r = person(o); if (o && o.line) r.svg = thinLines(r.svg, o.line); return r; }
+function sideL(o) { var r = personSide(o); if (o && o.line) r.svg = thinLines(r.svg, o.line); return r; }
+function handL(w, ang, kind, side, s, colors, palm, line) { return thinLines(pHand(w, ang, kind, side, s, colors, palm), line); }
+var API = { outfits: OUTFITS, front: frontL, side: sideL, walkPose: walkPose, sideHipY: sideHipY, mix: personMix, sofaFront: sofaFront, hand: handL, head: pHead, colors: PSN, thinLines: thinLines,
   setInk: function (c) { INK = c; } };
 window.PERSON = API;
 [["person", person], ["personSide", personSide], ["walkPose", walkPose], ["sideHipY", sideHipY], ["personMix", personMix], ["sofaFront", sofaFront], ["pHand", pHand], ["pHead", pHead], ["PSN", PSN]].forEach(function (q) { if (!(q[0] in window)) window[q[0]] = q[1]; });
