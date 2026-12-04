@@ -135,7 +135,7 @@ function carFront() {   // a small car from the front, the radiator grille lit
 }
 // ── 14 · so the inside cools faster, and the brain gets the sleep signal early — the two curves
 shot(14, still(330, 420, 1), function (u, d, t) { return paper() + T("حرارة جسمك من جوه", 330, 150, 26, INK, 800) + graph({ k: 1, bed: 1, fast: at(u, .2, 1.8), shower: at(u, 0, .4) }) + ring(WS.TX(21.5, GR[0], GR[2]), GR[1] - 34, 22, BLUE, t); });
-shot([14, 2], still(330, 420, 1), function (u, d, t) {
+shot([14, 2], fly([330, 420, 1], [270, 470, 1.45], 1.8), function (u, d, t) {
   var X = function (h) { return WS.TX(h, GR[0], GR[2]); };
   return paper() + T("حرارة جسمك من جوه", 330, 150, 26, INK, 800) + graph({ k: 1, bed: 1, fast: 1, shower: 1, dot: .27 + .2 * ((t * .25) % 1) }) + G("", WS.brain(X(22.6), 520, .7, "#a9bfd0") + chip("بدري", X(22.6), 600, BLUE, at(u, .6, .3), 18), at(u, .1, .4)) + arrow(X(23.6), 300, X(22.9), 300, BLUE, 5, at(u, .3, .4));
 });
@@ -157,12 +157,12 @@ shot(18, still(320, 393, 1), function (u, d, t) { return paper() + WS.clockFace(
 shot([18, 2], still(320, 393, 1), function (u, d, t) {
   return paper() + bedScene(t, { awake: true }) + WS.thermo(530, 120, 190, .85 + .03 * Math.sin(t * 3), ORANGE, .9) + ring(530, 300, 22, ORANGE, t) + WS.heatRise(300, 400, 240, 1, 5) + G("", WS.showerIcon(110, 150, 1.2), at(u, 0, .3)) + arrow(170, 160, 240, 230, INK, 4, at(u, .2, .4));
 });
-shot([18, 4], still(320, 393, 1), function (u, d, t) { return paper() + bedScene(t, { awake: true }) + WS.thermo(530, 120, 190, .85 + .03 * Math.sin(t * 3), ORANGE, .9) + ring(530, 300, 22, ORANGE, t) + WS.heatRise(300, 400, 240, 1, 5) + chip("لسه دافي", 300, 230, ORANGE, at(u, 0, .3)) + cross(120, 200, 1.1, at(u, .4, .5)); });
+shot([18, 4], fly([320, 393, 1], [410, 360, 1.35], 1.8), function (u, d, t) { return paper() + bedScene(t, { awake: true }) + WS.thermo(530, 120, 190, .85 + .03 * Math.sin(t * 3), ORANGE, .9) + ring(530, 300, 22, ORANGE, t) + WS.heatRise(300, 400, 240, 1, 5) + chip("لسه دافي", 300, 230, ORANGE, at(u, 0, .3)) + cross(120, 200, 1.1, at(u, .4, .5)); });
 // ── 19 · 2019, the University of Texas: more than 5,000 studies in, only 17 through
 shot(19, still(320, 393, 1), function (u, d, t) { return paper() + numBox("2019", 320, 200, at(u, 0, .3), 50) + G("", T("جامعة تكساس", 320, 300, 34, INK, 800) + T("أوستن", 320, 345, 22, MUTE, 700), at(u, 1, .4)); });
 var FUN = [320, 400];
 shot([19, 2], still(320, 430, .95), function (u, d, t) { return paper() + WS.funnel(FUN[0], FUN[1], at(u, 0, 1.8), 0, t) + numBox(count(5322, at(u, .2, 1.4)), 320, 110, at(u, 0, .3), 36); });
-shot([19, 4], still(320, 430, .95), function (u, d, t) { return paper() + WS.funnel(FUN[0], FUN[1], 1, at(u, .4, d), t) + numBox("5,322", 320, 110, 1, 36) + ring(320, 380, 60, ORANGE, t, .6) + (at(u, .4, d) > .05 ? numBox(String(Math.max(1, Math.round(17 * at(u, .4, d)))), 320, 760, 1, 40) : ""); });
+shot([19, 4], fly([320, 430, .95], [320, 600, 1.3], 1.8), function (u, d, t) { return paper() + WS.funnel(FUN[0], FUN[1], 1, at(u, .4, d), t) + numBox("5,322", 320, 110, 1, 36) + ring(320, 380, 60, ORANGE, t, .6) + (at(u, .4, d) > .05 ? numBox(String(Math.max(1, Math.round(17 * at(u, .4, d)))), 320, 760, 1, 40) : ""); });
 // ── 20 · a warm shower 1–2 hours before bed: asleep about 10 minutes sooner, best at an hour and a half
 var TL = { x: 60, y: 330, w: 520 };
 function timeline(u, o) {   // hours before bedtime, right to left: the bed at the right end (RTL reading: now ← bed)
@@ -170,16 +170,16 @@ function timeline(u, o) {   // hours before bedtime, right to left: the bed at t
   s += line2([[TL.x, TL.y], [TL.x + TL.w, TL.y]], INK, 4) + WS.bedIcon(X(0), TL.y - 40, 1);
   [0, 1, 2, 3].forEach(function (h) { s += line2([[X(h), TL.y - 10], [X(h), TL.y + 10]], INK, 3) + T(h ? h + " س" : "النوم", X(h), TL.y + 40, 20, INK, 800); });
   if (o.win) s += '<rect x="' + f(X(2)) + '" y="' + f(TL.y - 26) + '" width="' + f((X(1) - X(2)) * clamp(o.win)) + '" height="52" fill="' + ORANGE + '" opacity=".3" stroke="' + ORANGE + '" stroke-width="2"/>';
-  if (o.best) s += G("", WS.showerIcon(X(1.5), TL.y - 70, 1) + line2([[X(1.5), TL.y - 40], [X(1.5), TL.y + 24]], BLUE, 4) + chip("ساعة ونص", X(1.5), TL.y + 100, BLUE, o.best) + ring(X(1.5), TL.y, 24, BLUE, window.__t), clamp(o.best));
+  if (o.best) s += G("", WS.showerIcon(X(1.5), TL.y - 70, 1) + line2([[X(1.5), TL.y - 40], [X(1.5), TL.y + 24]], BLUE, 4) + chip("ساعة ونص", X(1.5), TL.y + 85, BLUE, o.best) + ring(X(1.5), TL.y, 24, BLUE, window.__t), clamp(o.best));
   return s;
 }
 function line2(p, c, w) { return WS.line(p, c, w); }
 shot(20, still(320, 393, 1), function (u, d, t) { return paper() + timeline(u, { win: at(u, .8, 1.2) }) + G("", WS.showerIcon(170, 220, 1.1), at(u, .1, .3)); });
 shot([20, 3], still(320, 393, 1), function (u, d, t) {   // two clocks: falling asleep, without and with the shower
   var k = at(u, .2, 1.4);
-  return paper() + timeline(u, { win: 1 }) + WS.clockFace(180, 560, 80, 30, .2 + .8 * k, MUTE) + WS.clockFace(460, 560, 80, 20, .2 + .8 * k, BLUE) + T("من غير", 180, 690, 20, MUTE, 800) + T("بالدُّش", 460, 690, 20, BLUE, 800) + T("وقت ما تنام", 320, 470, 24, INK, 800) + chip("10 دقايق أسرع", 460, 760, BLUE, at(u, 1.4, .3));
+  return paper() + timeline(u, { win: 1 }) + WS.clockFace(180, 600, 80, 30, .2 + .8 * k, MUTE) + WS.clockFace(460, 600, 80, 20, .2 + .8 * k, BLUE) + T("من غير", 180, 725, 20, MUTE, 800) + T("بالدُّش", 460, 725, 20, BLUE, 800) + T("وقت ما تنام", 320, 500, 24, INK, 800) + chip("10 دقايق أسرع", 460, 770, BLUE, at(u, 1.4, .3));
 });
-shot([20, 5], still(320, 393, 1), function (u, d, t) { return paper() + timeline(u, { win: 1, best: at(u, .2, .4) }) + WS.clockFace(180, 560, 80, 30, 1, MUTE) + WS.clockFace(460, 560, 80, 20, 1, BLUE) + T("من غير", 180, 690, 20, MUTE, 800) + T("بالدُّش", 460, 690, 20, BLUE, 800) + T("وقت ما تنام", 320, 470, 24, INK, 800) + chip("10 دقايق أسرع", 460, 760, BLUE, 1); });
+shot([20, 5], fly([320, 393, 1], [320, 400, 1.5], 1.8), function (u, d, t) { return paper() + timeline(u, { win: 1, best: at(u, .2, .4) }) + WS.clockFace(180, 600, 80, 30, 1, MUTE) + WS.clockFace(460, 600, 80, 20, 1, BLUE) + T("من غير", 180, 725, 20, MUTE, 800) + T("بالدُّش", 460, 725, 20, BLUE, 800) + T("وقت ما تنام", 320, 500, 24, INK, 800) + chip("10 دقايق أسرع", 460, 770, BLUE, 1); });
 // ── 21 · many think the secret is that the shower warms you. No.
 shot(21, still(320, 393, 1), function (u, d, t) { return paper() + showerScene(u, t, { eyes: .1 }) + G("", R(130, 30, 300, 96, PAPER, 2.4, 10) + T("السر إنه بيدفّيك؟", 280, 92, 30, INK, 800), at(u, .2, .3)) + cross(510, 80, 1.2, at(u, Math.max(.6, LN[21].end - LN[21].start - 1), .5)); });
 // ── 22 · the secret is that it lets you cool afterwards
