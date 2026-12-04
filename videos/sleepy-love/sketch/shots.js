@@ -37,7 +37,7 @@ function room(t, night) {
 var MAN = { outfit: { base: "home", colors: { shirt: "#8fa7bd", shirtD: "#6e889f" } } };
 var WIFE = { outfit: "woman" };
 function couple(t, o) {
-  o = o || {}; var S = 1, SIT = FL - 114 * S, MX = 228, WX = 408, dz = clamp(o.doze || 0), s = PERSON.sofaFront(318, FL + 4, 430, S);
+  o = o || {}; var S = 1, SIT = FL - 114 * S, MX = 228, WX = 408, dz = clamp(o.doze || 0) * (1 - .28 * (.5 + .5 * Math.sin(t * 1.7))),   /* a dozing head nods: drops, half lifts, drops */ s = PERSON.sofaFront(318, FL + 4, 430, S);
   var mk = function (x) { return [{ to: [x - 40, SIT + 2], hand: "relaxed", bend: 1, rot: 70 }, { to: [x + 40, SIT + 2], hand: "relaxed", bend: -1, rot: 110 }]; };
   var ma = mk(MX), wa = mk(WX);
   if (o.hold) { ma[1] = { to: [318, SIT + 24], hand: "relaxed", bend: -1, rot: 80 }; wa[0] = { to: [322, SIT + 20], hand: "relaxed", bend: 1, rot: 100 }; }
