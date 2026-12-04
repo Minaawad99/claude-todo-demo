@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>غلاف — لغة الأنوار على الطريق (Gemini)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@800;900&display=swap" rel="stylesheet">
+<style>
+  /* the cover writing style the user fixed (the acne cover): the picture full bleed over a blurred darker copy, Cairo
+     everywhere, white/yellow headlines with a strong shadow, a dark «إيه الحكاية؟» pill, one inset circle with a thick
+     orange ring, a white answer pill. Art: the user's Gemini picture road-lights-gemini-art.jpg */
+  html, body { margin: 0; background: #000; }
+  .c { position: relative; width: 540px; height: 960px; overflow: hidden; font-family: "Cairo", sans-serif; }
+  .bg { position: absolute; inset: -30px; background: url(road-lights-gemini-art.jpg) center/cover; filter: blur(18px) brightness(.45); }
+  .art { position: absolute; left: 0; top: -4px; width: 540px; }
+  .fT { position: absolute; left: 0; right: 0; top: 0; height: 340px; background: linear-gradient(#000c, #0000); }
+  .fB { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; background: linear-gradient(#0000, #000e); }
+  .pill { position: absolute; top: 118px; left: 50%; transform: translateX(-50%); background: #1b1d22; border: 1px solid rgba(255,255,255,.18); color: #e9e4d8; font: 800 19px Cairo; padding: 4px 20px 6px; border-radius: 22px; white-space: nowrap; }
+  .h1 { position: absolute; left: 24px; right: 64px; top: 160px; text-align: center; font: 900 50px/1.18 Cairo; color: #fff; text-shadow: 0 4px 0 #000, 0 0 18px rgba(0,0,0,.9); }
+  .y { color: #f2c230; }
+  .sub { position: absolute; left: 24px; right: 64px; top: 286px; text-align: center; font: 800 26px Cairo; color: #f2c230; text-shadow: 0 3px 0 #000, 0 0 12px #000; }
+  .ins { position: absolute; left: 20px; top: 452px; width: 160px; height: 160px; border-radius: 50%; border: 9px solid #f08a1e; box-shadow: 0 0 26px 6px rgba(240,138,30,.75);
+         background: url(road-lights-gemini-art.jpg) no-repeat; background-size: 1404px auto; background-position: -775px -1266px; }
+  .h2 { position: absolute; left: 24px; right: 64px; top: 790px; text-align: center; font: 900 46px/1.15 Cairo; color: #fff; text-shadow: 0 4px 0 #000, 0 0 18px rgba(0,0,0,.9); }
+  .ans { position: absolute; top: 856px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: #fff; color: #16181c; font: 800 24px Cairo; padding: 4px 22px 7px; border-radius: 28px; box-shadow: 0 4px 14px rgba(0,0,0,.6); }
+</style></head>
+<body><div class="c">
+  <div class="bg"></div>
+  <img class="art" src="road-lights-gemini-art.jpg">
+  <div class="fT"></div><div class="fB"></div>
+  <div class="ins"></div>
+  <div class="pill">إيه الحكاية؟</div>
+  <div class="h1">السواقين بيتكلموا <span class="y">بالنور!</span></div>
+  <div class="sub">كل فلاشة ليها معنى.. هقولك</div>
+  <div class="h2">التريلا إدتك <span class="y">شمال؟</span></div>
+  <div class="ans">يبقى بتقولك: استنى.. فيه عربية جاية</div>
+</div></body></html>
