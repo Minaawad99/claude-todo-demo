@@ -206,7 +206,7 @@ shot([11, 3], fly([400, 440, 1.7], W, 1.8), function (u, d, t) { return cut(12.2
 // 12 · here the bacteria start doubling, about every 20 minutes
 shot(12, still(W[0], W[1], W[2]), function (u, d, t) { return cut(12.3, { arrows: 1 }) + inset(470, 360, 120, '<rect x="-130" y="-130" width="260" height="260" fill="' + CK.C.DANGER + '" opacity=".55"/>' + CK.colony(0, 0, 1, 1.4, 1), at(u, 0, .3)) + label(150, 500, 300, 430, "", ORANGE, 1, 1); });
 shot([12, 2], still(W[0], W[1], W[2]), function (u, d, t) {
-  var n = Math.pow(2, Math.min(4, Math.floor(at(u, 0, d) * 4.99))); return cut(12.3, { arrows: 1 }) + inset(470, 360, 120, '<rect x="-130" y="-130" width="260" height="260" fill="' + CK.C.DANGER + '" opacity=".55"/>' + CK.colony(0, 0, n, 1.1, 1), 1) + CK.timer(140, 300, 50, (t * .5) % 1, "20 دقيقة");
+  var n = Math.pow(2, Math.min(4, Math.floor(at(u, 0, d) * 4.99))); return cut(12.3, { arrows: 1 }) + inset(470, 360, 120, '<rect x="-130" y="-130" width="260" height="260" fill="' + CK.C.DANGER + '" opacity=".55"/>' + CK.colony(0, 0, n, 1.1, 1), 1) + CK.timer(120, 615, 44, (t * .5) % 1, "20 دقيقة");
 });
 // 13 · the real surprise waits for you at four o'clock
 shot(13, still(W[0], W[1], W[2]), function (u, d, t) { return paper() + CK.clock(320, 360, 170, lerp(12.3, 15.6, at(u, 0, d + .5))) + T("؟", 540, 200, 120, ORANGE, 800); });
