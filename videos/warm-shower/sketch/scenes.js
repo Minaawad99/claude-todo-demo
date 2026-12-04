@@ -195,8 +195,19 @@ function sleeper(x, fl, t, o) {
 }
 function bedScene(t, o) {   // the bed across the panel, the man in it; o.awake, o.blanket, o.hot (glow on the body)
   o = o || {}; var fl = 560, s = WS.bedSide(60, fl, 520) + sleeper(300, fl, t, { eyes: o.awake ? blink(t) : 0, brows: o.awake ? "worried" : "neutral", mouth: o.awake ? "frown" : "neutral" });
-  if (o.blanket !== false) s += WS.blanket(100, fl - 150, 300, 46);
+  if (o.blanket !== false) s += cover(fl, t);
   return s + '<path d="M-400 ' + fl + ' H1040" stroke="' + INK + '" stroke-width="2.4"/>';
+}
+// the blanket over the whole body up to the shoulders (arms under it), tented over the toes, a folded cuff at the chest; it rises with the breath
+function cover(fl, t) {
+  var b = 3 * br(t * .8), y0 = fl - 104;
+  var top = [[64, y0 + 10], [78, y0 - 78], [100, y0 - 86], [122, y0 - 70], [170, y0 - 62], [240, y0 - 76], [300, y0 - 90 - b], [370, y0 - 96 - b], [430, y0 - 92 - b]];
+  var d = "M" + top.map(function (p) { return f(p[0]) + " " + f(p[1]); }).join(" L");
+  var sm = WS.line(top, "none", 0).match(/d="([^"]+)"/)[1];
+  var body = '<path d="' + sm + ' L436 ' + f(y0 - 60) + ' L440 ' + f(y0 + 36) + ' Q250 ' + f(y0 + 44) + ' 60 ' + f(y0 + 36) + ' Z" fill="' + BLUE + '" stroke="' + INK + '" stroke-width="2.4" stroke-linejoin="round"/>';
+  var cuff = '<path d="M408 ' + f(y0 - 94 - b) + ' L432 ' + f(y0 - 92 - b) + ' L440 ' + f(y0 + 36) + ' L418 ' + f(y0 + 38) + ' Z" fill="#dbe4ea" stroke="' + INK + '" stroke-width="2.2" stroke-linejoin="round"/>';
+  var folds = WS.line([[150, y0 - 56], [160, y0 + 34]], "#3b5a70", 2) + WS.line([[260, y0 - 58], [268, y0 + 36]], "#3b5a70", 2) + WS.line([[350, y0 - 70 - b], [356, y0 + 36]], "#3b5a70", 2) + WS.line([[96, y0 - 80], [104, y0 + 30]], "#3b5a70", 2);
+  return body + folds + cuff;
 }
 function zzz(x, y, t, sz) { sz = sz || 30; var s = ""; for (var i = 0; i < 3; i++) { var p = (t * .45 + i / 3) % 1; s += G("", N("z", x + p * 40 + i * 4, y - p * 90, sz * (.6 + .5 * p), BLUE), Math.sin(p * Math.PI)); } return s; }
 // the body's inside heat: an orange core over the trunk; o.core 0..1, o.limbs 0..1 (blood running to the hands and feet), o.out 0..1 (heat leaving)
@@ -346,14 +357,14 @@ shot([23, 2], still(320, 420, 1), function (u, d, t) { return paper() + man(MAN.
 shot([23, 4], still(320, 420, 1), function (u, d, t) { return paper() + man(MAN.x, MAN.fl, MAN.s, t, { face: { mouth: "smile", eyes: blink(t) } }) + bodyHeat(LASTJ, MAN.s, t, { core: .6, limbs: 1, out: 1 }) + callout("1", 560, 150, 1, 26) + callout("2", 560, 220, 1, 26) + callout("3", 560, 290, at(u, .1, .3), 26); });
 shot([23, 5], still(320, 393, 1), function (u, d, t) { return paper() + bedScene(t) + zzz(430, 330, t, 34) + WS.thermo(530, 120, 190, .35, BLUE, .9) + callout("4", 120, 150, at(u, .3, .3), 26); });
 // ── 24 · the oddest: the strongest sign that you'll fall asleep soon is warm hands and feet
-shot(24, still(320, 393, 1), function (u, d, t) { return paper() + bedScene(t, { blanket: false }) + T("والأغرب…", 320, 150, 34, ORANGE, 800); });
+shot(24, still(320, 393, 1), function (u, d, t) { return paper() + bedScene(t) + T("والأغرب…", 320, 150, 34, ORANGE, 800); });
 shot([24, 2], still(320, 393, 1), function (u, d, t) {
-  var s = paper() + bedScene(t, { blanket: false }), J = LASTJ, k = at(u, .2, 1);
+  var s = paper() + bedScene(t), J = LASTJ, k = at(u, .2, 1);
   [J.wrist, [J.wrist[0] - 34, J.wrist[1] + 4], [(J.ankle[0] + J.toe[0]) / 2, (J.ankle[1] + J.toe[1]) / 2], [(J.ankle[0] + J.toe[0]) / 2 + 10, (J.ankle[1] + J.toe[1]) / 2 + 16]].forEach(function (e, i) { s += '<circle cx="' + f(e[0]) + '" cy="' + f(e[1]) + '" r="' + f(28 + 4 * Math.sin(t * 3 + i)) + '" fill="' + ORANGE + '" opacity="' + f(.45 * k) + '"/>'; });
   return s + chip("إيد ورجل دافية", 320, 200, ORANGE, at(u, .6, .3));
 });
 shot([24, 4], fly([320, 393, 1], [320, 470, 1.3], 1.8), function (u, d, t) {
-  var s = paper() + bedScene(t, { blanket: false }), J = LASTJ;
+  var s = paper() + bedScene(t), J = LASTJ;
   [J.wrist, [J.wrist[0] - 34, J.wrist[1] + 4], [(J.ankle[0] + J.toe[0]) / 2, (J.ankle[1] + J.toe[1]) / 2], [(J.ankle[0] + J.toe[0]) / 2 + 10, (J.ankle[1] + J.toe[1]) / 2 + 16]].forEach(function (e, i) { s += '<circle cx="' + f(e[0]) + '" cy="' + f(e[1]) + '" r="' + f(28 + 4 * Math.sin(t * 3 + i)) + '" fill="' + ORANGE + '" opacity=".45"/>'; });
   return s + zzz(430, 340, t, 30) + chip("نوم قريب", 320, 280, BLUE, at(u, .4, .3));
 });

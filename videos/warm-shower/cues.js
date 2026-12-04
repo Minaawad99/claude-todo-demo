@@ -43,7 +43,18 @@ a(L(SUMMARY) + 0.1, 'chime', 0.35); for (let k = 0; k < 5; k++) a(L(SUMMARY) + 0
 paper(L(ASK) + 0.1); a(L(ASK) + 0.3, 'pop', 0.4);                                                       // ask box
 
 // ── this episode: one or two sounds per line, matched to what moves (see videos/tides/cues.js) ──
-// e.g. lab(5, 0.4); ding(L(6) + 1.6); scribble(L(9) + 1.2); sea(L(0), L(PROMISE) - L(0) + 0.6, 0.45);
+const water = (t, dur, g) => rec(t, 'water-rush', g || 0.16, 3, dur, 1.0, 'hiss', 0.08);       // the shower running
+const ticks = (t, n) => rec(t, 'clock-ticking', 0.22, 0, n, 1.0, 'tick', 0.15);
+const CH = (i, c) => L(i) + (T[i].end - T[i].start) * c;                                          // a caption chunk inside line i (approx.)
+water(L(0), L(1) - L(0), 0.14); ticks(L(1) + 0.2, 2.0); a(L(2) + 0.5, 'whoosh', 0.15);
+paper(L(4) + 0.15); lab(5, 0.7); a(L(6) + 0.2, 'tick', 0.2); ding(L(6) + 2.8); a(L(7) + 1.2, 'chime', 0.2);
+water(L(8), L(10) - L(8) + 0.4, 0.18); ding(L(9) + 1.0); lab(9, 1.7); a(L(10) + 0.6, 'whoosh', 0.12); a(L(10) + 2.4, 'pop', 0.25);
+a(L(11) + 0.2, 'pop', 0.3); a(L(12) + 1.4, 'whoosh', 0.14); lab(13, 0.4); water(L(13) + 1.4, 2.4, 0.12);
+rec(L(13) + 2.6, 'wind-gust', 0.28, 0.25, 1.6, 1.0, 'whoosh', 0.18); a(L(14) + 0.4, 'whoosh', 0.12); ding(L(14) + 2.6);
+ticks(L(15), 1.8); a(L(16) + 0.6, 'pop', 0.35); a(L(16) + 1.7, 'pop', 0.3); a(L(16) + 2.8, 'pop', 0.3); ticks(L(17), 1.0);
+scribble(L(18) + 3.2); paper(L(19) + 0.1); for (let k = 0; k < 6; k++) a(L(19) + 1.6 + k * 0.22, 'tick', 0.14); ding(L(19) + 5.2);
+a(L(20) + 0.9, 'whoosh', 0.12); ticks(L(20) + 2.5, 1.6); ding(L(20) + 4.1); ding(L(20) + 5.6);
+scribble(L(21) + 1.6); scribble(L(22) + 1.0); water(L(23), 1.2, 0.12); for (let k = 0; k < 3; k++) a(L(23) + 1.4 + k * 1.2, 'pop', 0.22); ding(L(24) + 2.2);
 
 // music plays only when sfx.py is run with --music, and that only when the user asked for music in this video
 const MUSIC = has('music-soft') ? 'music-soft' : null;
