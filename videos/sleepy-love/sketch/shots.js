@@ -124,6 +124,11 @@ function desk(t, k) {
     p.svg + R(90, 548, 460, 22, "#b08a5e", 2.4) + R(110, 570, 420, 110, "#c9a274", 2.4) + '<path d="M320 570 V680" stroke="' + INK + '" stroke-width="2"/>';
   s += P("M380 548 L392 490 L470 490 L478 548 Z", "#5a6470", 2.2) + R(372, 544, 116, 8, "#8f98a2", 1.6) + '<rect x="398" y="496" width="64" height="44" fill="' + f(0) + '" opacity="0"/>' + '<rect x="398" y="497" width="66" height="44" fill="#a9c3dc" opacity="' + f(.6 + .2 * Math.sin(t * 3)) + '"/>';
   s += R(150, 520, 70, 28, "#fbf8f1", 1.6) + R(156, 512, 70, 28, "#fbf8f1", 1.6);
+  // the office wall clock, its hands racing: the whole long day going by
+  var cx = 520, cy = 330, mA = t * 150, hA = t * 12.5;
+  s += C(cx, cy, 50, "#fbf8f1", 3) + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function (i) { var a = i * Math.PI / 6, r0 = i % 3 ? 42 : 36; return '<path d="M' + f(cx + Math.sin(a) * r0) + ' ' + f(cy - Math.cos(a) * r0) + ' L' + f(cx + Math.sin(a) * 46) + ' ' + f(cy - Math.cos(a) * 46) + '" stroke="' + INK + '" stroke-width="' + (i % 3 ? 1.6 : 3) + '"/>'; }).join("") +
+    '<path d="M' + cx + ' ' + cy + ' L' + f(cx + Math.sin(hA * Math.PI / 180) * 24) + ' ' + f(cy - Math.cos(hA * Math.PI / 180) * 24) + '" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/>' +
+    '<path d="M' + cx + ' ' + cy + ' L' + f(cx + Math.sin(mA * Math.PI / 180) * 38) + ' ' + f(cy - Math.cos(mA * Math.PI / 180) * 38) + '" stroke="' + ORANGE + '" stroke-width="3.4" stroke-linecap="round"/>' + C(cx, cy, 4, INK, 0);
   return s;
 }
 function car(x, y, s, col) { return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(s) + ')', P("M-56 10 L-50 -10 L-30 -14 L-16 -34 L28 -34 L44 -14 L58 -10 L60 10 Z", col || "#c0573a", 2.2) + P("M-12 -30 L-4 -14 L22 -14 L16 -30 Z", "#cfe0e8", 1.6) + C(-32, 12, 11, "#3b3f4a", 2) + C(36, 12, 11, "#3b3f4a", 2)); }
@@ -188,6 +193,7 @@ function bedSleeper(t, snore) {
   s += PERSON.side(o).svg;
   s += P("M" + (BX + 170) + " " + (TOP - 30) + " C" + (BX + 260) + " " + (TOP - 70) + " " + (BX + 420) + " " + (TOP - 70) + " " + (BX + BW - 10) + " " + (TOP - 24) + " L" + (BX + BW - 10) + " " + TOP + " L" + (BX + 170) + " " + TOP + " Z", "#a9b9c8", 2.4);   // the blanket
   if (snore) for (var i = 0; i < 3; i++) { var p = (t * .9 + i / 3) % 1; s += G("", T("خ", BX + 70 + p * 30, TOP - 80 - p * 90, 22 + 16 * p, ORANGE, 800), Math.sin(p * Math.PI)); }
+  s += zzz(BX + 110, TOP - 70, t, 30);
   return s;
 }
 function airway(cl, t) {   // sagittal head and throat in an inset: cl 0..1 = the tongue falls back and shuts the airway
