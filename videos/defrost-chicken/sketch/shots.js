@@ -5,7 +5,7 @@ var W = [320, 393, 1], CUT = [320, 470, 1.9], ICEZ = [300, 470, 1.6];
 function hm(h) { var H = Math.floor(h), M = Math.floor((h - H) * 60 + 1e-6); return (H < 10 ? "0" : "") + H + ":" + (M < 10 ? "0" : "") + M; }
 function chickenOnCounter(o) { o = o || {}; var s = o.s || .62; return CK.plate(330, 452, 230, { drip: o.drip }) + CK.chicken(330, 452 - 56 * s + 2, s, { ice: o.ice == null ? 1 : o.ice, heat: o.heat }); }
 function kit(h, o) { o = o || {}; return paper() + CK.kitchen({ h: h, night: o.night }) + chickenOnCounter(o); }
-function cut(h, o) { o = o || {}; var st = o.st || CK.sim(h); return paper() + CK.readout(320, 160, st, o.time || hm(h), o.labels) + CK.cutChicken(320, 470, 1.9, st, { arrows: o.arrows, probe: 1 }) + (o.noLegend ? "" : CK.legend(320, 735)); }
+function cut(h, o) { o = o || {}; h = h + (window.__t % 40) * .004; var st = o.st || CK.sim(h); return paper() + CK.readout(320, 160, st, o.time || hm(h), o.labels) + CK.cutChicken(320, 470, 1.9, st, { arrows: o.arrows, probe: 1 }) + (o.noLegend ? "" : CK.legend(320, 735)); }
 function chip(txt, x, y, col, k) { k = pop(k); if (k <= 0) return ""; var w = txt.length * 15 + 34; return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k) + ')', '<rect x="' + f(-w / 2) + '" y="-21" width="' + w + '" height="42" rx="8" fill="' + col + '"/>' + T(txt, 0, 9, 22, "#fbf8f1", 800)); }
 function mom(face, arms, x, y, s) { return PERSON.front({ x: x || 250, y: y || 548, s: s || 1.45, breath: .5 + .5 * Math.sin(window.__t * 1.6), outfit: { base: "woman", over: "apron", colors: { apron: "#f4f2ec" } }, face: face, arms: arms }).svg; }
 var MOM_HOLD = [{ to: [240, 456], hand: "relaxed", bend: -1 }, { to: [420, 456], hand: "relaxed", bend: 1 }];
@@ -20,8 +20,8 @@ shot([5, 4], still(320, 393, 1), function (u, d, t) { return paper() + CK.thermo
 shot(6, still(320, 393, 1), function (u, d, t) { return kit(8.0); });
 shot([6, 2], fly(W, [330, 420, 2.2], 1.8), function (u, d, t) { return kit(8.0) + draw("M170 " + 414 + " H490", at(u, 1.2, .6), ORANGE, 4, ' stroke-dasharray="12 8"'); });
 // 7 · 08:00 — the chicken −18, the kitchen 20
-shot(7, still(W[0], W[1], W[2]), function (u, d, t) { return cut(8, { noLegend: false }); });
-shot([7, 2], still(W[0], W[1], W[2]), function (u, d, t) { return cut(8) + chip("المطبخ 20°", 320, 290, ORANGE, at(u, .1, .3)); });
+shot(7, still(W[0], W[1], W[2]), function (u, d, t) { return cut(8, { arrows: 1 }); });
+shot([7, 2], still(W[0], W[1], W[2]), function (u, d, t) { return cut(8, { arrows: 1 }) + chip("المطبخ 20°", 320, 290, ORANGE, at(u, .1, .3)); });
 // 8 · heat comes in from outside… like a plate of rice in the microwave
 shot(8, still(W[0], W[1], W[2]), function (u, d, t) { var h = lerp(8, 10, at(u, 0, d + 2)); return cut(h, { arrows: 1 }); });
 shot([8, 2], still(W[0], W[1], W[2]), function (u, d, t) { var h = lerp(9.4, 10.2, at(u, 0, d + 1)); return cut(h, { arrows: 1 }) + iconBox(510, 300, 190, G("translate(0 20) scale(.8)", CK.ricePlate(0, 0, 1)), at(u, .1, .3)); });
@@ -55,12 +55,12 @@ shot(15, still(W[0], W[1], W[2]), function (u, d, t) { return cut(lerp(14.8, 15.
 shot([15, 2], fly(W, ICEZ, 1.8), function (u, d, t) { return cut(15.92, { arrows: 1 }) + chip("آخر تلج", 300, 600, BLUE, at(u, 1.2, .3)); });
 // 16 · the skin sat in the danger zone for nearly five hours — the day as two curves
 shot(16, fly(ICEZ, W, 1.8), function (u, d, t) { return paper() + CK.chart(110, 180, 460, 380, lerp(8, 16, at(u, 0, d + 1.5))); });
-shot([16, 1], still(W[0], W[1], W[2]), function (u, d, t) { return paper() + CK.chart(110, 180, 460, 380, 16) + measure(240, 160, 570, 160, at(u, 0, .8), "") + G("", T("قرب 5 ساعات", 405, 140, 30, ORANGE, 800), at(u, .6, .3)); });
+shot([16, 1], still(W[0], W[1], W[2]), function (u, d, t) { return paper() + CK.chart(110, 180, 460, 380, 16, {}) + G("", '<circle cx="' + f(240 + 330 * ((t * .25) % 1)) + '" cy="196" r="7" fill="' + ORANGE + '"/>', .8) + measure(240, 160, 570, 160, at(u, 0, .8), "") + G("", T("قرب 5 ساعات", 405, 140, 30, ORANGE, 800), at(u, .6, .3)); });
 // 17 · the fix? the fridge
 shot(17, still(W[0], W[1], W[2]), function (u, d, t) { return paper() + CK.fridgeOpen(320, 400, 1.15, { ice: 1 }); });
 // 18 · the fridge never passes 4 °C, so the chicken never enters the danger zone; it takes about a day
-shot(18, still(W[0], W[1], W[2]), function (u, d, t) { var hh = lerp(0, 20.6, at(u, 0, d + 2)), st = CK.simF(hh); return paper() + CK.readout(320, 160, st, hm((22 + hh) % 24), { l2: hh < 2 ? "بالليل" : "تاني يوم" }) + CK.cutChicken(320, 470, 1.9, st, { probe: 1 }) + CK.legend(320, 735) + chip("التلاجة 4°", 320, 290, BLUE, at(u, .1, .3)); });
-shot([18, 3], still(W[0], W[1], W[2]), function (u, d, t) { var st = CK.simF(20.6); return paper() + CK.readout(320, 160, st, "18:32", { l2: "تاني يوم" }) + CK.cutChicken(320, 470, 1.9, st, { probe: 1 }) + CK.legend(320, 735) + chip("حوالي 21 ساعة", 320, 290, INK, at(u, .1, .3)); });
+shot(18, still(W[0], W[1], W[2]), function (u, d, t) { var hh = lerp(0, 20.6, at(u, 0, d + 2)) + (t % 40) * .004, st = CK.simF(hh); return paper() + CK.readout(320, 160, st, hm((22 + hh) % 24), { l2: hh < 2 ? "بالليل" : "تاني يوم" }) + CK.cutChicken(320, 470, 1.9, st, { probe: 1 }) + CK.legend(320, 735) + chip("التلاجة 4°", 320, 290, BLUE, at(u, .1, .3)); });
+shot([18, 3], still(W[0], W[1], W[2]), function (u, d, t) { var st = CK.simF(20.6 + u * .02); return paper() + CK.readout(320, 160, st, hm((18.53 + u * .02) % 24), { l2: "تاني يوم" }) + CK.cutChicken(320, 470, 1.9, st, { probe: 1 }) + CK.legend(320, 735) + chip("حوالي 21 ساعة", 320, 290, INK, at(u, .1, .3)); });
 // 19 · so from the freezer to the fridge the night before, cook it the next day
 shot(19, still(W[0], W[1], W[2]), function (u, d, t) { var k = at(u, .4, 1.4); return paper() + CK.kitchen({ h: 22, night: true }) + tag("فريزر", 600, 120, 1, 18, BLUE) + tag("تلاجة", 600, 560, 1, 18, BLUE) +
   '<path d="M560 200 Q480 330 560 440" stroke="' + BLUE + '" stroke-width="4" fill="none" stroke-dasharray="10 8"/>' + G("translate(" + f(lerp(560, 560, k)) + " " + f(lerp(200, 440, k)) + ") translate(" + f(-80 * Math.sin(k * Math.PI)) + " 0) scale(.42)", CK.chicken(0, 0, 1, { ice: 1 })); });

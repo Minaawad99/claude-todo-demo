@@ -88,6 +88,9 @@ function chicken(x, y, s, o) {
     g += G("", '<path d="' + PTH(bodyPts(), true) + '" fill="' + FROST + '" opacity=".3" stroke="' + FROST + '" stroke-width="7"/>', ice);
     for (var j = 0; j < 9; j++) { var cx = -100 + rnd(j + 7) * 190, cy = -60 + rnd(j + 19) * 80, r = 4 + rnd(j) * 3, a = t * .3 + j; g += G("translate(" + f(cx) + " " + f(cy) + ") rotate(" + f(a * 20) + ")", '<path d="M' + -r + ' 0 H' + r + ' M0 ' + -r + ' V' + r + ' M' + f(-r * .7) + ' ' + f(-r * .7) + ' L' + f(r * .7) + ' ' + f(r * .7) + ' M' + f(r * .7) + ' ' + f(-r * .7) + ' L' + f(-r * .7) + ' ' + f(r * .7) + '" stroke="' + ICED + '" stroke-width="1.6" stroke-linecap="round"/>', ice * (.55 + .45 * Math.sin(t * 2 + j))); }
   }
+  // cold vapour off the frozen bird, warm steam off the cooked one: slow curls rising
+  if (ice > .3 || o.cooked) for (var v = 0; v < 4; v++) { var vu = (t * .35 + v / 4) % 1, vx = -70 + v * 50 + 10 * Math.sin(t + v);
+    g += G("", '<path d="M' + f(vx) + ' ' + f(-80 - vu * 90) + ' q14 -16 0 -32 t0 -32" stroke="' + (o.cooked ? "#b8ad98" : "#cfe2ee") + '" stroke-width="8" fill="none" stroke-linecap="round"/>', .9 * Math.sin(vu * Math.PI)); }
   return G("translate(" + f(x) + " " + f(y) + ") scale(" + f(s) + ")", g);
 }
 function plate(x, y, w, o) { o = o || {}; var g = ell(x, y + 6, w / 2, w * .1, "#f6f3ec", 2.4) + ell(x, y, w * .4, w * .07, "#fbf9f4", 1.6);
@@ -110,7 +113,8 @@ function cutChicken(x, y, s, st, o) {
     g += '<path d="' + PTH(pts, true) + '" fill="' + colAt(T, isIce) + '" stroke="none"/>';
   }
   // meat fibres (faint arcs) and the skin line
-  for (var m = 1; m < 5; m++) { var sc2 = lerp(1, cav, m / 5); g += '<path d="' + PTH(bp.map(function (p) { return [cx + (p[0] - cx) * sc2, cy + (p[1] - cy) * sc2]; }), true) + '" fill="none" stroke="#ffffff" stroke-width="1" opacity=".35" stroke-dasharray="14 10"/>'; }
+  for (var m = 1; m < 5; m++) { var sc2 = lerp(1, cav, m / 5); g += '<path d="' + PTH(bp.map(function (p) { return [cx + (p[0] - cx) * sc2, cy + (p[1] - cy) * sc2]; }), true) + '" fill="none" stroke="#ffffff" stroke-width="1.2" opacity=".4" stroke-dasharray="14 10" stroke-dashoffset="' + f((t * 9 * (m % 2 ? 1 : -1)) % 24) + '"/>'; }
+  if (st.s >= 8) g += '<path d="' + PTH(bp, true) + '" fill="none" stroke="' + DANGER + '" stroke-width="' + f(10 + 4 * Math.sin(t * 2.4)) + '" opacity="' + f(.25 + .15 * Math.sin(t * 2.4)) + '"/>';
   g += '<path d="' + PTH(bp, true) + '" fill="none" stroke="' + INK + '" stroke-width="2.6"/>';
   g += '<path d="' + PTH(bp.map(function (p) { return [cx + (p[0] - cx) * .965, cy + (p[1] - cy) * .965]; }), true) + '" fill="none" stroke="#f6e7c8" stroke-width="3" opacity=".9"/>';   // the yellowish skin layer
   // the cavity: hollow, ribs and the backbone
@@ -119,10 +123,12 @@ function cutChicken(x, y, s, st, o) {
   for (var r = 0; r < 6; r++) { var rx = cx - 44 + r * 17; g += line([[rx, cy + 22], [rx + 4, cy - 2], [rx + 2, cy - 26]], BONE, 4) + line([[rx, cy + 22], [rx + 4, cy - 2], [rx + 2, cy - 26]], "#a99878", 1); }
   g += '<path d="M' + f(cx - 58) + ' ' + f(cy + 19) + ' H' + f(cx + 50) + '" stroke="' + BONE + '" stroke-width="7" stroke-linecap="round"/><path d="M' + f(cx - 58) + ' ' + f(cy + 19) + ' H' + f(cx + 50) + '" stroke="#a99878" stroke-width="1.2" stroke-dasharray="6 6"/>';
   // heat arrows from the room into the skin
-  if (o.arrows) { for (var a = 0; a < 9; a++) { var ang = Math.PI * (1.05 + a * .11), R0 = 175, R1 = 128, u = ((t * .5 + a * .13) % 1); var p0 = [cx + Math.cos(ang) * R0, cy + Math.sin(ang) * R0 * .75], p1 = [cx + Math.cos(ang) * R1, cy + Math.sin(ang) * R1 * .7];
-      var pm = [lerp(p0[0], p1[0], u * .6), lerp(p0[1], p1[1], u * .6)]; g += G("", '<path d="M' + f(pm[0]) + ' ' + f(pm[1]) + ' L' + f(lerp(pm[0], p1[0], .55)) + ' ' + f(lerp(pm[1], p1[1], .55)) + '" stroke="' + ORANGE + '" stroke-width="3" stroke-linecap="round"/>', o.arrows * (1 - u * .6)); } }
+  if (o.arrows) { for (var a = 0; a < 18; a++) { var ang = Math.PI * (.98 + a * .061), R0 = 188, R1 = 122, u = ((t * .85 + a * .37) % 1);
+      var p0 = [cx + Math.cos(ang) * R0, cy + Math.sin(ang) * R0 * .78], p1 = [cx + Math.cos(ang) * R1, cy + Math.sin(ang) * R1 * .72];
+      var pa = [lerp(p0[0], p1[0], u * .7), lerp(p0[1], p1[1], u * .7)], pb = [lerp(p0[0], p1[0], Math.min(1, u * .7 + .32)), lerp(p0[1], p1[1], Math.min(1, u * .7 + .32))];
+      g += G("", '<path d="M' + f(pa[0]) + ' ' + f(pa[1]) + ' L' + f(pb[0]) + ' ' + f(pb[1]) + '" stroke="' + ORANGE + '" stroke-width="9" stroke-linecap="round"/>', o.arrows * Math.min(1, 3 * Math.sin(u * Math.PI))); } }
   // the probe marks: outside (on the skin) and middle (deepest meat)
-  if (o.probe) { g += '<circle cx="' + f(cx - 40) + '" cy="' + f(cy - 58) + '" r="5" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="2"/>' + '<circle cx="' + f(cx + 2) + '" cy="' + f(cy - 34) + '" r="5" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="2"/>'; }
+  if (o.probe) { var pr = (t * .8) % 1; g += '<circle cx="' + f(cx - 40) + '" cy="' + f(cy - 58) + '" r="' + f(5 + 12 * pr) + '" fill="none" stroke="' + INK + '" stroke-width="1.4" opacity="' + f(.6 * (1 - pr)) + '"/><circle cx="' + f(cx + 2) + '" cy="' + f(cy - 34) + '" r="' + f(5 + 12 * ((pr + .5) % 1)) + '" fill="none" stroke="' + INK + '" stroke-width="1.4" opacity="' + f(.6 * (1 - (pr + .5) % 1)) + '"/>'; g += '<circle cx="' + f(cx - 40) + '" cy="' + f(cy - 58) + '" r="5" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="2"/>' + '<circle cx="' + f(cx + 2) + '" cy="' + f(cy - 34) + '" r="5" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="2"/>'; }
   return G("translate(" + f(x) + " " + f(y) + ") scale(" + f(s) + ")", g);
 }
 // the three numbers over the cut: middle · clock · outside (as the source video's readout, in Arabic)
@@ -145,6 +151,7 @@ function clock(x, y, r, h, dark) {
   for (var i = 0; i < 12; i++) { var a = i * Math.PI / 6; g += '<path d="M' + f(x + Math.cos(a) * r * .82) + ' ' + f(y + Math.sin(a) * r * .82) + ' L' + f(x + Math.cos(a) * r * .94) + ' ' + f(y + Math.sin(a) * r * .94) + '" stroke="' + INK + '" stroke-width="' + (i % 3 ? 1.5 : 3) + '"/>'; }
   g += '<path d="M' + f(x) + ' ' + f(y) + ' L' + f(x + Math.cos(hA) * r * .5) + ' ' + f(y + Math.sin(hA) * r * .5) + '" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/>';
   g += '<path d="M' + f(x) + ' ' + f(y) + ' L' + f(x + Math.cos(mA) * r * .76) + ' ' + f(y + Math.sin(mA) * r * .76) + '" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>';
+  var sA = now() * Math.PI / 3 - Math.PI / 2; g += '<path d="M' + f(x - Math.cos(sA) * r * .15) + ' ' + f(y - Math.sin(sA) * r * .15) + ' L' + f(x + Math.cos(sA) * r * .82) + ' ' + f(y + Math.sin(sA) * r * .82) + '" stroke="' + ORANGE + '" stroke-width="1.6" stroke-linecap="round"/>';
   return g + circ(x, y, 4, INK, 0);
 }
 function kitchen(o) {
@@ -180,8 +187,9 @@ function thermo(x, y, H, o) {
   o = o || {}; var lo = -20, hi = 70, Y = function (T) { return y + H - (T - lo) / (hi - lo) * H; }, g = "";
   g += rect(x - 22, y - 16, 44, H + 32, "#fbf9f4", 3, 22) + circ(x, y + H + 40, 36, o.bulb || BLUE, 3);
   for (var T = -20; T <= 70; T += 10) g += '<path d="M' + f(x + 22) + ' ' + f(Y(T)) + ' h16" stroke="' + INK + '" stroke-width="2"/>' + num(T + "°", x + 44, Y(T) + 6, 16, INK, "start");
-  if (o.danger) g += G("", '<rect x="' + f(x - 12) + '" y="' + f(Y(63)) + '" width="24" height="' + f(Y(8) - Y(63)) + '" fill="' + ORANGE + '"/>', o.danger) + G("", '<path d="M' + f(x - 30) + ' ' + f(Y(63)) + ' h-14 V' + f(Y(8)) + ' h14" fill="none" stroke="' + ORANGE + '" stroke-width="3"/>', o.danger);
+  if (o.danger) g += G("", '<rect x="' + f(x - 12) + '" y="' + f(Y(63)) + '" width="24" height="' + f(Y(8) - Y(63)) + '" fill="' + ORANGE + '"/>', o.danger * (.65 + .35 * Math.abs(((now() * .8) % 2) - 1))) + G("", '<path d="M' + f(x - 30) + ' ' + f(Y(63)) + ' h-14 V' + f(Y(8)) + ' h14" fill="none" stroke="' + ORANGE + '" stroke-width="3"/>', o.danger);
   if (o.fridge) g += G("", '<rect x="' + f(x - 12) + '" y="' + f(Y(5)) + '" width="24" height="' + f(Y(0) - Y(5)) + '" fill="' + BLUE + '"/>', o.fridge);
+  var sh = (now() * .35) % 1; g += '<rect x="' + f(x - 3) + '" y="' + f(y + H - sh * H) + '" width="6" height="22" rx="3" fill="#ffffff" opacity="' + f(.5 * Math.sin(sh * Math.PI)) + '"/>';
   if (o.fill != null) { var yy = Y(o.fill); g += '<rect x="' + f(x - 6) + '" y="' + f(yy) + '" width="12" height="' + f(y + H + 16 - yy) + '" fill="' + (o.bulb || BLUE) + '"/>'; }
   (o.marks || []).forEach(function (m) { if (!(m[3] > 0)) return; g += G("", '<path d="M' + f(x - 30) + ' ' + f(Y(m[0])) + ' l-12 -8 v16 Z" fill="' + (m[2] || INK) + '"/>' + txt(m[1], x - 50, Y(m[0]) + 7, 20, m[2] || INK, 800, "end"), m[3]); });
   return g;
@@ -196,7 +204,7 @@ function bacterium(x, y, s, ang, o) {
   return G("translate(" + f(x) + " " + f(y) + ") rotate(" + f(ang) + ") scale(" + f(s) + ")", g);
 }
 function colony(x, y, n, s, seed, o) {   // n bacteria scattered in a cluster (n grows as they double)
-  var g = "", t = now(); for (var i = 0; i < n; i++) { var a = i * 2.399 + (seed || 0), r = 14 * Math.sqrt(i) * s; g += bacterium(x + Math.cos(a) * r + 2 * Math.sin(t * 1.3 + i), y + Math.sin(a) * r * .8, s, rnd(i + (seed || 0)) * 180, o); } return g;
+  var g = "", t = now(); for (var i = 0; i < n; i++) { var a = i * 2.399 + (seed || 0), r = 14 * Math.sqrt(i) * s; g += bacterium(x + Math.cos(a) * r + 4 * s * Math.sin(t * 1.3 + i), y + Math.sin(a) * r * .8 + 3 * s * Math.cos(t * 1.1 + i), s, rnd(i + (seed || 0)) * 180 + 14 * Math.sin(t * .9 + i * 1.7), o); } return g;
 }
 function toxin(x, y, s, k) { var g = ""; for (var i = 0; i < 6; i++) { var a = i * Math.PI / 3; g += '<path d="M' + f(x + Math.cos(a) * 9 * s) + ' ' + f(y + Math.sin(a) * 9 * s) + '" />'; } var pts = []; for (var j = 0; j < 6; j++) pts.push(f(x + Math.cos(j * Math.PI / 3) * 8 * s) + "," + f(y + Math.sin(j * Math.PI / 3) * 8 * s)); return G("", '<polygon points="' + pts.join(" ") + '" fill="' + TOX + '" stroke="' + INK + '" stroke-width="1.6"/>', k == null ? 1 : k); }
 
@@ -215,6 +223,8 @@ function iceCube(x, y, s, melt) {
   melt = melt || 0; var h = 70 * (1 - .5 * melt), g = ell(0, 6, 70, 14, WATER, 1.6);
   g += '<path d="M-40 0 V' + f(-h) + ' L-16 ' + f(-h - 20) + ' H52 V-20 L40 0 Z" fill="' + ICE + '" stroke="' + INK + '" stroke-width="2.4" stroke-linejoin="round"/>';
   g += '<path d="M-40 ' + f(-h) + ' H40 L52 ' + f(-h - 20) + ' M40 ' + f(-h) + ' V0" stroke="' + INK + '" stroke-width="2.4" fill="none"/><path d="M-30 ' + f(-h + 10) + ' l12 -6" stroke="#fff" stroke-width="3" stroke-linecap="round"/>';
+  var du = (now() * 1.2) % 1; g += '<path d="M44 ' + f(-14 + du * 30) + ' q7 9 0 14 q-7 -5 0 -14 Z" fill="' + WATER + '" stroke="' + INK + '" stroke-width="1.6" opacity="' + f(1 - du * .6) + '"/>';
+  g += '<ellipse cx="0" cy="6" rx="' + f(50 + 12 * du) + '" ry="' + f(9 + 3 * du) + '" fill="none" stroke="' + BLUE + '" stroke-width="2" opacity="' + f(1 - du) + '"/>';
   return G("translate(" + f(x) + " " + f(y) + ") scale(" + f(s) + ")", g);
 }
 
@@ -229,6 +239,7 @@ function fridgeOpen(x, y, s, o) {
   g += G("", chicken(0, 70, .62, { ice: o.ice == null ? .6 : o.ice }).replace(/^<g/, "<g"));
   g += '<path d="M-110 70 Q-104 150 0 152 Q104 150 110 70" fill="#e5edf2" stroke="' + INK + '" stroke-width="2.4" opacity=".92"/>';
   g += rect(-150, 180, 300, 90, "#eef1ea", 2, 6) + txt("خضار", 0, 235, 18, "#8b8574", 700);
+  for (var c2 = 0; c2 < 4; c2++) { var cu = (now() * .25 + c2 / 4) % 1; g += G("", '<path d="M' + f(-110 + c2 * 70) + ' ' + f(-270 + cu * 200) + ' q14 -10 28 0 t28 0" stroke="' + ICED + '" stroke-width="3" fill="none" stroke-linecap="round"/>', .7 * Math.sin(cu * Math.PI)); }
   return G("translate(" + f(x) + " " + f(y) + ") scale(" + f(s) + ")", g);
 }
 
@@ -236,10 +247,10 @@ function fridgeOpen(x, y, s, o) {
 function coldBowl(x, y, s, o) {
   o = o || {}; var t = now(), g = "";
   g += '<path d="M-190 -40 Q-180 120 0 126 Q180 120 190 -40 Z" fill="#e4e9ec" stroke="' + INK + '" stroke-width="3"/>';
-  g += '<path d="M-182 -16 Q0 ' + f(-6 + 3 * Math.sin(t * 2)) + ' 182 -16 Q172 112 0 118 Q-172 112 -182 -16 Z" fill="' + WATER + '" opacity=".75"/>';
+  g += '<path d="M-182 -16 Q0 ' + f(-6 + 9 * Math.sin(t * 2)) + ' 182 -16 Q172 112 0 118 Q-172 112 -182 -16 Z" fill="' + WATER + '" opacity=".75"/>';
   g += G("", '<path d="M-150 -46 Q-160 60 0 72 Q160 60 150 -46 Z" fill="#f6fbfd" opacity=".45" stroke="' + INK + '" stroke-width="1.6"/>' + chicken(0, 52, .78, { ice: o.ice == null ? .5 : o.ice }) + '<path d="M-150 -46 H150" stroke="' + INK + '" stroke-width="3"/><path d="M-150 -40 H150" stroke="' + ORANGE + '" stroke-width="2" stroke-dasharray="6 4"/>');
-  g += '<path d="M-182 -16 Q0 ' + f(-6 + 3 * Math.sin(t * 2)) + ' 182 -16" stroke="' + BLUE + '" stroke-width="2.4" fill="none"/>';
-  for (var i = 0; i < 4; i++) { var u = (t * .35 + i * .25) % 1; g += circ(-120 + i * 80, 100 - u * 100, 4, "#eef6fa", 1.2).replace(/<circle/, '<circle opacity="' + (1 - u).toFixed(2) + '"'); }
+  g += '<path d="M-182 -16 Q0 ' + f(-6 + 9 * Math.sin(t * 2)) + ' 182 -16" stroke="' + BLUE + '" stroke-width="2.4" fill="none"/>';
+  for (var i = 0; i < 4; i++) { var u = (t * .6 + i * .25) % 1; g += circ(-120 + i * 80, 100 - u * 100, 8, "#eef6fa", 1.6).replace(/<circle/, '<circle opacity="' + (1 - u).toFixed(2) + '"'); }
   g += '<path d="M-190 -40 Q-180 120 0 126 Q180 120 190 -40" fill="none" stroke="' + INK + '" stroke-width="3"/>' + ell(0, -40, 190, 14, "none", 3);
   return G("translate(" + f(x) + " " + f(y) + ") scale(" + f(s) + ")", g);
 }
@@ -253,10 +264,10 @@ function timer(x, y, r, k, label) {   // a kitchen timer dial filling k of 30 mi
 // ── a pot on the flame (the toxin beat) ──
 function potFlame(x, y, s, o) {
   o = o || {}; var t = now(), g = "";
-  for (var i = 0; i < 5; i++) { var fx = -80 + i * 40, hh = 40 + 10 * Math.sin(t * 7 + i * 2); g += '<path d="M' + (fx - 14) + ' 110 Q' + (fx - 12) + ' ' + f(110 - hh * .6) + ' ' + fx + ' ' + f(110 - hh) + ' Q' + (fx + 12) + ' ' + f(110 - hh * .6) + ' ' + (fx + 14) + ' 110 Z" fill="' + ORANGE + '" stroke="' + INK + '" stroke-width="1.8"/><path d="M' + (fx - 6) + ' 110 Q' + fx + ' ' + f(110 - hh * .5) + ' ' + (fx + 6) + ' 110 Z" fill="#e9b949"/>'; }
+  for (var i = 0; i < 5; i++) { var fx = -80 + i * 40, hh = 44 + 16 * Math.sin(t * 6 + i * 2); g += '<path d="M' + (fx - 14) + ' 110 Q' + (fx - 12) + ' ' + f(110 - hh * .6) + ' ' + fx + ' ' + f(110 - hh) + ' Q' + (fx + 12) + ' ' + f(110 - hh * .6) + ' ' + (fx + 14) + ' 110 Z" fill="' + ORANGE + '" stroke="' + INK + '" stroke-width="1.8"/><path d="M' + (fx - 6) + ' 110 Q' + fx + ' ' + f(110 - hh * .5) + ' ' + (fx + 6) + ' 110 Z" fill="#e9b949"/>'; }
   g += rect(-130, 110, 260, 16, "#5b5751", 2.4, 3);
   g += '<path d="M-120 -40 V60 Q-120 80 -100 80 H100 Q120 80 120 60 V-40 Z" fill="#9aa1a8" stroke="' + INK + '" stroke-width="3"/>' + rect(-128, -48, 256, 12, "#b6bcc2", 2.4, 4) + rect(-160, -30, 40, 12, "#5b5751", 2.4, 5) + rect(120, -30, 40, 12, "#5b5751", 2.4, 5);
-  for (var j = 0; j < 3; j++) { var u = (t * .5 + j * .33) % 1; g += G("", '<path d="M' + (-50 + j * 50) + ' ' + f(-60 - u * 60) + ' q8 -10 0 -20 t0 -20" stroke="#b8b0a0" stroke-width="3" fill="none" stroke-linecap="round"/>', 1 - u); }
+  for (var j = 0; j < 4; j++) { var u = (t * .9 + j * .25) % 1; g += G("", '<path d="M' + (-75 + j * 50) + ' ' + f(-60 - u * 90) + ' q12 -14 0 -28 t0 -28" stroke="#b8b0a0" stroke-width="7" fill="none" stroke-linecap="round"/>', Math.sin(u * Math.PI)); }
   return G("translate(" + f(x) + " " + f(y) + ") scale(" + f(s) + ")", g);
 }
 
@@ -277,6 +288,10 @@ function sinkSplash(o) {
   // the stream and the chicken in the basin
   g += chicken(320, top + 105, .8, {});
   g += '<path d="M352 ' + (top - 196) + ' Q350 ' + (top - 60) + ' 346 ' + (top + 52) + ' L368 ' + (top + 52) + ' Q366 ' + (top - 60) + ' 368 ' + (top - 196) + ' Z" fill="' + WATER + '" opacity=".8"/>';
+  for (var fl = 0; fl < 5; fl++) { var fu = (t * 1.6 + fl / 5) % 1; g += '<path d="M358 ' + f(top - 190 + fu * 230) + ' v26" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".8"/>'; }
+  var sp = (t * 1.5) % 1; g += '<ellipse cx="357" cy="' + (top + 52) + '" rx="' + f(14 + 40 * sp) + '" ry="' + f(5 + 12 * sp) + '" fill="none" stroke="' + BLUE + '" stroke-width="4" opacity="' + f(1 - sp) + '"/>';
+  for (var dd = 0; dd < 6; dd++) { var du = (t * .9 + dd / 6) % 1, dir2 = dd % 2 ? 1 : -1, ex2 = 357 + dir2 * (60 + dd * 40), dx2 = lerp(357, ex2, du), dy2 = top + 48 - 170 * 4 * du * (1 - du) + 40 * du;
+    g += '<path d="M' + f(dx2) + ' ' + f(dy2 - 9) + ' Q' + f(dx2 + 7) + ' ' + f(dy2) + ' ' + f(dx2) + ' ' + f(dy2 + 6) + ' Q' + f(dx2 - 7) + ' ' + f(dy2) + ' ' + f(dx2) + ' ' + f(dy2 - 9) + ' Z" fill="' + WATER + '" stroke="' + INK + '" stroke-width="1.6"/>'; }
   // droplets: arcs from the impact point out over the counter, each carrying bacteria
   var P0 = [357, top + 48];
   for (var i = 0; i < 14; i++) {
@@ -309,16 +324,17 @@ function chart(x, y, w, h, hNow, o) {
   for (var hh = h0; hh <= h1; hh += 2) g += num((hh < 10 ? "0" : "") + hh + ":00", X(hh), y + h + 26, 15, INK);
   g += txt("منطقة الخطر", x + w - 6, Y(8) - 10, 17, ORANGE, 800, "end");
   var ps = [], pm = []; for (var q = h0; q <= Math.min(hNow, h1) + 1e-6; q += .1) { var st = sim(q); ps.push([X(q), Y(st.s)]); pm.push([X(q), Y(Math.max(T0, st.m))]); }
-  if (ps.length > 1) { g += line(ps, ORANGE, 4) + line(pm, BLUE, 4) + circ(ps[ps.length - 1][0], ps[ps.length - 1][1], 6, ORANGE, 2) + circ(pm[pm.length - 1][0], pm[pm.length - 1][1], 6, BLUE, 2);
+  if (ps.length > 1) { g += line(ps, ORANGE, 4) + line(pm, BLUE, 4) + circ(ps[ps.length - 1][0], ps[ps.length - 1][1], 6 + 2 * Math.sin(now() * 4), ORANGE, 2) + circ(pm[pm.length - 1][0], pm[pm.length - 1][1], 6, BLUE, 2);
+    var tr = (now() * .3) % 1, ia = Math.floor(tr * (ps.length - 1)); g += circ(ps[ia][0], ps[ia][1], 9, "#f4ecdb", 3) + circ(pm[ia][0], pm[ia][1], 9, "#f4ecdb", 3);
     g += txt("البرّاني", ps[ps.length - 1][0] + 10, ps[ps.length - 1][1] - 12, 17, ORANGE, 800, "start") + txt("النص", pm[pm.length - 1][0] + 10, pm[pm.length - 1][1] + 24, 17, BLUE, 800, "start"); }
   return g;
 }
 // ── bacteria asleep in a block of ice (Zz), or awake ──
 function sleepers(x, y, s, awake) {
   var t = now(), g = rect(-110, -70, 220, 140, awake ? "none" : ICE, awake ? 0 : 2.4, 10);
-  if (!awake) g += '<path d="M-90 -50 l30 -8 M60 40 l24 -6" stroke="#fff" stroke-width="4" stroke-linecap="round"/>';
+  if (!awake) { var gl = (t * .5) % 1; g += '<path d="M-90 -50 l30 -8 M60 40 l24 -6" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M' + f(-120 + gl * 240) + ' -66 l-40 132" stroke="#ffffff" stroke-width="14" opacity="' + f(.55 * Math.sin(gl * Math.PI)) + '"/>'; }
   g += colony(0, 0, 5, 1.2, 2, { dead: false });
-  if (!awake) for (var i = 0; i < 3; i++) { var u = (t * .4 + i / 3) % 1; g += G("", txt("z", 60 + u * 40, -60 - u * 50, 18 + u * 10, BLUE, 800), 1 - u); }
+  if (!awake) for (var i = 0; i < 3; i++) { var u = (t * .4 + i / 3) % 1; g += G("", txt("z", 60 + u * 50, -60 - u * 70, 22 + u * 16, BLUE, 800), 1 - u); }
   return G("translate(" + f(x) + " " + f(y) + ") scale(" + f(s) + ")", g);
 }
 return { chicken: chicken, plate: plate, cutChicken: cutChicken, readout: readout, legend: legend, sim: sim, simF: simF, kitchen: kitchen, kitchenFront: kitchenFront, clock: clock,
