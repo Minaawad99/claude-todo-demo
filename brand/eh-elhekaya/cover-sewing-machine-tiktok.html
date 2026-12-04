@@ -1,22 +1,31 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>TikTok cover — sewing machine («لو»)</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@800;900&display=swap" rel="stylesheet">
 <style>
-  /* the reel cover in the «لو» look: the video's own frame (line 17, the machine racing and the man shocked),
-     caption hidden, dark fades top and bottom for the text. Text stays inside y 120–840, clear of the right-hand buttons. */
+  /* the channel's cover style: the image full bleed over a blurred, darkened copy; Cairo everywhere; a dark «إيه الحكاية؟» pill,
+     a huge white/yellow headline, a yellow sub-line, one inset circle with a thick orange ring showing the mechanism
+     (the stitch forming: the red loop round the bobbin), a second headline low down and a white answer pill. */
   body { margin: 0; background: #000; }
-  .cover { position: relative; width: 540px; height: 960px; overflow: hidden; }
-  #art { position: absolute; left: 0; top: 0; width: 540px; height: 960px; }
-  .fade { position: absolute; left: 0; right: 0; pointer-events: none; }
-  .t { position: absolute; left: 24px; right: 64px; margin: 0; text-align: center; text-shadow: 0 3px 10px rgba(0,0,0,.7); }
+  .cover { position: relative; width: 540px; height: 960px; overflow: hidden; font-family: 'Cairo', sans-serif; }
+  .bgb { position: absolute; inset: -30px; background: url(cover-sewing-machine-art.png) center/cover; filter: blur(14px) brightness(.55); }
+  .bg { position: absolute; inset: 0; background: url(cover-sewing-machine-art.png) center/cover; }
+  .fade { position: absolute; left: 0; right: 0; }
+  .c { position: absolute; left: 20px; right: 60px; text-align: center; margin: 0; color: #fff; text-shadow: 0 4px 0 rgba(0,0,0,.55), 0 6px 18px rgba(0,0,0,.8); }
+  .y { color: #f2c230; }
+  .tag { position: absolute; top: 118px; left: 50%; transform: translateX(-60%); background: #1b1d22; border: 1.5px solid rgba(255,255,255,.18); color: #fff; font: 800 16px/1 'Cairo'; padding: 7px 16px 9px; border-radius: 20px; }
+  .inset { position: absolute; left: 140px; top: 300px; width: 210px; height: 210px; border-radius: 50%; border: 9px solid #f08a1e; box-shadow: 0 0 30px 8px rgba(240,138,30,.65), 0 8px 24px rgba(0,0,0,.6);
+           background: url(cover-sewing-machine-inset.png) 50% 50%/200% auto; }
+  .ans { position: absolute; left: 50%; transform: translateX(-56%); top: 790px; background: #fff; color: #1b1d22; font: 800 23px/1.3 'Cairo'; padding: 6px 22px 10px; border-radius: 28px; white-space: nowrap; box-shadow: 0 6px 16px rgba(0,0,0,.5); }
 </style></head><body>
 <div class="cover">
-  <img id="art" src="cover-sewing-machine-art.png" alt="">
-  <div class="fade" style="top:0;height:330px;background:linear-gradient(#000e,#0009 70%,#0000)"></div>
-  <div class="fade" style="top:660px;height:300px;background:linear-gradient(#0000,#000c 35%,#000f)"></div>
-  <p class="t" style="top:132px;font:600 15px 'Noto Sans Arabic';color:#d9d4c8">إيه الحكاية؟</p>
-  <p class="t" style="top:154px;font:900 34px/1.2 'Noto Sans Arabic';color:#fff">تعمل مكنة خياطة إزاي؟</p>
-  <p class="t" style="top:214px;font:800 24px/1.3 'Noto Sans Arabic';color:#f2c230">من إبرة وخيط بس!</p>
-  <p class="t" style="top:722px;font:800 34px/1.35 'Noto Sans Arabic';color:#fff"><span style="color:#f2c230">٥٥٠٠</span> غرزة في الدقيقة<br><span style="font-size:24px;color:#d9d4c8">والإبرة بتوصل ٣٠٠ درجة!</span></p>
+  <div class="bgb"></div><div class="bg"></div>
+  <div class="fade" style="top:0;height:360px;background:linear-gradient(#000d,#0008 70%,#0000)"></div>
+  <div class="fade" style="top:560px;height:400px;background:linear-gradient(#0000,#000b 40%,#000e)"></div>
+  <div class="tag">إيه الحكاية؟</div>
+  <p class="c" style="top:156px;font:900 41px/1.2 'Cairo'">تعمل <span class="y">مكنة خياطة</span> إزاي؟</p>
+  <p class="c y" style="top:222px;font:800 24px/1.3 'Cairo'">من إبرة وخيط… وهقولك إزاي</p>
+  <div class="inset"></div>
+  <p class="c" style="top:668px;font:900 42px/1.2 'Cairo'"><span class="y">٥٥٠٠</span> غرزة في الدقيقة!</p>
+  <div class="ans">والإبرة بتوصل ٣٠٠ درجة 🔥</div>
 </div>
 </body></html>
