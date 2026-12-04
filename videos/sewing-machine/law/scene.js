@@ -1,345 +1,343 @@
-/* «تعمل مكنة خياطة إزاي؟» in the «لو» look (videos/_reference/law), on the shared kit (videos/_templates/law/kit.js).
-   A tailor's shop cut open: the tailor sits behind an iron treadle table, facing us, his face above the machine's arm and
-   his hands on the cloth under it. We see the machine from its back (the handwheel on our left, the needle on our right),
-   and its bed is cut open in front so the hook and the bobbin show under the needle. The machine grows line by line; the
-   close-ups push in on the needle, the hook and his hands (person kit hands, five fingers and nails, drawn big with thin
-   outlines via o.line). World units: the 1080×1920 frame at zoom 1; the tailor is 4.4× the kit size (≈1760 units = 1.75 m). */
+/* «تعمل مكنة خياطة إزاي؟» in the «لو» look, on the shared kit (videos/_templates/law/kit.js). Version 2: the machine only.
+   Two views, one world:
+   • the machine, front view, big: needle head on the left, pillar and handwheel on the right, on a wooden table (world units,
+     the 1080×1920 frame at zoom 1). The thread path is drawn on its face, with light dashes running along the thread toward
+     the needle so the viewer sees the thread flow.
+   • the stitch close-up: a cross-section cut through the needle hole, drawn in its own 1080×1920 frame and shrunk 5× onto the
+     needle (camera zoom 5 = the close-up fills the frame). Two cloth layers on the needle plate, the needle, the red needle
+     thread, and under the plate the chain looper or the rotary hook round the bobbin case with the blue bobbin thread. The
+     stitch forms step by step: loop, hook, round the bobbin, pulled tight in the middle of the cloth. */
 (function () {
-  var K = window.LAW, clamp = K.clamp, ease = K.ease, lerp = K.lerp, hash = K.hash, f = K.f, R = K.R, P = K.P, F = K.F, C = K.C, T = K.T, INK = K.INK;
-  var pill = K.pill, xmark = K.xmark, vmark = K.vmark, ring = K.ring, shot = K.shot, has = K.has, L = K.L;
-  var FY = 1750, TY = 1190, TX = 640, TY0 = 559, MS = 0.5, LX = TX - 755 * MS;   // the machine is drawn in its own units, mirrored and halved into the room
-  // the machine (back view): bed top (needle plate) at BY, arm, pillar on the left, head on the right, needle at NX
-  var BY = 1150, NX = 755, HX0 = 690, HX1 = 800, AY0 = 930, AY1 = 1000, PX0 = 262, PX1 = 380, WX = 205, WY = 965, WR = 78;
-  var HC = [NX, 1207], CLOTHT = 1128;   // hook centre; top of the two cloth layers (cross-section) — bottom is BY
-  var SL = 26;                            // stitch length on screen (drawn big, as the references do)
+  var K = window.LAW, clamp = K.clamp, ease = K.ease, lerp = K.lerp, f = K.f, R = K.R, P = K.P, F = K.F, C = K.C, T = K.T, INK = K.INK;
+  var pill = K.pill, xmark = K.xmark, vmark = K.vmark, ring = K.ring, shot = K.shot, has = K.has, PI = Math.PI;
+  var RED = ["#e8402c", "#7a1a12"], BLUE = ["#3a8ae0", "#123a6a"];
+  function thr(d, c, w, x) { return P(d, c[1], w + 3.5, x) + P(d, c[0], w, x) + P(d, "#fff", Math.max(1, w * 0.28), ' opacity=".4"' + (x || "")); }
+  function flow(d, w, off, gap) { return P(d, "#fff", Math.max(1.2, w * 0.5), ' stroke-dasharray="' + f(w * 0.9) + ' ' + f(gap || w * 7) + '" stroke-dashoffset="' + f(-off) + '" opacity=".9"'); }
+  function pts(a) { return "M" + a.map(function (q) { return f(q[0]) + " " + f(q[1]); }).join(" L"); }
 
-  // ── time: needle cycles and cloth feed, integrated so speed changes never jump ──
-  var RATE = { 2: 0.8, 3: 0.7, 4: 0.6, 5: 0.6, 7: 0.25, 8: 0.5, 9: 0.9, 10: 0.8, 11: 0.9, 12: 0.8, 15: 1.2, 16: 1.6, 17: 11, 18: 9, 19: 9, 20: 1, 21: 0.5 };
-  var FEED = { 5: 1, 7: 1, 8: 1, 10: 1, 11: 1, 12: 1, 15: 1, 16: 1, 17: 1, 18: 1, 19: 1, 20: 1, 21: 1 };
+  // ── time: needle cycles, and the cloth fed one stitch per cycle while the feed is on ──
   var LN = window.TIMING.lines;
   function lineAt(t) { var i = 0; while (i < LN.length - 1 && LN[i + 1].start <= t) i++; return i; }
-  function rate(t) { var i = lineAt(t), r = RATE[i] || 0, u = t - LN[i].start;
-    if (i === 2) r *= clamp((u - 1.6) / 0.8);              // the machine lands first, then he turns the wheel
-    if (i === 15) r = u < 2.6 ? 1.1 : 2.2;                  // treadle, then the motor
-    if (i === 7) r = u > 2.6 ? 0.25 : 0;
-    return r; }
-  // integrate once at load: needle cycles and fed cycles every 1/60 s
-  var DT = 1 / 60, CYC = [0], FCYC = [0], DUR = window.TIMING.duration + 3;
-  for (var it = 1; it * DT <= DUR; it++) { var tt = (it - 1) * DT, rr = rate(tt), li = lineAt(tt); CYC.push(CYC[it - 1] + rr * DT); FCYC.push(FCYC[it - 1] + (FEED[li] ? rr * DT : 0)); }
-  function clock(t) { var x = Math.max(0, t / DT), i = Math.min(CYC.length - 2, Math.floor(x)), k = x - i; return { cyc: lerp(CYC[i], CYC[i + 1], k), fcyc: lerp(FCYC[i], FCYC[i + 1], k) }; }
-  var FC8 = clock(LN[8].start).fcyc, FC5 = clock(LN[5].start).fcyc;
-  function needleY(ph) { return 1104 + 92 * (1 - Math.cos(ph * 2 * Math.PI)) / 2 - 0; }   // tip: 1104 up … 1196 down (46 under the plate)
-  // cloth moves only while the needle is up (phase 0.75 → 1 → 0.25): a step of SL per stitch
-  function feedOff(fc) { var n = Math.floor(fc), fr = fc - n, k = fr < 0.7 ? 0 : ease((fr - 0.7) / 0.3); return (n + k) * SL; }
+  function rate(t) { var i = lineAt(t), u = t - LN[i].start;
+    switch (i) { case 0: return 0.6; case 1: return u < 1.8 ? 0.8 : 0.32; case 2: return 0.8 * clamp((u - 1.4) / 0.6); case 3: return 0.4; case 4: return u < 1.8 ? 0 : 0.42;
+      case 5: return 0.45; case 6: case 7: case 13: case 14: return 0; case 8: return 0.3; case 9: return 0.8; case 10: return 0.55; case 11: return 0.8; case 12: return 0.8;
+      case 15: return u < 2.6 ? 1.1 : 2.2; case 16: return 1.4; case 17: return 11; case 18: case 19: return 9; case 20: return 1; case 21: return 0.6; default: return 0.5; } }
+  function feedOn(t) { var i = lineAt(t), u = t - LN[i].start; return i <= 1 || i === 5 || i === 8 || (i === 10 && u > 1.2) || i === 11 || i === 12 || i >= 15; }
+  var DT = 1 / 60, CYC = [0], FD = [0], FO = [1], DUR = window.TIMING.duration + 3;
+  for (var it = 1; it * DT <= DUR; it++) { var tt = (it - 1) * DT, c0 = CYC[it - 1], c1 = c0 + rate(tt) * DT;
+    CYC.push(c1); FD.push(FD[it - 1] + (Math.floor(c1) > Math.floor(c0) && feedOn(tt) ? 1 : 0)); FO.push(feedOn(tt) ? 1 : 0); }
+  function clock(t) { var x = Math.max(0, t / DT), i = Math.min(CYC.length - 2, Math.floor(x)), cyc = lerp(CYC[i], CYC[i + 1], x - i), ph = cyc - Math.floor(cyc);
+    var kf = FO[i] && ph > 0.7 ? ease((ph - 0.7) / 0.3) : 0; return { cyc: cyc, ph: ph, fed: FD[i] + kf, n: FD[i] }; }
+  function fedAt(line) { return clock(LN[line].start + 0.001).n; }
+  var F0 = { run: 0, chain: fedAt(5), lock: fedAt(8) };
+  // the rotary hook turns twice per stitch, fast while it carries the loop (phase .58 → .86), slower the rest of the cycle
+  function hookAng(cyc) { var n = Math.floor(cyc), ph = cyc - n, g = ph < 0.58 ? (ph + 0.14) / 0.72 : ph < 0.86 ? 1 + (ph - 0.58) / 0.28 : 2 + (ph - 0.86) / 0.72;
+    return -90 + 360 * (2 * n + g - 1); }
 
-  // ── the room: a tailor's shop, warm wall, a window with a palm, shelves of fabric rolls, a hanging lamp ──
-  var ROLLS = ["#c0392b", "#2f6f9f", "#e2b035", "#3aa05a", "#9a5fb0", "#e07a3a", "#5a6b80", "#d79b8e"];
-  function room(t) {
-    var s = '<rect x="-900" y="-1400" width="2900" height="' + (FY + 1400) + '" fill="url(#wallT)" stroke="none"/>';
-    for (var i = 0; i < 26; i++) s += P("M" + (-880 + i * 110) + " -1400 V" + FY, "#cdb48e", 3, ' opacity=".35"');
-    // window: sky, the sun glow, a palm and the far town
-    s += '<g filter="url(#sh)">' + R(-40, 330, 330, 420, "#8a5a30", { rx: 6, sw: 4 }) + '</g>' + R(-22, 348, 294, 384, "url(#sky)", { sw: 3 });
-    s += '<clipPath id="win"><rect x="-22" y="348" width="294" height="384"/></clipPath><g clip-path="url(#win)">' + C(230, 400, 120 + 6 * Math.sin(t), "url(#sun)") +
-      R(-30, 610, 90, 130, "#d9cfc0", { sw: 0 }) + R(70, 580, 70, 160, "#cfc4b2", { sw: 0 }) + R(150, 630, 120, 110, "#d9cfc0", { sw: 0 }) +
-      '<g transform="translate(60 0) scale(.55) translate(0 ' + (-(2000 - 1340)) + ')">' + K.palm(80, t, 1) + '</g>' +
-      '<g transform="translate(' + f(((t * 10) % 400) - 120) + ' 420)"><path d="M-60 20 C-70 20 -70 0 -54 -2 C-52 -20 -24 -26 -14 -12 C-6 -28 26 -26 28 -6 C44 -9 52 4 46 16 Z" fill="#fff" stroke="#c9d6e2" stroke-width="3"/></g></g>';
-    s += P("M125 348 V732 M-22 540 H272", "#8a5a30", 10) + R(-50, 740, 350, 22, "#a8743e", { sw: 3 });
-    // shelves with fabric rolls (seen end-on)
-    for (var sh = 0; sh < 3; sh++) { var y = 400 + sh * 150; s += R(330, y + 60, 300, 18, "#8a5a30", { sw: 3 });
-      for (var r = 0; r < 5; r++) { var col = ROLLS[(sh * 5 + r) % ROLLS.length], cx = 362 + r * 54; s += C(cx, y + 34, 26, col, { st: INK, sw: 3 }) + C(cx, y + 34, 10, "#f4ead6", { st: INK, sw: 2 }) + '<path d="M' + (cx - 18) + ' ' + (y + 22) + ' a22 22 0 0 1 20 -8" stroke="#fff" stroke-width="4" fill="none" opacity=".45"/>'; } }
-    // a tape measure and scissors hanging on a nail
-    s += C(1010, 380, 6, "#5a4a3a") + P("M1010 380 q-30 80 -10 200 M1010 380 q30 70 14 190", "#e8c23a", 12) + P("M1010 380 q-30 80 -10 200 M1010 380 q30 70 14 190", INK, 1.5, ' stroke-dasharray="2 14"');
-    // the hanging lamp over the machine
-    s += P("M" + LX + " -1400 V520", INK, 4) + F("M" + (LX - 70) + " 600 Q" + LX + " 500 " + (LX + 70) + " 600 Z", "#2f6f5a", { sw: 3 }) + C(LX, 600, 18, "#fff6c0", { st: INK, sw: 2 });
-    s += '<path d="M' + (LX - 70) + ' 600 L' + (LX - 260) + ' 1190 L' + (LX + 260) + ' 1190 L' + (LX + 70) + ' 600 Z" fill="url(#lampL)" opacity=".55"/>';
-    // floor
-    s += R(-900, FY, 2900, 900, "url(#floorW)", { sw: 3 });
-    for (var b = 0; b < 30; b++) s += P("M" + (-900 + b * 100) + " " + FY + " V" + (FY + 900), "#7a4c26", 3, ' opacity=".4"');
-    return s;
-  }
+  // ══════════ the stitch close-up (its own 1080×1920 frame) ══════════
+  var HX = 540, CT = 650, MID = 715, CB = 780, PL1 = 830, HC = [540, 1240], RH = 172, RC = 122, RB = 90, SLm = 130;
+  function tipM(ph) { return 440 + 650 * (1 - Math.cos(ph * 2 * PI)) / 2; }   // 440 (up) … 1090 (down, inside the hook)
+  function holesM(clk, kind) { var n = Math.max(0, clk.n - F0[kind]), off = (clk.fed - F0[kind]) * SLm, xs = [];
+    for (var k = 0; k <= n; k++) xs.push(HX + off - k * SLm); return { n: n, xs: xs }; }   // xs[k] = hole k; xs[n] = the hole the needle is in
+  function clothM(off) { var s = R(-700, CT, 2480, MID - CT, "url(#clothT)", { sw: 3 }) + R(-700, MID, 2480, CB - MID, "url(#clothB)", { sw: 3 });
+    var p = ((off % 34) + 34) % 34;
+    for (var x = -700 + p; x < 1780; x += 34) s += P("M" + f(x) + " " + (CT + 8) + " l14 20 M" + f(x + 17) + " " + (CT + 36) + " l14 20 M" + f(x) + " " + (MID + 8) + " l14 20 M" + f(x + 17) + " " + (MID + 36) + " l14 20", "#fff", 2.4, ' opacity=".28"');
+    return s; }
+  function plateM(b, ph, fdOn) { var s = R(-700, CB, 2480, PL1 - CB, "url(#steelH)", { sw: 3 }) + R(HX - 22, CB, 44, PL1 - CB, "url(#mDeep)", { sw: 2 });
+    s += P("M-700 " + (CB + 16) + " H" + (HX - 30) + " M" + (HX + 30) + " " + (CB + 16) + " H1780", "#fff", 3, ' opacity=".5"');
+    if (b.feed) { var fk = clamp(b.feedIn == null ? 1 : b.feedIn), up = fdOn && ph > 0.66 ? Math.sin(clamp((ph - 0.66) / 0.34) * PI) : 0, dx = fdOn ? (ph > 0.7 ? ease((ph - 0.7) / 0.3) : 0) * SLm - (ph < 0.3 ? 0 : 0) : 0;
+      [[330, 470], [610, 750]].forEach(function (r) { s += R(r[0] - 10, CB + 2, r[1] - r[0] + 60, PL1 - CB - 4, "#2b2f35", { sw: 2, op: fk });   // slots in the plate
+        var y = PL1 - 6 - (PL1 - CB + 22) * up * fk + (1 - fk) * 80, x0 = r[0] + dx * 0.35;
+        var d = "M" + f(x0) + " " + f(y + 60); for (var k = 0; k < 6; k++) d += " L" + f(x0 + k * 24) + " " + f(y) + " L" + f(x0 + k * 24 + 16) + " " + f(y + 8);
+        d += " L" + f(x0 + 6 * 24 + 4) + " " + f(y + 60) + " Z"; s += F(d, "url(#steel)", { sw: 2.4, op: fk }); }); }
+    return s; }
+  function needleM(t, b, tip, o) {   // vertical; eye near the tip (or at the top: line 3); returns the eye's y in o.ey
+    var top = tip - 560, hot = clamp(b.hot || 0), s = "";
+    s += R(HX - 34, -900, 68, top - 60 + 900, "url(#steel)", { sw: 3 }) + R(HX - 44, top - 80, 88, 60, "#5a626c", { rx: 8, sw: 3 }) + C(HX + 30, top - 50, 10, "url(#steelR)", { st: INK, sw: 2 });  // needle bar and clamp
+    s += R(HX - 22, top - 20, 44, 100, "url(#steel)", { rx: 6, sw: 3 });   // shank
+    var col = "url(#steel)";
+    s += F("M" + (HX - 15) + " " + f(top + 78) + " L" + (HX + 15) + " " + f(top + 78) + " L" + (HX + 13) + " " + f(tip - 60) + " L" + HX + " " + f(tip) + " L" + (HX - 13) + " " + f(tip - 60) + " Z", col, { sw: 3 });
+    s += P("M" + (HX + 5) + " " + f(top + 90) + " L" + (HX + 5) + " " + f(tip - 70), "#6c727a", 2.4);   // the long groove the thread lies in
+    if (hot > 0.02) s += '<g opacity="' + f(hot) + '">' + F("M" + (HX - 15) + " " + f(top + 78) + " L" + (HX + 15) + " " + f(top + 78) + " L" + (HX + 13) + " " + f(tip - 60) + " L" + HX + " " + f(tip) + " L" + (HX - 13) + " " + f(tip - 60) + " Z", "#ff6a2a", { sw: 3 }) + C(HX, tip - 120, 110, "url(#redHot)") + '</g>';
+    var ey = b.eyeTop ? top + 110 : lerp(top + 110, tip - 46, b.eyeK == null ? 1 : b.eyeK);
+    s += '<ellipse cx="' + HX + '" cy="' + f(ey) + '" rx="6" ry="20" fill="#1e2226" stroke="' + INK + '" stroke-width="2"/>';
+    o.ey = ey; return s; }
+  // the needle thread from above: down the left of the needle into the eye; out of the eye on the right and back to the cloth
+  function needleThread(t, b, clk, tip, ey, xs, n, mode) {
+    var s = "", flowOff = clk.cyc * 300, sup = [[HX - 24, -900], [HX - 24, ey - 6]];
+    var d = pts(sup) + " L" + (HX + 2) + " " + f(ey);
+    s += thr(d, RED, 13) + flow(pts(sup), 9, flowOff, 60);
+    // the return leg to the last hole on the cloth's top
+    var last = mode === "none" ? null : (n >= 1 ? xs[n - 1] : null), rl;
+    if (mode === "none") rl = "M" + (HX + 2) + " " + f(ey) + " L" + (HX + 22) + " " + f(ey + 4) + " Q" + (HX + 70) + " " + f(Math.min(ey + 60, CT - 30)) + " " + (HX + 150) + " " + f(Math.min(ey + 80, CT - 6));
+    else if (ey < CT - 4) rl = "M" + (HX + 2) + " " + f(ey) + " L" + (HX + 22) + " " + f(ey + 6) + " L" + f(last == null ? HX + 120 : last) + " " + (CT - 4);
+    else rl = "M" + (HX + 2) + " " + f(ey) + " L" + (HX + 22) + " " + f(ey) + " L" + (HX + 22) + " " + (CT - 4) + " L" + f(last == null ? HX + 120 : last) + " " + (CT - 4);
+    s += thr(rl, RED, 13);
+    return s; }
+  // finished stitches
+  function lockStitches(xs, n, from) { var s = "";
+    for (var k = Math.max(1, from || 1); k < n; k++) { var a = xs[k], b = xs[k - 1];
+      if (a > 1700) continue;
+      s += thr("M" + f(a) + " " + (CT - 4) + " L" + f(b) + " " + (CT - 4), RED, 13) + thr("M" + f(a) + " " + (CB + 4) + " L" + f(b) + " " + (CB + 4), BLUE, 13); }
+    for (var j = 0; j < n; j++) { var x = xs[j]; if (x > 1700) continue;
+      s += thr("M" + f(x) + " " + (CT - 4) + " L" + f(x) + " " + (MID - 4), RED, 11) + thr("M" + f(x) + " " + (CB + 4) + " L" + f(x) + " " + (MID + 4), BLUE, 11) + knotM(x, 1); }
+    return s; }
+  function knotM(x, k) { var r = 14 * k; return P("M" + f(x - r) + " " + f(MID - 6) + " C" + f(x - r) + " " + f(MID + 14) + " " + f(x + r) + " " + f(MID + 14) + " " + f(x + r) + " " + f(MID - 6), RED[1], 11) + P("M" + f(x - r) + " " + f(MID - 6) + " C" + f(x - r) + " " + f(MID + 14) + " " + f(x + r) + " " + f(MID + 14) + " " + f(x + r) + " " + f(MID - 6), RED[0], 7) +
+    P("M" + f(x - r) + " " + f(MID + 6) + " C" + f(x - r) + " " + f(MID - 14) + " " + f(x + r) + " " + f(MID - 14) + " " + f(x + r) + " " + f(MID + 6), BLUE[1], 11) + P("M" + f(x - r) + " " + f(MID + 6) + " C" + f(x - r) + " " + f(MID - 14) + " " + f(x + r) + " " + f(MID - 14) + " " + f(x + r) + " " + f(MID + 6), BLUE[0], 7); }
+  function chainStitches(xs, n, keep) { var s = "", top = Math.min(n, keep == null ? n : keep);
+    for (var k = 1; k <= top; k++) { var a = xs[k], b = xs[k - 1]; if (b > 1800) continue;
+      var cx = (a + b) / 2, rx = Math.abs(b - a) / 2 + 26;
+      s += '<ellipse cx="' + f(cx) + '" cy="' + (CB + 38) + '" rx="' + f(rx) + '" ry="26" fill="none" stroke="' + RED[1] + '" stroke-width="16.5"/><ellipse cx="' + f(cx) + '" cy="' + (CB + 38) + '" rx="' + f(rx) + '" ry="26" fill="none" stroke="' + RED[0] + '" stroke-width="12"/>';
+      s += thr("M" + f(a) + " " + (CT - 4) + " L" + f(b) + " " + (CT - 4), RED, 13); }
+    for (var j = 0; j <= top; j++) if (xs[j] < 1800) s += thr("M" + f(xs[j]) + " " + (CT - 4) + " L" + f(xs[j]) + " " + (CB + 14), RED, 11);
+    return s; }
+  function runStitches(xs, n) { var s = "";
+    for (var k = 1; k < n; k++) { var a = xs[k], b = xs[k - 1]; if (a > 1700) continue;
+      var y = k % 2 ? CT - 4 : CB + 4; s += thr("M" + f(a + 4) + " " + y + " L" + f(b - 4) + " " + y, RED, 13); }
+    for (var j = 0; j < n; j++) if (xs[j] < 1700) s += thr("M" + f(xs[j]) + " " + (CT - 4) + " L" + f(xs[j]) + " " + (CB + 4), RED, 10);
+    return s; }
+  // under the plate: bobbin case, bobbin, rotary hook, and the needle thread's loop
+  function hookM(t, b, clk, ph, xs, n) {
+    var s = "", bk = clamp(b.bobbin), bx = lerp(HC[0] + 760, HC[0], ease(bk)), cy = HC[1], rk = clamp(b.rotary || 0), ang = hookAng(clk.cyc) * PI / 180;
+    if (rk > 0) s += '<g opacity="' + f(rk) + '">' + C(HC[0], cy, RH, "none", { st: "#2a2f35", sw: 34 }) + C(HC[0], cy, RH, "none", { st: "url(#steel)", sw: 26 }) + C(HC[0], cy, RH - 13, "none", { st: INK, sw: 2.4 }) + C(HC[0], cy, RH + 13, "none", { st: INK, sw: 2.4 }) + '</g>';
+    // bobbin case and bobbin (slides in from the right in line 7)
+    s += '<g filter="url(#sh)">' + C(bx, cy, RC, "url(#caseG)", { st: INK, sw: 3.5 }) + '</g>' + C(bx, cy, RB + 6, "#2b2f35", { st: INK, sw: 2 });
+    s += C(bx, cy, RB, "url(#bobbin)", { st: INK, sw: 2.5 });
+    for (var r = 0; r < 6; r++) s += C(bx, cy, RB - 8 - r * 8, "none", { st: r % 2 ? BLUE[1] : BLUE[0], sw: 7 });
+    var rot = clk.cyc * 40; for (var h = 0; h < 3; h++) { var q = (rot + h * 120) * PI / 180; s += C(bx + Math.cos(q) * 22, cy + Math.sin(q) * 22, 8, "#cfd4da", { st: INK, sw: 2 }); }
+    s += C(bx, cy, 14, "url(#steelR)", { st: INK, sw: 2.4 });
+    s += R(bx + 70, cy - RC + 6, 34, 70, "url(#steelH)", { rx: 6, sw: 2.4 });   // the tension spring on the case
+    // bobbin thread: from the bobbin, under the spring, up through the plate hole and along the cloth's underside to the last stitch
+    if (bk > 0.95) { var last = n >= 1 ? xs[n - 1] : HX + 120, bt = pts([[bx + 58, cy - 64], [bx + 88, cy - RC + 20], [bx + 64, cy - RC - 20], [HX + 6, PL1 + 4], [HX + 8, CB + 4], [last, CB + 4]]);
+      s += thr(bt, BLUE, 13) + flow(pts([[bx + 58, cy - 64], [bx + 88, cy - RC + 20], [bx + 64, cy - RC - 20], [HX + 6, PL1 + 4]]), 9, clk.cyc * 160, 40); }
+    return s; }
+  // the needle thread loop: thrown as the needle starts up, caught by the hook's point, carried round the case, pulled up tight
+  function loopM(b, clk, ph, tip, ey, xs, n) {
+    var s = "", x0 = HX - 4, x1 = HX + 22;
+    if (ph < 0.5 || !(b.rotary && b.bobbin >= 1) && ey < PL1 + 30 && ph < 0.86) return "";
+    if (b.rotary && b.bobbin >= 1) {
+      var ang = hookAng(clk.cyc), cy = HC[1];
+      if (ph < 0.58) { var lk = (ph - 0.5) / 0.08, w = 20 + 70 * lk, d = "M" + x1 + " " + f(ey + 6) + " C" + f(x1 + w) + " " + f(ey + 30) + " " + f(x1 + w) + " " + f(ey - 90) + " " + (x1 + 2) + " " + f(Math.max(PL1 + 4, ey - 120));
+        return thr(d, RED, 13); }
+      var R0 = RC + 22, cx = HC[0], ccy = cy, tight = 0;
+      if (ph > 0.86) { tight = ease((ph - 0.86) / 0.14); }
+      var a0 = -90, a1 = ph < 0.86 ? ang : -90 + 352;   // leading end follows the hook point
+      var xn = n >= 0 ? xs[n] : HX, rr = lerp(R0, 16, tight), cxx = lerp(cx, xn, tight), cyy = lerp(ccy, MID, tight);
+      if (ph <= 0.86) { a1 = -90 + 352 * clamp((ph - 0.58) / 0.28); }
+      var path = [[x0, PL1 - 2]], N = 28; for (var j = 0; j <= N; j++) { var aa = (a0 + (a1 - a0) * j / N) * PI / 180; path.push([cxx + Math.cos(aa) * rr, cyy + Math.sin(aa) * rr]); }
+      path.push([x1, PL1 - 2]);
+      if (tight > 0) { path[0] = [xn - 4, lerp(PL1 - 2, MID, tight)]; path[path.length - 1] = [xn + 4, lerp(PL1 - 2, MID, tight)]; }
+      s += thr(pts(path), RED, 13);
+      if (tight > 0.9) s += knotM(xn, (tight - 0.9) * 10);
+      return s; }
+    if (b.kind === "chain") return "";
+    var lk2 = Math.sin(clamp((ph - 0.5) / 0.45) * PI), w2 = 30 + 120 * lk2, top2 = Math.max(PL1 + 4, ey - 40 - 180 * lk2);
+    return thr("M" + x1 + " " + f(ey + 6) + " C" + f(x1 + w2) + " " + f(ey + 40) + " " + f(x1 + w2) + " " + f(top2) + " " + (x1 + 2) + " " + f(top2), RED, 13); }
+  function beakM(clk, b) { var a = hookAng(clk.cyc) * PI / 180, k = clamp(b.rotary), q = function (r, d) { return f(HC[0] + Math.cos(a + d) * r) + " " + f(HC[1] + Math.sin(a + d) * r); };
+    return F("M" + q(RH - 14, -0.55) + " L" + q(RH + 26, -0.38) + " L" + q(RH + 8, 0.12) + " L" + q(RH - 6, -0.04) + " Z", "#eef1f4", { sw: 3, op: k }); }
+  function handNeedle(tip, o) { var top = tip - 520, ey = top + 50;
+    o.ey = ey; return F("M" + (HX - 11) + " " + f(top + 10) + " Q" + HX + " " + f(top - 8) + " " + (HX + 11) + " " + f(top + 10) + " L" + (HX + 9) + " " + f(tip - 60) + " L" + HX + " " + f(tip) + " L" + (HX - 9) + " " + f(tip - 60) + " Z", "url(#steel)", { sw: 3 }) +
+      '<ellipse cx="' + HX + '" cy="' + f(ey) + '" rx="4.5" ry="18" fill="#1e2226"/>'; }
+  // the chain-stitch looper: a hooked finger swinging under the plate; it takes each loop and holds it for the next needle
+  function looperM(t, b, clk, ph, xs, n) { var s = "", lx = HX + 30 + 150 * Math.sin(2 * PI * (ph - 0.58)), ly = PL1 + 120;
+    s += F("M-200 " + f(ly + 40) + " L" + f(lx - 60) + " " + f(ly + 10) + " Q" + f(lx + 10) + " " + f(ly) + " " + f(lx + 26) + " " + f(ly - 26) + " Q" + f(lx + 30) + " " + f(ly - 40) + " " + f(lx + 14) + " " + f(ly - 34) + " Q" + f(lx) + " " + f(ly - 14) + " " + f(lx - 60) + " " + f(ly - 14) + " L-200 " + f(ly + 6) + " Z", "url(#steelH)", { sw: 3 });
+    if (n >= 0 && ph > 0.55 && !b.unravel) { var xn = xs[n], hx = Math.max(lx + 16, xn + 26);
+      s += thr("M" + f(xn - 6) + " " + (CB + 14) + " C" + f(xn - 6) + " " + f(ly + 20) + " " + f(hx + 30) + " " + f(ly + 20) + " " + f(hx) + " " + f(ly - 24) + " C" + f(hx - 20) + " " + f(ly - 50) + " " + f(xn + 8) + " " + f(ly - 40) + " " + f(xn + 8) + " " + (CB + 14), RED, 13); }
+    return s; }
+  function footM(b) { var k = clamp(b.foot), y = lerp(330, CT - 2, ease(k));
+    return '<g filter="url(#sh)">' + R(HX - 150, -900, 34, y - 60 + 900, "url(#steel)", { sw: 3 }) + F("M" + (HX - 300) + " " + f(y - 30) + " Q" + (HX - 330) + " " + f(y - 30) + " " + (HX - 340) + " " + f(y - 60) + " L" + (HX - 320) + " " + f(y - 66) + " Q" + (HX - 310) + " " + f(y - 50) + " " + (HX - 290) + " " + f(y - 50) + " L" + (HX - 40) + " " + f(y - 50) + " L" + (HX - 40) + " " + f(y) + " L" + (HX - 300) + " " + f(y) + " Z", "url(#steelH)", { sw: 3 }) +
+      F("M" + (HX + 40) + " " + f(y - 50) + " L" + (HX + 230) + " " + f(y - 50) + " L" + (HX + 230) + " " + f(y) + " L" + (HX + 40) + " " + f(y) + " Z", "url(#steelH)", { sw: 3 }) + R(HX - 150, y - 80, 34, 34, "#5a626c", { sw: 2 }) + '</g>'; }
 
-  function wheel(x, y, r, a, fill, sp) { var s = C(x, y, r, fill, { st: INK, sw: 4 }) + C(x, y, r - 18, "url(#wallT)", { st: INK, sw: 3 }) + C(x, y, r * 0.22, fill, { st: INK, sw: 3 });
-    for (var k = 0; k < (sp || 5); k++) { var q = (a + k * 360 / (sp || 5)) * Math.PI / 180; s += P("M" + f(x + Math.cos(q) * r * 0.2) + " " + f(y + Math.sin(q) * r * 0.2) + " L" + f(x + Math.cos(q) * (r - 16)) + " " + f(y + Math.sin(q) * (r - 16)), INK, 14) + P("M" + f(x + Math.cos(q) * r * 0.2) + " " + f(y + Math.sin(q) * r * 0.2) + " L" + f(x + Math.cos(q) * (r - 16)) + " " + f(y + Math.sin(q) * (r - 16)), "#555b62", 8); }
+  // one whole close-up frame; mode: "run" (hand needle), "none", "chain", "lock", "knot"
+  function macro(t, b, clk, o) {
+    o = o || {}; var ph = clk.ph, mode = o.mode || "none", s = "";
+    s += R(-800, -1000, 2680, CB + 1000, "url(#mUp)", { sw: 0 }) + (mode === "run" ? R(-800, CB, 2680, 2400, "url(#mUp)", { sw: 0 }) : R(-800, PL1, 2680, 2400, "url(#mDeep)", { sw: 0 }));
+    for (var g = 0; g < 9; g++) s += P("M" + (-800 + g * 340) + " " + (PL1 + 60) + " v2200", "#fff", 2, ' opacity=".05"');
+    var H = holesM(clk, mode === "knot" || mode === "nest" ? "lock" : (mode === "none" ? "lock" : mode)), xs = H.xs, n = H.n;
+    if (mode === "knot") { xs = xs.map(function () { return HX; }); }
+    var off = (clk.fed) * SLm;
+    if (b.bobbin) s += hookM(t, b, clk, ph, xs, n);
+    if (mode === "chain") s += looperM(t, b, clk, ph, xs, n);
+    if (mode !== "run") s += plateM(b, ph, FO[Math.min(FO.length - 1, Math.floor(t / DT))]);
+    s += clothM(off);
+    // the needle
+    var tip = o.tip != null ? o.tip : (mode === "run" ? 520 + 330 * (1 - Math.cos(ph * 2 * PI)) / 2 : tipM(ph)), nd = {};
+    if (mode === "lock") s += lockStitches(xs, n);
+    if (mode === "chain") s += chainStitches(xs, n, o.keep);
+    if (mode === "run") s += runStitches(xs, n);
+    if (mode === "knot") { var kk = clamp(o.knot || 0); s += lockStitches(holesM(clk, "lock").xs, holesM(clk, "lock").n);
+      for (var z = 0; z < 9; z++) { var a = z * 0.9 + kk * 2; s += thr("M" + f(HX + 30 + Math.cos(a) * 40 * kk) + " " + f(CT - 10 - 40 * kk + Math.sin(a) * 30 * kk) + " q" + f(Math.cos(a + 1) * 60 * kk) + " " + f(Math.sin(a + 1) * 40 * kk) + " " + f(Math.cos(a + 2) * 80 * kk) + " " + f(Math.sin(a + 2) * 20 * kk), RED, 10);
+        s += thr("M" + f(HX + 30 + Math.cos(a) * 40 * kk) + " " + f(CB + 20 + 30 * kk + Math.sin(a) * 26 * kk) + " q" + f(Math.cos(a + 1) * 50 * kk) + " " + f(Math.sin(a + 1) * 30 * kk) + " " + f(Math.cos(a + 2) * 70 * kk) + " " + f(Math.sin(a + 2) * 16 * kk), BLUE, 10); } }
+    var ndl = "", rt = mode === "run" ? -22 : 0;
+    ndl = mode === "run" ? handNeedle(tip, nd) : needleM(t, b, tip, nd);
+    var thrd = needleThread(t, b, clk, tip, nd.ey, xs, n, mode === "knot" ? "lock" : (mode === "nest" ? "lock" : mode));
+    if (mode === "run") { s += '<g transform="rotate(' + rt + ' ' + HX + ' ' + f(tip) + ')">' + ndl + '</g>'; }
+    else { s += loopM(b, clk, ph, tip, nd.ey, xs, n) + (b.rotary ? beakM(clk, b) : "") + thrd + ndl; }
+    if (mode === "run") {   // the hand needle: the thread runs from its eye up to the hand (off frame) and back down to the last stitch
+      var ra = rt * PI / 180, ey = nd.ey, ex = HX + Math.sin(ra) * (tip - ey), eyy = tip - Math.cos(ra) * (tip - ey), last = n >= 1 ? xs[n - 1] : HX + 120;
+      s += thr("M" + f(ex) + " " + f(eyy) + " Q" + f(ex - 260) + " " + f(eyy - 200) + " -300 -400", RED, 13) + flow("M-300 -400 Q" + f(ex - 260) + " " + f(eyy - 200) + " " + f(ex) + " " + f(eyy), 9, clk.cyc * 300, 60);
+      s += thr("M" + f(ex) + " " + f(eyy) + " Q" + f((ex + last) / 2 + 40) + " " + f(Math.min(eyy, CT) - 40) + " " + f(last) + " " + (CT - 4), RED, 13); }
+    if (b.foot) s += footM(b);
+    if (o.nest) { var nk = clamp(o.nest); for (var w = 0; w < 8; w++) { var cx = HX + 70 + w * 70, r0 = 22 + (w % 3) * 14;
+        s += '<g opacity="' + f(nk) + '">' + thr("M" + f(cx - 30) + " " + (CT - 4) + " C" + f(cx - 40) + " " + f(CT - 30 - r0 * 3 * nk) + " " + f(cx + 40) + " " + f(CT - 30 - r0 * 3 * nk) + " " + f(cx + 30) + " " + (CT - 4), RED, 10) + '</g>'; }
+      s += '<g opacity="' + f(nk) + '">' + thr("M" + (HX - 40) + " " + (CB + 30) + " q35 40 70 0 q35 -40 70 0 q35 40 70 0 q35 -40 70 0 q35 40 70 0 q35 -40 70 0", BLUE, 10) + '</g>'; }
+    if (b.air) s += airM(t, b);
+    if (b.hot) { var hk = clamp(b.hot); for (var sm = 0; sm < 5; sm++) { var p = (t * 0.8 + sm / 5) % 1; s += P("M" + f(HX - 30 + sm * 16) + " " + f(tip - 140 - p * 260) + " q24 -30 0 -60 q-24 -30 0 -60", "#9a9a9a", 8, ' opacity="' + f((1 - p) * hk * 0.7) + '"'); } }
     return s; }
-  // ── the machine ──
-  // bed: a box on the table, its top is the needle plate; its front is cut open under the needle (hook, bobbin, feed dogs)
-  function bed(t, o) {
-    var s = '<g filter="url(#sh)">' + R(150, BY - 8, 790, 120, "url(#mBody)", { rx: 10, sw: 4 }) + '</g>';
-    s += F("M150 " + (BY - 8) + " L170 " + (BY - 22) + " L960 " + (BY - 22) + " L940 " + (BY - 8) + " Z", "#f7f0e0", { sw: 3 });   // the top seen a little from above
-    s += R(NX - 60, BY - 14, 130, 10, "url(#steelH)", { rx: 3, sw: 2 });   // needle plate
-    s += P("M170 " + (BY + 40) + " H930", "#c0392b", 5) ;
-    // the cut-open window under the needle
-    s += R(NX - 150, BY + 4, 300, 104, "url(#mIn)", { sw: 3 }) + P("M" + (NX - 150) + " " + (BY + 4) + " l12 10 M" + (NX + 150) + " " + (BY + 4) + " l-12 10", "#8a9098", 3);
-    return s; }
-  function pillarArm(t, o, clk) {
-    var s = '<g filter="url(#sh)">';
-    s += F("M" + PX0 + " " + (BY - 6) + " L" + (PX0 + 10) + " " + AY0 + " Q" + (PX0 + 10) + " " + (AY0 - 30) + " " + (PX0 + 50) + " " + (AY0 - 30) + " L" + (HX1 - 30) + " " + (AY0 - 30) + " Q" + HX1 + " " + (AY0 - 30) + " " + HX1 + " " + AY0 +
-      " L" + HX1 + " " + 1078 + " L" + HX0 + " 1078 L" + HX0 + " " + AY1 + " L" + PX1 + " " + AY1 + " Q" + (PX1 - 10) + " " + AY1 + " " + (PX1 - 10) + " " + (AY1 + 30) + " L" + PX1 + " " + (BY - 6) + " Z", "url(#mBody)", { sw: 4 });
-    s += '</g>' + P("M" + (PX0 + 30) + " " + (AY0 - 10) + " H" + (HX1 - 30), "#fff", 6, ' opacity=".6"') + P("M" + (PX0 + 20) + " " + (AY0 + 30) + " H" + (HX0 - 20), "#c0392b", 4);
-    // gold decal and the brand-less name plate
-    s += R(470, AY0 - 6, 150, 26, "#2a2d31", { rx: 12, sw: 2 });
-    // spool pin and spool on top of the arm
-    s += R(336, AY0 - 70, 8, 44, "url(#steel)", { sw: 2 }) + '<g filter="url(#sh)">' + R(314, AY0 - 96, 52, 62, "#c0392b", { rx: 6, sw: 3 }) + '</g>' + R(310, AY0 - 102, 60, 10, "#f4ead6", { rx: 3, sw: 2 }) + R(310, AY0 - 40, 60, 10, "#f4ead6", { rx: 3, sw: 2 }) + P("M320 " + (AY0 - 84) + " h40 M320 " + (AY0 - 70) + " h40 M320 " + (AY0 - 56) + " h40", "#8a1a12", 2);
-    // the handwheel on the left side of the pillar
-    var a = clk.cyc * 360;
-    s += '<g filter="url(#sh)">' + C(WX, WY, WR, "url(#steelR)", { st: INK, sw: 4 }) + C(WX, WY, WR - 16, "#cfd4da", { st: INK, sw: 2.4 }) + C(WX, WY, 16, "url(#steelR)", { st: INK, sw: 3 }) + '</g>';
-    for (var k = 0; k < 3; k++) { var q = (a + k * 120) * Math.PI / 180; s += C(WX + Math.cos(q) * 40, WY + Math.sin(q) * 40, 13, "#9aa2ac", { st: INK, sw: 2 }); }
-    s += R(WX + WR - 4, WY - 14, PX0 - WX - WR + 14, 28, "url(#steelH)", { sw: 2 });
-    return s; }
-  // the needle bar, the needle (eye at the top in line 3, at the tip after), the presser foot, the thread from the eye
-  function needle(t, o, clk, ph) {
-    var s = "", tip = o.tipY != null ? o.tipY : needleY(ph), top = tip - 74, hot = clamp(o.hot || 0), cool = clamp(o.cool || 0);
-    if (o.blur) { s += R(NX - 9, 1078, 18, 1196 - 1078, "#cfd4da", { sw: 0, op: 0.55 }) + R(NX - 4, 1104, 8, 92, "#eef1f4", { sw: 0, op: 0.5 }); }
-    else {
-      s += R(NX - 9, 1060, 18, top - 1060 + 6, "url(#steel)", { sw: 2.4 }) + R(NX - 13, top - 10, 26, 18, "#5a626c", { rx: 3, sw: 2 }) + C(NX + 13, top, 5, "#8a9098", { st: INK, sw: 1.5 });
-      var nc = hot > 0 ? "#ff7a2a" : "url(#steel)";
-      s += F("M" + (NX - 4) + " " + f(top + 6) + " L" + (NX + 4) + " " + f(top + 6) + " L" + (NX + 3) + " " + f(tip - 12) + " L" + NX + " " + f(tip) + " L" + (NX - 3) + " " + f(tip - 12) + " Z", nc, { sw: 1.8 });
-      var ey = o.eyeTop ? top + 16 : lerp(top + 16, tip - 10, o.eyeK == null ? 1 : o.eyeK);
-      s += '<ellipse cx="' + NX + '" cy="' + f(ey) + '" rx="1.6" ry="4" fill="#2b2f35"/>';
-      if (hot > 0) s += C(NX, tip - 30, 40 * hot, "url(#redHot)");
-      o.eyeY = ey; }
-    // presser foot
-    if (o.foot) { var fk = clamp(o.foot), fy = lerp(1040, CLOTHT - 2, ease(fk));
-      s += R(NX - 34, 1070, 10, fy - 1070 - 10, "url(#steel)", { sw: 2 }) + F("M" + (NX - 60) + " " + f(fy) + " L" + (NX + 44) + " " + f(fy) + " L" + (NX + 44) + " " + f(fy - 12) + " L" + (NX - 34) + " " + f(fy - 12) + " Q" + (NX - 56) + " " + f(fy - 12) + " " + (NX - 66) + " " + f(fy - 2) + " Z", "url(#steelH)", { sw: 2 }) + P("M" + (NX - 8) + " " + f(fy - 12) + " v12", INK, 1.5); }
-    return s; }
-  // the head's thread path: spool → guide → tension discs → take-up lever → down to the needle
-  function threadUp(t, o, clk, ph, eyeY) {
-    var tl = o.tension ? 960 - 34 * Math.sin(ph * 2 * Math.PI + 0.6) : 0, s = "";
-    var pts = o.tension ? [[340, AY0 - 70], [420, AY0 - 40], [HX0 + 10, AY0 - 26], [HX0 + 46, 990], [HX0 + 22, tl], [NX + 4, 1060], [NX + 2, eyeY]]
-                        : [[340, AY0 - 70], [420, AY0 - 40], [HX0 + 10, AY0 - 26], [NX + 4, 1000], [NX + 2, eyeY]];
-    var d = "M" + pts.map(function (q) { return f(q[0]) + " " + f(q[1]); }).join(" L");
-    var slack = o.slack ? 1 : 0;
-    if (slack) d = "M340 " + (AY0 - 70) + " Q380 " + (AY0 - 120) + " 420 " + (AY0 - 40) + " L" + (HX0 + 10) + " " + (AY0 - 26) + " Q" + (NX + 60) + " " + f(1010 + 30 * Math.sin(t * 5)) + " " + (NX + 4) + " 1060 L" + (NX + 2) + " " + f(eyeY);
-    s += P(d, "#7a1a12", 5) + P(d, "#e8402c", 3);
-    if (o.tension) { var dx = HX0 + 46;
-      s += '<g filter="url(#sh)">' + C(dx, 990, 22, "url(#steelR)", { st: INK, sw: 2.4 }) + C(dx, 990, 12, "#cfd4da", { st: INK, sw: 2 }) + C(dx, 990, 4, INK) + '</g>' + R(dx - 8, 966, 16, 8, "#5a626c", { sw: 1.5 });
-      // take-up lever: a lever coming out of the head's slot, its eye moving up and down
-      s += P("M" + (HX0 + 60) + " " + f(tl + 12) + " L" + (HX0 + 22) + " " + f(tl), INK, 12) + P("M" + (HX0 + 60) + " " + f(tl + 12) + " L" + (HX0 + 22) + " " + f(tl), "#9aa2ac", 7) + C(HX0 + 22, tl, 7, "#cfd4da", { st: INK, sw: 2 }) + R(HX0 + 56, 940, 10, 70, "#2b2f35", { rx: 4, sw: 1.5 }); }
-    return s; }
-
-  // ── cloth: the piece on the bed (seen a little from above) and its two layers in cross-section at the plate ──
-  function clothTop(off, o) { var x0 = 220 - off * 0.25, x1 = 940;
-    var s = F("M" + f(x0) + " " + (BY - 40) + " L" + f(x0 + 30) + " " + (BY - 64) + " L" + (x1 + 30) + " " + (BY - 64) + " L" + x1 + " " + (BY - 40) + " Z", "url(#clothG)", { sw: 2.4 });
-    s += F("M" + f(x0 + 8) + " " + (BY - 40) + " L" + f(x0 + 30) + " " + (BY - 58) + " L" + (x1 + 22) + " " + (BY - 58) + " L" + x1 + " " + (BY - 40) + " Z", "url(#clothG2)", { sw: 2, op: 0.9 });
-    return s; }
-  function clothCut(t, o, clk) {   // the two layers through the needle hole, with the stitches along them
-    var off = o.off || 0, x0 = 400, x1 = 1010, s = "";
-    s += R(x0, CLOTHT, x1 - x0, 11, "url(#clothG)", { sw: 2 }) + R(x0, CLOTHT + 11, x1 - x0, 11, "url(#clothG2)", { sw: 2 });
-    for (var q = x0 + ((-off) % 18 + 18) % 18; q < x1; q += 18) s += P("M" + f(q) + " " + (CLOTHT + 2) + " l6 7 M" + f(q + 9) + " " + (CLOTHT + 13) + " l6 7", "#ffffff", 1.4, ' opacity=".35"');
-    return s; }
-  // stitches: holes from where sewing started (the feed count fcyc) to the needle; kind "chain" or "lock"
-  function stitches(clk, o) {
-    var s = "", fc = clk.fcyc - (o.fc0 || 0), off = feedOff(fc), n = Math.floor(fc), top = CLOTHT - 1, bot = BY + 1, unr = o.unravel || 0;
-    if (n < 1 && !o.knot) return "";
-    var xs = []; for (var k = 0; k <= n; k++) { var x = NX - (off - k * SL); if (x > 400) xs.push(x); }
-    var first = 0, last = xs.length - Math.floor(xs.length * unr);
-    for (var j = 1; j < last; j++) { var a = xs[j - 1], b = xs[j];
-      s += P("M" + f(a) + " " + top + " L" + f(b) + " " + top, "#7a1a12", 6) + P("M" + f(a) + " " + top + " L" + f(b) + " " + top, "#e8402c", 3.4);
-      if (o.kind === "lock") s += P("M" + f(a) + " " + bot + " L" + f(b) + " " + bot, "#123a6a", 6) + P("M" + f(a) + " " + bot + " L" + f(b) + " " + bot, "#3a8ae0", 3.4) +
-        P("M" + f(b) + " " + top + " V" + f(CLOTHT + 11), "#e8402c", 2.6) + P("M" + f(b) + " " + bot + " V" + f(CLOTHT + 11), "#3a8ae0", 2.6) + C(b, CLOTHT + 11, 3.2, "#9a3aa0", { st: INK, sw: 1 });
-      else if (o.kind === "chain") s += '<ellipse cx="' + f((a + b) / 2) + '" cy="' + (bot + 8) + '" rx="' + f(SL * 0.62) + '" ry="7" fill="none" stroke="#7a1a12" stroke-width="5.4"/><ellipse cx="' + f((a + b) / 2) + '" cy="' + (bot + 8) + '" rx="' + f(SL * 0.62) + '" ry="7" fill="none" stroke="#e8402c" stroke-width="3"/>' + P("M" + f(b) + " " + top + " V" + (bot + 2), "#e8402c", 2.4); }
-    // the stitch line on the cloth's top face too (seen from above)
-    if (o.knot) { var kk = clamp(o.knot); s += '<g filter="url(#sh)">' + C(NX, top - 6 - 10 * kk, 8 + 24 * kk, "#e8402c", { st: "#7a1a12", sw: 3 }) + C(NX, bot + 6 + 8 * kk, 6 + 18 * kk, "#3a8ae0", { st: "#123a6a", sw: 3 }) + '</g>';
-      for (var w = 0; w < 6; w++) { var ang = w * 1.1 + kk * 3; s += P("M" + f(NX + Math.cos(ang) * 10 * kk) + " " + f(top - 14 * kk + Math.sin(ang) * 10 * kk) + " q" + f(Math.cos(ang + 1) * 18 * kk) + " " + f(Math.sin(ang + 1) * 18 * kk) + " " + f(Math.cos(ang + 2) * 26 * kk) + " " + f(Math.sin(ang + 2) * 8 * kk), "#7a1a12", 2); } }
-    if (o.nest) { var nk = clamp(o.nest); for (var z = 0; z < 7; z++) { var cx = NX - 20 - z * 24, r0 = 6 + (z % 3) * 4; s += '<ellipse cx="' + f(cx) + '" cy="' + f(top - 10 * nk - r0 * nk) + '" rx="' + f(10 * nk) + '" ry="' + f(r0 * nk) + '" fill="none" stroke="#e8402c" stroke-width="2.6"/>'; }
-      s += P("M" + (NX - 200) + " " + (bot + 4) + " q20 14 40 0 q20 -14 40 0 q20 14 40 0 q20 -14 40 0 q20 14 40 0", "#3a8ae0", 3, ' opacity="' + f(nk) + '"'); }
-    return s; }
-  // under the plate: the chain-stitch looper, or the rotary hook round the bobbin; the needle thread's loop
-  function under(t, o, clk, ph) {
-    var s = "", cy = HC[1];
-    if (o.feed) { var fp = ph * 2 * Math.PI, up = Math.max(0, Math.sin(fp + Math.PI / 2 + Math.PI)), dx = -12 * Math.cos(fp);   // the dogs rise while the needle is up and push the cloth left
-      var fk = clamp(o.feedIn == null ? 1 : o.feedIn), fy = BY + 14 - 12 * up * fk + (1 - fk) * 30;
-      s += '<g opacity="' + f(fk) + '">' + R(NX - 50 + dx, fy, 100, 16, "url(#steelH)", { sw: 2 });
-      for (var k = 0; k < 6; k++) s += F("M" + f(NX - 46 + k * 16 + dx) + " " + f(fy) + " l8 -12 l6 12 Z", "#cfd4da", { sw: 1.5 });
-      s += R(NX - 6 + dx, fy + 16, 12, 30, "#6c727a", { sw: 1.5 }) + '</g>'; }
-    if (o.looper && !o.bobbin) {   // a hooked finger swinging under the needle, catching the loop
-      var sw = Math.sin(ph * 2 * Math.PI - 1.2) * 34;
-      s += '<g transform="translate(' + f(NX + sw) + ' ' + (BY + 50) + ')">' + F("M-60 10 L10 6 Q30 4 34 -8 Q36 -16 26 -14 Q22 -4 8 -4 L-60 -2 Z", "url(#steelH)", { sw: 2.4 }) + '</g>' + R(NX - 130 + sw, BY + 44, 80, 22, "#6c727a", { rx: 6, sw: 2 }); }
-    if (o.bobbin) { var bk = clamp(o.bobbin), bx = lerp(NX + 260, NX, ease(bk));
-      if (o.rotary) { var a = (ph * 360 + 90) * Math.PI / 180, rk = clamp(o.rotary);
-        s += '<g opacity="' + f(rk) + '">' + C(NX, cy, 44, "none", { st: "#9aa2ac", sw: 10 }) + C(NX, cy, 39, "none", { st: INK, sw: 2 }) + C(NX, cy, 49, "none", { st: INK, sw: 2 });
-        var hp = [NX + Math.cos(a) * 47, cy + Math.sin(a) * 47], hq = [NX + Math.cos(a - 0.5) * 47, cy + Math.sin(a - 0.5) * 47];
-        s += F("M" + f(hq[0]) + " " + f(hq[1]) + " Q" + f(NX + Math.cos(a - 0.2) * 60) + " " + f(cy + Math.sin(a - 0.2) * 60) + " " + f(hp[0] + Math.cos(a + 1.57) * 14) + " " + f(hp[1] + Math.sin(a + 1.57) * 10) + " L" + f(hp[0]) + " " + f(hp[1]) + " Z", "#e9edf1", { sw: 2.4 }) + '</g>'; }
-      s += '<g filter="url(#sh)">' + C(bx, cy, 35, "url(#steelR)", { st: INK, sw: 3 }) + '</g>' + C(bx, cy, 27, "url(#bobbin)", { st: INK, sw: 2.4 });
-      for (var r = 0; r < 4; r++) s += C(bx, cy, 24 - r * 3.5, "none", { st: "#3a8ae0", sw: 3 });
-      s += C(bx, cy, 8, "#cfd4da", { st: INK, sw: 2 }) + C(bx, cy, 4, INK);
-      if (bk > 0.9) s += P("M" + f(bx + 24) + " " + f(cy - 10) + " Q" + (NX + 34) + " " + (BY + 20) + " " + (NX + 2) + " " + (BY + 2), "#3a8ae0", 3); }
-    // the needle thread's loop: thrown when the needle starts back up (phase .55), caught and carried round
-    if (o.loop && ph > 0.52 && ph < 0.98) { var lk = (ph - 0.52) / 0.46;
-      if (o.bobbin && o.rotary) { var a0 = -Math.PI / 2, a1 = a0 + lk * 2 * Math.PI * 0.92, d = "M" + (NX - 3) + " " + BY, R0 = 41;
-        for (var j = 0; j <= 16; j++) { var aa = a0 + (a1 - a0) * j / 16; d += " L" + f(NX + Math.cos(aa) * R0) + " " + f(HC[1] + Math.sin(aa) * R0); }
-        d += " L" + (NX + 3) + " " + BY; s += P(d, "#7a1a12", 5.4) + P(d, "#e8402c", 3); }
-      else { var w = 6 + 18 * Math.sin(lk * Math.PI), h = 16 + 40 * Math.sin(lk * Math.PI * 0.9);
-        s += P("M" + (NX - 2) + " " + BY + " C" + f(NX - 2 + w * 0.4) + " " + f(BY + h) + " " + f(NX + w * 1.6) + " " + f(BY + h) + " " + f(NX + 3) + " " + BY, "#7a1a12", 5.4) + P("M" + (NX - 2) + " " + BY + " C" + f(NX - 2 + w * 0.4) + " " + f(BY + h) + " " + f(NX + w * 1.6) + " " + f(BY + h) + " " + f(NX + 3) + " " + BY, "#e8402c", 3); } }
-    return s; }
-  // an air nozzle aimed at the needle (industrial machines) and the cool blue puffs
-  function air(t, o) { var k = clamp(o.air), s = '<g opacity="' + f(k) + '">' + P("M" + (HX1 + 60) + " 1010 Q" + (HX1 + 40) + " 1100 " + (NX + 34) + " 1110", INK, 12) + P("M" + (HX1 + 60) + " 1010 Q" + (HX1 + 40) + " 1100 " + (NX + 34) + " 1110", "#6c727a", 7) + R(NX + 22, 1100, 22, 16, "#9aa2ac", { rx: 4, sw: 2 });
-    for (var i = 0; i < 4; i++) { var p = (t * 2.2 + i / 4) % 1; s += P("M" + f(NX + 20 - p * 30) + " " + f(1110 + p * 30) + " q-10 6 -6 16", "#7cc8ff", 5, ' opacity="' + f((1 - p) * k) + '"'); }
+  function airM(t, b) { var k = clamp(b.air), s = '<g opacity="' + f(k) + '">';
+    s += P("M1500 -200 Q1000 0 760 260", INK, 52) + P("M1500 -200 Q1000 0 760 260", "#6c727a", 40) + P("M1500 -200 Q1000 0 760 260", "#a9b0b8", 12) + F("M720 236 L790 296 L760 330 L690 270 Z", "url(#steel)", { sw: 3 });
+    for (var i = 0; i < 7; i++) { var p = (t * 1.6 + i / 7) % 1, x = lerp(720, HX + 30, p), y = lerp(300, 560 + 120 * Math.sin(i), p);
+      s += P("M" + f(x) + " " + f(y) + " q-30 18 -20 50", "#7cc8ff", 16, ' opacity="' + f((1 - p) * 0.9) + '"'); }
     return s + '</g>'; }
-  // finishing touches: a thread cutter at the plate, a zipper foot beside, a clear bobbin cover
-  function extras(t, o) { var s = "", k1 = clamp(o.cut || 0), k2 = clamp(o.zip || 0), k3 = clamp(o.cover || 0);
-    if (k1 > 0) s += '<g opacity="' + f(k1) + '">' + F("M" + (NX + 70) + " " + (BY - 30) + " l40 -6 l-6 14 Z", "#e9edf1", { sw: 2 }) + '</g>';
-    if (k2 > 0) s += '<g opacity="' + f(k2) + '" transform="translate(' + (NX + 150) + ' ' + (BY - 110) + ')">' + R(-6, -60, 12, 50, "url(#steel)", { sw: 2 }) + F("M-26 -10 L22 -10 L22 6 L-6 6 L-6 -2 L-26 -2 Z", "url(#steelH)", { sw: 2 }) + '</g>';
-    if (k3 > 0) s += R(NX - 90, BY - 38, 70, 24, "#bfe6ff", { rx: 8, sw: 2, op: 0.6 * k3 }) + C(NX - 55, BY - 26, 8, "url(#bobbin)", { op: k3 });
+
+  // ══════════ the machine, front view, world units ══════════
+  var NXW = 260, BED = 1150, SLW = 24;
+  function tipW(ph) { return 1094 + 92 * (1 - Math.cos(ph * 2 * PI)) / 2; }
+  var BODY = "M760 1150 L772 806 L340 806 L336 1040 L186 1040 L186 746 Q186 690 244 690 L836 690 Q892 690 892 746 L892 1150 Z";
+  function handwheel(x, y, r, a, o) { var s = '<g filter="url(#sh)">' + C(x, y, r, "url(#steelR)", { st: INK, sw: 4 }) + C(x, y, r - 16, "#e4e8ec", { st: INK, sw: 2.4 }) + C(x, y, 20, "url(#steelR)", { st: INK, sw: 3 }) + '</g>';
+    for (var k = 0; k < 3; k++) { var q = (a + k * 120) * PI / 180; s += C(x + Math.cos(q) * (r * 0.52), y + Math.sin(q) * (r * 0.52), r * 0.17, "#9aa2ac", { st: INK, sw: 2.4 }); }
+    var q2 = a * PI / 180; s += C(x + Math.cos(q2) * (r - 8), y + Math.sin(q2) * (r - 8), 5, "#c0392b");
+    return s; }
+  function machineW(t, b, clk) {
+    var ph = clk.ph, s = "", a = clk.cyc * 360, H = holesM(clk, b.kind === "chain" ? "chain" : "lock"), offW = (clk.fed) * SLW;
+    // bed
+    s += '<g filter="url(#sh)">' + R(110, 1148, 880, 104, "url(#mBody)", { rx: 14, sw: 4 }) + '</g>' + P("M126 1236 H974", "#c9b894", 5);
+    s += F("M110 1150 L134 1126 L1006 1126 L990 1150 Z", "#f8f1e2", { sw: 3 });
+    s += F("M176 1148 L188 1129 L356 1129 L348 1148 Z", "url(#steelH)", { sw: 2.4 }) + P("M214 1136 h28 M272 1136 h28 M214 1142 h28 M272 1142 h28", "#4a5058", 3);
+    s += b.cover ? F("M356 1148 L362 1129 L454 1129 L450 1148 Z", "#bfe6ff", { sw: 2.4, op: 0.8 }) + C(404, 1139, 7, "url(#bobbin)", { st: INK, sw: 1.5 }) : F("M356 1148 L362 1129 L454 1129 L450 1148 Z", "#cfd4da", { sw: 2.4 });
+    s += P("M470 1196 H960", "#c0392b", 5);
+    // the bed's front cut open under the needle: the hook and the bobbin
+    s += R(150, 1160, 250, 80, "url(#mDeep)", { rx: 8, sw: 3 }) + P("M150 1160 l14 12 M400 1160 l-14 12", "#8a9098", 3);
+    var hc = [NXW, 1202];
+    if (b.rotary) { var ha = hookAng(clk.cyc) * PI / 180; s += C(hc[0], hc[1], 32, "none", { st: "url(#steel)", sw: 8 }) + C(hc[0], hc[1], 36, "none", { st: INK, sw: 1.6 }) + C(hc[0], hc[1], 28, "none", { st: INK, sw: 1.6 });
+      s += F("M" + f(hc[0] + Math.cos(ha) * 32) + " " + f(hc[1] + Math.sin(ha) * 32) + " L" + f(hc[0] + Math.cos(ha - 0.5) * 42) + " " + f(hc[1] + Math.sin(ha - 0.5) * 42) + " L" + f(hc[0] + Math.cos(ha - 0.6) * 33) + " " + f(hc[1] + Math.sin(ha - 0.6) * 33) + " Z", "#e9edf1", { sw: 1.6 }); }
+    if (b.bobbin) { var bk = clamp(b.bobbin), bx = lerp(hc[0] + 120, hc[0], ease(bk)); s += C(bx, hc[1], 24, "url(#caseG)", { st: INK, sw: 2 }) + C(bx, hc[1], 16, "url(#bobbin)", { st: INK, sw: 1.5 }) + C(bx, hc[1], 12, "none", { st: BLUE[0], sw: 4 }) + C(bx, hc[1], 5, "#cfd4da", { st: INK, sw: 1.2 });
+      if (bk > 0.95) s += P("M" + (hc[0] + 14) + " " + (hc[1] - 14) + " L" + (NXW + 3) + " 1162", BLUE[0], 3); }
+    else if (b.kind === "chain") { var lx = NXW + 6 + 22 * Math.sin(2 * PI * (ph - 0.58)); s += F("M150 1214 L" + f(lx - 10) + " 1206 Q" + f(lx + 6) + " 1204 " + f(lx + 8) + " 1196 L" + f(lx - 4) + " 1198 L150 1204 Z", "url(#steelH)", { sw: 1.6 }); }
+    // the cloth on the bed: two layers, moving right one stitch at a time; the seam on its top
+    var cl = "M120 1146 L140 1122 L790 1122 L770 1146 Z";
+    s += F("M118 1152 L138 1128 L788 1128 L768 1152 Z", "url(#clothG2)", { sw: 2.4 }) + F(cl, "url(#clothG)", { sw: 2.4 });
+    var p = ((offW % 26) + 26) % 26; for (var x = 130 + p; x < 770; x += 26) s += P("M" + f(x) + " 1127 l8 16", "#fff", 2, ' opacity=".3"');
+    // the seam: stitch k sits at NXW + (fed − F0 − k)·SL
+    var kind = b.kind === "chain" ? "chain" : "lock", fe = clk.fed - F0[kind], nn = Math.max(0, clk.n - F0[kind]);
+    if (b.kind) for (var k2 = Math.max(1, nn - 30); k2 < nn; k2++) { var xA = NXW + (fe - k2) * SLW, xB = NXW + (fe - k2 + 1) * SLW; if (xB > 775) continue; s += P("M" + f(xA + 3) + " 1135 L" + f(xB - 3) + " 1135", RED[1], 6) + P("M" + f(xA + 3) + " 1135 L" + f(xB - 3) + " 1135", RED[0], 3.6); }
+    // arm, head and pillar
+    s += '<g filter="url(#sh)">' + F(BODY, "url(#mBody)", { sw: 4 }) + '</g>';
+    s += P("M250 702 H846", "#fff", 9, ' opacity=".6"') + P("M350 776 H760", "#c0392b", 6) + P("M200 760 V1020", "#fff", 7, ' opacity=".45"');
+    s += F("M772 806 L760 1150 L790 1150 L800 806 Z", "#cdbd9c", { sw: 0, op: 0.6 });
+    s += R(186, 712, 18, 320, "url(#steel)", { rx: 6, sw: 2.4 });   // the chrome face plate on the head's end
+    s += '<g>' + R(470, 726, 220, 40, "#2a2d31", { rx: 18, sw: 2.4 }) + T("إيه الحكاية؟", 580, 756, 26, "#e8c23a") + '</g>';
+    // stitch-length dial and reverse lever on the pillar
+    s += C(830, 900, 32, "url(#steelR)", { st: INK, sw: 3 }) + C(830, 900, 22, "#f4f6f8", { st: INK, sw: 1.6 }) + P("M830 900 L846 884", INK, 4);
+    for (var d = 0; d < 5; d++) { var dq = (-200 + d * 50) * PI / 180; s += P("M" + f(830 + Math.cos(dq) * 26) + " " + f(900 + Math.sin(dq) * 26) + " l" + f(Math.cos(dq) * 6) + " " + f(Math.sin(dq) * 6), INK, 2); }
+    s += R(800, 974, 60, 16, "url(#steelH)", { rx: 6, sw: 2.4 });
+    // bobbin winder, spool pin and spool on the arm
+    s += R(796, 672, 30, 20, "url(#steelH)", { rx: 4, sw: 2 }) + C(840, 676, 12, "url(#steelR)", { st: INK, sw: 2 });
+    s += R(696, 612, 8, 80, "url(#steel)", { sw: 2 }) + '<g filter="url(#sh)">' + R(672, 616, 56, 66, "#c0392b", { rx: 6, sw: 3 }) + '</g>' + R(666, 608, 68, 10, "#f4ead6", { rx: 3, sw: 2 }) + R(666, 680, 68, 10, "#f4ead6", { rx: 3, sw: 2 });
+    for (var sp = 0; sp < 5; sp++) s += P("M676 " + (628 + sp * 11) + " h48", "#8a1a12", 2);
+    s += C(520, 688, 7, "url(#steelR)", { st: INK, sw: 2 }) + C(330, 704, 7, "url(#steelR)", { st: INK, sw: 2 });   // thread guides
+    // the needle bar, needle, presser bar and foot
+    var tip = b.tipW != null ? b.tipW : tipW(ph), top = tip - 54, ey;
+    if (b.blur) { s += R(NXW - 6, 1040, 12, 1188 - 1040, "#cfd4da", { sw: 0, op: 0.7 }) + R(NXW - 2, 1094, 4, 96, "#eef1f4", { sw: 0, op: 0.6 }); ey = 1140; }
+    else { s += R(NXW - 6, 1036, 12, top - 1036 + 4, "url(#steel)", { sw: 2 }) + R(NXW - 9, top - 6, 18, 12, "#5a626c", { rx: 2, sw: 1.6 });
+      s += F("M" + (NXW - 2.5) + " " + f(top + 6) + " L" + (NXW + 2.5) + " " + f(top + 6) + " L" + (NXW + 2) + " " + f(tip - 6) + " L" + NXW + " " + f(tip) + " L" + (NXW - 2) + " " + f(tip - 6) + " Z", b.hot ? "#ff7a2a" : "url(#steel)", { sw: 1.4 });
+      ey = b.eyeTop ? top + 10 : tip - 8; }
+    var fy = b.foot ? 1120 : 1112;
+    s += R(232, 1036, 8, fy - 1036 - 8, "url(#steel)", { sw: 1.6 }) + (b.zip ? F("M232 " + (fy - 10) + " L246 " + (fy - 10) + " L246 " + fy + " L226 " + fy + " Z", "url(#steelH)", { sw: 1.6 }) : F("M214 " + (fy - 4) + " Q210 " + (fy - 12) + " 222 " + (fy - 12) + " L292 " + (fy - 12) + " L292 " + fy + " L214 " + fy + " Z", "url(#steelH)", { sw: 1.6 }));
+    if (b.cut) s += F("M300 1168 l34 -6 l-6 12 Z", "#e9edf1", { sw: 1.6, op: clamp(b.cut) });
+    // take-up lever and tension discs (from line 12), then the thread path with its flow
+    var tl = 790 - 46 * Math.cos(2 * PI * (ph + 0.06)), path;
+    if (b.tension) {
+      s += R(208, 724, 14, 136, "#2b2f35", { rx: 6, sw: 2 });
+      s += P("M234 " + f(tl + 18) + " L206 " + f(tl), INK, 12) + P("M234 " + f(tl + 18) + " L206 " + f(tl), "#9aa2ac", 7) + C(206, tl, 7, "#e4e8ec", { st: INK, sw: 2 });
+      s += '<g filter="url(#sh)">' + '<ellipse cx="300" cy="772" rx="12" ry="24" fill="url(#steelR)" stroke="' + INK + '" stroke-width="2.4"/><ellipse cx="290" cy="772" rx="12" ry="24" fill="url(#steelR)" stroke="' + INK + '" stroke-width="2.4"/>' + R(306, 760, 22, 24, "#3a4048", { rx: 5, sw: 2 }) + '</g>' + C(316, 772, 4, "#e8c23a");
+      path = [[700, 610], [520, 684], [330, 700], [296, 748], [294, 796], [264, 820], [206, f(tl)], [226, 1000], [250, 1040], [NXW - 3, ey]]; }
+    else path = [[700, 610], [520, 684], [330, 700], [266, 760], [250, 1040], [NXW - 3, ey]];
+    if (b.slack) { var sl = Math.sin(t * 5) * 20; path = [[700, 610], [600, 600 + sl], [520, 684], [330, 700], [230 + sl, 900], [250, 1040], [NXW - 3, ey]]; }
+    var dp = "M" + path.map(function (q) { return f(+q[0]) + " " + f(+q[1]); }).join(" L");
+    s += thr(dp, RED, 3) + flow(dp, 3.4, clk.cyc * 70, 18);
+    if (!b.blur && ey < 1126) s += P("M" + (NXW + 1) + " " + f(ey) + " L" + (NXW + 8) + " 1128", RED[0], 2.4);
+    // the handwheel, turning with the needle
+    s += handwheel(950, 792, 80, a);
     return s; }
 
-  // ── world helpers: a machine point → the room ──
-  function WX_(x) { return TX - x * MS; } function WY_(y) { return TY0 + y * MS; }
-  var NW = [WX_(NX), WY_(1118)], HW = [WX_(NX), WY_(HC[1])], WH = [WX_(WX), WY_(WY)];
-
-  // ── the table: a wooden top on iron legs; the treadle drive under it (line 15 on) ──
-  function table(t, o, clk) {
-    var s = "", a = clk.cyc * 180;
-    if (o.treadle) { var fx = 560, fy = 1470;
-      s += P("M" + (fx - 110) + " " + fy + " L" + f(WH[0] - 38) + " " + f(WH[1]) + " M" + (fx + 110) + " " + fy + " L" + f(WH[0] + 30) + " " + f(WH[1] + 20), "#6a3a1a", 7);
-      s += '<g filter="url(#sh)">' + wheel(fx, fy, 110, a, "url(#iron)", 6) + '</g>';
-      var cr = [fx + 34 * Math.cos(a * Math.PI / 180), fy + 34 * Math.sin(a * Math.PI / 180)], pd = 10 * Math.sin(a * Math.PI / 180);
-      s += P("M" + f(cr[0]) + " " + f(cr[1]) + " L740 " + f(FY - 34 + pd), INK, 12) + P("M" + f(cr[0]) + " " + f(cr[1]) + " L740 " + f(FY - 34 + pd), "#6c727a", 7);
-      s += '<g transform="rotate(' + f(pd * 0.6) + ' 700 ' + (FY - 20) + ')">' + R(660, FY - 40, 150, 22, "url(#iron)", { rx: 5, sw: 3 }) + P("M672 " + (FY - 29) + " H798", "#8a9098", 2.4, ' stroke-dasharray="10 8"') + '</g>' + F("M690 " + FY + " L700 " + (FY - 22) + " L710 " + FY + " Z", "url(#iron)", { sw: 2 }); }
-    s += '<g filter="url(#sh)">' + R(90, TY, 620, 30, "url(#tableTop)", { sw: 3 }) + '</g>' + R(110, TY + 30, 580, 22, "#8a5a30", { sw: 2.4 });
-    [140, 660].forEach(function (x) { s += F("M" + (x - 26) + " " + (TY + 52) + " L" + (x + 26) + " " + (TY + 52) + " L" + (x + 14) + " " + (FY - 30) + " L" + (x + 46) + " " + FY + " L" + (x - 46) + " " + FY + " L" + (x - 14) + " " + (FY - 30) + " Z", "url(#iron)", { sw: 2.4 }); });
-    s += R(140, FY - 110, 520, 12, "url(#iron)", { sw: 2 });
-    if (o.motor) { var mk = clamp(o.motor); s += '<g opacity="' + f(mk) + '" filter="url(#sh)">' + R(440, TY + 64, 90, 64, "#3a4048", { rx: 12, sw: 2.4 }) + R(450, TY + 76, 44, 40, "#5a626c", { rx: 5, sw: 1.6 }) + C(515, TY + 96, 12, "url(#steelR)", { st: INK, sw: 1.6 }) + '</g>' +
-      P("M515 " + (TY + 96) + " L" + f(WH[0]) + " " + f(WH[1] + 30), "#1e2226", 4, ' opacity="' + f(mk) + '"') + P("M440 " + (TY + 110) + " Q380 " + (TY + 260) + " 260 " + (TY + 380), "#1e2226", 5, ' opacity="' + f(mk) + '"'); }
+  // ── the room and the table ──
+  function room(t) {
+    var s = R(-1200, -1400, 3480, 3300, "url(#wallT)", { sw: 0 });
+    for (var i = 0; i < 34; i++) s += P("M" + (-1180 + i * 110) + " -1400 V1900", "#cdb48e", 3, ' opacity=".35"');
+    s += R(70, 420, 420, 18, "#8a5a30", { sw: 3 }) + R(70, 260, 420, 18, "#8a5a30", { sw: 3 });   // two shelves of spools
+    var cols = ["#c0392b", "#2f6f9f", "#e2b035", "#3aa05a", "#9a5fb0", "#e07a3a", "#5a6b80", "#d79b8e"];
+    for (var sh = 0; sh < 2; sh++) for (var r = 0; r < 6; r++) { var x = 100 + r * 66, y = 260 + sh * 160; s += R(x, y - 64, 40, 64, cols[(r + sh * 3) % 8], { rx: 5, sw: 2.4 }) + R(x - 4, y - 68, 48, 8, "#f4ead6", { rx: 2, sw: 1.6 }) + R(x - 4, y - 6, 48, 8, "#f4ead6", { rx: 2, sw: 1.6 }); }
+    s += C(860, 300, 8, "#5a4a3a") + P("M860 300 q-34 90 -12 220 M860 300 q34 80 16 210", "#e8c23a", 14) + P("M860 300 q-34 90 -12 220 M860 300 q34 80 16 210", INK, 1.6, ' stroke-dasharray="2 14"');
+    s += P("M300 -1400 V520", INK, 4) + F("M220 600 Q300 500 380 600 Z", "#2f6f5a", { sw: 3 }) + C(300, 600, 18, "#fff6c0", { st: INK, sw: 2 });
+    s += '<path d="M220 600 L60 1130 L540 1130 L380 600 Z" fill="url(#lampL)" opacity=".5"/>';
+    s += R(-1200, 1900, 3480, 1200, "url(#floorW)", { sw: 3 });
+    return s; }
+  function table(t, b, clk) { var s = "", a = clk.cyc * 220;
+    [[120, 0], [960, 1]].forEach(function (l) { var x = l[0]; s += F("M" + (x - 30) + " 1300 L" + (x + 30) + " 1300 L" + (x + 16) + " 1840 L" + (x + 56) + " 1900 L" + (x - 56) + " 1900 L" + (x - 16) + " 1840 Z", "url(#iron)", { sw: 2.4 }); });
+    s += R(120, 1800, 840, 14, "url(#iron)", { sw: 2 });
+    if (b.treadle) { var fx = 810, fy = 1600, q = a * PI / 180, cr = [fx + 50 * Math.cos(q), fy + 50 * Math.sin(q)], pd = 14 * Math.sin(q);
+      s += '<g filter="url(#sh)">' + C(fx, fy, 140, "url(#iron)", { st: INK, sw: 4 }) + C(fx, fy, 118, "url(#wallT)", { st: INK, sw: 3 }) + C(fx, fy, 26, "url(#iron)", { st: INK, sw: 3 });
+      for (var k = 0; k < 6; k++) { var qq = q + k * PI / 3; s += P("M" + f(fx + Math.cos(qq) * 24) + " " + f(fy + Math.sin(qq) * 24) + " L" + f(fx + Math.cos(qq) * 120) + " " + f(fy + Math.sin(qq) * 120), INK, 13) + P("M" + f(fx + Math.cos(qq) * 24) + " " + f(fy + Math.sin(qq) * 24) + " L" + f(fx + Math.cos(qq) * 120) + " " + f(fy + Math.sin(qq) * 120), "#555b62", 7); }
+      s += '</g>' + P("M" + f(cr[0]) + " " + f(cr[1]) + " L640 " + f(1856 + pd), INK, 13) + P("M" + f(cr[0]) + " " + f(cr[1]) + " L640 " + f(1856 + pd), "#6c727a", 7);
+      s += '<g transform="rotate(' + f(pd * 0.5) + ' 470 1870)">' + R(300, 1846, 360, 26, "url(#iron)", { rx: 6, sw: 3 }) + P("M316 1859 H644", "#8a9098", 2.4, ' stroke-dasharray="10 8"') + '</g>';
+      s += P("M670 1600 L870 800 M950 1600 L1030 800", "#5a3416", 6); }
+    if (b.motor) { var mk = clamp(b.motor); s += '<g opacity="' + f(mk) + '">' + P("M690 1350 L870 800 M700 1410 L1030 800", "#1e2226", 5) + '<g filter="url(#sh)">' + R(540, 1320, 150, 100, "#3a4048", { rx: 14, sw: 3 }) + R(556, 1336, 80, 68, "#5a626c", { rx: 6, sw: 2 }) + C(694, 1380, 20, "url(#steelR)", { st: INK, sw: 2 }) + '</g>' + P("M540 1400 Q470 1560 380 1700", "#1e2226", 6) + '</g>'; }
+    s += '<g filter="url(#sh)">' + R(30, 1250, 1020, 42, "url(#tableTop)", { sw: 3 }) + '</g>' + R(50, 1292, 980, 26, "#8a5a30", { sw: 2.4 });
     return s; }
 
-  // ── the machine, in its own units, mirrored and halved onto the table ──
-  function machine(t, b, clk, ph) {
-    var off = feedOff(clk.fcyc), s = bed(t, b) + under(t, b, clk, ph) + clothCut(t, Object.assign({ off: off }, b), clk) + stitches(clk, b) + pillarArm(t, b, clk);
-    if (b.air) s += air(t, b);
-    var nd = { eyeY: 0 }, ns = needle(t, Object.assign(nd, b), clk, ph);
-    s += threadUp(t, b, clk, ph, nd.eyeY == null ? 1080 : nd.eyeY) + ns + extras(t, b);
-    return '<g transform="translate(' + TX + ' ' + TY0 + ') scale(' + (-MS) + ' ' + MS + ')">' + s + '</g>' + T("إيه الحكاية؟", WX_(545), WY_(AY0 + 12), 8, "#e8c23a"); }
-
-  // ── the tailor: the person kit, standing to the right of the table, apart from the machine ──
-  var MX = 840, MS_ = 3.25, MHIP = FY - 210 * MS_, MLW = 0.42;
-  var OUT = { top: "shirt", feet: "shoes", colors: { shirt: "#5f8fb0", shirtD: "#46708f", pants: "#4b4f5c", pantsD: "#363a45" } };
-  var MOOD = { n: {}, happy: { mouth: "smile" }, proud: { mouth: "grin" }, shock: { brows: "raised", mouth: "open", eyes: 1.25 }, worry: { brows: "worried", mouth: "frown" },
-    tired: { brows: "worried", mouth: "frown", tired: true, eyes: 0.6 }, o: { brows: "raised", mouth: "o" } };
-  // arms: [his right (our left), his left]; to = the wrist in the room; the hand follows the forearm (no forced wrist angles)
-  var ARMS = {
-    rest:   [{ to: [MX - 175, 1200], straight: true }, { to: [MX + 175, 1200], straight: true }],
-    sew:    [{ to: [MX - 70, 905], hand: "pinch" }, { to: [MX + 60, 925], hand: "pinch" }],
-    tired:  [{ to: [MX - 50, 985] }, { to: [MX + 50, 990] }],
-    wheel:  [{ to: [WH[0] + 52, WH[1] - 6], hand: "grip" }, { to: [MX + 175, 1200], straight: true }],
-    point:  [{ to: [665, 820], hand: "point" }, { to: [MX + 175, 1200], straight: true }],
-    pointL: [{ to: [665, 930], hand: "point" }, { to: [MX + 175, 1200], straight: true }],
-    shock:  [{ to: [MX - 250, 600], hand: "open", palm: true, bend: 1 }, { to: [MX + 250, 600], hand: "open", palm: true, bend: -1 }],
-    thumbs: [{ to: [MX - 175, 1200], straight: true }, { to: [MX + 130, 830], hand: "thumb" }],
-    shrug:  [{ to: [MX - 260, 900], hand: "open", palm: true, bend: 1 }, { to: [MX + 260, 900], hand: "open", palm: true, bend: -1 }],
-    cheek:  [{ to: [MX - 175, 1200], straight: true }, { to: [MX + 60, 590], hand: "open", palm: true }],
-    cheer:  [{ to: [MX - 170, 260], hand: "open", straight: true }, { to: [MX + 170, 260], hand: "open", straight: true }],
-    hold:   [{ to: [MX - 90, 800], hand: "pinch" }, { to: [MX + 90, 800], hand: "pinch" }],
-    wave:   [{ to: [MX - 175, 1200], straight: true }, { to: [MX + 330, 400], hand: "open", palm: true, straight: true }]
-  };
-  function mixArm(a, b, k) { var o = Object.assign({}, k < 0.5 ? a : b); o.to = [lerp(a.to[0], b.to[0], k), lerp(a.to[1], b.to[1], k)]; o.straight = k > 0.7 ? b.straight : a.straight; o.bend = (k < 0.5 ? a : b).bend; return o; }
-  function man(u, keys, t, extra) {
-    extra = extra || {};
-    var i = 0; while (i < keys.length - 1 && keys[i + 1][0] <= u) i++;
-    var a = keys[i][1], b = i + 1 < keys.length ? keys[i + 1][1] : a, ub = i + 1 < keys.length ? keys[i + 1][0] : u + 1, k = ease(clamp((u - (ub - 0.45)) / 0.45));
-    var A = ARMS[a.a || "rest"], B = ARMS[b.a || a.a || "rest"], arms = [mixArm(A[0], B[0], k), mixArm(A[1], B[1], k)];
-    if (extra.arms) arms = extra.arms(arms, u) || arms;
-    var mood = (k > 0.5 ? b.mood : a.mood) || "n", face = Object.assign({}, MOOD[mood] || {});
-    if (((t * 0.29) % 1) < 0.03) face.eyes = 0.05;
-    face.look = [lerp(a.look == null ? -0.5 : a.look, b.look == null ? (a.look == null ? -0.5 : a.look) : b.look, k), 0.1];
-    var head = { tilt: lerp(a.tilt || 0, b.tilt == null ? (a.tilt || 0) : b.tilt, k) + Math.sin(t * 1.1) * 2, turn: lerp(a.turn == null ? -0.35 : a.turn, b.turn == null ? (a.turn == null ? -0.35 : a.turn) : b.turn, k), nod: a.nod || 0 };
-    var legs = "stand";
-    if (extra.pedal != null) { var pd = extra.pedal; legs = { k: [[-10, 96], [1.5, 98]], a: [[-24, 186 + 3 * pd], [1, 196]] }; }
-    return window.PERSON.front({ x: MX, y: MHIP, s: MS_, line: MLW, legs: legs, lean: Math.sin(t * 0.9) * 1 + (a.lean || 0), slump: lerp(a.slump || 0, b.slump == null ? (a.slump || 0) : b.slump, k), breath: (Math.sin(t * 1.6) + 1) / 2, arms: arms, head: head, face: face, outfit: OUT });
-  }
-  // the tape measure round his neck, down his chest
-  function tape(J) { var a = J.sh[0], b = J.sh[1], x = (a[0] + b[0]) / 2, y = (a[1] + b[1]) / 2 - 30, d = "M" + f(x - 70) + " " + f(y + 250) + " Q" + f(x - 76) + " " + f(y + 50) + " " + f(x - 46) + " " + f(y) + " Q" + f(x) + " " + f(y - 16) + " " + f(x + 46) + " " + f(y) + " Q" + f(x + 76) + " " + f(y + 50) + " " + f(x + 64) + " " + f(y + 230);
-    return P(d, INK, 16) + P(d, "#f2c230", 11) + P(d, INK, 1.6, ' stroke-dasharray="2 7"'); }
-
-  // ── the whole frame ──
-  function scene(t, u, o, keys, extra) {
-    var b = has(o), clk = clock(t), ph = clk.cyc % 1, s = room(t);
-    s += table(t, b, clk);
-    if (b.machine) { var mk = b.mk == null ? 1 : b.mk; s += '<g transform="translate(0 ' + f((1 - ease(mk)) * -700) + ')" opacity="' + f(clamp(mk * 3)) + '">' + machine(t, b, clk, ph) + '</g>'; }
-    var m = man(u, keys, t, extra); s += m.svg;
-    // a tape measure goes over his shoulders; the arms are drawn by the kit in front of the body, so draw the tape only where the chest shows
-    if (extra && extra.after) s += extra.after(m.joints, t);
+  // ── a frame of the machine view, and a frame of the close-up laid on the needle ──
+  var MZ = 0.2, MC = [NXW, BED + (960 - CB) * MZ];   // the close-up's centre in the world; camera [MC, 5] fills the frame with it
+  function wide(t, o) { var b = has(o), clk = clock(t), s = room(t) + table(t, b, clk);
+    if (b.machine) { var mk = b.mk == null ? 1 : b.mk; s += '<g transform="translate(0 ' + f((1 - ease(mk)) * -900) + ')" opacity="' + f(clamp(mk * 3)) + '">' + machineW(t, b, clk) + '</g>'; }
     return s; }
-  window.__sew = { scene: scene, ARMS: ARMS, NW: NW, HW: HW, WH: WH, MX: MX };
+  function close(t, u, o, mo) { var b = has(o), clk = clock(t), k = clamp(u / 0.35);
+    var s = wide(t, o) + '<g opacity="' + f(k) + '"><g transform="translate(' + NXW + ' ' + BED + ') scale(' + MZ + ') translate(' + (-HX) + ' ' + (-CB) + ')">' + macro(t, b, clk, mo) + '</g></g>';
+    return s; }
+  function lab(fn) { return '<g transform="translate(' + NXW + ' ' + BED + ') scale(' + MZ + ') translate(' + (-HX) + ' ' + (-CB) + ')">' + fn + '</g>'; }
+  window.__sew = { wide: wide, close: close, macro: macro, clock: clock, has: has };
 
   // ── the build, line by line ──
-  K.steps([[2, { machine: 1, eyeTop: 1 }], [4, { eyeTop: 0, loop: 1 }], [5, { looper: 1, kind: "chain", fc0: FC5 }], [7, { bobbin: 1, kind: "" }], [8, { rotary: 1, kind: "lock", fc0: FC8 }],
+  K.steps([[2, { machine: 1, eyeTop: 1 }], [4, { eyeTop: 0 }], [5, { kind: "chain" }], [7, { bobbin: 1, kind: "" }], [8, { rotary: 1, kind: "lock" }],
            [10, { feed: 1, foot: 1 }], [12, { tension: 1 }], [15, { treadle: 1, motor: 1 }], [19, { air: 1 }], [20, { cut: 1, zip: 1, cover: 1 }]]);
-  var S = shot, nx = NW[0], ny = NW[1], hy = HW[1];
-  function W(x, y) { return [WX_(x), WY_(y)]; }
-  function pz(text, p, u, u0, sz, o) { return pill(text, p[0], p[1], u, u0, Object.assign({ sz: sz }, o || {})); }
-  // the cloth he holds up by its top corners and the needle in his right hand's pinch (lines 0–1)
-  function held(J, t, u, stitchesOn) { var w0 = J.wr[0], w1 = J.wr[1], y0 = Math.max(w0[1], w1[1]) + 52, s = "";
-    s += F("M" + f(w0[0] - 20) + " " + f(w0[1] + 46) + " L" + f(w1[0] + 22) + " " + f(w1[1] + 46) + " L" + f(w1[0] + 34) + " " + f(y0 + 190) + " L" + f(w0[0] - 30) + " " + f(y0 + 200) + " Z", "url(#clothG)", { sw: 2.4 }) +
-         F("M" + f(w0[0] - 10) + " " + f(w0[1] + 66) + " L" + f(w1[0] + 14) + " " + f(w1[1] + 66) + " L" + f(w1[0] + 24) + " " + f(y0 + 180) + " L" + f(w0[0] - 20) + " " + f(y0 + 188) + " Z", "url(#clothG2)", { sw: 1.8, op: 0.85 });
-    var n = stitchesOn ? Math.min(7, Math.floor(1 + u * 1.4)) : 0; for (var k = 0; k < n; k++) { var x = lerp(w0[0] - 4, w1[0] + 10, k / 7); s += P("M" + f(x) + " " + f(y0 + 40) + " l12 0", "#e8402c", 4); }
-    return s; }
-  function needleHeld(J, t) { var w = J.wr[0], e = J.el[0], dx = w[0] - e[0], dy = w[1] - e[1], l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l;
-    var p = [w[0] + ux * 92 * 0.95, w[1] + uy * 92 * 0.95], a = [p[0] - 4, p[1] - 44], b = [p[0] + 4, p[1] + 40], s = "";
-    s += P("M" + f(a[0]) + " " + f(a[1]) + " L" + f(b[0]) + " " + f(b[1]), INK, 5) + P("M" + f(a[0]) + " " + f(a[1]) + " L" + f(b[0]) + " " + f(b[1]), "#e9edf1", 2.6);
-    s += P("M" + f(a[0]) + " " + f(a[1] + 4) + " Q" + f(a[0] - 70) + " " + f(a[1] - 40 + 14 * Math.sin(t * 3)) + " " + f(a[0] - 40) + " " + f(b[1] + 80), "#e8402c", 2.4);
-    return s; }
-  var REST = { a: "rest", mood: "n" };
+  var S = shot, CN = [NXW, 1154, 7], CN2 = [NXW, 1151, 7.4], CMH = [NXW, 1194, 6.6], CMH2 = [NXW, 1191, 6.9], WIDE = [540, 980, 1.15], WIDE2 = [560, 960, 1.22];
+  function pm(text, x, y, u, u0, sz, o) { return pill(text, x, y, u, u0, Object.assign({ sz: sz }, o || {})); }
 
-  S(0, [MX - 10, 780, 2.0], [MX, 860, 2.5], function (u, d, t) { var s = scene(t, u, {}, [[0, { a: "sew", mood: "happy", look: 0.1, nod: 0.25, turn: 0 }]],
-      { arms: function (a, uu) { var p = Math.sin(uu * 4.4); a = a.slice(); a[0] = Object.assign({}, a[0], { to: [a[0].to[0] + 10 * p, a[0].to[1] - 26 * Math.max(0, p)] }); return a; }, after: function (J, tt) { return held(J, tt, u, 1) + needleHeld(J, tt); } });
-    return s + pill("أول مكنة خياطة: إيدك", MX, 640, u, d - 2.4, { sz: 22, col: "#ffd23a" }); });
-  S(1, [MX, 860, 2.4], [MX - 40, 760, 1.7], function (u, d, t) { var s = scene(t, u, {}, [[0, { a: "sew", mood: "happy", turn: 0, nod: 0.25 }], [1.6, { a: "tired", mood: "tired", turn: 0, slump: 0.5 }]],
-      { after: function (J, tt) { return held(J, tt, u + 6, 1) + (u < 1.6 ? needleHeld(J, tt) : ""); } });
-    for (var k = 0; k < 6; k++) s += pill("غرزة", MX - 150 + (k % 3) * 150, 1150 + Math.floor(k / 3) * 60 - u * 12, u, 0.6 + k * 0.3, { sz: 18, bg: "#3a3f46" });
-    return s + pill("آلاف الغرز!", MX, 420, u, 2.2, { sz: 30, bg: "#c0392b" }); });
-  S(2, [560, 1020, 1.15], [640, 920, 1.3], function (u, d, t) { var s = scene(t, u, { mk: clamp(u / 1.4), machine: 1, eyeTop: 1 }, [[0, { a: "rest", mood: "o" }], [1.6, { a: "wheel", mood: "n", look: -0.8 }], [d - 0.6, { a: "wheel", mood: "happy" }]],
-      { arms: function (a, uu) { if (uu < 1.9) return a; var c = Math.sin(t * 5) * 6; a = a.slice(); a[0] = Object.assign({}, a[0], { to: [a[0].to[0], a[0].to[1] + c] }); return a; } });
-    return s + pz("دراع بينزل ويطلع", [nx, 860], u, 2.4, 22) + pz("العجلة", [WH[0], 960], u, 3.0, 20, { col: "#ffd23a" }) + ring(WH[0], WH[1], 46, u, 2.8, t); });
-  S(3, [nx, 1105, 5.2], [620, 900, 1.25], function (u, d, t) { var s = scene(t, u, {}, [[0, REST], [d - 1.8, { a: "shock", mood: "shock", turn: -0.2 }]]);
-    return s + pz("الخرم فوق", [nx - 34, 1072], u, 0.5, 8, { bg: "#c0392b" }) + xmark(nx + 34, 1110, u, 2.0, 0.18) + pz("مش هيعدّي!", [520, 770], u, d - 1.2, 24, { bg: "#c0392b" }); });
-  S(4, [nx, 1110, 6.0], [nx, 1132, 5.0], function (u, d, t) { var k = clamp((u - 0.4) / 1.4), s = scene(t, u, { eyeK: k, eyeTop: k < 0.05 ? 1 : 0, loop: 1 }, [[0, REST], [d - 1.2, { a: "thumbs", mood: "happy" }]]);
-    return s + ring(nx, lerp(1089, 1110, k), 6, u, 0.4, t) + pz("الخرم في الطرف", [nx + 50, 1082], u, 1.2, 7, { col: "#ffd23a" }) + pz("حلقة صغيرة", [nx - 50, 1172], u, d - 2.2, 7, { col: "#7cf2a0" }); });
-  S(5, [620, 960, 1.5], [nx, 1150, 4.6], function (u, d, t) { var s = scene(t, u, { looper: 1, kind: "chain", fc0: FC5 }, [[0, { a: "pointL", mood: "happy" }], [1.6, REST]]);
-    return s + ring(nx - 4, WY_(BY + 50), 14, u, 1.8, t) + pz("خطاف", [nx + 50, WY_(BY + 82)], u, 2.0, 8, { col: "#ffd23a" }) + pz("غرزة السلسلة", [nx + 70, 1120], u, d - 2.0, 8, { col: "#ffd23a" }); });
-  S(6, [nx - 20, 1140, 4.6], [620, 900, 1.25], function (u, d, t) { var un = ease(clamp((u - 0.4) / 1.8)), s = scene(t, u, { unravel: un, kind: "chain" }, [[0, REST], [d - 1.4, { a: "shock", mood: "shock" }]]);
-    var ex = WX_(NX + 120); s += P("M" + f(nx) + " " + f(WY_(BY + 2)) + " Q" + f(nx - 30) + " " + f(1180) + " " + f(nx - 60 - 40 * un) + " " + f(1170 - 30 * un), "#e8402c", 2) + K.arrowH(nx - 50, 1180, nx - 110, "#e8402c", 4, un);
-    return s + xmark(nx - 20, 1100, u, 2.2, 0.3) + pz("الخياطة اتفكّت!", [520, 760], u, 2.6, 24, { bg: "#c0392b" }); });
-  S(7, [nx, hy, 6.0], [nx, hy - 4, 5.0], function (u, d, t) { var s = scene(t, u, { bobbin: clamp(u / 1.6), kind: "" }, [[0, REST], [d - 1.2, { a: "thumbs", mood: "happy" }]]);
-    return s + ring(nx, hy, 20, u, 1.6, t) + pz("البوبينة", [nx - 56, hy - 26], u, 1.8, 8, { col: "#ffd23a" }) + pz("خيط تاني", [nx + 56, hy + 30], u, 2.4, 7, { col: "#7cc8ff" }); });
-  S(8, [nx, hy - 6, 5.0], [620, 900, 1.25], function (u, d, t) { var s = scene(t, u, { rotary: clamp(u / 0.8), kind: "lock", fc0: FC8 }, [[0, REST], [d - 1.2, { a: "point", mood: "proud" }]]);
-    return s + ring(nx, hy, 28, u, 0.4, t) + pz("خطاف بيلف", [nx + 70, hy], u, 0.8, 8, { col: "#ffd23a" }) + pz("الخيطين اتقفلوا", [nx, 1080], u, d - 2.6, 10, { col: "#7cf2a0" }); });
-  S(9, [nx, 1128, 5.5], [620, 900, 1.25], function (u, d, t) { var s = scene(t, u, { knot: clamp((u - 0.3) / 2.0) }, [[0, REST], [d - 1.4, { a: "cheek", mood: "worry" }]]);
-    return s + xmark(nx - 40, 1100, u, 1.6, 0.2) + pz("نفس الخرم!", [520, 790], u, 1.8, 24, { bg: "#c0392b" }); });
-  S(10, [nx, 1140, 5.2], [nx + 10, 1130, 4.2], function (u, d, t) { var s = scene(t, u, { feed: 1, feedIn: clamp(u / 1.2), foot: clamp((u - 2.6) / 1.0) }, [[0, REST], [d - 1.0, { a: "thumbs", mood: "happy" }]]);
-    return s + ring(nx, WY_(BY + 14), 24, u, 0.6, t) + pz("أسنان", [nx - 60, WY_(BY + 30)], u, 0.9, 8, { col: "#ffd23a" }) + K.arrowH(nx - 20, WY_(CLOTHT - 30), nx + 30, "#ffd23a", 3, clamp((u - 1.2) / 0.6)) + pz("رِجل بتدوس", [nx + 60, 1090], u, 3.0, 8, { col: "#ffd23a" }); });
-  S(11, [600, 960, 1.4], [nx + 20, 1100, 3.6], function (u, d, t) { var s = scene(t, u, { slack: 1, nest: clamp((u - 0.8) / 1.6) }, [[0, { a: "cheek", mood: "worry" }], [1.4, REST]]);
-    return s + xmark(nx + 40, 1095, u, 1.8, 0.25) + pz("عُقد!", [nx + 80, 1070], u, 2.0, 12, { bg: "#c0392b" }); });
-  S(12, [WX_(HX0 + 40), 1050, 5.0], [620, 900, 1.25], function (u, d, t) { var s = scene(t, u, { tension: 1 }, [[0, REST], [d - 1.4, { a: "point", mood: "proud" }]]);
-    var dc = W(HX0 + 46, 990), tl = W(HX0 + 22, 950);
-    return s + ring(dc[0], dc[1], 14, u, 0.4, t) + pz("قرصين", [dc[0] + 44, dc[1] + 4], u, 0.6, 8, { col: "#ffd23a" }) + ring(tl[0], tl[1], 10, u, 2.4, t) + pz("دراع الشد", [tl[0] - 50, tl[1] - 20], u, 2.6, 8, { col: "#ffd23a" }); });
-  S(13, [600, 980, 1.3], [640, 920, 1.5], function (u, d, t) { var s = scene(t, u, {}, [[0, { a: "rest", mood: "n" }], [0.9, { a: "rest", mood: "worry", look: -0.9, turn: -0.6 }], [d - 1.2, { a: "shrug", mood: "worry", turn: 0 }]]);
-    return s + ring(WH[0], WH[1], 50, u, 1.0, t) + xmark(WH[0], WH[1] - 80, u, 1.6, 0.45) + pz("مين يلف؟", [WH[0], 900], u, 1.8, 24, { bg: "#c0392b" }); });
-  S(14, [600, 1000, 1.2], [600, 1000, 1.2], function (u, d, t) { var s = '<g filter="url(#blur12)">' + scene(t, u, {}, [[0, { a: "shrug", mood: "n" }]]) + '</g>' + R(-300, -200, 1800, 2600, "#000", { sw: 0, op: 0.35 });
+  S(0, CN, CN2, function (u, d, t) { return close(t, 1, {}, { mode: "run" }) + lab(pm("أول مكنة خياطة: إيدك", 540, 400, u, d - 2.6, 46, { col: "#ffd23a" }) + pm("الإبرة", 700, 520, u, 0.6, 40)); });
+  S(1, CN2, CN, function (u, d, t) { var s = close(t, 1, {}, { mode: "run" }), clk = clock(t), n = Math.floor(clk.n * 37);
+    return s + lab(pm(n.toLocaleString("ar-EG") + " غرزة…", 540, 400, u, 0.3, 44) + pm("آلاف الغرز!", 540, 520, u, 2.0, 52, { bg: "#c0392b" })); });
+  S(2, [540, 940, 1.0], WIDE, function (u, d, t) { var s = wide(t, { mk: clamp(u / 1.4), machine: 1, eyeTop: 1 });
+    return s + ring(950, 792, 70, u, 2.0, t) + pm("العجلة", 950, 660, u, 2.2, 30, { col: "#ffd23a" }) + pm("دراع بينزل ويطلع", 300, 620, u, 2.8, 30); });
+  S(3, WIDE, CN, function (u, d, t) { return close(t, u - 1.4, {}, { mode: "none" }) + lab(pm("الخرم فوق!", 640, 400, u, 1.8, 44, { bg: "#c0392b" }) + xmark(780, 560, u, 2.6, 1.3)); });
+  S(4, CN, CN2, function (u, d, t) { var k = clamp((u - 0.3) / 1.4);
+    return close(t, 1, { eyeK: k, eyeTop: k < 0.02 ? 1 : 0, loop: 1 }, { mode: "none", tip: u < 1.8 ? 440 : null }) + lab(pm("الخرم في الطرف", 620, 400, u, 1.0, 40, { col: "#ffd23a" }) + pm("حلقة صغيرة", 700, 1050, u, 3.4, 40, { col: "#7cf2a0" })); });
+  S(5, CN, CN2, function (u, d, t) { return close(t, 1, {}, { mode: "chain" }) + lab(pm("خطاف", 300, 1010, u, 1.0, 40, { col: "#ffd23a" }) + pm("غرزة السلسلة", 540, 1180, u, d - 2.2, 42, { col: "#ffd23a" })); });
+  S(6, CN2, CN, function (u, d, t) { var un = ease(clamp((u - 0.5) / 1.8)), clk = clock(t), n = Math.max(0, clk.n - F0.chain), keep = Math.round(n * (1 - un));
+    var s = close(t, 1, { unravel: un }, { mode: "chain", keep: keep });
+    return s + lab(K.arrowH(700, 560, 900, "#ffd23a", 14, un) + pm("اتفكّت كلها!", 540, 400, u, 2.4, 50, { bg: "#c0392b" })); });
+  S(7, CMH, CMH2, function (u, d, t) { return close(t, 1, { bobbin: clamp(u / 1.8), kind: "" }, { mode: "none", tip: 440 }) + lab(ring(540, 1240, 130, u, 1.8, t) + pm("البوبينة", 820, 1120, u, 2.0, 44, { col: "#ffd23a" }) + pm("خيط تاني", 720, 980, u, 2.8, 40, { col: "#7cc8ff" })); });
+  S(8, CMH, CMH2, function (u, d, t) { return close(t, 1, { rotary: clamp(u / 0.8) }, { mode: "lock" }) + lab(pm("خطاف بيلف", 730, 1060, u, 0.6, 40, { col: "#ffd23a" }) + pm("الخيطين اتقفلوا في النص", 540, 400, u, d - 2.8, 42, { col: "#7cf2a0" })); });
+  S(9, CMH2, CMH, function (u, d, t) { return close(t, 1, {}, { mode: "knot", knot: clamp((u - 0.3) / 2.2) }) + lab(pm("نفس الخرم!", 540, 400, u, 1.6, 50, { bg: "#c0392b" }) + xmark(780, 560, u, 2.2, 1.3)); });
+  S(10, CMH, CMH2, function (u, d, t) { return close(t, 1, { feedIn: clamp(u / 1.2), foot: clamp((u - 3.0) / 1.0) }, { mode: "lock" }) + lab(pm("أسنان", 400, 980, u, 0.7, 42, { col: "#ffd23a" }) + K.arrowH(560, 600, 760, "#ffd23a", 12, clamp((u - 1.3) / 0.6)) + pm("رِجل بتدوس", 340, 420, u, 3.6, 40, { col: "#ffd23a" })); });
+  S(11, CMH2, CMH, function (u, d, t) { return close(t, 1, { slack: 1 }, { mode: "lock", nest: clamp((u - 0.6) / 1.6) }) + lab(pm("عُقد!", 540, 400, u, 1.8, 52, { bg: "#c0392b" }) + xmark(780, 520, u, 2.2, 1.3)); });
+  S(12, [400, 860, 1.6], [330, 870, 2.2], function (u, d, t) { var s = wide(t, {});
+    return s + ring(295, 772, 40, u, 0.5, t) + pm("قرصين", 400, 700, u, 0.7, 24, { col: "#ffd23a" }) + ring(206, 790, 30, u, 2.6, t) + pm("دراع الشد", 180, 900, u, 2.8, 22, { col: "#ffd23a" }); });
+  S(13, [330, 870, 2.2], WIDE2, function (u, d, t) { return wide(t, {}) + ring(950, 792, 80, u, 1.0, t) + pm("مين يلف العجلة؟", 760, 520, u, 1.6, 34, { bg: "#c0392b" }); });
+  S(14, WIDE2, WIDE2, function (u, d, t) { var s = '<g filter="url(#blur12)">' + wide(t, {}) + '</g>' + R(-400, -400, 2000, 2800, "#000", { sw: 0, op: 0.35 });
     var k = clamp(u / 0.5), tap = Math.max(0, Math.sin(u * 5)) * 14;
-    s += pill("اللينك في البايو ↑", 600, 600, u, 0.2, { sz: 40, bg: "#e8b43a", col: "#1e2226" });
-    s += '<g opacity="' + f(k) + '" filter="url(#sh)">' + F("M556 " + f(1500 + tap) + " L562 " + f(800 + tap) + " L650 " + f(800 + tap) + " L662 " + f(1500 + tap) + " Z", "#5f8fb0", { sw: 3 }) + R(556, 786 + tap, 96, 28, "#46708f", { rx: 7, sw: 3 }) + window.PERSON.hand([606, 792 + tap], -Math.PI / 2, "point", -1, 4.6, null, false, 0.35) + '</g>';
+    s += pill("اللينك في البايو ↑", 560, 560, u, 0.2, { sz: 40, bg: "#e8b43a", col: "#1e2226" });
+    s += '<g opacity="' + f(k) + '" filter="url(#sh)">' + F("M516 " + f(1500 + tap) + " L522 " + f(760 + tap) + " L610 " + f(760 + tap) + " L622 " + f(1500 + tap) + " Z", "#5f8fb0", { sw: 3 }) + R(516, 746 + tap, 96, 28, "#46708f", { rx: 7, sw: 3 }) + window.PERSON.hand([566, 752 + tap], -PI / 2, "point", -1, 4.6, null, false, 0.35) + '</g>';
     return s; });
-  S(15, [600, 1400, 1.05], [580, 1250, 1.2], function (u, d, t) { var s = scene(t, u, { treadle: 1, motor: clamp((u - 2.6) / 0.6) }, [[0, { a: "rest", mood: "n", look: -0.4, nod: 0.2 }], [d - 1.4, { a: "thumbs", mood: "happy" }]], { pedal: u < 2.6 ? Math.sin(clock(t).cyc * Math.PI) : 0 });
-    return s + pill("دوّاسة", 735, 1650, u, 0.8, { sz: 26, col: "#ffd23a" }) + ring(560, 1470, 120, u, 0.6, t) + pill("موتور", 485, TY + 30, u, 2.9, { sz: 26, col: "#ffd23a" }); });
-  S(16, [720, 820, 1.6], [740, 780, 1.85], function (u, d, t) { var s = scene(t, u, {}, [[0, REST], [0.8, { a: "shrug", mood: "n", tilt: -6, turn: 0 }]]);
-    return s + pill("بطيئة؟", MX, 380, u, 0.9, { sz: 32, bg: "#3a3f46" }); });
-  S(17, [nx + 20, 1100, 3.6], [620, 900, 1.25], function (u, d, t) { var s = scene(t, u, { blur: 1 }, [[0, REST], [1.6, { a: "shock", mood: "shock" }]]);
-    var n = Math.floor(clamp((u - 0.4) / 2.6) * 5500);
-    return s + pill(n.toLocaleString("ar-EG") + " غرزة/دقيقة", 560, 560, u, 0.3, { sz: 30, col: "#ffd23a" }) + pill("+٩٠ في الثانية", 560, 650, u, d - 2.2, { sz: 26, col: "#7cf2a0" }); });
-  S(18, [nx, 1105, 5.2], [620, 900, 1.25], function (u, d, t) { var h = clamp((u - 0.4) / 2.0), s = scene(t, u, { hot: h }, [[0, REST], [d - 1.6, { a: "shock", mood: "shock" }]]);
-    for (var k = 0; k < 4; k++) { var p = (t * 0.9 + k / 4) % 1; s += P("M" + f(nx - 4 + k * 3) + " " + f(1105 - p * 45) + " q5 -7 0 -14 q-5 -7 0 -14", "#9a9a9a", 2.6, ' opacity="' + f((1 - p) * h * 0.8) + '"'); }
-    return s + pz("٣٠٠ درجة", [nx - 50, 1078], u, 1.4, 9, { bg: "#c0392b" }) + xmark(nx + 40, 1090, u, 2.2, 0.2); });
-  S(19, [nx - 20, 1095, 4.4], [620, 900, 1.25], function (u, d, t) { var s = scene(t, u, { air: clamp(u / 0.8), hot: clamp(1 - u / 2.2) }, [[0, REST], [d - 1.4, { a: "thumbs", mood: "happy" }]]);
-    return s + pz("نفخة هوا", [nx - 70, 1050], u, 0.6, 9, { col: "#7cc8ff" }) + vmark(nx - 30, 1140, u, 2.4, 0.22); });
-  S(20, [nx - 10, 1105, 3.6], [nx - 30, 1100, 3.0], function (u, d, t) { var s = scene(t, u, { cut: clamp(u / 0.6), zip: clamp((u - 1.5) / 0.6), cover: clamp((u - 3.0) / 0.6), air: 0 }, [[0, REST], [d - 1.0, { a: "point", mood: "happy" }]]);
-    return s + pz("سكينة", [nx - 70, 1100], u, 0.4, 10, { col: "#ffd23a" }) + pz("رِجل السوستة", [nx - 90, 1040], u, 1.9, 10, { col: "#ffd23a" }) + pz("غطا شفاف", [nx + 40, 1085], u, 3.3, 10, { col: "#ffd23a" }); });
-  S(21, [600, 1000, 1.15], [620, 960, 1.3], function (u, d, t) { var s = scene(t, u, { air: 0 }, [[0, { a: "hold", mood: "proud", turn: 0 }]], { after: function (J, tt) { return shirtHeld(J, tt); } });
-    return s + K.confetti(t, 80, 1100, 200, 1300) + pill("مكنة خياطة ✓", 600, 420, u, 0.4, { sz: 34, col: "#7cf2a0" }); });
-  S(22, [620, 980, 1.2], [700, 880, 1.5], function (u, d, t) { var s = scene(t, u, {}, [[0, { a: "wave", mood: "happy", tilt: 4, turn: 0 }]], { arms: function (a) { a = a.slice(); a[1] = Object.assign({}, a[1], { to: [a[1].to[0] + 30 * Math.sin(t * 6), a[1].to[1]] }); return a; } });
-    return s + pill("الحكاية الجاية؟", MX, 360, u, 0.4, { sz: 30, col: "#ffd23a" }); });
-  // the shirt he sewed, held up by its shoulders, hanging below his hands
-  function shirtHeld(J, t) { var a = J.wr[0], b = J.wr[1], x = (a[0] + b[0]) / 2, y = (a[1] + b[1]) / 2 + 40, w = Math.abs(b[0] - a[0]) / 2 + 20;
-    return '<g filter="url(#sh)">' + F("M" + f(x - w) + " " + f(y) + " L" + f(x - w - 70) + " " + f(y + 80) + " L" + f(x - w - 40) + " " + f(y + 124) + " L" + f(x - w + 6) + " " + f(y + 90) + " L" + f(x - w + 6) + " " + f(y + 300) + " L" + f(x + w - 6) + " " + f(y + 300) + " L" + f(x + w - 6) + " " + f(y + 90) + " L" + f(x + w + 40) + " " + f(y + 124) + " L" + f(x + w + 70) + " " + f(y + 80) + " L" + f(x + w) + " " + f(y) + " Q" + f(x) + " " + f(y + 40) + " " + f(x - w) + " " + f(y) + " Z", "url(#clothG)", { sw: 2.6 }) +
-      P("M" + f(x - w + 10) + " " + f(y + 286) + " H" + f(x + w - 10), "#e8402c", 2.6, ' stroke-dasharray="8 6"') + P("M" + f(x) + " " + f(y + 34) + " V" + f(y + 296), INK, 1.8) + C(x + 10, y + 90, 4, "#fff", { st: INK, sw: 1.2 }) + C(x + 10, y + 150, 4, "#fff", { st: INK, sw: 1.2 }) + C(x + 10, y + 210, 4, "#fff", { st: INK, sw: 1.2 }) + '</g>'; }
+  S(15, [540, 1200, 0.9], [560, 1320, 0.8], function (u, d, t) { var s = wide(t, { treadle: 1, motor: clamp((u - 2.6) / 0.6) });
+    return s + pm("دوّاسة", 480, 1780, u, 0.8, 36, { col: "#ffd23a" }) + ring(810, 1600, 150, u, 0.4, t) + pm("سير", 760, 1120, u, 1.4, 30, { col: "#ffd23a" }) + pm("موتور", 615, 1470, u, 2.9, 34, { col: "#ffd23a" }); });
+  S(16, [560, 1300, 0.8], WIDE, function (u, d, t) { return wide(t, {}) + pm("بطيئة؟", 560, 480, u, 0.9, 44, { bg: "#3a3f46" }); });
+  S(17, WIDE, [300, 1060, 2.0], function (u, d, t) { var s = wide(t, { blur: 1 }), n = Math.floor(clamp((u - 0.4) / 2.6) * 5500);
+    return s + pm(n.toLocaleString("ar-EG") + " غرزة/دقيقة", 420, 890, u, 0.3, 26, { col: "#ffd23a" }) + pm("+٩٠ في الثانية", 420, 950, u, d - 2.4, 24, { col: "#7cf2a0" }); });
+  S(18, [300, 1060, 2.0], CMH, function (u, d, t) { var h = clamp((u - 0.6) / 2.0);
+    return close(t, u - 0.4, { hot: h }, { mode: "lock", tip: 760 + 40 * Math.sin(t * 40) }) + lab(pm("٣٠٠ درجة!", 620, 400, u, 1.6, 50, { bg: "#c0392b" }) + pm("الخيط بيسيح", 620, 500, u, 2.6, 36, { bg: "#c0392b" })); });
+  S(19, CMH, CMH2, function (u, d, t) { return close(t, 1, { air: clamp(u / 0.8), hot: clamp(1 - u / 2.2) }, { mode: "lock", tip: 760 + 40 * Math.sin(t * 40) }) + lab(pm("نفخة هوا", 620, 380, u, 0.6, 44, { col: "#7cc8ff" }) + vmark(330, 560, u, 2.6, 1.2)); });
+  S(20, [300, 1110, 2.6], [320, 1110, 2.3], function (u, d, t) { var s = wide(t, { cut: clamp(u / 0.6), zip: clamp((u - 1.5) / 0.6) > 0.5 ? 1 : 0, cover: clamp((u - 3.0) / 0.6) > 0.5 ? 1 : 0, air: 0 });
+    return s + pm("سكينة", 330, 1205, u, 0.4, 16, { col: "#ffd23a" }) + pm("رِجل السوستة", 210, 1070, u, 1.9, 16, { col: "#ffd23a" }) + pm("غطا شفاف", 410, 1100, u, 3.3, 16, { col: "#ffd23a" }); });
+  S(21, [320, 1110, 2.3], WIDE, function (u, d, t) { return wide(t, { air: 0 }) + K.confetti(t, 60, 1020, 250, 1300) + pm("مكنة خياطة ✓", 560, 480, u, 0.4, 44, { col: "#7cf2a0" }); });
+  S(22, WIDE, WIDE2, function (u, d, t) { return wide(t, {}) + pm("الحكاية الجاية؟", 560, 480, u, 0.4, 40, { col: "#ffd23a" }); });
 })();
