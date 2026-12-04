@@ -400,25 +400,22 @@ function bedTop(t, o) {
   s += '<ellipse cx="104" cy="560" rx="14" ry="26" fill="#6e889f" stroke="' + INK + '" stroke-width="2"/><ellipse cx="128" cy="566" rx="14" ry="26" fill="#6e889f" stroke="' + INK + '" stroke-width="2"/>';   // slippers
   s += R(166, 148, 146, 82, "#fbf8f1", 2.2, 22) + R(328, 148, 146, 82, "#fbf8f1", 2.2, 22);                      // pillows
   s += '<path d="M190 200 q20 -14 40 0 M352 200 q20 -14 40 0" stroke="#d9cfbd" stroke-width="2" fill="none"/>';
-  function lying(x, who, tilt, eyes) {   // lying flat on the back = the kit's front view; head centre put on the pillow
-    var base = Object.assign({ x: x, y: 0, s: .9, legs: "stand", breath: br(t + x), head: { tilt: tilt, turn: tilt > 0 ? .25 : -.25 },
-      face: { eyes: eyes, mouth: eyes > .5 ? "smile" : "neutral", brows: "neutral", tired: true },
-      arms: [{ rel: [-26, 150], hand: "relaxed", bend: 1 }, { rel: [26, 150], hand: "relaxed", bend: -1 }] }, who);
+  function lying(x, who, tilt, face, arm0) {   // lying flat on the back = the kit's front view; head centre put on the pillow
+    var base = Object.assign({ x: x, y: 0, s: .9, legs: "stand", breath: br(t + x), head: { tilt: tilt, turn: tilt > 0 ? .25 : -.25 }, face: face,
+      arms: [arm0 || { rel: [-26, 150], hand: "relaxed", bend: 1 }, { rel: [26, 150], hand: "relaxed", bend: -1 }] }, who);
     var hy = PERSON.front(base).joints.head[1]; base.y = 190 - hy; return PERSON.front(base).svg;
   }
   s += P("M370 218 C358 196 360 160 390 152 C420 146 434 174 428 204 C438 216 438 236 426 244 C410 238 376 238 360 244 C352 236 356 224 370 218 Z", "#3b2519", 2);   // her hair spread on the pillow
   s += '<path d="M374 186 q-8 26 -4 50 M424 186 q8 26 2 50" stroke="#7a5238" stroke-width="2" fill="none"/>';
-  s += lying(250, MAN, 10 * tl, o.awake || 0) + lying(392, WIFE, -10 * tl, 0);
+  s += lying(250, MAN, 10 * tl, { eyes: o.awake || 0, mouth: "neutral", brows: "neutral", tired: true });   // he is asleep
+  var herHand = o.hand !== false ? { to: [258, 286], hand: "relaxed", bend: -1 } : null;          // her own arm, from her shoulder, the hand on his chest
+  s += lying(392, WIFE, -12 * tl, { eyes: blink(t, 1.3), look: [-.8, .1], mouth: "smile", brows: "neutral" }, herHand);   // she is awake, looking at him
   var b = 1.5 * Math.sin(t * 1.6);                                                                                // the blanket rises with the breath
   s += P("M144 300 C210 " + f(290 - b) + " 280 " + f(292 + b) + " 320 298 C360 " + f(292 - b) + " 430 " + f(290 + b) + " 496 300 L500 690 C470 704 420 700 380 706 C320 712 250 702 200 708 C170 710 150 700 140 690 Z", "#8fa7bd", 2.6);
   s += P("M144 300 C210 " + f(290 - b) + " 280 " + f(292 + b) + " 320 298 C360 " + f(292 - b) + " 430 " + f(290 + b) + " 496 300 L497 326 C430 " + f(316 + b) + " 360 " + f(318 - b) + " 320 324 C280 " + f(318 + b) + " 210 " + f(316 - b) + " 143 326 Z", "#f4efe4", 2.2);   // the sheet folded over the top
   for (i = 0; i < 6; i++) s += '<path d="M' + (166 + i * 52) + ' 340 L' + (150 + i * 52 + 40) + ' 690" stroke="#7f97ad" stroke-width="1.4" stroke-dasharray="6 6" fill="none"/>';   // quilt stitching
   s += '<path d="M250 340 C' + f(246 + b) + ' 460 254 560 246 680 M392 340 C' + f(396 - b) + ' 460 388 560 394 680" stroke="#a9bccd" stroke-width="10" stroke-linecap="round" fill="none" opacity=".7"/>';   // the two bodies under it
   s += '<path d="M320 334 C318 460 324 580 320 690" stroke="#6e889f" stroke-width="3" fill="none" opacity=".6"/>';                                 // the dip between them
-  if (o.hand !== false) {   // her forearm out of the blanket, her hand on his chest
-    s += P("M372 " + f(318 + b) + " C350 312 318 316 292 322 L290 342 C318 338 352 336 372 " + f(342 + b) + " Z", "#d79b8e", 2.2);
-    s += PERSON.hand([288, 330], Math.PI * .98, "relaxed", 1, .9, PERSON.colors, false);
-  }
   return s;
 }
 
