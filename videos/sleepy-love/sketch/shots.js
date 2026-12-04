@@ -80,12 +80,17 @@ function brain(cx, cy, sc, t, o) {
   return G('translate(' + f(cx) + ' ' + f(cy) + ') scale(' + f(sc) + ')', s) + (o.alarm ? siren(cx + 0 * sc, cy - 175 * sc, t, o.alarm) : "");
 }
 function brainCircle(cx, cy, R0, t, o) {   // the brain in a ringed magnifier, as the reference shows it
-  return '<circle cx="' + cx + '" cy="' + cy + '" r="' + R0 + '" fill="#f4ecdb" stroke="' + INK + '" stroke-width="3"/>' + brain(cx + 6, cy - 6, R0 / 215, t, o);
+  // a soft glare slides across the lens every 4 s (the magnifier catching the light), so the held brain shots keep a little life
+  var id = "lens" + Math.round(cx) + "_" + Math.round(cy) + "_" + Math.round(R0), ph = (t / 4) % 1, gx = cx - R0 * 1.6 + ph * R0 * 3.2;
+  var glare = '<clipPath id="' + id + '"><circle cx="' + cx + '" cy="' + cy + '" r="' + (R0 - 2) + '"/></clipPath><g clip-path="url(#' + id + ')" opacity=".55">' +
+    '<path d="M' + f(gx) + ' ' + f(cy - R0) + ' l60 0 l-' + f(R0 * .7) + ' ' + f(R0 * 2) + ' l-60 0 Z" fill="#fffdf6"/>' +
+    '<path d="M' + f(gx + 80) + ' ' + f(cy - R0) + ' l18 0 l-' + f(R0 * .7) + ' ' + f(R0 * 2) + ' l-18 0 Z" fill="#fffdf6"/></g>';
+  return '<circle cx="' + cx + '" cy="' + cy + '" r="' + R0 + '" fill="#f4ecdb" stroke="' + INK + '" stroke-width="3"/>' + brain(cx + 6, cy - 6, R0 / 215, t, o) + glare;
 }
 // a rotating siren lamp; k = how loud
 function siren(x, y, t, k) {
   k = clamp(k); var s = "", a = t * 6;
-  for (var i = 0; i < 2; i++) { var b = a + i * Math.PI, dx = Math.cos(b); s += '<path d="M' + f(x) + ' ' + f(y - 10) + ' L' + f(x + dx * 120 - 30) + ' ' + f(y - 50) + ' L' + f(x + dx * 120 + 30) + ' ' + f(y + 10) + ' Z" fill="' + ORANGE + '" opacity="' + f(k * .28 * Math.abs(dx)) + '"/>'; }
+  for (var i = 0; i < 2; i++) { var b = a + i * Math.PI, dx = Math.cos(b); s += '<path d="M' + f(x) + ' ' + f(y - 10) + ' L' + f(x + dx * 170 - 30) + ' ' + f(y - 50) + ' L' + f(x + dx * 170 + 30) + ' ' + f(y + 10) + ' Z" fill="' + ORANGE + '" opacity="' + f(k * .28 * Math.abs(dx)) + '"/>'; }
   s += R(x - 30, y + 6, 60, 12, "#5a5048", 2) + P("M" + (x - 22) + " " + (y + 6) + " L" + (x - 22) + " " + (y - 18) + " Q" + x + " " + (y - 44) + " " + (x + 22) + " " + (y - 18) + " L" + (x + 22) + " " + (y + 6) + " Z", k > 0 ? (Math.sin(t * 12) > 0 ? "#d9603a" : "#b84a2a") : "#b9aea0", 2.2);
   return s + '<path d="M' + (x - 10) + ' ' + (y - 20) + ' q4 -10 12 -12" stroke="#fbf8f1" stroke-width="3" fill="none" stroke-linecap="round"/>';
 }
@@ -252,7 +257,7 @@ function bedTop(t, o) {
   s += lying(262, MAN, 10 * tl, { eyes: o.awake || 0, mouth: "neutral", brows: "neutral", tired: true }).svg;   // he is asleep
   var herHand = null;   // her arms lie by her sides under the blanket, like his          // her own arm, from her shoulder, the hand on his chest
   var her = lying(378, WIFE, -12 * tl, { eyes: blink(t, 1.3), look: [-.8, .1], mouth: "smile", brows: "neutral" }, herHand); s += her.svg;   // she is awake, looking at him
-  var b = 1.5 * Math.sin(t * 1.6);                                                                                // the blanket rises with the breath
+  var b = 3.5 * Math.sin(t * 1.6);                                                                                // the blanket rises with the breath
   s += P("M144 300 C210 " + f(290 - b) + " 280 " + f(292 + b) + " 320 298 C360 " + f(292 - b) + " 430 " + f(290 + b) + " 496 300 L500 690 C470 704 420 700 380 706 C320 712 250 702 200 708 C170 710 150 700 140 690 Z", "#8fa7bd", 2.6);
   s += P("M144 300 C210 " + f(290 - b) + " 280 " + f(292 + b) + " 320 298 C360 " + f(292 - b) + " 430 " + f(290 + b) + " 496 300 L497 326 C430 " + f(316 + b) + " 360 " + f(318 - b) + " 320 324 C280 " + f(318 + b) + " 210 " + f(316 - b) + " 143 326 Z", "#f4efe4", 2.2);   // the sheet folded over the top
   for (i = 0; i < 6; i++) s += '<path d="M' + (166 + i * 52) + ' 340 L' + (150 + i * 52 + 40) + ' 690" stroke="#7f97ad" stroke-width="1.4" stroke-dasharray="6 6" fill="none"/>';   // quilt stitching
@@ -283,7 +288,7 @@ shot([6, 1], fly(BC, [320, 470, 1.3], 1.8), function (u, d, t) {
 shot([6, 2], fly([320, 470, 1.3], AM, 1.8), function (u, d, t) { return paper() + brainCircle(320, 400, 250, t, { alarm: 1, amyg: 1, labels: ["amyg"], lk: at(u, 1, .6) }); });
 hud([6, 1], 10, function (u, t) { var L = window.TIMING.lines; return gauge(560, 90, .2 + .65 * ease(u / 1.5), t); });
 // 7 · so why do you stay awake all day? — the office
-shot(7, still(320, 430, 1), function (u, d, t) { return paper() + desk(t) + G("", T("؟", 130, 270, 120, ORANGE, 800), at(u, .3, .3)); });
+shot(7, still(320, 430, 1), function (u, d, t) { return paper() + desk(t) + G("", '<g transform="rotate(' + f(9 * Math.sin(t * 2.4)) + ' 130 230)">' + T("؟", 130, 270, 120, ORANGE, 800) + '</g>', at(u, .3, .3)); });
 // 8 · work, traffic, money — all things the brain has to guard you from
 shot(8, still(320, 430, 1), function (u, d, t) { return paper() + desk(t) + iconBox(100, 150, 130, papers(0, 0, 1), at(u, 0, .3)); });
 shot([8, 1], still(320, 430, 1), function (u, d, t) { return paper() + desk(t) + iconBox(100, 150, 130, papers(0, 0, 1), 1) + iconBox(240, 150, 130, car(0, 6, .9), at(u, 0, .3)); });
@@ -309,7 +314,7 @@ shot(13, still(400, 470, 1.25), function (u, d, t) { return paper() + guardScene
 shot([13, 2], still(320, 430, 1), function (u, d, t) { return paper() + guardScene(t, 1) + zzz(560, 330, t, 30); });
 hud([13, 2], 14, function (u, t) { return gauge(560, 90, .12, t); });
 // 14 · a study in Germany: couples who sleep side by side — the bed from above (the user's plan view), then the sleep graph
-var BEDZ = function (t) { return zzz(196, 226, t, 26); };
+var BEDZ = function (t) { return zzz(196, 226, t, 34); };
 shot(14, still(320, 400, 1), function (u, d, t) { return paper() + bedTop(t) + BEDZ(t) + tag("ألمانيا · 2020", 320, 40, at(u, .2, .3), 24, INK); });
 shot([14, 2], fly([320, 400, 1], [320, 300, 1.45], 1.8), function (u, d, t) { return paper() + bedTop(t) + BEDZ(t) + tag("ألمانيا · 2020", 320, 40, 1, 24, INK); });
 shot([14, 3], still(320, 400, 1), function (u, d, t) { return paper() + tag("ألمانيا · 2020", 320, 110, 1, 24, INK) + T("نوم لوحده", 300, 220, 24, INK, 800) + hypno(110, 260, 480, 150, ALONE, at(u, 0, .9)) +
@@ -318,7 +323,7 @@ shot([14, 4], still(320, 400, 1), function (u, d, t) { return paper() + tag("أ�
   T("جنب مراته", 300, 490, 24, BLUE, 800) + hypno(110, 530, 480, 150, TOGETHER, 1, true) + label(370, 553, 250, 740, "أحلام أطول", BLUE, at(u, .1, .5), 22) + label(510, 553, 470, 740, "أقل تقطيع", BLUE, at(u, .7, .5), 22); });
 // 15 · but one condition… without it, it all stops (the cliffhanger)
 shot(15, CP, function (u, d, t) { var c = couple(t, { doze: .8, wife: "calm" }); return paper() + room(t) + c.svg + zzz(c.man[0] + 20, c.man[1] - 50, t, 26); });
-shot([15, 1], CP, function (u, d, t) { return paper() + dim(.75, room(t) + couple(t, { doze: .8, wife: "calm" }).svg) + tag("شرط واحد", 320, 250, at(u, 0, .3), 44, ORANGE) + G("", T("؟", 470, 300, 90, ORANGE, 800), at(u, .5, .3)); });
+shot([15, 1], CP, function (u, d, t) { return paper() + dim(.75, room(t) + couple(t, { doze: .8, wife: "calm" }).svg) + tag("شرط واحد", 320, 250, at(u, 0, .3), 44, ORANGE) + G("", '<g transform="rotate(' + f(9 * Math.sin(t * 2.4)) + ' 470 270)">' + T("؟", 470, 300, 90, ORANGE, 800) + '</g>', at(u, .5, .3)); });
 // 16 · the bio line: the drawing blurs, a hand taps the link
 function bioBg(t) { return room(t) + couple(t, { doze: .8, wife: "calm" }).svg; }
 shot(16, CP, function (u, d, t) { var k = at(u, 0, .5); return paper() + blurred(bioBg(t), k) + phone(320, 430, t, at(u, .2, .4), u > 1.6 ? u - 1.6 : 0) + (u > .6 ? tapHand(320, 410, u > 1.6 ? u : 0) : "") + bioPill(320, 200, at(u, .4, .3)); });
