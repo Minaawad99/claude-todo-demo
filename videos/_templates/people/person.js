@@ -340,7 +340,7 @@ function person(o) {
     if (A.straight) { var rdx = tg[0] - sp[0], rdy = tg[1] - sp[1], rdl = Math.hypot(rdx, rdy) || 1; tg = [sp[0] + rdx / rdl * 132 * s, sp[1] + rdy / rdl * 132 * s]; }
     var el = A.straight ? [sp[0] + (tg[0] - sp[0]) * 74 / 132, sp[1] + (tg[1] - sp[1]) * 74 / 132] : pIK(sp, tg, 74 * s, 58 * s, A.bend == null ? -sd : A.bend), dx = tg[0] - el[0], dy = tg[1] - el[1], dl = Math.hypot(dx, dy) || 1, wr = [el[0] + dx / dl * Math.min(dl, 58 * s), el[1] + dy / dl * Math.min(dl, 58 * s)];
     J.sh.push(sp); J.el.push(el); J.wr.push(wr);
-    var cuff = [wr[0] - dx / dl * 8 * s, wr[1] - dy / dl * 8 * s], sp0 = [sp[0] - sd * 3 * s, sp[1] - 4 * s];
+    var cuff = [wr[0] - dx / dl * 8 * s, wr[1] - dy / dl * 8 * s], sp0 = [sp[0] + Math.cos(Math.atan2(el[1] - sp[1], el[0] - sp[0])) * 6 * s, sp[1] + Math.max(Math.sin(Math.atan2(el[1] - sp[1], el[0] - sp[0])), .2) * 6 * s];
     var ang1 = Math.atan2(el[1] - sp[1], el[0] - sp[0]), ang2 = Math.atan2(dy, dx), bendA = Math.abs(((ang2 - ang1 + 3 * Math.PI) % (2 * Math.PI)) - Math.PI);
     var ap = [sp0, L2p(sp, el, .3, 0), L2p(sp, el, .75, 0), el, L2p(el, cuff, .35, 0), cuff], aw = [27 * s, 24.5 * s, 21.5 * s, 20.5 * s, 20 * s, 16.5 * s];
     var coat = OF.over === "labcoat", sc = coat ? c.coat : c.shirt, scD = coat ? c.coatD : c.shirtD, sleeve;
@@ -361,7 +361,14 @@ function person(o) {
     var ha = A.rot != null ? A.rot * Math.PI / 180 : Math.atan2(dy, dx), side = A.side || (sd * (Math.cos(ha) >= 0 ? -1 : 1));
     var hand = pHand([wr[0] - Math.cos(ha) * 1 * s, wr[1] - Math.sin(ha) * 1 * s], ha, A.hand || "relaxed", side, s, c, A.palm);
     if (OF.top === "tshirt" && !coat) folds = "";
-    armSvg[i] = sleeve + folds.replace(new RegExp(c.shirtD, "g"), scD) + hand + cuffSvg + rib;
+    // the shoulder cap (the user's rule: the sleeve grows out of the shoulder, never floats above it): a round deltoid in the
+    // sleeve colour over the joint, outlined only on its outer upper curve, from the top of the shoulder to the arm's outer edge
+    var cr = 13 * s, un = [Math.cos(ang1), Math.sin(ang1)], on = [-un[1], un[0]]; if (on[0] * sd < 0) on = [-on[0], -on[1]];
+    var cc = [sp[0] + un[0] * 6 * s, sp[1] + Math.max(un[1], .2) * 6 * s], cTop = [cc[0] - sd * 4 * s, cc[1] - cr * .97], cOut = [cc[0] + on[0] * cr, cc[1] + on[1] * cr];
+    var capSvg = (OF.top === "tshirt" && !coat ? "" : '<circle cx="' + f(cc[0]) + '" cy="' + f(cc[1]) + '" r="' + f(cr - .6 * s) + '" fill="' + sc + '"/>') +
+      '<path d="M' + f(cTop[0]) + ' ' + f(cTop[1]) + ' A' + f(cr) + ' ' + f(cr) + ' 0 0 ' + (sd > 0 ? 1 : 0) + ' ' + f(cOut[0]) + ' ' + f(cOut[1]) + '" fill="none" stroke="' + INK + '" stroke-width="' + f(2.3 * s) + '" stroke-linecap="round"/>';
+    if (OF.top === "tshirt" && !coat) capSvg = '<circle cx="' + f(cc[0]) + '" cy="' + f(cc[1]) + '" r="' + f(cr - .6 * s) + '" fill="' + sc + '"/>' + capSvg;
+    armSvg[i] = sleeve + capSvg + folds.replace(new RegExp(c.shirtD, "g"), scD) + hand + cuffSvg + rib;
   });
   // arms reaching up over the head (a stretch, a hand on the forehead) are drawn after the head
   var front = [arms[0] && arms[0].front, arms[1] && arms[1].front];
