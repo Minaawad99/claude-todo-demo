@@ -46,50 +46,53 @@ paper(L(ASK) + 0.1); a(L(ASK) + 0.3, 'pop', 0.4);                               
 // chunk start times (the shots start on caption chunks), from the built page
 const CH = JSON.parse(fs.readFileSync(__dirname + '/sketch/scenes.js', 'utf8').split('\n')[0].replace(/^window\.CHUNKS = /, '').replace(/;$/, ''));
 const C = (i, j) => T[i].start + (T[i].end - T[i].start) * CH[i][j];
-const zap = (t, g) => a(t, 'laser', g || 0.16);             // the handpiece fires (soft, under the voice)
-const heat = (t, d, g) => a(t, 'sizzle', g || 0.1, d);       // heat in the hair
 const fly = t => a(t, 'whoosh', 0.1, 1.6);                   // the camera flies in or out
 const pop = (t, g) => a(t, 'pop', g || 0.3);
-// 0–2 · hook card: the handpiece on her leg, her surprise, the calendar, hairs falling
-zap(L(0) + 0.4); zap(L(0) + 1.1); pop(L(1) + 0.1, 0.35); paper(L(2) + 0.05); a(L(2) + 0.6, 'whoosh', 0.12, 1.2);
-// 4 · the question
-zap(L(4) + 0.3); pop(L(4) + 0.6, 0.3);
-// 5 · the pulse into the skin; the blinking eye
-zap(L(5) + 0.35); zap(C(5, 1) + 0.1); pop(C(5, 2) + 0.1, 0.3);
-// 6 · the light goes down, the fly in, melanin lights up and is named
-a(L(6) + 0.1, 'charge', 0.08, 0.8); fly(C(6, 2)); lab(6, C(6, 5) - L(6) + 0.2); ding(C(6, 5) + 0.3);
-// 7 · it drinks the light, turns it to heat
-heat(C(7, 1), 1.4); lab(7, C(7, 1) - L(7) + 0.4);
-// 8 · the blouses in the sun, the thermometer climbs
-pop(L(8) + 0.2, 0.25); a(L(8) + 0.6, 'fill', 0.08, 1.4); pop(C(8, 1) + 0.15, 0.3);
-// 9 · heat runs down the hair, fly to the bulb
-heat(L(9), D(9) * 0.7, 0.09); fly(C(9, 2));
-// 10 · the factory tag, the depth, the hair growing
-paper(L(10) + 0.3); fly(C(10, 1)); lab(10, C(10, 1) - L(10) + 0.6); a(C(10, 3) + 0.2, 'whoosh', 0.08, 0.8);
-// 11 · the cells hurt, weakened, crossed
-fly(L(11)); heat(L(11) + 0.4, 1.2, 0.1); pop(C(11, 2) + 0.1, 0.3); scribble(C(11, 2) + 0.8);
-// 12–13 · why doesn't it fall: back out; the skin pushes it out; 1–3 weeks
-fly(L(12)); pop(L(12) + 1.2, 0.3); lab(13, 0.2); paper(C(13, 2) + 0.1); a(C(13, 2) + 0.4, 'whoosh', 0.12, 1.4);
-// 14 · how many sessions: six numbers pop
-for (let k = 0; k < 6; k++) pop(L(14) + 0.2 + k * 0.12, 0.22);
-// 15–16 · three phases, named in turn
-a(L(15) + 0.1, 'whoosh', 0.1); for (let j = 0; j < 3; j++) pop(C(16, j) + 0.05, 0.3);
-// 17 · the growing hair heats hardest; fly in to its bulb
-zap(L(17) + 0.5); heat(L(17) + 0.6, 1.6, 0.09); fly(C(17, 3)); lab(17, C(17, 3) - L(17) + 1.6);
-// 18 · weeks pass, the sleeping one wakes, session 2
-fly(L(18)); paper(L(18) + 1.2); a(C(18, 2) + 0.1, 'whoosh', 0.1, 0.9); pop(C(18, 3) + 0.1, 0.3); zap(C(18, 3) + 0.3);
-// 19 · dark hair, light skin ✓
-zap(L(19) + 0.2); pop(L(19) + 1.0, 0.25); pop(L(19) + 1.6, 0.25); scribble(L(19) + 2.2);
-// 20 · dark skin, a longer wave
-pop(C(20, 1) + 0.1, 0.3); zap(C(20, 1) + 0.3, 0.14); heat(C(20, 1) + 0.6, 1.5, 0.08); lab(20, C(20, 4) - L(20) + 0.1);
-// 21 · «for ever»? No.
-pop(C(21, 2) + 0.05, 0.3); scribble(C(21, 2) + 0.5);
-// 22 · fewer, finer: before / after
-a(L(22) + 0.3, 'whoosh', 0.08, 1.2); pop(C(22, 1) + 0.2, 0.3); pop(L(22) + 1.4, 0.25);
-// 23 · recap: numbered 1–4
-fly(L(23)); pop(C(23, 1), 0.3); pop(C(23, 1) + 0.6, 0.3); pop(C(23, 2), 0.3); pop(C(23, 2) + 0.6, 0.3);
-// 24 · white hair: the light goes straight through, ✗
-fly(L(24)); zap(C(24, 3) + 0.2); lab(24, C(24, 3) - L(24) + 0.2); scribble(C(24, 3) + 0.9);
+const alarm = (t, g) => a(t, 'beep', g || 0.1);             // the alarm (soft, under the voice)
+const snore = (t, g) => a(t, 'snore', g || 0.22, 1.6);
+const quack = (t, g) => a(t, 'quack', g || 0.22);
+// 0–2 · hook: the desk and its alarm; the sofa, his eyes close, her bubble
+alarm(L(0) + 0.5); alarm(L(0) + 1.6); a(L(1) + 0.1, 'whoosh', 0.1, 1.0); pop(C(1, 1) + 0.6, 0.25); pop(L(2) + 0.6, 0.35);
+// 4 · the rule
+pop(L(4) + 0.3, 0.3); paper(L(4) + 0.9);
+// 5 · the brain: «أمان»
+pop(L(5) + 0.4, 0.25); ding(C(5, 1) + 0.3);
+// 6 · the alarm inside: siren, the fly in, the gauge climbs, the fear centre named
+alarm(L(6) + 0.3, 0.12); fly(C(6, 1)); a(C(6, 1) + 0.3, 'fill', 0.06, 1.4); fly(C(6, 2)); lab(6, C(6, 3) - L(6) + 0.2);
+// 7 · why awake: the desk and the «؟»
+pop(L(7) + 0.4, 0.3);
+// 8 · work, traffic, money: one icon per word
+paper(C(8, 0) + 0.1); pop(C(8, 1) + 0.1, 0.3); pop(C(8, 2) + 0.1, 0.3); ding(C(8, 4) + 0.2);
+// 9 · the guard at the gate; «ممنوع» crossed
+a(L(9) + 0.4, 'clank', 0.12); fly(C(9, 1)); scribble(C(9, 1) + 0.6);
+// 10 · beside his wife
+pop(L(10) + 0.4, 0.25);
+// 11 · touch, hug, voice → oxytocin: a soft chime, the fly into the brain, the hormone named
+a(L(11) + 0.2, 'bell', 0.12); a(C(11, 1) + 0.1, 'bell', 0.12); fly(C(11, 3)); a(C(11, 4) + 0.2, 'chime', 0.22); lab(11, C(11, 4) - L(11) + 0.4);
+// 12 · the fear centre calms; out; the gauge falls
+fly(L(12)); fly(C(12, 2)); a(C(12, 2) + 0.3, 'whoosh', 0.07, 1.2);
+// 13 · «المكان ده أمان»; the guard sits down and lays the rifle down
+pop(L(13) + 0.3, 0.3); a(C(13, 2) + 0.2, 'thud', 0.18); a(C(13, 2) + 0.6, 'clank', 0.1);
+// 14 · the study: the bed from above, the tag, the fly in, the two sleep graphs draw in
+paper(L(14) + 0.3); fly(C(14, 2)); a(C(14, 3) + 0.1, 'whoosh', 0.08, 1.0); for (let k = 0; k < 4; k++) a(C(14, 3) + 0.5 + k * 0.2, 'tick', 0.14); ding(C(14, 4) + 0.3);
+// 15 · one condition: the tag, the room dims
+pop(L(15) + 0.3, 0.35); a(C(15, 1) + 0.1, 'whoosh', 0.08, 1.0);
+// 16 · the bio moment: blur, phone, the hand taps the link
+a(L(16) + 0.1, 'whoosh', 0.1, 1.0); a(L(16) + 0.9, 'notify', 0.2); pop(C(16, 2) + 0.3, 0.35);
+// 17 · back to the condition
+paper(L(17) + 0.1);
+// 18 · watched: the big eye, the clipboard, the alarm stays on
+pop(L(18) + 0.3, 0.3); paper(C(18, 1) + 0.2); alarm(C(18, 2) + 0.2, 0.12);
+// 19 · the myth, crossed
+pop(L(19) + 0.5, 0.3); scribble(C(19, 3) + 0.3);
+// 20 · the only place: the bed, fly in, the shield
+fly(C(20, 2)); a(C(20, 2) + 1.0, 'chime', 0.22);
+// 21 · everywhere + loud snoring → apnoea: the snore, the airway closes, the doctor
+pop(L(21) + 0.4, 0.25); snore(C(21, 2) + 0.1); snore(C(21, 2) + 1.9, 0.18); pop(C(21, 3) + 0.2, 0.3); lab(21, C(21, 4) - L(21) + 0.2); pop(C(21, 5) + 0.2, 0.3);
+// 22 · recap: numbered steps
+fly(L(22)); for (let j = 1; j < 4; j++) pop(C(22, j) + 0.1, 0.3);
+// 23–24 · the ducks: a quack, the fly to the edge duck, half its brain lights up; back out, both eyes shut
+quack(L(23) + 0.4); quack(L(23) + 0.75, 0.18); fly(C(23, 2)); lab(23, C(23, 3) - L(23) + 0.3); pop(C(23, 4) + 0.2, 0.3); fly(L(24)); quack(L(24) + 1.2, 0.14);
 
 // music plays only when sfx.py is run with --music, and that only when the user asked for music in this video
 const MUSIC = has('music-soft') ? 'music-soft' : null;

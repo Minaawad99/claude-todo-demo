@@ -270,6 +270,19 @@ def fx_rotor(d=4.0, rate=6.5):   # main rotor "chop": low thumps per blade pass 
 def fx_windmill(d=3.0):          # rotor coasting without the engine: slower chop, airy
     return fx_rotor(d, 4.2) * 0.6 + lp_fast(noise(int(d * SR)), 1200, 1) * 0.3 * env(int(d * SR), .5, .5)
 
+# people and animals (stand-ins until a real recording is sent)
+def fx_snore(d=1.6):             # one snore: a rattling low inhale (flutter ~30 Hz) then a soft breath out
+    t = t_(d); n = len(t); a = d * 0.55
+    flut = 0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 32 * t))
+    tone = np.sin(2 * np.pi * (95 + 15 * t) * t) + 0.5 * np.sin(2 * np.pi * 190 * t)
+    inh = lp_fast(noise(n) * 0.6 + tone, 700, 2) * flut * np.clip(np.sin(np.pi * np.clip(t / a, 0, 1)), 0, 1)
+    exh = lp_fast(noise(n), 500, 2) * 0.35 * np.clip(np.sin(np.pi * np.clip((t - a) / (d - a), 0, 1)), 0, 1)
+    return ((inh + exh) * env(n, .05, .1)).astype(np.float32)
+def fx_quack(d=0.32):            # a duck: a nasal buzz that falls in pitch
+    t = t_(d); f = 520 - 260 * t / d; ph = 2 * np.pi * np.cumsum(f) / SR
+    x = sum(np.sin(k * ph) / k for k in range(1, 9))
+    return (lp_fast(x, 2200, 1) * np.exp(-t * 3) * env(len(t), .01, .06)).astype(np.float32)
+
 FX = {k[3:]: v for k, v in globals().items() if k.startswith("fx_")}
 
 # ── music bed: soft chords + plucks, 84 bpm, voice band carved out ──

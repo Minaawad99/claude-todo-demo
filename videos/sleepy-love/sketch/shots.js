@@ -308,12 +308,14 @@ hud([12, 2], 13, function (u, t) { return gauge(560, 90, .85 - .7 * ease(u / 1.4
 shot(13, still(400, 470, 1.25), function (u, d, t) { return paper() + guardScene(t, 0) + G("", bubble(250, 230, 220, 70, T("المكان ده أمان", 0, 9, 24, BLUE, 800), 1, [300, 290]), at(u, .4, .3)); });
 shot([13, 2], still(320, 430, 1), function (u, d, t) { return paper() + guardScene(t, 1) + zzz(560, 330, t, 30); });
 hud([13, 2], 14, function (u, t) { return gauge(560, 90, .12, t); });
-// 14 · a study in Germany: couples sleeping together had longer, less broken dream sleep
-shot(14, still(320, 400, 1), function (u, d, t) { return paper() + tag("ألمانيا · 2020", 320, 110, at(u, 0, .3), 24, INK) + T("نوم لوحده", 300, 220, 24, INK, 800) + hypno(110, 260, 480, 150, ALONE, at(u, .3, 2.2)); });
-shot([14, 2], still(320, 400, 1), function (u, d, t) { return paper() + tag("ألمانيا · 2020", 320, 110, 1, 24, INK) + T("نوم لوحده", 300, 220, 24, INK, 800) + hypno(110, 260, 480, 150, ALONE, 1) +
-  T("جنب مراته", 300, 490, 24, BLUE, 800) + hypno(110, 530, 480, 150, TOGETHER, at(u, .2, 2.2)); });
-shot([14, 3], still(320, 400, 1), function (u, d, t) { return paper() + tag("ألمانيا · 2020", 320, 110, 1, 24, INK) + dim(.7, T("نوم لوحده", 300, 220, 24, INK, 800) + hypno(110, 260, 480, 150, ALONE, 1)) +
-  T("جنب مراته", 300, 490, 24, BLUE, 800) + hypno(110, 530, 480, 150, TOGETHER, 1, true) + label(370, 553, 250, 740, "أحلام أطول", BLUE, at(u, .2, .5), 22) + label(510, 553, 470, 740, "أقل تقطيع", BLUE, at(u, .9, .5), 22); });
+// 14 · a study in Germany: couples who sleep side by side — the bed from above (the user's plan view), then the sleep graph
+var BEDZ = function (t) { return zzz(196, 226, t, 26); };
+shot(14, still(320, 400, 1), function (u, d, t) { return paper() + bedTop(t) + BEDZ(t) + tag("ألمانيا · 2020", 320, 40, at(u, .2, .3), 24, INK); });
+shot([14, 2], fly([320, 400, 1], [320, 300, 1.45], 1.8), function (u, d, t) { return paper() + bedTop(t) + BEDZ(t) + tag("ألمانيا · 2020", 320, 40, 1, 24, INK); });
+shot([14, 3], still(320, 400, 1), function (u, d, t) { return paper() + tag("ألمانيا · 2020", 320, 110, 1, 24, INK) + T("نوم لوحده", 300, 220, 24, INK, 800) + hypno(110, 260, 480, 150, ALONE, at(u, 0, .9)) +
+  T("جنب مراته", 300, 490, 24, BLUE, 800) + hypno(110, 530, 480, 150, TOGETHER, at(u, .5, 1.4)); });
+shot([14, 4], still(320, 400, 1), function (u, d, t) { return paper() + tag("ألمانيا · 2020", 320, 110, 1, 24, INK) + dim(.7, T("نوم لوحده", 300, 220, 24, INK, 800) + hypno(110, 260, 480, 150, ALONE, 1)) +
+  T("جنب مراته", 300, 490, 24, BLUE, 800) + hypno(110, 530, 480, 150, TOGETHER, 1, true) + label(370, 553, 250, 740, "أحلام أطول", BLUE, at(u, .1, .5), 22) + label(510, 553, 470, 740, "أقل تقطيع", BLUE, at(u, .7, .5), 22); });
 // 15 · but one condition… without it, it all stops (the cliffhanger)
 shot(15, CP, function (u, d, t) { var c = couple(t, { doze: .8, wife: "calm" }); return paper() + room(t) + c.svg + zzz(c.man[0] + 20, c.man[1] - 50, t, 26); });
 shot([15, 1], CP, function (u, d, t) { return paper() + dim(.75, room(t) + couple(t, { doze: .8, wife: "calm" }).svg) + tag("شرط واحد", 320, 250, at(u, 0, .3), 44, ORANGE) + G("", T("؟", 470, 300, 90, ORANGE, 800), at(u, .5, .3)); });
@@ -330,9 +332,9 @@ shot([18, 3], CP, function (u, d, t) { return paper() + room(t) + couple(t, { te
 // 19 · many think the dozing means he's bored or not interested. No.
 shot(19, CP, function (u, d, t) { var c = couple(t, { doze: 1, wife: "frown" }); return paper() + room(t) + c.svg + zzz(c.man[0] + 20, c.man[1] - 50, t, 26) + bubble(460, 240, 200, 70, T("زهقان مني؟", 0, 9, 24, INK, 800), at(u, .2, .3), [430, 300]); });
 shot([19, 3], CP, function (u, d, t) { var c = couple(t, { doze: 1, wife: "frown" }); return paper() + room(t) + c.svg + bubble(460, 240, 200, 70, T("زهقان مني؟", 0, 9, 24, INK, 800), 1, [430, 300]) + cross(460, 240, 1.4, at(u, .1, .5)); });
-// 20 · it means his body decided this is the one place it doesn't need to guard
-shot(20, CP, function (u, d, t) { var c = couple(t, { doze: 1, wife: "smile", lean: .6 }); return paper() + room(t) + '<path d="M84 650 L84 340 L320 200 L556 340 L556 650" fill="none" stroke="' + BLUE + '" stroke-width="5" stroke-dasharray="14 10" opacity="' + f(at(u, .2, .8)) + '"/>' + c.svg + zzz(c.man[0] + 20, c.man[1] - 50, t, 26); });
-shot([20, 2], CP, function (u, d, t) { var c = couple(t, { doze: 1, wife: "smile", lean: .6 }); return paper() + room(t) + '<path d="M84 650 L84 340 L320 200 L556 340 L556 650" fill="none" stroke="' + BLUE + '" stroke-width="5" stroke-dasharray="14 10"/>' + c.svg + shield(320, 230, .8, at(u, 0, .3)) + G("", T("المكان الوحيد", 470, 300, 26, BLUE, 800), at(u, .3, .3)); });
+// 20 · it means his body decided this is the one place it doesn't need to guard — the bed from above, she watches him sleep
+shot(20, still(320, 400, 1), function (u, d, t) { return paper() + bedTop(t) + BEDZ(t); });
+shot([20, 2], fly([320, 400, 1], [320, 250, 1.6], 1.8), function (u, d, t) { return paper() + bedTop(t) + BEDZ(t) + tag("المكان الوحيد", 320, 74, at(u, .6, .3), 26, BLUE) + shield(470, 74, .45, at(u, .9, .3)); });
 // 21 · but if he dozes everywhere, with loud snoring: maybe sleep apnoea — see a doctor
 shot(21, still(320, 430, 1), function (u, d, t) { return paper() + bedSleeper(t, false) + iconBox(120, 150, 130, papers(0, 0, .8), at(u, 0, .3)) + iconBox(320, 150, 130, car(0, 6, .8, "#8fa7bd"), at(u, .3, .3)) + T("في كل حتة", 520, 160, 24, ORANGE, 800); });
 shot([21, 2], still(320, 430, 1), function (u, d, t) { return paper() + bedSleeper(t, true) + label(170, 470, 300, 260, "شخير عالي", ORANGE, at(u, .2, .5), 22); });
@@ -371,5 +373,5 @@ SCENE.bumper = function (u, t) { return '<g transform="translate(90 112) scale(.
 SCENE.outro = function (svg, u, t) {
   return '<g transform="translate(150 140) scale(.55)">' + brain(0, 0, 1, t, { oxy: 1, amyg: .3 }) + '</g>' + siren(150, 40, t, 1) +
     callout("1", 190, 22, ease(u / .3)) + callout("2", 135, 205, ease(u / .3 - .5)) + callout("3", 230, 215, ease(u / .3 - 1)) +
-    '<g transform="translate(330 0)">' + G("translate(0 -150) scale(.42)", couple(t, { doze: 1, wife: "smile", lean: .6 }).svg) + '</g>' + callout("4", 440, 40, ease(u / .3 - 1.5)) + zzz(430, 90, t, 20);
+    '<svg x="372" y="16" width="190" height="252" viewBox="60 50 520 690" preserveAspectRatio="xMidYMid slice">' + bedTop(t) + '</svg>' + R(372, 16, 190, 252, "none", 2) + callout("4", 548, 30, ease(u / .3 - 1.5)) + zzz(430, 70, t, 16);
 };
