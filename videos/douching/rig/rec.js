@@ -1,2 +1,0 @@
-const {chromium}=require('playwright');(async()=>{const [,,src,dir,secs]=process.argv;const b=await chromium.launch();const p=await b.newPage({viewport:{width:540,height:960},deviceScaleFactor:2});p.on('pageerror',e=>console.log(e.message));await p.goto('file://'+src);
-for(let i=0;i<secs*30;i++){await p.evaluate(t=>frame(t),i/30);await p.screenshot({path:dir+'/f'+String(i).padStart(4,'0')+'.png'});}await b.close()})()

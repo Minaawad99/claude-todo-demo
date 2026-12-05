@@ -1,12 +1,20 @@
 # إيه الحكاية؟ — project notes for Claude
 
 - Talk to the user in Egyptian Arabic.
-- **People in every video, in every skill (sketch, animation, story-2d, law, and any skill made later): always the shared
-  person kit** `videos/_templates/people/person.js`, following its `README.md` (demo `videos/person-demo/`). It gives real
-  proportions, joints hidden in flowing limbs, straight reaching arms, five-finger hands and a face that acts; front view
-  and side view (walking, lying flat). No other way of drawing people. **The clothes change with every topic** (doctor's lab
-  coat, worker's vest and hard hat, pilot's uniform, period clothes in a story): pick an `outfit` preset or build one, and add
-  any missing outfit to the kit; the body, face and hands stay the same.
+- **People in every video, in every skill (sketch, animation, story-2d, law, and any skill made later): there are two
+  ways to draw them, and at the start of every new video ask the user which one to use (one way per video, never mixed):**
+  1. **«الأشخاص القديمة»: the shared person kit** `videos/_templates/people/person.js`, following its `README.md` (demo
+     `videos/person-demo/`). It is drawn in code, with real proportions, joints hidden in flowing limbs, five-finger
+     hands and a face that acts, in front view and side view (walking, lying flat). It can do any pose, walk and act
+     freely. **The clothes change with every topic** (doctor's lab coat, worker's vest and hard hat, pilot's uniform,
+     period clothes in a story): pick an `outfit` preset or build one, and add any missing outfit to the kit. The body,
+     face and hands stay the same.
+  2. **«الأشخاص المرسومين»: the traced-people method** `videos/_templates/people-traced/` (read its `README.md`). The
+     person is drawn by Magnific as a flat 2D illustration in a set of poses, traced to vector and cut into moving parts
+     (head, arm, hand) that `RIG.draw` animates: tilting and nodding, lifting and gesturing, blinking, breathing, a
+     shock jolt. The poses look more natural and the hands are real, but there is one image per pose and no walking.
+     Its ready cast is in `cast/` (a casual woman in six poses, a woman doctor). Reuse the cast, or make new
+     characters for the topic.
 - **The reference videos are the model for how anything is drawn, in every style and every skill:** before drawing any
   object or scene, look it up in `videos/_reference/README.md` (subject index of the 20 «طب إزاي؟» videos, the 14 «لو»
   videos and our own episodes; the big media sits in the private repo `Minaawad99/claude-media`), look at how it was

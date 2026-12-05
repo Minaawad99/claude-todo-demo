@@ -18,8 +18,9 @@ description: >
 every episode.
 
 **Locked by the user after «لو حد شرق قدامك» (`videos/choking/`), for every sketch episode from now on:**
-1. **The drawing style of that episode.** People are drawn only with the shared person kit `videos/_templates/people/person.js`
-   (section 3; the user's rule for every skill).
+1. **The drawing style of that episode.** People: ask the user first which way this video draws them, the shared person
+   kit `videos/_templates/people/person.js` («الأشخاص القديمة», section 3) or the traced-people method
+   `videos/_templates/people-traced/` («الأشخاص المرسومين», its README). One way per video (CLAUDE.md).
 2. **No background music.** Not the music box, not any other bed. The sound is the narrator plus sound effects only.
    The one exception is the user asking for music in a specific video (section 5); it doesn't carry over to the next one.
 3. **You make the sound effects** from the kit, the episode's own clips and `audio/sfx.py`'s synthesized ones. When a moment
@@ -144,7 +145,7 @@ python3 ../map_timing.py voice-raw.wav raw-timing.json voice.wav timing.js --max
     - big serif numbers that count up (`count`, `bigNum`, `numBox`);
     - Arabic words in a box (`tag`);
     - dimension lines (`measure`).
-- **People: the shared person kit, always** (the user's fixed rule after the person demo, for every skill). Load
+- **People: ask the user first which of the two people methods this video uses** (CLAUDE.md): «الأشخاص القديمة», the shared person kit described here, or «الأشخاص المرسومين», `videos/_templates/people-traced/` (read its README). When the kit is chosen: **the shared person kit, always** (the user's fixed rule after the person demo, for every skill). Load
   `videos/_templates/people/person.js` (the template's `build.py` always loads it) and read its `README.md`. `PERSON.front()` gives the front or three-quarter view,
   `PERSON.side()` the profile, for walking and for lying flat on the back with `rot: -90`.
   - **Real proportions:** the wrist sits at the top of the thigh and the fingertips at mid-thigh.

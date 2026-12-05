@@ -1,0 +1,1 @@
+{"skinAt": [495, 360], "parts": {"head": {"pivot": [495, 375], "z": 2, "poly": [[220, 80], [720, 80], [720, 362], [220, 362]]}}, "k": 13, "merge": 22, "island": 30, "motion": {"head": {"amp": 1.4, "period": 0.9}, "breath": 0.014, "blink": []}, "gapBg": 1500}

@@ -8,11 +8,11 @@ def poly(pts):
     img = Image.new('L', (W, H), 0); ImageDraw.Draw(img).polygon([tuple(p) for p in pts], fill=1); return np.asarray(img).astype(bool)
 bgc = np.median(np.concatenate([a[:20, :20].reshape(-1, 3), a[:20, -20:].reshape(-1, 3)]), 0)
 dist = np.abs(a - bgc).sum(2)
-fg = dist > cfg.get("bgtol", 40)
-lab, n = nd.label(fg); sizes = nd.sum(fg, lab, range(1, n + 1)); keepl = 1 + np.argsort(sizes)[::-1][:cfg.get("blobs", 1)]
-sil0 = np.isin(lab, keepl); holes = nd.binary_fill_holes(sil0) & ~sil0; hl, hn = nd.label(holes)
-hs = nd.sum(holes, hl, range(1, hn + 1)); small = np.isin(hl, 1 + np.where(hs < cfg.get("maxhole", 3000))[0])
-sil = nd.binary_opening(sil0 | small, iterations=2); sil = nd.binary_fill_holes(nd.binary_closing(sil, iterations=4)) & (sil | nd.binary_closing(sil, iterations=4))
+near = dist < cfg.get("bgtol", 18)   # the background: the near-paper pixels joined to the image border
+bl, _ = nd.label(near); edge = set(np.unique(np.concatenate([bl[0], bl[-1], bl[:, 0], bl[:, -1]]))) - {0}
+bs = nd.sum(near, bl, range(1, bl.max() + 1)); big = set((1 + np.where(bs > cfg.get("gapBg", 5000))[0]).tolist())   # big enclosed gaps (between the legs) are background too
+sil = ~np.isin(bl, list(edge | big)); sil = nd.binary_opening(sil, iterations=2)
+lab, n = nd.label(sil); sizes = nd.sum(sil, lab, range(1, n + 1)); sil = np.isin(lab, 1 + np.where(sizes > 2000)[0])
 if cfg.get("floorY"): sil[cfg["floorY"]:] &= dist[cfg["floorY"]:] > cfg.get("floortol", 90)
 # colours: k-means on the figure's pixels
 from scipy.cluster.vq import kmeans2
@@ -97,5 +97,5 @@ for name, p in cfg["parts"].items():   # under a thin prop: fill each row from i
                 k = np.searchsorted(okx, x); cands = [okx[i] for i in (k - 1, k) if 0 <= i < len(okx)]
                 base[y, x] = L[y, min(cands, key=lambda c: abs(c - x))]
 parts["base"] = dict(pivot=[0, 0], layers=layers(base), z=0)
-json.dump(dict(w=W, h=H, parts=parts, eyes=cfg.get("eyes"), skin="#%02x%02x%02x" % tuple(pal[L[cfg["skinAt"][1], cfg["skinAt"][0]]])), open(out, "w"))
+json.dump(dict(w=W, h=H, feet=int(np.nonzero(sil.any(1))[0].max()), motion=cfg.get("motion", {}), over=cfg.get("over", {}), parts=parts, eyes=cfg.get("eyes"), skin="#%02x%02x%02x" % tuple(pal[L[cfg["skinAt"][1], cfg["skinAt"][0]]])), open(out, "w"))
 print("colours", ["#%02x%02x%02x" % tuple(pal[c]) for c in order], {k: len(v["layers"]) for k, v in parts.items()}, sum(len(d) for v in parts.values() for _, d in v["layers"]))
