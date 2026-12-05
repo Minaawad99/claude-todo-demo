@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@600;700;800&family=Noto+Serif:wght@800&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#d9d0bb}svg{display:block}</style></head><body>
+<svg id="s" width="2640" height="2700" viewBox="0 0 2640 2700"><defs>
+  <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2a2016" stroke-width="1" opacity=".15"/></pattern>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0 H0 V48" stroke="#e1d5ba" stroke-width="1.3" fill="none"/></pattern></defs><g id="g"></g></svg>
+<script src="../../_templates/people/person.js"></script>
+<script src="draw.js"></script>
+<script>
+// review sheet for the user: the main drawings of «ليه ممنوع تغسلي المهبل من جوه؟», one panel per idea, before any render
+var t = 1.3; window.__t = t;
+var INK = "#2a2016", ORANGE = "#bd552f", BLUE = "#4a6f8a", OLIVE = "#5e653a", out = "";
+function T(text, x, y, sz, col, w, a) { return '<text x="' + x + '" y="' + y + '" text-anchor="' + (a || "middle") + '" style="font:' + (w || 800) + ' ' + sz + 'px Noto Sans Arabic;fill:' + (col || INK) + '">' + text + '</text>'; }
+function label(px, py, lx, ly, text, col, sz) { sz = sz || 20; var left = lx < px; return '<circle cx="' + px + '" cy="' + py + '" r="3.5" fill="' + INK + '"/><path d="M' + px + ' ' + py + ' L' + lx + ' ' + ly + '" stroke="' + INK + '" stroke-width="1.3"/>' + T(text, lx + (left ? -7 : 7), ly + sz * .35, sz, col || INK, 700, left ? "start" : "end"); }
+function box(x, y, s, inner) { return '<g transform="translate(' + x + ' ' + y + ')"><rect x="' + (-s / 2) + '" y="' + (-s / 2) + '" width="' + s + '" height="' + s + '" fill="#eee5d0" stroke="' + INK + '" stroke-width="1.6"/>' + inner + '</g>'; }
+function tag(text, x, y, sz, col) { var w = text.length * sz * .55 + 34; return '<g transform="translate(' + x + ' ' + y + ')"><rect x="' + (-w / 2) + '" y="' + (-sz * 1.05) + '" width="' + w + '" height="' + (sz * 1.65) + '" fill="#f4ecdb" stroke="' + INK + '" stroke-width="2"/>' + T(text, 0, sz * .3, sz, col || INK, 800) + '</g>'; }
+function X(x, y, s) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + (s || 1) + ')"><path d="M-26 -26 L26 26 M26 -26 L-26 26" stroke="' + ORANGE + '" stroke-width="9" stroke-linecap="round"/></g>'; }
+function V(x, y, s, c) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + (s || 1) + ')"><path d="M-24 2 L-8 18 L26 -20" stroke="' + (c || OLIVE) + '" stroke-width="7" fill="none" stroke-linecap="round"/></g>'; }
+var WOMAN = { base: "womanCasual" };
+function woman(x, floor, s, o) { return PERSON.front(Object.assign({ x: x, y: floor - 208 * s, s: s, outfit: WOMAN, breath: .5 }, o)).svg; }
+function panel(i, cap, inner) {
+  var x = 20 + (i % 4) * 660, y = 20 + Math.floor(i / 4) * 890, id = "c" + i;
+  out += '<g transform="translate(' + x + ' ' + y + ')"><clipPath id="' + id + '"><rect width="640" height="786"/></clipPath><rect width="640" height="850" fill="#eee5d0" stroke="#2a2016" stroke-width="2"/>' +
+    '<g clip-path="url(#' + id + ')"><rect width="640" height="786" fill="url(#grid)"/>' + inner + '</g><path d="M40 786 H600" stroke="#2a2016" stroke-width="1.5"/>' + T(cap, 320, 828, 26) + '</g>';
+}
+// 1 hook: she holds a negative pregnancy test, worried — «هتحسيها بعد سنين… لما تيجي تحملي»
+panel(0, "هتحسيها بعد سنين… لما تيجي تحملي", woman(280, 1060, 1.9, { face: { mouth: "frown", brows: "worried", look: [.5, .5] }, head: { tilt: 5 },
+  arms: [{ to: [262, 352], hand: "open", bend: 1, palm: false }, { to: [372, 470], hand: "fist", bend: -1 }] }) + '<g transform="translate(395 430) rotate(-70) scale(1.1)">' + DC.test(true) + '</g>' + box(520, 120, 150, DC.calendar("بعد سنين")));
+// 2 the organs from the front, labelled
+panel(1, "المهبل… وفوقه الرحم والأنابيب", '<g transform="translate(320 300) scale(.9)">' + DC.pelvis({ t: t, hl: "vagina" }) + '</g>' +
+  label(340, 560, 470, 640, "المهبل", ORANGE, 26) + label(340, 290, 470, 150, "الرحم", OLIVE, 24) + label(490, 245, 580, 90, "الأنابيب", OLIVE, 20) + label(505, 336, 610, 300, "المبيض", INK, 18) + label(300, 450, 130, 470, "عنق الرحم", INK, 18));
+// 3 it cleans itself, like the eye: discharge flowing out
+panel(2, "بينضف نفسه بنفسه… زي العين", '<g transform="translate(320 300) scale(1.05)">' + DC.pelvis({ t: t, hl: "vagina", flow: 1, bones: true }) + '</g>' + box(520, 110, 170, DC.eye(t, true)) +
+  label(320, 560, 120, 660, "إفرازات لبره", BLUE, 20));
+// 4 the wall close up: the lactobacilli on the cells, glycogen in the cells
+panel(3, "جيش من البكتيريا النافعة", DC.wall({ t: t, rods: 1, eat: 0 }) + label(330, 300, 470, 140, "لاكتوباسيلس", OLIVE, 22) + label(240, 560, 120, 700, "خلايا الجدار", INK, 18) + box(110, 110, 150, '<g transform="scale(1.1)">' + DC.yogurt() + '</g>'));
+// 5 they eat the stored sugar and make lactic acid: the acid kills the bad ones
+panel(4, "حمض اللاكتيك… السور", DC.wall({ t: t, rods: 1, eat: 1, acid: 1, bad: 1, kill: .8 }) + tag("حمض", 520, 90, 24, BLUE) + label(372, 486, 480, 420, "سكر متخزن", "#9a7420", 18));
+// 6 the douche: water and soap sweep the good bacteria away
+panel(5, "المية والصابون بيكسحوا البكتيريا", DC.wall({ t: t, rods: 1, wash: .55, acid: .5 }) + '<g transform="translate(70 380)">' + DC.douche(60, 0, 1.0, 60, { t: t, spray: false }) + '</g>');
+// 7 like chasing the guards out of the house and leaving the door open
+panel(6, "زي ما تطردي الحراس… وتسيبي الباب مفتوح", DC.house({ t: t, out: .25, door: 1, germs: .8 }));
+// 8 after the wash: the harmful ones take over the empty wall
+panel(7, "البكتيريا الضارة تدخل مكانهم", DC.wall({ t: t, rods: .1, bad: 1, grow: 1, wash: 1, calm: true }) + tag("ريحة وإفرازات غريبة", 320, 90, 22, ORANGE));
+// 9 the douche pushes them up to the uterus and the tubes; the tubes inflame and close
+panel(8, "توصل للرحم والأنابيب… وتقفلها", '<g transform="translate(320 330) scale(1.05)">' + DC.pelvis({ t: t, germs: 1, infl: .8, block: 1, egg: .8 }) + '</g>' + label(470, 240, 560, 120, "التهاب", ORANGE, 22) + label(440, 245, 380, 120, "انسداد", INK, 18));
+// 10 the risk: +70%
+panel(9, "خطر التهاب الحوض… +70%", DC.bars(120, 560, 1, 1) + '<text x="440" y="180" text-anchor="middle" style="font:800 92px Noto Serif;fill:' + ORANGE + ';direction:ltr">+70%</text>');
+// 11 how to clean: outside only, warm water, cotton, front to back
+panel(10, "من بره بس… قطن… من قدام لورا", box(170, 170, 230, DC.tap(t) + '') + box(470, 170, 230, '<g transform="scale(1.2)">' + DC.pants(t) + '</g>') + box(170, 470, 230, '<g transform="scale(1.1)">' + DC.roll() + '</g>') +
+  '<g transform="translate(470 470)"><rect x="-115" y="-115" width="230" height="230" fill="#eee5d0" stroke="' + INK + '" stroke-width="1.6"/>' + T("قدام", 70, -40, 26) + T("ورا", -70, -40, 26) +
+  '<path d="M60 10 L-50 10" stroke="' + OLIVE + '" stroke-width="7" stroke-linecap="round"/><path d="M-60 10 L-36 -6 L-36 26 Z" fill="' + OLIVE + '"/>' + V(0, 70, 1) + '</g>' + T("كل يوم", 470, 300, 20, OLIVE) + T("مية فاترة", 170, 300, 20, OLIVE));
+// 12 the doctor, and the coffee-cup odd fact
+panel(11, "روحي لدكتورة… وأحمض من القهوة", woman(170, 600, 1.15, { face: { mouth: "frown", brows: "worried" }, arms: [{ rel: [-12, 128], hand: "relaxed" }, { rel: [12, 128], hand: "relaxed" }] }) +
+  PERSON.front({ x: 440, y: 600 - 208 * 1.2, s: 1.2, outfit: { base: "doctor", hair: "long", fem: true, tie: false, colors: { hair: "#3b2519", hairL: "#7a5238", lip: "#b8545c" } }, head: { turn: -.4 }, face: { mouth: "smile", look: [-.6, 0] }, arms: [{ rel: [-46, 104], hand: "open", palm: true }, { rel: [12, 128], hand: "relaxed" }] }).svg +
+  T("القهوة", 260, 600, 18) + '<path d="M240 610 L240 660" stroke="#2a2016" stroke-width="2"/>' + DC.phScale(40, 700, 560, 1, { marks: [{ v: 4.1, txt: "المهبل", col: ORANGE, k: 1 }, { v: 5, txt: "", col: INK, k: 1 }, { v: 7, txt: "المية", col: BLUE, k: 1 }] }));
+document.getElementById("g").innerHTML = out;
+</script></body></html>
