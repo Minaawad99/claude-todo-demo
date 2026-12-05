@@ -142,24 +142,33 @@ function wall(o) {
   o = o || {}; var t = o.t || 0, s = "", top = o.top || 470, acid = clamp(o.acid || 0), wash = clamp(o.wash || 0);
   // the lumen: faint blue when it is acid, back to paper as the acid goes
   var lum = mixc(PAPER, "#d5dfe0", acid * (1 - wash * .9));
-  s += '<rect x="-200" y="-400" width="1040" height="' + f(top + 400) + '" fill="' + lum + '"/>';
-  // epithelium: rows of flat squamous cells (flatter toward the surface), each with a nucleus and glycogen granules
-  var rows = [[top, 22, 120], [top + 22, 26, 104], [top + 48, 30, 90], [top + 78, 36, 74], [top + 114, 42, 60]];
+  function surf(x) { return 26 * Math.sin(x / 105 + .6) + 12 * Math.sin(x / 47 + 2.1); }   // the folded surface, as in the histology photo
+  s += '<rect x="-200" y="-400" width="1040" height="' + f(top + 460) + '" fill="' + lum + '"/>';
+  // epithelium (after the histology photo): a thick band of stacked cells whose surface folds up and down; flat glycogen-full
+  // cells at the surface, rounder darker ones at the base; under it the soft tissue with a blood vessel
+  var base = top + 156, X0 = -200, X1 = 840, topD = "", baseD = "", band, id = "ep" + Math.round(top) + (o.id || "");
+  for (var bx0 = X0; bx0 <= X1; bx0 += 10) topD += (bx0 === X0 ? "M" : " L") + bx0 + " " + f(top + surf(bx0));
+  for (var bx1 = X1; bx1 >= X0; bx1 -= 10) baseD += " L" + bx1 + " " + f(base + surf(bx1) * .45 + 8);
+  band = topD + baseD + " Z";
+  var tissue = "M" + X0 + " 1000 L" + X0 + " " + f(base + surf(X0) * .45 + 8);
+  for (var bx2 = X0; bx2 <= X1; bx2 += 10) tissue += " L" + bx2 + " " + f(base + surf(bx2) * .45 + 8);
+  tissue += " L" + X1 + " 1000 Z";
+  s += P(tissue, "#e6b3a2", 2) + '<path d="' + tissue + '" fill="url(#hatch)" opacity=".5"/>' +
+    L("M-20 " + f(base + 90) + " C120 " + f(base + 60) + " 260 " + f(base + 130) + " 420 " + f(base + 90) + " S640 " + f(base + 80) + " 700 " + f(base + 100), INK, 14) + L("M-20 " + f(base + 90) + " C120 " + f(base + 60) + " 260 " + f(base + 130) + " 420 " + f(base + 90) + " S640 " + f(base + 80) + " 700 " + f(base + 100), C.BLOOD, 10);
+  var cells = "";
+  var rows = [[0, 20, 112, "#f5d6cb", C.NUC, 1], [.17, 24, 96, C.CELL, C.NUC, 1], [.36, 28, 80, "#ecbcb4", C.NUC, 1], [.58, 30, 64, "#e2a7b2", "#7a3f62", 0], [.8, 30, 50, "#d48fa6", "#6a3358", 0]];
   rows.forEach(function (r, ri) {
-    var y = r[0], h = r[1], w = r[2], off = (ri % 2) * w / 2;
-    for (var x = -w - off; x < 700; x += w) {
-      var d = "M" + f(x + 4) + " " + f(y + h / 2) + " Q" + f(x + 4) + " " + f(y) + " " + f(x + w / 2) + " " + f(y + 1) + " Q" + f(x + w - 4) + " " + f(y) + " " + f(x + w - 4) + " " + f(y + h / 2) + " Q" + f(x + w - 4) + " " + f(y + h) + " " + f(x + w / 2) + " " + f(y + h - 1) + " Q" + f(x + 4) + " " + f(y + h) + " " + f(x + 4) + " " + f(y + h / 2) + " Z";
-      s += P(d, ri === 0 ? "#f5d6cb" : C.CELL, 1.4) + E(x + w / 2, y + h / 2, ri === 0 ? 7 : 9, ri === 0 ? 3 : 6, 0, C.NUC, 1.1);
-      if (ri > 0 || true) for (var g = 0; g < 4; g++) { var gx = x + 12 + hash(ri * 50 + x + g) * (w - 24), gy = y + 5 + hash(ri * 7 + x * 3 + g) * (h - 10); if (Math.abs(gx - x - w / 2) > 12) s += '<circle cx="' + f(gx) + '" cy="' + f(gy) + '" r="2.6" fill="' + C.GLY + '"/>'; }
+    for (var x = -r[2] - (ri % 2) * r[2] / 2; x < 700; x += r[2]) {
+      var cx = x + r[2] / 2, yT = top + surf(cx), yB = base + surf(cx) * .45 + 8, cy = lerp(yT, yB, r[0]) + r[1] / 2 + 1, hw = r[2] / 2 - 3, hh = r[1] / 2;
+      cells += E(cx, cy, hw, hh, 0, r[3], 1.3) + E(cx, cy, ri === 0 ? 7 : 8, ri === 0 ? 3 : 5.5, 0, r[4], 1);
+      if (r[5]) for (var g = 0; g < 4; g++) { var gx = cx - hw + 10 + hash(ri * 50 + x + g) * (2 * hw - 20); if (Math.abs(gx - cx) > 11) cells += '<circle cx="' + f(gx) + '" cy="' + f(cy + (hash(x * 3 + g) - .5) * hh) + '" r="2.5" fill="' + C.GLY + '"/>'; }
     }
   });
-  var base = top + 156;
-  s += '<rect x="-200" y="' + f(base) + '" width="1040" height="600" fill="#e6b3a2" stroke="' + INK + '" stroke-width="2"/>' + '<rect x="-200" y="' + f(base) + '" width="1040" height="600" fill="url(#hatch)" opacity=".5"/>' +
-    L("M-20 " + f(base + 70) + " C120 " + f(base + 40) + " 260 " + f(base + 110) + " 420 " + f(base + 70) + " S640 " + f(base + 60) + " 700 " + f(base + 80), INK, 14) + L("M-20 " + f(base + 70) + " C120 " + f(base + 40) + " 260 " + f(base + 110) + " 420 " + f(base + 70) + " S640 " + f(base + 60) + " 700 " + f(base + 80), C.BLOOD, 10);
+  s += '<clipPath id="' + id + '"><path d="' + band + '"/></clipPath>' + P(band, "#efc4b6", 2.2) + '<g clip-path="url(#' + id + ')">' + cells + '</g>' + L(topD, INK, 2.4);
   // lactobacilli on and over the surface, drifting a little; washed away to the right with o.wash
   var nr = Math.round(26 * clamp(o.rods == null ? 1 : o.rods));
   for (var i = 0; i < nr; i++) {
-    var bx = 20 + hash(i * 2.3) * 600, by = top - 16 - hash(i * 4.1) * 300, a = hash(i * 9.7) * 180 - 90 + 6 * Math.sin(t * .8 + i);
+    var bx = 20 + hash(i * 2.3) * 600, by = top - 36 + Math.min(0, surf(bx)) - hash(i * 4.1) * 290, a = hash(i * 9.7) * 180 - 90 + 6 * Math.sin(t * .8 + i);
     var gone = clamp((wash * 1.6) - hash(i * 1.7) * .6), wx = bx + gone * (700 - bx + 200) + 3 * Math.sin(t * 1.1 + i), wy = by - gone * 60 + 3 * Math.cos(t * .9 + i);
     if (o.empty) gone = Math.max(gone, clamp(o.empty));
     if (gone < .98) s += rod(wx, wy, a + gone * 160, 36, i % 3 === 0 ? 2 : 1, 1 - gone);
@@ -189,13 +198,19 @@ function wall(o) {
 }
 
 // ── 3 · a douche bulb: pear-shaped rubber bulb, a collar, a long nozzle with holes. (x,y) = bulb centre; a = angle of the nozzle (deg, 0 = up)
-function douche(x, y, sc, a, o) {
-  o = o || {}; var t = o.t || 0, sq = o.squeeze ? .1 * Math.max(0, Math.sin(t * 5)) : 0, s = "";
-  var bulb = "M0 -46 C30 -46 56 -20 58 18 C60 60 32 86 0 86 C-32 86 -60 60 -58 18 C-56 -20 -30 -46 0 -46 Z";
-  s += G("scale(" + f(1 + sq) + " " + f(1 - sq * .6) + ")", P(bulb, "#c98a95", 2.4) + hatchIn("M20 -40 C46 -28 58 0 58 18 C60 60 32 86 0 86 C30 70 44 40 40 10 C38 -12 32 -30 20 -40 Z", .9) + E(-24, -8, 10, 18, 20, "#e2b2b9", 0));
-  s += P("M-14 -44 L-12 -62 L12 -62 L14 -44 Z", "#efe9de", 2) + P("M-6 -62 L-5 -170 C-5 -178 5 -178 5 -170 L6 -62 Z", "#f6f2ea", 2);
-  for (var h = 0; h < 3; h++) s += '<circle cx="' + (h - 1) * 3 + '" cy="' + (-150 + h * 6) + '" r="1.3" fill="' + INK + '"/>';
-  if (o.spray) { for (var i = 0; i < 12; i++) { var u = (t * 1.4 + i / 12) % 1, ang = (hash(i) - .5) * .9; s += E(Math.sin(ang) * u * 80, -180 - Math.cos(ang) * u * 90, 3, 4.5, ang * 57, C.WATER, 1, ) ; } }
+function douche(x, y, sc, a, o) {   // after the photo (Wikimedia «Vaginal bulb syringe»): an egg-shaped blue rubber bulb with a flat base and grip rings,
+  // a collar at the neck, and a long white nozzle curving away, with holes near its rounded tip. (x,y) = bulb centre; a = angle (deg, 0 = nozzle up)
+  o = o || {}; var t = o.t || 0, sq = o.squeeze ? .08 * Math.max(0, Math.sin(t * 5)) : 0, s = "";
+  var bulb = "M-40 70 C-58 40 -62 -6 -46 -40 C-36 -62 -20 -74 -14 -76 L14 -76 C20 -74 36 -62 46 -40 C62 -6 58 40 40 70 Z";
+  var body = P(bulb, "#4f93c4", 2.6) + P("M-40 70 L40 70 C34 78 -34 78 -40 70 Z", "#3b77a3", 2) + hatchIn("M16 -74 C36 -60 48 -40 54 -10 C58 20 52 50 40 70 L22 70 C34 40 38 0 30 -30 C26 -48 22 -62 16 -74 Z", 1);
+  for (var r = 0; r < 5; r++) { var yy = -14 + r * 9; body += L("M" + f(-50 + r * .6) + " " + yy + " Q0 " + (yy + 10) + " " + f(50 - r * .6) + " " + yy, "#2f6488", 1.8); }
+  body += E(-28, -34, 7, 16, 18, "#8cbde0", 0);
+  s += G("scale(" + f(1 + sq) + " " + f(1 - sq * .7) + ")", body);
+  s += P("M-17 -76 L-17 -98 L17 -98 L17 -76 Z", "#4f93c4", 2.4) + L("M-17 -88 H17", "#2f6488", 1.6);
+  var nz = "M-8 -98 C-8 -150 -2 -200 18 -244 C24 -256 36 -254 32 -242 C14 -200 8 -150 8 -98 Z";
+  s += P(nz, "#f6f2ea", 2.2) + L("M2 -104 C2 -150 8 -196 24 -236", "#d8d2c4", 2);
+  s += '<circle cx="22" cy="-236" r="1.8" fill="' + INK + '"/><circle cx="26" cy="-227" r="1.8" fill="' + INK + '"/>';
+  if (o.spray) { for (var i = 0; i < 12; i++) { var u = (t * 1.4 + i / 12) % 1, ang = .45 + (hash(i) - .5) * .8; s += E(28 + Math.sin(ang) * u * 80, -248 - Math.cos(ang) * u * 90, 3, 4.5, ang * 57, C.WATER, 1); } }
   return G("translate(" + f(x) + " " + f(y) + ") rotate(" + f(a || 0) + ") scale(" + f(sc || 1) + ")", s);
 }
 

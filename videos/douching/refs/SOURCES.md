@@ -13,3 +13,7 @@
 ## Drawing references
 - Wikimedia Commons, «Scheme female reproductive system-en.svg» (CC BY-SA) — layout of the uterus, tubes, ovaries, cervix, vagina and the bony pelvis, redrawn in the sketch hand.
 - Reference sheet videos/_reference/tabizzay/sheets/v17.jpg (the uterus and organs in the «طب إزاي؟» hand).
+- Wikimedia Commons, «Female genital system - Sagittal view.svg» (R. Dewaele, J. Abdulcadir, C. Brockmann et al., CC BY-SA 4.0) — the vagina's backward slope and the uterus tipped forward.
+- Wikimedia Commons, «VaginaHisto.jpg» (Dept. of Histology, Jagiellonian University Medical College, GFDL / CC BY-SA 3.0) — the folded surface of the stratified wall, flat cells on top, darker round cells at the base, the soft tissue with vessels under it; wall() follows it.
+- Wikimedia Commons, «Vaginal bulb syringe.jpg» (Shattonbury, CC BY-SA 1.0) — the douche: blue egg-shaped bulb with grip rings and a flat base, a collar, a long curved white nozzle with holes; douche() follows it.
+(fetched with Playwright, one file at a time; Commons throttles fast requests)
