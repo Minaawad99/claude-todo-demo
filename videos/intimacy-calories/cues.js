@@ -42,8 +42,39 @@ for (let i = PROMISE + 1; i < SUMMARY; i++) swipe(i);                           
 a(L(SUMMARY) + 0.1, 'chime', 0.35); for (let k = 0; k < 5; k++) a(L(SUMMARY) + 0.3 + k * 0.15, 'tick', 0.16);   // summary card builds
 paper(L(ASK) + 0.1); a(L(ASK) + 0.3, 'pop', 0.4);                                                       // ask box
 
-// ── this episode: one or two sounds per line, matched to what moves (see videos/tides/cues.js) ──
-// e.g. lab(5, 0.4); ding(L(6) + 1.6); scribble(L(9) + 1.2); sea(L(0), L(PROMISE) - L(0) + 0.6, 0.45);
+// ── this episode: one or two sounds per line, matched to what moves ──
+const CH = JSON.parse(fs.readFileSync(__dirname + '/sketch/scenes.js', 'utf8').split('\n')[0].replace('window.CHUNKS = ', '').replace(/;$/, ''));
+const C = (i, k) => L(i) + (T[i].end - L(i)) * CH[i][k];                  // start of caption chunk k of line i
+for (let i = PROMISE + 1; i < SUMMARY; i++) for (let k = 1; k < CH[i].length; k++) rec(C(i, k) - 0.06, 'swipe', 0.2, 0.6, 0.42, 1.0, 'whoosh', 0.14);   // chunk cuts, softer
+const beatAt = (t, g) => { a(t, 'thud', g); a(t + 0.16, 'thud', g * 0.7); };   // lub-dub
+a(L(0) + 0.5, 'pop', 0.3);                     // the flame and the question over the bed
+paper(L(1) + 0.2); scribble(L(2) + 0.45);      // «300 سعرة؟» laid down, then crossed out
+paper(L(4) + 0.1); lab(4, 0.9);                // the rule card, its lines
+a(L(5) + 0.3, 'pop', 0.25);                    // the flame on the chest
+a(C(5, 2) + 0.1, 'fill', 0.18, 1.1);           // the effort meter fills
+for (let k = 0; k < 4; k++) beatAt(C(5, 3) + k * 0.5, 0.35 + k * 0.03);   // the heart speeds up
+a(C(5, 4) + 0.05, 'whoosh', 0.2);              // the flame grows
+a(L(6) + 0.2, 'pop', 0.3); paper(C(6, 1)); ding(C(6, 2) + 0.2);           // ? → the university → 2013
+for (let k = 0; k < 7; k++) a(L(7) + k * 0.19, 'tick', 0.14); ding(L(7) + 1.35);   // 21 couples pop in
+a(L(8) + 0.35, 'clink', 0.25); a(C(8, 1) + 0.2, 'whoosh', 0.2); a(C(8, 2) + 0.15, 'beep', 0.15);   // band on, fly in, the watch
+a(L(9) + 0.8, 'beep', 0.14); lab(9, 1.2); lab(9, 1.4); a(C(9, 1) + 0.3, 'drip', 0.25); a(C(9, 2) + 0.1, 'whoosh', 0.2); ding(C(9, 2) + 0.7);   // sensors → calories
+paper(L(10) + 0.15); for (let k = 0; k < 8; k++) a(C(10, 1) + k * 0.12, 'tick', 0.1); scribble(C(10, 2) + 0.4);   // home, the month crossed off, no camera
+rec(L(11), 'clock-ticking', 0.3, 0, D(11), 1.0, 'tick', 0.15); ding(C(11, 2) + 0.9);   // the stopwatch → 25
+a(L(12) + 0.2, 'pop', 0.3); ding(L(12) + 1.2); a(C(12, 1) + 0.05, 'pop', 0.25); ding(C(12, 1) + 0.9);   // 100 / 70
+a(L(13) + 0.3, 'pop', 0.25); a(L(13) + 0.55, 'plunk', 0.3); lab(13, (T[13].end - L(13)) * CH[13][1] + 0.2);   // = banana
+a(L(14) + 0.2, 'motor', 0.08, D(14) - 0.2); a(L(14) + 0.2, 'pop', 0.25); paper(C(14, 2));   // the treadmill runs; 30 minutes
+a(L(15) + 0.2, 'fill', 0.2, 1.2); ding(L(15) + 1.45); a(C(15, 2) + 0.3, 'pop', 0.3);   // the 270 bar grows, ×3
+a(L(16) + 0.2, 'pop', 0.25); scribble(L(16) + 0.8); scribble(C(16, 2) + 0.3);   // brisk walk ✓, running ✗
+a(L(17) + 0.5, 'pop', 0.2); a(L(17) + 1.0, 'pop', 0.2); for (let k = 0; k < 3; k++) a(C(17, 2) + k * 0.35, 'pop', 0.22); ding(C(17, 3) + 0.1);   // the four factors, the duration lights
+paper(L(18) + 0.2); scribble(C(18, 1) + 0.6);  // the thought bubble, crossed out
+paper(L(19) + 0.1); lab(19, (T[19].end - L(19)) * CH[19][1] + 0.3); a(C(19, 2) + 0.05, 'pop', 0.25); a(C(19, 3) + 0.05, 'pop', 0.25); ding(C(19, 4) + 0.8);   // the journal, 70 kg, 6 min, 21
+a(L(20) + 0.1, 'pop', 0.25); scribble(C(20, 1) + 0.2); scribble(C(20, 2) + 0.5);   // it burns ✓, weight loss ✗
+a(L(21) + 0.1, 'pop', 0.35); a(C(21, 1) + 0.05, 'fill', 0.22, 1.5); ding(C(21, 1) + 1.6); a(C(21, 3) + 0.05, 'whoosh', 0.18); ding(C(21, 3) + 0.7);   // ! → 306 above the 276 line
+a(L(22) + 0.4, 'chime', 0.25); a(C(22, 1) + 0.05, 'pop', 0.25); a(C(22, 1) + 0.35, 'pop', 0.25);   // 98%, more enjoyable
+a(C(23, 1) + 0.05, 'pop', 0.2); scribble(C(23, 1) + 0.4);   // not the calories
+for (let k = 0; k < 3; k++) beatAt(C(23, 2) + 0.1 + k * 0.8, 0.3);   // the heart
+for (let k = 0; k < 4; k++) a(C(23, 3) + 0.1 + k * 0.25, 'drop', 0.12);   // hormones drift up
+a(C(23, 4) + 0.05, 'whoosh', 0.2); a(C(23, 4) + 0.6, 'tick', 0.15);   // the house draws around them
 
 // music plays only when sfx.py is run with --music, and that only when the user asked for music in this video
 const MUSIC = has('music-soft') ? 'music-soft' : null;
