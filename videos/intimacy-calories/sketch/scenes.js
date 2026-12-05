@@ -519,14 +519,49 @@ shot([23, 3], still(320, 393, 1), function (u, d, t) {
 });
 shot([23, 4], fly(FULL, [320, 440, .85], 1.8), function (u, d, t) { return paper() + floor(770) + c23(t).svg + heart(140, 170, .6, t, 75) + house(320, 770, 420, 380, at(u, .3, 1.2)) + tag("البيت", 320, 230, at(u, 1.4, .3), 28, OLIVE); });
 
+
+// ── the hook's bed: seen from its foot, a little above. Husband (left) and wife (right) lying on their pillows,
+// the blanket pulled up to their chins, their arms under it; only the heads show. Panel units of the intro card (608 × 660).
+var WOOD = "#9a6a48", WOODD = "#7a5038", SHEET = "#f6f2ea", BLANKET = "#7f97a6", BLANKETD = "#61798a";
+function bedScene(t, o) {
+  o = o || {}; var g = "", cx = 304;
+  // headboard
+  g += R(cx - 250, 150, 500, 190, WOOD, 2.6, 10) + R(cx - 228, 172, 210, 140, WOODD, 2, 6) + R(cx + 18, 172, 210, 140, WOODD, 2, 6);
+  g += '<path d="M' + (cx - 228) + ' 190 H' + (cx - 18) + ' M' + (cx + 18) + ' 190 H' + (cx + 228) + '" stroke="#b07f5b" stroke-width="2"/>';
+  // mattress top (the sheet) in perspective
+  g += P("M" + (cx - 240) + " 320 L" + (cx + 240) + " 320 L" + (cx + 290) + " 540 L" + (cx - 290) + " 540 Z", SHEET, 2.4);
+  // pillows
+  var pil = function (x) { return P("M" + (x - 92) + " 300 C" + (x - 100) + " 270 " + (x - 60) + " 262 " + x + " 264 C" + (x + 60) + " 262 " + (x + 100) + " 270 " + (x + 92) + " 300 C" + (x + 100) + " 340 " + (x + 60) + " 350 " + x + " 348 C" + (x - 60) + " 350 " + (x - 100) + " 340 " + (x - 92) + " 300 Z", "#fbf8f1", 2.2) + '<path d="M' + (x - 70) + ' 336 C' + (x - 30) + ' 328 ' + (x + 30) + ' 328 ' + (x + 70) + ' 336" stroke="#d8d2c4" stroke-width="2" fill="none"/>'; };
+  g += pil(cx - 104) + pil(cx + 104);
+  // heads on the pillows, tilted a little toward each other, looking at each other
+  var hy = 292, mF = Object.assign({ eyes: blink(t), mouth: "smile", brows: "neutral", look: [.55, .05] }, o.mface || {}),
+      wF = Object.assign({ eyes: blink(t, 1.3), mouth: "smile", brows: "neutral", look: [-.55, .05] }, o.wface || {});
+  g += PERSON.head([cx + 104, hy + 1.5 * Math.sin(t * 1.5 + 1)], 2.35, -7 + 1.5 * Math.sin(t * 1.1 + 1), { face: wF, head: { turn: -.25 }, _of: WOF }, WCOL);
+  g += PERSON.head([cx - 104, hy + 1.5 * Math.sin(t * 1.5)], 2.35, 7 + 1.5 * Math.sin(t * 1.1), { face: mF, head: { turn: .25 } }, PERSON.colors);
+  // the blanket up to the chins: a turned-down sheet band, two soft bumps of the bodies under it, breathing
+  var b1 = 3 * Math.sin(t * 1.8), b2 = 3 * Math.sin(t * 1.8 + 1.7), top = 352;
+  var bl = "M" + (cx - 262) + " " + (top + 6) + " C" + (cx - 200) + " " + (top - 4 + b1) + " " + (cx - 40) + " " + (top - 4 + b1) + " " + cx + " " + (top + 4) +
+           " C" + (cx + 40) + " " + (top - 4 + b2) + " " + (cx + 200) + " " + (top - 4 + b2) + " " + (cx + 262) + " " + (top + 6) +
+           " L" + (cx + 300) + " 560 L" + (cx + 300) + " 640 L" + (cx - 300) + " 640 L" + (cx - 300) + " 560 Z";
+  g += P(bl, BLANKET, 2.6) + '<path d="' + bl + '" fill="url(#hatch)" opacity=".18"/>';
+  g += P("M" + (cx - 262) + " " + (top + 6) + " C" + (cx - 200) + " " + (top - 4 + b1) + " " + (cx - 40) + " " + (top - 4 + b1) + " " + cx + " " + (top + 4) + " C" + (cx + 40) + " " + (top - 4 + b2) + " " + (cx + 200) + " " + (top - 4 + b2) + " " + (cx + 262) + " " + (top + 6) +
+         " L" + (cx + 266) + " " + (top + 40) + " C" + (cx + 200) + " " + (top + 30 + b2) + " " + (cx + 40) + " " + (top + 30 + b2) + " " + cx + " " + (top + 38) + " C" + (cx - 40) + " " + (top + 30 + b1) + " " + (cx - 200) + " " + (top + 30 + b1) + " " + (cx - 266) + " " + (top + 40) + " Z", SHEET, 2.2);
+  // folds over the two bodies and down the front edge
+  g += '<path d="M' + (cx - 170) + ' ' + (top + 70) + ' C' + (cx - 150) + ' ' + (top + 130) + ' ' + (cx - 160) + ' ' + (top + 190) + ' ' + (cx - 140) + ' 560 M' + (cx + 170) + ' ' + (top + 70) + ' C' + (cx + 150) + ' ' + (top + 130) + ' ' + (cx + 160) + ' ' + (top + 190) + ' ' + (cx + 140) + ' 560 M' + cx + ' ' + (top + 60) + ' C' + (cx - 6) + ' ' + (top + 120) + ' ' + (cx + 6) + ' ' + (top + 170) + ' ' + cx + ' 560" stroke="' + BLANKETD + '" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+  g += '<path d="M' + (cx - 300) + ' 560 H' + (cx + 300) + '" stroke="' + BLANKETD + '" stroke-width="2"/>';
+  // bed legs
+  g += R(cx - 296, 640, 22, 18, WOODD, 2) + R(cx + 274, 640, 22, 18, WOODD, 2);
+  return g;
+}
+
 // ── opening card (hook), bumper and summary art ──
 window.SCENE = window.SCENE || {};
 SCENE.intro = function (svg, t, li) {
-  // line 0: the couple, a flame and a question. line 1: «300 سعرة» said around. line 2: the number crossed, science measured
-  var c = couple(304, 640, 1.0, t, { mface: { mouth: "smile", look: [.4, -.4] }, wface: { mouth: "smile", look: [-.4, -.4] } }), s = c.svg;
-  if (li === 0) s += flame(304, 170, .9, t, ease(t / .4)) + T("؟", 420, 140, 110, ORANGE, 800);
-  if (li >= 1) { var k = ease((t - LN[1].start) / .3); s += G("", tag("300 سعرة؟", 304, 140, k, 40, ORANGE), 1); }
-  if (li >= 2) s += cross(304, 130, 1.2, ease((t - LN[2].start - .4) / .5)) + G('translate(520 330) scale(.6)', band(0, 0, 0, 2.2, t));
+  // line 0: the couple in bed under the blanket, a flame and a question. line 1: «300 سعرة» said around. line 2: the number crossed out, science measured it
+  var s = bedScene(t, li >= 2 ? { mface: { brows: "raised", mouth: "o", look: [0, -.6] }, wface: { brows: "raised", mouth: "o", look: [0, -.6] } } : null);
+  if (li === 0) s += flame(250, 120, .8, t, ease(t / .4)) + T("؟", 380, 110, 110, ORANGE, 800);
+  if (li >= 1) { var k = ease((t - LN[1].start) / .3); s += G("", tag("300 سعرة؟", 304, 100, k, 40, ORANGE), 1); }
+  if (li >= 2) s += cross(304, 90, 1.2, ease((t - LN[2].start - .4) / .5));
   return s;
 };
 SCENE.bumper = function (u, t) { return flame(90, 170, 1.25, t); };
