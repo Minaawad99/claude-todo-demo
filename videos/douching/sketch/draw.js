@@ -262,7 +262,7 @@ function test(neg) {   // a pregnancy test stick: control line only = negative
 function calendar(txt) {
   return P("M-40 -34 L40 -34 L40 36 L-40 36 Z", "#fbf8f1", 2.4) + P("M-40 -34 L40 -34 L40 -16 L-40 -16 Z", ORANGE, 2.4) + L("M-24 -42 V-28 M24 -42 V-28", INK, 4) + T(txt, 0, 20, txt.length > 5 ? 14 : 18, INK, 800);
 }
-// a house with its two guards at the door (the shared person kit, dressed as guards). o: {t, out 0..1 guards walk off, door 0..1 open, germs 0..1}
+// a house with its two guards at the door (traced-people cast «guard»). o: {t, out 0..1 guards walk off, door 0..1 open, germs 0..1}
 var GUARD = { base: "office", tie: false, hat: "cap", colors: { shirt: "#3d4b63", shirtD: "#2c384d", pants: "#2a2d36", pantsD: "#1d2028", hat: "#2c384d", hatD: "#1d2535" } };
 function house(o) {
   o = o || {}; var t = o.t || 0, s = "", out = clamp(o.out || 0), door = clamp(o.door || 0);
@@ -275,12 +275,10 @@ function house(o) {
   hs += P("M330 480 L420 480 L420 640 L330 640 Z", "#3a2c22", 2.4);
   hs += P("M330 480 L" + f(lerp(420, 352, door)) + " " + f(lerp(480, 470, door)) + " L" + f(lerp(420, 352, door)) + " " + f(lerp(640, 650, door)) + " L330 640 Z", "#8b5a3a", 2.4) + Cc(lerp(406, 346, door), 562, 4, "#e2c06a", 1.4);
   s += G("translate(-90 0)", hs);
-  // the two guards, standing either side of the door, then walking off to the right
-  [[130, -1], [452, 1]].forEach(function (g, i) {
-    var gx = g[0] + out * (380 + i * 60), lift = out > 0 ? Math.abs(Math.sin(t * 6 + i)) * 4 : 0, sc = .78;
-    s += PERSON.front({ x: gx, y: 640 - 208 * sc - lift, s: sc, outfit: GUARD, breath: .5 + .5 * Math.sin(t * 1.4 + i), head: { turn: out > 0 ? .6 : g[1] * .15 },
-      face: { mouth: out > 0 ? "neutral" : "neutral", brows: "neutral", eyes: Math.sin(t * 2.2 + i * 2) > .97 ? .1 : 1, look: out > 0 ? [.8, 0] : [g[1] * .3, 0] },
-      arms: out > 0 ? [{ rel: [-22, 124], hand: "relaxed" }, { rel: [22, 124], hand: "relaxed" }] : [{ rel: [-12, 128], hand: "relaxed" }, { rel: [12, 128], hand: "relaxed" }] }).svg;
+  // the two guards (the traced-people cast: guard/stands), either side of the door, then sliding off to the right with a bob
+  [[150, true], [438, false]].forEach(function (g, i) {
+    var gx = g[0] + out * (420 + i * 80), lift = out > 0 && out < 1 ? Math.abs(Math.sin(t * 7 + i)) * 6 : 0;
+    s += RIG.draw(CAST.guard.stands, t + i * 1.3, { x: gx, y: 642 - lift, h: 205, flip: g[1] });
   });
   if (o.germs) { var n = Math.round(8 * o.germs); for (var k = 0; k < n; k++) { var u = clamp(o.germs * 1.3 - k * .06), gx2 = lerp(-60 - k * 40, 270 + (k % 3) * 18, u), gy2 = 600 - (k % 4) * 28 + 4 * Math.sin(t * 3 + k); s += germ(gx2, gy2, 13, t * 30 + k * 40, u > .97 ? .7 : 1, true); } }
   return s;
@@ -290,7 +288,7 @@ var PHC = ["#b8443a", "#c4573a", "#cd6d3c", "#d78a41", "#e0a948", "#d9bd52", "#b
 function phScale(x, y, w, k, o) {
   o = o || {}; var s = "", bw = w / 14;
   for (var i = 0; i < 14; i++) if (k * 14 > i) s += '<rect x="' + f(x + i * bw) + '" y="' + f(y) + '" width="' + f(bw) + '" height="34" fill="' + PHC[i] + '" stroke="' + INK + '" stroke-width="1.4"/>' + N(String(i), x + i * bw + bw / 2, y + 60, 15, INK);
-  (o.marks || []).forEach(function (m) { if (!m.k) return; var mx = x + m.v / 14 * w; s += G("", L("M" + f(mx) + " " + f(y - 6) + " L" + f(mx) + " " + f(y - 40), INK, 2.2) + '<path d="M' + f(mx - 7) + ' ' + f(y - 14) + ' L' + f(mx) + ' ' + f(y - 2) + ' L' + f(mx + 7) + ' ' + f(y - 14) + ' Z" fill="' + INK + '"/>' + T(m.txt, mx, y - 50, 18, m.col || INK, 800), m.k); });
+  (o.marks || []).forEach(function (m) { if (!m.k) return; var mx = x + m.v / 14 * w; s += G("", L("M" + f(mx) + " " + f(y - 6) + " L" + f(mx) + " " + f(y - 40 - (m.dy || 0)), INK, 2.2) + '<path d="M' + f(mx - 7) + ' ' + f(y - 14) + ' L' + f(mx) + ' ' + f(y - 2) + ' L' + f(mx + 7) + ' ' + f(y - 14) + ' Z" fill="' + INK + '"/>' + T(m.txt, mx, y - 50 - (m.dy || 0), 18, m.col || INK, 800), m.k); });
   if (o.band) s += G("", '<rect x="' + f(x + 3.8 / 14 * w) + '" y="' + f(y - 4) + '" width="' + f(.7 / 14 * w) + '" height="42" fill="none" stroke="' + ORANGE + '" stroke-width="4"/>', o.band);
   return s;
 }
