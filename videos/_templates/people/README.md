@@ -50,7 +50,11 @@ its own `person()`, so in `story-2d` always call `PERSON.front` / `PERSON.side`.
 4. **Hands with five fingers**:
    - each finger has three joints, tapers to the tip, and has a nail;
    - the thumb grows out of the palm's heel;
-   - poses: `open`, `relaxed`, `flat`, `fist`, `point`, `thumb`;
+   - poses: `open`, `relaxed`, `flat`, `fist`, `point`, `thumb`, `hold` (fingers half-curled round a thing);
+   - fine outlines (the user's rule after «الدش المهبلي»: hands drawn thick looked square): finger and palm lines are
+     0.65 of the body's line; a woman (`fem: true`, or `slimHands: true`) gets slender hands: longer, thinner fingers, a
+     narrower palm and even finer lines. To show an object, lay it on an open palm (`flat`, `palm: true`) rather than
+     squeezing it in a `fist`, which reads as a block;
    - a curled finger shortens toward the viewer, as a real fist does; it does not coil;
    - a hand lands on the real spot: the forehead with the elbow out to the side, the thigh, the belly.
 5. **A face that acts**:

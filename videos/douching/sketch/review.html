@@ -23,13 +23,14 @@ function panel(i, cap, inner) {
     '<g clip-path="url(#' + id + ')"><rect width="640" height="786" fill="url(#grid)"/>' + inner + '</g><path d="M40 786 H600" stroke="#2a2016" stroke-width="1.5"/>' + T(cap, 320, 828, 26) + '</g>';
 }
 // 1 hook: she holds a negative pregnancy test, worried — «هتحسيها بعد سنين… لما تيجي تحملي»
-(function () {   // she holds the negative test in both hands at her waist and looks down at it; both arms hang and bend naturally at the elbow
-  var x = 300, s = 1.9, y = 1060 - 208 * s, hy = y - 100;
-  var b = PERSON.front({ x: x, y: y, s: s, outfit: WOMAN, breath: .5, face: { mouth: "frown", brows: "worried", look: [0, .95] }, head: { tilt: 3, nod: .12 },
-    arms: [{ to: [x - 30, hy], hand: "fist", bend: 1 }, { to: [x + 30, hy], hand: "fist", bend: -1 }] });
-  var tst = '<g transform="translate(' + x + ' ' + (hy - 46) + ') rotate(-90) scale(.7)">' + DC.test(true) + '</g>';
-  panel(0, "هتحسيها بعد سنين… لما تيجي تحملي", b.svg + tst + '<clipPath id="hk"><rect x="' + (x - 70) + '" y="' + (hy - 20) + '" width="140" height="70"/></clipPath><g clip-path="url(#hk)">' + b.svg + '</g>' + box(520, 120, 150, DC.calendar("بعد سنين")) +
-    '<path d="M318 470 L470 380" stroke="#2a2016" stroke-width="1.4" stroke-dasharray="5 4"/><clipPath id="zm"><circle cx="520" cy="350" r="78"/></clipPath><circle cx="520" cy="350" r="78" fill="#eee5d0"/><g clip-path="url(#zm)"><g transform="translate(480 350) scale(3.2)">' + DC.test(true) + '</g></g><circle cx="520" cy="350" r="78" fill="none" stroke="' + ORANGE + '" stroke-width="3"/>' + T("خط واحد", 520, 462, 22, ORANGE));
+(function () {   // she looks down at the negative test lying on her open palm; the other arm hangs at her side (slim hands, fine outlines)
+  var x = 300, s = 1.9, y = 1010 - 208 * s;
+  var b = PERSON.front({ x: x, y: y, s: s, outfit: WOMAN, breath: .5, face: { mouth: "frown", brows: "worried", look: [.3, .9] }, head: { tilt: 4, nod: .1 },
+    arms: [{ rel: [-12, 128], hand: "relaxed" }, { to: [x + 45, y - 105], hand: "flat", bend: -1, rot: 190, palm: true }] }), w = b.joints.wr[1];
+  var tx = w[0] - 34, ty = w[1] - 6;
+  var tst = '<g transform="translate(' + tx + ' ' + ty + ') rotate(-8) scale(.62)">' + DC.test(true) + '</g>';
+  panel(0, "هتحسيها بعد سنين… لما تيجي تحملي", b.svg + tst + box(520, 120, 150, DC.calendar("بعد سنين")) +
+    '<path d="M' + (tx + 6) + ' ' + (ty - 4) + ' L462 392" stroke="#2a2016" stroke-width="1.4" stroke-dasharray="5 4"/><clipPath id="zm"><circle cx="520" cy="350" r="78"/></clipPath><circle cx="520" cy="350" r="78" fill="#eee5d0"/><g clip-path="url(#zm)"><g transform="translate(480 350) scale(3.2)">' + DC.test(true) + '</g></g><circle cx="520" cy="350" r="78" fill="none" stroke="' + ORANGE + '" stroke-width="3"/>' + T("خط واحد", 520, 462, 22, ORANGE));
 })();
 // 2 the organs from the front, labelled
 panel(1, "المهبل… وفوقه الرحم والأنابيب", '<g transform="translate(320 300) scale(.9)">' + DC.pelvis({ t: t, hl: "vagina" }) + '</g>' +
