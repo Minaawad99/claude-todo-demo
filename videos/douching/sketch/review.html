@@ -23,14 +23,11 @@ function panel(i, cap, inner) {
     '<g clip-path="url(#' + id + ')"><rect width="640" height="786" fill="url(#grid)"/>' + inner + '</g><path d="M40 786 H600" stroke="#2a2016" stroke-width="1.5"/>' + T(cap, 320, 828, 26) + '</g>';
 }
 // 1 hook: she holds a negative pregnancy test, worried — «هتحسيها بعد سنين… لما تيجي تحملي»
-(function () {   // she holds the negative test up in front of her, gripped in her hand (PERSON.grip: fingers behind it, thumb in front), and looks at it
+(function () {   // she holds the negative test up in her fist (kit hand "hold") and looks at it; the other arm hangs (kit hand "hang")
   var x = 290, s = 1.9, y = 1010 - 208 * s;
-  var b = PERSON.front({ x: x, y: y, s: s, outfit: WOMAN, breath: .5, face: { mouth: "frown", brows: "worried", look: [.45, .55] }, head: { tilt: 4, nod: .04 },
-    arms: [{ rel: [-12, 128], hand: "relaxed" }, { to: [x + 50, y - 125], hand: "none", bend: -1 }] }), j = b.joints, w = j.wr[1], e = j.el[1];
-  var ang = -Math.PI / 2 - .12, g = PERSON.grip(w, ang, s * .66, -1, Object.assign({}, PERSON.colors), true), sc = .5 * s;
-  var bx = g.base[0], by = g.base[1], deg = ang * 180 / Math.PI;
-  var tst = '<g transform="translate(' + bx + ' ' + by + ') rotate(' + (deg + 90) + ') translate(0 ' + (10 - 80 * sc) + ') scale(' + sc + ')"><g transform="rotate(-90)">' + DC.test(true) + '</g></g>';
-  panel(0, "هتحسيها بعد سنين… لما تيجي تحملي", b.svg + g.back + tst + g.front + box(520, 120, 150, DC.calendar("بعد سنين")) +
+  var b = PERSON.front({ x: x, y: y, s: s, outfit: WOMAN, breath: .5, face: { mouth: "frown", brows: "worried", look: [.2, .7] }, head: { tilt: 4, nod: .06 },
+    arms: [{ rel: [-12, 128], hand: "hang" }, { to: [x + 30, y - 135], hand: "hold", rot: -142, bend: -1, front: true }] });
+  panel(0, "هتحسيها بعد سنين… لما تيجي تحملي", b.svg + box(520, 120, 150, DC.calendar("بعد سنين")) +
     '<clipPath id="zm"><circle cx="520" cy="350" r="78"/></clipPath><circle cx="520" cy="350" r="78" fill="#eee5d0"/><g clip-path="url(#zm)"><g transform="translate(480 350) scale(3.2)">' + DC.test(true) + '</g></g><circle cx="520" cy="350" r="78" fill="none" stroke="' + ORANGE + '" stroke-width="3"/>' + T("خط واحد", 520, 462, 22, ORANGE));
 })();
 // 2 the organs from the front, labelled
