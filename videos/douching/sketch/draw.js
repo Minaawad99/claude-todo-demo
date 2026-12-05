@@ -168,8 +168,8 @@ function wall(o) {
   // lactobacilli on and over the surface, drifting a little; washed away to the right with o.wash
   var nr = Math.round(26 * clamp(o.rods == null ? 1 : o.rods));
   for (var i = 0; i < nr; i++) {
-    var bx = 20 + hash(i * 2.3) * 600, by = top - 36 + Math.min(0, surf(bx)) - hash(i * 4.1) * 290, a = hash(i * 9.7) * 180 - 90 + 6 * Math.sin(t * .8 + i);
-    var gone = clamp((wash * 1.6) - hash(i * 1.7) * .6), wx = bx + gone * (700 - bx + 200) + 3 * Math.sin(t * 1.1 + i), wy = by - gone * 60 + 3 * Math.cos(t * .9 + i);
+    var bx = 20 + hash(i * 2.3) * 600, by = top - 36 + Math.min(0, surf(bx)) - hash(i * 4.1) * 290, a = hash(i * 9.7) * 180 - 90 + 14 * Math.sin(t * 1.4 + i);
+    var gone = clamp((wash * 1.6) - hash(i * 1.7) * .6), wx = bx + gone * (700 - bx + 200) + 7 * Math.sin(t * 1.3 + i), wy = by - gone * 60 + 7 * Math.cos(t * 1.1 + i);
     if (o.empty) gone = Math.max(gone, clamp(o.empty));
     if (gone < .98) s += rod(wx, wy, a + gone * 160, 36, i % 3 === 0 ? 2 : 1, 1 - gone);
   }

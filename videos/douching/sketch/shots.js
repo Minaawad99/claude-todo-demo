@@ -2,8 +2,10 @@
 // videos/_templates/people-traced): the woman in six poses, the woman doctor, the guards. One pose per shot; a new pose
 // comes in with the shot's crossfade and plays its motion (lift, jolt, blink) from the shot's start.
 // Camera: still frames and eased ~1.8 s flies (the user's rule: the frame never shakes); the life is in the drawing.
-function woman(pose, u, x, y, h, o) { return RIG.draw(CAST["woman-casual"][pose], u, Object.assign({ x: x, y: y, h: h }, o || {})); }
-function doctor(u, x, y, h, o) { return RIG.draw(CAST["doctor-f"].explains, u, Object.assign({ x: x, y: y, h: h }, o || {})); }
+// a bit more life than the rig's own defaults (breath and a slow sway), so held shots never freeze
+function alive(R, o) { var m = R.motion || {}; return Object.assign({ motion: { breath: Math.max(m.breath || 0, .012), sway: m.sway || 1.1 } }, o || {}); }
+function woman(pose, u, x, y, h, o) { var R = CAST["woman-casual"][pose]; return RIG.draw(R, u, Object.assign({ x: x, y: y, h: h }, alive(R, o))); }
+function doctor(u, x, y, h, o) { var R = CAST["doctor-f"].explains; return RIG.draw(R, u, Object.assign({ x: x, y: y, h: h }, alive(R, o))); }
 function pelvis(o, sc) { return G("translate(320 300) scale(" + (sc || .9) + ")", DC.pelvis(Object.assign({ t: window.__t }, o))); }
 function wall(o) { return DC.wall(Object.assign({ t: window.__t }, o)); }
 function box(x, y, s, inner, k) { return iconBox(x, y, s, inner, k); }
