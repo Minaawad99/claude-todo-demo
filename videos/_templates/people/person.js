@@ -103,6 +103,7 @@ function pShade(pts, ws, col, s, k) {
 // tapering joints (45 / 30 / 25 %), each finger thinner at the tip with a nail; the thumb grows out of the palm's heel.
 var HSLIM = 0;   // slender hands (set for a woman, fem: true): thinner, longer fingers, a narrower palm and finer outlines
 function pHand(w, ang, kind, side, s, colors, palm) {
+  if (kind === "none") return "";
   var c = colors || PSN, ca = Math.cos(ang), sa = Math.sin(ang), SL = HSLIM || (colors && colors.slim) ? 1 : 0, WY = SL ? .86 : 1, LW = SL ? .45 : .65;
   function P(x, y) { y *= side * WY; return [w[0] + (x * ca - y * sa) * s, w[1] + (x * sa + y * ca) * s]; }
   // per finger: [spread angle (deg), curl 0..1]; then the thumb: [angle, curl]
@@ -508,7 +509,39 @@ function personSide(o) {
 function sideHipY(o, floorY) { var p = personSide(Object.assign({}, o, { y: 0 })), lo = -1e9; ["foot0", "foot1"].forEach(function (k) { p.joints[k].forEach(function (q) { lo = Math.max(lo, q[1]); }); }); return floorY - lo; }
 
 // export: window.PERSON for every skill; plain globals too where the name is free (the story kit has its own person())
-var API = { outfits: OUTFITS, front: person, side: personSide, walkPose: walkPose, sideHipY: sideHipY, mix: personMix, sofaFront: sofaFront, hand: pHand, head: pHead, colors: PSN,
+
+// ── a hand gripping a thin thing (a test stick, a pen, a brush): the user's rule after «الدش المهبلي» — a held thing must sit
+// INSIDE the hand, never float in front of it. Drawn after a Magnific reference of a hand holding a test stick: the palm faces
+// the viewer, the thumb lies along the front of the stick, the four fingers wrap round behind it and their tips show on the
+// far side. Returns {back, front, tip}: draw back, then the object, then front. w = wrist point, ang = forearm direction
+// (radians, elbow → wrist), s = scale, side ±1 mirrors it (the fingertips come out on the thumb's other side).
+// The object runs along the hand's long axis through local x = 0; tip = where its upper end should start (local y −34).
+function pGrip(w, ang, s, side, colors, slim) {
+  var c = colors || PSN, a = ang + Math.PI / 2, ca = Math.cos(a), sa = Math.sin(a), sd = side || 1, k = slim ? .9 : 1, lw = (slim ? 1.1 : 1.4) * s;
+  function P(x, y) { x *= sd * k; return [w[0] + (x * ca - y * sa) * s, w[1] + (x * sa + y * ca) * s]; }
+  function path(pts, close) { return pPath(pts.map(function (p) { return P(p[0], p[1]); }), close); }
+  function shape(pts, fill) { return '<path d="' + path(pts, true) + '" fill="' + fill + '" stroke="' + INK + '" stroke-width="' + f(lw) + '" stroke-linejoin="round"/>'; }
+  function line(pts, col, wd) { return '<path d="' + path(pts, false) + '" fill="none" stroke="' + (col || INK) + '" stroke-width="' + f(wd || lw) + '" stroke-linecap="round"/>'; }
+  // local frame: wrist at (0,0), the hand goes up (−y); the stick passes up through x = 0
+  var back = "", front = "";
+  // the four fingers behind the stick: from the knuckles on the palm side (x ≈ +6) round to their tips beyond it (x ≈ −13),
+  // index on top, each a little shorter and lower; the tips are rounded, the second joints show as soft creases
+  var F = [[-56, 7.4, 22], [-48, 7.4, 23], [-40.5, 7, 21.5], [-33.5, 6.2, 18]];
+  for (var i = F.length - 1; i >= 0; i--) {
+    var y = F[i][0], h = F[i][1], L = F[i][2];
+    var fpts = [[8, y + h * .55], [-2, y + h * .62], [-L + 4, y + h * .5], [-L, y + h * .1], [-L + 1, y - h * .4], [-L + 5, y - h * .55], [-2, y - h * .5], [8, y - h * .45]];
+    back += shape(fpts, i % 2 ? c.skin : c.skin) + line([[-L + 6.5, y - h * .35], [-L + 6, y + h * .35]], c.skinD, .9 * s);
+  }
+  // the palm and the heel of the hand in front of the stick's lower part, narrowing into the wrist
+  var palm = [[-7, 2], [-8, -12], [-5, -22], [0, -30], [4, -42], [8, -54], [12, -60], [15, -58], [15.5, -46], [15, -32], [13.5, -16], [11, 2]];
+  front += shape(palm, c.skin) + line([[1, -14], [7, -30], [10, -46]], c.skinD, .8 * s);
+  // the thumb: from the heel of the palm, up and across the front of the stick, its pad pressing on it, a nail at the tip
+  var th = [[-5, -20], [-8.5, -34], [-8, -48], [-6, -62], [-3, -68], [1.5, -68], [3.5, -62], [3, -48], [2.5, -36], [3, -26]];
+  front += shape(th, c.skin) + '<ellipse cx="' + f(P(-2.2, -63)[0]) + '" cy="' + f(P(-2.2, -63)[1]) + '" rx="' + f(2.6 * s * k) + '" ry="' + f(3.8 * s) + '" transform="rotate(' + f(a * 180 / Math.PI) + ' ' + f(P(-2.2, -63)[0]) + ' ' + f(P(-2.2, -63)[1]) + ')" fill="#f2c9b6" stroke="' + c.skinD + '" stroke-width="' + f(.8 * s) + '"/>' +
+    line([[-7.5, -46], [-1, -48]], c.skinD, .8 * s);
+  return { back: back, front: front, base: P(0, -8), axis: a };
+}
+var API = { grip: pGrip, outfits: OUTFITS, front: person, side: personSide, walkPose: walkPose, sideHipY: sideHipY, mix: personMix, sofaFront: sofaFront, hand: pHand, head: pHead, colors: PSN,
   setInk: function (c) { INK = c; } };
 window.PERSON = API;
 [["person", person], ["personSide", personSide], ["walkPose", walkPose], ["sideHipY", sideHipY], ["personMix", personMix], ["sofaFront", sofaFront], ["pHand", pHand], ["pHead", pHead], ["PSN", PSN]].forEach(function (q) { if (!(q[0] in window)) window[q[0]] = q[1]; });
