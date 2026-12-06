@@ -135,7 +135,7 @@ python3 ../map_timing.py voice-raw.wav raw-timing.json voice.wav timing.js --max
     - accents only on what is being said: orange `#bd552f` for action, heat or the key number; olive `#5e653a` for the
       named part; slate blue `#4a6f8a` for water, air or the term;
     - muted body colours.
-  - **Lines and fills:** ink lines 1.5–2 px, flat fills, light hatching, no gradients, no cartoon faces.
+  - **Lines and fills:** ink lines 1.5–2 px, fills with **volume** (below), hatching on the shade side, no cartoon faces.
   - **Framing:** close-ups that the panel edge crops.
   - **Marks:**
     - leader-line labels (`label`);
@@ -151,6 +151,8 @@ python3 ../map_timing.py voice-raw.wav raw-timing.json voice.wav timing.js --max
   - **Flowing limbs:** each limb is one outline with the joints hidden inside it, never circles. A reaching arm is
     straight (`straight: true`).
   - **Hands and face:** five-finger hands with nails, in the right pose. The face shows every reaction.
+  - **Shaded and solid:** the kit shades every man and woman itself (light top-left, shade bottom-right on each limb,
+    the head and the trunk), front and side. Leave it on; `vol: false` only for a tiny silhouette.
   - **Placing him:** put hands on the real spot (forehead, throat, belly). Furniture is to the same scale. Keep him
     breathing and blinking.
   - **Clothes follow the topic:** dress every person for who they are in this video with `outfit` (presets `home`,
@@ -159,6 +161,24 @@ python3 ../map_timing.py voice-raw.wav raw-timing.json voice.wav timing.js --max
 
   The old flat salmon `fig()` from `videos/choking/` is retired for new episodes. A body cut (throat, lungs) still uses
   the real anatomy from a reference picture (`throat()` in `videos/choking/sketch/shots.js`), placed in or beside this person.
+- **Draw as close to the real thing as possible (the user's fixed rule after «الولادة», approved on the 20 s sample;
+  don't wait to be told "more detail" again).** For every object, organ, machine or animal:
+  1. **Find real images** of it (a real photo and a labelled diagram, e.g. Magnific `stock_search`), save them in the
+     episode's `img/` (originals gitignored) and note them in `refs/SOURCES.md`.
+  2. **Trace the outline** from the real image: `python3 ../../_templates/sketch/tools/trace.py IMG --box … --color …
+     --n 60 --out part.json --grid grid.png`. Draw it with `CRd(pts, true)` / `solid(pts, fill)`: a smooth curve through the
+     traced points, never boxes, circles or tubes standing in for a real shape.
+  3. **Put in every real inner detail**, placed by reading the `--grid` close-up: e.g. a vertebra has its spongy body,
+     the disc, the arch and spinous process; a uterus its muscle wall with fibres, lining and fluid; a placenta its lobes
+     and vessels; a cord its jelly and three twisting vessels; a baby its curled real pose, a thigh, knee, foot with toes,
+     a fist with fingers, a face with a closed eye, nose, lips, ear. Limbs taper and bulge like real ones, never pipes.
+  4. **Give every part volume:** `solid()` or `vol(pts, "vol" | "volSoft" | "volIn")` (light from the top-left, shade
+     on the bottom-right, from the template's gradients), plus `shadeBand()` hatching clipped (`clipPts`) to the shade
+     side, and a shine on wet or glossy parts. Nothing flat.
+  5. **Keep living things moving a little** (`alive(t, seed, amp, speed)`): a body or organ that breathes, a baby that
+     turns and kicks, a cord that sways, specks drifting in a fluid. Never a frozen picture of something alive.
+  6. **Check it beside the real image** (a preview page and a screenshot) before building the shots. The reference:
+     `videos/birth-sample/sketch/draw.js` (`pregCut`, `spine`, `placenta`, `cord`, `baby`, `pelvis`).
 - **Shots:** one `shot()` per idea, usually per line, sometimes per caption chunk (`[line, chunk]`).
   - Transitions: `tr: "fade"`, or `"in"` / `"out"` when the camera flies into a detail or pulls back. There are no hard cuts.
   - `hud(from, to, draw)` holds a dial, chip or checklist over several shots.

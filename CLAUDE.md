@@ -7,6 +7,11 @@
   and side view (walking, lying flat). No other way of drawing people. **The clothes change with every topic** (doctor's lab
   coat, worker's vest and hard hat, pilot's uniform, period clothes in a story): pick an `outfit` preset or build one, and add
   any missing outfit to the kit; the body, face and hands stay the same.
+- **Every drawing, in every style and every skill, is as close to the real thing as possible, without being asked**
+  (the user's fixed rule after «الولادة», `videos/birth-sample/`): find real images, trace the outline
+  (`videos/_templates/sketch/tools/trace.py`), draw every real inner detail, shade every part so it looks solid
+  (`vol()` / `solid()` in the template helpers; the person kit shades every man and woman itself), and keep living things
+  moving a little (breathing, a turn, a kick, a sway). Never boxes, pipes or flat shapes standing in for real ones.
 - **The reference videos are the model for how anything is drawn, in every style and every skill:** before drawing any
   object or scene, look it up in `videos/_reference/README.md` (subject index of the 20 «طب إزاي؟» videos, the 14 «لو»
   videos and our own episodes; the big media sits in the private repo `Minaawad99/claude-media`), look at how it was
