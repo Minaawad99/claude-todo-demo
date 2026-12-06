@@ -4,9 +4,14 @@
    pale blue-grey fluid, green placenta, a striped twisted cord. Coordinates: the traced diagram (750 × 804). */
 var BR = (function () {
 var DEFS = '<defs><pattern id="brh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V6" stroke="#2a2016" stroke-width="1.1" opacity=".32"/></pattern>' +
-  '<radialGradient id="brv" cx=".5" cy=".5" r=".72" fx=".3" fy=".26"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".38" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#2a2016" stop-opacity="0"/><stop offset="1" stop-color="#2a2016" stop-opacity=".34"/></radialGradient>' +
+  '<radialGradient id="brv" cx=".5" cy=".5" r=".72" fx=".3" fy=".26"><stop offset="0" stop-color="#fff" stop-opacity=".58"/><stop offset=".38" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#2a2016" stop-opacity="0"/><stop offset="1" stop-color="#2a2016" stop-opacity=".44"/></radialGradient>' +
   '<radialGradient id="brs" cx=".5" cy=".5" r=".7" fx=".32" fy=".28"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".75" stop-color="#2a2016" stop-opacity="0"/><stop offset="1" stop-color="#2a2016" stop-opacity=".2"/></radialGradient>' +
   '<radialGradient id="brin" cx=".5" cy=".5" r=".62"><stop offset=".6" stop-color="#2a2016" stop-opacity="0"/><stop offset="1" stop-color="#2a2016" stop-opacity=".26"/></radialGradient>' +
+  // solid: a soft inner rim, dark at the bottom right and lit at the top left, so every part reads as a solid body
+  '<filter id="brsol" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="bl"/>' +
+  '<feOffset in="bl" dx="-6" dy="-6" result="up"/><feComposite in="SourceAlpha" in2="up" operator="out" result="sm"/><feFlood flood-color="#2a2016" flood-opacity=".5"/><feComposite in2="sm" operator="in" result="shade"/>' +
+  '<feOffset in="bl" dx="6" dy="6" result="dn"/><feComposite in="SourceAlpha" in2="dn" operator="out" result="lm"/><feFlood flood-color="#fff" flood-opacity=".42"/><feComposite in2="lm" operator="in" result="light"/>' +
+  '<feMerge><feMergeNode in="shade"/><feMergeNode in="light"/></feMerge><feComposite in2="SourceAlpha" operator="in"/></filter>' +
   '</defs>';
 var INK = "#2a2016", ORANGE = "#bd552f";
 var SKIN = "#efc3a4", SKIND = "#dca788", FATC = "#ecd39a", FATD = "#dcbf7e", MUS = "#c9785f", WALL = "#c8553d", WALLD = "#a8432f", WALLL = "#d9705a",
@@ -30,7 +35,7 @@ function line(pts, col, w, ex) { return '<path d="' + CR(pts, false) + '" stroke
 var CID = 0;
 function clipTo(pts, inner) { var id = "brc" + (++CID); return '<clipPath id="' + id + '"><path d="' + CR(pts, true) + '"/></clipPath><g clip-path="url(#' + id + ')">' + inner + '</g>'; }
 function hatchBand(pts, w, op) { return '<path d="' + CR(pts, false) + '" stroke="url(#brh)" stroke-width="' + w + '" fill="none" stroke-linecap="round" opacity="' + (op || 1) + '"/>'; }   // shade band along an edge
-function vol(pts, id) { return '<path d="' + CR(pts, true) + '" fill="url(#' + (id || 'brv') + ')" stroke="none"/>'; }   // volume: light top-left, shade bottom-right
+function vol(pts, id) { var d = CR(pts, true); return '<path d="' + d + '" fill="url(#' + (id || 'brv') + ')" stroke="none"/>' + (id === 'brin' ? '' : '<path d="' + d + '" fill="#000" filter="url(#brsol)"/>'); }   // volume: light top-left, shade bottom-right
 function hatchFill(pts, op) { return '<path d="' + CR(pts, true) + '" fill="url(#brh)" stroke="none" opacity="' + (op || 1) + '"/>'; }
 function now() { return (typeof window !== 'undefined' && window.__t) || 0; }
 function scalePts(pts, cx, cy, k) { return pts.map(function (p) { return [cx + (p[0] - cx) * k, cy + (p[1] - cy) * k]; }); }
@@ -267,7 +272,7 @@ function pelvis(o) {
 // ══ the full episode's drawings ═══════════════════════════════════════════════════════════════════════════════════════
 function solid(pts, fill, sw, kind) { return shape(pts, fill, sw) + vol(pts, kind); }
 function ell(cx, cy, rx, ry, fill, sw, rot) { return '<ellipse cx="' + f(cx) + '" cy="' + f(cy) + '" rx="' + f(rx) + '" ry="' + f(ry) + '"' + (rot ? ' transform="rotate(' + f(rot) + ' ' + f(cx) + ' ' + f(cy) + ')"' : '') + ' fill="' + fill + '" stroke="' + INK + '" stroke-width="' + (sw == null ? 2 : sw) + '"/>'; }
-function ellVol(cx, cy, rx, ry, rot, kind) { return '<ellipse cx="' + f(cx) + '" cy="' + f(cy) + '" rx="' + f(rx) + '" ry="' + f(ry) + '"' + (rot ? ' transform="rotate(' + f(rot) + ' ' + f(cx) + ' ' + f(cy) + ')"' : '') + ' fill="url(#' + (kind || "brv") + ')"/>'; }
+function ellVol(cx, cy, rx, ry, rot, kind) { return '<ellipse cx="' + f(cx) + '" cy="' + f(cy) + '" rx="' + f(rx) + '" ry="' + f(ry) + '"' + (rot ? ' transform="rotate(' + f(rot) + ' ' + f(cx) + ' ' + f(cy) + ')"' : '') + ' fill="url(#' + (kind || "brv") + ')"/>' + '<ellipse cx="' + f(cx) + '" cy="' + f(cy) + '" rx="' + f(rx) + '" ry="' + f(ry) + '"' + (rot ? ' transform="rotate(' + f(rot) + ' ' + f(cx) + ' ' + f(cy) + ')"' : '') + ' fill="#000" filter="url(#brsol)"/>'; }
 function circPts(cx, cy, rx, ry, n, wob, seed) { var p = []; for (var i = 0; i < n; i++) { var a = i / n * 6.2832, w = 1 + (wob || 0) * (rnd(i + (seed || 0)) - .5); p.push([cx + Math.cos(a) * rx * w, cy + Math.sin(a) * ry * w]); } return p; }
 
 // ── the cervix seen from below, opening from 1 to 10 cm (centre 0,0; 1 cm = 13 px), with a ruler under it
@@ -478,5 +483,5 @@ function painGraph(k, which) {
   return g;
 }
 
-return { pregCut: pregCut, pelvis: pelvis, UT: UT, shape: shape, line: line, CR: CR, cervixDial: cervixDial, ruler: ruler, pelvisTop: pelvisTop, headTop: headTop, lungs: lungs, bacteria: bacteria, shield: shield, pelvicFloor: pelvicFloor, lumbar: lumbar, abWall: abWall, LAYERS: LAYERS, stopwatch: stopwatch, belly: belly, painGraph: painGraph };
+return { DEFS: DEFS, pregCut: pregCut, pelvis: pelvis, UT: UT, shape: shape, line: line, CR: CR, cervixDial: cervixDial, ruler: ruler, pelvisTop: pelvisTop, headTop: headTop, lungs: lungs, bacteria: bacteria, shield: shield, pelvicFloor: pelvicFloor, lumbar: lumbar, abWall: abWall, LAYERS: LAYERS, stopwatch: stopwatch, belly: belly, painGraph: painGraph };
 })();
