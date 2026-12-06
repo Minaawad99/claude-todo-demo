@@ -116,11 +116,14 @@ shot(10, still(320, 393, 1), function (u, d, t) {
     G('translate(320 600) scale(' + f(pop(at(u, 1.3, .5))) + ')', BR.shield(1.3)) + T("مناعة", 320, 740, 26, BLUE, 800);
 });
 // 11 · after a natural birth you're on your feet within hours, the baby on your chest
+var MOMCHEST = "../../birth/samples/img/momchest.png";   // free vector «Mother and child embracing» (Freepik), background cut out
 shot(11, still(320, 393, 1), function (u, d, t) {
-  var s = 1.25, x = 320, y = 760 - 208 * s, br = (Math.sin(t * 1.5) + 1) / 2;
-  var P = PERSON.front({ x: x, y: y, s: s, legs: "stand", outfit: MOM, breath: br, face: { mouth: "smile", eyes: 1 }, head: { tilt: -6, nod: .25 },
-    arms: [{ to: [x - 10 * s, y - 86 * s], bend: -1, hand: "relaxed" }, { to: [x + 46 * s, y - 112 * s], bend: 1, hand: "relaxed" }] });
-  return paper() + P.svg + babyBundle(x + 6, y - 100 * s, 1.15, t) + check(110, 220, 1.2, at(u, 1.4, .5), GREEN) + T("بعد ساعات", 110, 300, 24, GREEN, 800) + check(540, 220, 1.2, at(u, 3, .5), GREEN) + T("على صدرك", 540, 300, 24, GREEN, 800);
+  var k = pop(at(u, 0, .5)), br = Math.sin(t * 1.5), w = 372, h = 614, cx = 320, by = 742;
+  var img = '<g transform="translate(' + f(cx) + ' ' + f(by) + ') scale(' + f(k) + ' ' + f(k * (1 + .008 * br)) + ') rotate(' + f(.8 * Math.sin(t * .7)) + ')">' +
+    '<ellipse cx="0" cy="4" rx="170" ry="16" fill="' + INK + '" opacity=".12"/>' +
+    '<image href="' + MOMCHEST + '" x="' + f(-w / 2) + '" y="' + f(-h) + '" width="' + w + '" height="' + h + '"/></g>';
+  return paper() + img + check(96, 150, 1.1, at(u, 1.4, .5), GREEN) + T("بعد ساعات", 96, 222, 24, GREEN, 800) + appear(at(u, 1.6, .4), T("على رجليكي", 96, 252, 20, INK, 700)) +
+    label(290, 590, 150, 640, "على صدرك", GREEN, at(u, 3, .5), 24) + appear(at(u, 3.2, .4), T("على طول", 96, 676, 20, INK, 700));
 });
 // 12 · the downsides: the pain, and its date is a surprise — maybe 3 a.m.
 shot(12, still(320, 393, 1), function (u, d, t) {
