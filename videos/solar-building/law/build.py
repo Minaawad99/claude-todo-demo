@@ -1,6 +1,7 @@
 """«تنوّر عمارة بالشمس إزاي؟» in the «لو» look: index.html = template + one-word captions timed from ../timing.js."""
-import os, json, re
+import os, json, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "../../_templates")); import en_subs   # English under the Arabic (../en.txt), every video
 lines = [l.strip() for l in open(os.path.join(HERE, "../script.txt"), encoding="utf-8") if l.strip()]
 T = json.loads(re.search(r"=\s*(\{.*\})", open(os.path.join(HERE, "../timing.js"), encoding="utf-8").read(), re.S).group(1))
 K = set("لوح شمسي بطارية منظّم الشحن خمسمية وات تلاتين درجة للجنوب الإنفرتر ربع خمسة وستين ستاشر ليثيوم حديد فوسفات آلاف سلك أرضي ومبروك".split())
@@ -11,6 +12,8 @@ for i, l in enumerate(lines):
     for w, n in zip(ws, wt):
         d = (b - a) * n / tot; clean = w.strip("،.؟!")
         words.append({"w": clean, "a": round(t, 3), "b": round(t + d + (0.25 if w is ws[-1] else 0), 3), "k": clean.lstrip("و") in K or clean in K}); t += d
-html = open(os.path.join(HERE, "template.html"), encoding="utf-8").read().replace("/*CAPS*/", "window.WORDS = " + json.dumps(words, ensure_ascii=False) + ";")
+EN = en_subs.load(os.path.join(HERE, "../en.txt"), len(lines))
+en_lines = [{"a": T["lines"][i]["start"], "b": round(T["lines"][i]["end"] + .25, 3), "h": en_subs.html_line(EN[i], "#ffd23a").replace('class="en"', '')} for i in range(len(lines)) if EN and EN[i]]
+html = open(os.path.join(HERE, "template.html"), encoding="utf-8").read().replace("/*CAPS*/", "window.WORDS = " + json.dumps(words, ensure_ascii=False) + ";\nwindow.EN_LINES = " + json.dumps(en_lines, ensure_ascii=False) + ";")
 open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(html)
 print("built,", len(lines), "lines,", len(words), "words")

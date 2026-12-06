@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>TikTok cover — birth (Gemini art)</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Noto+Sans+Arabic:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  /* the birth reel cover on the Gemini illustration the user made from our prompt (birth-gemini-art.jpg, 1536×2752).
+     Text laid out like the user's sample cover (the warm-shower one): a dark pill «إيه الحكاية؟» on top, a one-line
+     Lalezar headline (the user wanted «طبيعي ولا قيصري؟» side by side so the whole picture shows) in white and yellow, a yellow line under it, a big yellow/white line near the bottom and a white
+     rounded box with the punch line; dark bands top and bottom so white text reads. Full bleed 540×960 (1080×1920 at 2x).
+     TikTok's cover picker shows only about y 45–805 and Instagram's profile grid the 3:4 middle (y 120–840), so the
+     headline and the womb window sit inside y 120–805, where both show; the
+     bottom line and box sit below it, as in the sample. */
+  body { margin: 0; background: #000; }
+  .cover { position: relative; width: 540px; height: 960px; overflow: hidden; background: #15171d; }
+  .art { position: absolute; left: 0; top: -40px; width: 540px; height: 967px; }
+  .fade { position: absolute; left: 0; right: 0; }
+  .t { position: absolute; left: 20px; right: 20px; margin: 0; text-align: center; font-family: 'Lalezar'; color: #fff; text-shadow: 0 3px 0 #0008, 0 4px 14px #000a; }
+  .y { color: #f2c230; }
+  .pill { position: absolute; left: 50%; transform: translateX(-50%); top: 86px; padding: 3px 24px 6px; border-radius: 22px; background: #1e2027e6; border: 1.5px solid #ffffff2e; font: 800 15px 'Noto Sans Arabic'; color: #fff; white-space: nowrap; }
+  .box { position: absolute; left: 38px; right: 38px; top: 890px; padding: 8px 10px 12px; border-radius: 16px; background: #fff; text-align: center; font: 26px 'Lalezar'; color: #1b1b1f; box-shadow: 0 6px 18px #0007; }
+  .tag { position: absolute; font: 800 19px 'Noto Sans Arabic'; color: #fff; padding: 2px 14px 5px; border-radius: 6px; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+</style></head><body>
+<div class="cover">
+  <img class="art" src="birth-gemini-art.jpg">
+  <div class="fade" style="top:0;height:270px;background:linear-gradient(#15171df7 0%,#15171de6 68%,#15171d99 86%,#15171d00)"></div>
+  <div class="fade" style="top:800px;height:160px;background:linear-gradient(#15171d00,#15171db0 30%,#15171df2 55%,#15171d)"></div>
+  <div class="pill">إيه الحكاية؟</div>
+  <p class="t" style="top:128px;font-size:58px;line-height:1.05">طبيعي <span class="y">ولا قيصري؟</span></p>
+  <p class="t y" style="top:196px;font-size:25px">7 من كل 10 ستات في مصر بيولدوا قيصري!</p>
+  <div class="tag" style="left:42px;top:500px;background:#6b7d3a">طبيعي</div>
+  <div class="tag" style="left:378px;top:300px;background:#4a7ea8">قيصري</div>
+  <p class="t" style="top:838px;font-size:40px">جسمك <span class="y">متصمم</span> للطبيعي</p>
+  <div class="box">والقيصري للطوارئ، مش أسهل!</div>
+</div>
+</body></html>
