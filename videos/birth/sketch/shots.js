@@ -1,0 +1,243 @@
+// ── «الولادة الطبيعية ولا القيصري؟» — 20 s sample shots. Drawings in draw.js (BR.*), drawn in the sketch hand after real
+// anatomy; the real images appear only in a small framed box («الصورة الحقيقية»), the way the laser episode shows her face.
+// Camera: the «طب إزاي؟» move — still on one drawing, then an eased fly in onto the part being talked about.
+function Q(x, y) { return [12 + .82 * x, 60 + .82 * y]; }                 // traced-diagram coords → panel
+function body(o) { return G('translate(12 60) scale(.82)', BR.pregCut(o)); }
+function realBox(x, y, src, k, w, h) {   // a small framed box with the real anatomy image and its tag under it
+  k = pop(k); if (k <= 0) return ""; w = w || 190; h = h || 200; var id = "rb" + (++CLIPN);
+  return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k) + ')',
+    '<rect x="' + f(-w / 2 - 6) + '" y="' + f(-h / 2 - 6) + '" width="' + f(w + 12) + '" height="' + f(h + 12) + '" fill="#fbf8f1" stroke="' + INK + '" stroke-width="1.8"/>' +
+    '<clipPath id="' + id + '"><rect x="' + f(-w / 2) + '" y="' + f(-h / 2) + '" width="' + w + '" height="' + h + '"/></clipPath>' +
+    '<image href="' + src + '" x="' + f(-w / 2) + '" y="' + f(-h / 2) + '" width="' + w + '" height="' + h + '" preserveAspectRatio="xMidYMid slice" clip-path="url(#' + id + ')"/>' +
+    '<rect x="' + f(-w / 2 + 10) + '" y="' + f(h / 2 - 8) + '" width="' + f(w - 20) + '" height="34" fill="' + INK + '"/>' + T("الصورة الحقيقية", 0, h / 2 + 16, 18, "#fbf8f1", 800));
+}
+function hormone(t, k, x0, y0, x1, y1) {   // hormone dots running through the body (calm life)
+  var s = ""; for (var i = 0; i < 9; i++) { var u = (t * .35 + i / 9) % 1, x = lerp(x0, x1, u) + 18 * Math.sin(u * 9 + i), y = lerp(y0, y1, u);
+    s += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="7" fill="' + BLUE + '" stroke="' + INK + '" stroke-width="1.2" opacity="' + f(k * Math.sin(Math.PI * u)) + '"/>'; } return s;
+}
+var UTC = Q(250, 290), CERV = Q(487, 500);
+var PREAL = "../../birth/samples/img/preg.png", PELREAL = "../../birth/samples/img/pelvis.png";
+
+// 3 · «طب إيه اللي بيحصل جوه جسمك…؟» — the cut-open body at term, named part by part; then the real picture beside it
+shot(3, still(320, 393, 1), function (u, d, t) {
+  var a = Q(40, 250), b = Q(300, 420);
+  return paper() + appear(at(u, 0, .6), body()) + label(a[0], a[1], 520, 660, "الرحم", WALLC, at(u, .5, .5), 26) + label(b[0], b[1], 150, 660, "البيبي", INK, at(u, 1.0, .5), 26);
+});
+shot([3, 2], still(320, 393, 1), function (u, d, t) {
+  var a = Q(40, 250), b = Q(300, 420);
+  return paper() + body() + label(a[0], a[1], 520, 660, "الرحم", WALLC, 1, 26) + label(b[0], b[1], 150, 660, "البيبي", INK, 1, 26) + realBox(490, 170, PREAL, at(u, .05, .35), 250, 268);
+});
+// 4 · near the due date the body releases relaxin — blue hormone dots run down to the pelvis
+shot(4, still(320, 393, 1), function (u, d, t) {
+  var p = Q(290, 640);
+  return paper() + body() + hormone(t, at(u, .2, .6), 160, 120, p[0], p[1]) + tag("ريلاكسين", 470, 120, at(u, 1.1, .3), 24, BLUE);
+});
+// 5 · it loosens the pelvis's ligaments… so the pelvis widens a little (front view of the pelvis, real picture beside it)
+shot(5, still(320, 393, 1), function (u, d, t) {
+  return paper() + G('translate(320 430) scale(.98)', BR.pelvis({ glow: at(u, .4, .6) })) + tag("ريلاكسين", 470, 120, 1, 24, BLUE) +
+    label(320, 590, 320, 700, "أربطة الحوض", ORANGE, at(u, .6, .5), 26);
+});
+shot([5, 1], still(320, 393, 1), function (u, d, t) {
+  var sp = 16 * at(u, .1, 1.0);
+  return paper() + G('translate(320 430) scale(.98)', BR.pelvis({ glow: 1, spread: sp })) + label(320, 590, 320, 700, "أربطة الحوض", ORANGE, 1, 26) +
+    arrow(60, 420, 60 - 40 * at(u, .1, .8), 420, ORANGE, 6, 1) + arrow(580, 420, 580 + 40 * at(u, .1, .8), 420, ORANGE, 6, 1) +
+    realBox(470, 150, PELREAL, at(u, .3, .35), 250, 200);
+});
+// 6 · then a second hormone, oxytocin, starts labour: the uterus squeezes and relaxes (fly in on the uterus)
+var WIDE = [320, 393, 1], UT = [UTC[0] + 20, UTC[1] + 40, 1.3];
+function squeeze(t, t0) { if (t < t0) return 0; return Math.pow(Math.sin(Math.PI * (((t - t0) / 1.1) % 1)), 2); }
+shot(6, fly(WIDE, UT, 1.6), function (u, d, t) { return paper() + body() + hormone(t, at(u, .3, .6), 120, 60, UTC[0] - 40, UTC[1]) + tag("أوكسيتوسين", 300, 120, at(u, 1.2, .3), 22, BLUE); });
+shot([6, 2], still(UT[0], UT[1], UT[2]), function (u, d, t) {
+  var sq = squeeze(u, .3), s = paper() + body({ squeeze: sq, ring: .9 * sq }) + tag("أوكسيتوسين", 300, 120, 1, 22, BLUE);
+  [[-1, 0], [1, 0], [0, -1], [-.7, .7]].forEach(function (v) { var r1 = 200, r0 = 165 - 18 * sq; s += arrow(UTC[0] + v[0] * r1, UTC[1] + v[1] * r1, UTC[0] + v[0] * r0, UTC[1] + v[1] * r0, ORANGE, 6, .3 + .7 * sq); });
+  return s + tag("انقباضة", CERV[0] - 90, CERV[1] + 60, at(u, .4, .3), 20, ORANGE);
+});
+
+
+// ══ the rest of the episode ═══════════════════════════════════════════════════════════════════════════════════════════
+var GREEN = "#5e653a", CERVC = Q(487, 500);
+function pc(o, x, y, s) { return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(s) + ')', BR.pregCut(o)); }
+function caption2(t, x, y, k, col, sz) { return G("", T(t, x, y, sz || 24, col || INK, 800), k); }
+// the patient's gown and the mother's clothes (the shared person kit; her clothes follow the scene)
+var MOM = { base: "womanCasual", hair: "long", fem: true, colors: { shirt: "#c98a7a", shirtD: "#a86e60" } };
+var GOWN = { base: "womanCasual", hair: "long", fem: true, colors: { shirt: "#9fc2d6", shirtD: "#7fa3ba", pants: "#9fc2d6", pantsD: "#7fa3ba" } };
+var SURGEON = { base: "doctor", colors: { shirt: "#6fa58c", shirtD: "#52866e", pants: "#6fa58c", pantsD: "#52866e" } };
+function babyBundle(x, y, s, t) {   // a newborn wrapped in a blanket, its face up
+  var b = '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(s) + ') rotate(-18)">';
+  b += '<ellipse cx="0" cy="0" rx="64" ry="34" fill="#f2e8cf" stroke="' + INK + '" stroke-width="2"/><ellipse cx="0" cy="0" rx="64" ry="34" fill="url(#vol)"/>';
+  b += '<path d="M-40 -20 Q-10 6 30 -24" stroke="#d8c9a3" stroke-width="2" fill="none"/><path d="M-30 18 Q0 4 34 22" stroke="#d8c9a3" stroke-width="2" fill="none"/>';
+  b += '<circle cx="-46" cy="-6" r="26" fill="#e9b096" stroke="' + INK + '" stroke-width="2"/><circle cx="-46" cy="-6" r="26" fill="url(#vol)"/>';
+  b += '<path d="M-56 -8 q4 3 8 0 M-42 -10 q4 3 8 0" stroke="' + INK + '" stroke-width="1.6" fill="none"/><path d="M-50 4 q4 3 8 0" stroke="#b5604a" stroke-width="1.6" fill="none"/><ellipse cx="-58" cy="0" rx="5" ry="3" fill="#e98f7c" opacity=".6"/>';
+  return b + '</g>';
+}
+function wallClock(x, y, r, h, m) { var a = (h % 12 + m / 60) / 12 * 6.2832, b = m / 60 * 6.2832, s = '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#fbf8f1" stroke="' + INK + '" stroke-width="3"/><circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="url(#vol)"/>';
+  for (var i = 0; i < 12; i++) { var c = i / 12 * 6.2832; s += '<line x1="' + f(x + Math.sin(c) * r * .8) + '" y1="' + f(y - Math.cos(c) * r * .8) + '" x2="' + f(x + Math.sin(c) * r * .92) + '" y2="' + f(y - Math.cos(c) * r * .92) + '" stroke="' + INK + '" stroke-width="2.4"/>'; }
+  return s + '<line x1="' + x + '" y1="' + y + '" x2="' + f(x + Math.sin(a) * r * .5) + '" y2="' + f(y - Math.cos(a) * r * .5) + '" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/><line x1="' + x + '" y1="' + y + '" x2="' + f(x + Math.sin(b) * r * .75) + '" y2="' + f(y - Math.cos(b) * r * .75) + '" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/><circle cx="' + x + '" cy="' + y + '" r="5" fill="' + ORANGE + '"/>'; }
+function gauge(v, k) {   // a blood-pressure dial, 0–300, the needle at v
+  var g = '<circle r="110" fill="#d9cfb8" stroke="' + INK + '" stroke-width="2.4"/><circle r="110" fill="url(#vol)"/><circle r="96" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2"/>';
+  g += '<path d="M' + f(Math.cos(Math.PI * .75 + 1.5 * Math.PI * 140 / 300) * 82) + ' ' + f(Math.sin(Math.PI * .75 + 1.5 * Math.PI * 140 / 300) * 82) + ' A82 82 0 0 1 ' + f(Math.cos(Math.PI * 2.25) * 82) + ' ' + f(Math.sin(Math.PI * 2.25) * 82) + '" stroke="' + ORANGE + '" stroke-width="12" fill="none" opacity=".6"/>';
+  for (var i = 0; i <= 30; i++) { var a = Math.PI * .75 + 1.5 * Math.PI * i / 30, l = i % 5 ? 8 : 16; g += line2(Math.cos(a) * 94, Math.sin(a) * 94, Math.cos(a) * (94 - l), Math.sin(a) * (94 - l), i % 5 ? 1.2 : 2.4); }
+  var na = Math.PI * .75 + 1.5 * Math.PI * v * k / 300;
+  return g + line2(0, 0, Math.cos(na) * 78, Math.sin(na) * 78, 5, ORANGE) + '<circle r="8" fill="' + ORANGE + '" stroke="' + INK + '" stroke-width="1.6"/>' + N(String(Math.round(v * k)), 0, 56, 30, ORANGE);
+}
+function line2(x1, y1, x2, y2, w, col) { return '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(x2) + '" y2="' + f(y2) + '" stroke="' + (col || INK) + '" stroke-width="' + w + '" stroke-linecap="round"/>'; }
+function calendar(x, y, s, big, small, k) { k = pop(k == null ? 1 : k); if (k <= 0) return "";
+  return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(s * k) + ')', '<rect x="-80" y="-70" width="160" height="150" rx="10" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2.4"/><rect x="-80" y="-70" width="160" height="150" rx="10" fill="url(#volSoft)"/><rect x="-80" y="-70" width="160" height="40" rx="10" fill="' + ORANGE + '" stroke="' + INK + '" stroke-width="2.4"/>' +
+    '<rect x="-50" y="-84" width="10" height="26" rx="4" fill="' + INK + '"/><rect x="40" y="-84" width="10" height="26" rx="4" fill="' + INK + '"/>' + N(big, 0, 34, 46, INK) + T(small, 0, 66, 18, INK, 700)); }
+
+// 7 · with each contraction the cervix opens… up to ten centimetres
+shot(7, fly(WIDE, [CERVC[0] - 30, CERVC[1] - 60, 1.9], 1.4), function (u, d, t) {
+  return paper() + body({ open: .3 * at(u, .4, 1.5), squeeze: .5 * Math.max(0, Math.sin(u * 3)) }) + label(CERVC[0], CERVC[1], CERVC[0] - 40, CERVC[1] + 110, "عنق الرحم", GREEN, at(u, .9, .4), 20);
+});
+shot([7, 1], still(320, 393, 1), function (u, d, t) {
+  var cm = 1 + 9 * at(u, .2, d - .4);
+  return paper() + G('translate(320 340) scale(1.35)', BR.cervixDial(cm)) + G('translate(320 640)', BR.ruler(cm, 520)) + T("عنق الرحم من تحت", 320, 70, 26, GREEN, 800);
+});
+shot([7, 2], still(320, 393, 1), function (u, d, t) {
+  return paper() + G('translate(320 340) scale(1.35)', BR.cervixDial(10)) + G('translate(320 640)', BR.ruler(10, 520)) + T("عنق الرحم من تحت", 320, 70, 26, GREEN, 800) + numBox("10 سم", 320, 520, at(u, 0, .3), 40);
+});
+// 8 · the baby turns its head on the way down: sideways through the inlet, face-down through the outlet
+shot(8, still(320, 393, 1), function (u, d, t) {
+  var k = at(u, 1.2, 3.2), hy = lerp(250, 600, k), ang = lerp(90, 0, at(u, 2.2, 2.6));
+  return paper() + G('translate(300 250) scale(.82)', BR.pelvisTop("in")) + G('translate(300 600) scale(.72)', BR.pelvisTop("out")) +
+    T("فتحة الحوض من فوق: عريضة بالعرض", 320, 64, 22, INK, 800) + T("ومن تحت: طويلة لقدام", 320, 430, 22, INK, 800) +
+    G('translate(300 ' + f(hy) + ') scale(' + f(lerp(.82, .72, k)) + ')', BR.headTop(ang)) + arrow(580, 260, 580, 560, ORANGE, 6, at(u, 1.2, 1)) +
+    G('translate(580 410)', '<path d="M-30 -20 A36 36 0 1 1 -30 20" stroke="' + ORANGE + '" stroke-width="5" fill="none" opacity="' + f(at(u, 2.2, .4)) + '"/>');
+});
+// 9 · squeezed through the canal, some of the fluid in its lungs comes out
+shot(9, still(320, 393, 1), function (u, d, t) {
+  var k = at(u, 1, d - 1.2);
+  return paper() + G('translate(320 430) scale(1.3)', BR.lungs(k)) + arrow(40, 470, 110 - 10 * Math.sin(t * 4), 470, ORANGE, 7, at(u, .6, .4)) + arrow(600, 470, 530 + 10 * Math.sin(t * 4), 470, ORANGE, 7, at(u, .6, .4)) +
+    label(250, 560, 210, 720, "مية في الرئة", BLUE, at(u, .4, .4), 24) + T("رئة البيبي", 320, 60, 26, INK, 800);
+});
+// 10 · and good bacteria from you that start building its immunity
+shot(10, still(320, 393, 1), function (u, d, t) {
+  return paper() + G('translate(300 330) scale(1.15)', appear(at(u, 0, .6), BR.bacteria(16, t))) + T("بكتيريا نافعة", 320, 80, 28, GREEN, 800) +
+    G('translate(320 600) scale(' + f(pop(at(u, 1.3, .5))) + ')', BR.shield(1.3)) + T("مناعة", 320, 740, 26, BLUE, 800);
+});
+// 11 · after a natural birth you're on your feet within hours, the baby on your chest
+shot(11, still(320, 393, 1), function (u, d, t) {
+  var s = 1.25, x = 320, y = 760 - 208 * s, br = (Math.sin(t * 1.5) + 1) / 2;
+  var P = PERSON.front({ x: x, y: y, s: s, legs: "stand", outfit: MOM, breath: br, face: { mouth: "smile", eyes: 1 }, head: { tilt: -6, nod: .25 },
+    arms: [{ to: [x - 10 * s, y - 86 * s], bend: -1, hand: "relaxed" }, { to: [x + 46 * s, y - 112 * s], bend: 1, hand: "relaxed" }] });
+  return paper() + P.svg + babyBundle(x + 6, y - 100 * s, 1.15, t) + check(110, 220, 1.2, at(u, 1.4, .5), GREEN) + T("بعد ساعات", 110, 300, 24, GREEN, 800) + check(540, 220, 1.2, at(u, 3, .5), GREEN) + T("على صدرك", 540, 300, 24, GREEN, 800);
+});
+// 12 · the downsides: the pain, and its date is a surprise — maybe 3 a.m.
+shot(12, still(320, 393, 1), function (u, d, t) {
+  var s = 1.2, x = 330, y = 770 - 208 * s;
+  var P = PERSON.front({ x: x, y: y, s: s, legs: "stand", outfit: MOM, face: { mouth: "frown", brows: "worried", eyes: 1.1 }, head: { tilt: 6 },
+    arms: [{ to: [x - 30 * s, y - 40 * s], bend: -1, hand: "flat" }, { to: [x + 20 * s, y - 70 * s], bend: 1, hand: "flat" }] });
+  var night = '<rect x="0" y="0" width="640" height="786" fill="#2c3448" opacity="' + f(.55 * at(u, 1.6, .6)) + '"/>';
+  return paper() + night + '<rect x="40" y="90" width="170" height="210" fill="#1f2638" stroke="' + INK + '" stroke-width="3"/><line x1="125" y1="90" x2="125" y2="300" stroke="' + INK + '" stroke-width="3"/><circle cx="90" cy="150" r="22" fill="#f4eccc"/><circle cx="100" cy="144" r="20" fill="#1f2638"/>' +
+    wallClock(510, 170, 80, 3, 0) + P.svg + G("", '<path d="M' + f(x - 60) + ' ' + f(y - 60) + ' l-30 -10 m30 30 l-34 6 m60 -50 l-14 -26" stroke="' + ORANGE + '" stroke-width="5" fill="none" stroke-linecap="round"/>', at(u, .5, .3) * (.6 + .4 * Math.sin(t * 6))) +
+    G("", T("3:00", 510, 300, 40, "#f4eccc", 800), at(u, 1.6, .4));
+});
+// 13 · it can take long, or a small tear in the pelvic floor muscles
+shot(13, still(320, 393, 1), function (u, d, t) {
+  return paper() + G('translate(320 400) scale(1.15)', BR.pelvicFloor({ tear: at(u, .8, .6) })) + T("عضلات قاع الحوض من فوق", 320, 70, 24, GREEN, 800) +
+    label(320, 420, 440, 700, "تمزق بسيط", ORANGE, at(u, 1, .4), 24);
+});
+// 14 · the fix: the epidural in the back for the pain, and Kegel exercises after the birth
+shot(14, still(320, 393, 1), function (u, d, t) {
+  return paper() + G('translate(150 400) scale(.95)', BR.lumbar(at(u, .8, 1.6), u > 2.6)) + T("حقنة في الضهر", 320, 70, 26, INK, 800) + tag("إبيدورال", 470, 130, at(u, 1.4, .3), 26, BLUE) +
+    label(290, 490, 470, 690, "حوالين الأعصاب", BLUE, at(u, 1.6, .4), 22);
+});
+shot([14, 2], still(320, 393, 1), function (u, d, t) {
+  var lf = (Math.sin(u * 3) + 1) / 2;
+  return paper() + G('translate(320 400) scale(1.15)', BR.pelvicFloor({ lift: lf, hl: 1 })) + tag("تمارين كيجل", 320, 80, at(u, 0, .3), 28, GREEN) +
+    arrow(40, 400, 70 + 20 * lf, 400, GREEN, 7, 1) + arrow(600, 400, 570 - 20 * lf, 400, GREEN, 7, 1) + arrow(320, 740, 320, 700 - 20 * lf, GREEN, 7, 1);
+});
+// 15 · the C-section: major surgery, not a tooth pulled — a spinal, and you're awake
+function tooth() { return '<path d="M-30 -34 Q-16 -44 0 -36 Q16 -44 30 -34 Q40 -14 30 6 Q24 40 14 44 Q6 30 0 14 Q-6 30 -14 44 Q-24 40 -30 6 Q-40 -14 -30 -34Z" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2.4"/><path d="M-30 -34 Q-16 -44 0 -36 Q16 -44 30 -34 Q40 -14 30 6 Q24 40 14 44 Q6 30 0 14 Q-6 30 -14 44 Q-24 40 -30 6 Q-40 -14 -30 -34Z" fill="url(#vol)"/>'; }
+shot(15, still(320, 393, 1), function (u, d, t) {
+  var S = PERSON.front({ x: 440, y: 470, s: 1.0, legs: "stand", outfit: SURGEON, face: { mouth: "neutral", look: [-.3, .6] }, head: { nod: .3 },
+    arms: [{ to: [400, 548], bend: -1, hand: "open" }, { to: [500, 552], bend: 1, hand: "open" }] });
+  var M = PERSON.side({ x: 300, y: 576, s: .95, rot: -90, outfit: GOWN, legs: [{ hip: 0, knee: 3, ankle: 0 }, { hip: 0, knee: 3, ankle: 0 }], arms: [{ sh: 10, el: 10 }, { sh: 6, el: 6 }], face: { eyes: 1 } });
+  var lamp = '<ellipse cx="380" cy="60" rx="120" ry="30" fill="#d9cfb8" stroke="' + INK + '" stroke-width="2.4"/><ellipse cx="380" cy="60" rx="120" ry="30" fill="url(#vol)"/><path d="M290 80 L230 560 L600 560 L470 80 Z" fill="#fff7d6" opacity=".3"/>';
+  var table = '<rect x="40" y="600" width="560" height="24" rx="6" fill="#b9c3c8" stroke="' + INK + '" stroke-width="2.4"/><rect x="40" y="600" width="560" height="24" rx="6" fill="url(#volSoft)"/><rect x="300" y="624" width="44" height="130" fill="#9aa6ac" stroke="' + INK + '" stroke-width="2.2"/>';
+  var sheet = '<path d="M250 604 L250 574 Q330 540 400 548 Q470 556 600 576 L600 604 Z" fill="#6fa58c" stroke="' + INK + '" stroke-width="2.4"/><path d="M250 604 L250 574 Q330 540 400 548 Q470 556 600 576 L600 604 Z" fill="url(#volSoft)"/>';
+  var screen = '<path d="M244 604 L244 440 L262 436 L262 604 Z" fill="#5f9680" stroke="' + INK + '" stroke-width="2.2"/><line x1="236" y1="440" x2="270" y2="434" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>';
+  return paper() + lamp + S.svg + M.svg + table + sheet + screen + tag("بنج نصفي", 130, 200, at(u, 3.4, .3), 24, BLUE) + G("", T("صاحية", 120, 520, 24, BLUE, 800), at(u, 4.2, .3)) +
+    iconBox(540, 190, 120, tooth(), at(u, 1.4, .4)) + cross(540, 190, 1.1, at(u, 1.8, .5));
+});
+// 16–17 · the surgeon opens layer after layer to reach the uterus
+function wallShot(c0, c1) { return function (u, d, t) {
+  var cut = lerp(c0, c1, at(u, .2, d - .3)), W = BR.abWall({ cut: cut }), s = '';
+  var ly = -1e9; W.rows.forEach(function (r, i) { var k = clamp(cut - i + .6), y = Math.max(160 + r[1] * .88 + 7, ly + 24); ly = y; if (k > 0) s += G('', T(BR.LAYERS[i][0], 625, y, 19, i === 6 ? ORANGE : INK, 800, "start") + line2(530, 160 + r[1] * .88, 545, y - 6, 1.2), k); });
+  return paper() + G('translate(262 160) scale(.88)', W.svg) + s + T("جدار البطن من الجنب", 320, 80, 24, INK, 800) + G('translate(262 136)', '<path d="M0 -6 L-10 -26 L10 -26 Z" fill="' + ORANGE + '"/>');
+}; }
+shot(16, still(320, 393, 1), wallShot(0, 3));
+shot(17, still(320, 393, 1), wallShot(3, 7));
+// 18 · the baby is out in about ten minutes, but closing the layers takes more than half an hour
+shot(18, still(320, 393, 1), function (u, d, t) {
+  return paper() + G('translate(170 330) scale(1.05)', BR.stopwatch(10, at(u, .2, 1.2), GREEN)) + T("البيبي يطلع", 170, 500, 24, GREEN, 800) + N("10", 170, 560, 44, GREEN) + T("دقايق", 170, 594, 18, GREEN, 700) +
+    G('translate(470 330) scale(1.05)', BR.stopwatch(45, at(u, 1.8, 2), ORANGE)) + G("", T("قفل الطبقات", 470, 500, 24, ORANGE, 800) + N("+30", 470, 560, 44, ORANGE) + T("دقيقة", 470, 594, 18, ORANGE, 700), at(u, 1.8, .4));
+});
+// 19 · the C-section saves lives: a baby upside down (breech) or lying sideways
+shot(19, still(320, 393, 1), function (u, d, t) { return paper() + body({}) + tag("طوارئ", 470, 120, at(u, .2, .3), 26, ORANGE); });
+shot([19, 1], still(320, 393, 1), function (u, d, t) { return paper() + body({ pose: "breech" }) + tag("مقلوب", 470, 120, at(u, 0, .3), 26, ORANGE) + realBox(480, 640, "../samples/img/fp_breech.jpg", at(u, .6, .35), 200, 180); });
+shot([19, 2], still(320, 393, 1), function (u, d, t) { return paper() + body({ pose: "transverse" }) + tag("نايم بالعرض", 470, 120, at(u, 0, .3), 26, ORANGE); });
+// 20 · or the placenta blocks the way, or the cord comes first, or your blood pressure is high
+shot(20, still(320, 393, 1), function (u, d, t) { var p = Q(470, 470); return paper() + body({ placenta: "low" }) + label(p[0], p[1], 420, 700, "المشيمة قافلة الطريق", ORANGE, at(u, .3, .4), 22); });
+shot([20, 1], still(320, 393, 1), function (u, d, t) { var p = Q(487, 560); return paper() + body({ cord: "down" }) + label(p[0], p[1], 240, 720, "الحبل السري نازل قبله", ORANGE, at(u, .3, .4), 22); });
+shot([20, 2], still(320, 393, 1), function (u, d, t) { return paper() + G('translate(320 360) scale(1.4)', gauge(170, at(u, .2, 1))) + T("ضغط الأم", 320, 90, 28, INK, 800) + tag("خطر", 320, 640, at(u, 1.2, .3), 30, ORANGE); });
+// 21 · natural-birth pain ends when you deliver… C-section pain starts after
+shot(21, still(320, 393, 1), function (u, d, t) {
+  var a = at(u, .2, 1.8), b = at(u, 2.6, 1.6);
+  return paper() + G('translate(320 380) scale(1.15)', BR.painGraph(a, "nat") + (b > 0 ? BR.painGraph(b, "cs") : "")) + T("الوجع", 70, 200, 22, INK, 800) + T("الولادة", 320, 540, 22, INK, 800) +
+    G("", T("طبيعي", 180, 240, 26, GREEN, 800), a) + G("", T("قيصري", 470, 300, 26, ORANGE, 800), b);
+});
+// 22 · four to six weeks to recover, and a risk of bleeding or a wound infection
+shot(22, still(320, 393, 1), function (u, d, t) {
+  return paper() + G('translate(320 430) scale(1.1)', BR.belly(at(u, 0, 1), true)) + calendar(520, 150, .9, "4–6", "أسابيع", at(u, .3, .4)) + tag("نزيف", 140, 120, at(u, 2.2, .3), 24, ORANGE) + tag("التهاب", 140, 210, at(u, 3.2, .3), 24, ORANGE);
+});
+// 23 · the scar in the uterus has its say in the next pregnancy: a gap between births
+shot(23, still(320, 393, 1), function (u, d, t) { var p = Q(198, 503); return paper() + body({ scar: at(u, .3, .5) }) + label(p[0], p[1], 120, 720, "الندبة", ORANGE, at(u, .6, .4), 26) + calendar(520, 640, .8, "سنة+", "بين الولادتين", at(u, 3, .4)); });
+// 24 · every C-section raises the chance the placenta grows into the scar
+shot(24, still(320, 393, 1), function (u, d, t) { var p = Q(198, 503); return paper() + body({ scar: 1, placenta: "scar" }) + label(p[0], p[1], 200, 720, "المشيمة لازقة في الندبة", ORANGE, at(u, .6, .4), 22); });
+// 25 · many think a C-section is easier and safer… no: safer only when there's a reason
+shot(25, still(320, 393, 1), function (u, d, t) {
+  return paper() + G('translate(320 380) scale(.9)', BR.belly(1, false)) + tag("أسهل وأأمن؟", 320, 110, at(u, .2, .3), 30, INK) + cross(320, 110, 1.4, at(u, 2.6, .5));
+});
+shot([25, 1], still(320, 393, 1), function (u, d, t) {
+  return paper() + G('translate(320 380) scale(.9)', BR.belly(1, false)) + tag("بس لما يبقى فيه سبب", 320, 110, at(u, 0, .3), 28, GREEN) + check(320, 230, 1.4, at(u, .6, .5), GREEN);
+});
+// 26 · in short: natural birth is the way God made your body for; the C-section for emergencies
+shot(26, still(320, 393, 1), function (u, d, t) {
+  return paper() + G('translate(10 140) scale(.42)', BR.pregCut({ open: .5 })) + arrow(222, 330, 222, 420, GREEN, 7, at(u, .6, .6)) + check(160, 90, 1, at(u, 1.2, .5), GREEN) + T("الطريق الطبيعي", 160, 520, 26, GREEN, 800) +
+    G('translate(480 330) scale(.55)', appear(at(u, 3.6, .6), BR.belly(1, false))) + G("", T("للطوارئ", 480, 520, 26, ORANGE, 800) + '<circle cx="480" cy="90" r="34" fill="' + ORANGE + '" opacity="' + f(.3 + .3 * Math.sin(t * 8)) + '"/>' + N("!", 480, 106, 46, "#fbf8f1"), at(u, 3.6, .4));
+});
+// 27 · in the end you decide with your doctor
+shot(27, still(320, 393, 1), function (u, d, t) {
+  var s = 1.05, y = 760 - 208 * s, br = (Math.sin(t * 1.4) + 1) / 2;
+  var W = PERSON.front({ x: 200, y: y, s: s, legs: "stand", outfit: MOM, breath: br, face: { mouth: "smile", look: [.6, 0] }, head: { turn: .4 } });
+  var D = PERSON.front({ x: 450, y: y, s: s * 1.04, legs: "stand", outfit: { base: "doctor", hair: "long", fem: true }, breath: 1 - br, face: { mouth: (u * 4 | 0) % 2 ? "open" : "smile", look: [-.6, 0] }, head: { turn: -.4 },
+    arms: [{ to: [370, y - 120], bend: -1, hand: "open", palm: true }, null] });
+  return paper() + W.svg + D.svg + tag("اسألي دكتورك", 320, 100, at(u, .4, .3), 28, BLUE);
+});
+
+// the summary card's drawing: the two ways side by side
+SCENE.outro = function (svg, u, t) {
+  return G('translate(20 0) scale(.34)', BR.pregCut({})) + G('translate(440 140) scale(.4)', BR.belly(1, false)) + T("طبيعي", 150, 272, 22, GREEN, 800) + T("قيصري للطوارئ", 440, 272, 22, ORANGE, 800);
+};
+
+// ── opening card and bumper ──
+var WALLC = "#c8553d";
+window.SCENE = window.SCENE || {};
+SCENE.intro = function (svg, t, li) {
+  // line 0: ten women, seven of them light up orange (a C-section). line 1: her body cut open — made for this
+  var s = "";
+  if (li === 0) { var l = LN[0];
+    for (var i = 0; i < 10; i++) { var x = 80 + (i % 5) * 120, y = 290 + Math.floor(i / 5) * 230, k = ease((t - l.start - .2 - i * .08) / .3), on = i < 7 && t > l.start + 1.4 + i * .1;
+      var W = PERSON.front({ x: x, y: y, s: .44, legs: "stand", outfit: { base: "womanCasual", hair: "long", fem: true, colors: on ? { shirt: ORANGE, shirtD: "#b85a2a" } : { shirt: "#cfc6b0", shirtD: "#a99f88" } }, face: { mouth: on ? "neutral" : "smile", brows: on ? "worried" : "neutral" } }).svg;
+      s += G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(pop(k)) + ') translate(' + f(-x) + ' ' + f(-y) + ')', W); }
+    s += G("", T("٧ من ١٠ … قيصري", 320, 690, 34, ORANGE, 800), ease((t - l.start - 2.0) / .3));
+  } else {
+    var k1 = ease((t - LN[1].start) / .4);
+    s += G('translate(70 20) scale(.62)', appear(k1, BR.pregCut({}))) + check(500, 120, 1.1, ease((t - LN[1].start - .9) / .5), OLIVE);
+  }
+  return s;
+};
+SCENE.bumper = function (u, t) {
+  return '<clipPath id="bmc"><circle cx="90" cy="100" r="70"/></clipPath><g clip-path="url(#bmc)"><g transform="translate(90 100) scale(.36) translate(-260 -300)">' + BR.pregCut({}) + '</g></g>';
+};
