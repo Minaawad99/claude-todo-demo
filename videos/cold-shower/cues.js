@@ -44,6 +44,41 @@ paper(L(ASK) + 0.1); a(L(ASK) + 0.3, 'pop', 0.4);                               
 
 // ── this episode: one or two sounds per line, matched to what moves (see videos/tides/cues.js) ──
 // e.g. lab(5, 0.4); ding(L(6) + 1.6); scribble(L(9) + 1.2); sea(L(0), L(PROMISE) - L(0) + 0.6, 0.45);
+global.window.CHUNKS = null;   // chunk starts are read from the built page data
+const CH = JSON.parse(fs.readFileSync(__dirname + '/sketch/scenes.js', 'utf8').match(/window\.CHUNKS = (\[.*?\]);/)[1]);
+const C = (i, k) => L(i) + (T[i].end - T[i].start) * (CH[i][k] || 0);
+const shower = (t, dur, g) => rec(t, 'water-rush', g || 0.3, 3, dur, 1.0, 'spray', 0.2);
+const beat = (t, n, bpm, g) => { for (let k = 0; k < n; k++) { const s = t + k * 60 / bpm; a(s, 'thud', g || 0.32); a(s + 0.16, 'thud', (g || 0.32) * 0.7); } };
+const alarm = (t, n) => { for (let k = 0; k < n; k++) a(t + k * 0.14, 'bell', 0.16, 0.25); };
+// hook: the shower runs from line 1 (the cold hits him), a gasp, the heart; a crossed-out coffee cup
+shower(L(1), L(PROMISE) - L(1), 0.32); a(L(1) + 0.9, 'whoosh', 0.35); beat(L(1) + 2.0, 4, 120, 0.26); scribble(L(2) + 1.8);
+// the emergency button: click and a short alarm, icons pop
+a(C(5, 2) + 0.4, 'clank', 0.25); alarm(C(5, 2) + 0.5, 6); [0, 1, 2, 3].forEach(k => a(C(5, 3) + 0.3 + k * 0.15, 'pop', 0.3));
+a(L(6) + 0.3, 'drip', 0.35);
+// skin: drops land, receptors light, the signal runs; the fire bell rings
+for (let k = 0; k < 4; k++) a(L(7) + 0.3 + k * 0.45, 'drip', 0.28); lab(7, 1.2); a(C(7, 1) + 0.5, 'chime', 0.18); lab(7, D(7) - 0.8);
+a(L(8) + 0.2, 'charge', 0.2); a(C(8, 1) + 0.2, 'zap', 0.22); ding(C(8, 2) + 0.2); alarm(C(8, 3) + 0.6, 10);
+// gasp: the brain says danger, the button, a deep breath in; fast breaths and the racing heart
+a(L(9) + 0.2, 'pop', 0.3); lab(10, 0.6); a(C(10, 2) + 0.2, 'clank', 0.25); alarm(C(10, 2) + 0.3, 5);
+a(C(10, 3) + 0.1, 'whoosh', 0.45, 1.0); for (let k = 0; k < 4; k++) a(L(11) + 0.2 + k * 0.5, 'whoosh', 0.18, 0.35);
+beat(C(11, 2) + 0.2, 6, 125, 0.34);
+// blood: vessels narrow, heat stops escaping; the window shutters close; blood pushed in, pressure up
+a(L(12) + 0.4, 'pop', 0.3); a(C(13, 1) + 0.2, 'squeeze', 0.3); a(C(13, 2) + 0.5, 'steam', 0.15);
+a(L(14) + 0.6, 'creak', 0.2, 1.0); a(L(14) + 1.6, 'thud', 0.3);
+a(L(15) + 0.3, 'whoosh', 0.25); beat(C(15, 1) + 1.2, 3, 110, 0.3); a(C(15, 2) + 0.3, 'servo', 0.25);
+// noradrenaline: molecules pour out (fizz), reach the brain, he's awake
+a(L(16) + 0.3, 'pop', 0.3); a(L(17) + 0.2, 'fizz', 0.25); lab(17, 0.8); ding(C(17, 1) + 0.15); a(C(17, 2) + 0.2, 'notify', 0.25); scribble(C(17, 3) + 0.3);
+// the experiment: the tub sloshes, a clock ticks, 14 degrees, the bar climbs to ×5
+a(L(18) + 0.2, 'slosh', 0.3); rec(C(18, 1), 'clock-ticking', 0.25, 0, Math.min(2.6, C(18, 2) - C(18, 1) + 0.6), 1.0, 'tick', 0.15); ding(C(18, 2) + 0.4);
+a(C(18, 3) + 0.3, 'charge', 0.2); ding(C(18, 4) + 0.2);
+// the myth: a ✗ on «never sick»; the study: the crowd fills, the bars, −29%
+a(L(19) + 0.4, 'pop', 0.3); scribble(C(19, 3));
+for (let k = 0; k < 6; k++) a(L(20) + 0.1 + k * 0.18, 'tick', 0.14); ding(L(20) + 0.4); a(C(20, 1) + 0.3, 'pop', 0.3); a(C(20, 2) + 0.3, 'wipe', 0.22); a(C(20, 3) + 0.3, 'wipe', 0.22); ding(C(20, 4) + 0.5);
+// recap: one paper per numbered box
+[1, 2, 4, 5].forEach(k => paper(C(21, k) + 0.05));
+// the shock curve draws, peaks at one minute, eases down; the warning, the doctor, the ✗
+a(L(22) + 0.3, 'charge', 0.2); ding(C(22, 2) + 0.9); a(C(22, 3) + 0.6, 'whoosh', 0.15);
+beat(L(23) + 0.3, 3, 80, 0.3); a(C(23, 3) + 0.2, 'pop', 0.3); shower(C(23, 4), 1.6, 0.25); scribble(C(23, 4) + 0.5);
 
 // music plays only when sfx.py is run with --music, and that only when the user asked for music in this video
 const MUSIC = has('music-soft') ? 'music-soft' : null;
