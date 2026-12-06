@@ -12,6 +12,11 @@ description: |
   story, as in «عبّارة السلام 98» (`videos/salam98/`).
 ---
 
+**The look of «الولادة» (`videos/birth/`) is locked for every video in this skill too (the user's rule):** drawings as solid and
+clear as there (real traced shapes, every part shaded so it looks solid: gradient volume plus the «solid» edge filter, thick ink lines, inner detail; nothing left flat), Arabic names on
+the drawings with a halo so they read, and the Arabic caption with the English line from `en.txt` under it. See the list
+«Locked after الولادة» in `.claude/skills/sketch/SKILL.md` and `videos/birth/stills/sheet1–3.png`; draw it in this skill's own style.
+
 # «إيه الحكاية؟» — the «القصة 2D» style (the Titanic recipe)
 
 **This is the standard for every story.** When the user says "اعملي قصة" (or any story request without naming 3D),
@@ -70,7 +75,8 @@ over her). Add real photos as «صورة حقيقية» cards (`photoCard()`), a
 being asked (the user's rule): the subject drawn from its real reference photo (say "use the attached photo as the
 reference for the shape" and tell them to attach it), the key moment, the channel's cel-shaded look, 9:16, top and
 bottom quarters left empty for the titles, and "Strictly no text anywhere in the image". Build the cover on their
-picture as in `brand/eh-elhekaya/cover-salam98-tiktok.html`; until it arrives, a frame from the film stands in.
+picture with the text of `brand/eh-elhekaya/cover-text-template.html` (the user's fixed cover-text rule: dark pill, one-line
+Lalezar headline in white and yellow, yellow line, big bottom line, white punch-line box; headline and subject inside y 120–805); until it arrives, a frame from the film stands in.
 
 **The captions (TikTok and Instagram).** Two lines at most, because the platform shows only those: line 1 makes them
 watch to a moment (Salam 98: «الصندوق الأسود سجّل آخر دقايق في العبّارة… اسمع اللي اتقال عند 2:14»), line 2 is a
@@ -125,6 +131,12 @@ words already on screen: the first Salam 98 caption did both and got 6 comments 
 Follow section 0 line by line (open with `videos/titanic/script.txt` beside you). Casual Cairo Egyptian Arabic, calm
 and moving. Use «…» where the voice should pause. Numbers as words; verify every fact and tell the user which were
 checked. Humanizer pass, one copy-ready code block, commit.
+
+**English subtitles under the Arabic → `videos/<slug>/en.txt` (fixed for every video, the user's rule, look «A»).**
+Right after the script, write one English line for each script line, in the same order: natural, simple English that
+says what the line says (not word for word), *stars* round the key words (they take the colour of the Arabic key words),
+`|` between caption chunks (not needed here: the whole line shows). The build reads it through `videos/_templates/en_subs.py` and shows it under the Arabic
+under the caption in light slate blue (yellow key words), set by `videos/titanic/film/` (copy its `build.py` and `template.html`). A real clip's own words (a quote in «…») get their English too. A build without `en.txt` prints a warning: never render a video without it. Check a frame of every kind of card.
 
 ## 2. Voice
 

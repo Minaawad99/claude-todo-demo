@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>عينة أ: صور تشريح حقيقية</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;background:#0b1220}
+  .c{position:relative;width:360px;height:640px;overflow:hidden;background:radial-gradient(120% 80% at 50% 35%,#1b2a44 0%,#0b1220 70%);font-family:"Noto Sans Arabic",sans-serif;color:#fff}
+  .shot{position:absolute;inset:0;opacity:0}
+  .shot .ph{position:absolute;left:0;top:0;transform-origin:0 0}
+  .shot .ph img{display:block;width:100%;height:100%;object-fit:contain}
+  .shot svg{position:absolute;inset:0;width:360px;height:640px;overflow:visible}
+  .vig{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,18,32,.55) 0%,rgba(11,18,32,0) 18%,rgba(11,18,32,0) 58%,rgba(11,18,32,.92) 80%)}
+  .tag{position:absolute;left:0;right:0;top:26px;text-align:center;font:800 11px "Noto Sans Arabic";letter-spacing:.3px;color:#ffd166}
+  .tag b{display:inline-block;padding:3px 10px;border:1px solid rgba(255,209,102,.6);border-radius:20px;background:rgba(11,18,32,.5)}
+  #cap{position:absolute;left:22px;right:22px;top:520px;text-align:center;font:900 21px/1.5 "Noto Sans Arabic";text-shadow:0 2px 6px rgba(0,0,0,.7)}
+  #cap .k{color:#ffd166}
+  .pill{position:absolute;padding:4px 10px;border-radius:14px;background:#ffd166;color:#0b1220;font:800 12px "Noto Sans Arabic";box-shadow:0 4px 12px rgba(0,0,0,.4);white-space:nowrap}
+  .lab{font:800 11px "Noto Sans Arabic";fill:#fff;paint-order:stroke;stroke:#0b1220;stroke-width:3px}
+  .src{position:absolute;left:8px;bottom:6px;font:500 5.5px "Noto Sans Arabic";color:rgba(255,255,255,.45);direction:ltr}
+</style></head><body>
+<div class="c">
+  <div class="shot" id="s1"><div class="ph"><img src="img/preg_a.png"></div><svg id="v1"></svg></div>
+  <div class="shot" id="s2"><div class="ph"><img src="img/pelvis_a.png"></div><svg id="v2"></svg></div>
+  <div class="shot" id="s3"><div class="ph"><img src="img/preg_a.png"></div><svg id="v3"></svg></div>
+  <div class="shot" id="s4"><div class="ph"><img src="img/preg_a.png"></div><svg id="v4"></svg></div>
+  <div class="vig"></div>
+  <div class="tag"><b>الولادة الطبيعية</b></div>
+  <div class="pill" id="pill"></div>
+  <div id="cap"></div>
+  <div class="src" id="src"></div>
+</div>
+<script src="common.js"></script>
+<script src="shots.js"></script>
+<script>
+var MODE = 'A';
+function renderAt(t) {
+  SHOTS.forEach(function (s, i) {
+    var el = document.getElementById('s' + (i + 1));
+    var o = Math.min(at(t, s.t0 - .25, .5), 1 - at(t, s.t1 - .25, .5));
+    if (i === SHOTS.length - 1) o = at(t, s.t0 - .25, .5);
+    el.style.opacity = o;
+    if (o <= 0) return;
+    var u = clamp((t - s.t0) / (s.t1 - s.t0), 0, 1);
+    var cam = s.cam(u, t);           // {x,y,w}: image region (in image px) to fill the frame width
+    var img = IMGS[s.img];
+    var k = 360 / cam.w, ph = el.querySelector('.ph');
+    ph.style.width = img.w + 'px'; ph.style.height = img.h + 'px';
+    var sq = s.squeeze ? s.squeeze(t) : 1;
+    ph.style.transform = 'translate(' + (180 - cam.x * k) + 'px,' + (300 - cam.y * k) + 'px) scale(' + k + ')';
+    ph.querySelector('img').style.transform = sq === 1 ? '' : 'scale(' + sq + ')';
+    ph.querySelector('img').style.transformOrigin = (s.sqo || [img.w / 2, img.h / 2]).map(function (v) { return v + 'px'; }).join(' ');
+    var toScr = function (p) { return [180 + (p[0] - cam.x) * k, 300 + (p[1] - cam.y) * k]; };
+    document.getElementById('v' + (i + 1)).innerHTML = s.over ? s.over(t, toScr, k) : '';
+  });
+  var pill = document.getElementById('pill'), P = PILLS.filter(function (p) { return t >= p.t0 && t < p.t1; })[0];
+  if (P) { var po = Math.min(at(t, P.t0, .3), 1 - at(t, P.t1 - .3, .3)); pill.style.opacity = po; pill.textContent = P.txt; pill.style.right = '50%'; pill.style.top = '64px'; pill.style.transform = 'translateX(50%) scale(' + (0.8 + 0.2 * at(t, P.t0, .35)) + ')'; } else pill.style.opacity = 0;
+  document.getElementById('cap').innerHTML = capHTML(capAt(t), t, 'k');
+  var cur = SHOTS.filter(function (s) { return t >= s.t0 - .25; }).pop();
+  document.getElementById('src').textContent = cur ? IMGS[cur.img].credit : '';
+}
+renderAt(0);
+</script></body></html>

@@ -11,6 +11,11 @@ description: >
   "اعملها بنفسك", "زي فيديو القبو", "زي فيديو الطاقة الشمسية", "build-along" or "law style".
 ---
 
+**The look of «الولادة» (`videos/birth/`) is locked for every video in this skill too (the user's rule):** drawings as solid and
+clear as there (real traced shapes, every part shaded so it looks solid: gradient volume plus the «solid» edge filter, thick ink lines, inner detail; nothing left flat), Arabic names on
+the drawings with a halo so they read, and the Arabic caption with the English line from `en.txt` under it. See the list
+«Locked after الولادة» in `.claude/skills/sketch/SKILL.md` and `videos/birth/stills/sheet1–3.png`; draw it in this skill's own style.
+
 # «إيه الحكاية؟» — the «لو» style (build it yourself, step by step)
 
 Talk to the user in Egyptian Arabic. This file is complete on its own: a new session can make a «لو» video from it alone.
@@ -86,6 +91,12 @@ the two you recommend and why (things Egyptians see every day, many problem → 
   Tell the user which facts are surprising and that they were checked.
 - Keep it natural (the `humanizer` skill's rules), keep the «بس / عشان كده» chain and the last line word for word.
   Show the script in one copy-ready code block and commit it.
+
+**English subtitles under the Arabic → `videos/<slug>/en.txt` (fixed for every video, the user's rule, look «A»).**
+Right after the script, write one English line for each script line, in the same order: natural, simple English that
+says what the line says (not word for word), *stars* round the key words (they take the colour of the Arabic key words),
+`|` between caption chunks (not needed here). The build reads it through `videos/_templates/en_subs.py` and shows it under the Arabic
+as the whole line in small light-blue type with the same dark stroke, under the one big Arabic word, for the length of the line (`videos/solar-building/law/`; its `en.txt` is the example). Keep each line short so it fits two rows. A build without `en.txt` prints a warning: never render a video without it. Check a frame of every kind of card.
 
 ## 3. Voice (generated here with Gemini TTS; the key comes from the environment, never read or print it)
 
@@ -211,6 +222,8 @@ A render loads `scene.js` once at the start: finish every edit before starting i
 restart). Send the mp4 with SendUserFile; keep mixes and mp4s in the scratchpad, never in git.
 
 ## 10. Cover and titles (always)
+
+**Cover text, in every skill and on any picture (the user's fixed rule after the birth cover):** the text layout and fonts of `brand/eh-elhekaya/cover-text-template.html` (copy it; its comment lists every size and place): a dark pill «إيه الحكاية؟», the headline on one line in Lalezar, white with the key words yellow, one yellow Lalezar line under it, the picture right under that, a big Lalezar line near the bottom and a white rounded box with the punch line, dark bands top and bottom. Headline and subject inside y 120–805 (Instagram grid and TikTok picker both show it). This replaces any other cover-text font or position given below; the picture itself still follows this skill.
 
 - **Cover** `brand/eh-elhekaya/cover-<slug>-tiktok.html` (copy `cover-solar-building-tiktok.html`): 540×960, the video's own
   scene (load timing.js, the kit, the episode's scene.js, `K.setLine(<last line>)`) zoomed on the finished build with the
