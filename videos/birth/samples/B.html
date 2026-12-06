@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>عينة ب: اسكتش + صور تشريح حقيقية</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&family=Noto+Serif:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#eee5d0;--ink:#2a2016;--mute:#8f8576;--orange:#bd552f;--blue:#4a6f8a;--olive:#5e653a;--tan:#ddd2b8}
+  html,body{margin:0;background:var(--paper)}
+  .c{position:relative;width:360px;height:640px;overflow:hidden;background:var(--paper);font-family:"Noto Sans Arabic",sans-serif;color:var(--ink)}
+  .grid{position:absolute;inset:0;background-image:linear-gradient(#e1d5ba 1px,transparent 1px),linear-gradient(90deg,#e1d5ba 1px,transparent 1px);background-size:24px 24px;opacity:.8}
+  #frame{position:absolute;left:14px;top:14px;width:332px;height:612px;box-sizing:border-box;border:1.1px solid var(--ink)}
+  .panel{position:absolute;left:15px;top:15px;width:330px;height:405px;overflow:hidden}
+  .shot{position:absolute;inset:0;opacity:0}
+  .shot .ph{position:absolute;left:0;top:0;transform-origin:0 0}
+  /* the real image printed on the paper: warm, slightly desaturated, multiplied into the grid */
+  .shot .ph img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;filter:sepia(.35) saturate(.85) contrast(1.05)}
+  .shot svg{position:absolute;left:-15px;top:-15px;width:360px;height:640px;overflow:visible}
+  #rule{position:absolute;left:32px;right:32px;top:431px;border-top:.6px solid var(--ink)}
+  #cat{position:absolute;left:0;right:0;top:440px;text-align:center;font:600 8.5px "Noto Sans Arabic";color:var(--orange)}
+  #cap{position:absolute;left:30px;right:30px;top:462px;text-align:center;font:700 15px/1.75 "Noto Sans Arabic"}
+  #cap .k{color:var(--orange)}
+  .lab{font:700 10px "Noto Sans Arabic";fill:var(--ink)}
+  .labo{font:800 10.5px "Noto Sans Arabic";fill:var(--orange)}
+  .src{position:absolute;left:22px;bottom:20px;font:500 5.5px "Noto Sans Arabic";color:#a99f8b;direction:ltr}
+  #pill{position:absolute;left:50%;top:30px;padding:3px 9px;border:1px solid var(--ink);background:var(--paper);font:800 11px "Noto Sans Arabic";color:var(--orange);white-space:nowrap}
+</style></head><body>
+<div class="c">
+  <div class="grid"></div>
+  <div class="panel">
+    <div class="shot" id="s1"><div class="ph"><img src="img/preg.png"></div><svg id="v1"></svg></div>
+    <div class="shot" id="s2"><div class="ph"><img src="img/pelvis.png"></div><svg id="v2"></svg></div>
+    <div class="shot" id="s3"><div class="ph"><img src="img/preg.png"></div><svg id="v3"></svg></div>
+    <div class="shot" id="s4"><div class="ph"><img src="img/cervix.png"></div><svg id="v4"></svg></div>
+  </div>
+  <div id="pill"></div>
+  <div id="frame"></div><div id="rule"></div><div id="cat">الولادة الطبيعية</div><div id="cap"></div>
+  <div class="src" id="src"></div>
+</div>
+<script src="common.js"></script>
+<script src="shots.js"></script>
+<script>
+var MODE = 'B';
+// panel is 330×405 at (15,15); cameras are written for the 360-wide frame centred at (180,300) — map them into the panel
+function renderAt(t) {
+  SHOTS.forEach(function (s, i) {
+    var el = document.getElementById('s' + (i + 1));
+    var o = Math.min(at(t, s.t0 - .25, .5), 1 - at(t, s.t1 - .25, .5));
+    if (i === SHOTS.length - 1) o = at(t, s.t0 - .25, .5);
+    el.style.opacity = o;
+    if (o <= 0) return;
+    var u = clamp((t - s.t0) / (s.t1 - s.t0), 0, 1);
+    var cam = s.cam(u, t), img = IMGS[s.img];
+    var k = 330 / cam.w, ph = el.querySelector('.ph');
+    ph.style.width = img.w + 'px'; ph.style.height = img.h + 'px';
+    var cx = 165, cy = 200;
+    ph.style.transform = 'translate(' + (cx - cam.x * k) + 'px,' + (cy - cam.y * k) + 'px) scale(' + k + ')';
+    var sq = s.squeeze ? s.squeeze(t) : 1, im = ph.querySelector('img');
+    im.style.transform = sq === 1 ? '' : 'scale(' + sq + ')';
+    im.style.transformOrigin = (s.sqo || [img.w / 2, img.h / 2]).map(function (v) { return v + 'px'; }).join(' ');
+    var toScr = function (p) { return [15 + cx + (p[0] - cam.x) * k, 15 + cy + (p[1] - cam.y) * k]; };
+    document.getElementById('v' + (i + 1)).innerHTML = s.over ? s.over(t, toScr, k) : '';
+  });
+  var pill = document.getElementById('pill'), P = PILLS.filter(function (p) { return t >= p.t0 && t < p.t1; })[0];
+  if (P) { pill.style.opacity = Math.min(at(t, P.t0, .3), 1 - at(t, P.t1 - .3, .3)); pill.textContent = P.txt; pill.style.transform = 'translateX(-50%) rotate(-2deg)'; } else pill.style.opacity = 0;
+  document.getElementById('cap').innerHTML = capHTML(capAt(t), t, 'k');
+  var cur = SHOTS.filter(function (s) { return t >= s.t0 - .25; }).pop();
+  document.getElementById('src').textContent = cur ? IMGS[cur.img].credit : '';
+}
+renderAt(0);
+</script></body></html>
