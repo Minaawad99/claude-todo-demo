@@ -1,0 +1,372 @@
+// ── «ليه النونو بينام وهو بيرضع؟» — shots and the episode's own drawings.
+// People: the shared person kit (the mother: outfit "woman"; the baby: PERSON.baby, added to the kit for this episode).
+// Camera: the «طب إزاي؟» move — the frame holds dead still, flies (eased ~1.8 s) in onto the part being talked about, and back.
+// Life comes from the drawing: breathing, blinks, the suck, the heartbeat, milk running, hormone dots travelling.
+
+// ── small parts ──
+function blink(t, seed) { var p = (t + (seed || 0)) % 3.7; return p > 3.55 ? .08 : 1; }
+function zz(x, y, t, k, sz) {   // sleep z's drifting up
+  k = clamp(k == null ? 1 : k); if (k <= 0) return ""; sz = sz || 22; var s = "";
+  for (var i = 0; i < 3; i++) { var u = (t * .45 + i / 3) % 1; s += G("", T("z", x + u * 30 + i * 4, y - u * 60, sz * (.7 + u * .6), BLUE, 800), k * Math.sin(u * Math.PI)); }
+  return s;
+}
+function heartShape(x, y, r, fill) {
+  return '<path d="M' + f(x) + ' ' + f(y + r * .9) + ' C' + f(x - r * 1.5) + ' ' + f(y - r * .1) + ' ' + f(x - r * .9) + ' ' + f(y - r * 1.2) + ' ' + f(x) + ' ' + f(y - r * .45) +
+    ' C' + f(x + r * .9) + ' ' + f(y - r * 1.2) + ' ' + f(x + r * 1.5) + ' ' + f(y - r * .1) + ' ' + f(x) + ' ' + f(y + r * .9) + ' Z" fill="' + (fill || "#b8463a") + '" stroke="' + INK + '" stroke-width="2"/>';
+}
+function beat(t) { var p = (t * 1.2) % 1; return p < .12 ? Math.sin(p / .12 * Math.PI) : p > .22 && p < .32 ? .6 * Math.sin((p - .22) / .1 * Math.PI) : 0; }   // lub-dub at 72 a minute
+function heart(x, y, r, t, k) { k = clamp(k == null ? 1 : k); if (k <= 0) return ""; var b = beat(t); return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k * (1 + .14 * b)) + ')', heartShape(0, 0, r) + '<path d="M' + f(-r * .5) + ' ' + f(-r * .45) + ' q' + f(r * .2) + ' ' + f(-r * .3) + ' ' + f(r * .45) + ' ' + f(-r * .2) + '" stroke="#e7a39a" stroke-width="2" fill="none" stroke-linecap="round"/>'); }
+function soundArcs(x, y, ang, t, k, col, n) {   // arcs travelling out from (x, y) toward angle ang (deg)
+  k = clamp(k == null ? 1 : k); if (k <= 0) return ""; var s = "", a = ang * Math.PI / 180; n = n || 3;
+  for (var i = 0; i < n; i++) { var u = (t * .9 + i / n) % 1, r = 14 + u * 60, a0 = a - .5, a1 = a + .5;
+    s += '<path d="M' + f(x + Math.cos(a0) * r) + ' ' + f(y + Math.sin(a0) * r) + ' A' + f(r) + ' ' + f(r) + ' 0 0 1 ' + f(x + Math.cos(a1) * r) + ' ' + f(y + Math.sin(a1) * r) + '" stroke="' + (col || ORANGE) + '" stroke-width="3" fill="none" stroke-linecap="round" opacity="' + f(k * (1 - u)) + '"/>'; }
+  return s;
+}
+function ecg(x1, x2, y, t, k, col) {   // a heartbeat trace scrolling left to right
+  k = clamp(k == null ? 1 : k); if (k <= 0) return ""; var d = "", w = x2 - x1;
+  for (var xx = 0; xx <= w * k; xx += 3) { var p = ((xx / 140) - t * 1.2) % 1; p = p < 0 ? p + 1 : p; var v = p < .05 ? -6 * Math.sin(p / .05 * Math.PI) : p < .09 ? 40 * Math.sin((p - .05) / .04 * Math.PI) : p < .13 ? -14 * Math.sin((p - .09) / .04 * Math.PI) : p > .25 && p < .35 ? -8 * Math.sin((p - .25) / .1 * Math.PI) : 0;
+    d += (xx ? " L" : "M") + f(x1 + xx) + " " + f(y - v); }
+  return '<path d="' + d + '" stroke="' + (col || ORANGE) + '" stroke-width="3" fill="none" stroke-linejoin="round"/>';
+}
+function chip(txt, x, y, col, k, sz) { k = pop(k); if (k <= 0) return ""; sz = sz || 22; var w = txt.length * sz * .66 + 30; return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k) + ')', '<rect x="' + f(-w / 2) + '" y="' + f(-sz * .9) + '" width="' + f(w) + '" height="' + f(sz * 1.8) + '" rx="8" fill="' + col + '" stroke="' + INK + '" stroke-width="1.6"/>' + T(txt, 0, sz * .36, sz, "#fbf8f1", 800)); }
+function drop(x, y, r, fill, inner) {   // a milk drop
+  var d = 'M' + f(x) + ' ' + f(y - r * 1.55) + ' C' + f(x + r * .35) + ' ' + f(y - r * 1.05) + ' ' + f(x + r) + ' ' + f(y - r * .55) + ' ' + f(x + r) + ' ' + f(y) + ' A' + f(r) + ' ' + f(r) + ' 0 0 1 ' + f(x - r) + ' ' + f(y) + ' C' + f(x - r) + ' ' + f(y - r * .55) + ' ' + f(x - r * .35) + ' ' + f(y - r * 1.05) + ' ' + f(x) + ' ' + f(y - r * 1.55) + ' Z';
+  return '<path d="' + d + '" fill="' + (fill || "#fbf7ee") + '" stroke="' + INK + '" stroke-width="2.6"/>' + (inner || "") + '<path d="M' + f(x - r * .55) + ' ' + f(y - r * .1) + ' q' + f(r * .02) + ' ' + f(-r * .4) + ' ' + f(r * .25) + ' ' + f(-r * .65) + '" stroke="#fff" stroke-width="' + f(r * .1) + '" fill="none" stroke-linecap="round"/>';
+}
+function battery(x, y, k, s) {   // charge 0..1, green → orange → red
+  s = s || 1; var col = k > .55 ? "#6f9a4c" : k > .25 ? "#d79a3a" : "#b8463a";
+  return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + s + ')', '<rect x="-40" y="-20" width="80" height="40" rx="6" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2.4"/><rect x="40" y="-8" width="7" height="16" rx="2" fill="' + INK + '"/>' +
+    '<rect x="-35" y="-15" width="' + f(70 * clamp(k)) + '" height="30" rx="3" fill="' + col + '"/>');
+}
+function glassG(x, y, k, s, col) {   // a glass that fills (v04's gauge): the tummy getting full
+  s = s || 1; var h = 120 * clamp(k), w0 = 40, w1 = 32;
+  var top = 60 - h, wt = lerp(w1, w0, (top + 60) / 120);
+  return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + s + ')', (k > 0 ? '<path d="M' + f(-wt) + ' ' + f(top) + ' L' + f(wt) + ' ' + f(top) + ' L' + w1 + ' 60 L' + (-w1) + ' 60 Z" fill="' + (col || "#f6f1e4") + '"/>' + '<path d="M' + f(-wt) + ' ' + f(top) + ' L' + f(wt) + ' ' + f(top) + '" stroke="#c9bfa8" stroke-width="2"/>' : "") +
+    '<path d="M-40 -60 L-32 60 L32 60 L40 -60" fill="none" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/><path d="M-28 -40 L-24 40" stroke="#fff" stroke-width="3" opacity=".7"/>');
+}
+function clockI(x, y, r, a) { return C(x, y, r, "#fbf8f1", 2.4) + '<path d="M' + f(x) + ' ' + f(y) + ' L' + f(x + Math.sin(a) * r * .75) + ' ' + f(y - Math.cos(a) * r * .75) + '" stroke="' + ORANGE + '" stroke-width="3.5" stroke-linecap="round"/><path d="M' + f(x) + ' ' + f(y) + ' L' + f(x + Math.sin(a / 12) * r * .5) + ' ' + f(y - Math.cos(a / 12) * r * .5) + '" stroke="' + INK + '" stroke-width="3.5" stroke-linecap="round"/>' + C(x, y, 3, INK, 0); }
+function moonC(x, y, r, col) { return '<path d="M' + f(x + r * .3) + ' ' + f(y - r) + ' A' + f(r) + ' ' + f(r) + ' 0 1 0 ' + f(x + r) + ' ' + f(y + r * .35) + ' A' + f(r * .78) + ' ' + f(r * .78) + ' 0 0 1 ' + f(x + r * .3) + ' ' + f(y - r) + ' Z" fill="' + (col || "#e9cf7a") + '" stroke="' + INK + '" stroke-width="2"/>'; }
+function wail(x, y, t, k) {   // the cry: short lines bursting from the mouth
+  k = clamp(k == null ? 1 : k); if (k <= 0) return ""; var s = "", p = .6 + .4 * Math.abs(Math.sin(t * 6));
+  [-40, -10, 20].forEach(function (a, i) { var r = a * Math.PI / 180; s += '<path d="M' + f(x + Math.cos(r) * 12) + ' ' + f(y + Math.sin(r) * 12) + ' L' + f(x + Math.cos(r) * (12 + 18 * p)) + ' ' + f(y + Math.sin(r) * (12 + 18 * p)) + '" stroke="' + ORANGE + '" stroke-width="3.5" stroke-linecap="round" opacity="' + f(k) + '"/>'; });
+  return s;
+}
+
+// ── the mother nursing on the sofa (the shared person kit) ──
+var NX = 320, NY = 520, NS = 1.55;
+var BH = [NX + 18 * NS, NY - 66 * NS];                    // the baby's head
+var HEART = [NX + 12 * NS, NY - 96 * NS];                 // her heart, under her left breast (viewer's right)
+var MFACE = [NX + 4, NY - 252];                           // her face
+function nurse(o, t) {
+  o = o || {}; var s = NS, x = NX, y = NY, br = .5 + .5 * Math.sin(t * 1.6);
+  var b = PERSON.baby({ x: BH[0], y: BH[1] + (o.lift || 0), s: s, dir: 1, rot: -16, eyes: o.eyes == null ? 1 : o.eyes, mouth: o.mouth || "suck", suck: t * Math.PI * .9, tears: o.tears });
+  var W = function (a) { return Object.assign({ hand: "relaxed" }, a, { to: [x + a.to[0] * s, y + a.to[1] * s] }); };
+  var me = o.momEyes == null ? .75 : o.momEyes;
+  return PERSON.sofaFront(x, y + 104 * s + 10, 560, s) +
+    PERSON.front({ x: x, y: y, s: s, outfit: "woman", legs: "sit", breath: br, head: { tilt: 12, nod: .4 }, face: { look: o.look || [.5, .9], mouth: o.momMouth || "smile", eyes: me * blink(t, .6), brows: o.brows || "neutral" }, held: b + (o.held || ""),
+      arms: [W({ to: [-28, -42], bend: 1 }), W({ to: [-12, -44], bend: -1 })] }).svg;
+}
+function babyBig(x, y, s, o, t) { return PERSON.baby(Object.assign({ x: x, y: y, s: s, dir: 1, rot: -8, suck: t * Math.PI * .9 }, o)); }
+
+// ── the womb, cut open (after «طب إزاي؟» v17 and textbook diagrams of a term fetus, head down) ──
+function fetus(e) {   // local units: R = 100 around (0, 0); head down, the back curled to the left, the bottom up, the legs folded on the right
+  var sk = "#e9a58c", skD = "#cf8a72", g = "";
+  var sh = function (pts, fill, w) { return '<path d="' + pP(pts, true) + '" fill="' + (fill || sk) + '" stroke="' + INK + '" stroke-width="' + (w || 2.4) + '" stroke-linejoin="round"/>'; };
+  g += sh([[-22, 14], [-44, -10], [-47, -44], [-32, -72], [0, -82], [26, -72], [36, -50], [32, -20], [20, 6], [6, 14]]);   // the back and the bottom
+  g += '<path d="' + pP([[-36, 0], [-41, -30], [-34, -58]]) + '" stroke="' + skD + '" stroke-width="7" fill="none" opacity=".45" stroke-linecap="round"/>';
+  g += sh([[0, -72], [36, -62], [58, -40], [58, -22], [42, -22], [24, -36], [4, -44]]);   // the thigh folded up to the belly
+  g += sh([[54, -36], [62, -14], [54, 6], [40, 14], [32, 8], [40, -6], [44, -24]]);   // the shin, down along the front
+  g += '<ellipse cx="36" cy="16" rx="11" ry="6.5" transform="rotate(-25 36 16)" fill="' + sk + '" stroke="' + INK + '" stroke-width="2"/>';   // the foot
+  g += '<ellipse cx="0" cy="44" rx="32" ry="30" fill="' + sk + '" stroke="' + INK + '" stroke-width="2.4"/>';   // the head (a quarter of the body)
+  g += '<path d="M-12 36 C-20 34 -21 48 -12 50" stroke="' + INK + '" stroke-width="1.6" fill="' + sk + '"/>';   // ear
+  g += '<path d="M12 40 Q17 44 22 40" stroke="' + INK + '" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M29 46 Q34 50 29 54" stroke="' + INK + '" stroke-width="1.6" fill="none"/><path d="M20 61 Q24 63 27 60" stroke="' + INK + '" stroke-width="1.6" fill="none" stroke-linecap="round"/>';   // closed eye, nose, mouth
+  g += sh([[0, 4], [24, -6], [36, 4], [34, 24], [26, 30], [20, 24], [24, 12], [6, 16]], sk, 2);   // the arm bent, the hand up by the face
+  return g;
+}
+function womb(cx, cy, r, t, o) {
+  o = o || {}; var sq = 1 - .035 * (o.squeeze || 0) * (.5 + .5 * Math.sin(t * 2.4)), R = r * sq, g = "", id = "wb" + (++CLIPN);
+  g += '<circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(R) + '" fill="#b5533c" stroke="' + INK + '" stroke-width="3"/><circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(R) + '" fill="url(#hatch)"/>';
+  g += '<circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(R * .86) + '" fill="#c9d6d4" stroke="' + INK + '" stroke-width="2.4"/>';
+  g += '<clipPath id="' + id + '"><circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(R * .86) + '"/></clipPath><g clip-path="url(#' + id + ')">';
+  g += '<path d="M' + f(cx + R * .25) + ' ' + f(cy - R * .95) + ' C' + f(cx + R * .7) + ' ' + f(cy - R * .9) + ' ' + f(cx + R * .95) + ' ' + f(cy - R * .5) + ' ' + f(cx + R * .9) + ' ' + f(cy - R * .2) + ' C' + f(cx + R * .7) + ' ' + f(cy - R * .3) + ' ' + f(cx + R * .45) + ' ' + f(cy - R * .55) + ' ' + f(cx + R * .25) + ' ' + f(cy - R * .95) + ' Z" fill="#5e7a3a" stroke="' + INK + '" stroke-width="2.2"/>';   // placenta
+  var sc = R / 100 * .82, fx = cx - R * .08, fy = cy + R * .02;
+  var c0 = [cx + R * .62, cy - R * .42], c1 = [fx + 26 * sc, fy - 6 * sc], cd = 'M' + f(c0[0]) + ' ' + f(c0[1]) + ' C' + f(cx + R * .5) + ' ' + f(cy + R * .1) + ' ' + f(cx + R * .25) + ' ' + f(cy - R * .3) + ' ' + f(c1[0]) + ' ' + f(c1[1]);
+  g += '<path d="' + cd + '" stroke="' + INK + '" stroke-width="' + f(R * .075 + 3) + '" fill="none" stroke-linecap="round"/><path d="' + cd + '" stroke="#e7ddc8" stroke-width="' + f(R * .075) + '" fill="none" stroke-linecap="round"/>' +
+       '<path d="' + cd + '" stroke="#b8463a" stroke-width="' + f(R * .03) + '" fill="none" stroke-dasharray="7 7" stroke-dashoffset="' + f(-t * 12) + '"/>';   // the cord, blood running in it
+  g += G('translate(' + f(fx) + ' ' + f(fy + 1.5 * Math.sin(t * 1.3)) + ') scale(' + f(sc) + ')', fetus());
+  if (o.dark) g += '<rect x="' + f(cx - R) + '" y="' + f(cy - R) + '" width="' + f(2 * R) + '" height="' + f(2 * R) + '" fill="#1d2430" opacity="' + f(.42 * clamp(o.dark)) + '"/>';
+  if (o.warm) g += '<circle cx="' + f(fx) + '" cy="' + f(fy) + '" r="' + f(R * (.62 + .04 * Math.sin(t * 2))) + '" fill="' + ORANGE + '" opacity="' + f(.22 * clamp(o.warm)) + '"/>';
+  return g + '</g>';
+}
+function squeezeArrows(cx, cy, r, t, k) { k = clamp(k); if (k <= 0) return ""; var s = "", p = .5 + .5 * Math.sin(t * 2.4);
+  for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4 + .3, r1 = r * 1.22 + 10 * p, r2 = r * 1.02 + 10 * p; s += arrow(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1, cx + Math.cos(a) * r2, cy + Math.sin(a) * r2, OLIVE, 5, k); }
+  return s; }
+
+// ── the baby cut open in profile (after «طب إزاي؟» v04's head cut and textbook infant anatomy): brain, mouth, the gullet,
+//    the stomach up on the left under the ribs, the coiled small intestine, and the vagus nerve from the gut to the brainstem ──
+var CUT = [300, 290, 1.9];
+function babyCut(o, t) {
+  o = o || {}; var g = "", sk = "#efbea2", skD = "#d39a7e";
+  var body = [[-58, 20], [-62, -10], [-52, -44], [-26, -64], [8, -68], [40, -56], [60, -32], [66, -10], [74, 2], [70, 11], [72, 20], [68, 27], [70, 33], [62, 44], [46, 52], [42, 62], [70, 98], [94, 168], [98, 232], [88, 292], [82, 360], [-70, 360], [-76, 262], [-72, 160], [-60, 96], [-44, 64]];
+  g += P(pP(body, true), sk, 2.6);
+  g += P(pP([[-60, 96], [-72, 160], [-76, 262], [-70, 360], [-44, 360], [-48, 250], [-46, 150], [-36, 90]], true), skD, 0, ' opacity=".35"');
+  // brain: in the big cranium, folds; the brainstem down to the neck
+  var gl = o.brain ? clamp(o.brain) : 0;
+  g += P(pP([[-50, -8], [-46, -38], [-22, -58], [10, -60], [38, -46], [52, -22], [50, -2], [30, 6], [8, 2], [-14, 10], [-36, 10]], true), mix2("#e8b9b0", "#f0cf7a", gl), 2.2);
+  [[[-38, -20], [-28, -34], [-16, -26], [-6, -44], [6, -32]], [[10, -46], [20, -34], [30, -40], [40, -26]], [[-36, 0], [-22, -10], [-8, -4], [6, -14], [20, -6], [34, -14]], [[-20, -46], [-12, -36]]].forEach(function (q) { g += '<path d="' + pP(q) + '" stroke="#b9817a" stroke-width="2.2" fill="none" stroke-linecap="round"/>'; });
+  g += P(pP([[-14, 6], [-6, 6], [-4, 40], [-14, 42]], true), "#d9a49a", 2);
+  if (gl > 0) g += '<ellipse cx="0" cy="-26" rx="' + f(64 + 4 * Math.sin(t * 3)) + '" ry="' + f(46 + 3 * Math.sin(t * 3)) + '" fill="#f0cf7a" opacity="' + f(.25 * gl) + '"/>';
+  // face: eye, ear, mouth opening
+  var ey = o.eyes == null ? 1 : o.eyes;
+  g += ey > .2 ? '<ellipse cx="50" cy="2" rx="5" ry="' + f(4 * ey) + '" fill="#2f2620"/>' : '<path d="M44 2 Q50 7 56 2" stroke="' + INK + '" stroke-width="2" fill="none" stroke-linecap="round"/>';
+  g += '<path d="M-22 16 C-32 10 -34 30 -22 32 C-18 28 -18 20 -22 16 Z" fill="' + sk + '" stroke="' + INK + '" stroke-width="1.8"/>';
+  // gullet: mouth → throat → down the chest to the stomach
+  var gul = [[62, 27], [44, 32], [28, 44], [18, 70], [14, 98], [20, 116], [32, 126]];
+  g += '<path d="' + pP(gul) + '" stroke="' + INK + '" stroke-width="13" fill="none" stroke-linecap="round"/><path d="' + pP(gul) + '" stroke="#e9a59a" stroke-width="9" fill="none" stroke-linecap="round"/>';
+  if (o.milk > 0) g += '<path d="' + pP(gul) + '" pathLength="1" stroke-dasharray="' + f(clamp(o.milk)) + ' 2" stroke="#fbf7ee" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+    (o.milk >= 1 ? '<path d="' + pP(gul) + '" pathLength="1" stroke-dasharray=".06 .14" stroke-dashoffset="' + f(-t * .5) + '" stroke="#c9dbe4" stroke-width="4" fill="none" stroke-linecap="round"/>' : "");
+  // stomach (a J-shaped bag) and its milk level
+  var st = [[30, 124], [50, 118], [74, 130], [80, 156], [68, 178], [42, 184], [26, 174], [30, 156], [42, 148], [32, 138]];
+  g += P(pP(st, true), "#e7a59c", 2.4);
+  if (o.full > 0) { var id = "st" + (++CLIPN), lv = lerp(186, 120, clamp(o.full)) + 2 * Math.sin(t * 2.5); g += '<clipPath id="' + id + '"><path d="' + pP(st, true) + '"/></clipPath><rect x="0" y="' + f(lv) + '" width="80" height="80" fill="#fbf7ee" clip-path="url(#' + id + ')"/>' + P(pP(st, true), "none", 2.4); }
+  // the small intestine: coiled loops under it
+  var gutC = o.gut ? mix2("#e3b59c", "#cfd48f", clamp(o.gut)) : "#e3b59c";
+  var loops = "M-30 198"; for (var i = 0; i < 4; i++) loops += (i % 2 ? " q-25 14 -50 0 q-25 -14 -50 0 q-12 8 0 22" : " q25 -14 50 0 q25 14 50 0 q12 8 0 22");
+  g += '<path d="' + loops + '" stroke="' + INK + '" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="' + loops + '" stroke="' + gutC + '" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  // vagus nerve: gut → brainstem
+  if (o.nerve > 0) g += draw(pP(NERVE), clamp(o.nerve), "#e2b23a", 4, ' opacity=".95"');
+  // CCK: orange dots released in the gut wall, then running up the nerve to the brain
+  if (o.cck > 0) for (var j = 0; j < 7; j++) { var px = -18 + (j % 4) * 30, py = 198 + Math.floor(j / 4) * 44 + 3 * Math.sin(t * 3 + j); g += G("", C(px, py, 5, ORANGE, 1.4), pop(o.cck * 2 - j * .12)); }
+  if (o.run > 0) for (var q = 0; q < 6; q++) { var u = (t * .55 + q / 6) % 1, pt = along(NERVE, u); g += G("", C(pt[0], pt[1], 5, ORANGE, 1.4), clamp(o.run) * Math.sin(u * Math.PI)); }
+  return g;
+}
+var NERVE = [[0, 198], [-18, 160], [-28, 120], [-26, 86], [-16, 56], [-10, 40]];
+function along(pts, u) { var L = [], tot = 0; for (var i = 1; i < pts.length; i++) { var d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); L.push(d); tot += d; } var r = u * tot; for (var k = 0; k < L.length; k++) { if (r <= L[k]) { var a = r / L[k]; return [lerp(pts[k][0], pts[k + 1][0], a), lerp(pts[k][1], pts[k + 1][1], a)]; } r -= L[k]; } return pts[pts.length - 1]; }
+function pP(pts, close) { var d = "M" + f(pts[0][0]) + " " + f(pts[0][1]); for (var i = 1; i < pts.length; i++) { var m = [(pts[i - 1][0] + pts[i][0]) / 2, (pts[i - 1][1] + pts[i][1]) / 2]; d += " Q" + f(pts[i - 1][0]) + " " + f(pts[i - 1][1]) + " " + f(m[0]) + " " + f(m[1]); } var L = pts[pts.length - 1]; return d + (close ? " Q" + f(L[0]) + " " + f(L[1]) + " " + f(pts[0][0]) + " " + f(pts[0][1]) + " Z" : " L" + f(L[0]) + " " + f(L[1])); }
+function mix2(a, b, k) { var p = function (c, i) { return parseInt(c.slice(1 + i * 2, 3 + i * 2), 16); }; return "#" + [0, 1, 2].map(function (i) { return ("0" + Math.round(lerp(p(a, i), p(b, i), clamp(k))).toString(16)).slice(-2); }).join(""); }
+function cutAt(o, t) { return G('translate(' + CUT[0] + ' ' + CUT[1] + ') scale(' + CUT[2] + ')', babyCut(o, t)); }
+// world point of a babyCut local point
+function cw(p) { return [CUT[0] + p[0] * CUT[2], CUT[1] + p[1] * CUT[2]]; }
+
+// ── a rocking cradle (wooden, on two curved rockers) with the baby asleep in it ──
+function cradle(cx, cy, s, t, sw) {
+  var a = (sw == null ? 6 : sw) * Math.sin(t * Math.PI * .9), g = "";
+  g += '<path d="M-130 40 Q0 92 130 40" stroke="' + INK + '" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M-130 40 Q0 92 130 40" stroke="#a9784d" stroke-width="11" fill="none" stroke-linecap="round"/>';
+  g += R(-110, -40, 220, 80, "#c08a5a", 2.4, 8) + R(-110, -40, 220, 14, "#a9784d", 2.4, 6);
+  for (var i = 0; i < 9; i++) g += R(-96 + i * 24, -24, 6, 60, "#a9784d", 1.4);
+  g += '<path d="M-110 -40 Q-118 -120 -40 -122 L-40 -40 Z" fill="#d79b8e" stroke="' + INK + '" stroke-width="2.4"/>';   // canopy at the head end
+  g += PERSON.baby({ x: -60, y: -46, s: 1.1, dir: -1, rot: 4, eyes: 0, mouth: "sleep", hand: false });
+  return G('translate(' + f(cx) + ' ' + f(cy) + ') scale(' + s + ') rotate(' + f(a) + ' 0 66)', g);
+}
+// ── a bed seen from the side with the mother lying in it (head on the pillow, the blanket over her) ──
+function bedSide(x, y, w, o, t) {
+  o = o || {}; var g = "";
+  g += R(x, y, w, 40, o.frame || "#a9784d", 2.4, 4) + R(x - 10, y - 90, 18, 160, o.frame || "#a9784d", 2.4, 4) + R(x + w - 8, y - 40, 18, 110, o.frame || "#a9784d", 2.4, 4);
+  g += R(x + 8, y - 28, w - 16, 30, o.sheet || "#f4efe4", 2.2, 8);
+  g += '<ellipse cx="' + f(x + 60) + '" cy="' + f(y - 38) + '" rx="52" ry="18" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2.2"/>';
+  var p = PERSON.side({ x: x + 195, y: y - 42, s: .8, dir: 1, rot: -90, outfit: "woman", legs: [{ hip: 0, knee: 0 }, { hip: 0, knee: 0 }], arms: [{ sh: 0, el: 0 }, { sh: 0, el: 0 }], face: { eyes: o.eyes == null ? 0 : o.eyes, mouth: o.eyes ? "neutral" : "smile", brows: o.brows } });
+  g += p.svg;
+  g += '<path d="M' + f(x + 120) + ' ' + f(y - 66 + 1.2 * Math.sin(t * 1.6)) + ' Q' + f(x + w * .55) + ' ' + f(y - 80 + 1.5 * Math.sin(t * 1.6)) + ' ' + f(x + w - 14) + ' ' + f(y - 58) + ' L' + f(x + w - 10) + ' ' + f(y + 6) + ' L' + f(x + 112) + ' ' + f(y + 6) + ' Z" fill="' + (o.blanket || "#8fb0c8") + '" stroke="' + INK + '" stroke-width="2.4"/>';
+  return g;
+}
+// ── molecules: tryptophan drawn as its indole ring (a hexagon fused to a pentagon) with a short tail; melatonin dots ──
+function trp(x, y, r, rot, col) {
+  var h = "", p = ""; for (var i = 0; i < 6; i++) { var a = Math.PI / 6 + i * Math.PI / 3; h += (i ? " L" : "M") + f(Math.cos(a) * r) + " " + f(Math.sin(a) * r); }
+  var v = [[r * .866, -r * .5], [r * .866, r * .5], [r * 1.75, r * .62], [r * 2.1, 0], [r * 1.75, -r * .62]]; p = "M" + v.map(function (q) { return f(q[0]) + " " + f(q[1]); }).join(" L") + " Z";
+  return G('translate(' + f(x) + ' ' + f(y) + ') rotate(' + f(rot || 0) + ')', '<path d="' + h + ' Z" fill="#fbf1e4" stroke="' + (col || ORANGE) + '" stroke-width="2.4"/><path d="' + p + '" fill="#fbf1e4" stroke="' + (col || ORANGE) + '" stroke-width="2.4"/><path d="M' + f(r * 1.75) + ' ' + f(-r * .62) + ' l' + f(r * .5) + ' ' + f(-r * .9) + ' l' + f(r * .8) + ' 0" stroke="' + (col || ORANGE) + '" stroke-width="2.4" fill="none"/>');
+}
+function melDots(x, y, r, n, t, k) { var s = ""; for (var i = 0; i < n; i++) { var a = hash(i + 3) * Math.PI * 2, d = Math.sqrt(hash(i + 41)) * r, px = x + Math.cos(a) * d + 2 * Math.sin(t * 1.5 + i), py = y + Math.sin(a) * d * .9 + 2 * Math.cos(t * 1.3 + i); s += G("", C(px, py, 5.5, BLUE, 1.3), pop(k * 3 - i / n * 2)); } return s; }
+
+// ═══ shots (panel 640 × 786) ═══
+var W0 = [320, 393, 1], WB = [320, 380, 1];
+var NW = [320, 400, 1.0], NB = [BH[0] + 4, BH[1] - 6, 2.4], NM = [MFACE[0], MFACE[1] + 30, 2.3];
+
+// 4 · «طب أول حاجة: النونو قضى 9 شهور جوه بطنك» — the womb, cut open, appears; 9 months count up
+shot(4, still(WB[0], WB[1], WB[2]), function (u, d, t) { return paper() + appear(at(u, 0, .7), womb(320, 400, 235, t)) + T("؟", 560, 120, 90, ORANGE, 800); });
+shot([4, 1], still(WB[0], WB[1], WB[2]), function (u, d, t) {
+  var k = at(u, .1, 1.1); return paper() + womb(320, 400, 235, t) + numBox(String(Math.max(1, Math.round(9 * k))), 540, 110, at(u, 0, .3), 40) + G("", T("شهور", 540, 170, 26, INK, 800), at(u, .3, .3));
+});
+shot([4, 2], still(WB[0], WB[1], WB[2]), function (u, d, t) { return paper() + womb(320, 400, 235, t) + numBox("9", 540, 110, 1, 40) + T("شهور", 540, 170, 26, INK, 800) + label(170, 560, 90, 690, "الرحم", OLIVE, at(u, .1, .5), 24); });
+// 5 · dark, warm, held on every side, and her heartbeat all the time
+shot(5, still(WB[0], WB[1], WB[2]), function (u, d, t) {
+  var k1 = at(u, .1, .6), k2 = at(u, .8, .6); return paper() + womb(320, 400, 235, t, { dark: k1, warm: k2 }) + chip("ضلمة", 140, 110, "#2f3a4a", k1) + chip("دفا", 500, 110, ORANGE, k2) + G("", N("37°", 500, 170, 30, ORANGE), k2);
+});
+shot([5, 1], fly(WB, [320, 400, .86], 1.8), function (u, d, t) {
+  return paper() + womb(320, 400, 235, t, { dark: 1, warm: 1, squeeze: at(u, .2, .6) }) + chip("ضلمة", 140, 110, "#2f3a4a", 1) + chip("دفا", 500, 110, ORANGE, 1) + squeezeArrows(320, 400, 235, t, at(u, .3, .8));
+});
+shot([5, 3], still(320, 400, .86), function (u, d, t) {
+  return paper() + womb(320, 400, 235, t, { dark: 1, warm: 1, squeeze: 1 }) + squeezeArrows(320, 400, 235, t, 1) + chip("ضمة", 320, 690, OLIVE, 1) +
+    heart(110, 110, 34, t, at(u, 0, .4)) + soundArcs(110, 110, 50, t, at(u, .3, .4)) + ecg(-10, 650, 735, t, at(u, .2, 1.2));
+});
+// 6 · when he feeds in your arms he goes back to that world — the nursing scene, the womb in a corner
+shot(6, still(NW[0], NW[1], NW[2]), function (u, d, t) {
+  return paper() + appear(at(u, 0, .5), nurse({}, t)) + iconBox(110, 110, 170, G("scale(.32)", womb(0, 0, 235, t, { warm: 1 })), at(u, .4, .3));
+});
+shot([6, 1], still(NW[0], NW[1], NW[2]), function (u, d, t) {
+  return paper() + nurse({}, t) + iconBox(110, 110, 170, G("scale(.32)", womb(0, 0, 235, t, { warm: 1 })), 1) + arrow(200, 150, BH[0] - 30, BH[1] - 40, ORANGE, 4, at(u, .1, .6)) + check(560, 110, 1, at(u, .7, .4));
+});
+// 7 · the warmth of your skin, your smell, your heartbeat close to his ear — fly in onto the baby at the chest
+shot(7, fly(NW, NB, 1.8), function (u, d, t) {
+  return paper() + nurse({ held: '<circle cx="' + f(BH[0]) + '" cy="' + f(BH[1]) + '" r="' + f(70 + 4 * Math.sin(t * 2)) + '" fill="' + ORANGE + '" opacity="' + f(.22 * at(u, .6, .8)) + '"/>' }, t) +
+    label(BH[0] - 40, BH[1] + 26, BH[0] - 62, BH[1] + 62, "دفا", ORANGE, at(u, 1.6, .5), 12);
+});
+shot([7, 1], still(NB[0], NB[1], NB[2]), function (u, d, t) {
+  var sc = ""; for (var i = 0; i < 3; i++) { var p = (t * .5 + i / 3) % 1; sc += '<path d="M' + f(NX + 30 + i * 6) + ' ' + f(BH[1] - 56 - p * 8) + ' q8 -6 4 -12 t4 -12" stroke="' + OLIVE + '" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="' + f(Math.sin(p * Math.PI)) + '" transform="rotate(30 ' + f(NX + 30) + ' ' + f(BH[1] - 56) + ')"/>'; }
+  return paper() + nurse({ held: '<circle cx="' + f(BH[0]) + '" cy="' + f(BH[1]) + '" r="' + f(70 + 4 * Math.sin(t * 2)) + '" fill="' + ORANGE + '" opacity=".22"/>' }, t) +
+    label(BH[0] - 40, BH[1] + 26, BH[0] - 62, BH[1] + 62, "دفا", ORANGE, 1, 12) + G("", sc, at(u, 0, .4)) + label(BH[0] + 20, BH[1] - 6, BH[0] + 60, BH[1] - 56, "ريحتك", OLIVE, at(u, .3, .5), 12);
+});
+shot([7, 2], still(NB[0], NB[1], NB[2]), function (u, d, t) {
+  return paper() + nurse({ held: '<circle cx="' + f(BH[0]) + '" cy="' + f(BH[1]) + '" r="' + f(70 + 4 * Math.sin(t * 2)) + '" fill="' + ORANGE + '" opacity=".22"/>' }, t) +
+    heart(HEART[0], HEART[1], 13, t, at(u, 0, .3)) + soundArcs(HEART[0], HEART[1], 115, t, at(u, .2, .3)) +
+    (u > .8 ? label(BH[0] - 9, BH[1] + 2, BH[0] - 70, BH[1] - 40, "ودنه", INK, at(u, .9, .5), 12) : "");
+});
+// 8 · like you: you fall asleep faster in your own bed than in a strange one
+shot(8, still(W0[0], W0[1], W0[2]), function (u, d, t) {
+  return paper() + appear(at(u, 0, .5), bedSide(60, 290, 520, { eyes: 0 }, t)) + G("", T("سريرك", 320, 110, 30, OLIVE, 800), at(u, .2, .3)) + zz(250, 180, t, at(u, .5, .5), 26);
+});
+shot([8, 1], still(W0[0], W0[1], W0[2]), function (u, d, t) {
+  return paper() + bedSide(60, 290, 520, { eyes: 0 }, t) + T("سريرك", 320, 110, 30, OLIVE, 800) + zz(250, 180, t, 1, 26) + check(520, 120, 1, at(u, .2, .4)) +
+    appear(at(u, .4, .5), bedSide(60, 640, 520, { eyes: 1, brows: "worried", frame: "#8d8f96", sheet: "#e6e6e2", blanket: "#c9c3b5" }, t)) + G("", T("سرير غريب", 320, 455, 28, MUTE, 800), at(u, .6, .3));
+});
+shot([8, 2], still(W0[0], W0[1], W0[2]), function (u, d, t) {
+  return paper() + bedSide(60, 290, 520, { eyes: 0 }, t) + T("سريرك", 320, 110, 30, OLIVE, 800) + zz(250, 180, t, 1, 26) + check(520, 120, 1, 1) +
+    bedSide(60, 640, 520, { eyes: 1, brows: "worried", frame: "#8d8f96", sheet: "#e6e6e2", blanket: "#c9c3b5" }, t) + T("سرير غريب", 320, 455, 28, MUTE, 800) + clockI(520, 470, 34, t * 2.4);
+});
+// 9 · «طب والمص نفسه بيعمل إيه؟» — the baby's face, big, sucking
+var BF = [250, 330];
+shot(9, still(W0[0], W0[1], W0[2]), function (u, d, t) { return paper() + appear(at(u, 0, .5), babyBig(BF[0], BF[1], 6.2, { eyes: 1, mouth: "suck" }, t)) + G("", T("؟", 560, 640, 120, ORANGE, 800), at(u, .5, .3)); });
+// 10 · a steady rhythm; it calms him and cuts his crying
+function rhythm(x1, x2, y, t, k) {   // the suck rhythm: a bar for every suck, even and regular
+  k = clamp(k); if (k <= 0) return ""; var s = "", n = 9, w = (x2 - x1) / n;
+  for (var i = 0; i < n; i++) { var ph = t * .9 * 2 - i * .5, hgt = 18 + 42 * Math.abs(Math.sin(ph * Math.PI / 2)); s += G("", '<rect x="' + f(x1 + i * w + 6) + '" y="' + f(y - hgt) + '" width="' + f(w - 12) + '" height="' + f(hgt) + '" rx="4" fill="' + BLUE + '" stroke="' + INK + '" stroke-width="1.4"/>', clamp(k * n - i)); }
+  return s + '<path d="M' + f(x1) + ' ' + f(y) + ' H' + f(x2) + '" stroke="' + INK + '" stroke-width="2"/>';
+}
+shot(10, still(W0[0], W0[1], W0[2]), function (u, d, t) { return paper() + babyBig(BF[0], BF[1], 6.2, { eyes: 1, mouth: "suck" }, t) + rhythm(80, 560, 700, t, at(u, .1, 1)) + G("", T("منتظم", 320, 760, 26, BLUE, 800), at(u, .6, .3)); });
+shot([10, 1], still(W0[0], W0[1], W0[2]), function (u, d, t) {
+  var k = at(u, 0, d + .8); return paper() + babyBig(BF[0], BF[1], 6.2, { eyes: 1 - .35 * k, mouth: "suck" }, t) + rhythm(80, 560, 700, t, 1) + T("منتظم", 320, 760, 26, BLUE, 800) + chip("بيهدى", 500, 110, OLIVE, at(u, .1, .3));
+});
+shot([10, 2], still(W0[0], W0[1], W0[2]), function (u, d, t) {
+  var k = at(u, .2, d); var bars = ""; for (var i = 0; i < 5; i++) { var hgt = (100 - i * 18) * (1 - .25 * k) + 0; bars += R(450 + i * 30, 230 - hgt * (1 - k * (i / 6)), 20, hgt * (1 - k * (i / 6)), i < 2 ? ORANGE : "#d79a3a", 1.4, 3); }
+  return paper() + babyBig(BF[0], BF[1], 6.2, { eyes: .65, mouth: "suck" }, t) + rhythm(80, 560, 700, t, 1) + T("منتظم", 320, 760, 26, BLUE, 800) + iconBox(510, 170, 190, G("translate(-510 -170)", bars) + T("عياط", 0, 86, 20, ORANGE, 800), at(u, 0, .3)) + arrow(600, 100, 600, 240, ORANGE, 4, at(u, .4, .6));
+});
+// 11 · like rocking the cradle, only from the inside
+shot(11, still(W0[0], W0[1], W0[2]), function (u, d, t) { return paper() + appear(at(u, 0, .5), cradle(320, 380, 1.7, t)) + G("", T("هزّة", 320, 160, 34, BLUE, 800), at(u, .3, .3)); });
+shot([11, 1], still(W0[0], W0[1], W0[2]), function (u, d, t) {
+  return paper() + cradle(320, 380, 1.7, t) + T("هزّة", 320, 160, 34, BLUE, 800) + rhythm(80, 560, 700, t, 1) + iconBox(540, 150, 150, PERSON.baby({ x: 10, y: 0, s: 1.6, rot: -8, eyes: .6, mouth: "suck", suck: t * Math.PI * .9 }), at(u, .1, .3)) + G("", T("من جوه", 540, 260, 22, INK, 800), at(u, .3, .3));
+});
+// 12 · and sucking is work for a newborn — like doing sport: sweat, the battery runs down
+shot(12, still(W0[0], W0[1], W0[2]), function (u, d, t) { return paper() + babyBig(BF[0], BF[1], 6.2, { eyes: 1, mouth: "suck" }, t) + battery(500, 640, 1, 1.4); });
+shot([12, 2], still(W0[0], W0[1], W0[2]), function (u, d, t) {
+  var k = at(u, 0, d + 2), sw = ""; for (var i = 0; i < 3; i++) { var p = (t * .6 + i / 3) % 1; sw += G("", '<path d="M' + f(390 + i * 40) + ' ' + f(160 + p * 70) + ' q-8 14 0 20 q8 -6 0 -20 Z" fill="#9fd0e2" stroke="' + INK + '" stroke-width="1.4"/>', Math.sin(p * Math.PI)); }
+  return paper() + babyBig(BF[0], BF[1], 6.2, { eyes: 1 - .3 * k, mouth: "suck" }, t) + battery(500, 640, 1 - .75 * k, 1.4) + G("", sw, at(u, .1, .4)) + chip("مجهود", 150, 640, ORANGE, at(u, 0, .3));
+});
+shot([12, 3], still(W0[0], W0[1], W0[2]), function (u, d, t) {
+  var db = '<rect x="-46" y="-6" width="92" height="12" rx="4" fill="#5b5f66" stroke="' + INK + '" stroke-width="2"/>' + R(-54, -26, 16, 52, "#3a3d44", 2, 4) + R(38, -26, 16, 52, "#3a3d44", 2, 4) + R(-38, -18, 10, 36, "#3a3d44", 2, 3) + R(28, -18, 10, 36, "#3a3d44", 2, 3);
+  return paper() + babyBig(BF[0], BF[1], 6.2, { eyes: .55, mouth: "suck" }, t) + battery(500, 640, .25 - .05 * Math.sin(t * 2), 1.4) + chip("مجهود", 150, 640, ORANGE, 1) + iconBox(530, 140, 160, G("rotate(" + f(8 * Math.sin(t * 3)) + ")", db), at(u, 0, .3));
+});
+// 13 · «طب واللبن نفسه؟» — a milk drop
+shot(13, still(W0[0], W0[1], W0[2]), function (u, d, t) { var k = pop(at(u, 0, .5)); return paper() + G('translate(320 420) scale(' + f(k) + ') translate(-320 -420)', drop(320, 440 + 6 * Math.sin(t * 2), 120)) + G("", T("؟", 500, 260, 110, ORANGE, 800), at(u, .3, .3)); });
+// 14 · the milk reaches his stomach; the gut releases a hormone, CCK — the baby cut open in profile
+var CW = [320, 400, 1], CB = [cw([24, 180])[0], cw([24, 180])[1], 2.0];
+shot(14, still(CW[0], CW[1], CW[2]), function (u, d, t) { return paper() + appear(at(u, 0, .5), cutAt({ milk: at(u, .4, d) }, t)) + label(cw([14, 90])[0], cw([14, 90])[1], 530, 330, "المريء", INK, at(u, .6, .5), 20); });
+shot([14, 1], fly(CW, CB, 1.8), function (u, d, t) { return paper() + cutAt({ milk: 1, full: at(u, .2, d + 1) }, t) + (u > 1.9 ? label(cw([78, 150])[0], cw([78, 150])[1], 580, 330, "المعدة", OLIVE, at(u, 1.9, .5), 14) : ""); });
+shot([14, 2], still(CB[0], CB[1], CB[2]), function (u, d, t) { return paper() + cutAt({ milk: 1, full: .7, gut: at(u, 0, .6), cck: at(u, .3, 1) }, t) + label(cw([70, 220])[0], cw([70, 220])[1], 600, 600, "الأمعاء", OLIVE, at(u, .1, .5), 14); });
+shot([14, 3], still(CB[0], CB[1], CB[2]), function (u, d, t) { return paper() + cutAt({ milk: 1, full: .7, gut: 1, cck: 1 }, t) + chip("CCK", 300, 760, ORANGE, at(u, 0, .3), 18) + arrow(300, 742, 320, 720, ORANGE, 3, at(u, .3, .3)); });
+// 15 · the hormone tells the brain «that's enough» and brings on sleep — up the nerve, the brain glows, the eyes close
+shot(15, fly(CB, CW, 1.8), function (u, d, t) { return paper() + cutAt({ milk: 1, full: .7, gut: 1, cck: 1, nerve: at(u, .2, 1.2), run: at(u, 1, .5) }, t); });
+shot([15, 1], still(CW[0], CW[1], CW[2]), function (u, d, t) { return paper() + cutAt({ milk: 1, full: .7, gut: 1, cck: 1, nerve: 1, run: 1, brain: at(u, .3, .8) }, t) + tag("كفاية كده", 470, 120, at(u, .5, .3), 24, ORANGE) + label(cw([-20, -40])[0], cw([-20, -40])[1], 80, 70, "المخ", INK, at(u, .1, .5), 20); });
+shot([15, 2], still(CW[0], CW[1], CW[2]), function (u, d, t) { return paper() + cutAt({ milk: 1, full: .7, gut: 1, cck: 1, nerve: 1, run: 1, brain: 1, eyes: 1 - at(u, .1, .8) }, t) + tag("كفاية كده", 470, 120, 1, 24, ORANGE) + zz(cw([50, 0])[0] + 30, cw([50, 0])[1] - 30, t, at(u, .6, .4), 30); });
+// 16 · and the milk carries tryptophan; the body makes the sleep hormones from it
+shot(16, still(W0[0], W0[1], W0[2]), function (u, d, t) { return paper() + drop(320, 470, 170) + label(190, 520, 120, 690, "لبن", INK, at(u, .2, .5), 24); });
+shot([16, 1], still(W0[0], W0[1], W0[2]), function (u, d, t) {
+  var m = ""; [[260, 420, 10], [370, 500, 40], [300, 560, -20], [390, 400, 70]].forEach(function (q, i) { m += G("", trp(q[0], q[1] + 4 * Math.sin(t * 1.4 + i), 15, q[2] + 6 * Math.sin(t + i)), pop(at(u, i * .2, .4))); });
+  return paper() + drop(320, 470, 170, null, m) + label(300, 560, 150, 700, "تريبتوفان", ORANGE, at(u, .6, .5), 24);
+});
+shot([16, 2], fly(W0, [320, 393, .8], 1.8), function (u, d, t) {
+  var m = ""; [[260, 420, 10], [370, 500, 40], [300, 560, -20], [390, 400, 70]].forEach(function (q, i) { m += trp(q[0], q[1] + 4 * Math.sin(t * 1.4 + i), 15, q[2] + 6 * Math.sin(t + i)); });
+  return paper() + drop(320, 470, 170, null, m) + label(300, 560, 150, 700, "تريبتوفان", ORANGE, 1, 24) + arrow(320, 130, 320, 40, ORANGE, 6, at(u, 1.6, .5)) + (u > 2 ? chip("هرمونات النوم", 320, -10, BLUE, at(u, 2, .3), 24) + moonC(470, -10, 22) : "");
+});
+shot([16, 3], still(320, 393, .8), function (u, d, t) {
+  var m = ""; [[260, 420, 10], [370, 500, 40], [300, 560, -20], [390, 400, 70]].forEach(function (q, i) { m += trp(q[0], q[1] + 4 * Math.sin(t * 1.4 + i), 15, q[2] + 6 * Math.sin(t + i)); });
+  return paper() + drop(320, 470, 170, null, m) + label(300, 560, 150, 700, "تريبتوفان", ORANGE, 1, 24) + arrow(320, 130, 320, 40, ORANGE, 6, 1) + chip("هرمونات النوم", 320, -10, BLUE, 1, 24) + moonC(470 + 3 * Math.sin(t), -10, 22) + zz(500, -40, t, 1, 26);
+});
+// 17 · one feed brings it all together: a hug, a calm rhythm, a sleep hormone — back to the mother, he falls asleep
+function list3(u0, u, li) {   // the three checks, laid down one by one on the caption chunks of line 17
+  var c = window.CHUNKS[17], l = LN[17], s = "", items = [["حضن", OLIVE], ["حركة هادية", BLUE], ["هرمون نوم", ORANGE]];
+  var at3 = [l.start + (l.end - l.start) * c[2], l.start + (l.end - l.start) * c[2] + .6, l.start + (l.end - l.start) * c[3]];
+  items.forEach(function (q, i) { var k = at(window.__t - at3[i], 0, .3); s += chip(q[0], 130, 120 + i * 62, q[1], k, 22) + check(250, 122 + i * 62, .55, at(window.__t - at3[i], .2, .4), q[1]); });
+  return s;
+}
+shot(17, fly(NB, NW, 1.8), function (u, d, t) { return paper() + nurse({ eyes: 1 - .5 * at(u, 0, d) }, t) + list3(0, u); });
+shot([17, 2], still(NW[0], NW[1], NW[2]), function (u, d, t) { return paper() + nurse({ eyes: .5 - .5 * at(u, 1.2, 1.2), mouth: u > 2 ? "sleep" : "suck" }, t) + list3(0, u) + zz(BH[0] + 30, BH[1] - 40, t, at(u, 2.2, .5), 22); });
+// 18 · and you get sleepy too: oxytocin and prolactin calm you — fly in on her face
+function hormDots(t, k) {   // oxytocin and prolactin: dots released from the head, running down her neck into the body
+  var s = ""; for (var i = 0; i < 10; i++) { var p = (t * .45 + i / 10) % 1, sx = (hash(i) - .5) * 30; s += G("", C(MFACE[0] + sx * (1 - p) + (hash(i + 9) - .5) * 60 * p, MFACE[1] - 10 + p * 150, 3.6, ORANGE, .8), clamp(k) * Math.sin(p * Math.PI)); }
+  return s;
+}
+shot(18, fly(NW, NM, 1.8), function (u, d, t) { return paper() + nurse({ eyes: 0, mouth: "sleep", momEyes: .75 - .45 * at(u, .4, d) }, t) + zz(BH[0] + 30, BH[1] - 40, t, 1, 22); });
+shot([18, 2], still(NM[0], NM[1], NM[2]), function (u, d, t) { return paper() + nurse({ eyes: 0, mouth: "sleep", momEyes: .3, momMouth: "neutral" }, t) + hormDots(t, at(u, .1, .5)); });
+shot([18, 3], still(NM[0], NM[1], NM[2]), function (u, d, t) {
+  return paper() + nurse({ eyes: 0, mouth: "sleep", momEyes: .3, momMouth: u > 1.4 ? "yawn" : "neutral" }, t) + hormDots(t, 1) + chip("أوكسيتوسين", MFACE[0] - 68, MFACE[1] - 74, ORANGE, at(u, .1, .3), 10) + chip("برولاكتين", MFACE[0] + 70, MFACE[1] - 74, ORANGE, at(u, .6, .3), 10);
+});
+shot([18, 4], fly(NM, NW, 1.8), function (u, d, t) { return paper() + nurse({ eyes: 0, mouth: "sleep", momEyes: .2, momMouth: "smile" }, t) + zz(BH[0] + 30, BH[1] - 40, t, 1, 22) + zz(MFACE[0] + 40, MFACE[1] - 30, t + .7, at(u, .8, .5), 22); });
+// 19 · many mums think that if he's asleep he's full. No.
+shot(19, still(NW[0], NW[1], NW[2]), function (u, d, t) { return paper() + nurse({ eyes: 0, mouth: "sleep" }, t) + zz(BH[0] + 30, BH[1] - 40, t, 1, 22) + iconBox(530, 150, 170, glassG(0, -6, 1, .9) + T("شبع؟", 0, 74, 20, INK, 800), at(u, .9, .3)); });
+shot([19, 2], still(NW[0], NW[1], NW[2]), function (u, d, t) { return paper() + nurse({ eyes: 0, mouth: "sleep" }, t) + zz(BH[0] + 30, BH[1] - 40, t, 1, 22) + iconBox(530, 150, 170, glassG(0, -6, 1, .9) + T("شبع؟", 0, 74, 20, INK, 800), 1) + check(600, 90, .7, at(u, .2, .4), MUTE); });
+shot([19, 3], still(NW[0], NW[1], NW[2]), function (u, d, t) { return paper() + nurse({ eyes: 0, mouth: "sleep" }, t) + zz(BH[0] + 30, BH[1] - 40, t, 1, 22) + iconBox(530, 150, 170, glassG(0, -6, 1 - .6 * at(u, .2, .6), .9) + T("شبع؟", 0, 74, 20, INK, 800), 1) + cross(530, 150, 1.4, at(u, 0, .5)); });
+// 20 · sometimes he falls asleep from tiredness before he's full, especially in the first weeks
+shot(20, still(NW[0], NW[1], NW[2]), function (u, d, t) { return paper() + nurse({ eyes: 0, mouth: "sleep" }, t) + battery(110, 140, .15 + .05 * Math.sin(t * 3), 1.2) + T("تعبان", 110, 200, 22, ORANGE, 800) + iconBox(530, 150, 170, glassG(0, -6, .4, .9) + T("لسه", 0, 74, 20, ORANGE, 800), 1); });
+shot([20, 2], still(NW[0], NW[1], NW[2]), function (u, d, t) {
+  var cal = '<rect x="-48" y="-40" width="96" height="84" rx="6" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2.2"/><rect x="-48" y="-40" width="96" height="20" fill="' + ORANGE + '" stroke="' + INK + '" stroke-width="2.2"/>' + T("الأسابيع الأولى", 0, 18, 13, INK, 800);
+  return paper() + nurse({ eyes: 0, mouth: "sleep" }, t) + battery(110, 140, .15 + .05 * Math.sin(t * 3), 1.2) + T("تعبان", 110, 200, 22, ORANGE, 800) + iconBox(530, 150, 170, glassG(0, -6, .4, .9) + T("لسه", 0, 74, 20, ORANGE, 800), 1) + iconBox(110, 680, 150, cal, at(u, 0, .3));
+});
+// 21 · so if he wakes up hungry soon after, that's normal
+shot(21, still(NW[0], NW[1], NW[2]), function (u, d, t) { return paper() + nurse({ eyes: 0, mouth: "sleep" }, t) + iconBox(530, 150, 170, clockI(0, -10, 54, u * 4), 1) + zz(BH[0] + 30, BH[1] - 40, t, 1 - at(u, 1.2, .3), 22); });
+shot([21, 1], still(NW[0], NW[1], NW[2]), function (u, d, t) { return paper() + nurse({ eyes: .4, mouth: "cry", tears: at(u, .2, .4), brows: "worried", momMouth: "o" }, t) + wail(BH[0] + 24, BH[1] + 10, t, at(u, .1, .3)) + iconBox(530, 150, 170, glassG(0, -6, .1, .9) + T("جعان", 0, 74, 20, ORANGE, 800), at(u, 0, .3)); });
+shot([21, 2], still(NW[0], NW[1], NW[2]), function (u, d, t) { return paper() + nurse({ eyes: 1, mouth: "suck" }, t) + chip("طبيعي", 530, 150, OLIVE, at(u, 0, .3), 30) + check(530, 230, 1, at(u, .3, .4), OLIVE); });
+// 22 · bottom line: a hug like the womb, a calming suck, milk that brings the sleep hormone — numbered on the scene
+shot(22, still(NW[0], NW[1], NW[2]), function (u, d, t) { return paper() + nurse({ eyes: .8, mouth: "suck" }, t); });
+shot([22, 1], still(NW[0], NW[1], NW[2]), function (u, d, t) { return paper() + nurse({ eyes: .8, mouth: "suck" }, t) + callout("1", 170, 360, at(u, 0, .3), 22) + iconBox(110, 130, 150, G("scale(.28)", womb(0, 0, 235, t, { warm: 1 })), at(u, .2, .3)); });
+shot([22, 2], still(NW[0], NW[1], NW[2]), function (u, d, t) { return paper() + nurse({ eyes: .5, mouth: "suck" }, t) + callout("1", 170, 360, 1, 22) + iconBox(110, 130, 150, G("scale(.28)", womb(0, 0, 235, t, { warm: 1 })), 1) + callout("2", BH[0] + 50, BH[1] + 30, at(u, 0, .3), 22) + iconBox(320, 100, 150, rhythm(-60, 60, 30, t, 1), at(u, .2, .3)); });
+shot([22, 3], still(NW[0], NW[1], NW[2]), function (u, d, t) { return paper() + nurse({ eyes: .1, mouth: "sleep" }, t) + callout("1", 170, 360, 1, 22) + iconBox(110, 130, 150, G("scale(.28)", womb(0, 0, 235, t, { warm: 1 })), 1) + callout("2", BH[0] + 50, BH[1] + 30, 1, 22) + iconBox(320, 100, 150, rhythm(-60, 60, 30, t, 1), 1) + callout("3", 470, 330, at(u, 0, .3), 22) + iconBox(530, 130, 150, drop(-10, 20, 38) + moonC(34, -36, 16), at(u, .2, .3)) + zz(BH[0] + 30, BH[1] - 40, t, at(u, .8, .4), 22); });
+// 23 · the oddest: night milk is not day milk — melatonin at night, five times less in the day
+var DD = [180, 480], DN = [460, 480];
+function dayNight(u, kN, kNd, kD, kDd, kBar, t) {
+  var s = paper();
+  s += G("", sun(DD[0], 150, 38, t) + drop(DD[0], DD[1], 105, null, melDots(DD[0], DD[1] - 10, 70, 3, t, kDd)) + T("لبن النهار", DD[0], 640, 26, INK, 800), kD);
+  s += G("", '<circle cx="' + DN[0] + '" cy="150" r="60" fill="#2f3a4a" opacity=".12"/>' + moonC(DN[0] - 6, 150, 38) + drop(DN[0], DN[1], 105, "#eef2f5", melDots(DN[0], DN[1] - 10, 70, 15, t, kNd)) + T("لبن الليل", DN[0], 640, 26, BLUE, 800), kN);
+  if (kBar > 0) s += R(DN[0] - 40, 720 - 60 * kBar, 80, 60 * kBar, BLUE, 2) + R(DD[0] - 40, 720 - 12 * kBar, 80, 12 * kBar, BLUE, 2) + '<path d="M60 720 H580" stroke="' + INK + '" stroke-width="2"/>';
+  return s;
+}
+shot(23, still(W0[0], W0[1], W0[2]), function (u, d, t) { return dayNight(u, at(u, 0, .5), 0, 0, 0, 0, t); });
+shot([23, 1], still(W0[0], W0[1], W0[2]), function (u, d, t) { return dayNight(u, 1, 0, at(u, 0, .5), 0, 0, t); });
+shot([23, 2], still(W0[0], W0[1], W0[2]), function (u, d, t) { return dayNight(u, 1, at(u, .1, 1), 1, 0, 0, t) + label(DN[0] + 30, DN[1] - 30, 470, 290, "ميلاتونين", BLUE, at(u, 1, .5), 24); });
+shot([23, 3], still(W0[0], W0[1], W0[2]), function (u, d, t) { return dayNight(u, 1, 1, 1, 0, 0, t) + label(DN[0] + 30, DN[1] - 30, 470, 290, "ميلاتونين", BLUE, 1, 24) + chip("هرمون النوم", DN[0], 250, BLUE, at(u, 0, .3), 22); });
+shot([23, 4], still(W0[0], W0[1], W0[2]), function (u, d, t) { return dayNight(u, 1, 1, 1, at(u, .1, .6), 0, t) + chip("هرمون النوم", DN[0], 250, BLUE, 1, 22); });
+shot([23, 5], still(W0[0], W0[1], W0[2]), function (u, d, t) {   // the bar chart: melatonin in night milk vs day milk (about 7.3 vs 1.5 pg/mL)
+  var k = at(u, .1, 1), hN = 420 * k, hD = 84 * k, base = 650, s = paper();
+  s += moonC(DN[0] - 6, 130, 36) + sun(DD[0], 130, 34, t);
+  s += R(DN[0] - 70, base - hN, 140, hN, BLUE, 2.4, 4) + R(DD[0] - 70, base - hD, 140, hD, "#9fb8c9", 2.4, 4) + '<path d="M40 ' + base + ' H600" stroke="' + INK + '" stroke-width="2.4"/>';
+  s += T("الليل", DN[0], base + 44, 28, BLUE, 800) + T("النهار", DD[0], base + 44, 28, INK, 800);
+  s += G("", melDots(DN[0], base - hN / 2, 50, 10, t, 1), at(u, .6, .5)) + G("", N("×5", 300, 380, 80, ORANGE), at(u, 1, .4)) + arrow(DD[0] + 20, base - hD - 20, DN[0] - 80, base - hN + 40, ORANGE, 4, at(u, .8, .5));
+  return s;
+});
+// ── opening card, bumper and summary art ──
+window.SCENE = window.SCENE || {};
+SCENE.intro = function (svg, t, li) {
+  // line 0: the mother feeding him. line 1: his eyes close, z's. line 2: off the breast he wakes and cries
+  var l1 = LN[1], l2 = LN[2], cl = li >= 1 ? clamp((t - l1.start - .2) / .8) : 0, cry = li >= 2;
+  var o = cry ? { eyes: .3, mouth: "cry", tears: clamp((t - l2.start) / .5), brows: "worried", momMouth: "o", lift: -8 } : { eyes: 1 - cl, mouth: cl > .8 ? "sleep" : "suck" };
+  var s = '<g transform="translate(-12 -60) scale(.98)">' + nurse(o, t) + '</g>';
+  if (li === 1) s += zz(BH[0] + 20, BH[1] - 120, t, clamp((t - l1.start - .8) / .4), 26);
+  if (cry) s += '<g transform="translate(-12 -60) scale(.98)">' + wail(BH[0] + 24, BH[1] + 10, t, 1) + '</g>';
+  return s;
+};
+SCENE.bumper = function (u, t) {
+  return PERSON.baby({ x: 120, y: 112, s: 2.2, rot: -8, eyes: 0, mouth: "sleep" }) + zz(132, 70, t, 1, 18) + drop(34, 70, 18);
+};
+SCENE.outro = function (svg, u, t) {
+  return G("translate(18 21) scale(.36)", womb(200, 330, 235, t, { warm: 1 })) + callout("1", 30, 40, ease(u / .3)) +
+    G("translate(330 120)", PERSON.baby({ x: 30, y: 0, s: 1.7, rot: -8, eyes: .6, mouth: "suck", suck: t * Math.PI * .9 })) + rhythm(220, 380, 250, t, 1) + callout("2", 230, 60, ease(u / .3 - .5)) +
+    drop(510, 170, 58, null, melDots(510, 160, 36, 8, t, 1)) + moonC(570, 60, 20) + callout("3", 450, 60, ease(u / .3 - 1));
+};

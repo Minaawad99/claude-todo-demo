@@ -365,7 +365,8 @@ function person(o) {
   });
   // arms reaching up over the head (a stretch, a hand on the forehead) are drawn after the head
   var front = [arms[0] && arms[0].front, arms[1] && arms[1].front];
-  svg += (front[0] ? "" : armSvg[0]) + (front[1] ? "" : armSvg[1]) + headSvg + (front[0] ? armSvg[0] : "") + (front[1] ? armSvg[1] : "");
+  if (o.held != null) { var hs = typeof o.held === "function" ? o.held(J) : o.held; svg += headSvg + hs + armSvg[0] + armSvg[1]; }   // something held against the chest (a baby): over the torso, under the arms
+  else svg += (front[0] ? "" : armSvg[0]) + (front[1] ? "" : armSvg[1]) + headSvg + (front[0] ? armSvg[0] : "") + (front[1] ? armSvg[1] : "");
   return { svg: svg, joints: J };
 }
 // tween two poses (numbers, points and arrays blend; strings switch at the midpoint)
@@ -504,8 +505,67 @@ function personSide(o) {
 // how high the hips must be so the lower foot stands on the floor (for walking: no sinking, no floating)
 function sideHipY(o, floorY) { var p = personSide(Object.assign({}, o, { y: 0 })), lo = -1e9; ["foot0", "foot1"].forEach(function (k) { p.joints[k].forEach(function (q) { lo = Math.max(lo, q[1]); }); }); return floorY - lo; }
 
+
+/* ── a newborn baby, swaddled (added for «نوم النونو وهو بيرضع») ──
+   baby(o): o.x, o.y the centre of the head; o.s scale (same units as an adult: H = 400, so a newborn of about 50 cm is a
+   bundle of about 130 units and the head 34 units tall, a quarter of the body, as in a real newborn); o.rot (deg);
+   o.dir 1 = head on the right, face toward the right and the viewer (three-quarter), -1 = mirrored.
+   o.eyes 0 (asleep) .. 1 (open) · o.mouth "suck" | "sleep" | "cry" | "neutral" · o.suck: the sucking phase (radians; the
+   jaw and cheek move with it) · o.hand: false to hide the little fist by the chin · o.tears 0..1 · o.blanket: colour
+   · o.naked: no blanket (a body outline for cut-aways; o.skinOnly). Real newborn proportions: the eyes at the middle of the
+   head, a big cranium, a short nose, full cheeks, a short neck hidden in the swaddle. */
+function baby(o) {
+  o = o || {}; var s = o.s || 1, dir = o.dir || 1, c = Object.assign({}, PSN, o.colors || {}), sk = "#efbea2", skD = "#d39a7e", g = "";
+  var eo = o.eyes == null ? 1 : o.eyes, mo = o.mouth || "neutral", ph = o.suck || 0, jaw = mo === "suck" ? Math.abs(Math.sin(ph)) : 0;
+  var BL = o.blanket || "#e3ebef", BLD = "#c3d0d8", ST1 = "#8fb0c8", ST2 = "#e0a7a4";
+  // the swaddled body, going back (to the left) from the head; the hood round the back of the head
+  if (!o.naked) {
+    var body = [[-4, -21], [-30, -23], [-62, -22], [-90, -17], [-106, -7], [-108, 7], [-97, 17], [-68, 22], [-34, 23], [-6, 23], [10, 22]];
+    g += '<path d="' + pPath(body, true) + '" fill="' + BL + '" stroke="' + INK + '" stroke-width="2.2" stroke-linejoin="round"/>';
+    g += '<path d="' + pPath([[-60, 22], [-34, 23], [-6, 23], [10, 22], [-20, 14], [-56, 15]], true) + '" fill="' + BLD + '" opacity=".6"/>';
+    g += pLine([[-100, -11], [-94, 15]], ST1, 3) + pLine([[-93, -15], [-87, 18]], ST2, 3) + pLine([[-86, -17], [-80, 20]], ST1, 3);   // the striped edge of a hospital blanket
+    g += '<path d="' + pPath([[-14, 22], [-34, 2], [-62, -12], [-84, -20]], false) + '" stroke="' + BLD + '" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+         '<path d="' + pPath([[-40, 26], [-56, 10], [-78, 4]], false) + '" stroke="' + BLD + '" stroke-width="1.8" fill="none" stroke-linecap="round"/>';   // the wrap's folds
+    g += '<path d="' + pPath([[4, -23], [-10, -24], [-21, -14], [-24, 2], [-18, 17], [-4, 24], [10, 24]], false) + '" stroke="' + INK + '" stroke-width="2.2" fill="' + BL + '" stroke-linejoin="round"/>';   // hood
+  }
+  // the head: a big round cranium, the face low and to the front (three-quarter, looking right)
+  var head = [[-3, -17], [8, -17.5], [15.5, -11], [18.2, -2], [17.6, 7], [14, 14.5], [7.5, 18 + jaw * 1.2], [-1, 18.5], [-9, 15.5], [-15.5, 8], [-17.5, -2], [-14.5, -12]];
+  g += '<path d="' + pPath(head, true) + '" fill="' + sk + '" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+  g += '<path d="' + pPath([[-15, 6], [-10, 13], [-2, 17], [-8, 9], [-12, 0]], true) + '" fill="' + skD + '" opacity=".35"/>';   // shade under the back of the head
+  g += '<path d="M-9 0 C-14 -2 -15 6 -9.5 8 C-8 6 -8 2 -9 0 Z" fill="' + sk + '" stroke="' + INK + '" stroke-width="1.3"/>';   // ear
+  for (var h = 0; h < 5; h++) g += pLine([[-6 + h * 3.2, -16.8], [-4 + h * 3.6, -21 - (h % 2) * 1.5]], c.hair, 1.2);   // a few wisps of hair
+  // cheeks: full, blushed; the near cheek moves with the suck
+  g += '<ellipse cx="' + f(6 - jaw * .8) + '" cy="9.5" rx="' + f(5.2 - jaw * .8) + '" ry="3.6" fill="#e79a8a" opacity=".45"/>';
+  // eyes at the middle of the head
+  [[3.2, 2.4, 1], [13.4, 1.8, .82]].forEach(function (e) {
+    var ex = e[0], ey = e[1], w = 3.4 * e[2];
+    if (mo === "cry") g += pLine([[ex - w, ey + .6], [ex, ey - 1.6], [ex + w, ey + .6]], INK, 1.5);   // squeezed shut
+    else if (eo < .15) g += '<path d="M' + f(ex - w) + ' ' + f(ey) + ' Q' + f(ex) + ' ' + f(ey + 2.4) + ' ' + f(ex + w) + ' ' + f(ey) + '" stroke="' + INK + '" stroke-width="1.5" fill="none" stroke-linecap="round"/>' +
+      pLine([[ex - w * .5, ey + 1.6], [ex - w * .6, ey + 3]], INK, .9) + pLine([[ex + w * .2, ey + 1.9], [ex + w * .2, ey + 3.3]], INK, .9);   // asleep: a curved lid with lashes
+    else { var hh = 2.6 * eo; g += '<ellipse cx="' + f(ex) + '" cy="' + f(ey) + '" rx="' + f(w) + '" ry="' + f(hh) + '" fill="' + c.white + '" stroke="' + INK + '" stroke-width="1.3"/>' +
+      '<circle cx="' + f(ex + .4) + '" cy="' + f(ey + .2) + '" r="' + f(Math.min(2.2, hh)) + '" fill="#2f2620"/><circle cx="' + f(ex + 1) + '" cy="' + f(ey - .6) + '" r=".7" fill="#fff"/>' +
+      (eo < .7 ? '<path d="M' + f(ex - w - .4) + ' ' + f(ey - hh) + ' Q' + f(ex) + ' ' + f(ey - 3.6) + ' ' + f(ex + w + .4) + ' ' + f(ey - hh) + ' L' + f(ex + w + .4) + ' ' + f(ey - .4) + ' Q' + f(ex) + ' ' + f(ey - 3 + 3 * (1 - eo)) + ' ' + f(ex - w - .4) + ' ' + f(ey - .4) + ' Z" fill="' + sk + '" stroke="' + INK + '" stroke-width="1.2"/>' : ""); }   // a heavy lid when drowsy
+    g += pLine([[ex - w * .8, ey - 4.6 - (mo === "cry" ? -1 : 0)], [ex + w * .8, ey - 5.2 + (mo === "cry" ? 1.4 * (ex < 8 ? 1 : -1) : 0)]], c.hairL, 1, ' opacity=".7"');   // faint brows
+  });
+  // a small button nose
+  g += '<path d="M16.4 5 Q18.6 8.4 16 9.6 Q14.4 9.8 14.2 8.6" stroke="' + INK + '" stroke-width="1.3" fill="none" stroke-linecap="round"/>';
+  // mouth
+  if (mo === "suck") { var r = 1.6 + 1.3 * jaw; g += '<ellipse cx="12.2" cy="' + f(13.6 + jaw * .8) + '" rx="2.6" ry="' + f(r) + '" fill="#c46f68" stroke="' + INK + '" stroke-width="1.2"/><ellipse cx="12.2" cy="' + f(13.6 + jaw * .8) + '" rx="1.2" ry="' + f(r * .5) + '" fill="#5a2a26"/>'; }
+  else if (mo === "cry") g += '<path d="M7.5 12 Q12 10.5 16 12.5 Q15 19.5 11 19.8 Q7.4 19 7.5 12 Z" fill="#5a2a26" stroke="' + INK + '" stroke-width="1.3"/><path d="M8.6 17 Q11.4 15.6 14.6 17.4 Q12.6 19.4 9.6 18.6 Z" fill="#d77d78"/>';
+  else if (mo === "sleep") g += '<ellipse cx="12" cy="13.8" rx="1.8" ry="1.1" fill="#a65a54" stroke="' + INK + '" stroke-width="1"/>';
+  else g += '<path d="M9.6 13.4 Q12 14.8 14.6 13.4" stroke="' + INK + '" stroke-width="1.3" fill="none" stroke-linecap="round"/>';
+  if (o.tears) g += '<g opacity="' + f(o.tears) + '"><path d="M4 6 q-1.8 3.4 0 4.8 q1.8 -1.4 0 -4.8 Z" fill="#9fd0e2" stroke="' + INK + '" stroke-width=".8"/><path d="M17 5.6 q-1.6 3 0 4.3 q1.6 -1.3 0 -4.3 Z" fill="#9fd0e2" stroke="' + INK + '" stroke-width=".8"/></g>';
+  // a tiny fist by the chin: four curled fingers and the thumb over them
+  if (o.hand !== false && !o.naked) {
+    var hx = 15, hy = 23;
+    g += '<path d="' + pPath([[hx - 7, hy + 4], [hx - 7.5, hy - 2], [hx - 3, hy - 6], [hx + 3, hy - 6.4], [hx + 7.2, hy - 3], [hx + 7.4, hy + 3], [hx + 3, hy + 6], [hx - 3, hy + 6.2]], true) + '" fill="' + sk + '" stroke="' + INK + '" stroke-width="1.5"/>';
+    for (var k = 0; k < 4; k++) g += pLine([[hx - 3 + k * 2.6, hy - 6], [hx - 3.4 + k * 2.6, hy - 1.6]], skD, .9);   // the four curled fingers' creases
+    g += '<path d="M' + f(hx - 6) + ' ' + f(hy + 1) + ' Q' + f(hx) + ' ' + f(hy + 3.6) + ' ' + f(hx + 4.6) + ' ' + f(hy - .6) + '" stroke="' + INK + '" stroke-width="1.3" fill="' + sk + '"/><ellipse cx="' + f(hx + 4) + '" cy="' + f(hy - .2) + '" rx="1.1" ry=".8" fill="#f8dccd"/>';   // thumb and its nail
+  }
+  return '<g transform="translate(' + f(o.x || 0) + ' ' + f(o.y || 0) + ') rotate(' + f(o.rot || 0) + ') scale(' + f(dir * s) + ' ' + f(s) + ')">' + g + '</g>';
+}
 // export: window.PERSON for every skill; plain globals too where the name is free (the story kit has its own person())
-var API = { outfits: OUTFITS, front: person, side: personSide, walkPose: walkPose, sideHipY: sideHipY, mix: personMix, sofaFront: sofaFront, hand: pHand, head: pHead, colors: PSN,
+var API = { baby: baby, outfits: OUTFITS, front: person, side: personSide, walkPose: walkPose, sideHipY: sideHipY, mix: personMix, sofaFront: sofaFront, hand: pHand, head: pHead, colors: PSN,
   setInk: function (c) { INK = c; } };
 window.PERSON = API;
 [["person", person], ["personSide", personSide], ["walkPose", walkPose], ["sideHipY", sideHipY], ["personMix", personMix], ["sofaFront", sofaFront], ["pHand", pHand], ["pHead", pHead], ["PSN", PSN]].forEach(function (q) { if (!(q[0] in window)) window[q[0]] = q[1]; });

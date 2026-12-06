@@ -1,0 +1,27 @@
+# «ليه النونو بينام وهو بيرضع؟» — sources
+
+## The topic
+The user sent a Facebook reel on the same question (a presenter's talking-head video). We took only the question; the
+script, the explanation and the drawings are our own.
+
+## Facts (checked)
+- **CCK after breastfeeding:** Uvnäs-Moberg, Marchini & Winberg (1993), *Arch Dis Child* 68:46–48: plasma CCK in 58
+  four-day-old breastfed infants rises right after a feed, again at 30–60 min; the authors link it to post-feed
+  sleepiness (from animal data: CCK sedation via the vagus nerve). https://oa.mg/work/10.1136/adc.68.1_spec_no.46
+- **Melatonin in night milk:** Qin et al. (2019), *Sci Rep* 9:17932 (98 mothers, peak around 03:00);
+  night/day ratio about 5 (median 7.3 vs 1.5 pg/mL, Cohen Engler et al. 2012, *Eur J Pediatr* 171:729). Hence «أقل بخمس
+  مرات», not «مافيهوش». https://www.nature.com/articles/s41598-019-54530-2 · https://pubmed.ncbi.nlm.nih.gov/22205210/
+- **Tryptophan rhythm in milk and infant sleep:** Cubero et al. (2005), *Neuro Endocrinol Lett* 26:657.
+  https://pubmed.ncbi.nlm.nih.gov/16380706/
+- **Sucking calms and reduces crying:** non-nutritive sucking reduces crying in newborns (Cochrane reviews on
+  non-nutritive sucking for procedural pain); written as «بتهدّيه وبتقلّل عياطه», not as a heart-rate claim.
+- **The mother gets sleepy:** oxytocin and prolactin released during a feed are calming (Uvnäs-Moberg's work on
+  oxytocin; prolactin and sleep).
+
+## Drawings
+- Womb cut-open after «طب إزاي؟» v17 (videos/_reference/tabizzay/sheets/v17.jpg): red hatched wall, pale fluid, green
+  placenta, striped cord, fetus head down at term.
+- Head-and-body cut after v04 (brain cut in a profile head) with textbook infant anatomy: gullet, stomach on the left
+  under the ribs, coiled small intestine, the vagus nerve from the gut to the brainstem.
+- People: the shared person kit; the swaddled newborn `PERSON.baby` was added to the kit for this episode (a head a
+  quarter of the body, eyes at mid-head, a striped hospital blanket).

@@ -22,6 +22,7 @@ It is self-contained (its own helpers) and exposes `window.PERSON`:
 | `PERSON.side(o)` | the same person in profile: walking, bending, lying down (`rot: -90` = flat on his back) |
 | `PERSON.walkPose(phase, amp)` | a walking cycle for `side()`: legs and arms for one phase (radians) |
 | `PERSON.sideHipY(o, floorY)` | the hip height that puts the lower foot exactly on the floor (no sinking, no floating) |
+| `PERSON.baby(o)` | a swaddled newborn (added for «نوم النونو»): eyes open/asleep, `mouth: suck / sleep / cry`, tears, a little fist; real newborn proportions (head a quarter of the body). Hold it with `front({ held: PERSON.baby(…) })`: drawn over the torso, under the arms |
 | `PERSON.mix(a, b, k)` | tween two `front()` poses |
 | `PERSON.sofaFront(cx, floorY, w, s)` | a sofa at the same scale |
 | `PERSON.hand(...)`, `PERSON.head(...)` | a hand or a head alone, for close-ups |
