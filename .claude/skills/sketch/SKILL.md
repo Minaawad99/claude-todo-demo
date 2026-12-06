@@ -28,6 +28,30 @@ every episode.
    Facebook page) and YouTube Shorts. It copies the look, pacing and narration of the «طب إزاي؟» series: 20 reference videos, measured in
 `videos/_reference/tabizzay/STYLE.md`, with contact sheets, motion strips and transcripts. We make it under our own name.
 
+**Locked by the user after «الولادة الطبيعية ولا القيصري؟» (`videos/birth/`), for every video from now on, in this skill and every
+other («صبّت طريقة الرسم دي وطريقة الكتابة على الصور بالعربي والانجليزي»). Open `videos/birth/stills/sheet1–3.png` and
+`videos/birth/sketch/shots.js` before drawing, and make the new episode look like them:**
+1. **Solid, clear drawings.** Every part is traced from a real picture, filled, then given volume with `vol()` / `solid()`:
+   the gradient plus the «solid» edge filter (template.html; a soft shade inside the lower-right edge and a light inside the
+   upper-left one), which the template now lays on every `vol()` and `solid()` by itself. Thick ink outlines, inner detail
+   drawn (fibres, folds, hatching on the shade side). Never a flat shape with no volume.
+2. **Arabic labels on the drawings:** leader-line `label()` (dot on the part, line, name) in Noto Sans Arabic 700, 21–26 px,
+   coloured like the caption key word, with the paper halo the template now draws round every label so it reads over the
+   drawing; labels on the side with room so no name runs off the panel; `tag()` boxes for a hormone, a number or a warning.
+3. **Captions under the rule:** one short Arabic chunk at a time (Noto Sans Arabic, key words in colour) and the English line
+   under it from `en.txt` (slate blue Noto Sans, key words starred into the Arabic key colour), exactly as in the birth video.
+4. **The camera:** still on the drawing, then the «طب إزاي؟» fly in onto the part being talked about (`holdFly`, `camPath`
+   in the template). Any shot that would stand still more than ~2 s gets a fly, and the opening card shows its picture from
+   frame one, so `qa.py --steady` passes the first time.
+5. **Shading on everything, always (the user's rule: «أي صورة بترسمها تبان مجسمة»).** Shade each part by hand with
+   `vol()` / `solid()` (the gradient: light top-left, dark bottom-right, a darker hatched band on the shade side) and the
+   template's `autoShade()` puts the «solid» edge shading on every filled shape you forgot, in every frame, by itself (a clock
+   face, a box, a ball, a tag). Only a flat chart or diagram is kept flat, by wrapping it in `<g data-flat="1">`. Look at the
+   stills before rendering: if any part still reads flat, give it `vol()` and a shade band.
+6. **Real pictures** only in two places: a small framed «الصورة الحقيقية» box beside the drawing, and, when the user asks
+   for it, a vector picture with slight motion for a scene the sketch can't carry (the birth video's mother with the baby
+   on her chest and the operating room).
+
 **The reference episodes are `videos/tides/` (drawings) and `videos/laser-hair/` (the current pace: voice, short
 cuts, steady frame, calm life, flies in and out).** The tides files: Start every new episode from a copy of these files:
 - `script.txt` and `style.txt`;
@@ -66,6 +90,12 @@ Captions in short chunks: `"chunk": 3.5` in `CFG`, and `SPLIT` for any chunk ove
 - Check every fact. Tell the user which ones are surprising and that they were checked.
 - Run the script through the `humanizer` skill. Keep the series devices above word for word.
 - Give the script in one copy-ready code block, then commit it.
+
+**English subtitles under the Arabic → `videos/<slug>/en.txt` (fixed for every video, the user's rule, look «A»).**
+Right after the script, write one English line for each script line, in the same order: natural, simple English that
+says what the line says (not word for word), *stars* round the key words (they take the colour of the Arabic key words),
+`|` between caption chunks where the Arabic line has a SPLIT. The build reads it through `videos/_templates/en_subs.py` and shows it under the Arabic
+in every caption chunk, the hook card and the promise (slate blue Noto Sans, smaller). The summary card (`CFG["outro"]`) is hand-written: put `<span class="en">…</span>` under each Arabic point there too; the ask box already has its English. A build without `en.txt` prints a warning: never render a video without it. Check a frame of every kind of card.
 
 ## 2. Voice
 
@@ -135,7 +165,7 @@ python3 ../map_timing.py voice-raw.wav raw-timing.json voice.wav timing.js --max
     - accents only on what is being said: orange `#bd552f` for action, heat or the key number; olive `#5e653a` for the
       named part; slate blue `#4a6f8a` for water, air or the term;
     - muted body colours.
-  - **Lines and fills:** ink lines 1.5–2 px, flat fills, light hatching, no gradients, no cartoon faces.
+  - **Lines and fills:** ink lines 1.5–2 px, fills with **volume** (below), hatching on the shade side, no cartoon faces.
   - **Framing:** close-ups that the panel edge crops.
   - **Marks:**
     - leader-line labels (`label`);
@@ -151,6 +181,8 @@ python3 ../map_timing.py voice-raw.wav raw-timing.json voice.wav timing.js --max
   - **Flowing limbs:** each limb is one outline with the joints hidden inside it, never circles. A reaching arm is
     straight (`straight: true`).
   - **Hands and face:** five-finger hands with nails, in the right pose. The face shows every reaction.
+  - **Shaded and solid:** the kit shades every man and woman itself (light top-left, shade bottom-right on each limb,
+    the head and the trunk), front and side. Leave it on; `vol: false` only for a tiny silhouette.
   - **Placing him:** put hands on the real spot (forehead, throat, belly). Furniture is to the same scale. Keep him
     breathing and blinking.
   - **Clothes follow the topic:** dress every person for who they are in this video with `outfit` (presets `home`,
@@ -159,6 +191,24 @@ python3 ../map_timing.py voice-raw.wav raw-timing.json voice.wav timing.js --max
 
   The old flat salmon `fig()` from `videos/choking/` is retired for new episodes. A body cut (throat, lungs) still uses
   the real anatomy from a reference picture (`throat()` in `videos/choking/sketch/shots.js`), placed in or beside this person.
+- **Draw as close to the real thing as possible (the user's fixed rule after «الولادة», approved on the 20 s sample;
+  don't wait to be told "more detail" again).** For every object, organ, machine or animal:
+  1. **Find real images** of it (a real photo and a labelled diagram, e.g. Magnific `stock_search`), save them in the
+     episode's `img/` (originals gitignored) and note them in `refs/SOURCES.md`.
+  2. **Trace the outline** from the real image: `python3 ../../_templates/sketch/tools/trace.py IMG --box … --color …
+     --n 60 --out part.json --grid grid.png`. Draw it with `CRd(pts, true)` / `solid(pts, fill)`: a smooth curve through the
+     traced points, never boxes, circles or tubes standing in for a real shape.
+  3. **Put in every real inner detail**, placed by reading the `--grid` close-up: e.g. a vertebra has its spongy body,
+     the disc, the arch and spinous process; a uterus its muscle wall with fibres, lining and fluid; a placenta its lobes
+     and vessels; a cord its jelly and three twisting vessels; a baby its curled real pose, a thigh, knee, foot with toes,
+     a fist with fingers, a face with a closed eye, nose, lips, ear. Limbs taper and bulge like real ones, never pipes.
+  4. **Give every part volume:** `solid()` or `vol(pts, "vol" | "volSoft" | "volIn")` (light from the top-left, shade
+     on the bottom-right, from the template's gradients), plus `shadeBand()` hatching clipped (`clipPts`) to the shade
+     side, and a shine on wet or glossy parts. Nothing flat.
+  5. **Keep living things moving a little** (`alive(t, seed, amp, speed)`): a body or organ that breathes, a baby that
+     turns and kicks, a cord that sways, specks drifting in a fluid. Never a frozen picture of something alive.
+  6. **Check it beside the real image** (a preview page and a screenshot) before building the shots. The reference:
+     `videos/birth-sample/sketch/draw.js` (`pregCut`, `spine`, `placenta`, `cord`, `baby`, `pelvis`).
 - **Shots:** one `shot()` per idea, usually per line, sometimes per caption chunk (`[line, chunk]`).
   - Transitions: `tr: "fade"`, or `"in"` / `"out"` when the camera flies into a detail or pulls back. There are no hard cuts.
   - `hud(from, to, draw)` holds a dial, chip or checklist over several shots.
@@ -258,6 +308,8 @@ python3 qa.py <fixed.mp4> --steady
 - Without music the mix sits about 1.5 dB lower, hence `volume=1.6dB` before the limiter (choking: -15.3 LUFS, PASS).
 
 ## 7. Cover and titles (always, right after the video)
+
+**Cover text, in every skill and on any picture (the user's fixed rule after the birth cover):** the text layout and fonts of `brand/eh-elhekaya/cover-text-template.html` (copy it; its comment lists every size and place): a dark pill «إيه الحكاية؟», the headline on one line in Lalezar, white with the key words yellow, one yellow Lalezar line under it, the picture right under that, a big Lalezar line near the bottom and a white rounded box with the punch line, dark bands top and bottom. Headline and subject inside y 120–805 (Instagram grid and TikTok picker both show it). This replaces any other cover-text font or position given below; the picture itself still follows this skill.
 
 Send the cover and all the titles together with the finished video, in the same reply, without being asked and without
 waiting for recorded sounds (the user confirmed this again after «لو عربيتك وقعت في المية»). Sounds can be swapped in

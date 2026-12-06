@@ -7,6 +7,11 @@ description: |
   "animation style", or asks for a new «إيه الحكاية؟» video without naming another style.
 ---
 
+**The look of «الولادة» (`videos/birth/`) is locked for every video in this skill too (the user's rule):** drawings as solid and
+clear as there (real traced shapes, every part shaded so it looks solid: gradient volume plus the «solid» edge filter, thick ink lines, inner detail; nothing left flat), Arabic names on
+the drawings with a halo so they read, and the Arabic caption with the English line from `en.txt` under it. See the list
+«Locked after الولادة» in `.claude/skills/sketch/SKILL.md` and `videos/birth/stills/sheet1–3.png`; draw it in this skill's own style.
+
 # «إيه الحكاية؟» — the animation (cartoon-panel) style
 
 **Reference before every drawing (the user's rule for every skill):** before you draw any object, body part, machine, place or scene, look it up in `videos/_reference/README.md` (a subject index of the 34 reference videos and of our own episodes), open the frames that show it and see how it was cut open, labelled and framed. Then draw it in this skill's own style. Never copy a drawing.
@@ -46,6 +51,12 @@ question whether to run it in quick mode or with the full checks. Quick mode is 
 - Run the script through the `humanizer` skill before showing it (the user asks for this every time), keeping lines 3 and 24
   word for word. Give the script in one copy-ready code block.
 - Commit the script, then give the user the voice settings below (the Style text in its own code block).
+
+**English subtitles under the Arabic → `videos/<slug>/en.txt` (fixed for every video, the user's rule, look «A»).**
+Right after the script, write one English line for each script line, in the same order: natural, simple English that
+says what the line says (not word for word), *stars* round the key words (they take the colour of the Arabic key words),
+`|` between caption chunks (not needed here: the whole line shows). The build reads it through `videos/_templates/en_subs.py` and shows it under the Arabic
+under the caption line in light slate blue (yellow key words), set by `videos/monorail/cartoon/` (copy its `build.py` and `template.html`). A build without `en.txt` prints a warning: never render a video without it. Check a frame of every kind of card.
 
 ## 2. Voice (generated here with the Gemini TTS API: the user's choice)
 
@@ -209,6 +220,8 @@ If it fails, fix the named seconds and render again. Send the mp4 with SendUserF
 code. Keep mix.wav and the mp4 in the scratchpad, not in the repo.
 
 ## 9. Cover and titles (when the user asks)
+
+**Cover text, in every skill and on any picture (the user's fixed rule after the birth cover):** the text layout and fonts of `brand/eh-elhekaya/cover-text-template.html` (copy it; its comment lists every size and place): a dark pill «إيه الحكاية؟», the headline on one line in Lalezar, white with the key words yellow, one yellow Lalezar line under it, the picture right under that, a big Lalezar line near the bottom and a white rounded box with the punch line, dark bands top and bottom. Headline and subject inside y 120–805 (Instagram grid and TikTok picker both show it). This replaces any other cover-text font or position given below; the picture itself still follows this skill.
 
 - **Cover:** copy `brand/eh-elhekaya/cover-container-ship-tiktok.html` (the tunnel cover's layout with the title already in
   Noto) to `cover-<slug>-tiktok.html`. **Every cover's title and sub-title are in Noto Sans Arabic, never Aref Ruqaa** (the user's

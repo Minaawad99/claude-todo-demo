@@ -240,6 +240,22 @@ function pHat(kind, c, side) {
   return "";
 }
 var PLEGS = { stand: { k: [[-1.5, 98], [1.5, 98]], a: [[-1, 196], [1, 196]] }, sit: { k: [[-10, 18], [10, 18]], a: [[-11, 102], [11, 102]] } };
+// ── volume (the user's rule: every drawing is shaded so it looks solid): one filter over the whole figure. Light from the
+// top-left, shade on the bottom-right edge of every limb, the head and the trunk, both fading in from the outline, so an
+// arm, a leg or a cheek reads round. u = drawing units per body unit (s in front view, 1 in side view's local space).
+// o.vol: false turns it off; a number scales its strength (default 1).
+function pVol(svg, u, o) {
+  if (o.vol === false) return svg;
+  var k = o.vol == null ? 1 : +o.vol, id = "pvol" + Math.round(u * 100) + "_" + Math.round(k * 100), b = 5 * u, d = 4.5 * u;
+  return '<defs><filter id="' + id + '" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">' +
+    '<feGaussianBlur in="SourceAlpha" stdDeviation="' + f(b) + '" result="bl"/>' +
+    '<feOffset in="bl" dx="' + f(-d) + '" dy="' + f(-d) + '" result="up"/><feComposite in="SourceAlpha" in2="up" operator="out" result="sm"/>' +
+    '<feFlood flood-color="#2a2016" flood-opacity="' + f(.42 * k) + '"/><feComposite in2="sm" operator="in" result="shade"/>' +
+    '<feOffset in="bl" dx="' + f(d) + '" dy="' + f(d) + '" result="dn"/><feComposite in="SourceAlpha" in2="dn" operator="out" result="lm"/>' +
+    '<feFlood flood-color="#fff" flood-opacity="' + f(.34 * k) + '"/><feComposite in2="lm" operator="in" result="light"/>' +
+    '<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/><feMergeNode in="light"/></feMerge>' +
+    '<feComposite in2="SourceAlpha" operator="in"/></filter></defs><g filter="url(#' + id + ')">' + svg + '</g>';
+}
 function person(o) {
   var s = o.s || 1, c = {}, k; for (k in PSN) c[k] = PSN[k];
   var OF = pOutfit(o, c); o = Object.assign({}, o, { _of: OF });
@@ -367,7 +383,7 @@ function person(o) {
   var front = [arms[0] && arms[0].front, arms[1] && arms[1].front];
   if (o.held != null) { var hs = typeof o.held === "function" ? o.held(J) : o.held; svg += headSvg + hs + armSvg[0] + armSvg[1]; }   // something held against the chest (a baby): over the torso, under the arms
   else svg += (front[0] ? "" : armSvg[0]) + (front[1] ? "" : armSvg[1]) + headSvg + (front[0] ? armSvg[0] : "") + (front[1] ? armSvg[1] : "");
-  return { svg: svg, joints: J };
+  return { svg: pVol(svg, s, o), joints: J };
 }
 // tween two poses (numbers, points and arrays blend; strings switch at the midpoint)
 function personMix(a, b, k) {
@@ -500,7 +516,7 @@ function personSide(o) {
   // world positions of the joints, for props and the floor contact
   function W(p) { var a = (o.rot || 0) * Math.PI / 180, x = p[0] * s * dir, y = p[1] * s; return [o.x + x * Math.cos(a) - y * Math.sin(a), o.y + x * Math.sin(a) + y * Math.cos(a)]; }
   var JW = {}; for (k in J) if (Array.isArray(J[k]) && typeof J[k][0] === "number") JW[k] = W(J[k]); JW.foot0 = J.foot0.map(W); JW.foot1 = J.foot1.map(W);
-  return { svg: '<g transform="' + tr + '">' + body + '</g>', joints: JW };
+  return { svg: '<g transform="' + tr + '">' + pVol(body, 1, o) + '</g>', joints: JW };
 }
 // how high the hips must be so the lower foot stands on the floor (for walking: no sinking, no floating)
 function sideHipY(o, floorY) { var p = personSide(Object.assign({}, o, { y: 0 })), lo = -1e9; ["foot0", "foot1"].forEach(function (k) { p.joints[k].forEach(function (q) { lo = Math.max(lo, q[1]); }); }); return floorY - lo; }
@@ -562,7 +578,7 @@ function baby(o) {
     for (var k = 0; k < 4; k++) g += pLine([[hx - 3 + k * 2.6, hy - 6], [hx - 3.4 + k * 2.6, hy - 1.6]], skD, .9);   // the four curled fingers' creases
     g += '<path d="M' + f(hx - 6) + ' ' + f(hy + 1) + ' Q' + f(hx) + ' ' + f(hy + 3.6) + ' ' + f(hx + 4.6) + ' ' + f(hy - .6) + '" stroke="' + INK + '" stroke-width="1.3" fill="' + sk + '"/><ellipse cx="' + f(hx + 4) + '" cy="' + f(hy - .2) + '" rx="1.1" ry=".8" fill="#f8dccd"/>';   // thumb and its nail
   }
-  return '<g transform="translate(' + f(o.x || 0) + ' ' + f(o.y || 0) + ') rotate(' + f(o.rot || 0) + ') scale(' + f(dir * s) + ' ' + f(s) + ')">' + g + '</g>';
+  return pVol('<g transform="translate(' + f(o.x || 0) + ' ' + f(o.y || 0) + ') rotate(' + f(o.rot || 0) + ') scale(' + f(dir * s) + ' ' + f(s) + ')">' + g + '</g>', s * .45, o);   // shaded like every person in the kit
 }
 // export: window.PERSON for every skill; plain globals too where the name is free (the story kit has its own person())
 var API = { baby: baby, outfits: OUTFITS, front: person, side: personSide, walkPose: walkPose, sideHipY: sideHipY, mix: personMix, sofaFront: sofaFront, hand: pHand, head: pHead, colors: PSN,

@@ -2,15 +2,15 @@
 CFG = {
     "title": "ليه النونو بينام وهو بيرضع؟",
     "category": "أم وطفل",
-    "libs": [],
+    "libs": ["../../birth/sketch/draw.js"],
     "chunk": 3.5,
     "outro": '<div class="q">ليه النونو بينام وهو بيرضع؟</div><div class="art"><svg id="outroArt" viewBox="0 0 600 280"></svg></div>'
              '<div class="leg"><span><b>1</b>حضن شبه الرحم</span><span><b>2</b>مص منتظم</span><span><b>3</b>هرمونات النوم في اللبن</span></div>'
-             '<div class="stat"><div class="n" dir="ltr">×5</div><div class="t">ميلاتونين في لبن الليل<br>أكتر من لبن النهار</div></div>'
+             '<div class="stat"><div class="n" dir="ltr">×5</div><div class="t">ميلاتونين في لبن الليل<br>أكتر من لبن النهار<span class="en">more melatonin in night milk</span></div></div>'
              '<div class="pts">1. الحضن بيرجّعه لجو الرحم: دفا، وضمة، ودقات قلبك.<br>'
-             '2. المص المنتظم بيهدّيه، وهو مجهود على مولود صغير.<br>'
-             '3. اللبن بيطلّع هرمون CCK في أمعاؤه، وفيه تريبتوفان بيتعمل منه هرمونات النوم.'
-             '<div class="more">معلومة زيادة: لو نام بسرعة وصحي جعان، ده طبيعي، خصوصًا في الأسابيع الأولى.</div></div>',
+             '2. المص المنتظم بيهدّيه، وهو مجهود على مولود صغير.<span class="en">Steady sucking calms him, and it is hard work for a newborn.</span>'
+             '3. اللبن بيطلّع هرمون CCK في أمعاؤه، وفيه تريبتوفان بيتعمل منه هرمونات النوم.<span class="en">Milk sets off CCK in his gut and carries tryptophan for sleep hormones.</span>'
+             '<div class="more">معلومة زيادة: لو نام بسرعة وصحي جعان، ده طبيعي، خصوصًا في الأسابيع الأولى.<span class="en">Bonus: falling asleep fast and waking up hungry is normal, especially in the first weeks.</span></div></div>',
 }
 CAPTEXT = {
     4: "طب أول حاجة: النونو قضى 9 شهور جوه بطنك.",

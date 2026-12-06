@@ -7,6 +7,11 @@
   and side view (walking, lying flat). No other way of drawing people. **The clothes change with every topic** (doctor's lab
   coat, worker's vest and hard hat, pilot's uniform, period clothes in a story): pick an `outfit` preset or build one, and add
   any missing outfit to the kit; the body, face and hands stay the same.
+- **Every drawing, in every style and every skill, is as close to the real thing as possible, without being asked**
+  (the user's fixed rule after «الولادة», `videos/birth-sample/`): find real images, trace the outline
+  (`videos/_templates/sketch/tools/trace.py`), draw every real inner detail, shade every part so it looks solid
+  (`vol()` / `solid()` in the template helpers; the person kit shades every man and woman itself), and keep living things
+  moving a little (breathing, a turn, a kick, a sway). Never boxes, pipes or flat shapes standing in for real ones.
 - **The reference videos are the model for how anything is drawn, in every style and every skill:** before drawing any
   object or scene, look it up in `videos/_reference/README.md` (subject index of the 20 «طب إزاي؟» videos, the 14 «لو»
   videos and our own episodes; the big media sits in the private repo `Minaawad99/claude-media`), look at how it was
@@ -16,8 +21,24 @@
   shared person kit; **no background music** (narrator plus sound effects only, unless the user asks for music in that video); Claude makes the effects and asks the user
   for any real recording it needs; and every video ends with the reel cover and the TikTok, Instagram (shared to Facebook)
   and YouTube Shorts titles, without being asked.
+- **The look of «الولادة» (`videos/birth/`) is locked for every new video, in every skill** (the user's rule): solid drawings
+  traced from real pictures with `vol()` / `solid()` (gradient plus the «solid» edge filter, now in the sketch template),
+  shading on every shape (the template's `autoShade()` shades any filled shape left flat; keep only charts flat with `data-flat`),
+  Arabic leader-line labels with a paper halo, one Arabic caption chunk at a time with the English line from `en.txt`
+  under it, and the «طب إزاي؟» hold-then-fly camera (`holdFly`, `camPath`). Look at `videos/birth/stills/sheet1–3.png`
+  before drawing; the details are in the sketch skill's «Locked after الولادة» list.
+- **Every reel cover, in every skill and on any picture, uses one text style** (the user's rule after the birth cover,
+  `brand/eh-elhekaya/cover-birth-gemini-tiktok.html`): copy `brand/eh-elhekaya/cover-text-template.html` and change only
+  the picture and the words. Dark pill «إيه الحكاية؟», the headline on one line in Lalezar (white, key words yellow), a yellow
+  Lalezar line under it, the picture right under that, a big Lalezar line near the bottom and a white rounded box with the
+  punch line. Headline and subject stay inside y 120–805 of 960 so both the Instagram grid and TikTok's cover picker show them.
   The reference episode is «المد والجزر» (`videos/tides/`), the shared template `videos/_templates/sketch/`
   (its README lists the drawing helpers), the sound kit `videos/_templates/sketch/sfx/`.
+- **English subtitles under the Arabic, in every video and every skill, without being asked** (the user's rule, look «A»
+  chosen from the samples): each episode has `videos/<slug>/en.txt`, one English line per script line with *key words*
+  starred; every build (sketch template, `monorail/cartoon`, `solar-building/law`, `titanic/film`) shows it under the
+  Arabic captions through `videos/_templates/en_subs.py`: slate blue Noto Sans on light cards, a lighter blue on dark ones,
+  key words in the Arabic key colour.
 - **Sound without asking: sound effects only, in every video and every skill.** No background music of any kind
   unless the user asks for it for that video.
   `videos/audio/sfx.py` leaves music out unless run with `--music`; never pass it on your own.

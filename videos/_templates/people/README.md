@@ -35,6 +35,10 @@ its own `person()`, so in `story-2d` always call `PERSON.front` / `PERSON.side`.
 
 ## The rules it keeps (keep them when you pose it)
 
+0. **Shaded and solid** (the user's rule after «الولادة»): `front()` and `side()` put one volume filter over the whole
+   figure, light from the top-left and shade on the bottom-right edge of every limb, the head and the trunk, so the
+   body reads round. It is on by default; `vol: 0.6` softens it, `vol: false` turns it off (only for tiny figures).
+
 1. **Real proportions** (Drillis & Contini, H = 400 units at s = 1):
    - heights: hip joint 0.52H, shoulder joint 0.818H, chin 0.87H;
    - segment lengths: thigh 0.245H, shank 0.246H, upper arm 0.186H, forearm 0.146H, hand 0.108H;

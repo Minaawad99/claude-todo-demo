@@ -1,0 +1,23 @@
+Put a *solar panel* on the roof, wire it to a bulb, and you've got power from the sun.
+But the problem is: the first cloud turns the bulb off, and at night there's no light at all.
+So you put a *battery* between the panel and the bulb, to store the day's power for the night.
+But keep charging a full battery and it overheats and dies; drain it to empty and it dies too.
+So you add a small box in the middle that cuts the charge when it's full and stops before it's empty: the *charge controller*.
+But one panel gives about *500 watts*; a fridge alone needs about 150, and an AC more than a thousand.
+So you line up many panels side by side and connect them, so their power adds up.
+But if the panels lie flat on the roof, the sun hits them at a slant and they make less.
+So you mount them on frames tilted about *30 degrees*, facing *south*.
+But panels make direct current, and home appliances run on current that flips back and forth 50 times a second.
+So you install a box that flips the current: the *inverter*.
+But the moment the AC motor starts, it pulls several times its normal current, and a small inverter trips.
+So you pick an inverter bigger than your load, to handle that surge.
+But Egypt's dust settles on the panels; in a test near Cairo they lost about *a quarter* of their power in six weeks without cleaning.
+So you run a water line to the roof and wash them regularly with a soft mop.
+The strange part: many people think panels make more in the peak of summer heat.
+The truth is a panel can heat up to *65 degrees* and lose about *16 percent* of its power.
+So you leave a gap under the panels, so air passes and cools them.
+But ordinary lead batteries last only a few hundred charges, then they die.
+So you choose *lithium iron phosphate* batteries, which last *thousands* of charges.
+All that's left is a *ground wire* to protect you from lightning, and a screen showing every watt.
+And *congratulations*: you lit up the whole building with the sun, by yourself.
+Tell us: what story do you want next time?
