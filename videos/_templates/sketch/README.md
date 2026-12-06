@@ -115,3 +115,10 @@ cp videos/tides/sketch/{episode.py,shots.js} videos/<الحلقة>/sketch/   # �
 - منظر من قدام ومنظر من الجنب، للمشي وللنوم فارد ضهره.
 
 `fig()` القديمة بتاعة حلقة الشرقة مبقتش تُستعمل في الحلقات الجديدة.
+
+## Shading on everything (the user's rule)
+
+`autoShade(root)` runs on every panel frame: each filled closed shape over 22 units that has no shading yet gets a copy with the
+«solid» edge filter (`template.html`): a soft shade inside its lower-right edge and a light inside its upper-left one. `vol()` and
+`solid()` add the same filter themselves. Wrap a flat chart or diagram in `<g data-flat="1">` to keep it flat. Leader-line `label()`s
+have a paper halo; `holdFly()` / `camPath()` give the «طب إزاي؟» hold-then-fly camera.

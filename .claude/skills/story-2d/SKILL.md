@@ -13,7 +13,7 @@ description: |
 ---
 
 **The look of «الولادة» (`videos/birth/`) is locked for every video in this skill too (the user's rule):** drawings as solid and
-clear as there (real traced shapes, gradient volume plus the «solid» edge filter, thick ink lines, inner detail), Arabic names on
+clear as there (real traced shapes, every part shaded so it looks solid: gradient volume plus the «solid» edge filter, thick ink lines, inner detail; nothing left flat), Arabic names on
 the drawings with a halo so they read, and the Arabic caption with the English line from `en.txt` under it. See the list
 «Locked after الولادة» in `.claude/skills/sketch/SKILL.md` and `videos/birth/stills/sheet1–3.png`; draw it in this skill's own style.
 

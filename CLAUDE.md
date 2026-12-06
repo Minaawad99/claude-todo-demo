@@ -23,6 +23,7 @@
   and YouTube Shorts titles, without being asked.
 - **The look of «الولادة» (`videos/birth/`) is locked for every new video, in every skill** (the user's rule): solid drawings
   traced from real pictures with `vol()` / `solid()` (gradient plus the «solid» edge filter, now in the sketch template),
+  shading on every shape (the template's `autoShade()` shades any filled shape left flat; keep only charts flat with `data-flat`),
   Arabic leader-line labels with a paper halo, one Arabic caption chunk at a time with the English line from `en.txt`
   under it, and the «طب إزاي؟» hold-then-fly camera (`holdFly`, `camPath`). Look at `videos/birth/stills/sheet1–3.png`
   before drawing; the details are in the sketch skill's «Locked after الولادة» list.

@@ -43,7 +43,12 @@ other («صبّت طريقة الرسم دي وطريقة الكتابة على 
 4. **The camera:** still on the drawing, then the «طب إزاي؟» fly in onto the part being talked about (`holdFly`, `camPath`
    in the template). Any shot that would stand still more than ~2 s gets a fly, and the opening card shows its picture from
    frame one, so `qa.py --steady` passes the first time.
-5. **Real pictures** only in two places: a small framed «الصورة الحقيقية» box beside the drawing, and, when the user asks
+5. **Shading on everything, always (the user's rule: «أي صورة بترسمها تبان مجسمة»).** Shade each part by hand with
+   `vol()` / `solid()` (the gradient: light top-left, dark bottom-right, a darker hatched band on the shade side) and the
+   template's `autoShade()` puts the «solid» edge shading on every filled shape you forgot, in every frame, by itself (a clock
+   face, a box, a ball, a tag). Only a flat chart or diagram is kept flat, by wrapping it in `<g data-flat="1">`. Look at the
+   stills before rendering: if any part still reads flat, give it `vol()` and a shade band.
+6. **Real pictures** only in two places: a small framed «الصورة الحقيقية» box beside the drawing, and, when the user asks
    for it, a vector picture with slight motion for a scene the sketch can't carry (the birth video's mother with the baby
    on her chest and the operating room).
 

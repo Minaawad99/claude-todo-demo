@@ -105,6 +105,29 @@ function still(x, y, z) { return function () { return [x, y, z || 1]; }; }
 var XF = 0.45;   // crossfade length (s)
 window.SCENE = window.SCENE || {};
 window.__t = 0;
+// autoShade(root): the user's rule — every drawing looks solid, even a shape drawn without vol(). After a frame is built, every
+// filled closed shape (path, ellipse, circle, rect, polygon) bigger than 22 units that has no shading yet gets a copy with the
+// «solid» edge filter on top (shade inside the lower-right edge, light inside the upper-left). Skipped: text, images, lines,
+// see-through fills, anything under a filter (the person kit shades itself), shapes vol()/solid() already shaded, the paper,
+// and anything inside an element with data-flat (use it for a flat diagram, a chart, a caption box).
+function autoShade(root) {
+  if (!root || !root.querySelectorAll) return;
+  var els = root.querySelectorAll("path,ellipse,circle,rect,polygon");
+  for (var i = 0; i < els.length; i++) {
+    var e = els[i], fill = e.getAttribute("fill"), st = e.getAttribute("style") || "";
+    if (fill == null && !/fill:/.test(st)) continue;
+    if (!fill || fill === "none" || /^url\(/.test(fill) || fill === "transparent" || e.hasAttribute("filter")) continue;
+    if (+(e.getAttribute("opacity") || 1) < .35 || +(e.getAttribute("fill-opacity") || 1) < .35) continue;
+    if (e.closest("defs,clipPath,mask,pattern,[filter],[data-flat],text")) continue;
+    var n1 = e.nextElementSibling, n2 = n1 && n1.nextElementSibling;
+    if ((n1 && /sol/.test(n1.getAttribute("filter") || "")) || (n2 && /sol/.test(n2.getAttribute("filter") || "") && n2.getAttribute("d") === e.getAttribute("d"))) continue;
+    var b; try { b = e.getBBox(); } catch (x) { continue; }
+    if (b.width < 22 || b.height < 22 || b.width > 1200 || b.height > 1200) continue;
+    var c = e.cloneNode(false); c.removeAttribute("stroke"); c.removeAttribute("stroke-width"); c.removeAttribute("style"); c.removeAttribute("id");
+    c.setAttribute("fill", "#000"); c.setAttribute("stroke", "none"); c.setAttribute("filter", "url(#solid)"); c.setAttribute("pointer-events", "none");
+    e.parentNode.insertBefore(c, e.nextSibling);
+  }
+}
 window.SCENE.panel = function (A, B, t) {
   window.__t = t; CLIPN = 0; var i = 0; while (i < SH.length - 1 && SH[i + 1].a <= t) i++;
   function render(k, extraZ, op) {
@@ -117,6 +140,7 @@ window.SCENE.panel = function (A, B, t) {
     var zo = cur.tr === "in" ? 1 + 0.9 * x : cur.tr === "out" ? 1 - 0.3 * x : 1, zi = cur.tr === "in" ? lerp(0.7, 1, x) : cur.tr === "out" ? lerp(1.6, 1, x) : 1;
     A.innerHTML = render(i - 1, zo, 1); B.innerHTML = render(i, zi, x);
   } else { A.innerHTML = render(i, 1, 1); B.innerHTML = ""; }
+  autoShade(A); autoShade(B);
   var h = ""; HUD.forEach(function (q) { if (t >= q.a && t < q.b) { var k = Math.min(ease((t - q.a) / 0.35), ease((q.b - t) / 0.35)); h += '<g opacity="' + k.toFixed(3) + '">' + q.draw(t - q.a, t) + '</g>'; } });
   B.innerHTML += h + '<rect x="0" y="0" width="640" height="786" filter="url(#paperN)" pointer-events="none"/>';
 };
