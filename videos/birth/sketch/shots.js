@@ -200,13 +200,49 @@ shot(18, still(320, 393, 1), function (u, d, t) {
   return paper() + G('translate(170 330) scale(1.05)', BR.stopwatch(10, at(u, .2, 1.2), GREEN)) + T("البيبي يطلع", 170, 500, 24, GREEN, 800) + N("10", 170, 560, 44, GREEN) + T("دقايق", 170, 594, 18, GREEN, 700) +
     G('translate(470 330) scale(1.05)', BR.stopwatch(45, at(u, 1.8, 2), ORANGE)) + G("", T("قفل الطبقات", 470, 500, 24, ORANGE, 800) + N("+30", 470, 560, 44, ORANGE) + T("دقيقة", 470, 594, 18, ORANGE, 700), at(u, 1.8, .4));
 });
+
+// ── the real uterus vector (free «Baby inside woman womb», Freepik) split into parts that move: the empty uterus, the
+// baby (turns: breech as drawn, 180 = head down, 90 = lying across), the placenta (top / low over the cervix / in the scar).
+// Native px: 887×1100. Our own drawing sits beside it in a small card (wombCard).
+var WB = "../../birth/samples/img/";
+function womb(o, t) {
+  o = o || {}; var g = "", br = 1 + .008 * Math.sin(t * 1.3), rot = (o.rot || 0) + 2 * Math.sin(t * .9), pt = o.plTop == null ? 1 : o.plTop;
+  g += '<image href="' + WB + (pt >= 1 ? 'womb_empty.png' : 'womb_noplac.png') + '" width="887" height="1100"/>';
+  if (pt > 0 && pt < 1) g += '<image href="' + WB + 'womb_plac.png" x="293" y="64" width="264" height="193" opacity="' + f(pt) + '"/>';
+  function plac(x, y, r, s, k) { return k > 0 ? '<g opacity="' + f(k) + '" transform="translate(' + x + ' ' + y + ') rotate(' + r + ') scale(' + s + ') translate(-132 -96)"><image href="' + WB + 'womb_plac.png" width="264" height="193"/></g>' : ""; }
+  g += '<g transform="translate(' + f(o.dx || 0) + ' ' + f(o.dy || 0) + ') translate(342 467) rotate(' + f(rot) + ') scale(' + f(o.bs || 1) + ') translate(-342 -467)"><image href="' + WB + 'womb_baby.png" x="70" y="131" width="613" height="647"/></g>';
+  g += plac(640, 742, 165, .9, o.plLow || 0);
+  if (o.scar) g += '<path d="M466 798 Q520 812 574 806" stroke="#4a0c10" stroke-width="8" fill="none" stroke-linecap="round" opacity="' + f(o.scar) + '"/>' +
+    [0, 1, 2, 3, 4, 5].map(function (i) { var x = 474 + i * 19, y = 803 + 3 * Math.sin(i * 1.3); return '<line x1="' + x + '" y1="' + (y - 12) + '" x2="' + (x + 3) + '" y2="' + (y + 12) + '" stroke="#4a0c10" stroke-width="3.4" opacity="' + f(o.scar) + '"/>'; }).join("");
+  if (o.plScar) { var k = o.plScar, roots = "";
+    for (var i = 0; i < 8; i++) { var x = 470 + i * 14; roots += '<path d="M' + x + ' 776 q' + f(5 * Math.sin(i * 2)) + ' ' + f(22 * k) + ' ' + (4 - i) + ' ' + f(40 * k) + '" stroke="#7a1030" stroke-width="3.4" fill="none" opacity="' + f(k) + '"/>'; }
+    g += plac(520, 748, 182, .7, Math.min(1, k * 2)) + roots; }
+  if (o.cord) { var c = o.cord, d = "M500 448 C560 520 640 600 700 690 C740 740 770 770 790 820 C800 860 800 900 " + f(790) + " " + f(940), L = 640 * c;
+    g += ['#5a1418|19', '#d9707a|13', '#f2b1b5|3'].map(function (q) { q = q.split('|'); return '<path d="' + d + '" stroke="' + q[0] + '" stroke-width="' + q[1] + '" fill="none" stroke-linecap="round" stroke-dasharray="' + f(L) + ' 3000"/>'; }).join(""); }
+  return '<g transform="translate(443 550) scale(1 ' + f(br) + ') translate(-443 -550)">' + g + '</g>';
+}
+function wombZ(z, o, t) {   // z 0 = the whole uterus, 1 = close on the lower segment and the cervix (native 700,760)
+  var w = lerp(380, 900, z), sc = w / 887, cx = lerp(150 + .4284 * 700, 330, z), cy = lerp(40 + .4284 * 760, 300, z), id = "wz" + (++CLIPN);
+  return '<clipPath id="' + id + '"><rect x="0" y="0" width="640" height="512"/></clipPath><g clip-path="url(#' + id + ')">' + wombAt(cx - 700 * sc, cy - 760 * sc, w, o, t) + '</g>';
+}
+function wombAt(x, y, w, o, t) { return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(w / 887) + ')', womb(o, t)); }
+function wombCard(o, k, title) {   // our drawing of the whole body in a small card, bottom left
+  if (k <= 0) return "";
+  return G('', '<rect x="22" y="528" width="236" height="250" rx="14" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2.4"/>' + G('translate(40 540) scale(.25)', BR.pregCut(o)) + T(title || "جوه جسم الأم", 140, 770, 17, INK, 800), k);
+}
 // 19 · the C-section saves lives: a baby upside down (breech) or lying sideways
 shot(19, still(320, 393, 1), function (u, d, t) { return paper() + body({}) + tag("طوارئ", 470, 120, at(u, .2, .3), 26, ORANGE); });
-shot([19, 1], still(320, 393, 1), function (u, d, t) { return paper() + body({ pose: "breech" }) + tag("مقلوب", 470, 120, at(u, 0, .3), 26, ORANGE) + realBox(480, 640, "../samples/img/fp_breech.jpg", at(u, .6, .35), 200, 180); });
-shot([19, 2], still(320, 393, 1), function (u, d, t) { return paper() + body({ pose: "transverse" }) + tag("نايم بالعرض", 470, 120, at(u, 0, .3), 26, ORANGE); });
+shot([19, 1], still(320, 393, 1), function (u, d, t) { return paper() + wombAt(150, 40, 380, { rot: 0 }, t) + tag("مقلوب", 470, 600, at(u, 0, .3), 30, ORANGE) +
+  T("رجليه ناحية عنق الرحم", 470, 680, 20, INK, 800) + wombCard({ pose: "breech" }, at(u, .4, .4)) + label(479, 370, 420, 470, "عنق الرحم", GREEN, at(u, .8, .4), 20); });
+shot([19, 2], still(320, 393, 1), function (u, d, t) { return paper() + wombAt(150, 40, 380, { rot: lerp(0, -80, at(u, 0, 1.4)), bs: lerp(1, .74, at(u, 0, 1.4)), dx: lerp(0, 60, at(u, 0, 1.4)), dy: lerp(0, 40, at(u, 0, 1.4)) }, t) + tag("نايم بالعرض", 470, 600, at(u, .6, .3), 30, ORANGE) +
+  T("مفيش راس ولا رجلين قدام الفتحة", 470, 680, 18, INK, 800) + wombCard({ pose: "transverse" }, 1); });
 // 20 · or the placenta blocks the way, or the cord comes first, or your blood pressure is high
-shot(20, still(320, 393, 1), function (u, d, t) { var p = Q(470, 470); return paper() + body({ placenta: "low" }) + label(p[0], p[1], 420, 700, "المشيمة قافلة الطريق", ORANGE, at(u, .3, .4), 22); });
-shot([20, 1], still(320, 393, 1), function (u, d, t) { var p = Q(487, 560); return paper() + body({ cord: "down" }) + label(p[0], p[1], 240, 720, "الحبل السري نازل قبله", ORANGE, at(u, .3, .4), 22); });
+shot(20, still(320, 393, 1), function (u, d, t) { var k = at(u, 0, .6);
+  return paper() + wombZ(at(u, 0, .8), { rot: 180, bs: .82, dx: -20, dy: -30, plTop: 1 - k, plLow: k }, t) + label(269, 288, 150, 480, "المشيمة", ORANGE, at(u, .6, .3), 24) + label(391, 322, 500, 485, "عنق الرحم", GREEN, at(u, .8, .3), 20) +
+    tag("قافلة الطريق", 470, 600, at(u, .7, .3), 30, ORANGE) + wombCard({ placenta: "low" }, at(u, .2, .4)); });
+shot([20, 1], still(320, 393, 1), function (u, d, t) {
+  return paper() + wombZ(.8, { rot: 180, bs: .82, dx: -20, dy: -30, cord: at(u, .2, 1.8) }, t) + label(412, 400, 260, 480, "الحبل السري", ORANGE, at(u, 1.2, .4), 24) +
+    tag("نازل قبل البيبي", 470, 600, at(u, 1.2, .3), 26, ORANGE) + wombCard({ cord: "down" }, 1); });
 shot([20, 2], still(320, 393, 1), function (u, d, t) { return paper() + G('translate(320 360) scale(1.4)', gauge(170, at(u, .2, 1))) + T("ضغط الأم", 320, 90, 28, INK, 800) + tag("خطر", 320, 640, at(u, 1.2, .3), 30, ORANGE); });
 // 21 · natural-birth pain ends when you deliver… C-section pain starts after
 shot(21, still(320, 393, 1), function (u, d, t) {
@@ -221,7 +257,9 @@ shot(22, still(320, 393, 1), function (u, d, t) {
 // 23 · the scar in the uterus has its say in the next pregnancy: a gap between births
 shot(23, still(320, 393, 1), function (u, d, t) { var p = Q(198, 503); return paper() + body({ scar: at(u, .3, .5) }) + label(p[0], p[1], 120, 720, "الندبة", ORANGE, at(u, .6, .4), 26) + calendar(520, 640, .8, "سنة+", "بين الولادتين", at(u, 3, .4)); });
 // 24 · every C-section raises the chance the placenta grows into the scar
-shot(24, still(320, 393, 1), function (u, d, t) { var p = Q(198, 503); return paper() + body({ scar: 1, placenta: "scar" }) + label(p[0], p[1], 200, 720, "المشيمة لازقة في الندبة", ORANGE, at(u, .6, .4), 22); });
+shot(24, still(320, 393, 1), function (u, d, t) { var k = at(u, .4, 1.6);
+  return paper() + wombZ(.75, { rot: 180, bs: .82, dx: -20, dy: -30, scar: 1, plTop: 1 - Math.min(1, k * 2), plScar: k }, t) + label(200, 360, 120, 480, "الندبة", ORANGE, at(u, .2, .4), 24) +
+    tag("المشيمة لازقة في الندبة", 400, 600, at(u, 1.6, .3), 22, ORANGE) + wombCard({ scar: 1, placenta: "scar" }, 1); });
 // 25 · many think a C-section is easier and safer… no: safer only when there's a reason
 shot(25, still(320, 393, 1), function (u, d, t) {
   return paper() + G('translate(320 380) scale(.9)', BR.belly(1, false)) + tag("أسهل وأأمن؟", 320, 110, at(u, .2, .3), 30, INK) + cross(320, 110, 1.4, at(u, 2.6, .5));
