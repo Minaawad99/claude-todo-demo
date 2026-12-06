@@ -187,11 +187,11 @@ var PREAL = "../../birth/samples/img/preg.png", PELREAL = "../../birth/samples/i
 // 3 · «طب إيه اللي بيحصل جوه جسمك…؟» — the cut-open body at term, named part by part; then the real picture beside it
 shot(3, still(320, 393, 1), function (u, d, t) {
   var a = Q(40, 250), b = Q(300, 420);
-  return paper() + appear(at(u, 0, .6), body()) + label(a[0], a[1], 180, 66, "الرحم", WALLC, at(u, .5, .5), 26) + label(b[0], b[1], 250, 640, "البيبي", INK, at(u, 1.0, .5), 26);
+  return paper() + appear(at(u, 0, .6), body()) + label(a[0], a[1], 520, 660, "الرحم", WALLC, at(u, .5, .5), 26) + label(b[0], b[1], 150, 660, "البيبي", INK, at(u, 1.0, .5), 26);
 });
 shot([3, 2], still(320, 393, 1), function (u, d, t) {
   var a = Q(40, 250), b = Q(300, 420);
-  return paper() + body() + label(a[0], a[1], 180, 66, "الرحم", WALLC, 1, 26) + label(b[0], b[1], 250, 640, "البيبي", INK, 1, 26) + realBox(490, 170, PREAL, at(u, .05, .35), 250, 268);
+  return paper() + body() + label(a[0], a[1], 520, 660, "الرحم", WALLC, 1, 26) + label(b[0], b[1], 150, 660, "البيبي", INK, 1, 26) + realBox(490, 170, PREAL, at(u, .05, .35), 250, 268);
 });
 // 4 · near the due date the body releases relaxin — blue hormone dots run down to the pelvis
 shot(4, still(320, 393, 1), function (u, d, t) {
@@ -226,9 +226,10 @@ SCENE.intro = function (svg, t, li) {
   // line 0: ten women, seven of them light up orange (a C-section). line 1: her body cut open — made for this
   var s = "";
   if (li === 0) { var l = LN[0];
-    for (var i = 0; i < 10; i++) { var x = 90 + (i % 5) * 107, y = 220 + Math.floor(i / 5) * 210, k = ease((t - l.start - .2 - i * .08) / .3), on = i < 7 && t > l.start + 1.4 + i * .1;
-      s += G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(pop(k)) + ') translate(' + f(-x) + ' ' + f(-y) + ')', BR.woman(x, y, 1.45, on ? ORANGE : "#d9cfb8")); }
-    s += G("", T("قيصري", 304, 600, 34, ORANGE, 800), ease((t - l.start - 2.0) / .3));
+    for (var i = 0; i < 10; i++) { var x = 80 + (i % 5) * 120, y = 290 + Math.floor(i / 5) * 230, k = ease((t - l.start - .2 - i * .08) / .3), on = i < 7 && t > l.start + 1.4 + i * .1;
+      var W = PERSON.front({ x: x, y: y, s: .44, legs: "stand", outfit: { base: "womanCasual", hair: "long", fem: true, colors: on ? { shirt: ORANGE, shirtD: "#b85a2a" } : { shirt: "#cfc6b0", shirtD: "#a99f88" } }, face: { mouth: on ? "neutral" : "smile", brows: on ? "worried" : "neutral" } }).svg;
+      s += G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(pop(k)) + ') translate(' + f(-x) + ' ' + f(-y) + ')', W); }
+    s += G("", T("٧ من ١٠ … قيصري", 320, 690, 34, ORANGE, 800), ease((t - l.start - 2.0) / .3));
   } else {
     var k1 = ease((t - LN[1].start) / .4);
     s += G('translate(70 20) scale(.62)', appear(k1, BR.pregCut({}))) + check(500, 120, 1.1, ease((t - LN[1].start - .9) / .5), OLIVE);
