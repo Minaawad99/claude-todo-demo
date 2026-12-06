@@ -34,3 +34,12 @@ reference (Magnific image generation, sepia hand-drawn illustration, modest pose
 - `art/b-*.png`: the baby close-up, awake / drowsy / asleep.
 - `art/cutout.py` makes the white background transparent so the graph paper shows only around the figure.
 The woman in bed (line 8) stays the shared person kit.
+
+## The baby cut open (lines 14–15)
+Rebuilt on real anatomy after the user asked for it: the front-view sepia baby (`art/c-awake.png`, `art/c-sleep.png`, the
+sleeping face colour-matched and cross-faded in a face mask) with the digestive tract from a real anatomy vector —
+Freepik «Gastrointestinal tract anatomy for education» (free licence, by brgfx), kept path by path in `art/gi-tract.js`:
+liver, gallbladder, gullet, stomach, duodenum, pancreas, small and large intestine. The bowel loops each move on their own
+phase, the stomach fills with milk inside its real outline, CCK appears on the duodenum and gut wall, the vagus nerve runs
+from the gut beside the gullet to the brainstem, and the brain is Freepik «Human Brain Vector Illustration» (preview image,
+`art/brain-side.png`) in a round inset.

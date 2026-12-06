@@ -144,51 +144,77 @@ function squeezeArrows(cx, cy, r, t, k) { k = clamp(k); if (k <= 0) return ""; v
   for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4 + .3, r1 = r * 1.22 + 10 * p, r2 = r * 1.02 + 10 * p; s += arrow(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1, cx + Math.cos(a) * r2, cy + Math.sin(a) * r2, OLIVE, 5, k); }
   return s; }
 
-// ── the baby cut open in profile (after «طب إزاي؟» v04's head cut and textbook infant anatomy): brain, mouth, the gullet,
-//    the stomach up on the left under the ribs, the coiled small intestine, and the vagus nerve from the gut to the brainstem ──
-var CUT = [300, 290, 1.9];
-function babyCut(o, t) {
-  o = o || {}; var g = "", sk = "#efbea2", skD = "#d39a7e";
-  var body = [[-58, 20], [-62, -10], [-52, -44], [-26, -64], [8, -68], [40, -56], [60, -32], [66, -10], [74, 2], [70, 11], [72, 20], [68, 27], [70, 33], [62, 44], [46, 52], [42, 62], [70, 98], [94, 168], [98, 232], [88, 292], [82, 360], [-70, 360], [-76, 262], [-72, 160], [-60, 96], [-44, 64]];
-  g += P(pP(body, true), sk, 2.6) + volD(pP(body, true), "volSoft") + shadeBand([[-66, 120], [-72, 220], [-70, 340]], 30, .6);
-  g += P(pP([[-60, 96], [-72, 160], [-76, 262], [-70, 360], [-44, 360], [-48, 250], [-46, 150], [-36, 90]], true), skD, 0, ' opacity=".35"');
-  // brain: in the big cranium, folds; the brainstem down to the neck
-  var gl = o.brain ? clamp(o.brain) : 0;
-  g += P(pP([[-50, -8], [-46, -38], [-22, -58], [10, -60], [38, -46], [52, -22], [50, -2], [30, 6], [8, 2], [-14, 10], [-36, 10]], true), mix2("#e8b9b0", "#f0cf7a", gl), 2.2) + volD(pP([[-50, -8], [-46, -38], [-22, -58], [10, -60], [38, -46], [52, -22], [50, -2], [30, 6], [8, 2], [-14, 10], [-36, 10]], true));
-  [[[-38, -20], [-28, -34], [-16, -26], [-6, -44], [6, -32]], [[10, -46], [20, -34], [30, -40], [40, -26]], [[-36, 0], [-22, -10], [-8, -4], [6, -14], [20, -6], [34, -14]], [[-20, -46], [-12, -36]]].forEach(function (q) { g += '<path d="' + pP(q) + '" stroke="#b9817a" stroke-width="2.2" fill="none" stroke-linecap="round"/>'; });
-  g += P(pP([[-14, 6], [-6, 6], [-4, 40], [-14, 42]], true), "#d9a49a", 2);
-  if (gl > 0) g += '<ellipse cx="0" cy="-26" rx="' + f(64 + 4 * Math.sin(t * 3)) + '" ry="' + f(46 + 3 * Math.sin(t * 3)) + '" fill="#f0cf7a" opacity="' + f(.25 * gl) + '"/>';
-  // face: eye, ear, mouth opening
-  var ey = o.eyes == null ? 1 : o.eyes;
-  g += ey > .2 ? '<ellipse cx="50" cy="2" rx="5" ry="' + f(4 * ey) + '" fill="#2f2620"/>' : '<path d="M44 2 Q50 7 56 2" stroke="' + INK + '" stroke-width="2" fill="none" stroke-linecap="round"/>';
-  g += '<path d="M-22 16 C-32 10 -34 30 -22 32 C-18 28 -18 20 -22 16 Z" fill="' + sk + '" stroke="' + INK + '" stroke-width="1.8"/>';
-  // gullet: mouth → throat → down the chest to the stomach
-  var gul = [[62, 27], [44, 32], [28, 44], [18, 70], [14, 98], [20, 116], [32, 126]];
-  g += '<path d="' + pP(gul) + '" stroke="' + INK + '" stroke-width="13" fill="none" stroke-linecap="round"/><path d="' + pP(gul) + '" stroke="#e9a59a" stroke-width="9" fill="none" stroke-linecap="round"/>';
-  if (o.milk > 0) g += '<path d="' + pP(gul) + '" pathLength="1" stroke-dasharray="' + f(clamp(o.milk)) + ' 2" stroke="#fbf7ee" stroke-width="6" fill="none" stroke-linecap="round"/>' +
-    (o.milk >= 1 ? '<path d="' + pP(gul) + '" pathLength="1" stroke-dasharray=".06 .14" stroke-dashoffset="' + f(-t * .5) + '" stroke="#c9dbe4" stroke-width="4" fill="none" stroke-linecap="round"/>' : "");
-  // stomach (a J-shaped bag) and its milk level
-  var st = [[30, 124], [50, 118], [74, 130], [80, 156], [68, 178], [42, 184], [26, 174], [30, 156], [42, 148], [32, 138]];
-  g += P(pP(st, true), "#e7a59c", 2.4) + volD(pP(st, true)) + [[36, 140, 60, 134], [34, 158, 70, 150], [40, 172, 66, 168]].map(function (q) { return '<path d="M' + q[0] + ' ' + q[1] + ' q' + ((q[2] - q[0]) / 2) + ' -6 ' + (q[2] - q[0]) + ' ' + (q[3] - q[1]) + '" stroke="#c97f76" stroke-width="1.8" fill="none" stroke-linecap="round"/>'; }).join('');   // the stomach's inner folds
-  if (o.full > 0) { var id = "st" + (++CLIPN), lv = lerp(186, 120, clamp(o.full)) + 2 * Math.sin(t * 2.5); g += '<clipPath id="' + id + '"><path d="' + pP(st, true) + '"/></clipPath><rect x="0" y="' + f(lv) + '" width="80" height="80" fill="#fbf7ee" clip-path="url(#' + id + ')"/>' + P(pP(st, true), "none", 2.4); }
-  // the small intestine: coiled loops under it
-  var gutC = o.gut ? mix2("#e3b59c", "#cfd48f", clamp(o.gut)) : "#e3b59c";
-  var loops = "M-30 198"; for (var i = 0; i < 4; i++) loops += (i % 2 ? " q-25 14 -50 0 q-25 -14 -50 0 q-12 8 0 22" : " q25 -14 50 0 q25 14 50 0 q12 8 0 22");
-  g += '<path d="' + loops + '" stroke="' + INK + '" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="' + loops + '" stroke="' + gutC + '" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="' + loops + '" transform="translate(-1.5 -3)" stroke="#fff" stroke-width="2.5" fill="none" opacity=".45" stroke-linecap="round"/><path d="' + loops + '" transform="translate(1.5 3.5)" stroke="' + INK + '" stroke-width="3" fill="none" opacity=".18" stroke-linecap="round"/>';   // shine on top of the tube, shade under it
-  // vagus nerve: gut → brainstem
-  if (o.nerve > 0) g += draw(pP(NERVE), clamp(o.nerve), "#e2b23a", 4, ' opacity=".95"');
-  // CCK: orange dots released in the gut wall, then running up the nerve to the brain
-  if (o.cck > 0) for (var j = 0; j < 7; j++) { var px = -18 + (j % 4) * 30, py = 198 + Math.floor(j / 4) * 44 + 3 * Math.sin(t * 3 + j); g += G("", C(px, py, 5, ORANGE, 1.4), pop(o.cck * 2 - j * .12)); }
-  if (o.run > 0) for (var q = 0; q < 6; q++) { var u = (t * .55 + q / 6) % 1, pt = along(NERVE, u); g += G("", C(pt[0], pt[1], 5, ORANGE, 1.4), clamp(o.run) * Math.sin(u * Math.PI)); }
-  return g;
-}
-var NERVE = [[0, 198], [-18, 160], [-28, 120], [-26, 86], [-16, 56], [-10, 40]];
 function along(pts, u) { var L = [], tot = 0; for (var i = 1; i < pts.length; i++) { var d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); L.push(d); tot += d; } var r = u * tot; for (var k = 0; k < L.length; k++) { if (r <= L[k]) { var a = r / L[k]; return [lerp(pts[k][0], pts[k + 1][0], a), lerp(pts[k][1], pts[k + 1][1], a)]; } r -= L[k]; } return pts[pts.length - 1]; }
 function pP(pts, close) { var d = "M" + f(pts[0][0]) + " " + f(pts[0][1]); for (var i = 1; i < pts.length; i++) { var m = [(pts[i - 1][0] + pts[i][0]) / 2, (pts[i - 1][1] + pts[i][1]) / 2]; d += " Q" + f(pts[i - 1][0]) + " " + f(pts[i - 1][1]) + " " + f(m[0]) + " " + f(m[1]); } var L = pts[pts.length - 1]; return d + (close ? " Q" + f(L[0]) + " " + f(L[1]) + " " + f(pts[0][0]) + " " + f(pts[0][1]) + " Z" : " L" + f(L[0]) + " " + f(L[1])); }
 function mix2(a, b, k) { var p = function (c, i) { return parseInt(c.slice(1 + i * 2, 3 + i * 2), 16); }; return "#" + [0, 1, 2].map(function (i) { return ("0" + Math.round(lerp(p(a, i), p(b, i), clamp(k))).toString(16)).slice(-2); }).join(""); }
-function cutAt(o, t) { return G('translate(' + CUT[0] + ' ' + CUT[1] + ') scale(' + CUT[2] + ')', babyCut(o, t)); }
-// world point of a babyCut local point
-function cw(p) { return [CUT[0] + p[0] * CUT[2], CUT[1] + p[1] * CUT[2]]; }
+// ── the baby cut open, front view: the sepia drawing (art/c-*.png, 960 × 1280) with the real digestive-tract anatomy
+//    (art/gi-tract.js, a Freepik anatomy vector, path by path) inside the opened chest and belly, the gullet up to the throat,
+//    the vagus nerve from the gut to the brainstem, and the brain (a real brain drawing) in a round inset. Animated: the milk
+//    going down, the stomach filling, the bowel moving (each loop on its own phase), CCK released, the signal running up,
+//    the brain glowing, the eyes closing (the sleeping drawing cross-faded in a face mask). Built after the birth cut (BR.pregCut).
+var CI = { k: .6, x: 32, y: 8 };
+function cw(p) { return [CI.x + CI.k * p[0], CI.y + CI.k * p[1]]; }            // drawing pixels → panel
+var GX = 366, GY = 492, SX = 1.25, SY = .85;                                     // anatomy units → drawing pixels
+function gp(u, v) { return [GX + SX * u, GY + SY * v]; }
+var OPEN = "M407 516 Q487 486 567 516 Q598 628 578 748 Q487 774 396 748 Q376 628 407 516 Z";   // the opening, chest to the diaper
+var ESO = [[485, 392], [484, 425], [488, 460], [502, 486], gp(118, 6), gp(119, 26), gp(122, 44)];
+var VAG = [gp(66, 150), gp(92, 128), gp(108, 92), gp(113, 50), gp(112, 12), [504, 478], [478, 446], [472, 416], [474, 396]];
+var VAG2 = [gp(150, 80), gp(128, 58), gp(113, 50)];
+var CCKS = [gp(56, 118), gp(64, 140), gp(82, 154), gp(98, 152), gp(52, 200), gp(90, 214), gp(126, 196), gp(70, 236)];
+var GUTC = { "#C95A4C": 1, "#EA6C6E": 1, "#DA585C": 1, "#811B26": 1, "#CE666B": 1, "#BF4248": 0 };
+var BRAIN_AT = [800, 236], BRAIN_R = 118;
+function giSvg(t, gut) {
+  var s = "", P = window.GI_TRACT || [];
+  for (var i = 0; i < P.length; i++) {
+    var q = P[i], mv = GUTC[q[0]] && gut > 0 ? ' transform="translate(' + f(.7 * gut * Math.sin(t * 2.2 + i * .7)) + ' ' + f(.9 * gut * Math.sin(t * 1.7 + i * 1.3)) + ')"' : "";
+    s += '<path fill="' + q[0] + '" d="' + q[1] + '"' + (q.length > 2 ? ' opacity="' + q[2] + '"' : "") + mv + '/>';
+  }
+  return s;
+}
+function tubePts(pts) { return pP(pts, false); }
+function babyCut(o, t) {
+  o = o || {}; var W = 960, H = 1280, e = o.eyes == null ? 1 : clamp(o.eyes), g = "";
+  var br = Math.sin(t * 1.6);
+  g += '<defs><clipPath id="cutOpen"><path d="' + OPEN + '"/></clipPath>' + softMask("cutFace", 487, 300, 150, 120) +
+    '<clipPath id="stomachC"><path transform="translate(' + GX + ' ' + GY + ') scale(' + SX + ' ' + SY + ')" d="' + ((window.GI_TRACT || [])[21] || ["", ""])[1] + '"/></clipPath>' +
+    '<radialGradient id="cutDeep"><stop offset="0" stop-color="#9a4636"/><stop offset=".75" stop-color="#6e2a22"/><stop offset="1" stop-color="#4a1a16"/></radialGradient></defs>';
+  g += img("c-awake", W, H) + layer("c-sleep", W, H, "cutFace", 1 - e);
+  // the gullet, seen through the neck and chest
+  g += '<path d="' + tubePts(ESO.slice(0, 5)) + '" stroke="#CB6B7D" stroke-width="14" fill="none" stroke-linecap="round" opacity=".45"/><path d="' + tubePts(ESO.slice(0, 5)) + '" stroke="#F8C5BE" stroke-width="9" fill="none" stroke-linecap="round" opacity=".6"/>';
+  // the opening: the cavity, the organs (real anatomy), the milk, the rim
+  var org = '<path d="' + OPEN + '" fill="url(#cutDeep)"/>' + '<g data-flat="1" transform="translate(' + GX + ' ' + GY + ') scale(' + SX + ' ' + f(SY * (1 + .006 * br)) + ')">' + giSvg(t, o.gut == null ? .4 : .4 + .9 * clamp(o.gut)) + '</g>';
+  var full = clamp(o.full || 0);
+  if (full > 0) { var lv = gp(0, 118 - 70 * full)[1], wv = ""; for (var x = 470; x <= 600; x += 10) wv += " L" + x + " " + f(lv + 3 * Math.sin(x / 14 + t * 3));
+    org += '<g clip-path="url(#stomachC)"><path d="M470 ' + f(lv) + wv + ' L600 640 L470 640 Z" fill="#fffaf0" opacity=".9"/></g>'; }
+  g += '<g clip-path="url(#cutOpen)">' + org + '</g>';
+  g += '<path d="' + OPEN + '" fill="none" stroke="#7a4a30" stroke-width="7" opacity=".55"/><path d="' + OPEN + '" fill="none" stroke="#e9b89a" stroke-width="2.5" opacity=".8" transform="translate(0 -3)"/>';
+  // milk going down the gullet
+  var mk = clamp(o.milk || 0);
+  if (mk > 0 && mk < 1 || o.milk === 1 && full < .99) { for (var i = 0; i < 3; i++) { var u = ((mk < 1 ? mk : 0) * 1.4 + t * .55 + i / 3) % 1; var p = along(ESO, u); g += '<ellipse cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" rx="6" ry="9" fill="#fffaf0" stroke="#d9cbb5" stroke-width="1.2" opacity="' + f(Math.sin(u * Math.PI)) + '"/>'; } }
+  // CCK from the duodenum and the gut wall
+  var ck = clamp(o.cck || 0);
+  if (ck > 0) CCKS.forEach(function (c, i) { var k = pop(ck * 2.2 - i * .15); if (k > 0) g += '<circle cx="' + f(c[0] + 2 * Math.sin(t * 2 + i)) + '" cy="' + f(c[1] + 2 * Math.cos(t * 1.7 + i)) + '" r="' + f(7 * k * (1 + .15 * Math.sin(t * 4 + i))) + '" fill="' + ORANGE + '" stroke="#fff" stroke-width="2"/>'; });
+  // the vagus nerve, gut → brainstem, and the signal running up it
+  var nv = clamp(o.nerve || 0);
+  if (nv > 0) {
+    var L = Math.max(2, Math.ceil(VAG.length * nv)), part = VAG.slice(0, L); if (nv < 1) { var tip = along(VAG, nv); part = VAG.slice(0, Math.max(1, Math.floor((VAG.length - 1) * nv) + 1)).concat([tip]); }
+    g += '<path d="' + pP(part, false) + '" stroke="#8a6a12" stroke-width="7" fill="none" stroke-linecap="round"/><path d="' + pP(part, false) + '" stroke="#f2cf45" stroke-width="4" fill="none" stroke-linecap="round"/>';
+    if (nv > .2) g += '<path d="' + pP(VAG2, false) + '" stroke="#8a6a12" stroke-width="5" fill="none" stroke-linecap="round" opacity="' + f(clamp(nv * 2 - .4)) + '"/><path d="' + pP(VAG2, false) + '" stroke="#f2cf45" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="' + f(clamp(nv * 2 - .4)) + '"/>';
+  }
+  var rn = clamp(o.run || 0);
+  if (rn > 0) for (var j = 0; j < 4; j++) { var uu = (t * .45 + j / 4) % 1, q = along(VAG, uu); g += '<circle cx="' + f(q[0]) + '" cy="' + f(q[1]) + '" r="8" fill="' + ORANGE + '" stroke="#fff" stroke-width="2.4" opacity="' + f(rn * Math.sin(uu * Math.PI)) + '"/>'; }
+  // the brain: a real brain drawing in a round inset off the head
+  var bk = clamp(o.brain || 0);
+  if (bk > 0 || rn > 0) {
+    var a = pop(Math.max(bk, rn)), bx = BRAIN_AT[0], by = BRAIN_AT[1];
+    g += '<path d="M600 300 L' + f(bx - BRAIN_R * .8) + ' ' + f(by + BRAIN_R * .5) + '" stroke="' + INK + '" stroke-width="3" stroke-dasharray="8 6" opacity="' + f(a) + '"/>';
+    g += '<g transform="translate(' + bx + ' ' + by + ') scale(' + f(a) + ')"><circle r="' + BRAIN_R + '" fill="#fbf8f1" stroke="' + INK + '" stroke-width="4"/>' +
+      (bk > 0 ? '<circle r="' + f(BRAIN_R * (.8 + .05 * Math.sin(t * 3))) + '" fill="' + ORANGE + '" opacity="' + f(.25 * bk) + '"/>' : "") +
+      '<image href="' + ART + 'brain-side.png" x="' + f(-BRAIN_R * .88) + '" y="' + f(-BRAIN_R * .85) + '" width="' + f(BRAIN_R * 1.76) + '" height="' + f(BRAIN_R * 1.69) + '"/></g>';
+  }
+  return '<g transform="translate(487 1100) scale(' + f(1 + .003 * br) + ' ' + f(1 + .005 * br) + ') translate(-487 -1100)">' + g + '</g>';
+}
+function cutAt(o, t) { return G('translate(' + CI.x + ' ' + CI.y + ') scale(' + CI.k + ')', babyCut(o, t)); }
 
 // ── a rocking cradle (wooden, on two curved rockers) with the baby asleep in it ──
 function cradle(cx, cy, s, t, sw) {
@@ -316,15 +342,17 @@ shot([12, 3], still(W0[0], W0[1], W0[2]), function (u, d, t) {
 // 13 · «طب واللبن نفسه؟» — a milk drop
 shot(13, still(W0[0], W0[1], W0[2]), function (u, d, t) { var k = pop(at(u, 0, .5)); return paper() + G('translate(320 420) scale(' + f(k) + ') translate(-320 -420)', drop(320, 440 + 6 * Math.sin(t * 2), 120)) + G("", T("؟", 500, 260, 110, ORANGE, 800), at(u, .3, .3)); });
 // 14 · the milk reaches his stomach; the gut releases a hormone, CCK — the baby cut open in profile
-var CW = [320, 400, 1], CB = [cw([24, 180])[0], cw([24, 180])[1], 2.0];
-shot(14, still(CW[0], CW[1], CW[2]), function (u, d, t) { return paper() + appear(at(u, 0, .5), cutAt({ milk: at(u, .4, d) }, t)) + label(cw([14, 90])[0], cw([14, 90])[1], 530, 330, "المريء", INK, at(u, .6, .5), 20); });
-shot([14, 1], fly(CW, CB, 1.8), function (u, d, t) { return paper() + cutAt({ milk: 1, full: at(u, .2, d + 1) }, t) + (u > 1.9 ? label(cw([78, 150])[0], cw([78, 150])[1], 580, 330, "المعدة", OLIVE, at(u, 1.9, .5), 14) : ""); });
-shot([14, 2], still(CB[0], CB[1], CB[2]), function (u, d, t) { return paper() + cutAt({ milk: 1, full: .7, gut: at(u, 0, .6), cck: at(u, .3, 1) }, t) + label(cw([70, 220])[0], cw([70, 220])[1], 600, 600, "الأمعاء", OLIVE, at(u, .1, .5), 14); });
-shot([14, 3], still(CB[0], CB[1], CB[2]), function (u, d, t) { return paper() + cutAt({ milk: 1, full: .7, gut: 1, cck: 1 }, t) + chip("CCK", 300, 760, ORANGE, at(u, 0, .3), 18) + arrow(300, 742, 320, 720, ORANGE, 3, at(u, .3, .3)); });
-// 15 · the hormone tells the brain «that's enough» and brings on sleep — up the nerve, the brain glows, the eyes close
-shot(15, fly(CB, CW, 1.8), function (u, d, t) { return paper() + cutAt({ milk: 1, full: .7, gut: 1, cck: 1, nerve: at(u, .2, 1.2), run: at(u, 1, .5) }, t); });
-shot([15, 1], still(CW[0], CW[1], CW[2]), function (u, d, t) { return paper() + cutAt({ milk: 1, full: .7, gut: 1, cck: 1, nerve: 1, run: 1, brain: at(u, .3, .8) }, t) + tag("كفاية كده", 470, 120, at(u, .5, .3), 24, ORANGE) + label(cw([-20, -40])[0], cw([-20, -40])[1], 80, 70, "المخ", INK, at(u, .1, .5), 20); });
-shot([15, 2], still(CW[0], CW[1], CW[2]), function (u, d, t) { return paper() + cutAt({ milk: 1, full: .7, gut: 1, cck: 1, nerve: 1, run: 1, brain: 1, eyes: 1 - at(u, .1, .8) }, t) + tag("كفاية كده", 470, 120, 1, 24, ORANGE) + zz(cw([50, 0])[0] + 30, cw([50, 0])[1] - 30, t, at(u, .6, .4), 30); });
+var CW = [320, 393, 1], CB = [cw([487, 610])[0], cw([487, 610])[1], 1.75];
+function cl(p, tx, ty, txt, col, k, sz) { var q = cw(p); return label(q[0], q[1], tx, ty, txt, col, k, sz); }
+var STOM = gp(146, 78), GUTP = gp(92, 214), ESOP = [487, 440];
+shot(14, still(CW[0], CW[1], CW[2]), function (u, d, t) { return paper() + appear(at(u, 0, .5), cutAt({ milk: at(u, .4, d) }, t)) + cl(ESOP, 560, 330, "المريء", INK, at(u, .6, .5), 22); });
+shot([14, 1], fly(CW, CB, 1.8), function (u, d, t) { return paper() + cutAt({ milk: 1, full: at(u, .2, d + 1) }, t) + (u > 1.9 ? cl(STOM, 420, 300, "المعدة", OLIVE, at(u, 1.9, .5), 15) : ""); });
+shot([14, 2], still(CB[0], CB[1], CB[2]), function (u, d, t) { return paper() + cutAt({ milk: 1, full: .7, gut: at(u, 0, .6), cck: at(u, .3, 1) }, t) + cl(STOM, 420, 300, "المعدة", OLIVE, 1, 15) + cl(GUTP, 220, 500, "الأمعاء", OLIVE, at(u, .1, .5), 15); });
+shot([14, 3], still(CB[0], CB[1], CB[2]), function (u, d, t) { var c = cw(CCKS[2]); return paper() + cutAt({ milk: 1, full: .7, gut: 1, cck: 1 }, t) + cl(GUTP, 220, 500, "الأمعاء", OLIVE, 1, 15) + chip("CCK", 240, 330, ORANGE, at(u, 0, .3), 16) + arrow(250, 342, c[0] - 6, c[1] - 6, ORANGE, 3, at(u, .3, .3)); });
+// 15 · the hormone tells the brain «that's enough» and brings on sleep — up the vagus nerve, the brain glows, the eyes close
+shot(15, fly(CB, CW, 1.8), function (u, d, t) { return paper() + cutAt({ milk: 1, full: .7, gut: 1, cck: 1, nerve: at(u, .2, 1.2), run: at(u, 1, .5) }, t) + cl(VAG[6], 140, 330, "العصب الحائر", "#8a6a12", at(u, .9, .5), 20); });
+shot([15, 1], still(CW[0], CW[1], CW[2]), function (u, d, t) { return paper() + cutAt({ milk: 1, full: .7, gut: 1, cck: 1, nerve: 1, run: 1, brain: at(u, .3, .8) }, t) + tag("كفاية كده", 160, 110, at(u, .5, .3), 24, ORANGE) + cl([800, 330], 540, 300, "المخ", INK, at(u, .1, .5), 22); });
+shot([15, 2], still(CW[0], CW[1], CW[2]), function (u, d, t) { return paper() + cutAt({ milk: 1, full: .7, gut: 1, cck: 1, nerve: 1, run: 1, brain: 1, eyes: 1 - at(u, .1, .8) }, t) + tag("كفاية كده", 160, 110, 1, 24, ORANGE) + zz(cw([600, 180])[0], cw([600, 180])[1], t, at(u, .6, .4), 30); });
 // 16 · and the milk carries tryptophan; the body makes the sleep hormones from it
 shot(16, still(W0[0], W0[1], W0[2]), function (u, d, t) { return paper() + drop(320, 470, 170) + label(190, 520, 120, 690, "لبن", INK, at(u, .2, .5), 24); });
 shot([16, 1], still(W0[0], W0[1], W0[2]), function (u, d, t) {

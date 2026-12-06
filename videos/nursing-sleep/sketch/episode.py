@@ -2,7 +2,7 @@
 CFG = {
     "title": "ليه النونو بينام وهو بيرضع؟",
     "category": "أم وطفل",
-    "libs": ["../../birth/sketch/draw.js"],
+    "libs": ["../../birth/sketch/draw.js", "../art/gi-tract.js"],
     "chunk": 3.5,
     "outro": '<div class="q">ليه النونو بينام وهو بيرضع؟</div><div class="art"><svg id="outroArt" viewBox="0 0 600 280"></svg></div>'
              '<div class="leg"><span><b>1</b>حضن شبه الرحم</span><span><b>2</b>مص منتظم</span><span><b>3</b>هرمونات النوم في اللبن</span></div>'
