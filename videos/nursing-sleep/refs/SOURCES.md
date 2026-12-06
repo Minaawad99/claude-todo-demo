@@ -25,3 +25,12 @@ script, the explanation and the drawings are our own.
   under the ribs, coiled small intestine, the vagus nerve from the gut to the brainstem.
 - People: the shared person kit; the swaddled newborn `PERSON.baby` was added to the kit for this episode (a head a
   quarter of the body, eyes at mid-head, a striped hospital blanket).
+
+## The mother nursing and the baby close-up (art/)
+After the user's note that the person-kit mother and baby looked far from real, both are drawings made from a realistic
+reference (Magnific image generation, sepia hand-drawn illustration, modest pose, the user's own account):
+- `art/n-*.png`: one nursing drawing in five states (baby awake / asleep / crying, mother drowsy / yawning). Only the faces
+  differ, so `shots.js` cross-fades them inside soft face masks; breathing, sway, the suck and blinks are animated on top.
+- `art/b-*.png`: the baby close-up, awake / drowsy / asleep.
+- `art/cutout.py` makes the white background transparent so the graph paper shows only around the figure.
+The woman in bed (line 8) stays the shared person kit.

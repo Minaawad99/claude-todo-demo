@@ -1,5 +1,6 @@
 // ── «ليه النونو بينام وهو بيرضع؟» — shots and the episode's own drawings.
-// People: the shared person kit (the mother: outfit "woman"; the baby: PERSON.baby, added to the kit for this episode).
+// People: the mother nursing and the baby close-up are drawings in art/ (made from a realistic reference, states cross-faded in soft masks);
+// the woman in bed and the baby in the cradle are the shared person kit.
 // Camera: the «طب إزاي؟» move — the frame holds dead still, flies (eased ~1.8 s) in onto the part being talked about, and back.
 // Life comes from the drawing: breathing, blinks, the suck, the heartbeat, milk running, hormone dots travelling.
 
@@ -60,21 +61,54 @@ function wail(x, y, t, k) {   // the cry: short lines bursting from the mouth
   return s;
 }
 
-// ── the mother nursing on the sofa (the shared person kit) ──
-var NX = 320, NY = 520, NS = 1.55;
-var BH = [NX + 18 * NS, NY - 66 * NS];                    // the baby's head
-var HEART = [NX + 12 * NS, NY - 96 * NS];                 // her heart, under her left breast (viewer's right)
-var MFACE = [NX + 4, NY - 252];                           // her face
-function nurse(o, t) {
-  o = o || {}; var s = NS, x = NX, y = NY, br = .5 + .5 * Math.sin(t * 1.6);
-  var b = PERSON.baby({ x: BH[0], y: BH[1] + (o.lift || 0), s: s, dir: 1, rot: -16, eyes: o.eyes == null ? 1 : o.eyes, mouth: o.mouth || "suck", suck: t * Math.PI * .9, tears: o.tears });
-  var W = function (a) { return Object.assign({ hand: "relaxed" }, a, { to: [x + a.to[0] * s, y + a.to[1] * s] }); };
-  var me = o.momEyes == null ? .75 : o.momEyes;
-  return PERSON.sofaFront(x, y + 104 * s + 10, 560, s) +
-    PERSON.front({ x: x, y: y, s: s, outfit: "woman", legs: "sit", breath: br, head: { tilt: 12, nod: .4 }, face: { look: o.look || [.5, .9], mouth: o.momMouth || "smile", eyes: me * blink(t, .6), brows: o.brows || "neutral" }, held: b + (o.held || ""),
-      arms: [W({ to: [-28, -42], bend: 1 }), W({ to: [-12, -44], bend: -1 })] }).svg;
+// ── the mother nursing and the baby close-up: drawings made from a real-looking reference (art/, see refs/SOURCES.md) ──
+// Each state (baby awake / asleep / crying, mother drowsy / yawning) is the same drawing with only the face changed, so the
+// faces cross-fade inside soft masks while the rest stays put. Life: breathing, a slow sway, the suck, blinks.
+var ART = "../art/";
+function img(name, w, h, extra) { return '<image href="' + ART + name + '.png" x="0" y="0" width="' + w + '" height="' + h + '" preserveAspectRatio="none"' + (extra || "") + '/>'; }
+function softMask(id, cx, cy, rx, ry) {   // a feathered ellipse, in the drawing's own pixels
+  return '<radialGradient id="' + id + 'G"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>' +
+    '<mask id="' + id + '" maskUnits="userSpaceOnUse" x="0" y="0" width="1100" height="1200"><ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="url(#' + id + 'G)"/></mask>';
 }
-function babyBig(x, y, s, o, t) { return PERSON.baby(Object.assign({ x: x, y: y, s: s, dir: 1, rot: -8, suck: t * Math.PI * .9 }, o)); }
+function layer(name, w, h, mask, k) { k = clamp(k); return k <= .001 ? "" : '<g mask="url(#' + mask + ')" opacity="' + f(k) + '">' + img(name, w, h) + '</g>'; }
+// the nursing drawing: 896 × 1152 px, placed at (40, 14), scale .66
+var NK = .66, NO = [40, 14];
+function P(x, y) { return [NO[0] + NK * x, NO[1] + NK * y]; }
+var BH = P(588, 556);                 // the baby's head
+var BMOUTH = P(524, 572);
+var HEART = P(432, 592);              // her heart, behind the baby's ear
+var MFACE = P(512, 368);              // her face
+function nurse(o, t) {
+  o = o || {};
+  var e = o.eyes == null ? 1 : clamp(o.eyes), cry = o.mouth === "cry" ? (o.tears == null ? 1 : Math.max(.6, clamp(o.tears))) : 0;
+  var me = o.momEyes == null ? 1 : clamp(o.momEyes), yawn = o.momMouth === "yawn" ? 1 : 0;
+  var sleepB = (1 - e) * (1 - cry), drowsyM = Math.max(1 - me, 1 - blink(t, .6)) * (1 - yawn) * (1 - cry);
+  var defs = '<defs>' + softMask("nmB", 580, 560, 130, 115) + softMask("nmM", 505, 370, 125, 140) + softMask("nmS", 522, 578, 30, 24) + '</defs>';
+  var W = 896, H = 1152, g = defs + img("n-awake", W, H);
+  // the suck: the lips and cheek move a little while awake
+  if (e > .2 && !cry) g += '<g mask="url(#nmS)"><g transform="translate(0 ' + f(2.2 * Math.sin(t * Math.PI * 1.8) * e) + ')">' + img("n-awake", W, H) + '</g></g>';
+  g += layer("n-sleep", W, H, "nmB", sleepB) + layer("n-momsleep", W, H, "nmM", drowsyM) + layer("n-yawn", W, H, "nmM", yawn) +
+    layer("n-cry", W, H, "nmB", cry) + layer("n-cry", W, H, "nmM", cry);
+  var br = Math.sin(t * 1.6), sw = .5 * Math.sin(t * .55);
+  var fig = '<g transform="translate(' + NO[0] + ' ' + NO[1] + ') scale(' + NK + ') translate(450 1060) rotate(' + f(sw) + ') scale(1 ' + f(1 + .006 * br) + ') translate(-450 -1060)">' + g + '</g>';
+  return '<ellipse cx="' + f(P(470, 1070)[0]) + '" cy="' + f(P(470, 1070)[1]) + '" rx="230" ry="16" fill="#6b5a40" opacity=".12"/>' + fig + (o.held || "");
+}
+// the baby close-up: 1024 × 1024 px, placed at (34, 18), scale .56
+var BK = .56, BO = [34, 18];
+function babyBig(x, y, s, o, t) {
+  o = o || {}; var e = o.eyes == null ? 1 : clamp(o.eyes), W = 1024, H = 1024;
+  var dz = e >= .6 ? (1 - e) / .4 : 1, sl = e >= .6 ? 0 : (.6 - e) / .6;
+  dz = Math.max(dz, 1 - blink(t, .2));
+  var g = '<defs>' + softMask("bbE", 600, 370, 230, 120) + softMask("bbS", 668, 505, 70, 60) + '</defs>' + img("b-awake", W, H);
+  if (o.mouth !== "sleep") g += '<g mask="url(#bbS)"><g transform="translate(0 ' + f(3 * Math.sin(t * Math.PI * 1.8)) + ')">' + img("b-awake", W, H) + '</g></g>';
+  g += layer("b-drowsy", W, H, "bbE", dz * (1 - sl)) + layer("b-sleep", W, H, "bbE", sl);
+  var br = Math.sin(t * 1.6);
+  return '<g transform="translate(' + BO[0] + ' ' + BO[1] + ') scale(' + BK + ') translate(512 980) rotate(' + f(.6 * Math.sin(t * .5)) + ') scale(' + f(1 + .004 * br) + ' ' + f(1 + .008 * br) + ') translate(-512 -980)">' + g + '</g>';
+}
+function babyPic(cx, cy, sz, e) {   // the close-up drawing, small: e = 1 awake, .5 drowsy, 0 asleep
+  e = e == null ? 1 : e; var k = sz / 1024;
+  return G('translate(' + f(cx - sz / 2) + ' ' + f(cy - sz / 2) + ') scale(' + f(k) + ')', e <= 0 ? img("b-sleep", 1024, 1024) : img(e < .8 ? "b-drowsy" : "b-awake", 1024, 1024));
+}
 
 // ── the womb, cut open (after «طب إزاي؟» v17 and textbook diagrams of a term fetus, head down) ──
 function fetus(e) {   // local units: R = 100 around (0, 0); head down, the back curled to the left, the bottom up, the legs folded on the right
@@ -160,10 +194,10 @@ function cw(p) { return [CUT[0] + p[0] * CUT[2], CUT[1] + p[1] * CUT[2]]; }
 function cradle(cx, cy, s, t, sw) {
   var a = (sw == null ? 6 : sw) * Math.sin(t * Math.PI * .9), g = "";
   g += '<path d="M-130 40 Q0 92 130 40" stroke="' + INK + '" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M-130 40 Q0 92 130 40" stroke="#a9784d" stroke-width="11" fill="none" stroke-linecap="round"/>';
+  g += G("translate(-4 -52) rotate(-80)", babyPic(0, 0, 118, 0));   // lying inside, the front wall hides the blanket
   g += R(-110, -40, 220, 80, "#c08a5a", 2.4, 8) + '<rect x="-110" y="-40" width="220" height="80" rx="8" fill="url(#vol)"/>' + R(-110, -40, 220, 14, "#a9784d", 2.4, 6);
   for (var i = 0; i < 9; i++) g += R(-96 + i * 24, -24, 6, 60, "#a9784d", 1.4);
   g += '<path d="M-110 -40 Q-118 -120 -40 -122 L-40 -40 Z" fill="#d79b8e" stroke="' + INK + '" stroke-width="2.4"/>';   // canopy at the head end
-  g += PERSON.baby({ x: -60, y: -46, s: 1.1, dir: -1, rot: 4, eyes: 0, mouth: "sleep", hand: false });
   return G('translate(' + f(cx) + ' ' + f(cy) + ') scale(' + s + ') rotate(' + f(a) + ' 0 66)', g);
 }
 // ── a bed seen from the side with the mother lying in it (head on the pillow, the blanket over her) ──
@@ -187,7 +221,7 @@ function melDots(x, y, r, n, t, k) { var s = ""; for (var i = 0; i < n; i++) { v
 
 // ═══ shots (panel 640 × 786) ═══
 var W0 = [320, 393, 1], WB = [320, 380, 1];
-var NW = [320, 400, 1.0], NB = [BH[0] + 4, BH[1] - 6, 2.4], NM = [MFACE[0], MFACE[1] + 30, 2.3];
+var NW = [320, 393, 1.0], NB = [BH[0] - 20, BH[1] + 10, 1.9], NM = [MFACE[0] - 10, MFACE[1] + 40, 1.8];
 
 // 4 · «طب أول حاجة: النونو قضى 9 شهور جوه بطنك» — the womb, cut open, appears; 9 months count up
 var UTC = Q(250, 300), ULB = Q(40, 250), BLB = Q(300, 420);
@@ -226,7 +260,7 @@ shot(7, fly(NW, NB, 1.8), function (u, d, t) {
     label(BH[0] - 40, BH[1] + 26, BH[0] - 62, BH[1] + 62, "دفا", ORANGE, at(u, 1.6, .5), 12);
 });
 shot([7, 1], still(NB[0], NB[1], NB[2]), function (u, d, t) {
-  var sc = ""; for (var i = 0; i < 3; i++) { var p = (t * .5 + i / 3) % 1; sc += '<path d="M' + f(NX + 30 + i * 6) + ' ' + f(BH[1] - 56 - p * 8) + ' q8 -6 4 -12 t4 -12" stroke="' + OLIVE + '" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="' + f(Math.sin(p * Math.PI)) + '" transform="rotate(30 ' + f(NX + 30) + ' ' + f(BH[1] - 56) + ')"/>'; }
+  var sc = ""; for (var i = 0; i < 3; i++) { var p = (t * .5 + i / 3) % 1; sc += '<path d="M' + f(BMOUTH[0] - 30 + i * 6) + ' ' + f(BMOUTH[1] - 14 - p * 8) + ' q8 -6 4 -12 t4 -12" stroke="' + OLIVE + '" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="' + f(Math.sin(p * Math.PI)) + '" transform="rotate(-20 ' + f(BMOUTH[0] - 30) + ' ' + f(BMOUTH[1] - 14) + ')"/>'; }
   return paper() + nurse({ held: '<circle cx="' + f(BH[0]) + '" cy="' + f(BH[1]) + '" r="' + f(70 + 4 * Math.sin(t * 2)) + '" fill="' + ORANGE + '" opacity=".22"/>' }, t) +
     label(BH[0] - 40, BH[1] + 26, BH[0] - 62, BH[1] + 62, "دفا", ORANGE, 1, 12) + G("", sc, at(u, 0, .4)) + label(BH[0] + 20, BH[1] - 6, BH[0] + 60, BH[1] - 56, "ريحتك", OLIVE, at(u, .3, .5), 12);
 });
@@ -267,7 +301,7 @@ shot([10, 2], still(W0[0], W0[1], W0[2]), function (u, d, t) {
 // 11 · like rocking the cradle, only from the inside
 shot(11, still(W0[0], W0[1], W0[2]), function (u, d, t) { return paper() + appear(at(u, 0, .5), cradle(320, 380, 1.7, t)) + G("", T("هزّة", 320, 160, 34, BLUE, 800), at(u, .3, .3)); });
 shot([11, 1], still(W0[0], W0[1], W0[2]), function (u, d, t) {
-  return paper() + cradle(320, 380, 1.7, t) + T("هزّة", 320, 160, 34, BLUE, 800) + rhythm(80, 560, 700, t, 1) + iconBox(540, 150, 150, PERSON.baby({ x: 10, y: 0, s: 1.6, rot: -8, eyes: .6, mouth: "suck", suck: t * Math.PI * .9 }), at(u, .1, .3)) + G("", T("من جوه", 540, 260, 22, INK, 800), at(u, .3, .3));
+  return paper() + cradle(320, 380, 1.7, t) + T("هزّة", 320, 160, 34, BLUE, 800) + rhythm(80, 560, 700, t, 1) + iconBox(540, 150, 150, babyPic(0, 4, 136, .6), at(u, .1, .3)) + G("", T("من جوه", 540, 260, 22, INK, 800), at(u, .3, .3));
 });
 // 12 · and sucking is work for a newborn — like doing sport: sweat, the battery runs down
 shot(12, still(W0[0], W0[1], W0[2]), function (u, d, t) { return paper() + babyBig(BF[0], BF[1], 6.2, { eyes: 1, mouth: "suck" }, t) + battery(500, 640, 1, 1.4); });
@@ -378,10 +412,10 @@ SCENE.intro = function (svg, t, li) {
   return s;
 };
 SCENE.bumper = function (u, t) {
-  return PERSON.baby({ x: 120, y: 112, s: 2.2, rot: -8, eyes: 0, mouth: "sleep" }) + zz(132, 70, t, 1, 18) + drop(34, 70, 18);
+  return babyPic(120, 104, 190, 0) + zz(172, 50, t, 1, 18) + drop(34, 70, 18);
 };
 SCENE.outro = function (svg, u, t) {
   return G("translate(4 4) scale(.33)", BR.pregCut({})) + callout("1", 30, 40, ease(u / .3)) +
-    G("translate(330 120)", PERSON.baby({ x: 30, y: 0, s: 1.7, rot: -8, eyes: .6, mouth: "suck", suck: t * Math.PI * .9 })) + rhythm(220, 380, 250, t, 1) + callout("2", 230, 60, ease(u / .3 - .5)) +
+    babyPic(360, 130, 190, .6) + rhythm(220, 380, 250, t, 1) + callout("2", 230, 60, ease(u / .3 - .5)) +
     drop(510, 170, 58, null, melDots(510, 160, 36, 8, t, 1)) + moonC(570, 60, 20) + callout("3", 450, 60, ease(u / .3 - 1));
 };
