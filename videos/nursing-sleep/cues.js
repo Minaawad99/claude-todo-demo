@@ -45,9 +45,9 @@ paper(L(ASK) + 0.1); a(L(ASK) + 0.3, 'pop', 0.4);                               
 // ── this episode: one or two sounds per line, matched to what moves (see videos/tides/cues.js) ──
 // e.g. lab(5, 0.4); ding(L(6) + 1.6); scribble(L(9) + 1.2); sea(L(0), L(PROMISE) - L(0) + 0.6, 0.45);
 // real recordings when the user sends them (sfx/px-baby-cry.mp3, px-baby-suck.mp3, px-baby-coo.mp3); synthesized stand-ins until then
-const cry = (t, d, g) => rec(t, 'baby-cry', g || 0.5, 0, d, 0.6, 'cry', 0.35);
-const suck = (t, d, g) => rec(t, 'baby-suck', g || 0.45, 0, d, 0.8, 'suck', (g || 0.45) * 0.7);
-const coo = (t, g) => rec(t, 'baby-coo', g || 0.4, 0, 1.6, 0.8, null);
+const cry = (t, d, g, from) => rec(t, 'baby-cry', g || 0.5, from == null ? 6.06 : from, d, 0.6, 'cry', 0.35);   // the user's recording: steady crying 6.06–9.1 s, 14.07–16.0 s
+const suck = (t, d, g) => rec(t, 'baby-suck', g || 0.45, 1.1, Math.min(d, 5.9), 0.8, 'suck', (g || 0.45) * 0.7);   // nursing gulps about once a second from 1.2 s
+const coo = (t, g) => rec(t, 'baby-coo', g || 0.4, 1.15, 2.2, 0.8, null);   // a soft newborn sigh, 1.2–3.4 s
 const beat = (t, d, g) => a(t, 'heartbeat', g || 0.5, d);
 // hook: feeding, he drifts off, off the breast he cries
 suck(L(0) + 0.2, D(0) + 0.3); suck(L(1), 1.0, 0.3); coo(L(1) + D(1) - 0.6, 0.3); cry(L(2) + 0.6, D(2) + 0.4);
@@ -73,7 +73,7 @@ for (let k = 0; k < 3; k++) paper(L(17) + 1.4 + k * 0.9); suck(L(17), D(17), 0.2
 a(L(18) + 1.6, 'pop', 0.25); a(L(18) + 2.6, 'pop', 0.25); a(L(18) + D(18) - 1.2, 'chime', 0.2);
 // 19–21: asleep ≠ full; tired before full; hungry soon after, that's normal
 paper(L(19) + 0.6); scribble(L(19) + D(19) - 0.7); a(L(20) + 0.6, 'beep', 0.2); paper(L(20) + 1.6);
-rec(L(21) + 0.2, 'clock-ticking', 0.22, 0, 1.2, 1.0, 'tick', 0.15); cry(L(21) + 1.3, 1.2, 0.35); scribble(L(21) + D(21) - 0.8);
+rec(L(21) + 0.2, 'clock-ticking', 0.22, 0, 1.2, 1.0, 'tick', 0.15); cry(L(21) + 1.3, 1.3, 0.35, 14.07); scribble(L(21) + D(21) - 0.8);
 // 22: the three reasons
 for (let k = 0; k < 3; k++) a(L(22) + 0.6 + k * 1.4, 'pop', 0.3);
 // 23: night milk vs day milk, ×5

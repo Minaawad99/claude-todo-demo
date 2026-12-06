@@ -241,21 +241,35 @@
   },
   {
    "t": 0.2,
-   "fx": "suck",
-   "gain": 0.315,
-   "dur": 1.83
+   "file": "sfx/px-baby-suck.mp3",
+   "gain": 0.45,
+   "from": 1.1,
+   "dur": 1.83,
+   "duck": 0.8
   },
   {
    "t": 1.53,
-   "fx": "suck",
-   "gain": 0.21,
-   "dur": 1
+   "file": "sfx/px-baby-suck.mp3",
+   "gain": 0.3,
+   "from": 1.1,
+   "dur": 1,
+   "duck": 0.8
+  },
+  {
+   "t": 2.81,
+   "file": "sfx/px-baby-coo.mp3",
+   "gain": 0.3,
+   "from": 1.15,
+   "dur": 2.2,
+   "duck": 0.8
   },
   {
    "t": 4.01,
-   "fx": "cry",
-   "gain": 0.35,
-   "dur": 2.65
+   "file": "sfx/px-baby-cry.mp3",
+   "gain": 0.5,
+   "from": 6.06,
+   "dur": 2.65,
+   "duck": 0.6
   },
   {
    "t": 8.56,
@@ -278,9 +292,11 @@
   },
   {
    "t": 15.88,
-   "fx": "suck",
-   "gain": 0.24499999999999997,
-   "dur": 2.67
+   "file": "sfx/px-baby-suck.mp3",
+   "gain": 0.35,
+   "from": 1.1,
+   "dur": 2.67,
+   "duck": 0.8
   },
   {
    "t": 18.75,
@@ -332,15 +348,19 @@
   },
   {
    "t": 24.03,
-   "fx": "suck",
-   "gain": 0.27999999999999997,
-   "dur": 1.6
+   "file": "sfx/px-baby-suck.mp3",
+   "gain": 0.4,
+   "from": 1.1,
+   "dur": 1.6,
+   "duck": 0.8
   },
   {
    "t": 25.43,
-   "fx": "suck",
-   "gain": 0.315,
-   "dur": 3.4
+   "file": "sfx/px-baby-suck.mp3",
+   "gain": 0.45,
+   "from": 1.1,
+   "dur": 3.4,
+   "duck": 0.8
   },
   {
    "t": 27.03,
@@ -360,15 +380,19 @@
   },
   {
    "t": 30.03,
-   "fx": "suck",
-   "gain": 0.24499999999999997,
-   "dur": 1
+   "file": "sfx/px-baby-suck.mp3",
+   "gain": 0.35,
+   "from": 1.1,
+   "dur": 1,
+   "duck": 0.8
   },
   {
    "t": 30.83,
-   "fx": "suck",
-   "gain": 0.27999999999999997,
-   "dur": 1.6
+   "file": "sfx/px-baby-suck.mp3",
+   "gain": 0.4,
+   "from": 1.1,
+   "dur": 1.6,
+   "duck": 0.8
   },
   {
    "t": 32.23,
@@ -449,6 +473,14 @@
    "gain": 0.25
   },
   {
+   "t": 42.93,
+   "file": "sfx/px-baby-coo.mp3",
+   "gain": 0.3,
+   "from": 1.15,
+   "dur": 2.2,
+   "duck": 0.8
+  },
+  {
    "t": 44.03,
    "fx": "drop",
    "gain": 0.3
@@ -499,9 +531,11 @@
   },
   {
    "t": 48.48,
-   "fx": "suck",
-   "gain": 0.175,
-   "dur": 4.66
+   "file": "sfx/px-baby-suck.mp3",
+   "gain": 0.25,
+   "from": 1.1,
+   "dur": 4.66,
+   "duck": 0.8
   },
   {
    "t": 54.74,
@@ -557,9 +591,11 @@
   },
   {
    "t": 66.34,
-   "fx": "cry",
+   "file": "sfx/px-baby-cry.mp3",
    "gain": 0.35,
-   "dur": 1.2
+   "from": 14.07,
+   "dur": 1.3,
+   "duck": 0.6
   },
   {
    "t": 66.97,
