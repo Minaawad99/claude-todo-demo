@@ -7,6 +7,11 @@ description: |
   "animation style", or asks for a new «إيه الحكاية؟» video without naming another style.
 ---
 
+**The look of «الولادة» (`videos/birth/`) is locked for every video in this skill too (the user's rule):** drawings as solid and
+clear as there (real traced shapes, gradient volume plus the «solid» edge filter, thick ink lines, inner detail), Arabic names on
+the drawings with a halo so they read, and the Arabic caption with the English line from `en.txt` under it. See the list
+«Locked after الولادة» in `.claude/skills/sketch/SKILL.md` and `videos/birth/stills/sheet1–3.png`; draw it in this skill's own style.
+
 # «إيه الحكاية؟» — the animation (cartoon-panel) style
 
 **Reference before every drawing (the user's rule for every skill):** before you draw any object, body part, machine, place or scene, look it up in `videos/_reference/README.md` (a subject index of the 34 reference videos and of our own episodes), open the frames that show it and see how it was cut open, labelled and framed. Then draw it in this skill's own style. Never copy a drawing.

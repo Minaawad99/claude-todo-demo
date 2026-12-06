@@ -21,6 +21,11 @@
   shared person kit; **no background music** (narrator plus sound effects only, unless the user asks for music in that video); Claude makes the effects and asks the user
   for any real recording it needs; and every video ends with the reel cover and the TikTok, Instagram (shared to Facebook)
   and YouTube Shorts titles, without being asked.
+- **The look of «الولادة» (`videos/birth/`) is locked for every new video, in every skill** (the user's rule): solid drawings
+  traced from real pictures with `vol()` / `solid()` (gradient plus the «solid» edge filter, now in the sketch template),
+  Arabic leader-line labels with a paper halo, one Arabic caption chunk at a time with the English line from `en.txt`
+  under it, and the «طب إزاي؟» hold-then-fly camera (`holdFly`, `camPath`). Look at `videos/birth/stills/sheet1–3.png`
+  before drawing; the details are in the sketch skill's «Locked after الولادة» list.
 - **Every reel cover, in every skill and on any picture, uses one text style** (the user's rule after the birth cover,
   `brand/eh-elhekaya/cover-birth-gemini-tiktok.html`): copy `brand/eh-elhekaya/cover-text-template.html` and change only
   the picture and the words. Dark pill «إيه الحكاية؟», the headline on one line in Lalezar (white, key words yellow), a yellow

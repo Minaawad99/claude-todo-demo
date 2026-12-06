@@ -28,6 +28,25 @@ every episode.
    Facebook page) and YouTube Shorts. It copies the look, pacing and narration of the «طب إزاي؟» series: 20 reference videos, measured in
 `videos/_reference/tabizzay/STYLE.md`, with contact sheets, motion strips and transcripts. We make it under our own name.
 
+**Locked by the user after «الولادة الطبيعية ولا القيصري؟» (`videos/birth/`), for every video from now on, in this skill and every
+other («صبّت طريقة الرسم دي وطريقة الكتابة على الصور بالعربي والانجليزي»). Open `videos/birth/stills/sheet1–3.png` and
+`videos/birth/sketch/shots.js` before drawing, and make the new episode look like them:**
+1. **Solid, clear drawings.** Every part is traced from a real picture, filled, then given volume with `vol()` / `solid()`:
+   the gradient plus the «solid» edge filter (template.html; a soft shade inside the lower-right edge and a light inside the
+   upper-left one), which the template now lays on every `vol()` and `solid()` by itself. Thick ink outlines, inner detail
+   drawn (fibres, folds, hatching on the shade side). Never a flat shape with no volume.
+2. **Arabic labels on the drawings:** leader-line `label()` (dot on the part, line, name) in Noto Sans Arabic 700, 21–26 px,
+   coloured like the caption key word, with the paper halo the template now draws round every label so it reads over the
+   drawing; labels on the side with room so no name runs off the panel; `tag()` boxes for a hormone, a number or a warning.
+3. **Captions under the rule:** one short Arabic chunk at a time (Noto Sans Arabic, key words in colour) and the English line
+   under it from `en.txt` (slate blue Noto Sans, key words starred into the Arabic key colour), exactly as in the birth video.
+4. **The camera:** still on the drawing, then the «طب إزاي؟» fly in onto the part being talked about (`holdFly`, `camPath`
+   in the template). Any shot that would stand still more than ~2 s gets a fly, and the opening card shows its picture from
+   frame one, so `qa.py --steady` passes the first time.
+5. **Real pictures** only in two places: a small framed «الصورة الحقيقية» box beside the drawing, and, when the user asks
+   for it, a vector picture with slight motion for a scene the sketch can't carry (the birth video's mother with the baby
+   on her chest and the operating room).
+
 **The reference episodes are `videos/tides/` (drawings) and `videos/laser-hair/` (the current pace: voice, short
 cuts, steady frame, calm life, flies in and out).** The tides files: Start every new episode from a copy of these files:
 - `script.txt` and `style.txt`;
