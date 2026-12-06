@@ -285,6 +285,8 @@ python3 qa.py <fixed.mp4> --steady
 
 ## 7. Cover and titles (always, right after the video)
 
+**Cover text, in every skill and on any picture (the user's fixed rule after the birth cover):** the text layout and fonts of `brand/eh-elhekaya/cover-text-template.html` (copy it; its comment lists every size and place): a dark pill «إيه الحكاية؟», the headline on one line in Lalezar, white with the key words yellow, one yellow Lalezar line under it, the picture right under that, a big Lalezar line near the bottom and a white rounded box with the punch line, dark bands top and bottom. Headline and subject inside y 120–805 (Instagram grid and TikTok picker both show it). This replaces any other cover-text font or position given below; the picture itself still follows this skill.
+
 Send the cover and all the titles together with the finished video, in the same reply, without being asked and without
 waiting for recorded sounds (the user confirmed this again after «لو عربيتك وقعت في المية»). Sounds can be swapped in
 later by a remux; the cover and titles don't change.

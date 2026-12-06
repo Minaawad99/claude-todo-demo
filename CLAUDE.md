@@ -21,6 +21,11 @@
   shared person kit; **no background music** (narrator plus sound effects only, unless the user asks for music in that video); Claude makes the effects and asks the user
   for any real recording it needs; and every video ends with the reel cover and the TikTok, Instagram (shared to Facebook)
   and YouTube Shorts titles, without being asked.
+- **Every reel cover, in every skill and on any picture, uses one text style** (the user's rule after the birth cover,
+  `brand/eh-elhekaya/cover-birth-gemini-tiktok.html`): copy `brand/eh-elhekaya/cover-text-template.html` and change only
+  the picture and the words. Dark pill «إيه الحكاية؟», the headline on one line in Lalezar (white, key words yellow), a yellow
+  Lalezar line under it, the picture right under that, a big Lalezar line near the bottom and a white rounded box with the
+  punch line. Headline and subject stay inside y 120–805 of 960 so both the Instagram grid and TikTok's cover picker show them.
   The reference episode is «المد والجزر» (`videos/tides/`), the shared template `videos/_templates/sketch/`
   (its README lists the drawing helpers), the sound kit `videos/_templates/sketch/sfx/`.
 - **English subtitles under the Arabic, in every video and every skill, without being asked** (the user's rule, look «A»
