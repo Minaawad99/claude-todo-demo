@@ -270,6 +270,33 @@ def fx_rotor(d=4.0, rate=6.5):   # main rotor "chop": low thumps per blade pass 
 def fx_windmill(d=3.0):          # rotor coasting without the engine: slower chop, airy
     return fx_rotor(d, 4.2) * 0.6 + lp_fast(noise(int(d * SR)), 1200, 1) * 0.3 * env(int(d * SR), .5, .5)
 
+# ── baby & body (for «ليه النونو بينام وهو بيرضع؟») ──
+def fx_heartbeat(d=1.7, bpm=72):   # lub-dub, heard close (chest against the ear)
+    n = int(d * SR); x = np.zeros(n, np.float32); per = 60 / bpm
+    def lub(f0, k, a):
+        t = t_(0.18); return a * np.sin(2 * np.pi * (f0 * np.exp(-t * 9) + 28) * t) * np.exp(-t * k)
+    for b in np.arange(0, d, per):
+        for off, f0, k, a in [(0, 62, 26, 1.0), (0.29, 74, 34, 0.7)]:
+            st = int((b + off) * SR); seg = lub(f0, k, a)[: max(0, n - st)]; x[st:st + len(seg)] += seg
+    return lp_fast(x, 220, 2)
+def fx_suck(d=1.6, rate=1.8):   # a baby feeding: soft wet suck-clicks in a steady rhythm
+    n = int(d * SR); x = np.zeros(n, np.float32)
+    for b in np.arange(0.02, d - 0.1, 1 / rate):
+        t = t_(0.09); c = hp_fast(lp_fast(noise(len(t)), 2400, 2), 500) * np.exp(-t * 60) + 0.5 * np.sin(2 * np.pi * (380 - 1500 * t) * t) * np.exp(-t * 45)
+        st = int(b * SR); seg = c[: max(0, n - st)]; x[st:st + len(seg)] += seg
+    return x
+def fx_gulp(d=0.35):            # a small swallow
+    t = t_(d); return (np.sin(2 * np.pi * (220 * np.exp(-t * 6) + 90) * t) * np.exp(-((t - .08) / .05) ** 2) + 0.3 * lp_fast(noise(len(t)), 900, 2) * np.exp(-t * 20)).astype(np.float32)
+def fx_gurgle(d=1.4):           # milk settling in the stomach: low soft bubbles
+    return lp_fast(bubbles(d, 9, 160, 520), 900, 1) * 0.8
+def fx_signal(d=0.9):           # a nerve signal travelling up: a soft rising shimmer
+    t = t_(d); f = 500 * np.exp(t * 1.6)
+    return (np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.5 + 0.5 * np.sin(2 * np.pi * 14 * t)) * env(len(t), .05, .3) * 0.6).astype(np.float32)
+def fx_cry(d=1.4):              # stand-in for a newborn cry (a real recording is better): "wah" with a falling pitch
+    t = t_(d); f = 470 + 80 * np.sin(np.pi * t / d) - 60 * t / d
+    ph = 2 * np.pi * np.cumsum(f) / SR; x = sum(np.sin(k * ph) / k for k in range(1, 9))
+    x = hp_fast(lp_fast(x, 3200, 2), 300) * (0.4 + 0.6 * np.sin(np.pi * np.clip(t / d, 0, 1)) ** .5) * env(len(t), .06, .25)
+    return x.astype(np.float32)
 FX = {k[3:]: v for k, v in globals().items() if k.startswith("fx_")}
 
 # ── music bed: soft chords + plucks, 84 bpm, voice band carved out ──

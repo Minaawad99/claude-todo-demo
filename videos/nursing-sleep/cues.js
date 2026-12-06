@@ -44,6 +44,40 @@ paper(L(ASK) + 0.1); a(L(ASK) + 0.3, 'pop', 0.4);                               
 
 // ── this episode: one or two sounds per line, matched to what moves (see videos/tides/cues.js) ──
 // e.g. lab(5, 0.4); ding(L(6) + 1.6); scribble(L(9) + 1.2); sea(L(0), L(PROMISE) - L(0) + 0.6, 0.45);
+// real recordings when the user sends them (sfx/px-baby-cry.mp3, px-baby-suck.mp3, px-baby-coo.mp3); synthesized stand-ins until then
+const cry = (t, d, g) => rec(t, 'baby-cry', g || 0.5, 0, d, 0.6, 'cry', 0.35);
+const suck = (t, d, g) => rec(t, 'baby-suck', g || 0.45, 0, d, 0.8, 'suck', (g || 0.45) * 0.7);
+const coo = (t, g) => rec(t, 'baby-coo', g || 0.4, 0, 1.6, 0.8, null);
+const beat = (t, d, g) => a(t, 'heartbeat', g || 0.5, d);
+// hook: feeding, he drifts off, off the breast he cries
+suck(L(0) + 0.2, D(0) + 0.3); suck(L(1), 1.0, 0.3); coo(L(1) + D(1) - 0.6, 0.3); cry(L(2) + 0.6, D(2) + 0.4);
+// 4–5: nine months in the womb, dark, warm, squeezed, your heartbeat all the time
+lab(4, 0.8); ding(L(4) + 1.3); beat(L(5) + 0.2, D(5) + 0.4, 0.55);
+// 6–7: back in your arms: warmth, smell, the heartbeat by his ear
+suck(L(6) + 0.3, D(6), 0.35); lab(7, 0.5); lab(7, 1.4); beat(L(7) + 1.6, D(7) - 1.4, 0.6);
+// 8: your own bed vs a strange one
+paper(L(8) + 0.3); paper(L(8) + 1.2); scribble(L(8) + 0.7); rec(L(8) + 1.6, 'clock-ticking', 0.25, 0, 1.4, 1.0, 'tick', 0.15);
+// 9–12: the sucking: steady, calms, cuts the crying, like rocking a cradle, hard work
+suck(L(9) + 0.2, D(9), 0.4); suck(L(10), D(10), 0.45); a(L(10) + 1.6, 'pop', 0.25); a(L(10) + D(10) - 1.0, 'pop', 0.25);
+a(L(11) + 0.3, 'creak', 0.18, 1.6); suck(L(11) + 1.2, D(11) - 1.0, 0.35);
+suck(L(12), 1.6, 0.4); a(L(12) + 1.4, 'beep', 0.22); a(L(12) + D(12) - 1.2, 'pop', 0.25);
+// 13–15: the milk: down the gullet, into the stomach, the gut releases CCK, up the vagus nerve, sleep
+a(L(13) + 0.1, 'drop', 0.35); a(L(14) + 0.6, 'gulp', 0.4); a(L(14) + 1.1, 'gulp', 0.35); a(L(14) + 1.7, 'gurgle', 0.35); lab(14, 0.9); lab(14, 2.2);
+for (let k = 0; k < 4; k++) a(L(14) + D(14) - 1.6 + k * 0.18, 'pop', 0.18); ding(L(14) + D(14) - 0.6);
+a(L(15) + 0.3, 'signal', 0.35); a(L(15) + 1.4, 'chime', 0.25); coo(L(15) + D(15) - 0.9, 0.3);
+// 16: tryptophan in the milk
+a(L(16) + 0.2, 'drop', 0.3); for (let k = 0; k < 3; k++) a(L(16) + 1.6 + k * 0.4, 'pop', 0.2); lab(16, 2.6);
+// 17: it all comes together: hug, steady motion, sleep hormone
+for (let k = 0; k < 3; k++) paper(L(17) + 1.4 + k * 0.9); suck(L(17), D(17), 0.25);
+// 18: you get sleepy too: oxytocin, prolactin
+a(L(18) + 1.6, 'pop', 0.25); a(L(18) + 2.6, 'pop', 0.25); a(L(18) + D(18) - 1.2, 'chime', 0.2);
+// 19–21: asleep ≠ full; tired before full; hungry soon after, that's normal
+paper(L(19) + 0.6); scribble(L(19) + D(19) - 0.7); a(L(20) + 0.6, 'beep', 0.2); paper(L(20) + 1.6);
+rec(L(21) + 0.2, 'clock-ticking', 0.22, 0, 1.2, 1.0, 'tick', 0.15); cry(L(21) + 1.3, 1.2, 0.35); scribble(L(21) + D(21) - 0.8);
+// 22: the three reasons
+for (let k = 0; k < 3; k++) a(L(22) + 0.6 + k * 1.4, 'pop', 0.3);
+// 23: night milk vs day milk, ×5
+a(L(23) + 0.4, 'bell', 0.2); a(L(23) + 1.6, 'bell', 0.2, null); for (let k = 0; k < 4; k++) a(L(23) + 3.0 + k * 0.2, 'tick', 0.15); ding(L(23) + D(23) - 1.6);
 
 // music plays only when sfx.py is run with --music, and that only when the user asked for music in this video
 const MUSIC = has('music-soft') ? 'music-soft' : null;
