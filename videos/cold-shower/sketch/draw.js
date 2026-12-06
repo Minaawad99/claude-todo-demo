@@ -48,41 +48,52 @@ function bather(x, y, s, face, o) {
 // a water droplet shape
 function drop(x, y, r, col) { return shape([[x, y - r * 1.7], [x + r * .7, y - r * .3], [x + r, y + r * .3], [x, y + r], [x - r, y + r * .3], [x - r * .7, y - r * .3]], col || WATER, 1.8); }
 
-// ── the skin, cut open (v20): surface, epidermis, dermis, fat; cold receptors (blue) many, warm (orange) few;
-//    nerve fibres gather into one nerve that leaves on the right. o.sig: 0..1 a signal runs along the nerve
+// ── the skin, cut open (v20 + the «الولادة» solid look): epidermis, dermis, fat as solid globules; a hair, a sweat gland,
+//    a small artery; cold receptors (blue bulbs, many) and warm ones (orange, few) on nerve endings that gather into one
+//    thick nerve leaving at the bottom right. o.lit: receptors glow · o.sig: signals run down to the nerve · o.drops: water falls
+var CR_X = [70, 140, 200, 270, 340, 400, 470, 540, 610], WR_X = [235, 505], NV = [560, 720];
+function recY(x) { return 362 + 6 * Math.sin(x / 33); }
 function skinBlock(o) {
-  o = o || {}; var t = now(), s = "", X0 = -40, X1 = 680, top = 300;
-  var surf = []; for (var x = X0; x <= X1; x += 40) surf.push([x, top + 8 * Math.sin(x / 70)]);
-  s += shape(surf.concat([[X1, 900], [X0, 900]]), FAT, 2);
-  for (var i = 0; i < 26; i++) s += circ(X0 + 30 + (i % 9) * 82 + (Math.floor(i / 9) % 2) * 40, 560 + Math.floor(i / 9) * 70, 30, "#f3ead0", 1.6);
-  s += shape(surf.concat([[X1, 520], [X0, 520]]), DER, 2) + shape(surf.concat(surf.slice().reverse().map(function (p) { return [p[0], p[1] + 46]; })), EPI, 2);
-  s += line([[X0, 500], [X1, 492]], VEIN, 9) + line([[X0, 500], [X1, 492]], "#d76a55", 4);   // a small vessel in the dermis
-  // receptors on nerve endings
-  var cold = [60, 130, 190, 260, 330, 400, 460, 530, 600], warm = [225, 495];
-  var nx = 560, ny = 700;
-  cold.concat(warm).forEach(function (rx, i) {
-    var ry = top + 64 + 10 * Math.sin(rx), isW = i >= cold.length;
-    s += line([[rx, ry], [rx + (nx - rx) * .35, ry + 120], [nx - 20 + i * 2, 640], [nx, ny]], "#cbbf9f", 4) + line([[rx, ry], [rx + (nx - rx) * .35, ry + 120], [nx - 20 + i * 2, 640], [nx, ny]], "#f1e8cc", 1.6);
-  });
-  s += line([[nx, ny - 10], [nx + 10, 900]], "#cbbf9f", 16) + line([[nx, ny - 10], [nx + 10, 900]], "#f1e8cc", 9);
-  cold.forEach(function (rx, i) { var ry = top + 64 + 10 * Math.sin(rx), lit = o.lit ? (.5 + .5 * Math.sin(t * 5 + i)) : 0; s += circ(rx, ry, 11 + 3 * lit, BLUE, 1.8) + (o.lit ? circ(rx, ry, 18 + 8 * lit, "none", 1.4, ' stroke="' + BLUE + '" opacity="' + f(.6 * (1 - lit)) + '"') : ""); });
-  warm.forEach(function (rx) { var ry = top + 64 + 10 * Math.sin(rx); s += circ(rx, ry, 11, ORANGE, 1.8); });
-  if (o.sig) {   // blue pulses running down every fibre into the nerve
-    for (var j = 0; j < 6; j++) { var ph = (t * .9 + j / 6) % 1, px = nx + 10 * ph, py = ny + (900 - ny) * ph; s += circ(px, py, 9, BLUE, 1.4, ' opacity="' + f(o.sig) + '"'); }
-    cold.forEach(function (rx, i) { var ry = top + 64 + 10 * Math.sin(rx), ph = (t * 1.1 + i * .13) % 1, p = ph < .5 ? [rx + (rx + (nx - rx) * .35 - rx) * ph * 2, ry + 120 * ph * 2] : [rx + (nx - rx) * .35 + (nx - rx - (nx - rx) * .35) * (ph - .5) * 2, ry + 120 + (ny - ry - 120) * (ph - .5) * 2]; s += circ(p[0], p[1], 6, BLUE, 1.2, ' opacity="' + f(o.sig) + '"'); });
+  o = o || {}; var t = now(), s = "", X0 = -60, X1 = 700, top = 300;
+  var surf = []; for (var x = X0; x <= X1; x += 38) surf.push([x, top + 9 * Math.sin(x / 70)]);
+  var epiB = surf.map(function (p) { return [p[0], p[1] + 44]; });
+  s += solid(surf.concat([[X1, 980], [X0, 980]]), FAT, 3);
+  for (var i = 0; i < 24; i++) { var gx = X0 + 40 + (i % 8) * 100 + (Math.floor(i / 8) % 2) * 50, gy = 600 + Math.floor(i / 8) * 86; s += solid([[gx - 44, gy], [gx - 30, gy - 36], [gx + 6, gy - 42], [gx + 40, gy - 22], [gx + 44, gy + 14], [gx + 18, gy + 40], [gx - 26, gy + 36]], "#f2e6bf", 2); }
+  s += solid(surf.concat([[X1, 540], [X0, 540]]), DER, 3);
+  s += solid(surf.concat(epiB.slice().reverse()), EPI, 3) + shadeBand(epiB, 10, .6);
+  // a hair with its follicle and a sweat gland, for scale and detail
+  s += solid([[96, top + 20], [108, top + 20], [118, 470], [128, 500], [100, 512], [80, 500], [90, 470]], "#f6d9cd", 2) + line([[102, top - 70], [104, 495]], "#3b2519", 5) + circ(104, 500, 13, "#4a2c1c", 2);
+  s += line([[330, top + 40], [334, 430], [322, 470]], "#cfd9e0", 5) + solid([[300, 470], [340, 460], [356, 486], [334, 508], [300, 502], [292, 486]], "#dfe8ee", 2) + line([[304, 476], [334, 470], [340, 492], [306, 494]], "#9fb3c2", 2.4);
+  // artery: a red tube with a light top line
+  var art = [[X0, 528], [200, 520], [420, 530], [X1, 522]]; s += '<path d="' + CRd(art, false) + '" stroke="' + INK + '" stroke-width="20" fill="none"/><path d="' + CRd(art, false) + '" stroke="#c4553f" stroke-width="14" fill="none"/><path d="' + CRd(art.map(function (p) { return [p[0], p[1] - 3]; }), false) + '" stroke="#e57c66" stroke-width="4" fill="none"/>';
+  // nerve fibres → one nerve
+  var fib = function (rx) { var ry = recY(rx); return [[rx, ry + 12], [rx + (NV[0] - rx) * .3, ry + 110], [NV[0] - 10 + (rx - 340) * .05, 650], [NV[0], NV[1]]]; };
+  CR_X.concat(WR_X).forEach(function (rx) { var q = fib(rx); s += '<path d="' + CRd(q, false) + '" stroke="' + INK + '" stroke-width="8" fill="none" stroke-linecap="round"/><path d="' + CRd(q, false) + '" stroke="#f1e3b8" stroke-width="4.5" fill="none" stroke-linecap="round"/>'; });
+  var nerve = [[NV[0], NV[1] - 20], [NV[0] + 8, 860], [NV[0] + 20, 1000]];
+  s += '<path d="' + CRd(nerve, false) + '" stroke="' + INK + '" stroke-width="30" fill="none" stroke-linecap="round"/><path d="' + CRd(nerve, false) + '" stroke="#f1e3b8" stroke-width="24" fill="none"/><path d="' + CRd(nerve.map(function (p) { return [p[0] + 6, p[1]]; }), false) + '" stroke="#d8c48c" stroke-width="7" fill="none"/>';
+  CR_X.forEach(function (rx, i) { var ry = recY(rx), lit = o.lit ? (.5 + .5 * Math.sin(t * 5 + i)) * o.lit : 0; if (lit) s += circ(rx, ry, 22 + 10 * lit, "none", 2, ' stroke="' + BLUE + '" opacity="' + f(.7 * (1 - lit)) + '"'); s += solid([[rx - 14, ry], [rx - 10, ry - 12], [rx, ry - 16], [rx + 10, ry - 12], [rx + 14, ry], [rx + 8, ry + 12], [rx - 8, ry + 12]], lit > .5 ? "#6f9cc0" : BLUE, 2.4); });
+  WR_X.forEach(function (rx) { var ry = recY(rx); s += solid([[rx - 14, ry], [rx - 10, ry - 12], [rx, ry - 16], [rx + 10, ry - 12], [rx + 14, ry], [rx + 8, ry + 12], [rx - 8, ry + 12]], ORANGE, 2.4); });
+  if (o.sig) {
+    CR_X.forEach(function (rx, i) { var q = fib(rx), ph = (t * 1.1 + i * .13) % 1, seg = Math.min(2, Math.floor(ph * 3)), k = ph * 3 - seg, a = q[seg], b = q[seg + 1]; s += circ(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, 7, "#8fc0e6", 1.6, ' opacity="' + f(o.sig) + '"'); });
+    for (var j = 0; j < 5; j++) { var ph2 = (t * .9 + j / 5) % 1; s += circ(NV[0] + 14 * ph2, NV[1] + 280 * ph2, 10, "#8fc0e6", 1.8, ' opacity="' + f(o.sig) + '"'); }
   }
-  if (o.drops) for (var d = 0; d < 7; d++) { var ph2 = (t * .8 + rnd(d)) % 1; s += drop(40 + d * 95, top - 260 + 250 * ph2, 13, WATER); }
+  if (o.drops) for (var d = 0; d < 7; d++) { var ph3 = (t * .8 + rnd(d)) % 1; s += drop(40 + d * 95, top - 250 + 240 * ph3, 15, WATER); }
   return s;
 }
 
-// ── the brain from the side (v20's green brain) with the emergency button on it ──
+// ── the brain from the side (traced from a lateral view: frontal lobe left, cerebellum and stem bottom right), solid green
 function brain(x, y, sc, o) {
   o = o || {}; var s = '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(sc) + ')">';
-  s += shape([[-10, 120], [10, 120], [22, 170], [-2, 176]], BRAIND, 2.4);   // brain stem
-  s += shape([[-150, 30], [-160, -40], [-110, -100], [-30, -120], [60, -110], [130, -70], [160, 0], [140, 60], [70, 90], [20, 110], [-60, 100], [-120, 80]], BRAIN, 2.6);
-  s += shape([[40, 70], [120, 60], [140, 100], [90, 130], [30, 115]], BRAIND, 2.2);   // cerebellum
-  [[[-120, -40], [-80, -70], [-40, -40], [0, -80]], [[-130, 20], [-80, 0], [-40, 30], [10, -10], [60, 10]], [[20, -60], [70, -70], [110, -30]], [[-90, 70], [-40, 60], [0, 80]], [[60, 40], [110, 20], [140, 30]]].forEach(function (g) { s += line(g, BRAIND, 3); });
-  if (o.alarm) { var k = .5 + .5 * Math.sin(now() * 9); s += circ(-20, -20, 70 + 30 * k, "none", 3, ' stroke="' + ORANGE + '" opacity="' + f(.7 * (1 - k)) + '"'); }
+  s += solid([[34, 92], [58, 96], [62, 150], [50, 196], [26, 198], [30, 150]], "#8fa070", 2.6);   // brain stem
+  var cer = [[40, 80], [96, 62], [146, 74], [160, 104], [138, 132], [86, 136], [44, 116]]; s += solid(cer, BRAIND, 2.6);
+  for (var c = 0; c < 4; c++) s += '<path d="M' + (56 + c * 6) + ' ' + (90 + c * 11) + ' Q100 ' + (80 + c * 12) + ' ' + (150 - c * 4) + ' ' + (92 + c * 11) + '" stroke="#5f7448" stroke-width="2.4" fill="none"/>';
+  var cx = [[-166, 10], [-170, -46], [-140, -98], [-84, -128], [-10, -136], [64, -126], [124, -96], [162, -48], [170, 8], [150, 52], [104, 70], [52, 78], [16, 96], [-24, 88], [-70, 92], [-118, 80], [-152, 52]];
+  s += solid(cx, BRAIN, 3.2);
+  var g = [[[-150, -20], [-118, -44], [-128, -84], [-90, -104]], [[-110, 40], [-80, 8], [-108, -16], [-70, -50], [-40, -30], [-50, -96]], [[-20, -126], [-14, -80], [4, -40], [-12, 0], [10, 40]], [[30, -40], [60, -70], [52, -110]], [[40, 0], [80, -26], [110, -10], [130, -54]], [[-60, 70], [-20, 40], [30, 54], [60, 30], [120, 40]], [[80, -110], [96, -76], [140, -70]], [[-30, -60], [-60, -10], [-20, 20]]];
+  g.forEach(function (q) { s += '<path d="' + CRd(q, false) + '" stroke="#5f7448" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="' + CRd(q.map(function (p) { return [p[0] - 2, p[1] - 3]; }), false) + '" stroke="#bccc9e" stroke-width="1.6" fill="none" stroke-linecap="round"/>'; });
+  s += '<path d="M-120 60 Q-40 40 40 70" stroke="#4f6238" stroke-width="4" fill="none"/>';   // the lateral sulcus
+  if (o.alarm) { var k = .5 + .5 * Math.sin(now() * 8); s += '<path d="' + CRd(cx, true) + '" fill="' + ORANGE + '" opacity="' + f(.06 + .1 * k) + '" data-flat="1"/>'; }
+  if (o.glow) s += circ(-20, -30, 120, ORANGE, 0, ' opacity="' + f(.18 * o.glow) + '"');
   return s + '</g>';
 }
 // the big red emergency button (mushroom head on a yellow-black base); press: 0..1
@@ -101,17 +112,21 @@ function bell(t, ring) {
     (ring ? line([[-52, -30], [-62, -42]], ORANGE, 3) + line([[52, -30], [62, -42]], ORANGE, 3) + line([[-56, -8], [-70, -10]], ORANGE, 3) + line([[56, -8], [70, -10]], ORANGE, 3) : "");
 }
 
-// ── lungs and windpipe (v17), inflating with k (0..1); the rib-free front view ──
+// ── lungs and windpipe (v17 / the birth video's lungs): solid lobes, trachea rings, bronchial tree; k inflates them ──
 function lungs(x, y, sc, k, o) {
-  o = o || {}; var s = '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(sc) + ')">', g = 1 + .16 * k;
-  s += rect(-16, -260, 32, 150, "#d8c9a6", 2.2, 8); for (var i = 0; i < 6; i++) s += line([[-16, -250 + i * 24], [16, -250 + i * 24]], "#b8a780", 2);
+  o = o || {}; var s = '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(sc) + ')">', g = 1 + .14 * k;
   [-1, 1].forEach(function (sd) {
-    s += '<g transform="translate(' + (sd * 30) + ' -60) scale(' + f(g) + ') translate(' + (-sd * 30) + ' 60)">' + shape([[sd * 30, -120], [sd * 90, -110], [sd * 150, -40], [sd * 170, 60], [sd * 160, 150], [sd * 110, 170], [sd * 50, 140], [sd * 30, 40]], LUNG, 2.6);
-    for (var b = 0; b < 4; b++) s += line([[sd * 40, -50], [sd * (70 + b * 20), -20 + b * 40], [sd * (100 + b * 15), 20 + b * 40]], LUNGD, 3);
+    var L = [[sd * 26, -120], [sd * 74, -128], [sd * 128, -70], [sd * 160, 20], [sd * 168, 110], [sd * 140, 160], [sd * 80, 166], [sd * 40, 140], [sd * 30, 60]];
+    s += '<g transform="translate(' + (sd * 28) + ' -40) scale(' + f(g) + ') translate(' + (-sd * 28) + ' 40)">' + solid(L, LUNG, 3) + shadeBand([[sd * 150, 0], [sd * 158, 100], [sd * 130, 150]], 18, .7);
+    s += '<path d="M' + sd * 150 + ' 30 Q' + sd * 100 + ' 50 ' + sd * 60 + ' 40" stroke="' + LUNGD + '" stroke-width="3" fill="none"/>';
+    var br = [[[sd * 36, -40], [sd * 70, -10], [sd * 110, 40], [sd * 130, 100]], [[sd * 70, -10], [sd * 110, -40], [sd * 130, -70]], [[sd * 90, 20], [sd * 70, 80], [sd * 80, 130]], [[sd * 110, 40], [sd * 150, 50]]];
+    br.forEach(function (q, i) { s += '<path d="' + CRd(q, false) + '" stroke="' + INK + '" stroke-width="' + (12 - i * 2) + '" fill="none" stroke-linecap="round"/><path d="' + CRd(q, false) + '" stroke="#f0d7c4" stroke-width="' + (7 - i) + '" fill="none" stroke-linecap="round"/>'; });
     s += '</g>';
   });
-  s += line([[0, -110], [0, -70], [-40, -40]], "#d8c9a6", 18) + line([[0, -70], [40, -40]], "#d8c9a6", 18);
-  if (o.air) { var t = now(); for (var a = 0; a < 5; a++) { var ph = (t * 1.6 + a / 5) % 1; s += circ(0, -330 + 220 * ph, 9 - 3 * ph, "#cfe0ee", 1.4, ' opacity="' + f(o.air * (1 - ph * .4)) + '"'); } }
+  s += solid([[-16, -280], [16, -280], [18, -70], [-18, -70]], "#efdcc0", 3);
+  for (var i = 0; i < 8; i++) s += '<path d="M-17 ' + (-266 + i * 25) + ' Q0 ' + (-258 + i * 25) + ' 17 ' + (-266 + i * 25) + '" stroke="#c9b38c" stroke-width="3" fill="none"/>';
+  s += '<path d="M0 -72 L-40 -40 M0 -72 L40 -40" stroke="' + INK + '" stroke-width="20" stroke-linecap="round"/><path d="M0 -72 L-40 -40 M0 -72 L40 -40" stroke="#efdcc0" stroke-width="14" stroke-linecap="round"/>';
+  if (o.air) { var t = now(); for (var a = 0; a < 5; a++) { var ph = (t * 1.6 + a / 5) % 1; s += circ(0, -360 + 260 * ph, 12 - 4 * ph, "#cfe0ee", 2, ' opacity="' + f(o.air * (1 - ph * .4)) + '"'); } }
   return s + '</g>';
 }
 // ── the heart (v17 look: rounded, two vessels on top), beating at bpm ──
@@ -120,21 +135,24 @@ function heart(x, y, sc, bpm) {
   var arch = '<path d="M-6 -60 C-8 -130 70 -140 74 -80" fill="none" stroke="' + INK + '" stroke-width="30" stroke-linecap="round"/><path d="M-6 -60 C-8 -130 70 -140 74 -80" fill="none" stroke="' + HEART + '" stroke-width="24" stroke-linecap="round"/>' +
     line([[10, -118], [6, -150]], INK, 14) + line([[10, -118], [6, -150]], HEART, 9) + line([[34, -126], [36, -158]], INK, 14) + line([[34, -126], [36, -158]], HEART, 9);
   var pulm = '<path d="M30 -50 C30 -90 -40 -100 -60 -80" fill="none" stroke="' + INK + '" stroke-width="26" stroke-linecap="round"/><path d="M30 -50 C30 -90 -40 -100 -60 -80" fill="none" stroke="' + BLUE + '" stroke-width="20" stroke-linecap="round"/>';
-  return '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(sc * k) + ')">' + arch + shape([[-10, -60], [-60, -70], [-96, -40], [-100, 10], [-70, 60], [-10, 110], [50, 70], [86, 10], [80, -40], [40, -64]], HEART, 2.6) + pulm +
+  return '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(sc * k) + ')">' + arch + solid([[-10, -60], [-60, -70], [-96, -40], [-100, 10], [-70, 60], [-10, 110], [50, 70], [86, 10], [80, -40], [40, -64]], HEART, 3) + pulm +
     line([[-20, -40], [-40, 20], [-8, 80]], HEARTD, 3) + '<path d="M-70 -20 Q-60 -40 -40 -44" fill="none" stroke="#e57c66" stroke-width="6" stroke-linecap="round"/></g>';
 }
 // a little heart-rate chip: ♥ and the bpm number
 function bpmChip(x, y, n, k) { if (k <= 0) return ""; return '<g opacity="' + f(clamp(k)) + '" transform="translate(' + f(x) + ' ' + f(y) + ')">' + rect(-70, -26, 140, 52, "#fbf8f1", 2, 10) + heart(-38, 6, .2, 120) + num(String(Math.round(n)), 18, 14, 30, ORANGE) + txt("نبضة/د", 18, 38, 12, INK, 700) + '</g>'; }
 
-// ── a blood vessel under the skin, cut along its length: w = open width (1 wide .. .45 narrow); cells flow; heat escapes ──
+// ── a blood vessel under the skin, cut along its length (a solid tube, its wall in section): w = open width (1 .. .45);
+//    red cells flow; heat squiggles escape up through the skin
 function vessel(o) {
-  o = o || {}; var t = now(), w = o.w == null ? 1 : o.w, cy = 470, hw = 110 * w, s = "";
-  s += rect(-60, 160, 760, 120, EPI, 2) + rect(-60, 280, 760, 420, DER, 2);
-  var wall = 22;
-  s += rect(-60, cy - hw - wall, 760, wall, "#c97f6b", 2) + rect(-60, cy + hw, 760, wall, "#c97f6b", 2) + rect(-60, cy - hw, 760, hw * 2, "#f3d6cc", 0);
-  for (var i = 0; i < 12; i++) { var ph = ((t * (.18 + .1 * (o.speed || 0))) + i / 12) % 1, cx = -60 + 760 * ph, yy = cy + (rnd(i) - .5) * hw * 1.3; s += '<ellipse cx="' + f(cx) + '" cy="' + f(yy) + '" rx="' + f(26 * Math.max(.55, w)) + '" ry="' + f(12 * Math.max(.6, w)) + '" fill="' + HEART + '" stroke="' + INK + '" stroke-width="1.6"/>'; }
+  o = o || {}; var t = now(), w = o.w == null ? 1 : o.w, cy = 470, hw = 110 * w, s = "", wall = 24;
+  s += solid([[-80, 150], [720, 150], [720, 270], [-80, 270]], EPI, 3) + solid([[-80, 270], [720, 270], [720, 760], [-80, 760]], DER, 3);
+  s += solid([[-80, cy - hw - wall], [720, cy - hw - wall], [720, cy - hw], [-80, cy - hw]], "#c97f6b", 3) + solid([[-80, cy + hw], [720, cy + hw], [720, cy + hw + wall], [-80, cy + hw + wall]], "#c97f6b", 3);
+  for (var m = 0; m < 14; m++) { var mx = -60 + m * 56; s += '<path d="M' + mx + ' ' + f(cy - hw - wall + 4) + ' l14 ' + (wall - 8) + ' M' + mx + ' ' + f(cy + hw + 4) + ' l14 ' + (wall - 8) + '" stroke="#a65e4c" stroke-width="2.4"/>'; }
+  s += '<rect x="-80" y="' + f(cy - hw) + '" width="800" height="' + f(hw * 2) + '" fill="#f6dcd2" data-flat="1"/>';
+  for (var i = 0; i < 12; i++) { var ph = ((t * .18) + i / 12) % 1, cx = -60 + 780 * ph, yy = cy + (rnd(i) - .5) * hw * 1.2, rx = 30 * Math.max(.6, w), ry = 14 * Math.max(.65, w);
+    s += '<ellipse cx="' + f(cx) + '" cy="' + f(yy) + '" rx="' + f(rx) + '" ry="' + f(ry) + '" fill="' + HEART + '" stroke="' + INK + '" stroke-width="2.2"/><ellipse cx="' + f(cx) + '" cy="' + f(yy) + '" rx="' + f(rx * .45) + '" ry="' + f(ry * .35) + '" fill="#a8432f"/>'; }
   var heat = o.heat == null ? w : o.heat;
-  for (var h = 0; h < Math.round(7 * heat); h++) { var hp = (t * .7 + h / 7) % 1, hx = 30 + h * 90, hy = cy - hw - 30 - 300 * hp; s += line([[hx, hy], [hx + 10, hy - 14], [hx, hy - 28], [hx + 10, hy - 42]], ORANGE, 4, ' opacity="' + f(1 - hp) + '"'); }
+  for (var h = 0; h < Math.round(7 * heat); h++) { var hp = (t * .7 + h / 7) % 1, hx = 30 + h * 90, hy = cy - hw - 40 - 280 * hp; s += line([[hx, hy], [hx + 12, hy - 16], [hx, hy - 32], [hx + 12, hy - 48]], ORANGE, 5, ' opacity="' + f(1 - hp) + '"'); }
   return s;
 }
 // a window with two shutters closing (k 0 open .. 1 shut) and snow outside
@@ -151,13 +169,16 @@ function bodyCore(k, face) {
   return s;
 }
 
-// ── a kidney with the adrenal gland on top, releasing noradrenaline (orange dots that drift up) ──
+// ── a kidney with the adrenal gland on top (traced from an anatomy plate), releasing noradrenaline (orange molecules drifting up) ──
 function adrenal(x, y, sc, k) {
   var t = now(), s = '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(sc) + ')">';
-  s += shape([[-50, -80], [10, -100], [60, -60], [70, 20], [40, 100], [-20, 110], [-60, 60], [-40, 10], [-70, -30]], "#a5473b", 2.6) + line([[-40, 10], [-90, 20], [-120, 10]], "#7a2e2e", 14);
-  s += shape([[-50, -86], [-30, -140], [20, -150], [60, -110], [50, -70], [0, -96]], "#e2b04a", 2.4);
+  s += '<path d="M-44 10 Q-90 14 -130 0" stroke="' + INK + '" stroke-width="20" fill="none"/><path d="M-44 10 Q-90 14 -130 0" stroke="#7a2e2e" stroke-width="14" fill="none"/>' + '<path d="M-44 30 Q-90 40 -130 40" stroke="' + INK + '" stroke-width="18" fill="none"/><path d="M-44 30 Q-90 40 -130 40" stroke="#4a6f8a" stroke-width="12" fill="none"/>';
+  s += solid([[-40, -76], [10, -100], [56, -70], [74, 0], [56, 80], [10, 112], [-36, 92], [-56, 50], [-36, 20], [-42, -10], [-62, -36]], "#a5473b", 3);
+  s += '<path d="M-30 -30 Q-10 0 -30 40" stroke="#7d3329" stroke-width="3" fill="none"/>';
+  s += solid([[-50, -80], [-36, -136], [6, -158], [50, -128], [56, -80], [20, -92], [-10, -98]], "#e2b04a", 3);
+  s += '<path d="M-24 -120 Q4 -132 30 -112" stroke="#b98a2c" stroke-width="2.4" fill="none"/>';
   s += '</g>';
-  for (var i = 0; i < Math.round(14 * k); i++) { var ph = (t * .5 + i / 14) % 1, px = x + sc * (-10 + (rnd(i) - .5) * 160 + 40 * Math.sin(ph * 6 + i)), py = y + sc * (-150 - 500 * ph); s += mol(px, py, 9 * sc + 3, 1 - ph * .6); }
+  for (var i = 0; i < Math.round(14 * k); i++) { var ph = (t * .5 + i / 14) % 1, px = x + sc * (0 + (rnd(i) - .5) * 160 + 40 * Math.sin(ph * 6 + i)), py = y + sc * (-160 - 480 * ph); s += mol(px, py, 10 * sc + 4, 1 - ph * .6); }
   return s;
 }
 function mol(x, y, r, op) { var s = ""; for (var i = 0; i < 6; i++) { var a = i * Math.PI / 3; s += (i ? " L" : "M") + f(x + r * Math.cos(a)) + " " + f(y + r * Math.sin(a)); } return '<path d="' + s + ' Z" fill="' + ORANGE + '" stroke="' + INK + '" stroke-width="1.4" opacity="' + f(op == null ? 1 : op) + '"/>'; }

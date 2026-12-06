@@ -50,7 +50,7 @@ function label(px, py, lx, ly, text, col, k, sz) {
   k = clamp(k == null ? 1 : k); if (k <= 0) return ""; col = col || INK; sz = sz || 20;
   var ex = lerp(px, lx, clamp(k * 1.6)), ey = lerp(py, ly, clamp(k * 1.6)), left = lx < px, tx = lx + (left ? -7 : 7), ty = ly + sz * 0.35;
   var s = '<circle cx="' + f(px) + '" cy="' + f(py) + '" r="3.5" fill="' + INK + '"/><path d="M' + f(px) + ' ' + f(py) + ' L' + f(ex) + ' ' + f(ey) + '" stroke="' + INK + '" stroke-width="1.3"/>';
-  if (k > 0.55) s += '<g opacity="' + f(clamp((k - 0.55) / 0.3)) + '">' + T(text, tx, ty, sz, col, 700, left ? "start" : "end") + '</g>';   // RTL: "start" is the right-hand end
+  if (k > 0.55) s += '<g opacity="' + f(clamp((k - 0.55) / 0.3)) + '">' + T(text, tx, ty, sz, col, 700, left ? "start" : "end").replace('<text ', '<text paint-order="stroke" stroke="' + PAPER + '" stroke-width="6" stroke-linejoin="round" ') + '</g>';   // a paper halo so the name reads over the drawing («الولادة»)   // RTL: "start" is the right-hand end
   return s;
 }
 function callout(n, x, y, k, r) { k = pop(k == null ? 1 : k); if (k <= 0) return ""; r = r || 15; return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k) + ')', '<circle r="' + r + '" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="1.6"/>' + N(n, 0, r * 0.38, r * 1.05, INK)); }
@@ -98,10 +98,37 @@ function pan(x1, y1, x2, y2, z) { return function (u, d) { var k = ease(u / d); 
 // then flies in one eased (slow-fast-slow) move of about 1.8 s to a new [cx, cy, zoom] (×1.2–2.4 in onto the part being
 // talked about, or back out ×0.4–0.8), then holds still again. No drift, no wobble. from / to are [cx, cy, zoom].
 function fly(a, b, dur) { dur = dur || 1.8; return function (u) { var k = ease(u / dur); return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), a[2] * Math.pow(b[2] / a[2], k)]; }; }
+// holdFly(a, b, u0, dur): hold on a, then at u0 the «طب إزاي؟» fly onto b — use it on any shot that would stand still
+// longer than ~2 s (qa.py --steady counts the still stretches); camPath chains several holds and flies in one shot
+function holdFly(a, b, u0, dur) { return function (u) { var k = ease((u - u0) / (dur || 1.8)); return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), a[2] * Math.pow(b[2] / a[2], k)]; }; }
+function camPath(a, keys) { return function (u) { var c = a; for (var i = 0; i < keys.length; i++) { var kk = keys[i], k = ease((u - kk[0]) / kk[1]), b = kk[2]; if (k <= 0) break; c = [lerp(c[0], b[0], k), lerp(c[1], b[1], k), c[2] * Math.pow(b[2] / c[2], k)]; } return c; }; }
 function still(x, y, z) { return function () { return [x, y, z || 1]; }; }
 var XF = 0.45;   // crossfade length (s)
 window.SCENE = window.SCENE || {};
 window.__t = 0;
+// autoShade(root): the user's rule — every drawing looks solid, even a shape drawn without vol(). After a frame is built, every
+// filled closed shape (path, ellipse, circle, rect, polygon) bigger than 22 units that has no shading yet gets a copy with the
+// «solid» edge filter on top (shade inside the lower-right edge, light inside the upper-left). Skipped: text, images, lines,
+// see-through fills, anything under a filter (the person kit shades itself), shapes vol()/solid() already shaded, the paper,
+// and anything inside an element with data-flat (use it for a flat diagram, a chart, a caption box).
+function autoShade(root) {
+  if (!root || !root.querySelectorAll) return;
+  var els = root.querySelectorAll("path,ellipse,circle,rect,polygon");
+  for (var i = 0; i < els.length; i++) {
+    var e = els[i], fill = e.getAttribute("fill"), st = e.getAttribute("style") || "";
+    if (fill == null && !/fill:/.test(st)) continue;
+    if (!fill || fill === "none" || /^url\(/.test(fill) || fill === "transparent" || e.hasAttribute("filter")) continue;
+    if (+(e.getAttribute("opacity") || 1) < .35 || +(e.getAttribute("fill-opacity") || 1) < .35) continue;
+    if (e.closest("defs,clipPath,mask,pattern,[filter],[data-flat],text")) continue;
+    var n1 = e.nextElementSibling, n2 = n1 && n1.nextElementSibling;
+    if ((n1 && /sol/.test(n1.getAttribute("filter") || "")) || (n2 && /sol/.test(n2.getAttribute("filter") || "") && n2.getAttribute("d") === e.getAttribute("d"))) continue;
+    var b; try { b = e.getBBox(); } catch (x) { continue; }
+    if (b.width < 22 || b.height < 22 || b.width > 1200 || b.height > 1200) continue;
+    var c = e.cloneNode(false); c.removeAttribute("stroke"); c.removeAttribute("stroke-width"); c.removeAttribute("style"); c.removeAttribute("id");
+    c.setAttribute("fill", "#000"); c.setAttribute("stroke", "none"); c.setAttribute("filter", "url(#solid)"); c.setAttribute("pointer-events", "none");
+    e.parentNode.insertBefore(c, e.nextSibling);
+  }
+}
 window.SCENE.panel = function (A, B, t) {
   window.__t = t; CLIPN = 0; var i = 0; while (i < SH.length - 1 && SH[i + 1].a <= t) i++;
   function render(k, extraZ, op) {
@@ -114,6 +141,7 @@ window.SCENE.panel = function (A, B, t) {
     var zo = cur.tr === "in" ? 1 + 0.9 * x : cur.tr === "out" ? 1 - 0.3 * x : 1, zi = cur.tr === "in" ? lerp(0.7, 1, x) : cur.tr === "out" ? lerp(1.6, 1, x) : 1;
     A.innerHTML = render(i - 1, zo, 1); B.innerHTML = render(i, zi, x);
   } else { A.innerHTML = render(i, 1, 1); B.innerHTML = ""; }
+  autoShade(A); autoShade(B);
   var h = ""; HUD.forEach(function (q) { if (t >= q.a && t < q.b) { var k = Math.min(ease((t - q.a) / 0.35), ease((q.b - t) / 0.35)); h += '<g opacity="' + k.toFixed(3) + '">' + q.draw(t - q.a, t) + '</g>'; } });
   B.innerHTML += h + '<rect x="0" y="0" width="640" height="786" filter="url(#paperN)" pointer-events="none"/>';
 };
@@ -164,6 +192,28 @@ function measure(x1, y1, x2, y2, k, text, sz) {
 // an Arabic word in a framed box (numBox is for digits in serif; tag is for words like «أعلى مد»)
 function tag(text, x, y, k, sz, col) { k = pop(k == null ? 1 : k); if (k <= 0) return ""; sz = sz || 30; var w = text.length * sz * .55 + 34; return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k) + ')', '<rect x="' + f(-w / 2) + '" y="' + f(-sz * 1.05) + '" width="' + f(w) + '" height="' + f(sz * 1.65) + '" fill="#f4ecdb" stroke="' + INK + '" stroke-width="2"/>' + T(text, 0, sz * .3, sz, col || INK, 800)); }
 
+// ── real drawings (the user's rule after «الولادة»): trace the outline from a real photo or diagram (tools/trace.py),
+// draw it as a smooth curve through those points, then give every part volume and shade.
+// CRd(pts, closed): a smooth Catmull-Rom path through traced points (keeps the real proportions, never shrinks the shape)
+function CRd(pts, closed, tens) {
+  tens = tens == null ? 1 : tens; var n = pts.length, d = "M" + f(pts[0][0]) + " " + f(pts[0][1]), m = closed ? n : n - 1;
+  for (var i = 0; i < m; i++) { var p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+    if (!closed) { p0 = pts[Math.max(i - 1, 0)]; p3 = pts[Math.min(i + 2, n - 1)]; }
+    d += " C" + f(p1[0] + (p2[0] - p0[0]) / 6 * tens) + " " + f(p1[1] + (p2[1] - p0[1]) / 6 * tens) + " " + f(p2[0] - (p3[0] - p1[0]) / 6 * tens) + " " + f(p2[1] - (p3[1] - p1[1]) / 6 * tens) + " " + f(p2[0]) + " " + f(p2[1]); }
+  return d + (closed ? " Z" : "");
+}
+// vol(pts, kind): the volume layer over a shape — "vol" (default, round parts: bones, organs, limbs, a head),
+// "volSoft" (big parts: a body, a wall, a tank), "volIn" (a hollow seen from inside: a cavity, a pipe's bore)
+// Every vol() also lays the «solid» edge filter (template.html) over the shape, as in «الولادة» (the user's look for every video)
+function vol(pts, kind) { var d = CRd(pts, true); return '<path d="' + d + '" fill="url(#' + (kind || "vol") + ')" stroke="none"/>' + (kind === "volIn" ? "" : '<path d="' + d + '" fill="#000" filter="url(#solid)"/>'); }
+// solid(pts, fill, sw, kind): a traced part with its fill, its volume and its ink outline, in one call
+function solid(pts, fill, sw, kind) { var d = CRd(pts, true); return '<path d="' + d + '" fill="' + fill + '"/><path d="' + d + '" fill="url(#' + (kind || "vol") + ')"/>' + (kind === "volIn" ? "" : '<path d="' + d + '" fill="#000" filter="url(#solid)"/>') + '<path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="' + (sw == null ? 2 : sw) + '" stroke-linejoin="round"/>'; }
+// shadeBand(pts, w, op): a band of darker hatching along the shade side of a part (clip it to the part with clipPts)
+function shadeBand(pts, w, op) { return '<path d="' + CRd(pts, false) + '" stroke="url(#hatchD)" stroke-width="' + w + '" fill="none" stroke-linecap="round" opacity="' + (op || 1) + '"/>'; }
+function clipPts(pts, inner) { var id = "cp" + (++CLIPN); return '<clipPath id="' + id + '"><path d="' + CRd(pts, true) + '"/></clipPath><g clip-path="url(#' + id + ')">' + inner + '</g>'; }
+// alive(t, seed, amp, speed): a small breathing / drifting value, so nothing alive stands frozen (a baby, an organ, a cord)
+function alive(t, seed, amp, speed) { return (amp || 1) * (Math.sin(t * (speed || 1) + seed) * .7 + Math.sin(t * (speed || 1) * 2.3 + seed * 1.7) * .3); }
+
 // ── «الدش الساقع» — shots. Drawings in draw.js (CS.*), the man from the shared person kit.
 // Camera: the «طب إزاي؟» move: the frame holds still on one drawing for a few lines, then flies (eased, ~1.8 s) onto the
 // part being talked about. The life is inside the drawing: water falls, receptors glow, signals run, the heart beats.
@@ -176,10 +226,10 @@ var GASP = { mouth: "o", eyes: 1.25, brows: "raised", look: [0, -.3] }, AWAKE = 
 
 // 4 · a small rule first — the emergency button appears, dim, under a «قاعدة» tag
 shot(4, still(320, 393, 1), function (u, d, t) { return paper() + tag("قاعدة صغيرة", 320, 160, at(u, .1, .3), 34, ORANGE) + appear(at(u, .6, .8), CS.button(320, 470, 1.6, 0)); });
-shot([4, 3], still(320, 393, 1), function (u, d, t) { return paper() + tag("قاعدة صغيرة", 320, 160, 1, 34, ORANGE) + CS.button(320, 470, 1.6, 0) + label(330, 440, 520, 330, "خليك فاكرها", INK, at(u, .1, .5), 16); });
+shot([4, 3], still(320, 393, 1), function (u, d, t) { return paper() + tag("قاعدة صغيرة", 320, 160, 1, 34, ORANGE) + CS.button(320, 470, 1.6, 0) + label(330, 440, 430, 330, "خليك فاكرها", INK, at(u, .1, .5), 24); });
 // 5 · your body has an emergency button… it switches everything on at once
 shot(5, still(320, 393, 1), function (u, d, t) { return paper() + CS.button(320, 470, 1.6, 0) + G("", T("جسمك", 320, 200, 40, INK, 800), at(u, .1, .3)); });
-shot([5, 1], still(320, 393, 1), function (u, d, t) { return paper() + CS.button(320, 470, 1.6, 0) + label(390, 450, 520, 300, "زرار طوارئ", ORANGE, at(u, .1, .5), 18); });
+shot([5, 1], still(320, 393, 1), function (u, d, t) { return paper() + CS.button(320, 470, 1.6, 0) + label(390, 450, 420, 300, "زرار طوارئ", ORANGE, at(u, .1, .5), 24); });
 shot([5, 2], fly(MID, [320, 440, 1.35], 1.8), function (u, d, t) { var p = at(u, .4, .3); return paper() + CS.button(320, 470, 1.6, p, p > .5) + (p > .5 ? T("خطر!", 320, 240, 44, ORANGE, 800) : ""); });
 shot([5, 3], fly([320, 440, 1.35], MID, 1.8), function (u, d, t) {
   var s = paper() + CS.button(320, 470, 1.6, 1, true), items = [[120, 160, CS.heart(0, 10, .45, 130)], [520, 160, CS.lungs(0, 40, .22, .6 + .4 * Math.sin(t * 6))], [110, 640, '<ellipse rx="42" ry="22" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2.4"/><circle r="15" fill="#4a3426"/>'], [530, 640, CS.mol(0, 0, 26, 1)]];
@@ -189,13 +239,13 @@ shot([5, 3], fly([320, 440, 1.35], MID, 1.8), function (u, d, t) {
 shot(6, still(320, 393, 1), function (u, d, t) { return paper() + CS.button(400, 520, 1.3, 0) + CS.drop(170, 300 + 18 * Math.sin(t * 3), 44, CS.C.WATER) + T("؟", 330, 260, 130, ORANGE, 800); });
 // 7 · your skin is full of cold sensors, many more than the warm ones
 var SK = [320, 393, 1], SKZ = [300, 380, 1.7];
-shot(7, still(SK[0], SK[1], SK[2]), function (u, d, t) { return paper() + CS.skinBlock({ drops: true }) + label(80, 330, 120, 160, "الجلد", INK, at(u, .2, .5), 16); });
-shot([7, 1], fly(SK, SKZ, 1.8), function (u, d, t) { return paper() + CS.skinBlock({ drops: true, lit: at(u, .5, .5) }) + label(190, 370, 150, 250, "حساسات برد", BLUE, at(u, 1, .5), 14); });
-shot([7, 2], still(SKZ[0], SKZ[1], SKZ[2]), function (u, d, t) { return paper() + CS.skinBlock({ lit: 1 }) + label(190, 370, 150, 250, "حساسات برد", BLUE, 1, 14) + label(225, 365, 330, 250, "حساسات حر", ORANGE, at(u, LN[7].end - chunkAt(7, 2) - .6 > 1 ? 1 : .5, .5), 14); });
+shot(7, still(SK[0], SK[1], SK[2]), function (u, d, t) { return paper() + CS.skinBlock({ drops: true }) + label(80, 330, 120, 160, "الجلد", INK, at(u, .2, .5), 24); });
+shot([7, 1], fly(SK, SKZ, 1.8), function (u, d, t) { return paper() + CS.skinBlock({ drops: true, lit: at(u, .5, .5) }) + label(140, 362, 200, 200, "حساسات برد", BLUE, at(u, 1, .5), 24); });
+shot([7, 2], fly(SKZ, SK, 1.2), function (u, d, t) { return paper() + CS.skinBlock({ lit: 1 }) + label(140, 362, 200, 200, "حساسات برد", BLUE, 1, 24) + label(505, 362, 470, 250, "حساسات حر", ORANGE, at(u, LN[7].end - chunkAt(7, 2) - .6 > 1 ? 1 : .5, .5), 14); });
 // 8 · the water touches them; a signal runs to the brain in a split second — like a fire bell that smells smoke
-shot(8, fly(SKZ, SK, 1.8), function (u, d, t) { return paper() + CS.skinBlock({ drops: true, lit: 1, sig: at(u, .2, .5) }); });
-shot([8, 1], still(SK[0], SK[1], SK[2]), function (u, d, t) { return paper() + CS.skinBlock({ lit: 1, sig: 1 }) + arrow(570, 760, 600, 600, ORANGE, 5, at(u, .1, .4)) + label(570, 720, 470, 620, "إشارة للمخ", ORANGE, at(u, .3, .5), 15); });
-shot([8, 2], still(SK[0], SK[1], SK[2]), function (u, d, t) { return paper() + CS.skinBlock({ lit: 1, sig: 1 }) + label(570, 720, 470, 620, "إشارة للمخ", ORANGE, 1, 15) + chip("جزء من الثانية", 320, 150, ORANGE, at(u, .1, .3)); });
+shot(8, still(SK[0], SK[1], SK[2]), function (u, d, t) { return paper() + CS.skinBlock({ drops: true, lit: 1, sig: at(u, .2, .5) }); });
+shot([8, 1], still(SK[0], SK[1], SK[2]), function (u, d, t) { return paper() + CS.skinBlock({ lit: 1, sig: 1 }) + arrow(570, 760, 600, 600, ORANGE, 5, at(u, .1, .4)) + label(565, 740, 400, 640, "إشارة للمخ", ORANGE, at(u, .3, .5), 24); });
+shot([8, 2], still(SK[0], SK[1], SK[2]), function (u, d, t) { return paper() + CS.skinBlock({ lit: 1, sig: 1 }) + label(565, 740, 400, 640, "إشارة للمخ", ORANGE, 1, 24) + chip("جزء من الثانية", 320, 150, ORANGE, at(u, .1, .3)); });
 shot([8, 3], still(SK[0], SK[1], SK[2]), function (u, d, t) {
   var smoke = ""; for (var i = 0; i < 3; i++) { var ph = (t * .5 + i / 3) % 1; smoke += '<circle cx="' + f(-30 + 20 * i + 10 * Math.sin(t + i)) + '" cy="' + f(50 - 70 * ph) + '" r="' + f(10 + 14 * ph) + '" fill="#b7ad97" opacity="' + f(.7 * (1 - ph)) + '"/>'; }
   return paper() + CS.skinBlock({ lit: 1, sig: 1 }) + iconBox(510, 150, 170, '<g transform="translate(0 6)">' + CS.bell(t, u > .6) + '</g>' + G("", smoke, at(u, .2, .4)), at(u, .1, .3));
@@ -205,19 +255,19 @@ var FACE = [320, 330, 1.45];
 shot(9, still(FACE[0], FACE[1], FACE[2]), function (u, d, t) { return paper() + shower(GASP, { k: 1 }) + G("", T("؟", 470, 170, 80, ORANGE, 800), at(u, .3, .3)); }, { tr: "in" });
 // 10 · the brain reads the sudden cold as danger, presses the button, pulls a deep breath
 var BR = [320, 393, 1];
-shot(10, still(BR[0], BR[1], BR[2]), function (u, d, t) { return paper() + CS.brain(320, 330, 1.35, { alarm: u > .8 }) + label(180, 260, 110, 120, "المخ", OLIVE, at(u, .2, .5), 16); }, { tr: "out" });
+shot(10, still(BR[0], BR[1], BR[2]), function (u, d, t) { return paper() + CS.brain(320, 330, 1.35, { alarm: u > .8 }) + label(180, 260, 230, 110, "المخ", OLIVE, at(u, .2, .5), 24); }, { tr: "out" });
 shot([10, 1], still(BR[0], BR[1], BR[2]), function (u, d, t) { return paper() + CS.brain(320, 330, 1.35, { alarm: true }) + iconBox(130, 620, 150, CS.drop(0, 10, 34, CS.C.WATER) + T("مفاجئ", 0, 62, 18, BLUE, 800), at(u, .1, .3)); });
 shot([10, 2], still(BR[0], BR[1], BR[2]), function (u, d, t) { var p = at(u, .2, .3); return paper() + CS.brain(320, 330, 1.35, { alarm: true }) + CS.button(470, 640, .9, p, p > .5) + chip("خطر", 320, 120, ORANGE, at(u, 0, .3)); });
-shot([10, 3], still(320, 400, 1), function (u, d, t) { var k = at(u, .1, 1); return paper() + CS.lungs(320, 470, 1.25, k, { air: 1 - at(u, 1.2, .5) }) + label(420, 380, 540, 200, "نفس عميق", BLUE, at(u, .5, .5), 16); });
+shot([10, 3], still(320, 400, 1), function (u, d, t) { var k = at(u, .1, 1); return paper() + CS.lungs(320, 470, 1.25, k, { air: 1 - at(u, 1.2, .5) }) + label(420, 420, 400, 140, "نفس عميق", BLUE, at(u, .5, .5), 24); });
 // 11 · then fast breathing, the heart racing
 shot(11, still(320, 400, 1), function (u, d, t) { var k = .5 + .5 * Math.sin(t * 9); return paper() + CS.lungs(320, 470, 1.25, k, { air: .7 }) + chip("سريع", 320, 120, ORANGE, at(u, .3, .3)); });
 shot([11, 2], still(320, 393, 1), function (u, d, t) { var n = 70 + 50 * at(u, .2, 1.2); return paper() + CS.heart(320, 420, 2.4, n) + CS.bpmChip(320, 680, n, at(u, 0, .3)); });
 // 12 · so what does the blood do? — a vessel under the skin, cut along
-shot(12, still(320, 430, 1), function (u, d, t) { return paper() + CS.vessel({ w: 1 }) + label(120, 360, 120, 90, "عِرق تحت الجلد", INK, at(u, .2, .5), 15) + G("", T("؟", 540, 120, 100, ORANGE, 800), at(u, .5, .3)); });
+shot(12, still(320, 430, 1), function (u, d, t) { return paper() + CS.vessel({ w: 1 }) + label(120, 360, 120, 90, "عِرق تحت الجلد", INK, at(u, .2, .5), 24) + G("", T("؟", 540, 120, 100, ORANGE, 800), at(u, .5, .3)); });
 // 13 · the vessels under the skin narrow, so the heat doesn't escape
-shot(13, still(320, 430, 1), function (u, d, t) { return paper() + CS.vessel({ w: 1 }) + label(120, 360, 120, 90, "عِرق تحت الجلد", INK, 1, 15); });
+shot(13, still(320, 430, 1), function (u, d, t) { return paper() + CS.vessel({ w: 1 }) + label(120, 360, 120, 90, "عِرق تحت الجلد", INK, 1, 24); });
 shot([13, 1], still(320, 430, 1), function (u, d, t) { var w = 1 - .55 * at(u, .1, 1.4); return paper() + CS.vessel({ w: w, heat: w }) + arrow(320, 230, 320, 330, ORANGE, 5, at(u, .2, .4)) + arrow(320, 730, 320, 630, ORANGE, 5, at(u, .2, .4)) + chip("بتضيق", 320, 110, ORANGE, at(u, .4, .3)); });
-shot([13, 2], fly([320, 430, 1], [320, 300, 1.5], 1.8), function (u, d, t) { return paper() + CS.vessel({ w: .45, heat: .45 - .3 * at(u, 0, 1.5) }) + label(330, 260, 470, 180, "الحرارة متهربش", ORANGE, at(u, 1.4, .5), 14); });
+shot([13, 2], fly([320, 430, 1], [320, 300, 1.5], 1.8), function (u, d, t) { return paper() + CS.vessel({ w: .45, heat: .45 - .3 * at(u, 0, 1.5) }) + label(330, 260, 300, 130, "الحرارة متهربش", ORANGE, at(u, 1.4, .5), 24); });
 // 14 · like closing the windows in winter
 shot(14, still(320, 300, 1.5), function (u, d, t) { return paper() + CS.vessel({ w: .45, heat: .15 }) + iconBox(420, 170, 150, CS.windowBox(at(u, .5, 1.2)), at(u, .1, .3)); });
 // 15 · the blood is pushed in, to the heart and the brain, and the pressure rises a little
@@ -226,13 +276,13 @@ shot(15, still(320, 393, 1), function (u, d, t) {
   [[150, 560, 290, 420], [490, 560, 360, 420], [250, 740, 300, 520], [390, 740, 340, 520]].forEach(function (a) { s += arrow(a[0], a[1], lerp(a[0], a[2], .8), lerp(a[1], a[3], .8), ORANGE, 5, k); });
   return s;
 });
-shot([15, 1], fly(MID, [320, 360, 1.6], 1.8), function (u, d, t) { var s = paper() + CS.bodyCore(1, face(CALM)) + G("", CS.heart(335, 400, .3, 120), at(u, .3, .4)); return s + label(335, 400, 480, 330, "القلب", HEART_C(), at(u, 1.4, .4), 13) + label(320, 305, 470, 230, "المخ", OLIVE, at(u, 1.6, .4), 13); });
+shot([15, 1], fly(MID, [320, 360, 1.6], 1.8), function (u, d, t) { var s = paper() + CS.bodyCore(1, face(CALM)) + G("", CS.heart(335, 400, .3, 120), at(u, .3, .4)); return s + label(335, 400, 200, 330, "القلب", HEART_C(), at(u, 1.4, .4), 24) + label(320, 305, 200, 250, "المخ", OLIVE, at(u, 1.6, .4), 24); });
 function HEART_C() { return "#c4553f"; }
 shot([15, 2], still(320, 360, 1.6), function (u, d, t) { return paper() + CS.bodyCore(1, face(CALM)) + CS.heart(335, 400, .3, 120) + iconBox(450, 300, 110, CS.gauge(0, 0, 46, .45 + .25 * at(u, .2, 1.2), ""), at(u, 0, .3)) + chip("الضغط ↑", 450, 380, ORANGE, at(u, .6, .3)); });
 // 16 · so where does the wide-awake feeling come from?
 shot(16, still(FACE[0], FACE[1], FACE[2]), function (u, d, t) { return paper() + shower(AWAKE, { k: .8 }) + G("", T("؟", 470, 170, 80, ORANGE, 800), at(u, .3, .3)); });
 // 17 · the body pumps noradrenaline — it keeps you alert and awake
-shot(17, still(320, 393, 1), function (u, d, t) { return paper() + CS.adrenal(320, 560, 1.5, at(u, .2, 1)) + label(300, 360, 140, 250, "الغدة الكظرية", OLIVE, at(u, .3, .5), 14); }, { tr: "fade" });
+shot(17, still(320, 393, 1), function (u, d, t) { return paper() + CS.adrenal(320, 560, 1.5, at(u, .2, 1)) + label(320, 340, 440, 280, "الغدة الكظرية", OLIVE, at(u, .3, .5), 24); }, { tr: "fade" });
 shot([17, 1], still(320, 393, 1), function (u, d, t) { return paper() + CS.adrenal(320, 560, 1.5, 1) + chip("النورأدرينالين", 320, 120, ORANGE, at(u, .1, .3)); });
 shot([17, 2], still(320, 393, 1), function (u, d, t) {
   var s = paper() + CS.brain(320, 360, 1.35, {}), k = at(u, 0, 1);
@@ -268,7 +318,7 @@ shot([21, 5], still(320, 393, 1), function (u, d, t) { return recap(u, 4); });
 // 22 · the shock peaks in the first minute, then the body calms by itself
 shot(22, still(320, 393, 1), function (u, d, t) { return paper() + T("الصدمة", 140, 170, 30, ORANGE, 800) + CS.curve(90, 620, 480, 380, at(u, .2, 2)); }, { tr: "fade" });
 shot([22, 2], fly(MID, [230, 330, 1.6], 1.8), function (u, d, t) { return paper() + T("الصدمة", 140, 170, 30, ORANGE, 800) + CS.curve(90, 620, 480, 380, 1, true) + G("", T("أول دقيقة", 260, 210, 26, ORANGE, 800), at(u, .8, .3)); });
-shot([22, 3], fly([230, 330, 1.6], MID, 1.8), function (u, d, t) { return paper() + T("الصدمة", 140, 170, 30, ORANGE, 800) + CS.curve(90, 620, 480, 380, 1, true) + T("أول دقيقة", 260, 210, 26, ORANGE, 800) + label(420, 520, 470, 380, "بيهدى لوحده", BLUE, at(u, 1.4, .5), 15); });
+shot([22, 3], fly([230, 330, 1.6], MID, 1.8), function (u, d, t) { return paper() + T("الصدمة", 140, 170, 30, ORANGE, 800) + CS.curve(90, 620, 480, 380, 1, true) + T("أول دقيقة", 260, 210, 26, ORANGE, 800) + label(420, 520, 470, 380, "بيهدى لوحده", BLUE, at(u, 1.4, .5), 24); });
 // 23 · heart or pressure problems: ask your doctor first, don't jump into cold water at once
 shot(23, still(320, 393, 1), function (u, d, t) { return paper() + CS.heart(220, 420, 1.5, 80) + CS.gauge(470, 420, 90, .6 + .1 * Math.sin(t), "ضغط"); });
 shot([23, 3], still(320, 393, 1), function (u, d, t) {
