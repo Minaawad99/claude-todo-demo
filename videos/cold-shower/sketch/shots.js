@@ -113,19 +113,21 @@ shot([23, 4], still(320, 393, 1), function (u, d, t) { return paper() + CS.bathr
 // ── opening card (608 × 660), bumper (180 × 200), summary art (600 × 280) ──
 window.SCENE = window.SCENE || {};
 SCENE.intro = function (svg, t, li) {
+  window.__t = t;   // the hook card does not set the drawing clock by itself: without this the water stood still
   // the hook from frame one: the cold water already falling on him, he hugs himself and shivers, cold all around him;
   // line 1 the gasp (shiver hardest), line 2 he's wide awake and the coffee is crossed out
   var fc = li === 0 ? { mouth: "o", eyes: 1.2, brows: "worried", look: [0, -.2] } : li === 1 ? { mouth: "o", eyes: 1.3, brows: "raised", look: [0, -.3] } : AWAKE;
   var sv = li === 2 ? Math.max(0, 1 - (t - LN[2].start) / 1.2) : 1, hug = li < 2 || sv > .4;
-  var s = '<defs><clipPath id="ic"><rect x="0" y="0" width="608" height="660"/></clipPath></defs><g clip-path="url(#ic)">' + CS.bathroom({ hx: 280, hy: 40, k: 1.3 }) +
-    CS.bather(304, 590, 1.75, face(fc), { shiver: (li === 1 ? 1.4 : 1) * sv, hug: hug }) + CS.coldFx(304, 590, 1.75, sv) + '</g>';
+  var s = '<defs><clipPath id="ic"><rect x="0" y="0" width="608" height="660"/></clipPath></defs><g clip-path="url(#ic)">' + CS.bathroom({ hx: 280, hy: 40, k: 2.2 }) +
+    CS.bather(304, 590, 1.75, face(fc), { shiver: (li === 1 ? 1.4 : 1) * sv, hug: hug }) + CS.water(296, 250, 420, 150, .7) + CS.coldFx(304, 590, 1.75, sv) + '</g>';   // streams running over his head and shoulders too
   if (li === 0) s += G("", T("؟", 520, 190, 110, ORANGE, 800), ease((t - .6) / .3));
   if (li === 1) s += G("", '<rect x="440" y="96" width="140" height="120" fill="#eee5d0" stroke="#2a2016" stroke-width="2"/>' + CS.heart(510, 166, .42, 150), ease((t - LN[1].start - 1.6) / .3));
   if (li >= 2) { var k = ease((t - LN[2].start - 1.2) / .4); s += G("", '<rect x="430" y="90" width="150" height="150" fill="#eee5d0" stroke="#2a2016" stroke-width="2"/>' + CS.cup(505, 175, .9), k) + (k > 0 ? cross(505, 165, 1.3, ease((t - LN[2].start - 1.8) / .5)) : ""); }
   return s;
 };
-SCENE.bumper = function (u, t) { return '<g transform="translate(0 -20)">' + CS.shape([[50, 70], [62, 46], [118, 46], [130, 70]], "#b9c0c2", 2) + CS.rect(46, 66, 88, 8, "#8d9597", 2, 4) + CS.water(90, 78, 130, 70, .7) + '</g>'; };
+SCENE.bumper = function (u, t) { window.__t = t; return '<g transform="translate(0 -20)">' + CS.shape([[50, 70], [62, 46], [118, 46], [130, 70]], "#b9c0c2", 2) + CS.rect(46, 66, 88, 8, "#8d9597", 2, 4) + CS.water(90, 78, 130, 70, .7) + '</g>'; };
 SCENE.outro = function (svg, u, t) {
+  window.__t = t;
   return '<g transform="translate(20 20)">' + CS.drop(70, 130, 40, CS.C.WATER) + CS.brain(220, 120, .45, {}) + CS.button(220, 210, .45, .5, true) + CS.heart(370, 130, .7, 120) + CS.mol(510, 110, 22, 1) + CS.mol(540, 150, 16, 1) + '</g>' +
     callout("1", 90, 60, ease(u / .3)) + callout("2", 240, 50, ease(u / .3 - .5)) + callout("3", 390, 50, ease(u / .3 - 1)) + callout("4", 540, 60, ease(u / .3 - 1.5));
 };

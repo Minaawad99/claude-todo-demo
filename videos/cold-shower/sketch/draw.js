@@ -29,19 +29,21 @@ function bathroom(o) {
   if (o.on !== false) s += water(hx + 15, hy + 44, o.len || 760, 150, o.k == null ? 1 : o.k);
   return s;
 }
-function water(x, y, len, w, k) {   // falling streaks and drops, always running
-  var t = now(), s = "", n = Math.round(34 * k); if (n <= 0) return "";
+function water(x, y, len, w, k) {   // falling streams and drops, always running, a mist where they land
+  var t = now(), s = "", n = Math.round(30 * k); if (n <= 0) return "";
   for (var i = 0; i < n; i++) {
-    var sx = x - w / 2 + w * rnd(i), sp = 900 + 300 * rnd(i + 9), spread = (sx - x) * .55, ph = (t * sp / len + rnd(i + 3)) % 1, yy = y + ph * len, xx = sx + spread * ph;
-    s += line([[xx, yy], [xx + spread * .04, yy + 52]], WATERD, 5, ' opacity="' + f(.85 * (1 - ph * .5)) + '"') + line([[xx, yy + 2], [xx, yy + 30]], "#d7e6ef", 1.6);
+    var sx = x - w / 2 + w * rnd(i), sp = 700 + 350 * rnd(i + 9), spread = (sx - x) * .7, ph = (t * sp / len + rnd(i + 3)) % 1, yy = y + ph * len, xx = sx + spread * ph, L = 60 + 40 * rnd(i + 2);
+    s += line([[xx, yy], [xx + spread * .06, yy + L]], WATERD, 6, ' opacity="' + f(.9 * (1 - ph * .45)) + '"') + line([[xx - 1, yy + 4], [xx - 1, yy + L * .6]], "#e4eff6", 2);
+    if (i % 3 === 0) { var dp = (ph * 2.3 + .3) % 1; s += drop(xx + spread * .1, y + dp * len, 4.5, "#a8c6d9"); }
   }
+  for (var j = 0; j < 4; j++) { var mp = (t * .7 + j / 4) % 1; s += '<ellipse cx="' + f(x + (j - 1.5) * w * .3) + '" cy="' + f(y + 10 + 30 * mp) + '" rx="' + f(w * .25 + 30 * mp) + '" ry="' + f(10 + 8 * mp) + '" fill="#ffffff" opacity="' + f(.22 * (1 - mp)) + '" data-flat="1"/>'; }
   return s;
 }
 // the man in the shower, chest up, bare shoulders (the shared person kit with the top in his own skin colour)
 function bather(x, y, s, face, o) {
   o = o || {}; var t = now(), br = .5 + .5 * Math.sin(t * 2.2);
   var arms = o.arms || [{ rel: [-20, 120], hand: "relaxed" }, { rel: [20, 120], hand: "relaxed" }];
-  var jx = o.shiver ? o.shiver * 2.6 * s * Math.sin(t * 47) : 0, jy = o.shiver ? o.shiver * 1.2 * s * Math.sin(t * 31 + 1) : 0;
+  var jx = o.shiver ? o.shiver * 4.5 * s * Math.sin(t * 47) : 0, jy = o.shiver ? o.shiver * 2 * s * Math.sin(t * 31 + 1) : 0;
   if (o.hug) { var H = 400 * s, sh = y - .298 * H; arms = [{ to: [x + .085 * H, sh + .07 * H + 3 * Math.sin(t * 40)], hand: "relaxed", bend: 1 }, { to: [x - .085 * H, sh + .1 * H + 3 * Math.sin(t * 43)], hand: "relaxed", bend: -1 }]; }   // arms wrapped round the chest, fists trembling
   var p = PERSON.front({ x: x + jx, y: y + jy, s: s, breath: o.hug ? .9 + .1 * Math.sin(t * 9) : br, legs: "stand", arms: arms, head: o.head || { tilt: (o.shiver ? 3 * Math.sin(t * 23) : 2 * Math.sin(t * .9)) }, face: face || {},
     outfit: "swim" });
