@@ -240,12 +240,17 @@
    "gain": 0.4
   },
   {
-   "t": 2.75,
+   "t": 0,
    "file": "../_templates/sketch/sfx/px-water-rush.mp3",
    "gain": 0.32,
    "from": 3,
-   "dur": 7.11,
+   "dur": 9.86,
    "duck": 1
+  },
+  {
+   "t": 0.2,
+   "fx": "whoosh",
+   "gain": 0.3
   },
   {
    "t": 3.65,

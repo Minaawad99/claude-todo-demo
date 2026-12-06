@@ -51,7 +51,7 @@ const shower = (t, dur, g) => rec(t, 'water-rush', g || 0.3, 3, dur, 1.0, 'spray
 const beat = (t, n, bpm, g) => { for (let k = 0; k < n; k++) { const s = t + k * 60 / bpm; a(s, 'thud', g || 0.32); a(s + 0.16, 'thud', (g || 0.32) * 0.7); } };
 const alarm = (t, n) => { for (let k = 0; k < n; k++) a(t + k * 0.14, 'bell', 0.16, 0.25); };
 // hook: the shower runs from line 1 (the cold hits him), a gasp, the heart; a crossed-out coffee cup
-shower(L(1), L(PROMISE) - L(1), 0.32); a(L(1) + 0.9, 'whoosh', 0.35); beat(L(1) + 2.0, 4, 120, 0.26); scribble(L(2) + 1.8);
+shower(L(0), L(PROMISE) - L(0), 0.32); a(L(0) + 0.2, 'whoosh', 0.3); a(L(1) + 0.9, 'whoosh', 0.35); beat(L(1) + 2.0, 4, 120, 0.26); scribble(L(2) + 1.8);
 // the emergency button: click and a short alarm, icons pop
 a(C(5, 2) + 0.4, 'clank', 0.25); alarm(C(5, 2) + 0.5, 6); [0, 1, 2, 3].forEach(k => a(C(5, 3) + 0.3 + k * 0.15, 'pop', 0.3));
 a(L(6) + 0.3, 'drip', 0.35);

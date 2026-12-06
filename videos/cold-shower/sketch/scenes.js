@@ -252,7 +252,7 @@ shot([8, 3], still(SK[0], SK[1], SK[2]), function (u, d, t) {
 });
 // 9 · so why do you gasp? — his face, mouth open
 var FACE = [320, 330, 1.45];
-shot(9, still(FACE[0], FACE[1], FACE[2]), function (u, d, t) { return paper() + shower(GASP, { k: 1 }) + G("", T("؟", 470, 170, 80, ORANGE, 800), at(u, .3, .3)); }, { tr: "in" });
+shot(9, still(FACE[0], FACE[1], FACE[2]), function (u, d, t) { return paper() + shower(GASP, { k: 1, shiver: 1, hug: true }) + CS.coldFx(320, 505, 1.9, 1) + G("", T("؟", 470, 170, 80, ORANGE, 800), at(u, .3, .3)); }, { tr: "in" });
 // 10 · the brain reads the sudden cold as danger, presses the button, pulls a deep breath
 var BR = [320, 393, 1];
 shot(10, still(BR[0], BR[1], BR[2]), function (u, d, t) { return paper() + CS.brain(320, 330, 1.35, { alarm: u > .8 }) + label(180, 260, 230, 110, "المخ", OLIVE, at(u, .2, .5), 24); }, { tr: "out" });
@@ -329,9 +329,14 @@ shot([23, 4], still(320, 393, 1), function (u, d, t) { return paper() + CS.bathr
 // ── opening card (608 × 660), bumper (180 × 200), summary art (600 × 280) ──
 window.SCENE = window.SCENE || {};
 SCENE.intro = function (svg, t, li) {
-  var fc = li === 0 ? { mouth: "neutral", eyes: 1 } : li === 1 ? GASP : AWAKE;
-  var s = '<defs><clipPath id="ic"><rect x="0" y="0" width="608" height="660"/></clipPath></defs><g clip-path="url(#ic)">' + CS.bathroom({ hx: 280, hy: 40, k: li === 0 ? 0 : 1, on: li > 0 || ((t % 2) > 3) }) + CS.bather(304, 590, 1.75, face(fc)) + '</g>';
-  if (li === 0) s += T("؟", 500, 200, 120, ORANGE, 800);
+  // the hook from frame one: the cold water already falling on him, he hugs himself and shivers, cold all around him;
+  // line 1 the gasp (shiver hardest), line 2 he's wide awake and the coffee is crossed out
+  var fc = li === 0 ? { mouth: "o", eyes: 1.2, brows: "worried", look: [0, -.2] } : li === 1 ? { mouth: "o", eyes: 1.3, brows: "raised", look: [0, -.3] } : AWAKE;
+  var sv = li === 2 ? Math.max(0, 1 - (t - LN[2].start) / 1.2) : 1, hug = li < 2 || sv > .4;
+  var s = '<defs><clipPath id="ic"><rect x="0" y="0" width="608" height="660"/></clipPath></defs><g clip-path="url(#ic)">' + CS.bathroom({ hx: 280, hy: 40, k: 1.3 }) +
+    CS.bather(304, 590, 1.75, face(fc), { shiver: (li === 1 ? 1.4 : 1) * sv, hug: hug }) + CS.coldFx(304, 590, 1.75, sv) + '</g>';
+  if (li === 0) s += G("", T("؟", 520, 190, 110, ORANGE, 800), ease((t - .6) / .3));
+  if (li === 1) s += G("", '<rect x="440" y="96" width="140" height="120" fill="#eee5d0" stroke="#2a2016" stroke-width="2"/>' + CS.heart(510, 166, .42, 150), ease((t - LN[1].start - 1.6) / .3));
   if (li >= 2) { var k = ease((t - LN[2].start - 1.2) / .4); s += G("", '<rect x="430" y="90" width="150" height="150" fill="#eee5d0" stroke="#2a2016" stroke-width="2"/>' + CS.cup(505, 175, .9), k) + (k > 0 ? cross(505, 165, 1.3, ease((t - LN[2].start - 1.8) / .5)) : ""); }
   return s;
 };

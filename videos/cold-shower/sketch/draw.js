@@ -41,9 +41,32 @@ function water(x, y, len, w, k) {   // falling streaks and drops, always running
 function bather(x, y, s, face, o) {
   o = o || {}; var t = now(), br = .5 + .5 * Math.sin(t * 2.2);
   var arms = o.arms || [{ rel: [-20, 120], hand: "relaxed" }, { rel: [20, 120], hand: "relaxed" }];
-  var p = PERSON.front({ x: x, y: y, s: s, breath: br, legs: "stand", arms: arms, head: o.head || { tilt: 2 * Math.sin(t * .9) }, face: face || {},
+  var jx = o.shiver ? o.shiver * 2.6 * s * Math.sin(t * 47) : 0, jy = o.shiver ? o.shiver * 1.2 * s * Math.sin(t * 31 + 1) : 0;
+  if (o.hug) { var H = 400 * s, sh = y - .298 * H; arms = [{ to: [x + .085 * H, sh + .07 * H + 3 * Math.sin(t * 40)], hand: "relaxed", bend: 1 }, { to: [x - .085 * H, sh + .1 * H + 3 * Math.sin(t * 43)], hand: "relaxed", bend: -1 }]; }   // arms wrapped round the chest, fists trembling
+  var p = PERSON.front({ x: x + jx, y: y + jy, s: s, breath: o.hug ? .9 + .1 * Math.sin(t * 9) : br, legs: "stand", arms: arms, head: o.head || { tilt: (o.shiver ? 3 * Math.sin(t * 23) : 2 * Math.sin(t * .9)) }, face: face || {},
     outfit: "swim" });
   return p.svg;
+}
+// cold all around him: shiver marks either side, frost flakes drifting, a puff of breath from the mouth, splashes off his
+// head and shoulders. (x, y, s) = the bather's hip point and scale; k 0..1 strength
+function coldFx(x, y, s, k) {
+  if (k <= 0) return ""; var t = now(), H = 400 * s, top = y - .48 * H, sh = y - .298 * H, mouth = [x + .02 * H, top + .1 * H], out = "";
+  for (var sd = -1; sd <= 1; sd += 2) for (var j = 0; j < 3; j++) {   // ((( ))) shiver arcs, flickering in turn
+    var on = .5 + .5 * Math.sin(t * 14 + j * 2 + sd), r = .05 * H + j * .035 * H, cx = x + sd * .2 * H, cy = sh + .05 * H;
+    out += '<path d="M' + f(cx + sd * r * .5) + ' ' + f(cy - r) + ' Q' + f(cx + sd * r * 1.05) + ' ' + f(cy) + ' ' + f(cx + sd * r * .5) + ' ' + f(cy + r) + '" stroke="' + BLUE + '" stroke-width="' + f(3.2 * s) + '" fill="none" stroke-linecap="round" opacity="' + f(k * (.35 + .65 * on)) + '" data-flat="1"/>';
+  }
+  for (var i = 0; i < 9; i++) {   // frost flakes drifting down slowly and turning
+    var ph = (t * .12 + rnd(i + 20)) % 1, fx = x + (rnd(i + 5) - .5) * 1.0 * H + 14 * Math.sin(t * .8 + i), fy = top - .15 * H + ph * .75 * H, a = t * 40 + i * 30, r2 = (5 + 4 * rnd(i)) * s, fl = "";
+    for (var q = 0; q < 3; q++) fl += '<path d="M' + f(-r2) + ' 0 H' + f(r2) + '" transform="rotate(' + (q * 60) + ')"/>';
+    out += '<g transform="translate(' + f(fx) + ' ' + f(fy) + ') rotate(' + f(a) + ')" stroke="#ffffff" stroke-width="' + f(1.8 * s) + '" stroke-linecap="round" opacity="' + f(k * (1 - ph) * .95) + '">' + fl + '</g>';
+  }
+  var bp = (t * .9) % 1;   // a breath puff each cycle
+  out += '<g opacity="' + f(k * .8 * (1 - bp)) + '" data-flat="1"><circle cx="' + f(mouth[0] + 30 * s * bp) + '" cy="' + f(mouth[1] - 6 * s * bp) + '" r="' + f((5 + 10 * bp) * s) + '" fill="#f4f8fb" stroke="#b9c9d6" stroke-width="1.5"/><circle cx="' + f(mouth[0] + 46 * s * bp) + '" cy="' + f(mouth[1] - 14 * s * bp) + '" r="' + f((3 + 7 * bp) * s) + '" fill="#f4f8fb" stroke="#b9c9d6" stroke-width="1.5"/></g>';
+  for (var d = 0; d < 8; d++) {   // splashes bouncing off the head and the shoulders
+    var dp = (t * 2.2 + rnd(d + 40)) % 1, sd2 = d % 2 ? 1 : -1, ox = d < 4 ? x + sd2 * .04 * H : x + sd2 * .13 * H, oy = d < 4 ? top + .01 * H : sh, vx = sd2 * (30 + 40 * rnd(d)) * s, px = ox + vx * dp, py = oy - 40 * s * dp + 90 * s * dp * dp;
+    out += '<circle cx="' + f(px) + '" cy="' + f(py) + '" r="' + f(2.6 * s) + '" fill="' + WATER + '" stroke="' + WATERD + '" stroke-width="1" opacity="' + f(k * (1 - dp)) + '"/>';
+  }
+  return out;
 }
 // a water droplet shape
 function drop(x, y, r, col) { return shape([[x, y - r * 1.7], [x + r * .7, y - r * .3], [x + r, y + r * .3], [x, y + r], [x - r, y + r * .3], [x - r * .7, y - r * .3]], col || WATER, 1.8); }
@@ -233,6 +256,6 @@ function gauge(x, y, r, v, lab) {
   var av = a0 + (a1 - a0) * clamp(v); s += line([[x, y], [x + Math.cos(av) * r * .72, y + Math.sin(av) * r * .72]], ORANGE, 5) + circ(x, y, 8, INK, 0);
   return s + (lab ? txt(lab, x, y + r * .55, r * .24, INK, 800) : "");
 }
-return { bathroom: bathroom, water: water, bather: bather, drop: drop, skinBlock: skinBlock, brain: brain, button: button, bell: bell, lungs: lungs, heart: heart, bpmChip: bpmChip, vessel: vessel, windowBox: windowBox, bodyCore: bodyCore, adrenal: adrenal, mol: mol, tub: tub, thermo: thermo, bars: bars, crowd: crowd, hbar: hbar, curve: curve, cup: cup, gauge: gauge, line: line, shape: shape, txt: txt, num: num, circ: circ, rect: rect,
+return { coldFx: coldFx, bathroom: bathroom, water: water, bather: bather, drop: drop, skinBlock: skinBlock, brain: brain, button: button, bell: bell, lungs: lungs, heart: heart, bpmChip: bpmChip, vessel: vessel, windowBox: windowBox, bodyCore: bodyCore, adrenal: adrenal, mol: mol, tub: tub, thermo: thermo, bars: bars, crowd: crowd, hbar: hbar, curve: curve, cup: cup, gauge: gauge, line: line, shape: shape, txt: txt, num: num, circ: circ, rect: rect,
   C: { INK: INK, ORANGE: ORANGE, BLUE: BLUE, OLIVE: OLIVE, SKIN: SKIN, WATER: WATER } };
 })();
