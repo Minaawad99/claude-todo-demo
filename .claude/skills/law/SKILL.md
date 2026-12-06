@@ -87,6 +87,12 @@ the two you recommend and why (things Egyptians see every day, many problem → 
 - Keep it natural (the `humanizer` skill's rules), keep the «بس / عشان كده» chain and the last line word for word.
   Show the script in one copy-ready code block and commit it.
 
+**English subtitles under the Arabic → `videos/<slug>/en.txt` (fixed for every video, the user's rule, look «A»).**
+Right after the script, write one English line for each script line, in the same order: natural, simple English that
+says what the line says (not word for word), *stars* round the key words (they take the colour of the Arabic key words),
+`|` between caption chunks (not needed here). The build reads it through `videos/_templates/en_subs.py` and shows it under the Arabic
+as the whole line in small light-blue type with the same dark stroke, under the one big Arabic word, for the length of the line (`videos/solar-building/law/`; its `en.txt` is the example). Keep each line short so it fits two rows. A build without `en.txt` prints a warning: never render a video without it. Check a frame of every kind of card.
+
 ## 3. Voice (generated here with Gemini TTS; the key comes from the environment, never read or print it)
 
 `videos/<slug>/style.txt` (fill in the topic and the key words):

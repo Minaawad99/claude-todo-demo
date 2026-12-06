@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تنوّر عمارة بالشمس إزاي؟ — إيه الحكاية؟</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@600;800;900&family=Noto+Sans:wght@700;800&display=swap" rel="stylesheet">
 <style>
   /* «لو» look (videos/_reference/law): one full-bleed 9:16 drawing, no frame, one big word of caption at a time */
   html, body { margin: 0; background: #000; }
@@ -9,6 +9,11 @@
   .word { position: absolute; left: 0; right: 0; top: 536px; text-align: center; font: 900 40px/1.2 "Noto Sans Arabic", sans-serif; color: #fff;
           -webkit-text-stroke: 7px #1d1d1f; paint-order: stroke fill; text-shadow: 0 4px 10px rgba(0,0,0,.45); }
   .word.k { color: #ffd23a; }
+  /* English under the big word (the user's fixed rule, look «A»): the whole line, light slate blue with the same dark
+     stroke so it reads on any part of the drawing; key words in the caption yellow */
+  .en { position: absolute; left: 22px; right: 22px; top: 588px; text-align: center; direction: ltr; unicode-bidi: isolate; font: 800 13px/1.3 "Noto Sans", sans-serif;
+        color: #b4d6ee; -webkit-text-stroke: 3.4px #1d1d1f; paint-order: stroke fill; text-shadow: 0 2px 6px rgba(0,0,0,.4); }
+  .en b { color: #ffd23a !important; font-weight: 800; }
   .brand { position: absolute; left: 12px; top: 56px; padding: 3px 9px 5px; border-radius: 8px; background: linear-gradient(#d8402c, #9e2414);
            border: 2px solid #5a140a; font: 900 12px/1.2 "Noto Sans Arabic", sans-serif; color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
 </style></head>
@@ -16,6 +21,7 @@
 <div class="canvas">
   <svg id="scene" viewBox="0 0 1080 1920"></svg>
   <div class="word" id="word"></div>
+  <div class="en" id="en"></div>
   <div class="brand">إيه الحكاية؟</div>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -64,12 +70,14 @@
 <script src="scene.js"></script>
 <script>
   (function () {
-    var svg = document.getElementById("scene"), word = document.getElementById("word"), W = window.WORDS;
+    var svg = document.getElementById("scene"), word = document.getElementById("word"), W = window.WORDS, en = document.getElementById("en"), E = window.EN_LINES || [], ec = -1;
     window.VIDEO_END = TIMING.duration;
     window.renderAt = function (t) {
       window.__scene(svg, t);
       var w = null; for (var i = 0; i < W.length; i++) if (W[i].a <= t && t < W[i].b) { w = W[i]; break; }
       word.textContent = w ? w.w : ""; word.className = "word" + (w && w.k ? " k" : "");
+      var e = -1; for (var j = 0; j < E.length; j++) if (E[j].a <= t && t < E[j].b) { e = j; break; }
+      if (e !== ec) { en.innerHTML = e < 0 ? "" : E[e].h; en.style.fontSize = e >= 0 && en.textContent.length > 90 ? "11px" : ""; ec = e; }
     };
     renderAt(0);
   })();

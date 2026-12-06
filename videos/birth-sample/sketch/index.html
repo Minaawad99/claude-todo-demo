@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>الولادة الطبيعية ولا القيصري؟ — إيه الحكاية؟</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&family=Noto+Serif:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&family=Noto+Serif:wght@700;800&family=Noto+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
   /* «إيه الحكاية؟» — the «الرسم الهندسي» look, measured from 20 reference videos (videos/_reference/tabizzay/STYLE.md).
      360×640 canvas (render.js SCALE 3 → 1080×1920). Reference sizes are at 720 wide, so here they are halved.
@@ -27,6 +27,12 @@
   #intro .r { position: absolute; left: 157px; width: 46px; border-top: .6px solid var(--ink); }
   #intro .hook { position: absolute; left: 26px; right: 26px; top: 124px; min-height: 80px; text-align: center; font: 800 17px/1.6 "Noto Sans Arabic"; }
   #intro .hook span { transition: none; }
+  /* English under the Arabic (the user's fixed rule, look «A»): slate blue Noto Sans, key words in the Arabic key's colour */
+  .en { direction: ltr; unicode-bidi: isolate; display: block; font-family: "Noto Sans", sans-serif; font-weight: 600; color: #4a6f8a; line-height: 1.35; letter-spacing: .1px; margin-top: .15em; font-size: .72em; }
+  .en b { font-weight: 800; }
+  #intro .hook .en { font-size: 11px; margin-top: 8px; }
+  #cap .en { font-size: 10.5px; margin-top: 2px; }
+  #bumper .sub .en { font-size: 8.5px; margin-top: 4px; }
   #introArt { position: absolute; left: 28px; top: 236px; width: 304px; height: 330px; }
   #bumper { position: absolute; inset: 0; display: none; background: var(--paper); }
   #bumper svg { position: absolute; left: 90px; top: 98px; width: 180px; height: 200px; }
@@ -43,7 +49,7 @@
   #outro .stat .t { font: 700 8px/1.55 "Noto Sans Arabic"; }
   #outro .pts { position: absolute; left: 28px; right: 28px; top: 342px; border-top: .6px solid var(--ink); padding-top: 7px; font: 600 7.5px/1.75 "Noto Sans Arabic"; }
   #outro .more { margin-top: 5px; font: 500 6.8px/1.6 "Noto Sans Arabic"; color: var(--mute); }
-  #outro .ask { position: absolute; left: 34px; right: 34px; top: 448px; height: 120px; border: 1px solid var(--ink); text-align: center; display: none; }
+  #outro .ask { position: absolute; left: 34px; right: 34px; top: 448px; height: 136px; border: 1px solid var(--ink); text-align: center; display: none; }
   #outro .ask::after { content: ""; position: absolute; inset: 3px; border: .5px solid var(--ink); }
   #outro .ask .l1 { margin-top: 20px; font: 600 9px "Noto Sans Arabic"; }
   #outro .ask .l2 { margin-top: 6px; font: 700 12px "Noto Sans Arabic"; }
@@ -61,11 +67,11 @@
     <div class="logo"><span>إيه الحكاية؟</span><svg viewBox="0 0 200 200"><use href="#mark"/></svg></div>
     <div class="cat">صحة الأم</div><div class="r" style="top:118px"></div><div class="hook" id="hook"></div><div class="r" id="hookRule" style="top:214px"></div>
     <svg id="introArt" viewBox="0 0 608 660"></svg></div>
-  <div id="bumper"><svg id="bumperArt" viewBox="0 0 180 200"></svg><div class="name">إيه الحكاية؟</div><div class="sub">هشرحهالك في <span class="k-o">دقيقة.</span></div></div>
+  <div id="bumper"><svg id="bumperArt" viewBox="0 0 180 200"></svg><div class="name">إيه الحكاية؟</div><div class="sub">هشرحهالك في <span class="k-o">دقيقة.</span><span class="en">So what&#x27;s the story? I&#x27;ll explain it in a minute.</span></div></div>
   <div class="card" id="outro"><svg class="chrome" id="outroChrome"></svg>
     <div class="logo"><span>إيه الحكاية؟</span><svg viewBox="0 0 200 200"><use href="#mark"/></svg></div>
     
-    <div class="ask" id="ask"><div class="l1">قولولنا…</div><div class="l2">عايزين تعرفوا</div><div class="l3">حكاية<span class="blank"><span class="caret" id="caret"></span></span>؟</div></div>
+    <div class="ask" id="ask"><div class="l1">قولولنا…</div><div class="l2">عايزين تعرفوا</div><div class="l3">حكاية<span class="blank"><span class="caret" id="caret"></span></span>؟</div><span class="en" style="font-size:8.5px;margin-top:6px">Tell us: what story do you want <b style="color:#bd552f">next</b>?</span></div>
   </div>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -82,7 +88,7 @@
   <filter id="paperN"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .4  0 0 0 0 .35  0 0 0 0 .3  0 0 0 .05 0"/></filter>
 </defs></svg>
 <script src="../timing.js"></script>
-<script>window.DATA = {"caps": [[{"f": 0.0, "h": "في مصر،"}, {"f": 0.1739, "h": "تقريبًا <span class=\"k-o\">7</span> من كل"}, {"f": 0.5217, "h": "<span class=\"k-o\">10</span> ستات بيولدوا <span class=\"k-o k-u\">قيصري…</span>"}], [{"f": 0.0, "h": "مع إن جسمك <span class=\"k-o\">متصمم</span>"}, {"f": 0.3953, "h": "للولادة <span class=\"k-g\">الطبيعية</span> من الأول."}], [{"f": 0.0, "h": "إيه الحكاية؟"}, {"f": 0.4194, "h": "هشرحهالك في دقيقة."}], [{"f": 0.0, "h": "طب إيه اللي بيحصل"}, {"f": 0.3913, "h": "جوه جسمك"}, {"f": 0.587, "h": "وإنتي بتولدي <span class=\"k-g\">طبيعي؟</span>"}], [{"f": 0.0, "h": "قرب الميعاد،"}, {"f": 0.2955, "h": "جسمك بيفرز هرمون"}, {"f": 0.6818, "h": "اسمه <span class=\"k-b\">ريلاكسين.</span>"}], [{"f": 0.0, "h": "بيرخّي <span class=\"k-g\">أربطة</span> <span class=\"k-g\">الحوض،</span>"}, {"f": 0.5556, "h": "فالحوض <span class=\"k-o\">يوسع</span> حبة."}], [{"f": 0.0, "h": "وبعدين هرمون تاني"}, {"f": 0.2727, "h": "اسمه <span class=\"k-b\">أوكسيتوسين،</span>"}, {"f": 0.5303, "h": "يبدأ <span class=\"k-o\">الطلق:</span>"}, {"f": 0.7121, "h": "الرحم <span class=\"k-o\">ينقبض</span> ويرتخي."}]], "hook": [[{"w": "في", "c": "", "f": 0.0}, {"w": "مصر،", "c": "", "f": 0.06}, {"w": "تقريبًا", "c": "", "f": 0.16}, {"w": "سبعة", "c": "k-o", "f": 0.32}, {"w": "من", "c": "", "f": 0.42}, {"w": "كل", "c": "", "f": 0.48}, {"w": "عشر", "c": "", "f": 0.54}, {"w": "ستات", "c": "", "f": 0.62}, {"w": "بيولدوا", "c": "", "f": 0.72}, {"w": "قيصري…", "c": "k-o k-u", "f": 0.88}], [{"w": "مع", "c": "", "f": 0.0}, {"w": "إن", "c": "", "f": 0.0698}, {"w": "جسمك", "c": "", "f": 0.1395}, {"w": "متصمم", "c": "k-o", "f": 0.2558}, {"w": "للولادة", "c": "", "f": 0.3953}, {"w": "الطبيعية", "c": "k-g", "f": 0.5814}, {"w": "من", "c": "", "f": 0.7907}, {"w": "الأول.", "c": "", "f": 0.8605}]], "introLines": 2, "promise": 2, "summary": 99, "cta": 99, "watermark": ""};</script>
+<script>window.DATA = {"caps": [[{"f": 0.0, "h": "في مصر،<span class=\"en\">In Egypt, about</span>"}, {"f": 0.1739, "h": "تقريبًا <span class=\"k-o\">7</span> من كل<span class=\"en\"><b style=\"color:#bd552f\">7 in 10</b> women</span>"}, {"f": 0.5217, "h": "<span class=\"k-o\">10</span> ستات بيولدوا <span class=\"k-o k-u\">قيصري…</span><span class=\"en\">give birth by <b style=\"color:#bd552f\">C-section</b>…</span>"}], [{"f": 0.0, "h": "مع إن جسمك <span class=\"k-o\">متصمم</span><span class=\"en\">even though your body</span>"}, {"f": 0.3953, "h": "للولادة <span class=\"k-g\">الطبيعية</span> من الأول.<span class=\"en\">is <b style=\"color:#5e653a\">designed</b> for natural birth.</span>"}], [{"f": 0.0, "h": "إيه الحكاية؟<span class=\"en\">So what&#x27;s the story?</span>"}, {"f": 0.4194, "h": "هشرحهالك في دقيقة.<span class=\"en\">I&#x27;ll explain it in a minute.</span>"}], [{"f": 0.0, "h": "طب إيه اللي بيحصل<span class=\"en\">So what happens</span>"}, {"f": 0.3913, "h": "جوه جسمك<span class=\"en\">inside your body</span>"}, {"f": 0.587, "h": "وإنتي بتولدي <span class=\"k-g\">طبيعي؟</span><span class=\"en\">when you give birth <b style=\"color:#5e653a\">naturally</b>?</span>"}], [{"f": 0.0, "h": "قرب الميعاد،<span class=\"en\">Near your due date,</span>"}, {"f": 0.2955, "h": "جسمك بيفرز هرمون<span class=\"en\">your body releases a hormone</span>"}, {"f": 0.6818, "h": "اسمه <span class=\"k-b\">ريلاكسين.</span><span class=\"en\">called <b style=\"color:#4a6f8a\">relaxin</b>.</span>"}], [{"f": 0.0, "h": "بيرخّي <span class=\"k-g\">أربطة</span> <span class=\"k-g\">الحوض،</span><span class=\"en\">It loosens the <b style=\"color:#5e653a\">pelvic ligaments</b>,</span>"}, {"f": 0.5556, "h": "فالحوض <span class=\"k-o\">يوسع</span> حبة.<span class=\"en\">so the pelvis <b style=\"color:#bd552f\">widens</b> a little.</span>"}], [{"f": 0.0, "h": "وبعدين هرمون تاني<span class=\"en\">Then another hormone,</span>"}, {"f": 0.2727, "h": "اسمه <span class=\"k-b\">أوكسيتوسين،</span><span class=\"en\">called <b style=\"color:#4a6f8a\">oxytocin</b>,</span>"}, {"f": 0.5303, "h": "يبدأ <span class=\"k-o\">الطلق:</span><span class=\"en\">starts <b style=\"color:#bd552f\">labour</b>:</span>"}, {"f": 0.7121, "h": "الرحم <span class=\"k-o\">ينقبض</span> ويرتخي.<span class=\"en\">the uterus <b style=\"color:#bd552f\">contracts</b> and relaxes.</span>"}]], "hook": [[{"w": "في", "c": "", "f": 0.0}, {"w": "مصر،", "c": "", "f": 0.06}, {"w": "تقريبًا", "c": "", "f": 0.16}, {"w": "سبعة", "c": "k-o", "f": 0.32}, {"w": "من", "c": "", "f": 0.42}, {"w": "كل", "c": "", "f": 0.48}, {"w": "عشر", "c": "", "f": 0.54}, {"w": "ستات", "c": "", "f": 0.62}, {"w": "بيولدوا", "c": "", "f": 0.72}, {"w": "قيصري…", "c": "k-o k-u", "f": 0.88}], [{"w": "مع", "c": "", "f": 0.0}, {"w": "إن", "c": "", "f": 0.0698}, {"w": "جسمك", "c": "", "f": 0.1395}, {"w": "متصمم", "c": "k-o", "f": 0.2558}, {"w": "للولادة", "c": "", "f": 0.3953}, {"w": "الطبيعية", "c": "k-g", "f": 0.5814}, {"w": "من", "c": "", "f": 0.7907}, {"w": "الأول.", "c": "", "f": 0.8605}]], "hookEn": ["<span class=\"en\">In Egypt, about <b style=\"color:#bd552f\">7 in 10</b> women give birth by <b style=\"color:#bd552f\">C-section</b>…</span>", "<span class=\"en\">even though your body is <b style=\"color:#bd552f\">designed</b> for natural birth.</span>"], "introLines": 2, "promise": 2, "summary": 99, "cta": 99, "watermark": ""};</script>
 <script src="../../_templates/people/person.js"></script><script src="draw.js"></script>
 <script src="scenes.js"></script>
 <script src="../../_templates/sketch/engine.js"></script>

@@ -126,6 +126,12 @@ Follow section 0 line by line (open with `videos/titanic/script.txt` beside you)
 and moving. Use «…» where the voice should pause. Numbers as words; verify every fact and tell the user which were
 checked. Humanizer pass, one copy-ready code block, commit.
 
+**English subtitles under the Arabic → `videos/<slug>/en.txt` (fixed for every video, the user's rule, look «A»).**
+Right after the script, write one English line for each script line, in the same order: natural, simple English that
+says what the line says (not word for word), *stars* round the key words (they take the colour of the Arabic key words),
+`|` between caption chunks (not needed here: the whole line shows). The build reads it through `videos/_templates/en_subs.py` and shows it under the Arabic
+under the caption in light slate blue (yellow key words), set by `videos/titanic/film/` (copy its `build.py` and `template.html`). A real clip's own words (a quote in «…») get their English too. A build without `en.txt` prints a warning: never render a video without it. Check a frame of every kind of card.
+
 ## 2. Voice
 
 Generated here with `videos/tools/tts.py` (Puck, `gemini-3.8-flash-tts`, temperature 1; about 10 free requests a day,

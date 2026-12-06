@@ -47,6 +47,12 @@ question whether to run it in quick mode or with the full checks. Quick mode is 
   word for word. Give the script in one copy-ready code block.
 - Commit the script, then give the user the voice settings below (the Style text in its own code block).
 
+**English subtitles under the Arabic → `videos/<slug>/en.txt` (fixed for every video, the user's rule, look «A»).**
+Right after the script, write one English line for each script line, in the same order: natural, simple English that
+says what the line says (not word for word), *stars* round the key words (they take the colour of the Arabic key words),
+`|` between caption chunks (not needed here: the whole line shows). The build reads it through `videos/_templates/en_subs.py` and shows it under the Arabic
+under the caption line in light slate blue (yellow key words), set by `videos/monorail/cartoon/` (copy its `build.py` and `template.html`). A build without `en.txt` prints a warning: never render a video without it. Check a frame of every kind of card.
+
 ## 2. Voice (generated here with the Gemini TTS API: the user's choice)
 
 **Generate it yourself; don't ask the user to record it.** The Gemini API key is added by the environment's network secret

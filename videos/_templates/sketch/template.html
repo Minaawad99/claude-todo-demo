@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>/*TITLE*/ — إيه الحكاية؟</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&family=Noto+Serif:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&family=Noto+Serif:wght@700;800&family=Noto+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
   /* «إيه الحكاية؟» — the «الرسم الهندسي» look, measured from 20 reference videos (videos/_reference/tabizzay/STYLE.md).
      360×640 canvas (render.js SCALE 3 → 1080×1920). Reference sizes are at 720 wide, so here they are halved.
@@ -27,6 +27,12 @@
   #intro .r { position: absolute; left: 157px; width: 46px; border-top: .6px solid var(--ink); }
   #intro .hook { position: absolute; left: 26px; right: 26px; top: 124px; min-height: 80px; text-align: center; font: 800 17px/1.6 "Noto Sans Arabic"; }
   #intro .hook span { transition: none; }
+  /* English under the Arabic (the user's fixed rule, look «A»): slate blue Noto Sans, key words in the Arabic key's colour */
+  .en { direction: ltr; unicode-bidi: isolate; display: block; font-family: "Noto Sans", sans-serif; font-weight: 600; color: #4a6f8a; line-height: 1.35; letter-spacing: .1px; margin-top: .15em; font-size: .72em; }
+  .en b { font-weight: 800; }
+  #intro .hook .en { font-size: 11px; margin-top: 8px; }
+  #cap .en { font-size: 10.5px; margin-top: 2px; }
+  #bumper .sub .en { font-size: 8.5px; margin-top: 4px; }
   #introArt { position: absolute; left: 28px; top: 236px; width: 304px; height: 330px; }
   #bumper { position: absolute; inset: 0; display: none; background: var(--paper); }
   #bumper svg { position: absolute; left: 90px; top: 98px; width: 180px; height: 200px; }
@@ -43,7 +49,7 @@
   #outro .stat .t { font: 700 8px/1.55 "Noto Sans Arabic"; }
   #outro .pts { position: absolute; left: 28px; right: 28px; top: 342px; border-top: .6px solid var(--ink); padding-top: 7px; font: 600 7.5px/1.75 "Noto Sans Arabic"; }
   #outro .more { margin-top: 5px; font: 500 6.8px/1.6 "Noto Sans Arabic"; color: var(--mute); }
-  #outro .ask { position: absolute; left: 34px; right: 34px; top: 448px; height: 120px; border: 1px solid var(--ink); text-align: center; display: none; }
+  #outro .ask { position: absolute; left: 34px; right: 34px; top: 448px; height: 136px; border: 1px solid var(--ink); text-align: center; display: none; }
   #outro .ask::after { content: ""; position: absolute; inset: 3px; border: .5px solid var(--ink); }
   #outro .ask .l1 { margin-top: 20px; font: 600 9px "Noto Sans Arabic"; }
   #outro .ask .l2 { margin-top: 6px; font: 700 12px "Noto Sans Arabic"; }
@@ -61,11 +67,11 @@
     <div class="logo"><span>إيه الحكاية؟</span><svg viewBox="0 0 200 200"><use href="#mark"/></svg></div>
     <div class="cat">/*CATEGORY*/</div><div class="r" style="top:118px"></div><div class="hook" id="hook"></div><div class="r" id="hookRule" style="top:214px"></div>
     <svg id="introArt" viewBox="0 0 608 660"></svg></div>
-  <div id="bumper"><svg id="bumperArt" viewBox="0 0 180 200"></svg><div class="name">إيه الحكاية؟</div><div class="sub">هشرحهالك في <span class="k-o">دقيقة.</span></div></div>
+  <div id="bumper"><svg id="bumperArt" viewBox="0 0 180 200"></svg><div class="name">إيه الحكاية؟</div><div class="sub">هشرحهالك في <span class="k-o">دقيقة.</span><!--PROMISE_EN--></div></div>
   <div class="card" id="outro"><svg class="chrome" id="outroChrome"></svg>
     <div class="logo"><span>إيه الحكاية؟</span><svg viewBox="0 0 200 200"><use href="#mark"/></svg></div>
     /*OUTRO*/
-    <div class="ask" id="ask"><div class="l1">قولولنا…</div><div class="l2">عايزين تعرفوا</div><div class="l3">حكاية<span class="blank"><span class="caret" id="caret"></span></span>؟</div></div>
+    <div class="ask" id="ask"><div class="l1">قولولنا…</div><div class="l2">عايزين تعرفوا</div><div class="l3">حكاية<span class="blank"><span class="caret" id="caret"></span></span>؟</div><span class="en" style="font-size:8.5px;margin-top:6px">Tell us: what story do you want <b style="color:#bd552f">next</b>?</span></div>
   </div>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>

@@ -67,6 +67,12 @@ Captions in short chunks: `"chunk": 3.5` in `CFG`, and `SPLIT` for any chunk ove
 - Run the script through the `humanizer` skill. Keep the series devices above word for word.
 - Give the script in one copy-ready code block, then commit it.
 
+**English subtitles under the Arabic → `videos/<slug>/en.txt` (fixed for every video, the user's rule, look «A»).**
+Right after the script, write one English line for each script line, in the same order: natural, simple English that
+says what the line says (not word for word), *stars* round the key words (they take the colour of the Arabic key words),
+`|` between caption chunks where the Arabic line has a SPLIT. The build reads it through `videos/_templates/en_subs.py` and shows it under the Arabic
+in every caption chunk, the hook card and the promise (slate blue Noto Sans, smaller). The summary card (`CFG["outro"]`) is hand-written: put `<span class="en">…</span>` under each Arabic point there too; the ask box already has its English. A build without `en.txt` prints a warning: never render a video without it. Check a frame of every kind of card.
+
 ## 2. Voice
 
 **Settings:** Puck, model `gemini-3.8-flash-tts`, temperature 1:

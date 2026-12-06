@@ -35,9 +35,10 @@
   function renderHook(t) {
     var li = 0; while (li < D.introLines - 1 && st(li + 1) <= t) li++;
     var l = LN[li], words = D.hook[li] || [];
-    if (li !== hookCur) { hook.innerHTML = words.map(function (w) { return '<span class="' + w.c + '">' + w.w + '</span>'; }).join(" "); hookCur = li; }
-    var spans = hook.children;
-    for (var i = 0; i < spans.length; i++) { var wt = l.start + (l.end - l.start) * words[i].f, a = t < wt ? 0 : 0.35 + 0.65 * ease((t - wt) / 0.22); spans[i].style.opacity = a.toFixed(3); }
+    if (li !== hookCur) { hook.innerHTML = words.map(function (w) { return '<span class="' + w.c + '">' + w.w + '</span>'; }).join(" ") + ((D.hookEn || [])[li] || ""); hookCur = li; }
+    var spans = hook.children, en = hook.querySelector(".en");
+    if (en) en.style.opacity = ease((t - l.start - .1) / .35).toFixed(3);   // the English line comes in with the first words
+    for (var i = 0; i < words.length; i++) { var wt = l.start + (l.end - l.start) * words[i].f, a = t < wt ? 0 : 0.35 + 0.65 * ease((t - wt) / 0.22); spans[i].style.opacity = a.toFixed(3); }
     var nx = li + 1 < D.introLines ? st(li + 1) : 1e9; hook.style.opacity = (1 - ease((t - (nx - 0.15)) / 0.15)).toFixed(3);
     return li;
   }
