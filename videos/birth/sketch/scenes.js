@@ -351,10 +351,34 @@ shot(15, still(320, 393, 1), function (u, d, t) {
     iconBox(540, 190, 120, tooth(), at(u, 1.4, .4)) + cross(540, 190, 1.1, at(u, 1.8, .5));
 });
 // 16–17 · the surgeon opens layer after layer to reach the uterus
+// 16–17 · the real C-section vector (free «Hand drawn cesarean section illustrated», Freepik) split into layers:
+// the belly closed → the cut opens along the wound → the uterus and the baby; the gloves are their own layer and move.
+// Under it a lens on the wall, where the layers are cut one by one (BR.abWall) with their names.
+var CSI = "../../birth/samples/img/", CS_W = 640, CS_H = 426.67, CS_Y = 70, CSC = [228, CS_Y + 186];
+function csBelly(open, t, gk) {   // the closed belly, and the open one shown through a slit that widens along the cut
+  var br = 1 + .006 * Math.sin(t * 1.4), id = "csm" + (++CLIPN), cx = CSC[0], cy = CSC[1] - CS_Y, rx = 152 * Math.min(1, .76 + open), ry = 112 * open;
+  var el = '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + f(rx) + '" ry="' + f(ry) + '" transform="rotate(12 ' + cx + ' ' + cy + ')"';
+  var gy = (1 - open) * -30 + 3 * Math.sin(t * 2);
+  var gl = gk > 0 ? '<g opacity="' + f(gk) + '" transform="translate(0 ' + f(gy - (1 - gk) * 80) + ')"><image href="' + CSI + 'cs_gloves.png" width="' + CS_W + '" height="' + CS_H + '"/></g>' : "";
+  var inner = open >= 1 ? '<image href="' + CSI + 'cs_base.png" width="' + CS_W + '" height="' + CS_H + '"/>' :
+    '<image href="' + CSI + 'cs_closed.png" width="' + CS_W + '" height="' + CS_H + '"/>' + (open > 0 ? '<mask id="' + id + '" maskUnits="userSpaceOnUse" x="0" y="0" width="' + CS_W + '" height="' + CS_H + '">' + el + ' fill="#fff"/></mask>' +
+      '<image href="' + CSI + 'cs_base.png" width="' + CS_W + '" height="' + CS_H + '" mask="url(#' + id + ')"/>' + el + ' fill="none" stroke="#b8442a" stroke-width="3" opacity="' + f(1 - open) + '"/>' : "");
+  return '<g transform="translate(0 ' + CS_Y + ') translate(0 ' + f(CS_H * .55) + ') scale(1 ' + f(br) + ') translate(0 ' + f(-CS_H * .55) + ')">' + inner + gl + '</g>';
+}
+function csCut(k) {   // the incision line along the wound, drawn from left to right
+  if (k <= 0) return ""; var a = 12 * Math.PI / 180, L = 230, x0 = CSC[0] - Math.cos(a) * L / 2, y0 = CSC[1] - Math.sin(a) * L / 2;
+  return '<line x1="' + f(x0) + '" y1="' + f(y0) + '" x2="' + f(x0 + Math.cos(a) * L * k) + '" y2="' + f(y0 + Math.sin(a) * L * k) + '" stroke="' + ORANGE + '" stroke-width="4" stroke-dasharray="10 6" stroke-linecap="round"/>';
+}
 function wallShot(c0, c1) { return function (u, d, t) {
-  var cut = lerp(c0, c1, at(u, .2, d - .3)), W = BR.abWall({ cut: cut }), s = '';
-  var ly = -1e9; W.rows.forEach(function (r, i) { var k = clamp(cut - i + .6), y = Math.max(160 + r[1] * .88 + 7, ly + 24); ly = y; if (k > 0) s += G('', T(BR.LAYERS[i][0], 625, y, 19, i === 6 ? ORANGE : INK, 800, "start") + line2(530, 160 + r[1] * .88, 545, y - 6, 1.2), k); });
-  return paper() + G('translate(262 160) scale(.88)', W.svg) + s + T("جدار البطن من الجنب", 320, 80, 24, INK, 800) + G('translate(262 136)', '<path d="M0 -6 L-10 -26 L10 -26 Z" fill="' + ORANGE + '"/>');
+  var cut = lerp(c0, c1, at(u, .2, d - .3)), open = clamp((cut - 3.2) / 3.6), W = BR.abWall({ cut: cut }), s = '', LX = 205, LY = 514, SC = .62, lk = at(u, 0, .4);
+  var ly = -1e9; W.rows.forEach(function (r, i) { var k = clamp(cut - i + .6), y = Math.max(LY + r[1] * SC + 7, ly + 25); ly = y; if (k > 0) s += G('', T(BR.LAYERS[i][0], 625, y, 19, i === 6 ? ORANGE : INK, 800, "start") + line2(378, LY + r[1] * SC, 488, y - 6, 1.2), k); });
+  var cid = "csl" + (++CLIPN), lens = '<clipPath id="' + cid + '"><rect x="28" y="' + (LY - 6) + '" width="354" height="262" rx="18"/></clipPath>' +
+    '<rect x="28" y="' + (LY - 6) + '" width="354" height="262" rx="18" fill="#fbf8f1"/>' + G('', G('translate(' + LX + ' ' + LY + ') scale(' + SC + ')', W.svg), 1).replace('<g', '<g clip-path="url(#' + cid + ')"') +
+    '<rect x="28" y="' + (LY - 6) + '" width="354" height="262" rx="18" fill="none" stroke="' + INK + '" stroke-width="3"/>';
+  var con = '<circle cx="' + CSC[0] + '" cy="' + CSC[1] + '" r="16" fill="none" stroke="' + INK + '" stroke-width="2.4"/>' + line2(CSC[0] - 14, CSC[1] + 8, 44, LY - 6, 1.6) + line2(CSC[0] + 14, CSC[1] + 8, 366, LY - 6, 1.6);
+  var cutK = c0 === 0 ? at(u, .1, 1.2) : 1;
+  return paper() + csBelly(open, t, c0 === 0 ? at(u, 0, .6) : 1) + (open < .15 ? csCut(cutK) : "") + T("القيصري من الجنب", 320, 52, 24, INK, 800) +
+    G('', con + lens + s, lk) + (open > .9 ? tag("الرحم والبيبي", 545, 150, at(u, d - 1.2, .3), 22, ORANGE) : "");
 }; }
 shot(16, still(320, 393, 1), wallShot(0, 3));
 shot(17, still(320, 393, 1), wallShot(3, 7));
