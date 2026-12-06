@@ -154,16 +154,24 @@ shot([14, 2], still(320, 393, 1), function (u, d, t) {
 });
 // 15 · the C-section: major surgery, not a tooth pulled — a spinal, and you're awake
 function tooth() { return '<path d="M-30 -34 Q-16 -44 0 -36 Q16 -44 30 -34 Q40 -14 30 6 Q24 40 14 44 Q6 30 0 14 Q-6 30 -14 44 Q-24 40 -30 6 Q-40 -14 -30 -34Z" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2.4"/><path d="M-30 -34 Q-16 -44 0 -36 Q16 -44 30 -34 Q40 -14 30 6 Q24 40 14 44 Q6 30 0 14 Q-6 30 -14 44 Q-24 40 -30 6 Q-40 -14 -30 -34Z" fill="url(#vol)"/>'; }
+// 15 · a C-section is major surgery: the free vector «Pregnant woman giving childbirth in hospital scene» (Freepik),
+// with a slow push-in, the heart monitor beating, the lamp light breathing and a ring on her awake face
+var ORIMG = "../../birth/samples/img/or_room.jpg";
+function ecg(t) {   // a heartbeat trace sweeping across the bedside monitor (preview coords 186–226 × 446–466)
+  var pts = [], x0 = 187, w = 38;
+  for (var i = 0; i <= 76; i++) { var x = i / 76, ph = (x * 3 - t * 1.6) % 1, y = 0; ph = ph < 0 ? ph + 1 : ph;
+    if (ph > .40 && ph < .45) y = -2; else if (ph >= .45 && ph < .5) y = 7; else if (ph >= .5 && ph < .55) y = -8; else if (ph >= .55 && ph < .6) y = 2;
+    pts.push(f(x0 + x * w) + " " + f(456 + y)); }
+  return '<rect x="186" y="446" width="40" height="20" fill="#f2a7ae"/><polyline points="' + pts.join(" ") + '" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>';
+}
 shot(15, still(320, 393, 1), function (u, d, t) {
-  var S = PERSON.front({ x: 440, y: 470, s: 1.0, legs: "stand", outfit: SURGEON, face: { mouth: "neutral", look: [-.3, .6] }, head: { nod: .3 },
-    arms: [{ to: [400, 548], bend: -1, hand: "open" }, { to: [500, 552], bend: 1, hand: "open" }] });
-  var M = PERSON.side({ x: 300, y: 576, s: .95, rot: -90, outfit: GOWN, legs: [{ hip: 0, knee: 3, ankle: 0 }, { hip: 0, knee: 3, ankle: 0 }], arms: [{ sh: 10, el: 10 }, { sh: 6, el: 6 }], face: { eyes: 1 } });
-  var lamp = '<ellipse cx="380" cy="60" rx="120" ry="30" fill="#d9cfb8" stroke="' + INK + '" stroke-width="2.4"/><ellipse cx="380" cy="60" rx="120" ry="30" fill="url(#vol)"/><path d="M290 80 L230 560 L600 560 L470 80 Z" fill="#fff7d6" opacity=".3"/>';
-  var table = '<rect x="40" y="600" width="560" height="24" rx="6" fill="#b9c3c8" stroke="' + INK + '" stroke-width="2.4"/><rect x="40" y="600" width="560" height="24" rx="6" fill="url(#volSoft)"/><rect x="300" y="624" width="44" height="130" fill="#9aa6ac" stroke="' + INK + '" stroke-width="2.2"/>';
-  var sheet = '<path d="M250 604 L250 574 Q330 540 400 548 Q470 556 600 576 L600 604 Z" fill="#6fa58c" stroke="' + INK + '" stroke-width="2.4"/><path d="M250 604 L250 574 Q330 540 400 548 Q470 556 600 576 L600 604 Z" fill="url(#volSoft)"/>';
-  var screen = '<path d="M244 604 L244 440 L262 436 L262 604 Z" fill="#5f9680" stroke="' + INK + '" stroke-width="2.2"/><line x1="236" y1="440" x2="270" y2="434" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>';
-  return paper() + lamp + S.svg + M.svg + table + sheet + screen + tag("بنج نصفي", 130, 200, at(u, 3.4, .3), 24, BLUE) + G("", T("صاحية", 120, 520, 24, BLUE, 800), at(u, 4.2, .3)) +
-    iconBox(540, 190, 120, tooth(), at(u, 1.4, .4)) + cross(540, 190, 1.1, at(u, 1.8, .5));
+  var z = lerp(.98, 1.1, ease(clamp(u / d))), id = "orc" + (++CLIPN), glow = .16 + .06 * Math.sin(t * 2.2);
+  var img = '<g transform="translate(320 300) scale(' + f(z) + ') translate(-400 -300)"><image href="' + ORIMG + '" width="900" height="600"/>' + ecg(t) +
+    '<ellipse cx="135" cy="150" rx="60" ry="60" fill="#fff7d6" opacity="' + f(glow) + '"/><path d="M150 190 L250 330 L420 330 L190 160 Z" fill="#fff7d6" opacity="' + f(glow * .6) + '"/>' +
+    '<circle cx="222" cy="326" r="' + f(26 + 2 * Math.sin(t * 5)) + '" fill="none" stroke="' + BLUE + '" stroke-width="4" opacity="' + f(at(u, 4, .4)) + '"/></g>';
+  return paper() + '<clipPath id="' + id + '"><rect x="16" y="40" width="608" height="520" rx="16"/></clipPath><g clip-path="url(#' + id + ')">' + img + '</g>' +
+    '<rect x="16" y="40" width="608" height="520" rx="16" fill="none" stroke="' + INK + '" stroke-width="3"/>' +
+    iconBox(120, 670, 110, tooth(), at(u, 1.4, .4)) + cross(120, 670, 1.05, at(u, 1.8, .5)) + tag("بنج نصفي", 340, 650, at(u, 3.4, .3), 26, BLUE) + tag("وإنتي صاحية", 520, 730, at(u, 4.1, .3), 24, BLUE);
 });
 // 16–17 · the surgeon opens layer after layer to reach the uterus
 function wallShot(c0, c1) { return function (u, d, t) {
