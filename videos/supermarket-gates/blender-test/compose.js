@@ -1,6 +1,6 @@
 // Lays the Arabic + English leader-line labels over a Blender render. node compose.js A|B
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
-const L = process.argv[2], dir = __dirname, A = L === 'A';
+const L = process.argv[2], dir = __dirname, A = L !== 'B';
 const an = JSON.parse(fs.readFileSync(path.join(dir, `out/anchors_${L}.json`)));
 const img = 'data:image/png;base64,' + fs.readFileSync(path.join(dir, `out/render_${L}.png`)).toString('base64');
 // [anchor, text x, text y, side, arabic html, english html]
@@ -28,7 +28,7 @@ ${A ? '<defs><pattern id="g" width="48" height="48" patternUnits="userSpaceOnUse
 ${labels.map(([k, x, y, s, , , aa, st]) => { const [ax, ay] = aa || an[k]; let tx = s === 'r' ? x - 10 : x + 380 + 10, ty = y + 28; if (st) [tx, ty] = st;
   return `<path d="M${tx} ${ty} L${ax} ${ay}" stroke="${halo}" stroke-width="7" fill="none"/><path d="M${tx} ${ty} L${ax} ${ay}" stroke="${ink}" stroke-width="2.6" fill="none"/><circle cx="${ax}" cy="${ay}" r="8" fill="${key}" stroke="${halo}" stroke-width="3"/>`; }).join('')}
 </svg>
-<div class="tag">${A ? 'عينة أ: Blender بشكل الاسكتش' : 'عينة ب: Blender واقعي'}<span>${A ? 'Sample A: Blender, sketch look' : 'Sample B: Blender, realistic'}</span></div>
+<div class="tag">${{A:'عينة أ: Blender بشكل الاسكتش',B:'عينة ب: Blender واقعي',C:'المختار: Blender واقعي على ورقنا'}[L]}<span>${{A:'Sample A: Blender, sketch look',B:'Sample B: Blender, realistic',C:'Chosen: realistic Blender on our paper'}[L]}</span></div>
 ${labels.map(([k, x, y, s, ar, e]) => `<div class="l ${s}" style="left:${x}px;top:${y}px">${ar}<span class="en">${e}</span></div>`).join('')}
 </body></html>`;
 (async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });

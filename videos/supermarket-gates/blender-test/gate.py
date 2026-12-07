@@ -7,6 +7,7 @@ from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 LOOK, OUT = sys.argv[-2], sys.argv[-1]
 A = LOOK == "A"
+C = LOOK == "C"   # real materials on our paper: transparent film, shadow-catcher floor
 os.makedirs(OUT, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -134,6 +135,16 @@ if A:
     ls.select_by_collection = True; ls.collection = nol; ls.collection_negation = 'EXCLUSIVE'
     ls.linestyle = ls.linestyle or bpy.data.linestyles.new('ink'); ls.linestyle.color = (.16, .12, .08)
     sc.view_settings.view_transform = "Standard"
+elif C:
+    bg.inputs["Color"].default_value = (.05, .05, .06, 1); bg.inputs["Strength"].default_value = 1   # dark world = contrasty reflections, film is transparent anyway
+    light("key", "AREA", (-2.4, -2.0, 3.2), 260, 2.2, (1, .97, .92))
+    light("rim", "AREA", (1.8, 2.0, 2.4), 260, 1.5)
+    light("fill", "AREA", (-1.2, -3.4, 1.4), 50, 2)
+    l = light("pcbspot", "SPOT", (-1.4, -1.9, 1.4), 100); l.data.spot_size = math.radians(25); l.rotation_euler = (Vector((-.42, -.5, .05)) - l.location).to_track_quat("-Z", "Y").to_euler()
+    light("redglow", "POINT", (0, -.15, top + .1), 8, color=(1, .1, .05))
+    bpy.ops.mesh.primitive_plane_add(size=12, location=(0, 0, -.0005)); fl = bpy.context.object; fl.is_shadow_catcher = True
+    sc.render.film_transparent = True
+    sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - High Contrast"
 else:
     bg.inputs["Color"].default_value = (.01, .012, .016, 1); bg.inputs["Strength"].default_value = 1
     light("key", "SPOT", (-2.2, -2.2, 3.4), 900, color=(1, .96, .92)).data.spot_size = math.radians(40)
