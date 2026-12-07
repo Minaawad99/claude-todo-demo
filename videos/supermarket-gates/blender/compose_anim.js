@@ -3,7 +3,8 @@
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const [, , RD, OD, LF] = process.argv; fs.mkdirSync(OD, { recursive: true });
 const an = JSON.parse(fs.readFileSync(path.join(RD, 'anchors.json')));
-// [anchor, from frame, text x, text y, side ('r' text right of the line start, 'l' left), arabic, english, line start [x,y] or null]
+// [anchor, from frame, text x, text y, side ('r' text right of the line start, 'l' left), arabic, english, line start [x,y] or null,
+//  fade-out frame or null, card (true: on a paper card, for labels over a dark area)]
 const LABELS = JSON.parse(fs.readFileSync(LF));   // see labels_*.json
 const files = fs.readdirSync(path.join(RD, 'frames')).filter(f => f.endsWith('.png')).sort();
 const html = `<html><head><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@700;800&family=Noto+Sans:wght@600;800&display=swap" rel="stylesheet">
@@ -13,10 +14,10 @@ const html = `<html><head><link href="https://fonts.googleapis.com/css2?family=N
 .l.r{text-align:left;width:max-content;max-width:360px}.l.l{text-align:right;width:400px}
 .l small{font-size:33px;font-weight:700;opacity:.8}.l k{color:#bd552f}
 .l .en{display:block;direction:ltr;font:600 27px/1.3 "Noto Sans";color:#4a6f8a;margin-top:4px}.l .en b{font-weight:800;color:#bd552f}
-.l.r .en{text-align:left}.l.l .en{text-align:right}</style></head><body>
+.l.r .en{text-align:left}.l.l .en{text-align:right}.l.card{background:#eee5d0;border:3px solid #2a2016;border-radius:20px;padding:8px 18px;text-shadow:none}</style></head><body>
 <svg id="s" width="1080" height="1920" style="position:absolute;inset:0"><defs><pattern id="g" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" stroke="#e1d5ba" stroke-width="1.3" fill="none"/></pattern></defs>
 <rect width="1080" height="1920" fill="url(#g)"/><image id="im" width="1080" height="1920"/><g id="lines"></g></svg>
-${LABELS.map(([, , x, y, s, ar, en], i) => `<div class="l ${s}" id="t${i}" style="left:${x}px;top:${y}px;opacity:0">${ar}<span class="en">${en}</span></div>`).join('')}
+${LABELS.map(([, , x, y, s, ar, en, , , card], i) => `<div class="l ${s}${card ? ' card' : ''}" id="t${i}" style="left:${x}px;top:${y}px;opacity:0">${ar}<span class="en">${en}</span></div>`).join('')}
 </body></html>`;
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });

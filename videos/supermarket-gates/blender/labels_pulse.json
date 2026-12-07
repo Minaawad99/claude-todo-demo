@@ -1,0 +1,7 @@
+[
+ ["coil", 47, 600, 330, "r", "<k>نبضة</k> قصيرة", "A short <b>pulse</b>", null, 74],
+ ["tag", 56, 560, 1480, "r", "الشريط <k>بيرن</k>", "The strip keeps <b>ringing</b>", [548, 1510], 175, true],
+ ["coil", 76, 600, 330, "r", "يسكت… <k>ويسمع</k>", "Quiet… and <b>listening</b>", null, 175],
+ ["coil", 160, 600, 330, "r", "نبضة <k>ورا</k> نبضة", "Pulse after <b>pulse</b>", null, 250],
+ ["led", 256, 600, 330, "r", "<k>الإنذار</k> يضرب", "The <b>alarm</b> goes off", null]
+]
