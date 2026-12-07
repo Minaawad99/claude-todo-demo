@@ -9,7 +9,7 @@ function Q(txt, x, y, k, sz) { return G("", T(txt, x, y, sz || 130, ORANGE, 800)
 function box(x, y, s, inner, k, cap) { return iconBox(x, y, s, inner + (cap ? T(cap, 0, s / 2 - 12, 17, INK, 800) : ""), k); }
 function germBurst(x, y, k, t) { return JZ.specks(x - 60, y - 40, 120, 80, 22, 9, k, t); }
 // the man walking in through the door: walk phase from time, x moves with the step length
-function manIn(x0, u, speed, o) { var ph = u * 5.4 * (speed || 1); return JZ.walker(x0 + u * 62 * (speed || 1), FLOOR - 20, ph, 1, o).svg; }
+function manIn(x0, u, speed, o) { var ph = u * 5.4 * (speed || 1); return JZ.walker(x0 + ph * 20.8, FLOOR - 20, ph, 1, o).svg; }
 // the grid of soles from the study: n soles, the ones in `hit` (indexes) lit
 function soleGrid(n, cols, x0, y0, dx, dy, s, hit, k, kHit) {
   var g = ""; for (var i = 0; i < n; i++) { var c = i % cols, r = Math.floor(i / cols), on = hit && hit.indexOf(i) >= 0;
@@ -119,10 +119,9 @@ shot([16, 3], still(KZ[0], KZ[1], KZ[2]), function (u, d, t) { return paper() + 
 // 17 · you too: sitting on the floor, walking barefoot, eating something that fell
 var DAD = { base: "home", colors: { socks: "#e0a98a" } };
 shot(17, still(320, 393, 1), function (u, d, t) {
-  var q = { x: 360, y: FLOOR - 44, s: .82, dir: -1, outfit: DAD, legs: [{ hip: -80, knee: 0, ankle: 0 }, { hip: -76, knee: 30, ankle: 0 }], arms: [{ sh: 20, el: -30, hand: "flat" }, { sh: -40, el: -60, hand: "relaxed" }], breath: .5 + .5 * Math.sin(t * 1.7), face: { eyes: Math.sin(t * 2.1) > .96 ? .05 : 1 } };
-  return paper() + door({ prints: PR }) + PERSON.side(q).svg;
+  return paper() + door({ prints: PR }) + JZ.sitter(445, FLOOR - 20, {}).svg;
 });
-shot([17, 2], still(320, 393, 1), function (u, d, t) { return paper() + door({ prints: PR }) + JZ.walker(200 + u * 50, FLOOR - 20, u * 5, 1, { outfit: DAD }).svg; });
+shot([17, 2], still(320, 393, 1), function (u, d, t) { return paper() + door({ prints: PR }) + JZ.walker(200 + u * 104, FLOOR - 20, u * 5, 1, { outfit: DAD }).svg; });
 shot([17, 3], holdFly(W, [460, 590, 2.2], .1, 1.6), function (u, d, t) { return paper() + door({ prints: PR }) + JZ.bread(470, 616, 1.4) + JZ.specks(420, 580, 100, 40, 18, 8, 1, t); });
 // 18 · many think wiping the shoe on the doormat is enough. No.
 shot(18, still(300, 520, 1.7), function (u, d, t) {
@@ -136,7 +135,7 @@ shot([19, 2], holdFly(W, [320, 420, 1.7], .1, 1.6), function (u, d, t) { return 
 // 20 · the fix: shoes off at the door, the house its own slippers
 shot(20, still(320, 393, 1), function (u, d, t) {
   return paper() + door() + JZ.shoeRack(140, FLOOR - 40, .9) + JZ.shoeSide(70, FLOOR - 150, .25, { dirt: .5 }) + JZ.shoeSide(140, FLOOR - 150, .25, { dirt: .5 }) + JZ.shoeSide(70, FLOOR - 98, .25, {}) +
-    G("", JZ.walker(360 + 30 * u, FLOOR - 20, u * 4, .8, { outfit: DAD }).svg, at(u, .2, .5)) + check(160, 420, 1, at(u, 1.6, .5), OLIVE);
+    G("", JZ.walker(360 + 66 * u, FLOOR - 20, u * 4, .8, { outfit: DAD }).svg, at(u, .2, .5)) + check(160, 420, 1, at(u, 1.6, .5), OLIVE);
 });
 shot([20, 2], holdFly(W, [440, 590, 2.0], .1, 1.6), function (u, d, t) { return paper() + door() + JZ.slipper(400, 598, .9, BLUE) + JZ.slipper(520, 598, .9, BLUE) + tag("شبشب البيت", 460, 470, at(u, 1.2, .3), 22, BLUE); });
 // 21 · street shoes: wash them now and then with soap and water — washing takes off most of it
@@ -179,8 +178,8 @@ SCENE.intro = function (svg, t, li) {
   var pr = li >= 2 ? [[340, ease((t - LN[2].start) / .5)], [440, ease((t - LN[2].start - .5) / .5)], [540, ease((t - LN[2].start - 1) / .5)]] : [];
   g += door({ prints: pr });
   if (li >= 1) g += G("", JZ.toddler(470 + 6 * Math.sin(t), FLOOR - 20, { crawl: .5 }).svg, ease((t - LN[1].start) / .4));
-  var mx = li === 0 ? 40 + Math.min(u, 2.2) * 40 : 140;
-  g += JZ.walker(mx, FLOOR - 20, li === 0 ? Math.min(u, 2.2) * 3.4 : 7.5, li === 0 ? 1 : .2, { face: { brows: "neutral", eyes: 1 } }).svg;
+  var mx = li === 0 ? 20 + Math.min(u, 2.2) * 70.7 : 20 + 2.2 * 70.7;
+  g += JZ.walker(mx, FLOOR - 20, li === 0 ? Math.min(u, 2.2) * 3.4 : 7.48, li === 0 ? 1 : 0, { face: { brows: "neutral", eyes: 1 } }).svg;
   if (li === 0) g += cross(130, 220, 1.3, ease((u - .8) / .5));
   if (li >= 1) g += JZ.specks(mx + 40, FLOOR - 40, 80, 30, 14, 5, 1, t);
   return '<g transform="translate(-16 -110) scale(1)">' + paper() + g + '</g>';

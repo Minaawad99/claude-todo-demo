@@ -2,7 +2,7 @@
 CFG = {
     "title": "ليه متدخلش البيت بجزمتك؟",
     "category": "صحة البيت",
-    "libs": ["draw.js"],
+    "libs": ["../../_templates/people/rig.js", "draw.js"],
     "chunk": 3.5,
     "promise": 3,
     "promise_sub": 'هقولك ليه في <span class="k-o">دقيقة.</span>',

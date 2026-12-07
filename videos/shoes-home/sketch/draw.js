@@ -175,25 +175,32 @@ function entrance(o) {
   g += ln([[dx + 120, fy - 40], [900, fy - 40]], WALLD, 1.4);
   return g;
 }
-// the man, walking (side view), dressed for the street: phase ph (radians) of the walk; o.dir; o.face
-var MAN = { base: "casual", colors: { shirt: "#7d9bb5", shirtD: "#5f7d97", pants: "#4b4a52", pantsD: "#36353b", shoes: "#5b636c" } };
+// people: the vector puppet rig (../../_templates/people/rig.js) — clean vector parts, seamless joints, forward kinematics
+var MANC = { shirt: "#7d9bb5", shirtD: "#5f7d97", pants: "#4b4a52", pantsD: "#3a3940", shoes: "#5b636c", feet: "shoes" };
+var HOMEC = { shirt: "#a9c3dc", shirtD: "#7f9bb6", pants: "#5b5a62", pantsD: "#46454c", feet: "bare", sleeve: "short" };
+function blink(t, k) { return Math.sin(t * 2.1 + (k || 0)) > .97 ? .05 : 1; }
+// the man walking: phase ph (radians), amp 0..1; o.dir, o.s, o.face, o.clothes
 function walker(x, floorY, ph, amp, o) {
-  o = o || {}; var w = PERSON.walkPose(ph, amp == null ? 1 : amp), q = { x: 0, y: 0, s: o.s || .82, dir: o.dir || 1, outfit: MAN, legs: w.legs, arms: w.arms, breath: .5 + .5 * Math.sin(now() * 1.7), face: o.face || { eyes: Math.sin(now() * 2.1) > .96 ? .05 : 1 }, head: o.head };
-  q.y = PERSON.sideHipY(q, floorY); q.x = x; return PERSON.side(q);
+  o = o || {}; var t = now(), q = { x: x, s: o.s || .82, dir: o.dir || 1, pose: RIG.walk(ph, amp == null ? 1 : amp), clothes: o.clothes || (o.outfit ? HOMEC : MANC), breath: .5 + .5 * Math.sin(t * 1.7), face: o.face || { eyes: blink(t) } };
+  q.y = RIG.hipOnFloor(q, floorY); return RIG.side(q);
 }
-// the toddler crawling (side view, facing right) or sitting with a hand at the mouth (o.sit 0..1)
-var KID = "toddler";
+// the man sitting on the floor, legs out, one knee up, leaning back on his hands (barefoot, at home)
+function sitter(x, floorY, o) {
+  o = o || {}; var t = now(), b = Math.sin(t * 1.6);
+  var q = { x: x, s: o.s || .82, dir: o.dir || 1, clothes: HOMEC, breath: .5 + .5 * b, face: { eyes: blink(t, 1), mouth: "smile" },
+    pose: { lean: -10 + b, neck: 10, hip: [90, 142], knee: [2, 122], ankle: [-6, 4], sh: [-40, -46], el: [6, 4], hand: ["flat", "flat"] } };
+  q.y = floorY - 24 * q.s; return RIG.side(q);
+}
+// the toddler crawling (side view, facing right) or sitting with a fist at the mouth (o.sit)
 function toddler(x, floorY, o) {
-  o = o || {}; var t = now(), cr = o.crawl == null ? 1 : o.crawl, ph = t * 3.2 * cr;
+  o = o || {}; var t = now(), s = o.s || .95;
   if (o.sit) {
-    var q = { x: 0, y: 0, s: o.s || .7, dir: o.dir || 1, outfit: KID, lean: -4, legs: [{ hip: -82, knee: 0, ankle: -10 }, { hip: -78, knee: 4, ankle: -10 }],
-      arms: [{ sh: 40 + 3 * Math.sin(t * 2), el: 134, hand: "fist" }, { sh: 20, el: 30, hand: "flat" }], face: { eyes: Math.sin(t * 2.3) > .96 ? .05 : 1, mouth: "o" }, head: { tilt: -6 }, breath: .5 + .5 * Math.sin(t * 2) };
-    q.y = floorY - 8 * (o.s || .7); q.x = x; return PERSON.side(q);
+    var q = { kind: "toddler", x: x, s: s, dir: o.dir || 1, breath: .5 + .5 * Math.sin(t * 2), face: { eyes: blink(t, 2), mouth: "o" },
+      pose: { lean: -4 + 2 * Math.sin(t * 1.3), neck: 6, hip: [84, 80], knee: [0, 6], ankle: [-10, -10], sh: [40 + 3 * Math.sin(t * 2), 20], el: [140, 30], hand: ["fist", "flat"] } };
+    q.y = floorY - 17 * s; return RIG.side(q);
   }
-  var sw = Math.sin(ph), q2 = { x: x, y: floorY - 72 * (o.s || .7), s: o.s || .7, dir: o.dir || 1, outfit: KID, lean: 80,
-    legs: [{ hip: 4 + 10 * sw, knee: 92, ankle: 80 }, { hip: 4 - 10 * sw, knee: 92, ankle: 80 }],
-    arms: [{ sh: -84 - 12 * sw, el: 4, hand: "flat" }, { sh: -84 + 12 * sw, el: 4, hand: "flat" }], head: { tilt: -68 }, face: { eyes: Math.sin(t * 2.3) > .96 ? .05 : 1, mouth: o.mouth || "smile", look: [1, 0] }, breath: .5 + .5 * Math.sin(t * 2) };
-  return PERSON.side(q2);
+  var q2 = { kind: "toddler", x: x, s: s, dir: o.dir || 1, breath: .5 + .5 * Math.sin(t * 2), face: { eyes: blink(t, 3), mouth: o.mouth || "smile" }, pose: RIG.crawl(t * 3.4 * (o.crawl == null ? 1 : o.crawl), o.crawl == null ? 1 : Math.min(1, o.crawl + .2)) };
+  q2.y = RIG.hipOnFloor(q2, floorY, true); return RIG.side(q2);
 }
 
 // ── small props, each solid and shaded
@@ -239,7 +246,7 @@ function microscope(x, y, s) {   // a lab microscope, profile
   return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(s || 1) + ')', solidL([[-50, 40], [50, 40], [46, 54], [-46, 54]], "#4a443e", 2) + solidL([[10, -60], [26, -60], [30, 40], [16, 40]], "#5b636c", 2) +
     solidL([[-30, -90], [8, -100], [18, -80], [-22, -64]], "#d8dde2", 2) + solidL([[-34, 0], [30, 0], [30, 10], [-34, 10]], "#5b636c", 2) + solidL([[-14, -66], [-2, -66], [-2, -30], [-14, -30]], "#8c96a0", 1.6));
 }
-return { solidL: solidL, bug: bug, specks: specks, shoeSide: shoeSide, soleBottom: soleBottom, treadCut: treadCut, tiles: tiles, footPrint: footPrint, entrance: entrance, walker: walker, toddler: toddler,
+return { solidL: solidL, bug: bug, specks: specks, shoeSide: shoeSide, soleBottom: soleBottom, treadCut: treadCut, tiles: tiles, footPrint: footPrint, entrance: entrance, walker: walker, sitter: sitter, toddler: toddler,
   calendar: calendar, sprayBottle: sprayBottle, asphalt: asphalt, dustCloud: dustCloud, slipper: slipper, shoeRack: shoeRack, basin: basin, sanitizer: sanitizer, bread: bread, wcSign: wcSign,
   puddle: puddle, grass: grass, microscope: microscope, SIDE: SIDE, SOLE: SOLE, MUD: MUD, GERM: GERM, GERMD: GERMD, TILE: TILE, PAVE: PAVE };
 })();
