@@ -189,8 +189,8 @@ function walk(ph, amp) {
 // a toddler's crawl: trunk level, hands under the shoulders, knees under the hips, the diagonal pairs move together
 function crawl(ph, amp) {
   amp = amp == null ? 1 : amp; var s0 = Math.sin(ph), s1 = Math.sin(ph + Math.PI);
-  return { lean: 84, neck: -66, hip: [4 + 12 * s0 * amp, 4 + 12 * s1 * amp], knee: [94, 94], ankle: [88, 88],
-           sh: [6 + 14 * s1 * amp, 6 + 14 * s0 * amp], el: [6 + 6 * Math.max(0, s1) * amp, 6 + 6 * Math.max(0, s0) * amp], hand: ["flat", "flat"] };
+  return { lean: 84, neck: -18, hip: [4 + 12 * s0 * amp, 4 + 12 * s1 * amp], knee: [94, 94], ankle: [88, 88],
+           sh: [6 + 14 * s1 * amp, 6 + 14 * s0 * amp], el: [6 + 6 * Math.max(0, s1) * amp, 6 + 6 * Math.max(0, s0) * amp], wrist: [78, 78], hand: ["flat", "flat"] };
 }
 // the hip height that sets the lowest foot (or the knees and hands too, with all: true) on the floor
 function hipOnFloor(o, floorY, all) {
