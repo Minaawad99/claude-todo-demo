@@ -227,7 +227,7 @@ window.SCENE = window.SCENE || {};
 SCENE.intro = function (svg, t, li) {
   var s = "", l = LN[li], u = t - l.start, k = ease(u / .4);
   if (li === 0) {
-    s += G('translate(110 40) scale(1.0)', appear(k, BF.baby({ look: [.4, -.2] }))) + G('translate(500 120)', appear(ease((u - .8) / .4), BF.calendar(0, 0, .8, "6", "شهور"))) +
+    s += G('translate(110 40) scale(1.0)', BF.baby({ look: [.4, -.2] })) + G('translate(500 120)', BF.calendar(0, 0, .8, "6", "شهور")) +   // the picture is there from frame one (qa.py)
       BF.spoon(490, 470, -20, 1, 1) + ask(500, 330, ease((u - 1.4) / .4));
   } else if (li === 1) {
     var x = 170, y = 640 - 208 * 1.2;
