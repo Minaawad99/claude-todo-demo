@@ -119,7 +119,7 @@ shot([16, 3], still(KZ[0], KZ[1], KZ[2]), function (u, d, t) { return paper() + 
 // 17 · you too: sitting on the floor, walking barefoot, eating something that fell
 var DAD = { base: "home", colors: { socks: "#e0a98a" } };
 shot(17, still(320, 393, 1), function (u, d, t) {
-  return paper() + door({ prints: PR }) + JZ.sitter(445, FLOOR - 20, {}).svg;
+  return paper() + door({ prints: PR }) + JZ.sitter(445, FLOOR - 6, {}).svg;
 });
 shot([17, 2], still(320, 393, 1), function (u, d, t) { return paper() + door({ prints: PR }) + JZ.walker(200 + u * 104, FLOOR - 20, u * 5, 1, { outfit: DAD }).svg; });
 shot([17, 3], holdFly(W, [460, 590, 2.2], .1, 1.6), function (u, d, t) { return paper() + door({ prints: PR }) + JZ.bread(470, 616, 1.4) + JZ.specks(420, 580, 100, 40, 18, 8, 1, t); });

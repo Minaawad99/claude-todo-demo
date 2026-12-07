@@ -188,7 +188,7 @@ function walker(x, floorY, ph, amp, o) {
 function sitter(x, floorY, o) {
   o = o || {}; var t = now(), b = Math.sin(t * 1.6);
   var q = { x: x, s: o.s || .82, dir: o.dir || 1, clothes: HOMEC, breath: .5 + .5 * b, face: { eyes: blink(t, 1), mouth: "smile" },
-    pose: { lean: -10 + b, neck: 10, hip: [90, 142], knee: [2, 122], ankle: [-6, 4], sh: [-40, -46], el: [6, 4], hand: ["flat", "flat"] } };
+    pose: { lean: -2 + b, neck: 12, hip: [90, 100], knee: [0, 26], ankle: [-14, -6], sh: [26, 20], el: [56, 60], hand: ["flat", "flat"] } };
   q.y = floorY - 24 * q.s; return RIG.side(q);
 }
 // the toddler crawling (side view, facing right) or sitting with a fist at the mouth (o.sit)
