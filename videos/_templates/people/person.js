@@ -521,7 +521,61 @@ function personSide(o) {
 function sideHipY(o, floorY) { var p = personSide(Object.assign({}, o, { y: 0 })), lo = -1e9; ["foot0", "foot1"].forEach(function (k) { p.joints[k].forEach(function (q) { lo = Math.max(lo, q[1]); }); }); return floorY - lo; }
 
 // export: window.PERSON for every skill; plain globals too where the name is free (the story kit has its own person())
-var API = { outfits: OUTFITS, front: person, side: personSide, walkPose: walkPose, sideHipY: sideHipY, mix: personMix, sofaFront: sofaFront, hand: pHand, head: pHead, colors: PSN,
+
+// ── close-up hands (added for «مكبس الرموش»): a hand big in the frame, drawn with real proportions, knuckles, creases,
+//  tendons, nails and soft volume; the outline stays thin at any scale (non-scaling stroke).
+//  handTap(tip, ang, s, o): a pointing hand, back toward the viewer, the index fingertip on `tip`, pointing along `ang`
+//    (radians), the other fingers curled, the thumb tucked; o.side 1 right hand (default) | -1 left; o.sleeve colour; o.colors.
+//  handHold(r, s, o): a hand holding a phone r = {x0, y0, x1, y1}; returns {back, front}: draw back, then the phone, then front
+//    (the thumb over the left edge, the fingertips over the right edge, the heel of the hand and wrist below). ──
+var HCID = 0;
+function hCR(pts, closed) { var n = pts.length, d = "M" + f(pts[0][0]) + " " + f(pts[0][1]);
+  for (var i = 0; i < (closed ? n : n - 1); i++) { var p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+    if (!closed) { if (i === 0) p0 = p1; if (i === n - 2) p3 = p2; }
+    d += " C" + f(p1[0] + (p2[0] - p0[0]) / 6) + " " + f(p1[1] + (p2[1] - p0[1]) / 6) + " " + f(p2[0] - (p3[0] - p1[0]) / 6) + " " + f(p2[1] - (p3[1] - p1[1]) / 6) + " " + f(p2[0]) + " " + f(p2[1]); }
+  return d + (closed ? " Z" : ""); }
+function hDefs(c) { var id = "hv" + (++HCID);
+  return { id: id, defs: '<defs><radialGradient id="' + id + '" cx=".5" cy=".5" r=".7" fx=".32" fy=".28"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".78" stop-color="' + c.skinD + '" stop-opacity="0"/><stop offset="1" stop-color="' + c.skinD + '" stop-opacity=".75"/></radialGradient></defs>' }; }
+function hPart(pts, fill, gid, sw) { var d = hCR(pts, true); return '<path d="' + d + '" fill="' + fill + '"/><path d="' + d + '" fill="url(#' + gid + ')"/><path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="' + (sw || 2.2) + '" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>'; }
+function hLine(pts, col, w, op) { return '<path d="' + hCR(pts, false) + '" stroke="' + col + '" stroke-width="' + w + '" vector-effect="non-scaling-stroke" fill="none" stroke-linecap="round" opacity="' + (op || 1) + '"/>'; }
+function hNail(pts, c) { return '<path d="' + hCR(pts, true) + '" fill="#f4d3c4" stroke="' + c.skinD + '" stroke-width="1.3" vector-effect="non-scaling-stroke"/>' + hLine([pts[0], pts[Math.floor(pts.length / 2)]].map(function (p, i) { return [p[0] - (i ? 4 : -2), p[1] + (i ? 0 : 1)]; }), "#fff", 1.6, .7); }
+function handTap(tip, ang, s, o) {
+  o = o || {}; var c = Object.assign({}, PSN, o.colors || {}), side = o.side || 1, D = hDefs(c), g = D.id, out = "";
+  function cuff(x0) { var r = '<path d="M' + x0 + ' -62 L' + (x0 - 140) + ' -70 L' + (x0 - 140) + ' 150 L' + x0 + ' 146 Z" fill="' + (o.sleeve || "#d79b8e") + '" stroke="' + INK + '" stroke-width="2.2" vector-effect="non-scaling-stroke"/>';
+    for (var i = 0; i < 9; i++) r += hLine([[x0 - 6 - i * 4, -60 + i], [x0 - 6 - i * 4, 144 - i]], "#000", 1, .12); return r + '<path d="M' + x0 + ' -62 L' + (x0 - 140) + ' -70 L' + (x0 - 140) + ' 150 L' + x0 + ' 146 Z" fill="url(#' + g + ')" opacity=".6"/>'; }
+  // forearm and wrist, then the sleeve's ribbed cuff
+  out += hPart([[-150, -34], [-230, -46], [-330, -52], [-330, 132], [-230, 124], [-150, 120]], c.skin, g) + cuff(-280);
+  // the thumb, tucked along the hand on the far side, its nail seen edge-on
+  out += hPart([[-150, -30], [-96, -52], [-40, -60], [6, -58], [22, -48], [8, -36], [-40, -30], [-110, -14]], c.skin, g) + hNail([[-4, -58], [16, -55], [22, -48], [14, -44], [-2, -48]], c) + hLine([[-44, -58], [-40, -36]], c.skinD, 1.4, .8);
+  // the back of the hand: from the knuckle row to the wrist, tendons fanning out, the knuckles lit
+  out += hPart([[-4, -24], [-60, -32], [-120, -36], [-170, -30], [-176, 40], [-168, 118], [-120, 126], [-60, 132], [-30, 126], [-10, 90], [-2, 40]], c.skin, g);
+  [[-4, -2], [-10, 42], [-20, 80], [-34, 110]].forEach(function (k, i) { out += hLine([[k[0] - 14, k[1]], [-90 - i * 8, k[1] * .55 + 6], [-168, 20 + i * 18]], c.skinD, 1.3, .45); });
+  // the three curled fingers: proximal segments forward, bent at the middle knuckle, tucked under
+  [[-34, 112, 24, 26], [-20, 80, 44, 31], [-10, 44, 56, 33]].forEach(function (q) { var x0 = q[0], y0 = q[1], x1 = q[2], w = q[3] / 2;
+    out += hPart([[x0, y0 - w], [x1 - 8, y0 - w + 2], [x1 + 6, y0 - w + 8], [x1 + 10, y0], [x1 + 6, y0 + w - 6], [x1 - 8, y0 + w], [x0, y0 + w]], c.skin, g) + hLine([[x1 - 2, y0 - w + 6], [x1 - 6, y0], [x1 - 2, y0 + w - 6]], c.skinD, 1.4, .8) + '<ellipse cx="' + f(x0 + 6) + '" cy="' + f(y0) + '" rx="9" ry="7" fill="#fff" opacity=".28"/>'; });
+  // the index finger, straight, with its knuckle wrinkles and the nail
+  out += hPart([[-8, -21], [30, -20], [62, -18], [108, -16], [136, -14], [148, -9], [153, 0], [148, 9], [136, 14], [108, 15], [62, 17], [30, 19], [-8, 21]], c.skin, g);
+  out += hLine([[58, -10], [62, 0], [58, 10]], c.skinD, 1.4, .8) + hLine([[66, -8], [70, 0], [66, 8]], c.skinD, 1.2, .6) + hLine([[106, -8], [109, 0], [106, 8]], c.skinD, 1.3, .7);
+  out += hNail([[116, -10], [140, -10], [149, -4], [150, 2], [146, 8], [138, 10], [116, 9], [113, 0]], c) + '<ellipse cx="0" cy="0" rx="12" ry="9" fill="#fff" opacity=".3"/>';
+  return D.defs + '<g transform="translate(' + f(tip[0]) + ' ' + f(tip[1]) + ') rotate(' + f(ang * 180 / Math.PI) + ') scale(' + f(s) + ' ' + f(s * side) + ') translate(-153 0)">' + out + '</g>';
+}
+function handHold(r, s, o) {
+  o = o || {}; var c = Object.assign({}, PSN, o.colors || {}), D = hDefs(c), g = D.id, x0 = r.x0, x1 = r.x1, y0 = r.y0, y1 = r.y1, W = x1 - x0, H = y1 - y0, k = s || 1, back = "", front = "";
+  // behind the phone: the whole hand, so its edges show around the phone (finger roots on the right, the thumb's ball on
+  // the left, the heel and wrist below), then the sleeve
+  back += hPart([[x1 + 26 * k, y0 + H * .46], [x1 + 34 * k, y0 + H * .62], [x1 + 24 * k, y0 + H * .74], [x1 - W * .1, y1 + 50 * k], [x1 - W * .2, y1 + 160 * k], [x0 + W * .2, y1 + 160 * k], [x0 - 4 * k, y1 + 40 * k], [x0 - 26 * k, y0 + H * .74], [x0 - 18 * k, y0 + H * .55]], c.skin, g);
+  back += hLine([[x0 - 14 * k, y0 + H * .62], [x0 - 4 * k, y1 - 10 * k]], c.skinD, 1.3, .6) + hLine([[x1 + 18 * k, y0 + H * .6], [x1 + 8 * k, y1]], c.skinD, 1.3, .6);
+  back += '<path d="' + hCR([[x0 + W * .12, y1 + 120 * k], [x1 - W * .1, y1 + 120 * k], [x1 - W * .06, y1 + 220 * k], [x0 + W * .1, y1 + 220 * k]], true) + '" fill="' + (o.sleeve || "#d79b8e") + '" stroke="' + INK + '" stroke-width="2.2" vector-effect="non-scaling-stroke"/>';
+  // over the front: four fingertips curling over the right edge (nails toward the screen), the thumb over the left edge
+  [[.5, 30, .8], [.6, 32, .8], [.7, 30, .8], [.79, 25, .7]].forEach(function (q) { var y = y0 + H * q[0], w = q[1] * k / 2, L = 46 * k * q[2];
+    front += hPart([[x1 + 30 * k, y - w + 4 * k], [x1 - L * .5, y - w], [x1 - L + 4 * k, y - w * .6], [x1 - L, y], [x1 - L + 4 * k, y + w * .6], [x1 - L * .5, y + w], [x1 + 30 * k, y + w + 2 * k]], c.skin, g) +
+      hNail([[x1 - L + 6 * k, y - w * .5], [x1 - L * .45, y - w * .55], [x1 - L * .4, y], [x1 - L * .45, y + w * .55], [x1 - L + 6 * k, y + w * .5], [x1 - L + 2 * k, y]], c) + hLine([[x1 + 4 * k, y - w + 2 * k], [x1 + 6 * k, y + w - 2 * k]], c.skinD, 1.3, .7); });
+  var ty = y0 + H * .78;
+  front += hPart([[x0 - 30 * k, ty + 46 * k], [x0 - 18 * k, ty + 6 * k], [x0 + 20 * k, ty - 14 * k], [x0 + 44 * k, ty - 14 * k], [x0 + 50 * k, ty - 2 * k], [x0 + 40 * k, ty + 12 * k], [x0 + 6 * k, ty + 24 * k], [x0 - 14 * k, ty + 58 * k]], c.skin, g) +
+    hNail([[x0 + 26 * k, ty - 12 * k], [x0 + 44 * k, ty - 12 * k], [x0 + 49 * k, ty - 3 * k], [x0 + 42 * k, ty + 6 * k], [x0 + 26 * k, ty + 4 * k]], c) + hLine([[x0 + 4 * k, ty - 4 * k], [x0 + 8 * k, ty + 18 * k]], c.skinD, 1.3, .7);
+  return { back: D.defs + back, front: front };
+}
+var API = { handTap: handTap, handHold: handHold, outfits: OUTFITS, front: person, side: personSide, walkPose: walkPose, sideHipY: sideHipY, mix: personMix, sofaFront: sofaFront, hand: pHand, head: pHead, colors: PSN,
   setInk: function (c) { INK = c; } };
 window.PERSON = API;
 [["person", person], ["personSide", personSide], ["walkPose", walkPose], ["sideHipY", sideHipY], ["personMix", personMix], ["sofaFront", sofaFront], ["pHand", pHand], ["pHead", pHead], ["PSN", PSN]].forEach(function (q) { if (!(q[0] in window)) window[q[0]] = q[1]; });

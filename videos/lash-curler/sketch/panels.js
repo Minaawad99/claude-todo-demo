@@ -12,9 +12,12 @@ panel("ماسكة في بعض بروابط صغيرة", Z.keratin(320, 380, 1.15
 // 6 side: curler clamps the lash
 panel("لما تضغطي، الشعرة بتتني", Z.eyeSide(420, 330, 2.0, { clamp: 1 }) + Z.curlerSide(420, 330, 2.0, { k: 1 }));
 // 7 bonds broken and reformed in a bend
-panel("الروابط بتتفك… وتثبت على الشكل الجديد", Z.keratin(320, 300, 1.05, { bend: .7, broken: .5 }));
+panel("الروابط بتتفك… وتثبت على الشكل الجديد", chip(320, 52, "قبل: مفرودة", "#6d6a64") + Z.keratin(320, 175, .9) +
+  Z.line([[320, 268], [320, 330]], "#bd552f", 5) + '<path d="M306 326 L320 350 L334 326 Z" fill="#bd552f"/>' + chip(470, 306, "المكبس يضغط", C.ORANGE) +
+  chip(320, 392, "بعد: متنية", "#6d6a64") + Z.keratin(320, 560, .9, { bend: .78, broken: .55, reform: 1 }) +
+  lab(232, 560, 120, 700, "رابطة اتفكت", "#6d6a64") + lab(300, 580, 500, 720, "رابطة جديدة", C.ORANGE));
 // 8 iron analogy
-panel("زي ما بتكوي القميص", Z.iron(320, 400, 1.12));
+panel("زي ما بتكوي القميص", Z.iron(320, 400, .86));
 // 9 humidity: water breaks bonds, lash drops
 panel("المية بتفك الروابط", Z.eyeSide(420, 330, 2.0, { curl: .3, wet: 1, tear: 1 }) + '<circle cx="170" cy="640" r="118" fill="#eee5d0" stroke="#2a2016" stroke-width="3"/><clipPath id="k9"><circle cx="170" cy="640" r="116"/></clipPath><g clip-path="url(#k9)">' + Z.keratin(170, 640, .62, { broken: .8, water: 1 }) + '</g>' + Z.line([[262, 572], [300, 470]], '#2a2016', 1.6) + chip(150, 500, 'رطوبة', C.BLUE));
 // 10 cuticle damaged
@@ -26,5 +29,6 @@ panel("بتطلع شعرة جديدة مكانه", Z.eyelidCut(330, 330, 1.0, { 
 // 13 wire analogy
 panel("زي سلك فضلتي تتنيه", Z.wire(300, 420, 1.0, { flex: 1 }));
 // 14 CTA phone
-panel("دوسي على اللينك اللي في البايو", '<g filter="url(#lcblur)" opacity=".7">' + Z.eyeSide(420, 330, 2.0, { curl: .3, wet: 1 }) + '</g>' + Z.phone(320, 390, 1.25, { tap: .4 }) +
-  PERSON.hand([420, 610], -1.98, "point", 1, 6.5));
+var PH = { x0: 173, y0: 103, x1: 467, y1: 677 }, HH = PERSON.handHold(PH, 1.1, { sleeve: "#d79b8e" });
+panel("دوسي على اللينك اللي في البايو", '<g filter="url(#lcblur)" opacity=".75">' + Z.eyeSide(420, 330, 2.0, { curl: .3, wet: 1 }) + '</g><rect width="640" height="786" fill="#2a2016" opacity=".12"/>' +
+  HH.back + Z.phone(320, 390, 1.15, { tap: .45 }) + HH.front + PERSON.handTap([240, 394], -2.1, .95, { sleeve: "#d79b8e" }));

@@ -270,28 +270,30 @@ function lashCut(x, y, s, o) {
 // ════════ 6. KERATIN: alpha-helix chains (coiled ribbons) side by side, held by hydrogen bonds (blue dots) and disulfide
 //  bridges (yellow S–S). o.bend 0..1 arcs the bundle; o.broken 0..1 opens the hydrogen bonds; o.water puts H2O in the gaps ══
 function keratin(x, y, s, o) {
-  o = o || {}; var t = now(), bend = o.bend || 0, br = o.broken || 0, out = "", n = 3, L = 460, gapY = 70;
-  function P(u, v) { // u along the bundle (0..1), v across; bend arcs the bundle downward-up
-    var xx = -L / 2 + u * L, yy = v; if (bend) { var R = lerp(3000, 230, bend), a = (xx) / R; return [Math.sin(a) * (R + yy), -Math.cos(a) * (R + yy) + R]; } return [xx, yy]; }
-  var chains = [];
+  o = o || {}; var t = now(), bend = o.bend || 0, br = o.broken || 0, out = "", n = 3, L = 460, gapY = 70, R = bend ? lerp(3000, 230, bend) : 0;
+  function P(u, v) { // u along the bundle (0..1), v across; bend curls the bundle up at both ends (a U, like a curled lash)
+    var xx = -L / 2 + u * L, yy = v; if (!bend) return [xx, yy]; var a = xx / R; return [Math.sin(a) * (R + yy), -R + Math.cos(a) * (R + yy)]; }
+  function Q(u, v) { var p = P(u, v); return bend ? [p[0], p[1] - R + R] : p; }
   for (var c = 0; c < n; c++) {
-    var v0 = (c - 1) * gapY, back = [], front = [];
-    for (var i = 0; i <= 120; i++) { var u = i / 120, ph = u * 18 * Math.PI + c, vv = v0 + Math.sin(ph) * 18; var p = P(u, vv); (Math.cos(ph) > 0 ? front : back).push([p, Math.cos(ph)]); }
-    chains.push({ v0: v0 });
-    // draw as a ribbon: many short segments, back ones darker and thinner
-    for (i = 0; i < 120; i++) { var u1 = i / 120, u2 = (i + 1) / 120, ph1 = u1 * 18 * Math.PI + c, z = Math.cos(ph1);
+    var v0 = (c - 1) * gapY;
+    for (var i = 0; i < 120; i++) { var u1 = i / 120, u2 = (i + 1) / 120, ph1 = u1 * 18 * Math.PI + c, z = Math.cos(ph1);
       var p1 = P(u1, v0 + Math.sin(ph1) * 18), p2 = P(u2, v0 + Math.sin(u2 * 18 * Math.PI + c) * 18);
       var seg = '<path d="M' + f(p1[0]) + ' ' + f(p1[1]) + ' L' + f(p2[0]) + ' ' + f(p2[1]) + '" stroke="' + (z > 0 ? KER : KERD) + '" stroke-width="' + f(z > 0 ? 11 : 8) + '" stroke-linecap="round"/>';
       if (z <= 0) out = seg + out; else out += '<path d="M' + f(p1[0]) + ' ' + f(p1[1]) + ' L' + f(p2[0]) + ' ' + f(p2[1]) + '" stroke="' + INK + '" stroke-width="13.5" stroke-linecap="round"/>' + seg + '<path d="M' + f(p1[0]) + ' ' + f(p1[1] - 2.5) + ' L' + f(p2[0]) + ' ' + f(p2[1] - 2.5) + '" stroke="' + KERL + '" stroke-width="3" stroke-linecap="round"/>';
     }
   }
-  // bonds between neighbouring chains: hydrogen (blue, dashed; open when broken) and two disulfide bridges (yellow, stay)
-  var bonds = "";
+  // bonds: hydrogen (blue dashes), disulfide bridges (yellow S–S, they never move). o.broken opens hydrogen bonds;
+  // o.reform: the chains have slid against each other in the bend, so new hydrogen bonds close at new partners (orange, glowing)
+  var bonds = "", rf = o.reform || 0;
   for (c = 0; c < n - 1; c++) for (var b = 0; b < 12; b++) { var u = .06 + b * .08 + c * .02, isS = b === 3 || b === 9, a = P(u, (c - 1) * gapY + 18), z = P(u, c * gapY - 18);
     if (isS) { bonds += line([a, z], "#e0b62f", 5) + '<circle cx="' + f(a[0]) + '" cy="' + f(a[1] + 6) + '" r="7" fill="#f2cf4a" stroke="' + INK + '" stroke-width="1.4"/><circle cx="' + f(z[0]) + '" cy="' + f(z[1] - 6) + '" r="7" fill="#f2cf4a" stroke="' + INK + '" stroke-width="1.4"/>'; continue; }
     var open = rnd(b + c * 20) < br; var m = [(a[0] + z[0]) / 2, (a[1] + z[1]) / 2];
     if (!open) bonds += line([a, z], BLUE, 2.6, ' stroke-dasharray="4 4"') + '<circle cx="' + f(m[0]) + '" cy="' + f(m[1]) + '" r="3.2" fill="' + BLUE + '"/>';
-    else bonds += line([a, [lerp(a[0], m[0], .6), lerp(a[1], m[1], .6)]], BLUE, 2.2, ' stroke-dasharray="3 4" opacity=".5"') + line([z, [lerp(z[0], m[0], .6), lerp(z[1], m[1], .6)]], BLUE, 2.2, ' stroke-dasharray="3 4" opacity=".5"') + (o.water ? water(m[0] + Math.sin(t + b) * 3, m[1], .9) : '');
+    else {
+      bonds += line([a, [lerp(a[0], m[0], .55), lerp(a[1], m[1], .55)]], "#8a9aa8", 2.2, ' stroke-dasharray="3 4" opacity=".55"') + line([z, [lerp(z[0], m[0], .55), lerp(z[1], m[1], .55)]], "#8a9aa8", 2.2, ' stroke-dasharray="3 4" opacity=".55"') + (o.water ? water(m[0] + Math.sin(t + b) * 3, m[1], .9) : '');
+      if (rf > 0) { var a2 = P(u + .035, (c - 1) * gapY + 18), z2 = P(u - .015, c * gapY - 18), m2 = [(a2[0] + z2[0]) / 2, (a2[1] + z2[1]) / 2], gl = .5 + .5 * Math.sin(t * 4 + b);
+        bonds += G('', '<circle cx="' + f(m2[0]) + '" cy="' + f(m2[1]) + '" r="' + f(9 + gl * 3) + '" fill="' + ORANGE + '" opacity=".22"/>' + line([a2, z2], ORANGE, 3.4) + '<circle cx="' + f(m2[0]) + '" cy="' + f(m2[1]) + '" r="4.6" fill="' + ORANGE + '" stroke="' + INK + '" stroke-width="1"/>', rf); }
+    }
   }
   return place(x, y, s, bonds + out);
 }
@@ -368,22 +370,37 @@ function mascara(x, y, s, rot, o) { o = o || {}; var out = "";
   out += '<ellipse cx="180" cy="0" rx="62" ry="18" fill="#121016" opacity=".55"/>';
   return place(x, y, s, out, rot); }
 function iron(x, y, s, o) { o = o || {}; var t = now(), out = "";
-  // the shirt on the board: cloth with a sharp pressed crease, a placket with buttons, and soft folds
-  var CL = [[-320, 90], [-200, 80], [-100, 72], [0, 68], [100, 66], [200, 70], [320, 76], [320, 170], [320, 270], [0, 270], [-320, 270], [-320, 170]];
-  out += solid(CL, "#dfe8f0", 2, 'lcs') + line([[-300, 150], [-60, 140], [300, 150]], "#9fb0c0", 3) + line([[-300, 154], [-60, 144], [300, 154]], "#fff", 2, ' opacity=".8"');
-  for (var i = 0; i < 4; i++) out += '<circle cx="' + (-220 + i * 70) + '" cy="210" r="7" fill="#f6f6f2" stroke="' + INK + '" stroke-width="1.4"/><path d="M' + (-223 + i * 70) + ' 210 h6 M' + (-220 + i * 70) + ' 207 v6" stroke="' + INK + '" stroke-width="1"/>';
-  out += line([[-260, 196], [250, 190]], "#b9c6d2", 2) + line([[-280, 230], [-120, 226]], "#b9c6d2", 1.6) + hatchBand([[-290, 250], [290, 250]], 16, .35);
-  // the iron in profile: pointed nose to the left, the steel soleplate, the body, the water tank window, handle, dial, cord
-  var SOLE = [[-210, 70], [150, 70], [150, 54], [-170, 54]];
-  out += solid(SOLE, "url(#lcmet)", 2);
-  var BODY = [[-172, 54], [-120, 20], [-40, -6], [60, -14], [140, -8], [160, 20], [156, 54]];
-  out += solid(BODY, "#e9edf1", 2.2, 'lcv');
-  out += solid([[-90, 40], [-40, 14], [40, 8], [80, 22], [70, 46], [-60, 48]], "#9cc3dc", 1.6, 'lcs') + line([[-60, 30], [40, 20]], "#fff", 2, ' opacity=".7"');
-  out += '<path d="' + CR([[-40, -6], [-50, -60], [-20, -110], [80, -112], [120, -60], [130, -10]], false) + '" stroke="' + INK + '" stroke-width="26" fill="none" stroke-linecap="round"/><path d="' + CR([[-40, -6], [-50, -60], [-20, -110], [80, -112], [120, -60], [130, -10]], false) + '" stroke="#5b7d9a" stroke-width="21" fill="none" stroke-linecap="round"/><path d="' + CR([[-44, -40], [-26, -100], [70, -104]], false) + '" stroke="#fff" stroke-width="3" fill="none" opacity=".4"/>';
-  out += '<circle cx="106" cy="22" r="17" fill="#f4f4f2" stroke="' + INK + '" stroke-width="2"/><path d="M106 22 L116 12" stroke="' + ORANGE + '" stroke-width="3"/>';
-  out += line([[156, 30], [210, 10], [260, 40], [320, 20]], "#4b5661", 6);
-  // steam puffing from under the nose, the crease line ahead of it
-  for (i = 0; i < 4; i++) { var sy = (t * 34 + i * 24) % 96, op = 1 - sy / 96; out += '<path d="' + CR([[-200 - i * 14, 50 - sy], [-214 - i * 14, 34 - sy], [-200 - i * 14, 18 - sy], [-214 - i * 14, 2 - sy]], false) + '" stroke="#c9d3dc" stroke-width="5" fill="none" stroke-linecap="round" opacity="' + f(op) + '"/>'; }
+  // seen from above at an angle (after photos of a steam iron on a shirt): the board's pointed end with its striped cover,
+  // a shirt laid out (collar, yoke seam, placket with buttons, pocket, a sleeve folded across), wrinkled behind the iron and
+  // flat with a sharp pressed crease where it has passed, then the iron: steel soleplate rim, white body, blue water tank,
+  // the handle arching over with its steam and spray buttons, the dial, the cord; steam puffing out of the soleplate
+  var BOARD = [[-330, 40], [-250, -150], [-120, -210], [360, -220], [360, 300], [-120, 290], [-250, 240]];
+  var cover = ""; for (var i = -12; i < 30; i++) cover += line([[-360 + i * 26, -240], [-300 + i * 26, 320]], "#c3ccd3", 3, ' opacity=".6"');
+  out += solid(BOARD, "#e6ebee", 2.4, 'lcs') + clipTo(BOARD, cover) + '<path d="' + CR(BOARD, true) + '" fill="none" stroke="' + INK + '" stroke-width="2.4"/>';
+  // the shirt: body, collar at the left, placket down the middle (horizontal here), pocket, the folded sleeve
+  var SH = [[-210, -150], [330, -160], [340, 250], [-200, 240], [-226, 120], [-230, -40]];
+  out += solid(SH, "#f4f6f8", 2.2, 'lcs');
+  out += solid([[-232, -40], [-170, -70], [-150, 0], [-170, 70], [-232, 110], [-250, 40]], "#fbfcfd", 2, 'lcs') + line([[-170, -70], [-196, 30], [-170, 70]], "#b9c4cc", 2);
+  out += line([[-160, 40], [340, 36]], "#b9c4cc", 2.4) + line([[-160, 54], [340, 50]], "#b9c4cc", 2.4);
+  for (i = 0; i < 6; i++) { var bx = -110 + i * 80; out += '<circle cx="' + bx + '" cy="45" r="7" fill="#f6f6f2" stroke="' + INK + '" stroke-width="1.4"/><circle cx="' + (bx - 2) + '" cy="44" r="1.2" fill="' + INK + '"/><circle cx="' + (bx + 2) + '" cy="46" r="1.2" fill="' + INK + '"/>'; }
+  out += solid([[180, 100], [270, 98], [272, 190], [226, 206], [182, 190]], "#f4f6f8", 1.8) + line([[180, 112], [270, 110]], "#b9c4cc", 1.6);
+  // wrinkles on the part the iron hasn't reached (left), the crisp crease where it has (right)
+  for (i = 0; i < 9; i++) { var wx = -140 + rnd(i * 3) * 160, wy = -130 + rnd(i * 7) * 120; out += line([[wx, wy], [wx + 30, wy + 8 + rnd(i) * 10], [wx + 60, wy - 4]], "#aab6bf", 2.2) + line([[wx + 2, wy + 4], [wx + 32, wy + 12 + rnd(i) * 10], [wx + 62, wy]], "#fff", 1.6, ' opacity=".8"'); }
+  out += line([[90, -150], [340, -156]], "#7e8d99", 3) + line([[90, -146], [340, -152]], "#fff", 2.4) + hatchBand([[100, -138], [330, -144]], 10, .4);
+  // the iron
+  var IX = 40, IY = -70;
+  var SOLE = [[-170, 20], [-120, -40], [-40, -62], [120, -60], [170, -40], [176, 30], [140, 60], [-20, 66], [-120, 54]].map(function (p) { return [p[0] + IX, p[1] + IY]; });
+  out += '<path d="' + CR(SOLE.map(function (p) { return [p[0] + 14, p[1] + 26]; }), true) + '" fill="#2a2016" opacity=".18" filter="url(#lcsoft)"/>';
+  out += solid(SOLE, "url(#lcmet)", 2.2);
+  var BODY = SOLE.map(function (p) { return [IX + (p[0] - IX) * .9 + 6, IY + (p[1] - IY) * .82 - 16]; });
+  out += solid(BODY, "#f5f6f7", 2.2, 'lcv');
+  out += solid([[-150, -2], [-110, -36], [-50, -48], [-30, -20], [-60, 18], [-120, 24]].map(function (p) { return [p[0] + IX, p[1] + IY - 10]; }), "#8fbfdc", 1.6, 'lcs') + line([[-130, -10], [-70, -34]].map(function (p) { return [p[0] + IX, p[1] + IY - 10]; }), "#fff", 2, ' opacity=".7"');
+  var HND = [[-60, -30], [-40, -96], [40, -110], [130, -90], [150, -40]].map(function (p) { return [p[0] + IX, p[1] + IY]; });
+  out += '<path d="' + CR(HND, false) + '" stroke="' + INK + '" stroke-width="34" fill="none" stroke-linecap="round"/><path d="' + CR(HND, false) + '" stroke="#4f7aa0" stroke-width="28" fill="none" stroke-linecap="round"/><path d="' + CR(HND.slice(0, 4).map(function (p) { return [p[0] - 2, p[1] - 8]; }), false) + '" stroke="#fff" stroke-width="4" fill="none" opacity=".35"/>';
+  out += '<ellipse cx="' + (IX - 30) + '" cy="' + (IY - 96) + '" rx="12" ry="8" fill="' + ORANGE + '" stroke="' + INK + '" stroke-width="1.4"/><ellipse cx="' + (IX - 6) + '" cy="' + (IY - 104) + '" rx="10" ry="7" fill="#e9eef2" stroke="' + INK + '" stroke-width="1.4"/>';
+  out += '<ellipse cx="' + (IX + 70) + '" cy="' + (IY - 8) + '" rx="22" ry="15" fill="#eef1f3" stroke="' + INK + '" stroke-width="1.8"/><path d="M' + (IX + 70) + ' ' + (IY - 8) + ' l14 -8" stroke="' + ORANGE + '" stroke-width="3"/>';
+  out += line([[IX + 170, IY - 30], [IX + 230, IY - 60], [IX + 300, IY - 40], [IX + 360, IY - 80]], "#3f4954", 7);
+  for (i = 0; i < 5; i++) { var sy = (t * 32 + i * 20) % 100, op = 1 - sy / 100, sx = IX - 190 - i * 10; out += '<path d="' + CR([[sx, IY + 10 - sy], [sx - 14, IY - 8 - sy], [sx, IY - 26 - sy], [sx - 14, IY - 44 - sy]], false) + '" stroke="#ffffff" stroke-width="9" fill="none" stroke-linecap="round" opacity="' + f(op * .9) + '"/><path d="' + CR([[sx, IY + 10 - sy], [sx - 14, IY - 8 - sy], [sx, IY - 26 - sy], [sx - 14, IY - 44 - sy]], false) + '" stroke="#b7c3cc" stroke-width="2" fill="none" opacity="' + f(op) + '"/>'; }
   return place(x, y, s, out); }
 function wire(x, y, s, o) { o = o || {}; var t = now(), out = "", k = o.k == null ? .6 : o.k, ang = .5 + (o.flex ? Math.sin(t * 3) * .45 : 0);
   // two ghost positions behind (bent back and forth), then the wire now, its bend whitened and cracking
