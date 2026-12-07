@@ -7,7 +7,8 @@
   "l",
   "ستيكر <k>صغير ناشف</k>",
   "A small, stiff <b>sticker</b>",
-  null
+  null,
+  88
  ],
  [
   "paper",
@@ -17,7 +18,8 @@
   "r",
   "الورقة اللي <k>فوقه</k>",
   "The paper <b>label</b> on top",
-  null
+  null,
+  124
  ],
  [
   "case",
@@ -27,7 +29,8 @@
   "l",
   "علبة <k>فاضية</k><br><small>لا شريحة ولا بطارية</small>",
   "Hollow case: <b>no chip, no battery</b>",
-  null
+  null,
+  158
  ],
  [
   "strip",
@@ -42,9 +45,9 @@
  [
   "magnet",
   178,
-  40,
+  660,
   1300,
-  "l",
+  "r",
   "<k>مغناطيس</k> صغير",
   "Small <b>magnet</b>",
   null
@@ -52,9 +55,9 @@
  [
   "ruler",
   208,
-  660,
+  40,
   1300,
-  "r",
+  "l",
   "<k>38</k> مللي",
   "<b>38 mm</b>, thinner than paper",
   null

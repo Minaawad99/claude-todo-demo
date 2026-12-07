@@ -24,8 +24,8 @@ ${LABELS.map(([, , x, y, s, ar, en], i) => `<div class="l ${s}" id="t${i}" style
   for (const f of files) {
     const n = parseInt(f), A = an[n];
     const img = 'data:image/png;base64,' + fs.readFileSync(path.join(RD, 'frames', f)).toString('base64');
-    const state = LABELS.map(([k, from, x, y, s, , , st]) => {
-      const o = Math.max(0, Math.min(1, (n - from) / 8));
+    const state = LABELS.map(([k, from, x, y, s, , , st, until]) => {
+      const o = Math.max(0, Math.min(1, (n - from) / 8, until ? (until - n) / 8 : 1));   // optional fade-out frame
       let [tx, ty] = st || [s === 'r' ? x - 12 : x + 412, y + 30];
       return { o, tx, ty, ax: A[k][0], ay: A[k][1] };
     });
