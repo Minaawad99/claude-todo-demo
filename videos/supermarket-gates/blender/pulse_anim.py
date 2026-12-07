@@ -189,7 +189,7 @@ sc.cycles.samples = 10 if PREVIEW else 32; sc.cycles.use_denoising = True
 sc.render.use_persistent_data = True; sc.cycles.max_bounces = 4
 sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = .02
 sc.render.resolution_x, sc.render.resolution_y = (540, 960) if PREVIEW else (1080, 1920)
-if PREVIEW: sc.render.threads_mode = "FIXED"; sc.render.threads = 1   # leave the CPU to the full render
+# preview uses every thread (nothing else renders at the same time)
 world = bpy.data.worlds.new("w"); sc.world = world; world.use_nodes = True
 world.node_tree.nodes["Background"].inputs["Color"].default_value = (.06, .06, .07, 1)
 def light(name, loc, energy, size, color=(1, 1, 1), aim=(0, 0, .5)):
