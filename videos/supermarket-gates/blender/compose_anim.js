@@ -1,16 +1,10 @@
 // Puts the Blender frames on our graph paper and draws the Arabic + English leader-line labels,
-// each label fading in on its beat and following its part.  node compose_anim.js <render_dir> <out_dir>
+// each label fading in on its beat and following its part.  node compose_anim.js <render_dir> <out_dir> <labels.json>
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
-const [, , RD, OD] = process.argv; fs.mkdirSync(OD, { recursive: true });
+const [, , RD, OD, LF] = process.argv; fs.mkdirSync(OD, { recursive: true });
 const an = JSON.parse(fs.readFileSync(path.join(RD, 'anchors.json')));
 // [anchor, from frame, text x, text y, side ('r' text right of the line start, 'l' left), arabic, english, line start [x,y] or null]
-const LABELS = [
-  ['front_shell', 50, 690, 1660, 'r', 'الغطا <k>البلاستيك</k>', 'Plastic <b>shell</b>', [820, 1658]],
-  ['coil', 92, 700, 250, 'r', 'سلك <k>نحاس</k> ملفوف<br><small>الودن والبُق</small>', '<b>Copper coil</b>: the ear and the mouth', null],
-  ['pcb', 130, 40, 1700, 'l', 'البوردة = <k>العقل</k>', 'Circuit <b>board</b>: the brain', null],
-  ['led', 160, 40, 330, 'l', 'لمبة <k>الإنذار</k>', '<b>Alarm</b> light', null],
-  ['buzzer', 168, 40, 160, 'l', '<k>سمّاعة</k>', '<b>Speaker</b>', null],
-];
+const LABELS = JSON.parse(fs.readFileSync(LF));   // see labels_*.json
 const files = fs.readdirSync(path.join(RD, 'frames')).filter(f => f.endsWith('.png')).sort();
 const html = `<html><head><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@700;800&family=Noto+Sans:wght@600;800&display=swap" rel="stylesheet">
 <style>body{margin:0;width:1080px;height:1920px;position:relative;overflow:hidden;background:#eee5d0}

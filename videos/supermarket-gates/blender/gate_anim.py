@@ -36,13 +36,13 @@ M = dict(
     shellIn=mat("shellIn", lin("1c1d20"), .55),                 # inner face, groove for the coil
     copper=mat("copper", (.80, .36, .17), .26, 1., emit=(1, .45, .2)),
     box=mat("box", lin("2a2c30"), .45),
-    lid=mat("lid", lin("323438"), .4, coat=.2),
+    lid=mat("lid", lin("2a2c30"), .55),
     pcb=mat("pcb", (.03, .24, .09), .45),
     chip=mat("chip", (.015, .015, .015), .35),
     cap=mat("cap", (.05, .12, .35), .3),
     alu=mat("alu", (.75, .75, .76), .25, 1.),
     gold=mat("gold", (1, .76, .34), .2, 1.),
-    lens=mat("lens", (.35, .02, .02), .15, emit=(1, .06, .03)),
+    lens=mat("lens", (.6, .0, .0), .2, emit=(1, .0, .0)),
     buzz=mat("buzz", lin("151515"), .5),
     grill=mat("grill", (.5, .5, .5), .35, .9),
     wire=mat("wire", (.6, .05, .04), .5),
@@ -160,7 +160,7 @@ ease(buzz, "location", [(145, Vector((.12, 0, top))), (174, Vector((.16, -.05, t
 cb = M["copper"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
 for f, v in ((86, 0), (96, .9), (114, 0)): cb.default_value = v; cb.keyframe_insert("default_value", frame=f)
 lb = M["lens"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
-for f, v in ((160, 0), (168, 6), (176, 2), (184, 6)): lb.default_value = v; lb.keyframe_insert("default_value", frame=f)
+for f, v in ((160, 0), (168, .45), (176, .12), (184, .45)): lb.default_value = v; lb.keyframe_insert("default_value", frame=f)
 
 # ---------------- camera: slow orbit + gentle pull-back as the parts spread ----------------
 cam = link(bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))); cam.data.lens = 54; sc.camera = cam
@@ -213,6 +213,8 @@ json.dump(anchors, open(os.path.join(OUT, "anchors.json"), "w"))
 
 frames = [STILL] if STILL else (range(*[int(x) + i for i, x in enumerate(FR.split("-"))]) if FR else range(1, 191))
 for f in frames:
-    sc.frame_set(f); sc.render.filepath = os.path.join(OUT, "frames", f"{f:04d}.png")
+    fp = os.path.join(OUT, "frames", f"{f:04d}.png")
+    if os.path.exists(fp) and STILL is None: continue          # resume: keep frames already rendered
+    sc.frame_set(f); sc.render.filepath = fp
     bpy.ops.render.render(write_still=True)
 print("rendered", len(list(frames)))

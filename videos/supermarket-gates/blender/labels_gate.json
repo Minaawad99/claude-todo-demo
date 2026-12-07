@@ -1,0 +1,55 @@
+[
+ [
+  "front_shell",
+  50,
+  690,
+  1660,
+  "r",
+  "الغطا <k>البلاستيك</k>",
+  "Plastic <b>shell</b>",
+  [
+   820,
+   1658
+  ]
+ ],
+ [
+  "coil",
+  92,
+  700,
+  250,
+  "r",
+  "سلك <k>نحاس</k> ملفوف<br><small>الودن والبُق</small>",
+  "<b>Copper coil</b>: the ear and the mouth",
+  null
+ ],
+ [
+  "pcb",
+  130,
+  40,
+  1700,
+  "l",
+  "البوردة = <k>العقل</k>",
+  "Circuit <b>board</b>: the brain",
+  null
+ ],
+ [
+  "led",
+  160,
+  40,
+  330,
+  "l",
+  "لمبة <k>الإنذار</k>",
+  "<b>Alarm</b> light",
+  null
+ ],
+ [
+  "buzzer",
+  168,
+  40,
+  160,
+  "l",
+  "<k>سمّاعة</k>",
+  "<b>Speaker</b>",
+  null
+ ]
+]
