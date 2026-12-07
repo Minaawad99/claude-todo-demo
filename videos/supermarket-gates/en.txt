@@ -1,0 +1,28 @@
+How do the *supermarket gates* know you *didn't pay*?
+They *don't*.
+They have *no idea* if you paid… they're just *listening*.
+What's the story? I'll explain it in a minute.
+So what are they *listening* for?
+Things like *razor blades* hide a small, stiff *sticker* inside.
+No *chip*, no *battery*… just *two thin metal strips*.
+The top one is a special metal that *stretches and shrinks* a tiny bit in a *magnetic field*.
+It's about *38 mm* long and *thinner than paper*.
+That length makes it vibrate *58,000 times a second*.
+The strip under it is a small *magnet* that *tunes* it to that exact note.
+So what does the *gate* do?
+As you walk through, it fires a short *magnetic pulse* at that same rate… then goes *quiet and listens*.
+The pulse shakes the strip in your bag, and since it lies *loose*, it keeps *ringing* after the pulse stops.
+Like a *tuning fork*: strike it once and it keeps ringing.
+That ringing sends out a tiny *magnetic signal*, and the gate catches it *in the silence*.
+Same note, pulse after pulse… and the *alarm* goes off.
+So what changes when you *pay*?
+The cashier passes the box over a pad that *wipes the little magnet*.
+The strip goes *out of tune*, rings at another, much *quieter* note, and the gate ignores it.
+That's why the alarm sometimes goes off *even when you paid*.
+The sticker *missed the pad*, so the magnet is still there and the strip *still rings*.
+Other shops use *paper stickers* with a printed *coil* and their own note… the checkout kills them by *breaking* a tiny part of the *circuit*.
+Many people think the gate *checks your receipt* or knows what you're carrying. *No*.
+In short: a *pulse*, a strip that *rings*, a gate that *listens*, and *paying* silences it.
+Stranger still: the strip *rings right next to you* as you walk… but the note is about *three times higher* than your ears can hear.
+And that was the story of the *supermarket gates*.
+Tell us: what story do you want next?
