@@ -26,8 +26,8 @@ def mat(name, color, rough=.5, metal=0., emit=None, estr=0.):
     return m
 srgb = lambda h: tuple(((int(h[i:i+2], 16) / 255 + .055) / 1.055) ** 2.4 for i in (0, 2, 4))
 M = {
- "shell":  mat("shell", srgb("f4f1ea") if A else srgb("f2f2ef"), .22),
- "shellB": mat("shellB", srgb("e4ddcd") if A else srgb("dcdcd8"), .3),
+ "shell":  mat("shell", srgb("f4f1ea") if A else (srgb("2b2d31") if C else srgb("f2f2ef")), .3),
+ "shellB": mat("shellB", srgb("e4ddcd") if A else (srgb("232529") if C else srgb("dcdcd8")), .35),
  "copper": mat("copper", srgb("a9612f") if A else (.95, .5, .28), .28, 1.),
  "base":   mat("base", srgb("8d8a84") if A else (.06, .06, .065), .35, .6),
  "pcb":    mat("pcb", srgb("3d7a4e") if A else (.02, .22, .07), .45),
@@ -114,7 +114,7 @@ sc.render.resolution_x, sc.render.resolution_y = 1080, 1920
 
 # ---------- light / world / render ----------
 sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"
-sc.cycles.samples = 28 if A else 96; sc.cycles.use_denoising = True
+sc.cycles.samples = 28 if A else (32 if C else 96); sc.cycles.use_denoising = True
 world = bpy.data.worlds.new("w"); sc.world = world; world.use_nodes = True
 bg = world.node_tree.nodes["Background"]
 def light(name, kind, loc, energy, size=1., color=(1, 1, 1)):
