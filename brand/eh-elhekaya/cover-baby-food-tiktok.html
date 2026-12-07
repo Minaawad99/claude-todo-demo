@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>TikTok cover — baby food (sketch style)</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Noto+Sans+Arabic:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  /* the reel cover for «ليه بنستنى ست شهور قبل الأكل؟», in the fixed cover text style (cover-text-template.html): the picture
+     is the episode's own drawings (the sitting baby traced from a real photo, a spoon of puree coming, the calendar «6»,
+     and an inset on the mouth cut where the tongue pushes the food out). */
+  body { margin: 0; background: #000; }
+  .cover { position: relative; width: 540px; height: 960px; overflow: hidden; background: #15171d; }
+  #art { position: absolute; inset: 0; width: 540px; height: 960px; }
+  .fade { position: absolute; left: 0; right: 0; }
+  .t { position: absolute; left: 20px; right: 20px; margin: 0; text-align: center; font-family: 'Lalezar'; color: #fff; text-shadow: 0 3px 0 #0008, 0 4px 14px #000a; }
+  .y { color: #f2c230; }
+  .pill { position: absolute; left: 50%; transform: translateX(-50%); top: 86px; padding: 3px 24px 6px; border-radius: 22px; background: #1e2027e6; border: 1.5px solid #ffffff2e; font: 800 15px 'Noto Sans Arabic'; color: #fff; white-space: nowrap; }
+  .box { position: absolute; left: 38px; right: 38px; top: 890px; padding: 8px 10px 12px; border-radius: 16px; background: #fff; text-align: center; font: 26px 'Lalezar'; color: #1b1b1f; box-shadow: 0 6px 18px #0007; }
+  .tag { position: absolute; font: 800 19px 'Noto Sans Arabic'; color: #fff; padding: 2px 14px 5px; border-radius: 6px; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+</style></head><body>
+<div class="cover">
+  <svg id="art" viewBox="0 0 540 960"></svg>
+  <div class="fade" style="top:0;height:270px;background:linear-gradient(#15171df7 0%,#15171de6 68%,#15171d99 86%,#15171d00)"></div>
+  <div class="fade" style="top:800px;height:160px;background:linear-gradient(#15171d00,#15171db0 30%,#15171df2 55%,#15171d)"></div>
+  <div class="pill">إيه الحكاية؟</div>
+  <p class="t" style="top:128px;font-size:58px;line-height:1.05">ليه نستنى <span class="y">6 شهور</span>؟</p>
+  <p class="t y" style="top:196px;font-size:25px">قبل أول لقمة للبيبي… تيتة ولا الدكتور؟</p>
+  <div class="tag" style="left:30px;top:712px;background:#c4532c">لسانها بيزق الأكل!</div>
+  <p class="t" style="top:838px;font-size:40px">اللبن لوحده <span class="y">كفاية</span></p>
+  <div class="box">ولما تقعد وتمسك وتبلع… ابدئي!</div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <!-- solid: the «الولادة» volume filter — every shape gets a soft shade inside its bottom-right edge and a light inside its top-left edge, so drawings read as solid (used by vol() and solid()) -->
+  <filter id="solid" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="bl"/><feOffset in="bl" dx="-6" dy="-6" result="up"/><feComposite in="SourceAlpha" in2="up" operator="out" result="sm"/><feFlood flood-color="#2a2016" flood-opacity=".5"/><feComposite in2="sm" operator="in" result="shade"/><feOffset in="bl" dx="6" dy="6" result="dn"/><feComposite in="SourceAlpha" in2="dn" operator="out" result="lm"/><feFlood flood-color="#fff" flood-opacity=".42"/><feComposite in2="lm" operator="in" result="light"/><feMerge><feMergeNode in="shade"/><feMergeNode in="light"/></feMerge><feComposite in2="SourceAlpha" operator="in"/></filter>
+  <g id="mark"><rect x="84" y="4" width="32" height="10" fill="#2a2016"/><rect x="94" y="14" width="12" height="14" fill="#2a2016"/><path d="M30 40 H182 V150 H96 L60 186 V150 H30 Z" transform="translate(8 8)" fill="#2a2016"/><path d="M30 40 H182 V150 H96 L60 186 V150 H30 Z" fill="#f4ecdb" stroke="#2a2016" stroke-width="9" stroke-linejoin="round"/><text x="106" y="140" text-anchor="middle" style="font:800 120px Noto Sans Arabic;fill:#bd552f">؟</text></g>
+  <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2a2016" stroke-width="1" opacity=".15"/></pattern>
+  <pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+  <!-- volume (the user's rule after «الولادة»: every drawing is shaded so it looks solid): fill a shape's own path with one of these -->
+  <radialGradient id="vol" cx=".5" cy=".5" r=".72" fx=".3" fy=".26"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".38" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#2a2016" stop-opacity="0"/><stop offset="1" stop-color="#2a2016" stop-opacity=".34"/></radialGradient>
+  <radialGradient id="volSoft" cx=".5" cy=".5" r=".7" fx=".32" fy=".28"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".75" stop-color="#2a2016" stop-opacity="0"/><stop offset="1" stop-color="#2a2016" stop-opacity=".2"/></radialGradient>
+  <radialGradient id="volIn" cx=".5" cy=".5" r=".62"><stop offset=".6" stop-color="#2a2016" stop-opacity="0"/><stop offset="1" stop-color="#2a2016" stop-opacity=".26"/></radialGradient>
+  <pattern id="hatchD" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V6" stroke="#2a2016" stroke-width="1.1" opacity=".32"/></pattern>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0 H0 V48" stroke="#e1d5ba" stroke-width="1.3" fill="none"/></pattern>
+  <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="paperN"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .4  0 0 0 0 .35  0 0 0 0 .3  0 0 0 .05 0"/></filter>
+</defs></svg>
+</defs></svg>
+<script src="../../videos/_templates/people/person.js"></script>
+<script src="../../videos/baby-food/timing.js"></script>
+<script src="../../videos/birth/sketch/draw.js"></script>
+<script src="../../videos/baby-food/sketch/draw.js"></script>
+<script src="../../videos/baby-food/sketch/scenes.js"></script>
+<script>
+  (function () {
+    window.__t = 1.2; var s = "";
+    s += '<rect width="540" height="960" fill="#1b1d22"/><rect width="540" height="960" fill="url(#grid)" opacity=".14"/>';
+    s += '<circle cx="270" cy="500" r="260" fill="#ffd27a" opacity=".33" filter="url(#soft)"/><circle cx="270" cy="480" r="160" fill="#ffe08a" opacity=".26" filter="url(#soft)"/>';
+    s += '<g transform="translate(-10 140) scale(1.26)">' + BF.baby({ mouth: "tongue", look: [.5, 0] }) + '</g>';
+    s += BF.spoon(300, 432, -12, 1.1, 1);
+    s += '<g transform="translate(445 285)">' + BF.calendar(0, 0, .62, "6", "شهور") + '</g>';
+    var ix = 128, iy = 600, r = 100;
+    s += '<circle cx="' + ix + '" cy="' + iy + '" r="' + (r + 12) + '" fill="#ffd27a" opacity=".25" filter="url(#soft)"/><clipPath id="ins"><circle cx="' + ix + '" cy="' + iy + '" r="' + r + '"/></clipPath>' +
+      '<circle cx="' + ix + '" cy="' + iy + '" r="' + r + '" fill="#efe6d2"/><g clip-path="url(#ins)"><g transform="translate(' + (ix - 268 * .62) + ' ' + (iy - 262 * .62) + ') scale(.62)">' + BF.mouthCut({ spoon: 1, push: 1, food: "out" }) + '</g></g>' +
+      '<circle cx="' + ix + '" cy="' + iy + '" r="' + r + '" fill="none" stroke="#e8743c" stroke-width="5"/>';
+    document.getElementById("art").innerHTML = s + '<rect width="540" height="960" filter="url(#paperN)" opacity=".6"/>';
+    autoShade(document.getElementById("art"));
+  })();
+</script>
+</body></html>
