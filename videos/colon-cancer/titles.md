@@ -1,6 +1,6 @@
 # «إزاي تحمي نفسك من سرطان القولون؟» — titles
 
-Cover: `brand/eh-elhekaya/cover-colon-cancer-tiktok.html` → `brand/eh-elhekaya/tiktok-cover-colon-cancer-1080x1920.png`
+Cover: `brand/eh-elhekaya/cover-colon-cancer-gemini-tiktok.html` → `brand/eh-elhekaya/tiktok-cover-colon-cancer-gemini-1080x1920.png` (Gemini art; own-drawing version: `cover-colon-cancer-tiktok.html`)
 
 ## TikTok (اختار واحد)
 - سرطان القولون بيكبر جواك 10 سنين من غير ما تحس 😳
