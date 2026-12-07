@@ -5,11 +5,11 @@ const [, , RD, OD] = process.argv; fs.mkdirSync(OD, { recursive: true });
 const an = JSON.parse(fs.readFileSync(path.join(RD, 'anchors.json')));
 // [anchor, from frame, text x, text y, side ('r' text right of the line start, 'l' left), arabic, english, line start [x,y] or null]
 const LABELS = [
-  ['front_shell', 50, 690, 1500, 'r', 'الغطا <k>البلاستيك</k>', 'Plastic <b>shell</b>', [800, 1500]],
+  ['front_shell', 50, 690, 1660, 'r', 'الغطا <k>البلاستيك</k>', 'Plastic <b>shell</b>', [820, 1658]],
   ['coil', 92, 700, 250, 'r', 'سلك <k>نحاس</k> ملفوف<br><small>الودن والبُق</small>', '<b>Copper coil</b>: the ear and the mouth', null],
   ['pcb', 130, 40, 1700, 'l', 'البوردة = <k>العقل</k>', 'Circuit <b>board</b>: the brain', null],
   ['led', 160, 40, 330, 'l', 'لمبة <k>الإنذار</k>', '<b>Alarm</b> light', null],
-  ['buzzer', 168, 760, 110, 'r', '<k>سمّاعة</k>', '<b>Speaker</b>', null],
+  ['buzzer', 168, 40, 160, 'l', '<k>سمّاعة</k>', '<b>Speaker</b>', null],
 ];
 const files = fs.readdirSync(path.join(RD, 'frames')).filter(f => f.endsWith('.png')).sort();
 const html = `<html><head><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@700;800&family=Noto+Sans:wght@600;800&display=swap" rel="stylesheet">
