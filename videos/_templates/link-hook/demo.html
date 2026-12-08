@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@600;700;800&family=Noto+Sans:wght@700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#888;display:flex;gap:10px;align-items:flex-start}svg{display:block}</style></head><body>
+<svg id="a" width="320" height="393" viewBox="0 0 640 786"></svg><svg id="b" width="216" height="384" viewBox="0 0 1080 1920"></svg><svg id="c" width="216" height="384" viewBox="0 0 360 640"></svg>
+<script src="../people/person.js"></script><script src="hook.js"></script>
+<script>
+// a stand-in scene: a few shaded shapes (the real build passes its own drawing)
+function sc(w,h,bg){return '<rect width="'+w+'" height="'+h+'" fill="'+bg+'"/><circle cx="'+w*.5+'" cy="'+h*.4+'" r="'+w*.25+'" fill="#c9824a" stroke="#2a2016" stroke-width="4"/><rect x="'+w*.1+'" y="'+h*.7+'" width="'+w*.8+'" height="'+h*.1+'" fill="#4a6f8a"/>';}
+var U=+(new URLSearchParams(location.search).get("u")||2.3), P=new URLSearchParams(location.search).get("p")||"in"; window.__t=U;
+document.getElementById("a").innerHTML=LINKHOOK.frame(sc(640,786,"#eee5d0"),U,{phase:P});
+document.getElementById("b").innerHTML=LINKHOOK.frame(sc(1080,1920,"#dfe7ee"),U,{phase:P,w:1080,h:1920});
+document.getElementById("c").innerHTML=LINKHOOK.frame(sc(360,640,"#1b2230"),U,{phase:P,w:360,h:640,dark:true});
+</script></body></html>

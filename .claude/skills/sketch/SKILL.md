@@ -28,6 +28,24 @@ every episode.
    Facebook page) and YouTube Shorts. It copies the look, pacing and narration of the «طب إزاي؟» series: 20 reference videos, measured in
 `videos/_reference/tabizzay/STYLE.md`, with contact sheets, motion strips and transcripts. We make it under our own name.
 
+**Fixed for every video (the user's rule after «مكبس الرموش», `videos/lash-curler/`), read `videos/_templates/DRAWING.md` before drawing anything:**
+1. **Drawing method:**
+   - Draw every thing (object, body part, machine, place, person) from real pictures you find first.
+   - Trace the real outline; never use stand-in boxes or tubes.
+   - Draw every inner detail the photo shows.
+   - Shade it all so it looks solid (gradient volume, edge filter, hatched shade band, cast shadow, shine), sharp at 1080×1920,
+     and keep living things moving a little.
+   - Keep one drawing module per episode, with states as options.
+   - Send the user a review sheet of the key drawings and wait for their OK before the shots and the render.
+   - Do all of this without being asked, in this skill's own style.
+2. **The link-in-bio hook in the middle of every script:**
+   - The line is «ولو عايز تعمل فيديوهات زي دي… دوس على اللينك اللي في البايو.» (feminine when the script speaks to a
+     woman: «ولو عايزة تعملي… دوسي…»).
+   - Place it after the first big explanation, and come back to the topic on the next line.
+   - On screen: the drawing blurs, a hand raises a phone with the channel's profile, a finger taps «اللينك في البايو», then
+     the blur clears. Use `LINKHOOK.frame()` from `videos/_templates/link-hook/hook.js`, with the canvas size `w`/`h`.
+   - Add a whoosh in, a pop per tap and a whoosh out in `cues.js`.
+
 **Locked by the user after «الولادة الطبيعية ولا القيصري؟» (`videos/birth/`), for every video from now on, in this skill and every
 other («صبّت طريقة الرسم دي وطريقة الكتابة على الصور بالعربي والانجليزي»). Open `videos/birth/stills/sheet1–3.png` and
 `videos/birth/sketch/shots.js` before drawing, and make the new episode look like them:**
@@ -77,6 +95,7 @@ Captions in short chunks: `"chunk": 3.5` in `CFG`, and `SPLIT` for any chunk ove
 2. **Promise:** «إيه الحكاية؟ هشرحهالك في دقيقة.»
 3. **Optional rule:** «قبل ما نشرح محتاجين نوضّح قاعدة صغيرة… خليك فاكرها.», with one law.
 4. **The steps:** each opens with a «طب…؟» question, then the answer, then a home analogy «زي…».
+   **In the middle, after the first full step:** the link-in-bio line (box at the top), then «نرجع لـ…» (reference: lines 13–14 of `videos/lash-curler/script.txt`).
 5. **«ونتيجة لإيه»:** what else drives it, and what changes it.
 6. **The myth:** «وناس كتير فاكرة إن… لأ.»
 7. **The recap:** «يعني من الآخر…» in 3–4 short clauses.

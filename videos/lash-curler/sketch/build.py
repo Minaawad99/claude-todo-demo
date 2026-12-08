@@ -94,7 +94,7 @@ open(os.path.join(HERE, "scenes.js"), "w", encoding="utf-8").write(
 page = open(os.path.join(TPL, "template.html"), encoding="utf-8").read()
 for k, v in [("/*TITLE*/", CFG.get("title", "")), ("/*CATEGORY*/", CFG.get("category", "")), ("/*OUTRO*/", CFG.get("outro", "")),
              ("/*WATERMARK*/", html.escape(CFG.get("watermark", ""))), ("<!--PROMISE_EN-->", en_subs.html_line(EN[promise], "o") if EN and promise >= 0 else ""),
-             ("/*LIBS*/", "".join('<script src="%s"></script>' % src for src in ["../../_templates/people/person.js"] + [l for l in CFG.get("libs", ["../../lib/geo.min.js"]) if "people/person.js" not in l])), ("/*DATA*/", "window.DATA = " + json.dumps(data, ensure_ascii=False) + ";")]:
+             ("/*LIBS*/", "".join('<script src="%s"></script>' % src for src in ["../../_templates/people/person.js", "../../_templates/link-hook/hook.js"] + [l for l in CFG.get("libs", ["../../lib/geo.min.js"]) if "people/person.js" not in l and "link-hook" not in l])), ("/*DATA*/", "window.DATA = " + json.dumps(data, ensure_ascii=False) + ";")]:
     page = page.replace(k, v)
 open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(page)
 print("built: %d lines, %d caption chunks · hook lines 0-%d · promise %d · summary %d · ask %d"
