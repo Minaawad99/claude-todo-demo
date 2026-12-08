@@ -25,6 +25,8 @@ It is self-contained (its own helpers) and exposes `window.PERSON`:
 | `PERSON.mix(a, b, k)` | tween two `front()` poses |
 | `PERSON.sofaFront(cx, floorY, w, s)` | a sofa at the same scale |
 | `PERSON.hand(...)`, `PERSON.head(...)` | a hand or a head alone, for close-ups |
+| `PERSON.handTap(tip, ang, s, o)` | a big close-up hand pointing and tapping (back of the hand, knuckles, creases, tendons, nails, sleeve cuff), fingertip on `tip` (added for «مكبس الرموش») |
+| `PERSON.handHold(rect, s, o)` | a hand holding a phone `{x0,y0,x1,y1}`: returns `{back, front}`, draw back, the phone, then front |
 | `PERSON.outfits` | the outfit presets (see «Clothes follow the topic») |
 | `PERSON.colors`, `PERSON.setInk(c)` | the palette (skin, hair, shirt, trousers, socks) and the outline colour, to match the skill's look |
 

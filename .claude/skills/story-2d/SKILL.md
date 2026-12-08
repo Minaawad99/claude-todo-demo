@@ -17,6 +17,24 @@ clear as there (real traced shapes, every part shaded so it looks solid: gradien
 the drawings with a halo so they read, and the Arabic caption with the English line from `en.txt` under it. See the list
 «Locked after الولادة» in `.claude/skills/sketch/SKILL.md` and `videos/birth/stills/sheet1–3.png`; draw it in this skill's own style.
 
+**Fixed for every video (the user's rule after «مكبس الرموش», `videos/lash-curler/`), read `videos/_templates/DRAWING.md` before drawing anything:**
+1. **Drawing method:**
+   - Draw every thing (object, body part, machine, place, person) from real pictures you find first.
+   - Trace the real outline; never use stand-in boxes or tubes.
+   - Draw every inner detail the photo shows.
+   - Shade it all so it looks solid (gradient volume, edge filter, hatched shade band, cast shadow, shine), sharp at 1080×1920,
+     and keep living things moving a little.
+   - Keep one drawing module per episode, with states as options.
+   - Send the user a review sheet of the key drawings and wait for their OK before the shots and the render.
+   - Do all of this without being asked, in this skill's own style.
+2. **The link-in-bio hook in the middle of every script:**
+   - The line is «ولو عايز تعمل فيديوهات زي دي… دوس على اللينك اللي في البايو.» (feminine when the script speaks to a
+     woman: «ولو عايزة تعملي… دوسي…»).
+   - Place it after the first big explanation, and come back to the topic on the next line.
+   - On screen: the drawing blurs, a hand raises a phone with the channel's profile, a finger taps «اللينك في البايو», then
+     the blur clears. Use `LINKHOOK.frame()` from `videos/_templates/link-hook/hook.js`, with the canvas size `w`/`h`.
+   - Add a whoosh in, a pop per tap and a whoosh out in `cues.js`.
+
 # «إيه الحكاية؟» — the «القصة 2D» style (the Titanic recipe)
 
 **This is the standard for every story.** When the user says "اعملي قصة" (or any story request without naming 3D),
@@ -128,7 +146,8 @@ words already on screen: the first Salam 98 caption did both and got 6 comments 
 
 ## 1. Script → `videos/<slug>/script.txt`
 
-Follow section 0 line by line (open with `videos/titanic/script.txt` beside you). Casual Cairo Egyptian Arabic, calm
+Put the link-in-bio line (box at the top) in the middle, at a pause between two hours of the story; the story
+carries on in the next line. Follow section 0 line by line (open with `videos/titanic/script.txt` beside you). Casual Cairo Egyptian Arabic, calm
 and moving. Use «…» where the voice should pause. Numbers as words; verify every fact and tell the user which were
 checked. Humanizer pass, one copy-ready code block, commit.
 

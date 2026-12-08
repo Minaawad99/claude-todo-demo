@@ -16,6 +16,24 @@ clear as there (real traced shapes, every part shaded so it looks solid: gradien
 the drawings with a halo so they read, and the Arabic caption with the English line from `en.txt` under it. See the list
 «Locked after الولادة» in `.claude/skills/sketch/SKILL.md` and `videos/birth/stills/sheet1–3.png`; draw it in this skill's own style.
 
+**Fixed for every video (the user's rule after «مكبس الرموش», `videos/lash-curler/`), read `videos/_templates/DRAWING.md` before drawing anything:**
+1. **Drawing method:**
+   - Draw every thing (object, body part, machine, place, person) from real pictures you find first.
+   - Trace the real outline; never use stand-in boxes or tubes.
+   - Draw every inner detail the photo shows.
+   - Shade it all so it looks solid (gradient volume, edge filter, hatched shade band, cast shadow, shine), sharp at 1080×1920,
+     and keep living things moving a little.
+   - Keep one drawing module per episode, with states as options.
+   - Send the user a review sheet of the key drawings and wait for their OK before the shots and the render.
+   - Do all of this without being asked, in this skill's own style.
+2. **The link-in-bio hook in the middle of every script:**
+   - The line is «ولو عايز تعمل فيديوهات زي دي… دوس على اللينك اللي في البايو.» (feminine when the script speaks to a
+     woman: «ولو عايزة تعملي… دوسي…»).
+   - Place it after the first big explanation, and come back to the topic on the next line.
+   - On screen: the drawing blurs, a hand raises a phone with the channel's profile, a finger taps «اللينك في البايو», then
+     the blur clears. Use `LINKHOOK.frame()` from `videos/_templates/link-hook/hook.js`, with the canvas size `w`/`h`.
+   - Add a whoosh in, a pop per tap and a whoosh out in `cues.js`.
+
 # «إيه الحكاية؟» — the «لو» style (build it yourself, step by step)
 
 Talk to the user in Egyptian Arabic. This file is complete on its own: a new session can make a «لو» video from it alone.
@@ -85,7 +103,9 @@ the two you recommend and why (things Egyptians see every day, many problem → 
   - one line of finishing touches: «وكده فاضل عليك …، و…، و…»;
   - the payoff: «ومبروك عليك، عملت <the thing> بنفسك.»;
   - last line, exactly: «قولولنا، عايزين تعرفوا حكاية إيه المرة الجاية؟».
-- No mid-video plug (theirs says "الرابط في البايو"; we don't). No «إيه الحكاية؟ هشرحهالك في دقيقة.» line.
+- **The link-in-bio line in the middle** (the user's rule after «مكبس الرموش»; it replaces the old «no mid-video plug»):
+  «ولو عايز تعمل فيديوهات زي دي… دوس على اللينك اللي في البايو.» after one of the middle «عشان كده» fixes. The next line
+  carries on with the next «بس…». Stage it with `LINKHOOK.frame(scene, u, {w: 1080, h: 1920})`. No «إيه الحكاية؟ هشرحهالك في دقيقة.» line.
 - Numbers the voice must say are written as words («خمسمية وات», «ستاشر في المية»).
 - Verify every fact (WebSearch), write `refs/SOURCES.md` with links, and leave out what can't be confirmed (say so there).
   Tell the user which facts are surprising and that they were checked.

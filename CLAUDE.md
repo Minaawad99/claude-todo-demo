@@ -12,6 +12,15 @@
   (`videos/_templates/sketch/tools/trace.py`), draw every real inner detail, shade every part so it looks solid
   (`vol()` / `solid()` in the template helpers; the person kit shades every man and woman itself), and keep living things
   moving a little (breathing, a turn, a kick, a sway). Never boxes, pipes or flat shapes standing in for real ones.
+- **Drawing method and the link-in-bio line, fixed for every video in every skill (the user's rule after «مكبس الرموش»,
+  `videos/lash-curler/`), without being asked:**
+  - Read `videos/_templates/DRAWING.md` before drawing.
+  - Every thing is drawn from real pictures found first: trace the real outline, draw every inner detail, shade it all so
+    it looks solid, keep it sharp at 1080×1920, and keep it alive.
+  - Show the user a review sheet of the drawings before the render.
+  - Every script has, in its middle, «ولو عايز تعمل فيديوهات زي دي… دوس على اللينك اللي في البايو.» (feminine when it
+    speaks to a woman). It is staged with the shared `videos/_templates/link-hook/hook.js`: blur, a phone in a hand, a
+    finger taps the link, then back to the explanation.
 - **The reference videos are the model for how anything is drawn, in every style and every skill:** before drawing any
   object or scene, look it up in `videos/_reference/README.md` (subject index of the 20 «طب إزاي؟» videos, the 14 «لو»
   videos and our own episodes; the big media sits in the private repo `Minaawad99/claude-media`), look at how it was
