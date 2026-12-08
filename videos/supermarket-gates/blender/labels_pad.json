@@ -1,0 +1,4 @@
+[["pad",56,560,1560,"r","<k>لوحة</k> الكاشير","The checkout <b>pad</b>",null,100,true],
+ ["magnet",82,560,300,"r","بتمسح <k>المغناطيس</k>","It <b>wipes</b> the magnet",null,150,true],
+ ["strip",160,560,300,"r","الشريط خرج عن <k>النغمة</k>","The strip goes <b>out of tune</b>",null,null,true],
+ ["strip",205,560,1560,"r","يرن بنغمة <k>أوطى</k>","Rings at a <b>lower</b> note",null,null,true]]
