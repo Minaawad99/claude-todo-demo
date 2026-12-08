@@ -9,3 +9,6 @@ Downloaded to `img/` (gitignored). Freepik/Magnific free stock previews, used on
 - Sleeper and bed: «Man sleeping in the comfortable bed» (Freepik) → pillow, sheet, blanket over the body; the man himself is the shared person kit.
 - Eye open/closed: reused `videos/lash-curler/sketch/draw.js` eyeFront (from Wikimedia «Eye_macro.jpg»).
 - The «toe» method: the user's reference clip «Sleep Paralysis? Try Moving Just One Toe».
+- Brain, real midsagittal specimen: «Human Brain Sagittal Section Anatomy Isolated» (Freepik preview) → `refs/brain-real.json`
+  (outline, 89 sulci, the pale white-matter parts) extracted by thresholding the photo (script in the episode notes); this
+  replaced the first diagram trace after the user asked for the brain from real pictures.

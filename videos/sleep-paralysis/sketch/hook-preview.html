@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}svg{display:block}</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 640 1137"></svg>
+<script src="../../_templates/people/person.js"></script>
+<script src="draw.js"></script>
+<script>
+// «الجاثوم» — the opening scene (hook lines 0–2, 0 → 8.8 s): the room stays dark; he wakes, only his eyes move, he strains
+// and can't move or speak; the shadow comes out of the corner, walks to the bed with its shadow huge on the wall, and
+// crouches on his chest.
+var Z = SP, W = 640, H = 1137;
+function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+function ease(x) { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+function lerp(a, b, k) { return a + (b - a) * k; }
+function seg(t, keys) { for (var i = 1; i < keys.length; i++) if (t <= keys[i][0]) { var a = keys[i - 1], b = keys[i], k = ease((t - a[0]) / (b[0] - a[0])); return a[1].map(function (v, j) { return lerp(v, b[1][j], k); }); } return keys[keys.length - 1][1]; }
+function pulse(t, at, d) { var u = (t - at) / d; return u < 0 || u > 1 ? 0 : Math.sin(u * Math.PI); }
+var BX = -20, BY = 760, BS = 1.3;   // the bed
+function frame(t) {
+  window.__t = t; var out = "";
+  // eyes and gaze: closed, snap open at 0.35, dart around, then fixed on the figure
+  var eyes = t < .35 ? 0 : t < .6 ? 1.25 * ease((t - .35) / .25) : 1.2;
+  var look = seg(t, [[0, [0, -.3]], [.8, [0, -.4]], [1.2, [-.8, -.3]], [1.7, [-.8, -.2]], [2.0, [.8, -.5]], [2.6, [.8, -.5]], [3.0, [0, -.8]], [3.5, [-.6, -.6]], [3.9, [.4, -.7]], [4.2, [1, -.4]], [9, [1, -.3]]]);
+  var strain = t > 2.7 ? 1 : 0, sit = ease((t - 6.9) / .5);
+  // fingers twitch (they try, and fall back): three tries
+  var tw = Math.max(pulse(t, 3.2, .35), pulse(t, 3.9, .3), pulse(t, 4.6, .4), pulse(t, 5.9, .3));
+  var mouth = t > 4.3 && t < 5.4 ? "o" : t > 7.1 ? "open" : "neutral";
+  var o = { eyes: eyes + (sit > .5 ? .05 : 0), look: look, brows: t > 2.7 ? "worried" : "neutral", mouth: mouth, strain: strain + sit, chest: sit,
+    breath: sit > 0 ? (Math.sin(t * 7) + 1) / 2 * .4 : undefined, blanketX: 300,
+    arms: [{ sh: -3, el: 8, wrist: -30 * tw, hand: tw > .4 ? "open" : "relaxed" }, { sh: 3, el: 10 }] };
+  var S = Z.sleeper(BX + Math.sin(t * 41) * .5 * (strain + sit), BY, BS, o);
+  // the figure: out of the corner (4.0–5.4 standing, fading in), walks to the bed (5.5–6.9), crouches on the chest (6.9→)
+  var fx = seg(t, [[0, [600]], [5.5, [600]], [6.9, [400]], [9, [400]]])[0], fk = clamp((t - 3.9) / 1.2) * (1 - sit);
+  var walking = t > 5.5 && t < 6.9, ph = walking ? (t - 5.5) * 6 : 0;
+  var fig = Z.walker(fx, 830, 1.55, ph, fk, -1), crouch = Z.croucher(S.chest[0] - 10, S.chest[1] + 8, .95, sit);
+  // the shadows on the wall: bigger, to the right, softer
+  var wall = Z.wallShadow(Z.walker(fx + 80, 790, 2.2, ph, fk, -1) + Z.croucher(S.chest[0] + 80, S.chest[1] - 20, 1.7, sit), 1);
+  var room = '<g transform="translate(0 190)">' + Z.room({ corner: 1 }) + '</g>';
+  var scene = room + '<g clip-path="url(#wallclip)">' + wall + '</g>' + S.svg + fig + crouch;
+  // camera: wide with a slow push (A), close on the face (B), wide (C), push in on the chest as it sits
+  var hd = S.head, cam;
+  if (t < 2.6) cam = [lerp(280, 250, ease(t / 2.6)), lerp(700, 690, ease(t / 2.6)), lerp(1.3, 1.42, ease(t / 2.6))];
+  else if (t < 5.5) cam = [hd[0] + 70, hd[1] + 10, lerp(2.5, 2.7, ease((t - 2.6) / 2.9))];
+  else cam = seg(t, [[5.5, [330, 640, 1.2]], [6.9, [320, 640, 1.2]], [8.2, [S.chest[0], S.chest[1] - 60, 1.7]], [9, [S.chest[0], S.chest[1] - 60, 1.75]]]);
+  var tr = 'translate(' + W / 2 + ' ' + H / 2 + ') scale(' + cam[2] + ') translate(' + (-cam[0]) + ' ' + (-cam[1]) + ')';
+  // soft cut between shots: a short dip to dark
+  var dip = Math.max(pulse(t, 2.45, .3), pulse(t, 5.35, .3));
+  var dark = .4 + .15 * clamp((t - 6.9) / 1.2);
+  out += Z.DEFS + '<defs><clipPath id="wallclip"><rect x="-400" y="-400" width="1600" height="1230"/></clipPath><radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient></defs>';
+  out += '<g transform="' + tr + '">' + scene + '</g>';
+  out += '<rect width="640" height="1137" fill="#050a18" opacity="' + dark.toFixed(3) + '"/><rect width="640" height="1137" fill="url(#vig)"/>';
+  out += '<rect width="640" height="1137" fill="#000" opacity="' + (dip * .85 + clamp((t - 8.55) / .3)).toFixed(3) + '"/>';
+  document.getElementById("s").innerHTML = out;
+}
+window.render = frame; frame(+(new URLSearchParams(location.search).get("t") || 0));
+</script></body></html>
