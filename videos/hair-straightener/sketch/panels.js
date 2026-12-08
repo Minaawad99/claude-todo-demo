@@ -7,8 +7,41 @@ function rotI(svg, a, x, y) { return '<g transform="rotate(' + a + ' ' + x + ' '
 function lens(cx, cy, r, inner, fromX, fromY) { var id = "ln" + (N * 100 + cx); return (fromX != null ? Z.line([[fromX, fromY], [cx, cy]], "#2a2016", 1.6) : "") + '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r + 4) + '" fill="#eee5d0" stroke="#2a2016" stroke-width="3"/><clipPath id="' + id + '"><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '"/></clipPath><g clip-path="url(#' + id + ')">' + inner + '</g>'; }
 function boom(txt, x, y, sz, col) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" style="font:900 ' + (sz || 54) + 'px \'Noto Sans Arabic\';fill:' + (col || "#bd552f") + ';paint-order:stroke;stroke:#fbf8f1;stroke-width:8px">' + txt + '</text>'; }
 
-// 1 hook: she irons her hair
-panel("لو بتفردي شعرك بالمكواة كل يوم…", woman({}));
+// 1 · the woman ironing, posed from a real photo (img/iron_use2.jpg, «Woman straightening hair»): both elbows down by the ribs,
+// forearms up; her right hand holds the iron's handle at chin height, the iron slanting up across to the plates clamped on a
+// lock of hair beside her face; her left hand holds that lock out to the side below the plates. Units are the kit's (head 52).
+function grip(c, ax, S, n) {   // four fingers wrapped over a handle seen from the back of the hand: rounded segments across the axis, the
+  // knuckle row, nails tucked under, the thumb along the far side (as in the photo's grip on the iron)
+  var ca = Math.cos(ax), sa = Math.sin(ax), out = "", W = 6.2 * S, L = 15 * S, P = function (u, v) { return [c[0] + u * ca - v * sa, c[1] + u * sa + v * ca]; };
+  var back = [P(-14 * S, -12 * S), P(14 * S, -12 * S), P(16 * S, 2 * S), P(-16 * S, 2 * S)];
+  out += Z.solid(back, "#eec1a3", 2);
+  for (var i = 0; i < 4; i++) { var u = (-1.5 + i) * W * 1.05, len = L * [.92, 1, .97, .82][i], seg = [P(u, -4 * S), P(u + .4 * S, len * .5), P(u - .3 * S, len)];
+    out += Z.line(seg, "#2a2016", W + 2.6) + Z.line(seg, "#eec1a3", W) + Z.line([P(u - W * .25, len * .25), P(u - W * .25, len * .8)], "#fff", 1.4, ' opacity=".35"') +
+      Z.line([P(u - W * .35, len * .55), P(u + W * .35, len * .55)], "#c48a6f", 1.2) + '<ellipse cx="' + P(u, len)[0].toFixed(1) + '" cy="' + P(u, len)[1].toFixed(1) + '" rx="' + (W * .38).toFixed(1) + '" ry="' + (W * .3).toFixed(1) + '" fill="#f3d2c4" stroke="#2a2016" stroke-width="1.1"/>'; }
+  for (i = 0; i < 4; i++) { var k = P((-1.5 + i) * W * 1.05, -6 * S); out += '<circle cx="' + k[0].toFixed(1) + '" cy="' + k[1].toFixed(1) + '" r="' + (1.6 * S * .5).toFixed(1) + '" fill="#d39c7e" opacity=".7"/>'; }
+  return out; }
+function ironing(o) {
+  o = o || {}; var S = 2.8, HX = 320, HY = 415, U = function (x, y) { return [HX + x * S, HY + y * S]; };
+  var r = PERSON.front(Object.assign({ x: 320, y: 880, s: S, outfit: { base: "womanCasual", hairStyle: "straight" }, legs: "stand",
+    arms: [{ to: [169, 591], bend: -1, hand: "fist" }, { to: [405, 605], bend: -1, hand: "fist" }],
+    face: { mouth: "smile", look: [-.6, .15] }, head: { tilt: 4, turn: -.15 } }, o.p || {}));
+  var J = r.joints, out = r.svg;
+  // the iron: the handle in her right hand, slanting up and across so the plates clamp the lock beside her face
+  var hw = J.wr[1], ha = Math.atan2(hw[1] - J.el[1][1], hw[0] - J.el[1][0]), hc = [hw[0] + Math.cos(ha) * 11 * S, hw[1] + Math.sin(ha) * 11 * S];
+  var A = o.A || 26, hs = o.hs || .4, grp = 175 * hs, cx = hc[0] - Math.cos(A / 57.3) * grp, cy = hc[1] - Math.sin(A / 57.3) * grp;
+  // the lock of hair: pulled out from the hair beside her jaw, through the iron's plates (clamped near the tip), down into
+  // her left hand and falling a little below it — a band of fine strands, tapering at the end
+  var hl = J.wr[0], la = Math.atan2(hl[1] - J.el[0][1], hl[0] - J.el[0][0]), hlc = [hl[0] + Math.cos(la) * 12 * S, hl[1] + Math.sin(la) * 12 * S];
+  var tip = [cx - Math.cos(A / 57.3) * 230 * hs, cy - Math.sin(A / 57.3) * 230 * hs], lk = "";
+  for (var i = 0; i < 9; i++) { var dx = (i - 4) * 1.6, ln = [[U(-31, 16)[0] + dx, U(-31, 16)[1]], [tip[0] + dx * .6, tip[1] + 6], [hlc[0] + dx * .5, hlc[1] - 6], [hlc[0] + dx * .9 - 2, hlc[1] + 60 + (i % 3) * 10]];
+    lk += Z.line(ln, i % 3 ? "#3b2519" : "#7a5238", i % 3 ? 2.6 : 1.4); }
+  out += Z.line([U(-31, 16), [tip[0], tip[1] + 6], [hlc[0], hlc[1] - 6], [hlc[0] - 2, hlc[1] + 56]], "#2a2016", 16) + Z.line([U(-31, 16), [tip[0], tip[1] + 6], [hlc[0], hlc[1] - 6], [hlc[0] - 2, hlc[1] + 56]], "#3b2519", 12) + lk;
+  out += '<g transform="rotate(' + A + ' ' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ')">' + Z.flatIron(cx, cy, hs, { glow: 1, steam: o.steam }) + '</g>';
+  out += grip([hlc[0], hlc[1] - 8], -Math.PI / 2 + .25, S * .68);
+  out += grip(hc, A / 57.3 + Math.PI / 2, S * .62);
+  return '<g transform="translate(320 120) scale(' + (o.zoom || 1.3) + ') translate(-320 -340)">' + out + '</g>';
+}
+panel("لو بتفردي شعرك بالمكواة كل يوم…", ironing({ steam: 1 }));
 // 2 smooth, straight, shiny: the tress through the plates, straight above, wavy below
 panel("ناعم ومفرود ولامع…", Z.tress(320, -20, 1.15, { cut: 400, frizz: 1 }) + Z.flatIron(330, 440, .72, { glow: 1, steam: 1 }) + lab(250, 200, 120, 120, "مفرود", C.OLIVE) + lab(360, 560, 520, 690, "لسه مموّج", "#6d6a64"));
 // 3 the ends split, hair like straw
