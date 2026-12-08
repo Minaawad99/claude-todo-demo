@@ -12,3 +12,10 @@ Downloaded to `img/` (gitignored). Freepik/Magnific free stock previews, used on
 - Brain, real midsagittal specimen: «Human Brain Sagittal Section Anatomy Isolated» (Freepik preview) → `refs/brain-real.json`
   (outline, 89 sulci, the pale white-matter parts) extracted by thresholding the photo (script in the episode notes); this
   replaced the first diagram trace after the user asked for the brain from real pictures.
+
+## Hook sounds (Pixabay, fetched by the user)
+- `sfx/px-horror-bed.mp3` — «horror background atmosphere» by universfield (Pixabay 156462)
+- `sfx/px-cut.mp3` — «record scratch» by freesound_community (Pixabay 108233)
+- `sfx/px-horror-hit.mp3` — «horror impact hit» by universfield (Pixabay 567238)
+- `sfx/px-footsteps.mp3` — «scary creaking knocking wood» by freesound_community (Pixabay 6103)
+- `sfx/px-heartbeat.mp3` — «heartbeat slow and simple» by tomas_herudek (Pixabay 529663)

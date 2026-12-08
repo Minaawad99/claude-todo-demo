@@ -160,8 +160,9 @@ function crouchSil() {
 }
 function croucher(x, y, s, k) {
   var t = now(), sil = crouchSil(), br = 2 * Math.sin(t * 1.4);
-  return place(x, y + br, s, '<g opacity="' + f(k) + '"><g filter="url(#spfog)">' + sil + '</g>' + sil +
-    '<circle cx="58" cy="-178" r="3.2" fill="#c8d4e6" opacity="' + f(.5 + .3 * Math.sin(t * 2.4)) + '"/><circle cx="46" cy="-176" r="2.6" fill="#c8d4e6" opacity="' + f(.4 + .3 * Math.sin(t * 2.4)) + '"/></g>');
+  // mirrored so it faces the sleeper's head (left): hunched over him, looking down into his face, hands on his chest
+  return place(x, y + br, s, '<g opacity="' + f(k) + '"><g transform="scale(-1,1)"><g filter="url(#spfog)">' + sil + '</g>' + sil +
+    '<circle cx="58" cy="-170" r="3.2" fill="#c8d4e6" opacity="' + f(.5 + .3 * Math.sin(t * 2.4)) + '"/><circle cx="46" cy="-168" r="2.6" fill="#c8d4e6" opacity="' + f(.4 + .3 * Math.sin(t * 2.4)) + '"/></g></g>');
 }
 function wallShadow(inner, k) { return '<g opacity="' + f(.55 * k) + '" style="filter:blur(7px)">' + inner + '</g>'; }
 

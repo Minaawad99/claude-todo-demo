@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}svg{display:block}</style></head><body>
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@700;800&display=swap" rel="stylesheet"><style>body{margin:0;background:#000}svg{display:block}</style></head><body>
 <svg id="s" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 640 1137"></svg>
 <script src="../../_templates/people/person.js"></script>
 <script src="draw.js"></script>
@@ -14,40 +14,54 @@ function seg(t, keys) { for (var i = 1; i < keys.length; i++) if (t <= keys[i][0
 function pulse(t, at, d) { var u = (t - at) / d; return u < 0 || u > 1 ? 0 : Math.sin(u * Math.PI); }
 var BX = -20, BY = 760, BS = 1.3;   // the bed
 function frame(t) {
+  var t0 = t; if (t > 7.21) t = 7.21;
   window.__t = t; var out = "";
   // eyes and gaze: closed, snap open at 0.35, dart around, then fixed on the figure
   var eyes = t < .35 ? 0 : t < .6 ? 1.25 * ease((t - .35) / .25) : 1.2;
-  var look = seg(t, [[0, [0, -.3]], [.8, [0, -.4]], [1.2, [-.8, -.3]], [1.7, [-.8, -.2]], [2.0, [.8, -.5]], [2.6, [.8, -.5]], [3.0, [0, -.8]], [3.5, [-.6, -.6]], [3.9, [.4, -.7]], [4.2, [1, -.4]], [9, [1, -.3]]]);
-  var strain = t > 2.7 ? 1 : 0, sit = ease((t - 6.9) / .5);
+  var look = seg(t, [[0, [0, -.3]], [.8, [0, -.4]], [1.2, [-.8, -.3]], [1.7, [-.8, -.2]], [2.0, [.8, -.5]], [2.8, [.8, -.5]], [3.1, [0, -.8]], [3.5, [-.6, -.6]], [3.9, [.4, -.7]], [4.2, [1, -.4]], [9, [1, -.3]]]);
+  var strain = t > 2.9 ? 1 : 0, sit = ease((t - 6.05) / .4);
   // fingers twitch (they try, and fall back): three tries
-  var tw = Math.max(pulse(t, 3.2, .35), pulse(t, 3.9, .3), pulse(t, 4.6, .4), pulse(t, 5.9, .3));
-  var mouth = t > 4.3 && t < 5.4 ? "o" : t > 7.1 ? "open" : "neutral";
-  var o = { eyes: eyes + (sit > .5 ? .05 : 0), look: look, brows: t > 2.7 ? "worried" : "neutral", mouth: mouth, strain: strain + sit, chest: sit,
+  var tw = Math.max(pulse(t, 3.2, .35), pulse(t, 3.8, .3), pulse(t, 4.4, .35), pulse(t, 5.6, .3));
+  var mouth = t > 4.0 && t < 4.9 ? "o" : t > 6.3 ? "open" : "neutral";
+  var o = { eyes: eyes + (sit > .5 ? .05 : 0), look: look, brows: t > 2.9 ? "worried" : "neutral", mouth: mouth, strain: strain + sit, chest: sit,
     breath: sit > 0 ? (Math.sin(t * 7) + 1) / 2 * .4 : undefined, blanketX: 300,
     arms: [{ sh: -3, el: 8, wrist: -30 * tw, hand: tw > .4 ? "open" : "relaxed" }, { sh: 3, el: 10 }] };
   var S = Z.sleeper(BX + Math.sin(t * 41) * .5 * (strain + sit), BY, BS, o);
   // the figure: out of the corner (4.0–5.4 standing, fading in), walks to the bed (5.5–6.9), crouches on the chest (6.9→)
-  var fx = seg(t, [[0, [600]], [5.5, [600]], [6.9, [400]], [9, [400]]])[0], fk = clamp((t - 3.9) / 1.2) * (1 - sit);
-  var walking = t > 5.5 && t < 6.9, ph = walking ? (t - 5.5) * 6 : 0;
-  var fig = Z.walker(fx, 830, 1.55, ph, fk, -1), crouch = Z.croucher(S.chest[0] - 10, S.chest[1] + 8, .95, sit);
+  var fx = seg(t, [[0, [600]], [5.0, [600]], [6.05, [400]], [9, [400]]])[0], fk = clamp((t - 3.7) / 1.0) * (1 - sit);
+  var walking = t > 5.0 && t < 6.05, ph = walking ? (t - 5.0) * 6.5 : 0;
+  var fig = Z.walker(fx, 830, 1.55, ph, fk, -1), crouch = Z.croucher(S.chest[0] + 45, S.chest[1] + 8, .95, sit);
   // the shadows on the wall: bigger, to the right, softer
-  var wall = Z.wallShadow(Z.walker(fx + 80, 790, 2.2, ph, fk, -1) + Z.croucher(S.chest[0] + 80, S.chest[1] - 20, 1.7, sit), 1);
+  var wall = Z.wallShadow(Z.walker(fx + 80, 790, 2.2, ph, fk, -1) + Z.croucher(S.chest[0] + 175, S.chest[1] - 20, 1.7, sit), 1);
   var room = '<g transform="translate(0 190)">' + Z.room({ corner: 1 }) + '</g>';
   var scene = room + '<g clip-path="url(#wallclip)">' + wall + '</g>' + S.svg + fig + crouch;
   // camera: wide with a slow push (A), close on the face (B), wide (C), push in on the chest as it sits
   var hd = S.head, cam;
-  if (t < 2.6) cam = [lerp(280, 250, ease(t / 2.6)), lerp(700, 690, ease(t / 2.6)), lerp(1.3, 1.42, ease(t / 2.6))];
-  else if (t < 5.5) cam = [hd[0] + 70, hd[1] + 10, lerp(2.5, 2.7, ease((t - 2.6) / 2.9))];
-  else cam = seg(t, [[5.5, [330, 640, 1.2]], [6.9, [320, 640, 1.2]], [8.2, [S.chest[0], S.chest[1] - 60, 1.7]], [9, [S.chest[0], S.chest[1] - 60, 1.75]]]);
+  if (t < 2.81) cam = [lerp(280, 250, ease(t / 2.8)), lerp(700, 690, ease(t / 2.8)), lerp(1.3, 1.42, ease(t / 2.8))];
+  else if (t < 5.0) cam = [hd[0] + 70, hd[1] + 10, lerp(2.5, 2.7, ease((t - 2.81) / 2.2))];
+  else cam = seg(t, [[5.0, [330, 640, 1.2]], [6.05, [320, 640, 1.2]], [7.0, [S.chest[0], S.chest[1] - 60, 1.7]], [9, [S.chest[0], S.chest[1] - 60, 1.75]]]);
   var tr = 'translate(' + W / 2 + ' ' + H / 2 + ') scale(' + cam[2] + ') translate(' + (-cam[0]) + ' ' + (-cam[1]) + ')';
   // soft cut between shots: a short dip to dark
-  var dip = Math.max(pulse(t, 2.45, .3), pulse(t, 5.35, .3));
-  var dark = .4 + .15 * clamp((t - 6.9) / 1.2);
+  var dip = Math.max(pulse(t, 2.66, .3), pulse(t, 4.85, .3));
+  var dark = .4 + .15 * clamp((t - 6.05) / 1.0);
   out += Z.DEFS + '<defs><clipPath id="wallclip"><rect x="-400" y="-400" width="1600" height="1230"/></clipPath><radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient></defs>';
   out += '<g transform="' + tr + '">' + scene + '</g>';
   out += '<rect width="640" height="1137" fill="#050a18" opacity="' + dark.toFixed(3) + '"/><rect width="640" height="1137" fill="url(#vig)"/>';
-  out += '<rect width="640" height="1137" fill="#000" opacity="' + (dip * .85 + clamp((t - 8.55) / .3)).toFixed(3) + '"/>';
+  out += '<rect width="640" height="1137" fill="#000" opacity="' + (dip * .85).toFixed(3) + '"/>';
+  // the cut (7.21, record scratch): the frame jerks, freezes and drains, then the cream «إيه الحكاية؟» card slams in
+  if (t >= 7.05) { var u = t - 7.05; if (t < 7.21) out = out.replace('<g transform="', '<g transform="translate(' + (Math.sin(u * 160) * 6).toFixed(1) + ' 0) '); }
+  if (t0 >= 7.21) out = card(t0 - 7.21);
   document.getElementById("s").innerHTML = out;
+}
+
+// a stand-in for the template's bumper card (the real build uses the template's own): cream paper, the stopwatch ring
+function card(u) {
+  var k = ease(u / .25), ring = clamp(u / 2.3), a = -Math.PI / 2, b = a + ring * Math.PI * 2, R = 120, cx = 320, cy = 470;
+  var arc = ring > 0 ? '<path d="M' + (cx + R * Math.cos(a)).toFixed(1) + ' ' + (cy + R * Math.sin(a)).toFixed(1) + ' A' + R + ' ' + R + ' 0 ' + (ring > .5 ? 1 : 0) + ' 1 ' + (cx + R * Math.cos(b)).toFixed(1) + ' ' + (cy + R * Math.sin(b)).toFixed(1) + '" stroke="#bd552f" stroke-width="12" fill="none" stroke-linecap="round"/>' : '';
+  return Z.DEFS + '<rect width="640" height="1137" fill="#eee5d0"/><g transform="translate(320 568) scale(' + (1.15 - .15 * k).toFixed(3) + ') translate(-320 -568)" opacity="' + k.toFixed(3) + '">' +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="#d6cbb2" stroke-width="12"/>' + arc + Z.place(cx - 2, cy + 70, .38, Z.headCut(-230, -420, 1, { eyes: 1 }).replace(/^/, '')) +
+    '<text x="320" y="700" text-anchor="middle" style="font:800 64px \'Noto Sans Arabic\';fill:#2a2016">إيه الحكاية؟</text>' +
+    '<text x="320" y="770" text-anchor="middle" style="font:700 34px \'Noto Sans Arabic\';fill:#2a2016;opacity:' + clamp((u - 1.2) / .3).toFixed(2) + '">هشرحهالك في دقيقة.</text></g>';
 }
 window.render = frame; frame(+(new URLSearchParams(location.search).get("t") || 0));
 </script></body></html>
