@@ -582,16 +582,37 @@ var basePanel = SCENE.panel;
 SCENE.panel = function (A, B, t) { basePanel(A, B, t); adOverlay(t); };
 
 // ── opening card, bumper and summary art ──
+// the hook picture (the user's choice: the Gemini illustration instead of the drawn mirror): her face in the bathroom mirror,
+// a slow push onto the chin, a pulsing ring on the dark chin hairs and a magnifier that shows them 3× bigger. Built once as
+// HTML inside the intro card (so the image never reloads between frames); only transforms and opacities change per frame.
+var HOOK = { W: 1536, H: 1520, cx: 551, cy: 861 }, HK = null;
+function hookImg(t, li) {
+  var card = document.getElementById("intro"); if (!card) return;
+  if (!HK) {
+    var bs = Math.max(304 / HOOK.W, 330 / HOOK.H), iw = HOOK.W * bs, ih = HOOK.H * bs, ox = (304 - iw) / 2, chx = HOOK.cx * bs + ox, chy = HOOK.cy * bs, ms = bs * 3, R = 46, mx = 50, my = 54;
+    HK = document.createElement("div"); HK.style.cssText = "position:absolute;left:28px;top:236px;width:304px;height:330px;overflow:hidden;border:1.2px solid #2a2016;box-sizing:border-box;background:#eee5d0";
+    HK.innerHTML = '<img id="hkI" src="../img/hook-gemini.jpg" style="position:absolute;left:' + ox.toFixed(2) + 'px;top:0;width:' + iw.toFixed(2) + 'px;height:' + ih.toFixed(2) + 'px;transform-origin:' + (chx - ox).toFixed(2) + 'px ' + chy.toFixed(2) + 'px">' +
+      '<svg id="hkS" viewBox="0 0 304 330" style="position:absolute;inset:0;width:100%;height:100%"></svg>' +
+      '<div id="hkM" style="position:absolute;left:' + (mx - R) + 'px;top:' + (my - R) + 'px;width:' + 2 * R + 'px;height:' + 2 * R + 'px;border-radius:50%;overflow:hidden;border:3px solid #bd552f;box-shadow:0 3px 10px rgba(0,0,0,.35);background:#eee5d0"><img src="../img/hook-gemini.jpg" style="position:absolute;left:' + (R - 3 - HOOK.cx * ms).toFixed(2) + 'px;top:' + (R - 3 - HOOK.cy * ms).toFixed(2) + 'px;width:' + (HOOK.W * ms).toFixed(2) + 'px;height:' + (HOOK.H * ms).toFixed(2) + 'px"></div>';
+    HK.dataset.c = chx + "," + chy + "," + mx + "," + my + "," + R;
+    card.appendChild(HK);
+  }
+  var c = HK.dataset.c.split(",").map(Number), l1 = LN[1].start, l2 = LN[2].start;
+  HK.style.opacity = (1 - ease((t - l2 + .05) / .35)).toFixed(3); HK.style.display = t > l2 + .4 ? "none" : "block";
+  var z = t < l1 ? 1 + .06 * ease(t / 2.2) : 1.06 + .5 * ease((t - l1) / 1.3);
+  HK.querySelector("#hkI").style.transform = "scale(" + z.toFixed(4) + ")";
+  var km = li >= 1 ? ease((t - l1 - .7) / .4) : 0, kr = li >= 1 ? ease((t - l1 - .3) / .3) : 0, m = HK.querySelector("#hkM");
+  m.style.opacity = km.toFixed(3); m.style.transform = "scale(" + (.6 + .4 * pop(km)).toFixed(3) + ")";
+  var r = 13 + 1.6 * Math.sin(t * 6);
+  HK.querySelector("#hkS").innerHTML = kr > 0 ? '<g opacity="' + kr.toFixed(3) + '"><circle cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="' + r.toFixed(1) + '" fill="none" stroke="#bd552f" stroke-width="2.2"/>' +
+    (km > 0 ? '<path d="M' + (c[0] - 10).toFixed(1) + ' ' + (c[1] - 8).toFixed(1) + ' L' + (c[2] + c[4] * .62).toFixed(1) + ' ' + (c[3] + c[4] * .62).toFixed(1) + '" stroke="#bd552f" stroke-width="1.6" stroke-dasharray="4 3" opacity="' + km.toFixed(3) + '"/>' : "") + '</g>' : "";
+}
 SCENE.intro = function (svg, t, li) {
   // line 0: her face in the mirror in sunlight. line 1: the chin, two or three dark hairs in a magnifier. line 2: belly and chest marked
   var s = "";
+  hookImg(t, li);   // lines 0–1: the Gemini illustration (img/hook-gemini.jpg) with a push onto the chin and a magnifier
   if (li <= 1) {
-    var sunk = .6 + .4 * Math.sin(t * 1.2);
-    s += '<path d="M60 30 L250 300 L120 330 Z" fill="#f2d27a" opacity="' + f(.25 * sunk) + '"/><path d="M0 120 L230 330 L140 380 Z" fill="#f2d27a" opacity="' + f(.18 * sunk) + '"/>';
-    s += '<ellipse cx="304" cy="330" rx="200" ry="270" fill="#dfe8ea" stroke="' + INK + '" stroke-width="10"/><ellipse cx="304" cy="330" rx="200" ry="270" fill="none" stroke="#a8784c" stroke-width="5"/>';
-    s += '<clipPath id="mir"><ellipse cx="304" cy="330" rx="192" ry="262"/></clipPath><g clip-path="url(#mir)">' + head(304, 310, 6.2, { mouth: li ? "o" : "neutral", brows: li ? "raised" : "neutral", eyes: li ? 1.2 : 1, look: [0, .5] }) + chinHairs(304, 310, 6.2, li ? 1 : .6) + '</g>';
-    s += '<path d="M180 120 L230 90 M200 160 L260 110" stroke="#fff" stroke-width="6" opacity=".6" stroke-linecap="round"/>';
-    if (li === 1) s += inset(470, 520, 110, '<g transform="scale(2.6) translate(-304 -460)">' + head(304, 310, 6.2, { mouth: "o" }) + chinHairs(304, 310, 6.2, 1) + '</g>', ease((t - LN[1].start - .3) / .4));
+    return " ";
   } else {
     var k = ease((t - LN[2].start) / .3);
     s += PERSON.front({ x: 304, y: 590, s: 2.1, legs: "stand", outfit: "womanCasual", breath: .5 + .5 * Math.sin(t * 1.5), face: { mouth: "frown", brows: "worried", look: [0, .4] } }).svg;
