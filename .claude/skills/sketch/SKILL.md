@@ -353,6 +353,8 @@ at 2x):
 Shoot it with `node videos/tools/cover.js <abs html> <abs brand/eh-elhekaya/tiktok-cover-<slug>-1080x1920.png>`. Look at it
 and check that the inset doesn't hide a face or a hand. Then commit and send it.
 
+**Captions: follow `videos/_templates/CAPTIONS.md` (the user's rule after «مكبس الرموش», for every platform):** full TikTok, Instagram + Facebook and YouTube Shorts captions (hook line, searched words in the first lines, takeaway, comment question, the link line, hashtags), each in its own code block, saved in `videos/<slug>/titles.md`. It replaces the shorter title lists below where they differ.
+
 **Titles** (Egyptian Arabic, run through the `humanizer` skill, each in its own code block):
 - **TikTok:** 3 hook titles to choose from, then a description with the steps or the key fact and hashtags, `#إيه_الحكاية`
   first.

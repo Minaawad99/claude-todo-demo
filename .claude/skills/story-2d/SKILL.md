@@ -220,4 +220,5 @@ Dark night scenes need more motion than day ones: a stronger camera drift and mo
 
 The quiet storyteller voice comes out near -16 LUFS without that remux; with it, about -14.4 LUFS. QA must PASS. Send
 the mp4, commit and push; keep mixes and videos in the scratchpad. Cover and titles follow the animation skill's
-section 9, and the cover prompt and captions follow section 0a; send them with the video without being asked.
+section 9, and the cover prompt and captions follow section 0a; send them with the video without being asked. The captions for all three platforms follow `videos/_templates/CAPTIONS.md`
+(full captions, saved in `titles.md`).

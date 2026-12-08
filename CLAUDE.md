@@ -29,7 +29,9 @@
   **Locked for every sketch episode:** the drawing style of «لو حد شرق قدامك» (`videos/choking/`) with people from the
   shared person kit; **no background music** (narrator plus sound effects only, unless the user asks for music in that video); Claude makes the effects and asks the user
   for any real recording it needs; and every video ends with the reel cover and the TikTok, Instagram (shared to Facebook)
-  and YouTube Shorts titles, without being asked.
+  and YouTube Shorts captions, without being asked. The captions are full ones for every platform and every skill,
+  as `videos/_templates/CAPTIONS.md` says (hook, searched words, takeaway, comment question, link line, hashtags; saved in
+  `videos/<slug>/titles.md`).
 - **The look of «الولادة» (`videos/birth/`) is locked for every new video, in every skill** (the user's rule): solid drawings
   traced from real pictures with `vol()` / `solid()` (gradient plus the «solid» edge filter, now in the sketch template),
   shading on every shape (the template's `autoShade()` shades any filled shape left flat; keep only charts flat with `data-flat`),
