@@ -1,11 +1,11 @@
 """Generate the narration with the Gemini TTS API (same voices as Google AI Studio → Generate speech).
-python3 tts.py <script.txt> <style.txt> <out.wav> [--voice Puck] [--model gemini-2.5-flash-preview-tts] [--lines 0-2]
+python3 tts.py <script.txt> <style.txt> <out.wav> [--voice Puck] [--model gemini-3.8-flash-tts] [--lines 0-2]
 The API key is added by the environment's network secret (header x-goog-api-key), never read or stored here.
 The style text goes before the script, the way AI Studio sends its "Style instructions"; temperature 1; 24 kHz mono WAV."""
 import argparse, base64, json, subprocess, urllib.request, tempfile, os
 ap = argparse.ArgumentParser()
 ap.add_argument("script"); ap.add_argument("style"); ap.add_argument("out")
-ap.add_argument("--voice", default="Puck"); ap.add_argument("--model", default="gemini-2.5-flash-preview-tts"); ap.add_argument("--lines")
+ap.add_argument("--voice", default="Puck"); ap.add_argument("--model", default="gemini-3.8-flash-tts"); ap.add_argument("--lines")
 a = ap.parse_args()
 lines = [l.strip() for l in open(a.script, encoding="utf-8") if l.strip()]
 if a.lines: i, j = map(int, a.lines.split("-")); lines = lines[i:j + 1]
