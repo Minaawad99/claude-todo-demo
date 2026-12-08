@@ -30,7 +30,7 @@ function G(tr, inner, op) { return '<g' + (tr ? ' transform="' + tr + '"' : "") 
 function R(x, y, w, h, fill, sw, rx, ex) { return '<rect x="' + f(x) + '" y="' + f(y) + '" width="' + f(w) + '" height="' + f(h) + '"' + (rx ? ' rx="' + rx + '"' : "") + ' fill="' + fill + '" stroke="' + INK + '" stroke-width="' + (sw == null ? 2 : sw) + '"' + (ex || "") + '/>'; }
 // outfits: the body never changes, the clothes follow the topic. o.outfit = a preset name or {base, top, over, tie, epaulettes, hat, feet, colors}
 //   top: "sweater" (ribbed) | "tshirt" (short sleeves) | "shirt" (collar, buttons, cuffs) · over: "labcoat" | "vest" (hi-vis) | "apron"
-//   hat: "hardhat" | "cap" | "pilot" · feet: "socks" | "shoes" | "boots" · tie, epaulettes: true · hair: "long" · fem: true (lashes, lips)
+//   hat: "hardhat" | "cap" | "pilot" · feet: "socks" | "shoes" | "boots" · tie, epaulettes: true · hair: "long" · hairStyle: "straight" | "frizz" | "damaged" (with long hair) · fem: true (lashes, lips)
 var OUTFITS = {
   home:   { top: "sweater", feet: "socks" },
   casual: { top: "tshirt", feet: "shoes", colors: { shirt: "#c9a77c", shirtD: "#a5845c", pants: "#4b5a6e", pantsD: "#38445a" } },
@@ -153,10 +153,21 @@ function pHead(hc, s, rot, o, c) {
   if (LH) {   // long hair, back layer: one full mass behind the head that falls past the shoulders in soft waves, spreading out
     // toward the ends, which split into tapered clumps; a gap in the middle lets the neck and the chest show
     [-1, 1].forEach(function (sd) {
-      var k = sd > 0 ? 1 - tr * .3 : 1 + tr * .15, P2 = function (x, y) { return [sd * x * k, y]; };
-      var m = [P2(0, -36), P2(14, -35), P2(25, -26), P2(29.5, -10), P2(31, 8), P2(33.5, 26), P2(36.5, 44), P2(37, 60), P2(40, 74), P2(33, 72), P2(31, 84), P2(25, 76), P2(20, 86), P2(17, 72),
+      var k = sd > 0 ? 1 - tr * .3 : 1 + tr * .15, HS = o._of.hairStyle, P2 = function (x, y) {   // hairStyle (added for «مكواة الشعر»):
+        if (HS === "frizz") x = x * (1 + .42 * clamp((y + 12) / 80));                                  //   frizz: the mass puffs out wider toward the ends
+        else if (HS === "straight") x = x * (1 - .1 * clamp((y + 10) / 80));                          //   straight: falls flat and close
+        return [sd * x * k, y]; };
+      var m = HS === "straight" ? [P2(0, -36), P2(14, -35), P2(25, -26), P2(28, -10), P2(28.5, 8), P2(29, 26), P2(30, 44), P2(30.5, 62), P2(31, 84), P2(26, 86), P2(21, 85.5), P2(16.5, 86), P2(16, 70),
+               P2(15.5, 56), P2(15, 40), P2(14.5, 26), P2(0, 22)]
+            : [P2(0, -36), P2(14, -35), P2(25, -26), P2(29.5, -10), P2(31, 8), P2(33.5, 26), P2(36.5, 44), P2(37, 60), P2(40, 74), P2(33, 72), P2(31, 84), P2(25, 76), P2(20, 86), P2(17, 72),
                P2(16.5, 56), P2(15.5, 40), P2(14.5, 26), P2(0, 22)];
       g += '<path d="' + pPath(m, true) + '" fill="' + c.hair + '" stroke="' + INK + '" stroke-width="1.9" stroke-linejoin="round"/>';
+      if (HS === "straight") g += pLine([P2(24, -16), P2(25.5, 6), P2(26.5, 30), P2(27, 56), P2(27.5, 80)], "#fff", 2.6, ' opacity=".35"') + pLine([P2(20, 30), P2(20.5, 56), P2(21, 82)], c.hairL, 1.1) + pLine([P2(17.5, 40), P2(18, 66), P2(18.5, 84)], c.hairL, .9);
+      if (HS === "frizz" || HS === "damaged") for (var fz = 0; fz < 16; fz++) { if ((fz * 7 + (sd > 0 ? 3 : 0)) % 5 === 1) continue;   // flyaways: short dry curls standing off the outline; damaged ends fork (split ends)
+        var fy = -20 + fz * 6.5, fx = (HS === "frizz" ? 29 + .42 * 29 * clamp((fy + 12) / 80) : 30 + fy * .1) + 1, w0 = Math.sin(fz * 2.3) * 3;
+        var fl = 4 + (fz * 13 % 7); g += '<path d="M' + f(sd * fx * k) + ' ' + f(fy) + ' q' + f(sd * fl * .6 * k) + ' ' + f(-4 - w0) + ' ' + f(sd * fl * k) + ' ' + f(-1 + w0 * .5) + ' t' + f(sd * fl * .7 * k) + ' ' + f(2 + w0 * .4) + '" stroke="' + c.hair + '" stroke-width=".9" fill="none" stroke-linecap="round"/>';
+        if (HS === "damaged" && fz > 9) g += pLine([[sd * (fx - 6) * k, fy + 14], [sd * (fx - 4) * k, fy + 22], [sd * (fx - 6.5) * k, fy + 26]], c.hairL, .9) + pLine([[sd * (fx - 4) * k, fy + 22], [sd * (fx - 1) * k, fy + 27]], c.hairL, .9);
+      }
       g += pLine([P2(26, -8), P2(28, 14), P2(31.5, 36), P2(33, 56), P2(35.5, 70)], c.hairL, 1.3) + pLine([P2(21, 24), P2(23.5, 44), P2(24.5, 62), P2(28, 76)], c.hairL, 1.1) + pLine([P2(19, 40), P2(19.5, 58), P2(21, 74)], c.hairL, .9) +
            pLine([P2(29, 30), P2(30.5, 50)], "#000", .8);
     });

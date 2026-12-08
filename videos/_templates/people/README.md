@@ -94,6 +94,8 @@ PERSON.front({ ..., outfit: { top: "shirt", tie: true, over: "labcoat", hat: nul
   same joints; `hair: "long"` (wavy hair over the shoulders, a side parting, a fringe) and `fem: true` (lashes, tinted lips,
   blush, softer shoulders, a waist, the bust, wider hips and seat, front and side), which work with any outfit, e.g.
   `{ base: "doctor", hair: "long", fem: true }`. Demo: `videos/person-demo/woman.html`. Keep it modest and clothed.
+  `hairStyle` (added for «مكواة الشعر», with `hair: "long"`): `"straight"` (flat, blunt ends, a shine), `"frizz"` (puffs out with
+  flyaways), `"damaged"` (dry flyaways and forked split ends), e.g. `{ base: "womanCasual", hairStyle: "frizz" }`.
 - **The parts:**
   - `top`: `sweater`, `tshirt` (bare forearms), `shirt` (collar, buttons, pocket, cuffs);
   - `over`: `labcoat`, `vest`, `apron`;
