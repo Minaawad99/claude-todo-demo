@@ -242,7 +242,7 @@ function hose(x, y, s, o) {
 
 // ════════ 5. TWO HOT PLATES, three-quarter view, steam rising; o.apart 0..1 moves them apart (air between, steam thins) ══
 function plates(x, y, s, o) {
-  o = o || {}; var t = now(), ap = o.apart || 0, out = "", d = lerp(82, 150, ap);
+  o = o || {}; var t = now(), ap = o.apart || 0, out = "", d = lerp(126, 170, ap);
   [-1, 1].forEach(function (sd) { var cx = sd * d;
     out += shadow(cx + 6, 40, 120, 18);
     out += solid(ell(cx, 18, 118, 40, 0, 40), "#f6f2ea", 2.4, 'uvs') + shape(ell(cx, 14, 78, 25, 0, 32), "#e8e1d3", 1.4) + vol(ell(cx, 14, 78, 25, 0, 32), 'uvin');
