@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@700;800&display=swap" rel="stylesheet"><style>body{margin:0;background:#eee5d0}svg{display:block}</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 640 1137"></svg>
+<script src="../../_templates/people/person.js"></script>
+<script src="../../lash-curler/sketch/draw.js"></script>
+<script src="draw.js"></script>
+<script>
+// «وحرّك عينك يمين وشمال بسرعة…» (line 19, about 5.3 s): the eye close-up darting left and right with arrows, then the
+// camera pulls back to him lying still (body grey = locked) with only the eyes moving, then the colour comes back.
+var Z = SP, W = 640, H = 1137, INK = "#2a2016", ORANGE = "#bd552f", OLIVE = "#5e653a";
+function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+function ease(x) { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+function lerp(a, b, k) { return a + (b - a) * k; }
+// the gaze: quick saccades left ↔ right (a real saccade is fast, then holds)
+function gaze(t) { var period = .55, ph = (t % (period * 2)) / period, k = ph < 1 ? ease(ph / .35) : 1 - ease((ph - 1) / .35); return lerp(-1, 1, k); }
+function arrow(x1, x2, y, k, col) { var d = x2 > x1 ? 1 : -1; return '<g opacity="' + k.toFixed(2) + '"><path d="M' + x1 + ' ' + y + ' H' + x2 + '" stroke="' + col + '" stroke-width="8" stroke-linecap="round"/><path d="M' + (x2 - d * 22) + ' ' + (y - 16) + ' L' + x2 + ' ' + y + ' L' + (x2 - d * 22) + ' ' + (y + 16) + '" fill="none" stroke="' + col + '" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>'; }
+function lab(px, py, lx, ly, txt, col, k) { var w = txt.length * 14 + 28; return '<g opacity="' + k.toFixed(2) + '"><path d="M' + px + ' ' + py + ' L' + lx + ' ' + ly + '" stroke="' + INK + '" stroke-width="1.8"/><circle cx="' + px + '" cy="' + py + '" r="5" fill="' + INK + '" stroke="#fff" stroke-width="1.5"/><rect x="' + (lx - w / 2) + '" y="' + (ly - 21) + '" width="' + w + '" height="40" rx="8" fill="' + col + '"/><text x="' + lx + '" y="' + (ly + 8) + '" text-anchor="middle" style="font:800 22px \'Noto Sans Arabic\';fill:#fbf8f1">' + txt + '</text></g>'; }
+function frame(t) {
+  window.__t = t; var out = Z.DEFS + LC.DEFS + '<rect width="640" height="1137" fill="#eee5d0"/>';
+  for (var gx = 0; gx <= 640; gx += 32) out += '<path d="M' + gx + ' 0 V1137" stroke="#ddd1b6"/>'; for (var gy = 0; gy <= 1137; gy += 32) out += '<path d="M0 ' + gy + ' H640" stroke="#ddd1b6"/>';
+  var g = gaze(t), pull = ease((t - 1.6) / 1.0), wake = ease((t - 3.6) / 1.4);
+  // A: the eye close-up (fades out as the camera pulls back)
+  if (pull < 1) {
+    var blink = t > 1.05 && t < 1.2 ? Math.sin((t - 1.05) / .15 * Math.PI) : 0;
+    var eye = LC.eyeFront(320, 520, 1.55, { curl: .6, look: [g * 2.2, 0], blink: blink });
+    out += '<g opacity="' + (1 - pull).toFixed(3) + '" transform="translate(320 520) scale(' + lerp(1, .4, pull).toFixed(3) + ') translate(-320 -520)">' + eye +
+      arrow(250, 90, 820, g < 0 ? 1 : .35, ORANGE) + arrow(390, 550, 820, g > 0 ? 1 : .35, ORANGE) + '</g>';
+  }
+  // B: lying still, grey (locked); only the eyes dart; then the colour climbs back
+  if (pull > 0) {
+    var S = Z.sleeper(-30, 700, 1.75, { eyes: 1.15, look: [g, -.3], brows: "worried", wake: lerp(0, 1, wake), keepHead: 1 });
+    out += '<g opacity="' + pull.toFixed(3) + '">' + S.svg +
+      arrow(S.head[0] - 30, S.head[0] - 110, S.head[1] - 130, (g < 0 ? 1 : .35) * (1 - wake), ORANGE) + arrow(S.head[0] + 30, S.head[0] + 110, S.head[1] - 130, (g > 0 ? 1 : .35) * (1 - wake), ORANGE) +
+      lab(S.head[0] + 6, S.head[1] - 18, 200, 260, "العين شغالة", OLIVE, ease((t - 2.4) / .4)) + lab(460, 600, 460, 430, "الجسم مقفول", "#6d6a64", ease((t - 2.8) / .4) * (1 - wake)) + '</g>';
+  }
+  document.getElementById("s").innerHTML = out;
+}
+window.render = frame; frame(+(new URLSearchParams(location.search).get("t") || 0));
+</script></body></html>

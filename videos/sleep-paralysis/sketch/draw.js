@@ -118,6 +118,7 @@ function sleeper(x, y, s, o) {
   if (wk != null) {   // waking from the toe: grey body, the colour climbing from the feet (x ≈ 480) to the head (x ≈ 40)
     var fx = lerp(520, -40, ease(wk)), id = "wv" + (++CID);
     body = '<g style="filter:grayscale(.9) brightness(.85)">' + body + '</g><clipPath id="' + id + '"><rect x="' + f(fx) + '" y="-300" width="800" height="500"/></clipPath><g clip-path="url(#' + id + ')">' + body + '</g>' +
+      (o.keepHead ? '<clipPath id="' + id + 'h"><rect x="-60" y="-300" width="172" height="500"/></clipPath><g clip-path="url(#' + id + 'h)">' + body + '</g>' : '') +
       (wk < .98 ? '<ellipse cx="' + f(fx) + '" cy="-40" rx="16" ry="70" fill="url(#spglow)"/>' : '');
   }
   out += b.back + body;
