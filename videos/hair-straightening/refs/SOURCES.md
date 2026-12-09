@@ -20,3 +20,8 @@
 ## Drawings
 `sketch/draw.js` (module `HS`, built on `LC` from `videos/lash-curler/sketch/draw.js`), review page `sketch/review.html` + `sketch/panels.js`, sheet `review-drawings.jpg`.
 People: the shared person kit (the woman, her hands on the phone).
+
+## Sound
+Narrator: Gemini TTS, voice Puck (`style.txt`). No music. Effects: the «اسكتش» kit in `videos/_templates/sketch/sfx/`
+(Pixabay: «Paper Flipping» koiroylers 351981, «Paper Slide Short» oxidvideos 478835, «Pencil on Paper Scribble 2» 68772,
+«Minimal Ding SFX» virtual_vibes 383725) and synthesized ones from `videos/audio/sfx.py` (steam, drips, ticks, pops, snips).
