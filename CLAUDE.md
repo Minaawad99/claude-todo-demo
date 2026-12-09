@@ -1,6 +1,11 @@
 # إيه الحكاية؟ — project notes for Claude
 
 - Talk to the user in Egyptian Arabic.
+- **Clients and agreements live in the private repo `Minaawad99/claude-media`, folder `clients/`** (start with its
+  `README.md`; `prices.md` has the fixed prices). Whenever the user talks about a client, a price quote, or someone who
+  messaged asking for a video, the kit or the course: attach that repo (`add_repo` with push access), read the
+  client's file first, and update it there when something new is agreed. Never copy client names or prices into this
+  repo: it is public.
 - **People in every video, in every skill (sketch, animation, story-2d, law, and any skill made later): always the shared
   person kit** `videos/_templates/people/person.js`, following its `README.md` (demo `videos/person-demo/`). It gives real
   proportions, joints hidden in flowing limbs, straight reaching arms, five-finger hands and a face that acts; front view
