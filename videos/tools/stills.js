@@ -8,7 +8,7 @@ const { execFileSync } = require('child_process');
   await p.goto('file://' + html); await p.waitForTimeout(800);
   let prev = null, run = 0, n = 0;
   for (let t = a; t <= b; t += 1 / 30) {
-    await p.evaluate(t => window.renderAt(t), t);
+    await p.evaluate(async t => { window.renderAt(t); if (window.FRAME_READY) await window.FRAME_READY(); }, t);
     const g = execFileSync('ffmpeg', ['-v', 'error', '-i', '-', '-vf', 'scale=135:240,format=gray', '-f', 'rawvideo', '-'], { input: await p.screenshot({ type: 'png' }) });
     if (prev) { let s = 0; for (let i = 0; i < g.length; i++) s += Math.abs(g[i] - prev[i]); if (s / g.length < 0.25) run++; else { if (run > MAX * 30) { console.log('still', (t - run / 30).toFixed(2) + 's', (run / 30).toFixed(2) + 's'); n++; } run = 0; } }
     prev = g;

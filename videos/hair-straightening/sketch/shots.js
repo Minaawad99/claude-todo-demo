@@ -10,6 +10,21 @@ function chip(txt, x, y, col, k, sz) { k = pop(k == null ? 1 : k); if (k <= 0) r
 function q(x, y, k, sz) { return G("", T("؟", x, y, sz || 140, ORANGE, 800), clamp(k == null ? 1 : k)); }
 var GOLD = "#b08a12", TEAL = "#4f8a7a";
 
+// ── the woman's clips (Higgsfield / Gemini video from the user's character pictures, ../clips/, frames by clips/extract.sh) ──
+// vid(name, seconds into the clip, {x, y, w, W, H}): the frame at that moment as an <image>, 9:16, centred by default
+var CLIPS = { iron: 141, teary: 141, flip: 188, jar: 240, side: 188 };
+function vid(name, ct, o) { o = o || {}; var n = CLIPS[name], i = Math.max(1, Math.min(n, Math.floor(ct * 24) + 1)), W0 = o.W || 640, H0 = o.H || 786,
+  w = o.w || W0, h = w * 16 / 9, x = o.x == null ? (W0 - w) / 2 : o.x, y = o.y == null ? (H0 - h) / 2 : o.y;
+  return '<image href="../clips/frames/' + name + '/' + ("000" + i).slice(-4) + '.jpg" x="' + f(x) + '" y="' + f(y) + '" width="' + f(w) + '" height="' + f(h) + '" preserveAspectRatio="none"/>'; }
+// render tools call this after each renderAt: wait until every new clip frame on the page has loaded
+window.FRAME_READY = function () {
+  var ims = [].slice.call(document.querySelectorAll("svg image")).filter(function (im) { return !im.__seen; });
+  return Promise.all(ims.map(function (im) { im.__seen = 1; return new Promise(function (r) { var to = setTimeout(r, 4000); im.addEventListener("load", function () { clearTimeout(to); r(); }); im.addEventListener("error", function () { clearTimeout(to); r(); }); }); }))
+    .then(function () { return new Promise(function (r) { requestAnimationFrame(function () { requestAnimationFrame(r); }); }); });
+};
+function chunkT(i, c) { var l = LN[i], ch = window.CHUNKS[i]; return l.start + (l.end - l.start) * (ch[c] || 0); }
+function tearT(t) { return Math.min(5.8, .6 + (t - chunkT(14, 1)) * .9); }   // the watering-eyes clip runs on from line 15 into the link hook
+
 // the woman (person kit, dark salon cape), the iron at her lock
 function happy(o) { return H.woman(320, 300, 4.3, Object.assign({ mood: "happy", iron: 1, ix: -7, iy: 9.5 }, o || {})); }
 function teary(o) { return H.woman(320, 300, 4.3, Object.assign({ mood: "teary", vapor: 1, vx: 3 }, o || {})); }
@@ -57,7 +72,7 @@ function calendar(x, y, txt, col, k) { k = pop(k); if (k <= 0) return "";
   var s = '<rect x="-62" y="-50" width="124" height="112" rx="10" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2.6"/><rect x="-62" y="-50" width="124" height="30" rx="8" fill="' + col + '" stroke="' + INK + '" stroke-width="2.6"/><path d="M-34 -60 V-40 M34 -60 V-40" stroke="' + INK + '" stroke-width="6" stroke-linecap="round"/>';
   for (var r = 0; r < 3; r++) for (var c = 0; c < 5; c++) s += '<rect x="' + (-50 + c * 21) + '" y="' + (-12 + r * 22) + '" width="15" height="14" rx="2" fill="#e8dfcb"/>';
   return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k) + ')', s + T(txt, 0, 92, 26, col, 800)); }
-shot(10, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + happy({ iron: 0 }) + calendar(520, 130, "شهور", ORANGE, at(u, .2, .3)) + q(110, 160, at(u, .5, .3), 110); }, { tr: "out" });
+shot(10, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + vid("flip", 4.7 + u) + calendar(520, 130, "شهور", ORANGE, at(u, .2, .3)) + q(110, 160, at(u, .5, .3), 110); }, { tr: "out" });
 // 11 · what straightens it isn't the keratin… usually formaldehyde
 shot(11, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + H.bottle(320, 470, 1.05, { vapor: 1, mol: 1 }) + label(320, 520, 520, 660, "كيراتين", OLIVE, at(u, .2, .5), 24); });
 shot([11, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + H.bottle(320, 470, 1.05, { vapor: 1, mol: 1 }) + label(320, 520, 520, 660, "كيراتين", OLIVE, 1, 24) + cross(520, 650, 1.3, at(u, .1, .5)); });
@@ -71,14 +86,14 @@ shot(13, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + H.collar(29
 shot([13, 1], fly(W, [300, 300, 1.4], 1.8), function (u, d, t) { return pp() + H.collar(290, 450, .92) + chip("واقفة", 470, 150, ORANGE, at(u, .6, .3)); });
 // 14 · the heat turns it into vapour… that burns your eyes and throat
 shot(14, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + ironing(.45, 300) + H.steam(300, 300, 1.2, 8, 1); }, { tr: "out" });
-shot([14, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + teary({ vx: 3 + 1.5 * at(u, 0, d) }) + chip("بخار", 120, 140, BLUE, at(u, .2, .3)); });
-shot([14, 2], fly(W, [310, 340, 1.4], 1.8), function (u, d, t) { return pp() + teary() + label(286, 300, 110, 180, "العين", ORANGE, at(u, .5, .5), 24) + label(320, 410, 520, 520, "الزور", ORANGE, at(u, 1.1, .5), 24); });
+shot([14, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + vid("teary", tearT(t)) + chip("بخار", 120, 140, BLUE, at(u, .2, .3)); });
+shot([14, 2], fly(W, [310, 270, 1.4], 1.8), function (u, d, t) { return pp() + vid("teary", tearT(t)) + label(282, 206, 200, 110, "العين", ORANGE, at(u, .5, .5), 24) + label(320, 336, 430, 430, "الزور", ORANGE, at(u, 1.1, .5), 24); });
 // 15 · and that vapour isn't the worst part
-shot(15, fly([310, 340, 1.4], W, 1.8), function (u, d, t) { return pp() + teary() + chip("مش أخطر حاجة", 320, 700, ORANGE, at(u, .3, .3), 24); });
+shot(15, fly([310, 270, 1.4], W, 1.8), function (u, d, t) { return pp() + vid("teary", tearT(t)) + chip("مش أخطر حاجة", 320, 640, ORANGE, at(u, .3, .3), 24); });
 // 16–17 · the link-in-bio hook: the drawing blurs, a phone comes up in her hand and a finger taps the link; then back
-function hookScene() { return pp() + teary(); }
-shot(16, still(W[0], W[1], W[2]), function (u, d, t) { return LINKHOOK.frame(hookScene(), u, { phase: "in" }); });
-shot(17, still(W[0], W[1], W[2]), function (u, d, t) { return LINKHOOK.frame(hookScene(), u, { phase: "out" }); });
+function hookScene(t) { return pp() + vid("teary", tearT(t)); }
+shot(16, still(W[0], W[1], W[2]), function (u, d, t) { return LINKHOOK.frame(hookScene(t), u, { phase: "in" }); });
+shot(17, still(W[0], W[1], W[2]), function (u, d, t) { return LINKHOOK.frame(hookScene(t), u, { phase: "out" }); });
 // «طب والفرد الكيميائي اللي بيقعد على طول؟» — a relaxer jar
 shot([17, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + H.jar(300, 450, 1.15) + q(520, 200, at(u, .4, .3)); });
 // 18 · it breaks the strong bonds themselves; that part never curls again
@@ -108,26 +123,33 @@ shot([22, 2], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + H.kidn
 shot([22, 3], fly(W, [360, 400, 1.25], 1.8), function (u, d, t) { return pp() + H.kidney(360, 400, 1.15, { hurt: at(u, .1, .8) }) + label(400, 300, 520, 140, "الكلى", ORANGE, 1, 26) + chip("حالات أذى", 220, 690, ORANGE, at(u, .6, .3)); });
 // 23 · bottom line: straighten less, read the ingredients, stop if it burns
 var TIPS = [["قللي الفرد", OLIVE], ["اقري المكونات", BLUE], ["لو حرقان: وقّفي", ORANGE]];
-function tips(i, u0) { var s = ""; for (var k = 0; k < TIPS.length; k++) if (k <= i) s += chip(TIPS[k][0], 330, 560 + k * 66, TIPS[k][1], k === i ? at(u0, 0, .3) : 1, 22) + check(140, 560 + k * 66, .45, k === i ? at(u0, .2, .5) : 1, INK); return s; }
-function calm() { return H.woman(320, 230, 3.6, { mood: "happy" }); }
-shot(23, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + calm(); }, { tr: "out" });
-shot([23, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + calm() + tips(0, u); });
-shot([23, 2], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + calm() + tips(1, u); });
-shot([23, 3], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + calm() + tips(2, u); });
+function tips(i, u0) { var s = ""; for (var k = 0; k < TIPS.length; k++) if (k <= i) s += chip(TIPS[k][0], 330, 600 + k * 62, TIPS[k][1], k === i ? at(u0, 0, .3) : 1, 22) + check(140, 600 + k * 62, .45, k === i ? at(u0, .2, .5) : 1, INK); return s; }
+function calm(t) { return vid("jar", 1.2 + (t - LN[23].start), { y: -250 }); }
+shot(23, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + calm(t); }, { tr: "out" });
+shot([23, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + calm(t) + tips(0, u); });
+shot([23, 2], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + calm(t) + tips(1, u); });
+shot([23, 3], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + calm(t) + tips(2, u); });
 // 24 · the oddest: shoulder-length ends are about two years old, and every treatment stays with them
-shot(24, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + H.hairAge(400, 250, 4.2); }, { tr: "out" });
-shot([24, 2], fly(W, [340, 480, 1.35], 1.8), function (u, d, t) { return pp() + H.hairAge(400, 250, 4.2) + chip("سنتين", 470, 680, ORANGE, at(u, .9, .3), 26); });
-shot([24, 3], still(340, 480, 1.35), function (u, d, t) { var n = Math.min(4, Math.floor(u / .3) + 1), s = "";
-  for (var i = 0; i < n; i++) s += chip("فردة", 470, 420 + i * 46, i % 2 ? GOLD : ORANGE, 1, 18);
-  return pp() + H.hairAge(400, 250, 4.2) + chip("سنتين", 470, 680, ORANGE, 1, 26) + s; });
+var SIDE = { x: 100, y: -200 };
+function ruler(k) { k = clamp(k); if (k <= 0) return ""; var x = 165, y0 = 60, y1 = 745, s = draw("M" + x + " " + y0 + " L" + x + " " + y1, k, INK, 3);
+  for (var i = 0; i <= 24; i++) { var q = i / 24; if (q > k) break; var y = lerp(y0, y1, q), big = i % 6 === 0;
+    s += '<path d="M' + x + ' ' + f(y) + ' h' + (big ? 18 : 9) + '" stroke="' + INK + '" stroke-width="' + (big ? 2.6 : 1.4) + '"/>';
+    if (big) s += T(["الجذر", "٦ شهور", "سنة", "سنة ونص", "سنتين"][i / 6], x - 10, y + 8, 22, INK, 800, "end").replace('<text ', '<text paint-order="stroke" stroke="' + PAPER + '" stroke-width="6" stroke-linejoin="round" '); }
+  return s; }
+function sideAt(t) { return vid("side", (t - LN[24].start) * 1.1, SIDE); }
+shot(24, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + sideAt(t) + ruler(at(u, .3, 2.0)); }, { tr: "out" });
+shot([24, 2], fly(W, [345, 520, 1.15], 1.8), function (u, d, t) { return pp() + sideAt(t) + ruler(1) + '<circle cx="215" cy="720" r="' + f(26 + 3 * Math.sin(t * 3)) + '" fill="none" stroke="' + ORANGE + '" stroke-width="4" stroke-dasharray="7 5"/>' + chip("سنتين", 330, 700, ORANGE, at(u, .9, .3), 26); });
+shot([24, 3], still(345, 520, 1.15), function (u, d, t) { var n = Math.min(4, Math.floor(u / .3) + 1), s = "";
+  for (var i = 0; i < n; i++) s += chip("فردة", 470, 450 + i * 46, i % 2 ? GOLD : ORANGE, 1, 18);
+  return pp() + sideAt(t) + ruler(1) + '<circle cx="215" cy="720" r="' + f(26 + 3 * Math.sin(t * 3)) + '" fill="none" stroke="' + ORANGE + '" stroke-width="4" stroke-dasharray="7 5"/>' + chip("سنتين", 330, 700, ORANGE, 1, 26) + s; });
 
 // ── opening card, bumper and summary art ──
 window.SCENE = window.SCENE || {};
 SCENE.intro = function (svg, t, li) {
   // line 0: after the keratin, silky hair and the iron. line 1: eyes watering, the steam. line 2: the bottle and its vapour
   var s = Z.DEFS + H.DEFS;
-  if (li === 0) s += H.woman(304, 250, 4.0, { mood: "happy", iron: 1, ix: -7, iy: 9.5 });
-  else if (li === 1) s += H.woman(304, 250, 4.0, { mood: "teary", vapor: 1, vx: 4.5, iron: 1, ix: 7, iy: 10 });
+  if (li === 0) s += vid("iron", (t - LN[0].start) * 1.6, { W: 608, H: 660 });
+  else if (li === 1) s += vid("teary", 1.0 + (t - LN[1].start) * 1.3, { W: 608, H: 660 });
   else s += H.bottle(304, 380, 1.0, { vapor: 1, mol: 1 }) + T("؟", 500, 200, 120, ORANGE, 800);
   return s;
 };

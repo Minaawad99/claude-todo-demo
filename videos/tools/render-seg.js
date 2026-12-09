@@ -16,7 +16,7 @@ const [, , html, dir, segS, nW] = process.argv; const FPS = +(process.env.FPS ||
     for (;;) { const k = todo.shift(); if (k == null) break;
       const out = path.join(dir, 'seg-' + String(k).padStart(3, '0') + '.mp4'), tmp = out + '.part.mp4', a = k * per, z = Math.min(N, a + per);
       const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-profile:v', 'high', '-level', '4.2', '-preset', 'medium', '-crf', '15', '-pix_fmt', 'yuv420p', '-r', String(FPS), '-g', String(FPS * 2), tmp], { stdio: ['pipe', 'inherit', 'inherit'] });
-      for (let i = a; i < z; i++) { await pg.evaluate(t => renderAt(t), i / FPS); const buf = await pg.screenshot({ type: 'jpeg', quality: 100 }); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r)); }
+      for (let i = a; i < z; i++) { await pg.evaluate(async t => { renderAt(t); if (window.FRAME_READY) await window.FRAME_READY(); }, i / FPS); const buf = await pg.screenshot({ type: 'jpeg', quality: 100 }); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r)); }
       ff.stdin.end(); await new Promise(r => ff.on('close', r)); fs.renameSync(tmp, out); console.log('segment', k, 'done'); }
     await pg.close();
   }
