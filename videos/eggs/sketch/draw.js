@@ -275,14 +275,14 @@ function pillPack(o) {
 // runners drawn with the shared person kit (PERSON.side + walkPose), one ahead breaking the tape. k 0..1 the race.
 function race(k, o) {
   o = o || {}; var g = "", t = now();
-  g += '<path d="M-330 -40 L330 -40 L330 210 L-330 210 Z" fill="#c9765a" stroke="' + INK + '" stroke-width="2"/>' + '<path d="M-330 -40 L330 -40 L330 210 L-330 210 Z" fill="url(#brs)"/>';
+  g += '<path d="M-330 -40 L330 -40 L330 250 L-330 250 Z" fill="#c9765a" stroke="' + INK + '" stroke-width="2"/>' + '<path d="M-330 -40 L330 -40 L330 250 L-330 250 Z" fill="url(#brs)"/>';
   for (var l = 0; l < 6; l++) g += line([[-330, -40 + l * 50], [330, -40 + l * 50]], "#f3e9da", 2.4);
   g += '<rect x="196" y="-40" width="14" height="250" fill="#fff"/>' + (function () { var s = ""; for (var y = -40; y < 210; y += 14) s += '<rect x="' + (196 + ((y / 14) % 2 ? 7 : 0)) + '" y="' + y + '" width="7" height="7" fill="' + INK + '"/>'; return s; })();
   if (typeof PERSON === "undefined") return g;
-  var lanes = [[0, 0], [70, .3], [140, .55], [205, .15]], P = [];
-  lanes.forEach(function (ln, i) { var lead = i === 2, x = lerp(-280, lead ? 230 : 120 - i * 18, cl(k)) - ln[1] * 40, ph = t * 9 + i * 1.7, w = PERSON.walkPose(ph, 1);
-    var oo = { x: x, s: .62, outfit: { base: "casual", colors: { shirt: ["#4a6f8a", "#5e653a", "#bd552f", "#7f97a6", "#c9a77c"][i], shirtD: "#3a3a3a" } }, face: { mouth: lead ? "grin" : "open", brows: lead ? "raised" : "worried" } };
-    Object.assign(oo, w); oo.y = PERSON.sideHipY(oo, ln[0] + 20) ; P.push([ln[0], PERSON.side(oo).svg]); });
+  var lanes = [[10, .3], [75, .55], [140, .15], [205, 0]], P = [];
+  lanes.forEach(function (ln, i) { var lead = i === 3, x = lerp(-280, lead ? 230 : 120 - i * 18, cl(k)) - ln[1] * 40, ph = t * 11 + i * 1.7, w = PERSON.runPose(ph, 1);
+    var oo = { x: x, s: .62, lean: w.lean, legs: w.legs, arms: w.arms, outfit: { base: "casual", colors: { shirt: ["#4a6f8a", "#5e653a", "#7f97a6", "#bd552f"][i], shirtD: "#3a3a3a" } }, face: { mouth: lead ? "grin" : "open", brows: lead ? "raised" : "worried" } };
+    oo.y = PERSON.sideHipY(oo, ln[0] + 20) + w.bob * .62; P.push([ln[0], PERSON.side(oo).svg]); });
   P.sort(function (a, b) { return a[0] - b[0]; }).forEach(function (p) { g += p[1]; });
   return g;
 }

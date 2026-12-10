@@ -422,6 +422,13 @@ function walkPose(ph, amp) {   // a walking cycle: ph in radians, both legs and 
   function leg(p) { var sw = Math.sin(p), k = Math.max(0, Math.sin(p + 2.07));   /* the knee bends most just after toe-off, straight while the foot is on the floor */ return { hip: 19 * sw * amp, knee: (6 + 58 * k * k) * amp, ankle: (sw > 0 ? -8 * sw : 14 * -sw) * amp }; }
   return { legs: [leg(ph), leg(ph + Math.PI)], arms: [{ sh: -20 * Math.sin(ph) * amp, el: (16 + 10 * Math.max(0, -Math.sin(ph))) * amp + 6, hand: "relaxed" }, { sh: 20 * Math.sin(ph) * amp, el: (16 + 10 * Math.max(0, Math.sin(ph))) * amp + 6, hand: "relaxed" }] };
 }
+function runPose(ph, amp) {   // a running cycle for side(): bigger thigh swing, the swing knee folds high under the seat, a flight phase,
+  // arms bent near 90° pumping against the legs with loose fists; use with lean ≈ 10–14 and the returned bob added to the hip height (added for «البويضات»)
+  amp = amp == null ? 1 : amp;
+  function leg(p) { var sw = Math.sin(p), sw2 = Math.max(0, Math.sin(p + 1.9)); return { hip: (8 + 36 * sw) * amp, knee: (14 + 96 * sw2 * sw2) * amp, ankle: (sw > 0 ? -14 * sw : 18 * -sw) * amp }; }
+  return { legs: [leg(ph), leg(ph + Math.PI)], lean: 12 * amp, bob: -7 * amp * Math.abs(Math.cos(ph)),
+    arms: [{ sh: -42 * Math.sin(ph) * amp, el: 88 + 8 * Math.sin(ph), hand: "fist" }, { sh: 42 * Math.sin(ph) * amp, el: 88 - 8 * Math.sin(ph), hand: "fist" }] };
+}
 function personSide(o) {
   var c = {}, k; for (k in PSN) c[k] = PSN[k];
   var OF = pOutfit(o, c);
@@ -575,7 +582,7 @@ function handHold(r, s, o) {
     hNail([[x0 + 26 * k, ty - 12 * k], [x0 + 44 * k, ty - 12 * k], [x0 + 49 * k, ty - 3 * k], [x0 + 42 * k, ty + 6 * k], [x0 + 26 * k, ty + 4 * k]], c) + hLine([[x0 + 4 * k, ty - 4 * k], [x0 + 8 * k, ty + 18 * k]], c.skinD, 1.3, .7);
   return { back: D.defs + back, front: front };
 }
-var API = { handTap: handTap, handHold: handHold, outfits: OUTFITS, front: person, side: personSide, walkPose: walkPose, sideHipY: sideHipY, mix: personMix, sofaFront: sofaFront, hand: pHand, head: pHead, colors: PSN,
+var API = { handTap: handTap, handHold: handHold, outfits: OUTFITS, front: person, side: personSide, walkPose: walkPose, runPose: runPose, sideHipY: sideHipY, mix: personMix, sofaFront: sofaFront, hand: pHand, head: pHead, colors: PSN,
   setInk: function (c) { INK = c; } };
 window.PERSON = API;
 [["person", person], ["personSide", personSide], ["walkPose", walkPose], ["sideHipY", sideHipY], ["personMix", personMix], ["sofaFront", sofaFront], ["pHand", pHand], ["pHead", pHead], ["PSN", PSN]].forEach(function (q) { if (!(q[0] in window)) window[q[0]] = q[1]; });

@@ -21,6 +21,7 @@ It is self-contained (its own helpers) and exposes `window.PERSON`:
 | `PERSON.front(o)` | the person from the front or three-quarter: sitting, standing, reaching, pointing, the hand on the forehead |
 | `PERSON.side(o)` | the same person in profile: walking, bending, lying down (`rot: -90` = flat on his back) |
 | `PERSON.walkPose(phase, amp)` | a walking cycle for `side()`: legs and arms for one phase (radians) |
+| `PERSON.runPose(phase, amp)` | a running cycle for `side()`: forward lean, high knee fold, a flight bob (`bob`, add it to `y`), arms bent and pumping with fists (added for «البويضات») |
 | `PERSON.sideHipY(o, floorY)` | the hip height that puts the lower foot exactly on the floor (no sinking, no floating) |
 | `PERSON.mix(a, b, k)` | tween two `front()` poses |
 | `PERSON.sofaFront(cx, floorY, w, s)` | a sofa at the same scale |
