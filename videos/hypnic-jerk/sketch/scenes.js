@@ -1,0 +1,389 @@
+window.CHUNKS = [[0.0, 0.641], [0.0, 0.5116], [0.0, 0.5417], [0.0, 0.4194], [0.0, 0.4521, 0.6712], [0.0, 0.5625], [0.0, 0.5366], [0.0, 0.5], [0.0], [0.0, 0.1687, 0.4699, 0.6747, 0.8072], [0.0, 0.439, 0.7561], [0.0, 0.4186], [0.0, 0.4783, 0.8043], [0.0, 0.5], [0.0, 0.2826, 0.5652], [0.0, 0.3662, 0.7606, 0.8451, 0.9296], [0.0], [0.0, 0.3438, 0.4688, 0.5938], [0.0, 0.6585], [0.0, 0.2105, 0.6842, 0.7368], [0.0, 0.3725, 0.6471], [0.0, 0.1829, 0.4512, 0.6341, 0.9146], [0.0, 0.2593, 0.6481], [0.0, 0.3, 0.5857, 0.8857], [0.0], [0.0, 0.6304]];
+/* «إيه الحكاية؟» — «الرسم الهندسي» drawing helpers. build.py puts this file in front of the episode's shots.js, so every
+   name here is in scope for the shots. The panel world is 640×786 (portrait, the panel's own aspect); a shot's camera
+   [cx, cy, zoom] picks what is in view. Everything is redrawn every frame from t, so the render is deterministic.
+   Rules from the reference (videos/_reference/tabizzay/STYLE.md):
+   - no hard cuts: a shot crossfades into the next (tr: "fade"), or the camera flies into a detail ("in") or back out ("out");
+   - the frame never shakes (user's rule after viewers complained): the camera holds still and moves only in eased ~1.8 s flies in or out (fly / still); motion comes from the drawing (pulses, flows, things appearing);
+   - a thing appears grey and faint first, then takes its colour (appear); the part being talked about takes the accent
+     colour, often swept along its length (sweep), while the rest dims (dim). */
+var LN = window.TIMING.lines;
+function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+function ease(x) { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+function lerp(a, b, k) { return a + (b - a) * k; }
+function pop(u) { if (u <= 0) return 0; if (u < 0.22) return 1.1 * ease(u / 0.22); if (u < 0.36) return lerp(1.1, 1, (u - 0.22) / 0.14); return 1; }
+function hash(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function f(n) { return (+n).toFixed(1); }
+// k ramps 0→1 over dur seconds starting at u0 (u = seconds into the shot)
+function at(u, u0, dur) { return ease((u - u0) / (dur || 0.4)); }
+
+// palette measured from the reference videos
+var INK = "#2a2016", PAPER = "#eee5d0", ORANGE = "#bd552f", BLUE = "#4a6f8a", OLIVE = "#5e653a",
+    SKIN = "#d9a186", SKIN2 = "#b77a5c", BROWN = "#8f4f34", BEIGE = "#d8ccae", GREY = "#c6c6c0", KHAKI = "#c0b49c", TAN = "#ddd2b8", MUTE = "#8f8576";
+
+// ── primitives ──
+function R(x, y, w, h, fill, sw, rx, ex) { return '<rect x="' + f(x) + '" y="' + f(y) + '" width="' + f(w) + '" height="' + f(h) + '"' + (rx ? ' rx="' + rx + '"' : "") + ' fill="' + fill + '" stroke="' + INK + '" stroke-width="' + (sw == null ? 2 : sw) + '"' + (ex || "") + '/>'; }
+function C(x, y, r, fill, sw) { return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" fill="' + fill + '" stroke="' + INK + '" stroke-width="' + (sw == null ? 2 : sw) + '"/>'; }
+function P(d, fill, sw, ex) { return '<path d="' + d + '" fill="' + (fill || "none") + '" stroke="' + INK + '" stroke-width="' + (sw == null ? 2 : sw) + '" stroke-linejoin="round"' + (ex || "") + '/>'; }
+function T(text, x, y, sz, col, w, anchor) { return '<text x="' + f(x) + '" y="' + f(y) + '" text-anchor="' + (anchor || "middle") + '" style="font:' + (w || 700) + ' ' + sz + 'px Noto Sans Arabic;fill:' + (col || INK) + '">' + text + '</text>'; }
+function N(text, x, y, sz, col, anchor) { return '<text x="' + f(x) + '" y="' + f(y) + '" text-anchor="' + (anchor || "middle") + '" style="font:800 ' + sz + 'px Noto Serif;fill:' + (col || INK) + ';direction:ltr">' + text + '</text>'; }
+function paper() { return '<rect x="-2000" y="-2000" width="4640" height="4800" fill="' + PAPER + '"/><rect x="-2000" y="-2000" width="4640" height="4800" fill="url(#grid)"/>'; }
+function hatch(d) { return '<path d="' + d + '" fill="url(#hatch)" stroke="none"/>'; }
+function G(tr, inner, op) { return '<g' + (tr ? ' transform="' + tr + '"' : "") + (op != null && op < 1 ? ' opacity="' + op.toFixed(3) + '"' : "") + '>' + inner + '</g>'; }
+
+// ── the motion vocabulary ──
+// appear: grey and faint first, then full colour (reference: every new thing). k 0..1
+function appear(k, inner) { k = clamp(k); if (k <= 0) return ""; return '<g opacity="' + (0.3 + 0.7 * k).toFixed(3) + '" style="filter:saturate(' + k.toFixed(3) + ')">' + inner + '</g>'; }
+// dim: the parts not being talked about fade back to a ghost. k 0..1 (1 = dimmed)
+function dim(k, inner) { k = clamp(k); return '<g opacity="' + (1 - 0.65 * k).toFixed(3) + '" style="filter:saturate(' + (1 - 0.8 * k).toFixed(3) + ')">' + inner + '</g>'; }
+// sweep: show `inner` only inside a box that grows from one side (a colour running along a shaft, a fill rising). dir: "r" "l" "u" "d"
+var CLIPN = 0;
+function sweep(x, y, w, h, k, dir, inner) {
+  k = clamp(k); if (k <= 0) return ""; var id = "sw" + (++CLIPN), cx = x, cy = y, cw = w, ch = h;
+  if (dir === "l") { cx = x + w * (1 - k); cw = w * k; } else if (dir === "u") { cy = y + h * (1 - k); ch = h * k; } else if (dir === "d") ch = h * k; else cw = w * k;
+  return '<clipPath id="' + id + '"><rect x="' + f(cx) + '" y="' + f(cy) + '" width="' + f(cw) + '" height="' + f(ch) + '"/></clipPath><g clip-path="url(#' + id + ')">' + inner + '</g>';
+}
+// draw: a line drawing itself along its path. k 0..1
+function draw(d, k, col, w, ex) { k = clamp(k); if (k <= 0) return ""; return '<path d="' + d + '" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + (1 - k).toFixed(4) + '" fill="none" stroke="' + (col || INK) + '" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round"' + (ex || "") + '/>'; }
+// leader-line label: dot on the part, the line draws out, then the name fades in. Name coloured like the caption key word.
+function label(px, py, lx, ly, text, col, k, sz) {
+  k = clamp(k == null ? 1 : k); if (k <= 0) return ""; col = col || INK; sz = sz || 20;
+  var ex = lerp(px, lx, clamp(k * 1.6)), ey = lerp(py, ly, clamp(k * 1.6)), left = lx < px, tx = lx + (left ? -7 : 7), ty = ly + sz * 0.35;
+  var s = '<circle cx="' + f(px) + '" cy="' + f(py) + '" r="3.5" fill="' + INK + '"/><path d="M' + f(px) + ' ' + f(py) + ' L' + f(ex) + ' ' + f(ey) + '" stroke="' + INK + '" stroke-width="1.3"/>';
+  if (k > 0.55) s += '<g opacity="' + f(clamp((k - 0.55) / 0.3)) + '">' + T(text, tx, ty, sz, col, 700, left ? "start" : "end").replace('<text ', '<text paint-order="stroke" stroke="' + PAPER + '" stroke-width="6" stroke-linejoin="round" ') + '</g>';   // a paper halo so the name reads over the drawing («الولادة»)   // RTL: "start" is the right-hand end
+  return s;
+}
+function callout(n, x, y, k, r) { k = pop(k == null ? 1 : k); if (k <= 0) return ""; r = r || 15; return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k) + ')', '<circle r="' + r + '" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="1.6"/>' + N(n, 0, r * 0.38, r * 1.05, INK)); }
+// ✗ for the wrong idea, ✓ for the right one: both write themselves in
+function cross(x, y, s, k) { k = clamp(k == null ? 1 : k); if (k <= 0) return ""; s = s || 1; return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + s + ')', draw("M-26 -26 L26 26", k * 2, ORANGE, 9) + draw("M26 -26 L-26 26", k * 2 - 1, ORANGE, 9)); }
+function check(x, y, s, k, col) { k = clamp(k == null ? 1 : k); if (k <= 0) return ""; s = s || 1; return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + s + ')', draw("M-24 2 L-8 18 L26 -20", k, col || INK, 7)); }
+// a number counting up, formatted with thousands commas: count(24000000000, k)
+function count(to, k, dec) { var v = to * ease(k); return v.toFixed(dec || 0).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+// a big serif number with its unit under it (reference: «100 / كيلو في الساعة», «0 / موجة زيادة في الثانية»)
+function bigNum(text, unit, x, y, k, col, sz) { k = clamp(k == null ? 1 : k); if (k <= 0) return ""; sz = sz || 56; return appear(k, N(text, x, y, sz, col || INK) + (unit ? T(unit, x, y + sz * 0.5, sz * 0.32, INK, 600) : "")); }
+// a number in a framed box (reference: «0 / موجة في الثانية» in a thin box, «100,000 V» dark tag when dark=true)
+function numBox(text, x, y, k, sz, dark) {
+  k = pop(k == null ? 1 : k); if (k <= 0) return ""; sz = sz || 26; var w = text.length * sz * 0.6 + 28;
+  return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k) + ')', '<rect x="' + f(-w / 2) + '" y="' + f(-sz) + '" width="' + f(w) + '" height="' + f(sz * 1.6) + '" fill="' + (dark ? INK : PAPER) + '" stroke="' + INK + '" stroke-width="1.6"/>' + N(text, 0, sz * 0.36, sz, dark ? "#fff" : INK));
+}
+// a small framed thumbnail in a top corner for the analogy (reference: the iron, the water heater, the bottle)
+function iconBox(x, y, s, inner, k) { k = pop(k == null ? 1 : k); if (k <= 0) return ""; return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k) + ')', '<rect x="' + f(-s / 2) + '" y="' + f(-s / 2) + '" width="' + s + '" height="' + s + '" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="1.6"/>' + inner); }
+// a magnified inset circle showing `inner` (drawn around 0,0)
+function inset(cx, cy, r, inner, k) { k = pop(k == null ? 1 : k); if (k <= 0) return ""; var id = "in" + (++CLIPN); return G('translate(' + f(cx) + ' ' + f(cy) + ') scale(' + f(k) + ')', '<clipPath id="' + id + '"><circle r="' + r + '"/></clipPath><circle r="' + r + '" fill="' + PAPER + '"/><g clip-path="url(#' + id + ')">' + inner + '</g><circle r="' + r + '" fill="none" stroke="' + INK + '" stroke-width="2.2"/>'); }
+function arrow(x1, y1, x2, y2, col, w, p) {
+  p = clamp(p == null ? 1 : p); if (p <= 0) return ""; var xe = lerp(x1, x2, p), ye = lerp(y1, y2, p), a = Math.atan2(ye - y1, xe - x1), h = (w || 3) * 3.2;
+  return '<path d="M' + f(x1) + ' ' + f(y1) + ' L' + f(xe - Math.cos(a) * h * 0.6) + ' ' + f(ye - Math.sin(a) * h * 0.6) + '" stroke="' + (col || INK) + '" stroke-width="' + (w || 3) + '" stroke-linecap="round"/><path d="M' + f(xe) + ' ' + f(ye) + ' L' + f(xe - Math.cos(a - 0.45) * h) + ' ' + f(ye - Math.sin(a - 0.45) * h) + ' L' + f(xe - Math.cos(a + 0.45) * h) + ' ' + f(ye - Math.sin(a + 0.45) * h) + ' Z" fill="' + (col || INK) + '" stroke="' + INK + '" stroke-width="1"/>';
+}
+// a wave travelling from (x1,y1) to (x2,y2); phase moves with t; p = how far it has got
+function wave(x1, y1, x2, y2, t, col, a, wl, p, sw) {
+  p = clamp(p == null ? 1 : p); if (p <= 0) return ""; var dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, d = "";
+  for (var s = 0; s <= len * p; s += 4) { var o = Math.sin(s / (wl || 22) * Math.PI * 2 - t * 9) * (a || 7); d += (s ? " L" : "M") + f(x1 + ux * s - uy * o) + " " + f(y1 + uy * s + ux * o); }
+  return '<path d="' + d + '" stroke="' + (col || BLUE) + '" stroke-width="' + (sw || 3) + '" fill="none" stroke-linecap="round"/>';
+}
+
+// ── shots ──
+// shot(start, cam, draw, opt): start = a script line index, or [line, chunk] to start on a caption chunk inside a line.
+// cam(u, d) → [cx, cy, zoom]; draw(u, d, t) → SVG. u = seconds into the shot, d = its length.
+// opt.tr = "fade" (default) | "in" (fly into the old shot's centre while crossfading) | "out" (the new shot starts tight and pulls back).
+var SH = [], HUD = [];
+function startOf(s) { if (typeof s === "number") return s >= LN.length ? window.TIMING.duration + 2 : LN[s].start; var l = LN[s[0]], c = window.CHUNKS[s[0]]; return l.start + (l.end - l.start) * (c[s[1]] || 0); }
+function shot(start, cam, draw, opt) { SH.push({ a: startOf(start), cam: cam, draw: draw, tr: (opt && opt.tr) || "fade" }); SH.sort(function (p, q) { return p.a - q.a; }); }
+// hud(from, to, draw): something that stays put on top of the panel across shots (rule chips, status pills, a checklist).
+// draw(u, t) in panel units, not moved by the camera. from / to like shot starts; to is exclusive.
+function hud(from, to, draw) { HUD.push({ a: startOf(from), b: startOf(to), draw: draw }); }
+// camera helpers: push from zoom z1 to z2 around (x,y); pan from (x1,y1) to (x2,y2) at zoom z
+function push(x, y, z1, z2) { return function (u, d) { var k = ease(u / d); return [x, y, lerp(z1, z2, k)]; }; }
+function pan(x1, y1, x2, y2, z) { return function (u, d) { var k = ease(u / d); return [lerp(x1, x2, k), lerp(y1, y2, k), z || 1]; }; }
+// fly(from, to, dur): the «طب إزاي؟» camera move, measured frame by frame in the bypass video: the frame holds dead still,
+// then flies in one eased (slow-fast-slow) move of about 1.8 s to a new [cx, cy, zoom] (×1.2–2.4 in onto the part being
+// talked about, or back out ×0.4–0.8), then holds still again. No drift, no wobble. from / to are [cx, cy, zoom].
+function fly(a, b, dur) { dur = dur || 1.8; return function (u) { var k = ease(u / dur); return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), a[2] * Math.pow(b[2] / a[2], k)]; }; }
+// holdFly(a, b, u0, dur): hold on a, then at u0 the «طب إزاي؟» fly onto b — use it on any shot that would stand still
+// longer than ~2 s (qa.py --steady counts the still stretches); camPath chains several holds and flies in one shot
+function holdFly(a, b, u0, dur) { return function (u) { var k = ease((u - u0) / (dur || 1.8)); return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), a[2] * Math.pow(b[2] / a[2], k)]; }; }
+function camPath(a, keys) { return function (u) { var c = a; for (var i = 0; i < keys.length; i++) { var kk = keys[i], k = ease((u - kk[0]) / kk[1]), b = kk[2]; if (k <= 0) break; c = [lerp(c[0], b[0], k), lerp(c[1], b[1], k), c[2] * Math.pow(b[2] / c[2], k)]; } return c; }; }
+function still(x, y, z) { return function () { return [x, y, z || 1]; }; }
+var XF = 0.45;   // crossfade length (s)
+window.SCENE = window.SCENE || {};
+window.__t = 0;
+// autoShade(root): the user's rule — every drawing looks solid, even a shape drawn without vol(). After a frame is built, every
+// filled closed shape (path, ellipse, circle, rect, polygon) bigger than 22 units that has no shading yet gets a copy with the
+// «solid» edge filter on top (shade inside the lower-right edge, light inside the upper-left). Skipped: text, images, lines,
+// see-through fills, anything under a filter (the person kit shades itself), shapes vol()/solid() already shaded, the paper,
+// and anything inside an element with data-flat (use it for a flat diagram, a chart, a caption box).
+function autoShade(root) {
+  if (!root || !root.querySelectorAll) return;
+  var els = root.querySelectorAll("path,ellipse,circle,rect,polygon");
+  for (var i = 0; i < els.length; i++) {
+    var e = els[i], fill = e.getAttribute("fill"), st = e.getAttribute("style") || "";
+    if (fill == null && !/fill:/.test(st)) continue;
+    if (!fill || fill === "none" || /^url\(/.test(fill) || fill === "transparent" || e.hasAttribute("filter")) continue;
+    if (+(e.getAttribute("opacity") || 1) < .35 || +(e.getAttribute("fill-opacity") || 1) < .35) continue;
+    if (e.closest("defs,clipPath,mask,pattern,[filter],[data-flat],text")) continue;
+    var n1 = e.nextElementSibling, n2 = n1 && n1.nextElementSibling;
+    if ((n1 && /sol/.test(n1.getAttribute("filter") || "")) || (n2 && /sol/.test(n2.getAttribute("filter") || "") && n2.getAttribute("d") === e.getAttribute("d"))) continue;
+    var b; try { b = e.getBBox(); } catch (x) { continue; }
+    if (b.width < 22 || b.height < 22 || b.width > 1200 || b.height > 1200) continue;
+    var c = e.cloneNode(false); c.removeAttribute("stroke"); c.removeAttribute("stroke-width"); c.removeAttribute("style"); c.removeAttribute("id");
+    c.setAttribute("fill", "#000"); c.setAttribute("stroke", "none"); c.setAttribute("filter", "url(#solid)"); c.setAttribute("pointer-events", "none");
+    e.parentNode.insertBefore(c, e.nextSibling);
+  }
+}
+window.SCENE.panel = function (A, B, t) {
+  window.__t = t; CLIPN = 0; var i = 0; while (i < SH.length - 1 && SH[i + 1].a <= t) i++;
+  function render(k, extraZ, op) {
+    var sh = SH[k], next = k + 1 < SH.length ? SH[k + 1].a : window.TIMING.duration + 2, u = t - sh.a, d = Math.max(0.6, next - sh.a);
+    var c = sh.cam(u, d), cx = c[0], cy = c[1], z = c[2] * extraZ;   // dead-still frame between moves, as measured in «طب إزاي؟» (the user's rule: no shake, it tired viewers' eyes). The life qa.py needs comes from the drawing itself
+    return '<g opacity="' + op.toFixed(3) + '"><g transform="translate(320 393) scale(' + z.toFixed(4) + ') translate(' + f(-cx) + ' ' + f(-cy) + ')">' + sh.draw(u, d, t) + '</g></g>';
+  }
+  var cur = SH[i], u = t - cur.a, x = i > 0 && u < XF ? ease(u / XF) : 1;
+  if (x < 1) {   // crossfade: the old shot under, the new one fading in on top
+    var zo = cur.tr === "in" ? 1 + 0.9 * x : cur.tr === "out" ? 1 - 0.3 * x : 1, zi = cur.tr === "in" ? lerp(0.7, 1, x) : cur.tr === "out" ? lerp(1.6, 1, x) : 1;
+    A.innerHTML = render(i - 1, zo, 1); B.innerHTML = render(i, zi, x);
+  } else { A.innerHTML = render(i, 1, 1); B.innerHTML = ""; }
+  autoShade(A); autoShade(B);
+  var h = ""; HUD.forEach(function (q) { if (t >= q.a && t < q.b) { var k = Math.min(ease((t - q.a) / 0.35), ease((q.b - t) / 0.35)); h += '<g opacity="' + k.toFixed(3) + '">' + q.draw(t - q.a, t) + '</g>'; } });
+  B.innerHTML += h + '<rect x="0" y="0" width="640" height="786" filter="url(#paperN)" pointer-events="none"/>';
+};
+
+// ── shared drawings from the reference episode «المد والجزر» (videos/tides/sketch) ──
+// materials: sand bed, timber, sea (side + top), globe ocean / land, moon
+var SAND_TOP = "#e6d3a3", SAND_SIDE = "#d2b77e", STRATA = "#bfa168", WET = "#cbb58a", WOOD = "#a9784d", WOOD_D = "#7c5434",
+    SEA_TOP = "#9fb7c3", SEA_SIDE = "#6f8ea2", OCEAN = "#b9c9cc", LAND = "#a7ad6c", MOONC = "#d3cdbf";
+// a globe with REAL coastlines (Natural Earth via ../../lib/geo.min.js, loaded by default): globe(cx, cy, r, lon, lat, {dot: [lon, lat], land}).
+// Ocean + graticule + olive land + hatched night side + a thin atmosphere ring, like the reference. lat 72 ≈ seen from above the North Pole.
+function globe(cx, cy, r, lon, lat, op) {
+  op = op || {}; var g = GEO.globe(cx, cy, r, lon, lat), id = "gc" + (++CLIPN);
+  var s = '<clipPath id="' + id + '"><circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(r) + '"/></clipPath>';
+  s += '<circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(r + 6) + '" fill="#cdd8d6" stroke="' + INK + '" stroke-width="1.2"/>';
+  s += '<path d="' + g.sphere + '" fill="' + OCEAN + '"/><path d="' + g.grat + '" fill="none" stroke="#eef2ec" stroke-width="1.3" opacity=".85"/>';
+  s += '<path d="' + g.land + '" fill="' + (op.land || LAND) + '" stroke="' + INK + '" stroke-width="1.7" stroke-linejoin="round"/>';
+  // shade: hatching on the night side (lower right), like the reference
+  s += '<g clip-path="url(#' + id + ')"><path fill-rule="evenodd" d="M' + f(cx - r - 10) + ' ' + f(cy - r - 10) + ' h' + f(2 * r + 20) + ' v' + f(2 * r + 20) + ' h' + f(-2 * r - 20) + ' Z M' + f(cx - r * .28 + r * 1.06) + ' ' + f(cy - r * .2) + ' a' + f(r * 1.06) + ' ' + f(r * 1.06) + ' 0 1 0 ' + f(-2 * r * 1.06) + ' 0 a' + f(r * 1.06) + ' ' + f(r * 1.06) + ' 0 1 0 ' + f(2 * r * 1.06) + ' 0 Z" fill="url(#hatch)"/>' +
+       '<path fill-rule="evenodd" d="M' + f(cx - r - 10) + ' ' + f(cy - r - 10) + ' h' + f(2 * r + 20) + ' v' + f(2 * r + 20) + ' h' + f(-2 * r - 20) + ' Z M' + f(cx - r * .28 + r * 1.06) + ' ' + f(cy - r * .2) + ' a' + f(r * 1.06) + ' ' + f(r * 1.06) + ' 0 1 0 ' + f(-2 * r * 1.06) + ' 0 a' + f(r * 1.06) + ' ' + f(r * 1.06) + ' 0 1 0 ' + f(2 * r * 1.06) + ' 0 Z" fill="' + INK + '" opacity=".07"/></g>';
+  s += '<circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(r) + '" fill="none" stroke="' + INK + '" stroke-width="3"/>';
+  if (op.dot) { var p = g.project(op.dot); var vis = GEO_visible(op.dot, lon, lat); if (p && vis) s += C(p[0], p[1], 8, INK, 2) + C(p[0], p[1], 3, "#fff", 0); }
+  return s;
+}
+function GEO_visible(ll, lon, lat) {   // is (lon,lat) on the near side of a globe centred on (lon0,lat0)?
+  var r = Math.PI / 180, a = ll[0] * r, b = ll[1] * r, a0 = lon * r, b0 = lat * r;
+  return Math.sin(b0) * Math.sin(b) + Math.cos(b0) * Math.cos(b) * Math.cos(a - a0) > 0.05;
+}
+// the Moon: grey disc, craters, hatched shadow side
+function moon(x, y, r) {
+  var s = '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" fill="' + MOONC + '" stroke="' + INK + '" stroke-width="' + f(Math.max(1.4, r * .06)) + '"/>';
+  [[-.35, -.3, .2], [.25, -.1, .14], [-.05, .35, .17], [.4, .38, .1], [-.45, .2, .09]].forEach(function (c) { s += '<circle cx="' + f(x + c[0] * r) + '" cy="' + f(y + c[1] * r) + '" r="' + f(c[2] * r) + '" fill="#bfb8a8" stroke="' + INK + '" stroke-width="' + f(Math.max(.8, r * .03)) + '"/>'; });
+  return s + '<path d="M' + f(x + r * .2) + ' ' + f(y - r * .98) + ' A' + f(r) + ' ' + f(r) + ' 0 0 1 ' + f(x + r * .2) + ' ' + f(y + r * .98) + ' A' + f(r * .8) + ' ' + f(r) + ' 0 0 0 ' + f(x + r * .2) + ' ' + f(y - r * .98) + ' Z" fill="url(#hatch)"/>';
+}
+// the Sun (the reference shows it partly off-panel): rays turn slowly with t
+function sun(x, y, r, t) {
+  var s = "", k; for (k = 0; k < 16; k++) { var a = k / 16 * Math.PI * 2 + t * .15, r1 = r * 1.12, r2 = r * (k % 2 ? 1.3 : 1.45); s += '<path d="M' + f(x + Math.cos(a) * r1) + ' ' + f(y + Math.sin(a) * r1) + ' L' + f(x + Math.cos(a) * r2) + ' ' + f(y + Math.sin(a) * r2) + '" stroke="' + ORANGE + '" stroke-width="5" stroke-linecap="round"/>'; }
+  return s + C(x, y, r, "#d98a4a", 2.4) + '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r * .78) + '" fill="#e2a062"/>';
+}
+// a water bulge round a globe: an ellipse stretched along angle ang (deg); k 0..1 how much; it breathes a little with the panel time
+function bulge(cx, cy, r, k, ang, col) { k = k * (1 + .04 * Math.sin(window.__t * 2.2)); return '<ellipse cx="' + f(cx) + '" cy="' + f(cy) + '" rx="' + f(r * (1.04 + .42 * k)) + '" ry="' + f(r * (1.04 + .03 * k)) + '" transform="rotate(' + f(ang || 0) + ' ' + f(cx) + ' ' + f(cy) + ')" fill="' + (col || "#5f7f97") + '" stroke="' + INK + '" stroke-width="2.4"/>'; }
+// a dimension line with end ticks that draws itself, and its value in serif under it
+function measure(x1, y1, x2, y2, k, text, sz) {
+  k = clamp(k); if (k <= 0) return ""; var a = Math.atan2(y2 - y1, x2 - x1), nx = -Math.sin(a) * 9, ny = Math.cos(a) * 9;
+  var s = draw("M" + f(x1) + " " + f(y1) + " L" + f(x2) + " " + f(y2), k, INK, 2.2) + '<path d="M' + f(x1 - nx) + ' ' + f(y1 - ny) + ' l' + f(2 * nx) + ' ' + f(2 * ny) + '" stroke="' + INK + '" stroke-width="2.2"/>';
+  if (k > .95) s += '<path d="M' + f(x2 - nx) + ' ' + f(y2 - ny) + ' l' + f(2 * nx) + ' ' + f(2 * ny) + '" stroke="' + INK + '" stroke-width="2.2"/>';
+  return s + (text ? '<g opacity="' + f(clamp(k * 2 - 1)) + '">' + N(text, (x1 + x2) / 2, (y1 + y2) / 2 + (sz || 40) * 1.2, sz || 40) + '</g>' : "");
+}
+// an Arabic word in a framed box (numBox is for digits in serif; tag is for words like «أعلى مد»)
+function tag(text, x, y, k, sz, col) { k = pop(k == null ? 1 : k); if (k <= 0) return ""; sz = sz || 30; var w = text.length * sz * .55 + 34; return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k) + ')', '<rect x="' + f(-w / 2) + '" y="' + f(-sz * 1.05) + '" width="' + f(w) + '" height="' + f(sz * 1.65) + '" fill="#f4ecdb" stroke="' + INK + '" stroke-width="2"/>' + T(text, 0, sz * .3, sz, col || INK, 800)); }
+
+// ── real drawings (the user's rule after «الولادة»): trace the outline from a real photo or diagram (tools/trace.py),
+// draw it as a smooth curve through those points, then give every part volume and shade.
+// CRd(pts, closed): a smooth Catmull-Rom path through traced points (keeps the real proportions, never shrinks the shape)
+function CRd(pts, closed, tens) {
+  tens = tens == null ? 1 : tens; var n = pts.length, d = "M" + f(pts[0][0]) + " " + f(pts[0][1]), m = closed ? n : n - 1;
+  for (var i = 0; i < m; i++) { var p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+    if (!closed) { p0 = pts[Math.max(i - 1, 0)]; p3 = pts[Math.min(i + 2, n - 1)]; }
+    d += " C" + f(p1[0] + (p2[0] - p0[0]) / 6 * tens) + " " + f(p1[1] + (p2[1] - p0[1]) / 6 * tens) + " " + f(p2[0] - (p3[0] - p1[0]) / 6 * tens) + " " + f(p2[1] - (p3[1] - p1[1]) / 6 * tens) + " " + f(p2[0]) + " " + f(p2[1]); }
+  return d + (closed ? " Z" : "");
+}
+// vol(pts, kind): the volume layer over a shape — "vol" (default, round parts: bones, organs, limbs, a head),
+// "volSoft" (big parts: a body, a wall, a tank), "volIn" (a hollow seen from inside: a cavity, a pipe's bore)
+// Every vol() also lays the «solid» edge filter (template.html) over the shape, as in «الولادة» (the user's look for every video)
+function vol(pts, kind) { var d = CRd(pts, true); return '<path d="' + d + '" fill="url(#' + (kind || "vol") + ')" stroke="none"/>' + (kind === "volIn" ? "" : '<path d="' + d + '" fill="#000" filter="url(#solid)"/>'); }
+// solid(pts, fill, sw, kind): a traced part with its fill, its volume and its ink outline, in one call
+function solid(pts, fill, sw, kind) { var d = CRd(pts, true); return '<path d="' + d + '" fill="' + fill + '"/><path d="' + d + '" fill="url(#' + (kind || "vol") + ')"/>' + (kind === "volIn" ? "" : '<path d="' + d + '" fill="#000" filter="url(#solid)"/>') + '<path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="' + (sw == null ? 2 : sw) + '" stroke-linejoin="round"/>'; }
+// shadeBand(pts, w, op): a band of darker hatching along the shade side of a part (clip it to the part with clipPts)
+function shadeBand(pts, w, op) { return '<path d="' + CRd(pts, false) + '" stroke="url(#hatchD)" stroke-width="' + w + '" fill="none" stroke-linecap="round" opacity="' + (op || 1) + '"/>'; }
+function clipPts(pts, inner) { var id = "cp" + (++CLIPN); return '<clipPath id="' + id + '"><path d="' + CRd(pts, true) + '"/></clipPath><g clip-path="url(#' + id + ')">' + inner + '</g>'; }
+// alive(t, seed, amp, speed): a small breathing / drifting value, so nothing alive stands frozen (a baby, an organ, a cord)
+function alive(t, seed, amp, speed) { return (amp || 1) * (Math.sin(t * (speed || 1) + seed) * .7 + Math.sin(t * (speed || 1) * 2.3 + seed * 1.7) * .3); }
+
+// ── «ليه جسمك بيتنفض وإنت بتنام؟» — shots. Drawings in draw.js (HJ.*, traced from real pictures, see ../refs/SOURCES.md),
+// people from the shared person kit. Camera: the «طب إزاي؟» move — dead still on a drawing, then an eased ~1.8 s fly onto the
+// part being talked about and back out. The life is in the drawing: the sleeper breathes, the glow pulses, pulses run down
+// the nerve, steam rises.
+var Z = HJ;
+function pp() { return paper() + Z.DEFS; }
+var W = [320, 393, 1];
+// every shot sets the drawing clock so draw.js keeps its life (breath, glow, steam)
+function S(n, cam, fn, o) { shot(n, cam, function (u, d, t) { window.__t = t; return fn(u, d, t); }, o); }
+function chip(txt, x, y, col, k, sz) { k = pop(k == null ? 1 : k); if (k <= 0) return ""; sz = sz || 22; var w = txt.length * sz * .62 + 30;
+  return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k) + ')', '<rect x="' + f(-w / 2) + '" y="' + f(-sz * .95) + '" width="' + f(w) + '" height="' + f(sz * 1.8) + '" rx="8" fill="' + col + '" stroke="' + INK + '" stroke-width="1.6"/>' + T(txt, 0, sz * .32, sz, "#fbf8f1", 800)); }
+function q(x, y, k, sz) { return G("", T("؟", x, y, sz || 140, ORANGE, 800), clamp(k == null ? 1 : k)); }
+function bubble(x, y, txt, k) { k = pop(k == null ? 1 : k); if (k <= 0) return ""; return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k) + ')', '<path d="M-110 -50 h220 a20 20 0 0 1 20 20 v60 a20 20 0 0 1 -20 20 h-150 l-40 40 l10 -40 h-40 a20 20 0 0 1 -20 -20 v-60 a20 20 0 0 1 20 -20z" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2.4"/>' + T(txt, 0, 18, 40, ORANGE, 800)); }
+function zzz(x, y, t) { var s = ""; for (var i = 0; i < 3; i++) { var p = (t * .4 + i / 3) % 1; s += G("", T("z", x + p * 40 + i * 4, y - p * 90, 24 * (.6 + .6 * p), BLUE, 800), Math.sin(p * Math.PI)); } return s; }
+function beat(x, y, t) { var g = "", c = (t * 2.2) % 1; [1, -1].forEach(function (d) { for (var i = 0; i < 2; i++) { var r = 62 + i * 16 + c * 8; g += '<path d="M' + f(x + d * r * .7) + ' ' + f(y - r * .7) + ' Q' + f(x + d * r * 1.05) + ' ' + f(y) + ' ' + f(x + d * r * .7) + ' ' + f(y + r * .7) + '" stroke="' + ORANGE + '" stroke-width="4" fill="none" stroke-linecap="round" opacity="' + f(1 - c * .6) + '"/>'; } }); return g; }
+function hb(t) { var c = (t * 2.2) % 1; return c < .15 ? Math.sin(c / .15 * Math.PI) : 0; }
+// the bed scenes: drifting off / the jerk (with a quick settle back)
+var BED = [320, 600, 1.15];
+function bed(t, o) { return Z.bedScene(BED[0], BED[1], BED[2], o).svg; }
+function jerkK(u, u0) { var x = u - u0; return x < 0 ? 0 : x < .12 ? x / .12 : x < .6 ? 1 : Math.max(.7, 1 - (x - .6) * .5); }
+// the brain cut, the switch, the leg
+var BR = [320, 380, 1.12];
+function brain(o) { return Z.brain(BR[0], BR[1], BR[2], o); }
+function bp(p) { return Z.brainPt(BR[0], BR[1], BR[2], p); }
+function legR(t, o) { return Z.legCut(330, 300, 1.0, o); }
+// the staircase and a man on its first step
+function stairMan(t, wob) {
+  var o = { s: .62, dir: 1, lean: -14 * wob, breath: (Math.sin(t * 1.5) + 1) / 2, legs: [{ hip: 20 * wob, knee: 30 * wob, ankle: 0 }, { hip: -8 * wob, knee: 6 }], arms: [{ sh: 70 * wob + 4, el: 20, hand: wob > .3 ? "open" : "relaxed" }, { sh: -40 * wob - 4, el: 10 + 10 * (1 - wob), hand: wob > .3 ? "open" : "relaxed" }],
+    face: { eyes: wob > .3 ? 1.3 : .35, brows: wob > .3 ? "raised" : "neutral", mouth: wob > .3 ? "o" : "neutral" } };
+  o.x = 170; o.y = PERSON.sideHipY(o, 300); return PERSON.side(o).svg + (wob > .3 ? Z.motion(250, 230, -.6, 3, 24) : "");
+}
+function stairsAll(t, wob) { return Z.stairs(40, 300, 1.15) + stairMan(t, wob); }
+// the chair: he sits, then the chair slides out and he drops, arms out, every muscle tight
+function chairScene(t, k) {
+  var cx = lerp(210, 410, ease(k)), sitY = 560 + 40 * ease(clamp((k - .35) / .65)), J = ease(clamp(k * 2));
+  var o = { x: 290, y: sitY, s: .9, dir: -1, lean: lerp(4, -14, J), breath: (Math.sin(t * 1.5) + 1) / 2, legs: [{ hip: lerp(84, 108, J), knee: lerp(84, 70, J), ankle: 0 }, { hip: lerp(92, 116, J), knee: lerp(90, 80, J), ankle: 6 }],
+    arms: [{ sh: lerp(10, 70, J), el: lerp(50, 14, J), hand: J > .3 ? "open" : "relaxed" }, { sh: lerp(6, 40, J), el: lerp(40, 20, J), hand: J > .3 ? "open" : "relaxed" }],
+    face: { eyes: J > .3 ? 1.3 : 1, brows: J > .3 ? "raised" : "neutral", mouth: J > .3 ? "o" : "neutral" } };
+  return '<path d="M40 690 H610" stroke="' + INK + '" stroke-width="2.4"/>' + Z.chair(cx, 690, 1.3, 0) + (k > .05 && k < 1 ? '<path d="M' + f(cx - 38) + ' 600 h-40 M' + f(cx - 38) + ' 620 h-56 M' + f(cx - 38) + ' 640 h-40" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>' : "") +
+    PERSON.side(o).svg + (J > .3 ? Z.motion(240, 330, -2.2, 3, 30) + Z.motion(330, 330, -.9, 3, 30) : "");
+}
+// the dream bubble over the sleeper: a curb, a man walking off it
+function dream(t, k, step) {
+  var w = PERSON.walkPose(t * 5, 1), wo = { x: lerp(200, 372, step), y: 300 - 86 + 30 * clamp((step - .8) * 5), s: .5, dir: 1, lean: step > .8 ? 16 : 0, legs: step > .8 ? [{ hip: 30, knee: 10, ankle: -10 }, { hip: -20, knee: 40 }] : w.legs, arms: step > .8 ? [{ sh: 90, el: 10, hand: "open" }, { sh: 60, el: 20, hand: "open" }] : w.arms,
+    face: { eyes: step > .8 ? 1.3 : 1, brows: step > .8 ? "raised" : "neutral", mouth: step > .8 ? "o" : "neutral" } };
+  if (step <= .8) wo.y = PERSON.sideHipY(wo, 300);
+  var inner = '<ellipse cx="320" cy="230" rx="290" ry="200" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2.4"/><clipPath id="drb"><ellipse cx="320" cy="230" rx="286" ry="196"/></clipPath><g clip-path="url(#drb)">' + Z.curb(40, 300, 1.0, 560) + PERSON.side(wo).svg + '</g>';
+  return '<circle cx="210" cy="470" r="14" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2" opacity="' + f(clamp(k * 3)) + '"/><circle cx="180" cy="505" r="8" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2" opacity="' + f(clamp(k * 3)) + '"/>' +
+    G('translate(320 330) scale(' + f(pop(k)) + ') translate(-320 -330)', inner);
+}
+function bedLow(t, o) { return Z.bedScene(320, 730, .9, o).svg; }
+// the triggers, 2×2 with the worried face in the middle
+function triggers(t, n) {
+  var s = "";
+  if (n > 0) s += Z.coffeeCup(130, 230, 1.1) + Z.teaGlass(510, 240, 1.2) + T("قهوة", 130, 290, 22, INK, 800) + T("شاي", 510, 290, 22, INK, 800);
+  if (n > 1) s += PERSON.head([320, 390], 1.8, 3 * Math.sin(t * 1.3), { face: { eyes: 1.15, brows: "worried", mouth: "frown", look: [.3 * Math.sin(t), -.3] } }, PERSON.colors) + T("قلق", 320, 515, 22, INK, 800);
+  if (n > 2) s += Z.nightPhone(130, 560, .85, "2:47") + T("سهر", 130, 730, 22, INK, 800);
+  if (n > 3) s += Z.dumbbell(510, 580 - 20 * Math.abs(Math.sin(t * 2.2)), 1.2, -20) + T("تمرين تقيل", 510, 730, 22, INK, 800);
+  return s;
+}
+function clock(x, y, r, hr, mn) {
+  var s = '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r + 8) + '" fill="#8a6a4a" stroke="' + INK + '" stroke-width="2.4"/><circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2"/>';
+  for (var i = 0; i < 12; i++) { var a = i / 12 * Math.PI * 2; s += '<path d="M' + f(x + Math.sin(a) * r * .82) + ' ' + f(y - Math.cos(a) * r * .82) + ' L' + f(x + Math.sin(a) * r * .94) + ' ' + f(y - Math.cos(a) * r * .94) + '" stroke="' + INK + '" stroke-width="' + (i % 3 ? 2 : 4) + '"/>'; }
+  var ah = (hr % 12 + mn / 60) / 12 * Math.PI * 2, am = mn / 60 * Math.PI * 2;
+  return s + '<path d="M' + f(x) + ' ' + f(y) + ' L' + f(x + Math.sin(ah) * r * .5) + ' ' + f(y - Math.cos(ah) * r * .5) + '" stroke="' + INK + '" stroke-width="6" stroke-linecap="round"/><path d="M' + f(x) + ' ' + f(y) + ' L' + f(x + Math.sin(am) * r * .78) + ' ' + f(y - Math.cos(am) * r * .78) + '" stroke="' + INK + '" stroke-width="3.5" stroke-linecap="round"/><circle cx="' + f(x) + '" cy="' + f(y) + '" r="5" fill="' + ORANGE + '"/>';
+}
+function calendar(x, y, n) { var g = '<rect x="' + (x - 110) + '" y="' + (y - 120) + '" width="220" height="240" rx="10" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2.4"/><rect x="' + (x - 110) + '" y="' + (y - 120) + '" width="220" height="50" rx="10" fill="' + ORANGE + '" stroke="' + INK + '" stroke-width="2.4"/>' + T("كل ليلة", x, y - 84, 24, "#fbf8f1", 800);
+  for (var i = 0; i < 20; i++) { var cx = x - 84 + (i % 5) * 42, cy = y - 40 + Math.floor(i / 5) * 40; g += '<rect x="' + (cx - 16) + '" y="' + (cy - 16) + '" width="32" height="32" fill="none" stroke="#c9bfa8" stroke-width="1.4"/>' + (i < n ? '<path d="M' + (cx - 10) + ' ' + (cy - 10) + ' L' + (cx + 10) + ' ' + (cy + 10) + ' M' + (cx + 10) + ' ' + (cy - 10) + ' L' + (cx - 10) + ' ' + (cy + 10) + '" stroke="' + ORANGE + '" stroke-width="3"/>' : ""); } return g; }
+function doctor(t) { return PERSON.front({ x: 420, y: 520, s: .95, outfit: "doctor", legs: "stand", breath: (Math.sin(t * 1.4) + 1) / 2, arms: [{ rel: [-150, -40], hand: "point", straight: true }, { rel: [26, 150], hand: "relaxed" }], head: { turn: -.35 }, face: { eyes: 1, mouth: "smile", look: [-.6, 0] } }).svg; }
+function people(k, t) { var s = ""; for (var i = 0; i < 10; i++) { var x = 70 + (i % 5) * 125, y = 400 + Math.floor(i / 5) * 200, on = i < 7 && k > i / 10;
+  s += G("", PERSON.front({ x: x, y: y, s: .32, vol: false, outfit: { base: "home", colors: on ? { shirt: "#e08a5f", shirtD: "#bd552f" } : { shirt: "#c9c1b0", shirtD: "#a89f8c" } }, breath: (Math.sin(t * 1.5 + i) + 1) / 2, face: { eyes: on ? 1.25 : .9, brows: on ? "raised" : "neutral", mouth: on ? "o" : "neutral" } }).svg, on ? 1 : .55); } return s; }
+
+// 4 · «فاكر سلم النوم؟ النفضة بتحصل على أول درجة» — the staircase from «القيلولة», a man on its first step
+S(4, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + stairsAll(t, 0) + label(330, 600, 330, 690, "سلم النوم", OLIVE, at(u, .3, .5), 24); }, { tr: "fade" });
+S([4, 1], fly(W, [200, 300, 1.5], 1.8), function (u, d, t) { return pp() + stairsAll(t, 0) + label(130, 340, 90, 130, "أول درجة", ORANGE, at(u, .8, .5), 24); });
+S([4, 2], still(200, 300, 1.5), function (u, d, t) { return pp() + stairsAll(t, at(u, .1, .25) * (1 - .3 * at(u, 1, .8))) + label(130, 340, 90, 130, "أول درجة", ORANGE, 1, 24); });
+// 5 · «طب إيه اللي بيحصل في الثواني دي؟» — the brain cut fades in, a question mark
+S(5, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + brain({}) + q(560, 180, at(u, .4, .3)); }, { tr: "fade" });
+// 6 · a switch inside the brain, between awake and asleep
+S(6, still(W[0], W[1], W[2]), function (u, d, t) { var a = bp([238, 306]), b = bp([300, 340]);
+  return pp() + brain({ hi: ["stem"] }) + Z.rocker(540, 150, .85, 0) + label(b[0], b[1], 470, 690, "جذع المخ: الصحيان", ORANGE, at(u, .3, .5), 22) + label(a[0], a[1], 150, 640, "تحت المهاد: النوم", BLUE, at(u, 1.0, .5), 22); });
+S([6, 1], fly(W, [400, 300, 1.45], 1.8), function (u, d, t) { var a = bp([238, 306]), b = bp([300, 340]);
+  return pp() + brain({ hi: ["stem", "switch"] }) + Z.rocker(540, 150, .85, 0) + label(b[0], b[1], 470, 690, "جذع المخ: الصحيان", ORANGE, 1, 22) + label(a[0], a[1], 150, 640, "تحت المهاد: النوم", BLUE, 1, 22); });
+// 7 · it flips to sleep, and the muscles let go at once
+S(7, still(400, 300, 1.45), function (u, d, t) { var k = at(u, .3, .4), a = bp([238, 306]);
+  return pp() + brain({ hi: k > .5 ? ["switch"] : ["stem", "switch"] }) + Z.rocker(540, 150, .85, k) + label(a[0], a[1], 150, 640, "تحت المهاد: النوم", BLUE, 1, 22); });
+S([7, 1], still(W[0], W[1], W[2]), function (u, d, t) { var k = clamp(.55 + u / d * .45);
+  return pp() + legR(t, { relax: at(u, .2, 1) }) + Z.emg(60, 560, 520, 120, k) + T("شد العضلات", 320, 520, 22, ORANGE, 800) + label(180, 262, 140, 130, "عضلة الفخد", ORANGE, at(u, .2, .5), 22) + label(420, 340, 470, 450, "عضلة السمانة", ORANGE, at(u, .5, .5), 22); }, { tr: "fade" });
+// 8 · «طب وليه بتتنفض؟»
+S(8, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + legR(t, { relax: 1 }) + Z.emg(60, 560, 520, 120, 1) + T("شد العضلات", 320, 520, 22, ORANGE, 800) + q(560, 200, at(u, .1, .3)); });
+// 9 · part of the brain still awake feels the muscles let go and thinks you're falling
+S(9, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + brain({}); }, { tr: "fade" });
+S([9, 1], fly(W, [330, 420, 1.4], 1.8), function (u, d, t) { var a = bp([300, 330]); return pp() + brain({ awake: at(u, .2, .8) }) + label(a[0], a[1], 140, 690, "جزء لسه صاحي", ORANGE, at(u, .8, .5), 24); });
+S([9, 2], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + legR(t, { relax: 1 }) + Z.emg(60, 560, 520, 120, 1) + T("شد العضلات", 320, 520, 22, ORANGE, 800); }, { tr: "fade" });
+S([9, 3], fly(W, [320, 560, 1.5], 1.8), function (u, d, t) { return pp() + legR(t, { relax: 1 }) + Z.emg(60, 560, 520, 120, 1) + T("شد العضلات", 320, 520, 22, ORANGE, 800) + chip("سابت فجأة", 470, 470, BLUE, at(u, .4, .3)); });
+S([9, 4], still(W[0], W[1], W[2]), function (u, d, t) { var a = bp([300, 330]); return pp() + brain({ awake: 1 }) + label(a[0], a[1], 140, 690, "جزء لسه صاحي", ORANGE, 1, 24) + bubble(470, 110, "بقع!!", at(u, .1, .3)); }, { tr: "fade" });
+// 10 · it fires an emergency signal to every muscle: hold on!
+function sig(u, t, s0) { return Z.brain(200, 180, .62, { hi: ["motor"], signal: clamp(s0 + u * .5) }) + '<path d="M200 352 C200 440 90 470 60 560" stroke="#c79e2a" stroke-width="6" fill="none"/><path d="M200 352 C200 440 90 470 60 560" stroke="' + ORANGE + '" stroke-width="3" fill="none" stroke-dasharray="6 6" stroke-dashoffset="' + f(-t * 40) + '"/>'; }
+S(10, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + sig(u, t, .2) + Z.legCut(330, 560, .95, { relax: 1 }) + chip("إشارة طوارئ", 470, 70, ORANGE, at(u, .2, .3)); }, { tr: "fade" });
+S([10, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + sig(u, t, .9) + Z.legCut(330, 560, .95, { signal: clamp(u / 1.2), tense: at(u, .8, .3) }) + chip("إشارة طوارئ", 470, 70, ORANGE, 1); });
+S([10, 2], fly(W, [330, 540, 1.3], 1.8), function (u, d, t) { return pp() + sig(u, t, 1) + Z.legCut(330, 560, .95, { tense: 1, signal: .6 + .4 * ((u * .8) % 1) }) + chip("امسك نفسك!", 470, 400, ORANGE, at(u, .1, .3), 30) + label(315, 590, 520, 700, "العضلات بتنقبض", ORANGE, at(u, .5, .5), 22); });
+// 11 · like when a chair slides out from under you
+S(11, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + chairScene(t, 0); }, { tr: "fade" });
+S([11, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + chairScene(t, at(u, .15, .6)); });
+// 12 · it's called the hypnic jerk, up to 70% of people
+S(12, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + bed(t, { jerk: jerkK(u, .2) }) + chip("نفضة النوم", 320, 160, ORANGE, at(u, .4, .3), 30); }, { tr: "fade" });
+S([12, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + people(at(u, .1, 1.2), t) + bigNumAt(u); }, { tr: "fade" });
+S([12, 2], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + people(1, t) + bigNumAt(9); });
+function bigNumAt(u) { var n = Math.round(70 * at(u, .1, 1.2)); return '<text x="320" y="230" text-anchor="middle" dir="ltr" style="font:700 120px \'Noto Serif\';fill:' + ORANGE + '">' + n + '%</text>'; }
+// 13 · the link-in-bio hook: the jerk scene blurs, the phone comes up, the finger taps the link
+S(13, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + LINKHOOK.frame(bed(t, { jerk: .7 }), u, { phase: "in" }); });
+// 14 · back: the blur clears. «طب ليه ساعات بتحس إنك بتقع فعلاً؟»
+S(14, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + LINKHOOK.frame(bed(t, { k: 1 }), u, { phase: "out" }); });
+S([14, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + bed(t, { k: 1 }) + zzz(470, 200, t); });
+S([14, 2], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + bed(t, { jerk: jerkK(u, .3) }) + q(520, 200, at(u, .4, .3)); });
+// 15 · the brain starts dreaming early and dresses it up as a short dream: a step, a curb, a fall
+S(15, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + bedLow(t, { k: 1 }) + brainGlowSmall(t) + dream(t, at(u, .5, .6), 0); }, { tr: "fade" });
+function brainGlowSmall(t) { return ""; }
+S([15, 1], fly(W, [320, 250, 1.12], 1.8), function (u, d, t) { return pp() + bedLow(t, { k: 1 }) + dream(t, 1, clamp(u / 2.4) * .8); });
+S([15, 2], still(320, 250, 1.12), function (u, d, t) { return pp() + bedLow(t, { k: 1 }) + dream(t, 1, .8) + chip("سلمة", 480, 110, OLIVE, at(u, 0, .3)); });
+S([15, 3], still(320, 250, 1.12), function (u, d, t) { return pp() + bedLow(t, { k: 1 }) + dream(t, 1, .82) + chip("رصيف", 480, 110, OLIVE, at(u, 0, .3)); });
+S([15, 4], fly([320, 250, 1.12], W, 1.4), function (u, d, t) { return pp() + bedLow(t, { jerk: jerkK(u, .2) }) + dream(t, 1 - at(u, .3, .4), 1) + chip("وقعة!", 480, 110, ORANGE, at(u, 0, .3)); });
+// 16 · «طب إيه اللي بيزوّدها؟»
+S(16, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + bed(t, { k: 1 }) + zzz(470, 200, t) + q(320, 200, at(u, .1, .3)); }, { tr: "fade" });
+// 17 · coffee and tea at night, stress, staying up, a hard workout
+S(17, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + triggers(t, 1); }, { tr: "fade" });
+S([17, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + triggers(t, 2); });
+S([17, 2], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + triggers(t, 3); });
+S([17, 3], fly(W, [480, 560, 1.5], 1.8), function (u, d, t) { return pp() + triggers(t, 4); });
+// 18 · all of them keep the brain on alert, not wanting to let go
+S(18, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + brain({ hi: ["stem", "cortex"], awake: .8 }) + Z.rocker(540, 150, .85, .5 + .4 * Math.sin(t * 6)) + chip("متحفز", 150, 120, ORANGE, at(u, .3, .3)); }, { tr: "fade" });
+S([18, 1], fly(W, [520, 170, 1.8], 1.8), function (u, d, t) { return pp() + brain({ hi: ["stem"], awake: .8 }) + Z.rocker(540, 150, .85, .5 + .4 * Math.sin(t * 6)) + chip("متحفز", 150, 120, ORANGE, 1); });
+// 19 · people panic: a heart or nerve problem? No — it's completely normal
+S(19, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + bed(t, { jerk: jerkK(u, .1) }) + Z.heart(560, 150, .55, hb(t)) + beat(560, 150, t); }, { tr: "out" });
+S([19, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + Z.heart(180, 300, 1.6, hb(t)) + Z.neuron(420, 300, .9); }, { tr: "fade" });
+S([19, 2], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + Z.heart(180, 300, 1.6, hb(t)) + Z.neuron(420, 300, .9) + cross(180, 300, 2.4, at(u, 0, .5)) + cross(450, 300, 2.4, at(u, .2, .5)); });
+S([19, 3], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + Z.heart(180, 300, 1.6, hb(t)) + Z.neuron(420, 300, .9) + cross(180, 300, 2.4, 1) + cross(450, 300, 2.4, 1) + chip("دي حاجة طبيعية جداً", 320, 600, OLIVE, at(u, .1, .3), 26) + check(320, 690, 1.4, at(u, .4, .4), OLIVE); });
+// 20 · unless it's every night and keeps waking you: then see a doctor
+S(20, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + calendar(320, 360, Math.floor(20 * at(u, .1, 1.4))); }, { tr: "fade" });
+S([20, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + bed(t, { jerk: jerkK(u, .1) }) + chip("بتصحّيك", 320, 160, ORANGE, at(u, .2, .3)); }, { tr: "fade" });
+S([20, 2], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + calendar(150, 280, 20) + doctor(t); }, { tr: "fade" });
+// 21 · bottom line: the brain flips to sleep, the muscles let go, an awake part reads it as a fall and pulls you back
+S(21, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + brain({ hi: ["switch"] }) + Z.rocker(540, 150, .85, 0) + callout("1", 80, 80, at(u, .1, .3), 24); }, { tr: "fade" });
+S([21, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + brain({ hi: ["switch"] }) + Z.rocker(540, 150, .85, at(u, .1, .4)) + callout("1", 80, 80, 1, 24); });
+S([21, 2], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + legR(t, { relax: 1 }) + Z.emg(60, 560, 520, 120, 1) + callout("2", 80, 80, at(u, .1, .3), 24); }, { tr: "fade" });
+S([21, 3], still(W[0], W[1], W[2]), function (u, d, t) { var a = bp([300, 330]); return pp() + brain({ awake: 1 }) + bubble(470, 110, "بقع!!", at(u, .2, .3)) + callout("3", 80, 80, at(u, .1, .3), 24) + label(a[0], a[1], 140, 690, "جزء لسه صاحي", ORANGE, 1, 24); }, { tr: "fade" });
+S([21, 4], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + bed(t, { jerk: jerkK(u, .05) }) + callout("4", 80, 80, at(u, .1, .3), 24); }, { tr: "fade" });
+// 22 · to cut it down: no coffee after the afternoon, sleep at a fixed time
+S(22, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + Z.coffeeCup(200, 400, 1.6) + clock(470, 330, 90, 4, 0); }, { tr: "fade" });
+S([22, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + Z.coffeeCup(200, 400, 1.6) + clock(470, 330, 90, 4, 0) + cross(200, 340, 2.6, at(u, .1, .5)) + chip("بعد العصر", 470, 480, ORANGE, at(u, .3, .3)); });
+S([22, 2], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + bed(t, { k: 1 }) + zzz(470, 200, t) + clock(150, 160, 70, 11, 0) + chip("ميعاد ثابت", 380, 120, OLIVE, at(u, .2, .3)) + check(520, 200, 1.2, at(u, .5, .4), OLIVE); }, { tr: "fade" });
+// 23 · the odd fact: the same family as hiccups — both a sudden twitch of a muscle
+S(23, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + bed(t, { jerk: jerkK(u, .3) }); }, { tr: "fade" });
+S([23, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + Z.chestCut(320, 400, 1.35, 0) + label(170, 320, 110, 160, "الرئة", "#b0605c", at(u, .3, .5), 22) + label(250, 430, 500, 700, "الحجاب الحاجز", ORANGE, at(u, .6, .5), 22); }, { tr: "fade" });
+function hic(u) { var c = (u % 1.2) / 1.2; return c < .1 ? c / .1 : c < .3 ? 1 - (c - .1) / .2 : 0; }
+S([23, 2], fly(W, [320, 470, 1.4], 1.8), function (u, d, t) { var k = hic(u); return pp() + Z.chestCut(320, 400, 1.35, k) + label(250, 430 + 34 * k * 1.35, 500, 700, "الحجاب الحاجز", ORANGE, 1, 22) + (k > .5 ? chip("هِك!", 320, 100, ORANGE, 1, 30) : ""); });
+S([23, 3], still(320, 470, 1.4), function (u, d, t) { var k = hic(u + .6); return pp() + Z.chestCut(320, 400, 1.35, k) + chip("انقباض مفاجئ", 320, 270, ORANGE, at(u, .1, .3), 26); });
+
+// ── opening card, bumper and summary art ──
+window.SCENE = window.SCENE || {};
+SCENE.intro = function (svg, t, li) {
+  window.__t = t; var s = Z.DEFS, l1 = LN[1];
+  if (li === 0) s += Z.bedScene(304, 560, 1.1, { k: clamp(.4 + t / 2.4) }).svg + zzz(440, 200, t);
+  else if (li === 1) { var u = t - l1.start; s += Z.bedScene(304, 560, 1.1, { jerk: jerkK(u, .35) }).svg; }
+  else s += Z.bedScene(304, 560, 1.1, { jerk: .75 }).svg + Z.heart(540, 150, .55, hb(t)) + beat(540, 150, t);
+  return s;
+};
+SCENE.bumper = function (u, t) { window.__t = t; var c = (t % 1.6) / 1.6; return Z.DEFS + Z.bedScene(90, 205, .3, { jerk: c > .6 && c < .85 ? 1 : 0, k: 1 }).svg; };
+SCENE.outro = function (svg, u, t) {
+  window.__t = t;
+  return Z.DEFS + '<rect width="600" height="280" fill="#eee5d0"/>' + Z.brain(130, 130, .42, { hi: ["switch"], awake: .6 }) + Z.legCut(420, 200, .5, { tense: .6 }) + Z.rocker(330, 70, .38, 1) +
+    callout("1", 40, 40, ease(u / .3)) + callout("2", 470, 120, ease(u / .3 - .5)) + callout("3", 200, 250, ease(u / .3 - 1)) + callout("4", 560, 250, ease(u / .3 - 1.5));
+};
