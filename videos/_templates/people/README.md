@@ -59,12 +59,22 @@ its own `person()`, so in `story-2d` always call `PERSON.front` / `PERSON.side`.
    - poses: `open`, `relaxed`, `flat`, `fist`, `point`, `thumb`;
    - a curled finger shortens toward the viewer, as a real fist does; it does not coil;
    - a hand lands on the real spot: the forehead with the elbow out to the side, the thigh, the belly.
-5. **A face that acts**:
-   - eyes with lids, iris and a highlight;
-   - brows: `neutral`, `raised`, `worried`, `angry`;
-   - mouth: `neutral`, `smile`, `grin`, `open`, `o`, `frown`, `yawn`;
-   - tired eyes, blinks;
-   - a three-quarter `turn` and a profile head in `side()`.
+5. **A face that acts, drawn close to a real one** (the user's rule after the orthodontics ad, Dec 2026: "more detail, closer
+   to life"):
+   - eyes: an almond shape with the inner corner low, the lid's shadow on the white, an iris with a dark rim, two catchlights,
+     a lid crease, the lower lid, a tear duct; a smile pushes the lower lid up;
+   - brows: a tapered mass (thick inside, an arch, a thin tail), `neutral`, `raised`, `worried`, `angry`;
+   - nose: the bridge's shade, a lit tip, both wings and nostrils in a dark skin tone (never heavy ink);
+   - mouth: philtrum, lips with a cupid's bow and a fuller lower lip, smile folds; `neutral`, `smile`, `grin` (upper teeth one
+     by one), `open`, `o`, `frown`, `yawn`; `face.braces: true` or a colour puts brackets and a wire on a grin;
+     `face.stubble: true` darkens the beard area;
+   - ears with rim, inner fold and bowl; a man's short hair is fuller on top, swept from a side parting, faded at the sides,
+     with thin sideburns; a man's jaw is wider and squarer;
+   - the neck is 0.065H wide, with its muscles, an Adam's apple on a man and the chin's shadow; in profile it leans forward
+     from the shoulders, with the jaw's angle under the ear;
+   - tired eyes, blinks; a three-quarter `turn` and a profile head in `side()`.
+   - Sleeves start on the shoulder's slope and round over the deltoid (front and side views), so no square sleeve end ever
+     sticks up above the shoulder.
 
    The face shows every reaction: shock, relief, dizziness, sleepiness.
 6. **The right view for the action**:
