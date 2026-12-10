@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#cfc6b2;font-family:'Noto Sans Arabic'}#g{display:grid;grid-template-columns:repeat(5,320px);gap:10px;padding:10px}
+.c{background:#eee5d0;position:relative}.c svg{display:block;width:320px;height:393px}.n{position:absolute;left:6px;top:2px;font:800 20px sans-serif;color:#c00}
+.cap{font:700 14px 'Noto Sans Arabic';text-align:center;padding:4px 6px 8px;direction:rtl;color:#2a2016;border-top:1px solid #2a2016;margin:0 12px}</style></head><body><div id="g"></div>
+<script src="../../birth/sketch/draw.js"></script><script src="../../_templates/people/person.js"></script><script src="../sketch/draw.js"></script>
+<script>
+window.__t = 1.3;
+var INK="#2a2016",OR="#bd552f",OL="#5e653a",BL="#4a6f8a";
+function grid(){return '<defs><pattern id="gr" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#d9cdb3" stroke-width="1"/></pattern></defs><rect width="640" height="786" fill="#eee5d0"/><rect width="640" height="786" fill="url(#gr)"/>';}
+function G(tr,s){return '<g transform="'+tr+'">'+s+'</g>';}
+function lab(px,py,lx,ly,t,c){return '<circle cx="'+px+'" cy="'+py+'" r="5" fill="'+(c||INK)+'"/><path d="M'+px+' '+py+' L'+lx+' '+ly+'" stroke="'+(c||INK)+'" stroke-width="2"/>'+EG.T(t,lx,ly+(ly>py?26:-8),24,c||INK,800);}
+function tag(t,x,y,c){var w=t.length*14+34;return '<rect x="'+(x-w/2)+'" y="'+(y-26)+'" width="'+w+'" height="42" fill="#f4ecdb" stroke="'+INK+'" stroke-width="2"/>'+'<text x="'+x+'" y="'+(y+3)+'" text-anchor="middle" style="font:800 26px Noto Sans Arabic;fill:'+(c||INK)+'">'+t+'</text>';}
+function ins(cx,cy,r,inner){var id='i'+Math.random().toString(36).slice(2);return '<clipPath id="'+id+'"><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'"/></clipPath><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#eee5d0"/><g clip-path="url(#'+id+')">'+inner+'</g><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+INK+'" stroke-width="3"/>';}
+var P=[
+ ["الجهاز من قدام: الرحم والأنابيب والمبيضين", function(){return G('translate(320 300) scale(.74)',EG.uterusFront({glow:1,ovary:.8}))+lab(320+266*.74,300+112*.74,520,560,"المبيض",OR)+lab(320+60,300+120*.74,500,640,"الرحم",OL)+lab(320-300*.74,300-100*.74,130,110,"قناة فالوب",INK);}],
+ ["المبيض مقطوع: «7 مليون بويضة»", function(){return G('translate(320 380) scale(1.05)',EG.ovaryCut({dens:1}))+lab(320-250,380-10,130,140,"بويضات نايمة",OL)+lab(320+157,380-88,460,640,"بويضة بتكبر",OR)+tag("7,000,000",320,110,OR);}],
+ ["المبيض بعد أول دورة: «300 ألف بس»", function(){return G('translate(320 380) scale(1.05)',EG.ovaryCut({dens:.25,graaf:0}))+tag("300,000",320,110,OR);}],
+ ["كل شهر: حوالي ألف بتصحى مع بعض", function(){return G('translate(320 380) scale(1.05)',EG.ovaryCut({dens:.25,wake:.9,graaf:0}))+tag("~1000 كل شهر",320,110,OR);}],
+ ["واحدة بس بتكسب… والباقي بيموت", function(){return G('translate(320 380) scale(1.05)',EG.ovaryCut({dens:.25,wake:1,win:1}))+tag("واحدة بس",320,110,OR);}],
+ ["التبويض: البويضة بتطلع", function(){window.__t=1.3;return G('translate(300 440) scale(.95)',EG.ovaryCut({dens:.25,burst:.55}));}],
+ ["البويضة من قريب", function(){return EG.egg(320,380,1.6,{})+lab(320+18*1.6,380-6*1.6,180,120,"النواة",NUCc="#b65a6c")+lab(320+105*1.6,380+20*1.6,560,660,"الغلاف",BL)+lab(320-150*1.6+10,380,110,660,"خلايا حواليها",OR);}],
+ ["واقفة في نص انقسامها", function(){return EG.egg(320,380,1.6,{chrom:1,pause:1,corona:true})+lab(320+18*1.6,380+30*1.6,470,660,"الكروموسومات",OR);}],
+ ["الراجل: ملايين حيوانات منوية كل يوم", function(){return EG.spermSwarm(320,360,700,520,14,1,3)+tag("ملايين كل يوم",320,690,BL);}],
+ ["الرسم البياني لعدد البويضات", function(){return G('translate(320 390) scale(1.05)',EG.eggChart(1,{marks:[[-.35,7,"7 مليون",1,70,10],[0,1.6,"1–2 مليون",1,80,0],[12.5,.32,"300 ألف",1,20,-22],[51,.001,"~1000",1,-20,-24]]}));}],
+ ["زي حصالة… سحب من غير إيداع", function(){return G('translate(300 400) scale(1.15)',EG.piggy({coins:1,fill:.55}));}],
+ ["حبوب منع الحمل", function(){return G('translate(320 390) scale(1.4)',EG.pillPack({taken:9}))+'<path d="M200 260 L440 520 M440 260 L200 520" stroke="'+OR+'" stroke-width="12" stroke-linecap="round"/>';}],
+ ["ألف عدّاء في سباق", function(){return G('translate(320 400) scale(.95)',EG.race(1));}],
+ ["جدتك حامل في مامتك", function(){return G('translate(12 60) scale(.82)',BR.pregCut({}))+lab(12+.82*300,60+.82*420,150,690,"مامتك",OR)+lab(12+.82*640,60+.82*560,560,730,"جدتك",OL);}],
+ ["…وجوه مامتك: البويضة اللي إنت جيت منها", function(){return G('translate(12 60) scale(.82)',BR.pregCut({}))+ins(470,560,150,G('translate(470 560) scale(.5)',EG.ovaryCut({dens:1,graaf:0}))+EG.egg(500,540,.3,{glow:1}))+lab(500,540,500,140,"إنت",OR);}],
+ ["ست عندها 35 سنة… بويضاتها 35 برضه", function(){var p=PERSON.front({x:200,y:470,s:1.05,outfit:"womanCasual",face:{mouth:"smile"},breath:.5});return p.svg+EG.egg(490,330,.75,{age:.6})+tag("35",490,520,OR)+tag("35",200,80,OR);}],
+];
+var g=document.getElementById('g');
+P.forEach(function(p,i){var d=document.createElement('div');d.className='c';d.innerHTML='<svg viewBox="0 0 640 786">'+grid()+BR.DEFS+p[1]()+'</svg><div class="n">'+(i+1)+'</div><div class="cap">'+p[0]+'</div>';g.appendChild(d);});
+</script></body></html>
