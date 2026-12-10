@@ -74,7 +74,8 @@ its own `person()`, so in `story-2d` always call `PERSON.front` / `PERSON.side`.
      from the shoulders, with the jaw's angle under the ear;
    - tired eyes, blinks; a three-quarter `turn` and a profile head in `side()`.
    - Sleeves start on the shoulder's slope and round over the deltoid (front and side views), so no square sleeve end ever
-     sticks up above the shoulder.
+     sticks up above the shoulder. In front view the top line slopes down from the neck to the shoulder point and the sleeve
+     cap sits under it, so a T-shirt never looks padded; the shoulder rises with the arm when the arm is raised.
 
    The face shows every reaction: shock, relief, dizziness, sleepiness.
 6. **The right view for the action**:
