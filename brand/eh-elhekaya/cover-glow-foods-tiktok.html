@@ -29,10 +29,17 @@
   .tag { position: absolute; font: 800 19px 'Noto Sans Arabic'; color: #fff; padding: 2px 14px 5px; border-radius: 6px; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
 </style></head><body>
 <div class="cover">
-  <!-- the user's Gemini pictures of the same woman: before on the right (read first), six weeks later on the left -->
-  <img class="art" src="glow-foods-after-art.jpg" style="top:20px">
-  <img class="art" src="glow-foods-before-art.jpg" style="top:20px;clip-path:inset(0 0 0 270px)">
-  <div style="position:absolute;left:268px;top:230px;width:4px;height:600px;background:#f2c230;box-shadow:0 0 14px #f2c230aa"></div>
+  <!-- the user's Gemini pictures of the same woman, cut out: before on the right (read first, cool and dull), six weeks
+       later on the left (warm golden light). Both pictures have the face at x 0.528 of the width, so they sit 15 px left
+       and the gold line at x 270 runs down the middle of her face. -->
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,#3a2414 0%,#2a1d17 49.9%,#1b2026 50.1%,#15191f 100%)"></div>
+  <div style="position:absolute;left:-160px;top:200px;width:560px;height:620px;border-radius:50%;background:radial-gradient(#f5b74e 0%,#d9822f88 38%,#d9822f00 70%);clip-path:inset(0 30px 0 0)"></div>
+  <div style="position:absolute;left:300px;top:240px;width:420px;height:560px;border-radius:50%;background:radial-gradient(#5c6b7a66,#5c6b7a00 70%)"></div>
+  <img class="art" src="glow-foods-after-cut.png" style="left:-15px;top:20px;clip-path:inset(0 255px 0 0)">
+  <img class="art" src="glow-foods-before-cut.png" style="left:-15px;top:20px;clip-path:inset(0 0 0 285px);filter:saturate(.8) brightness(.96)">
+  <div style="position:absolute;left:268px;top:250px;width:4px;height:560px;background:linear-gradient(#f2c23000,#f2c230 12%,#f2c230 88%,#f2c23000);box-shadow:0 0 16px #f2c230aa"></div>
+  <div style="position:absolute;left:150px;top:330px;color:#fff3c4;font-size:30px;text-shadow:0 0 12px #ffd27a">✦</div>
+  <div style="position:absolute;left:96px;top:400px;color:#fff3c4;font-size:18px;text-shadow:0 0 10px #ffd27a">✦</div>
   <div class="fade" style="top:0;height:270px;background:linear-gradient(#15171df7 0%,#15171de6 68%,#15171d99 86%,#15171d00)"></div>
   <div class="fade" style="top:800px;height:160px;background:linear-gradient(#15171d00,#15171db0 30%,#15171df2 55%,#15171d)"></div>
   <div class="pill">إيه الحكاية؟</div>
