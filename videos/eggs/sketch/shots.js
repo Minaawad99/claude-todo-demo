@@ -28,7 +28,7 @@ function chain(u, t, kk) {
 window.SCENE = window.SCENE || {};
 SCENE.intro = function (svg, t, li) {
   var s = "";
-  if (li === 0) { var l = LN[0], k1 = ease((t - l.start) / .5), zk = ease((t - l.start - 1.2) / 2.0), zs = 1 + .3 * zk;
+  if (li === 0) { var l = LN[0], k1 = 1, zk = ease((t - l.start - 1.2) / 2.0), zs = 1 + .3 * zk;
     s += G('translate(70 40) scale(.62) translate(300 400) scale(' + f(zs) + ') translate(-300 -400)', appear(k1, BR.pregCut({})));
     s += G('', T("مامتك", 470, 560, 30, WALLC, 800), ease((t - l.start - 1.6) / .4));
   } else { var l1 = LN[1], k2 = ease((t - l1.start) / .4);
