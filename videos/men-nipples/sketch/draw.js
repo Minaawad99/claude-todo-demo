@@ -279,7 +279,7 @@ function chestHair(n, cx, cy, sx, sy, seed, flow, w) {
 function chest(x, y, s, o) {
   o = o || {}; var t = now(), out = "", br = .5 + .5 * Math.sin(t * 1.4), hair = o.hair == null ? 1 : o.hair;
   var field = [[-360, -440], [360, -440], [360, 440], [-360, 440]];
-  out += '<rect x="-360" y="-440" width="720" height="880" fill="url(#mnskin)"/>';
+  out += '<rect x="-360" y="-440" width="720" height="880" fill="' + SKIN + '"/><rect x="-360" y="-440" width="720" height="880" fill="url(#mnskin)"/>';
   // neck and its two cords to the notch
   out += '<path d="M-82 -440 L-70 -352 Q0 -322 70 -352 L82 -440 Z" fill="' + SKIN + '"/><path d="M-82 -440 L-70 -352 Q0 -322 70 -352 L82 -440" fill="none" stroke="' + SKIND + '" stroke-width="3" opacity=".7"/>' +
          line([[-60, -430], [-38, -380], [-18, -330]], SKIND, 3, ' opacity=".6"') + line([[60, -430], [38, -380], [18, -330]], SKIND, 3, ' opacity=".6"') + ell(0, -318, 18, 9, SKIND, 0, ' opacity=".55" filter="url(#mnsoft2)"');
