@@ -118,6 +118,22 @@ PERSON.front({ ..., outfit: { top: "shirt", tie: true, over: "labcoat", hat: nul
 - **A missing outfit:** a firefighter, police, a nurse, a galabeya, a woman's dress, a child, a diver. Add it to
   `person.js` as a new part or preset, front and side, and add it to `outfits.html`. Never draw a different body for it.
 
+## Cartoon figures (`toon`)
+
+When a video asks for people that look more like a cartoon (asked for as «كارتوني أكتر… شخصيات أصغر»), use the same kit
+in its cartoon mode, never another way of drawing people:
+
+- `toon: true` on one figure, or `window.PERSON_TOON = true` before `person.js` loads its first figure to turn every figure
+  on the page into a cartoon (`toon: false` keeps one real).
+- The head grows 1.6 times from the chin, the legs are 0.78 as long, the trunk 0.9 and the arms 0.86. Widths, hands and
+  feet keep their size, so the body reads chunkier. Change a part with `toon: {head: 1.8, leg: .7}`; a number sets the head alone.
+- The face is a cartoon face: big oval eyes with a dark iris and two catchlights, thick rounded brows, a button nose, a
+  plain mouth line or an open grin with a band of teeth (with `braces`), pink cheeks. The outline round the whole figure is
+  thick, and the shading has hard edges (cel shading). Front and side view both have it.
+- `o.y` is still the hip point. Stand a front figure on a floor with `PERSON.frontHipY(o, floorY)`, and a side figure
+  with `PERSON.sideHipY(o, floorY)`. Cartoon figures are shorter, so frame them smaller: the whole body in the shot,
+  not a head and chest filling it.
+
 ## In each skill
 
 - **sketch («اسكتش»):** load it next to the sketch helpers. The cream paper, ink and accent colours stay. People in close-ups
