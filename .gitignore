@@ -1,2 +1,4 @@
 __pycache__/
 videos/eggs/img/
+videos/eggs/voice-take*.wav
+videos/eggs/tts.log
