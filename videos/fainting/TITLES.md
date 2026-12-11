@@ -2,43 +2,66 @@
 
 ## TikTok
 Titles (pick one):
-1. لو حد وقع قدامك دلوقتي… هتعمل إيه؟
-2. المية والبصل غلط… ده الصح لو حد أغمى عليه
-3. أول 10 ثواني لما حد يقع قدامك
-
-Description:
-الفرق بين إغماءة بسيطة وقلب واقف بيبان في 10 ثواني. اعرف تعمل إيه خطوة بخطوة، وإمتى تنيّمه على جنبه وإمتى تضغط على صدره. ابعته لحد بتحبه 🤍
-
-Hashtags:
+```
+لو حد وقع قدامك دلوقتي، هتعمل إيه؟
+```
+```
+المية والبصل غلط، ده اللي تعمله لو حد أغمى عليه
+```
+```
+أول 10 ثواني لما حد يقع قدامك
+```
+Description and hashtags:
+```
+لو حد وقع ومبيردش عليك:
+1. اتأكد إن المكان أمان
+2. نادي عليه واخبطه على كتافه
+3. اطلب الإسعاف 123 وافتح السبيكر
+4. ارفع راسه لورا وبص على صدره 10 ثواني
+بيتنفس؟ نيّمه على جنبه. مش بيتنفس؟ اضغط على نص صدره لحد ما الإسعاف توصل.
 #إيه_الحكاية #إسعافات_أولية #إغماء #الإنعاش_القلبي #CPR #معلومة_طبية #صحة #مصر #تعلم_على_تيك_توك #fyp
+```
 
-## Instagram (shared to Facebook)
+## Instagram Reel (shared to the Facebook page)
 Caption:
+```
 لو حد وقع قدامك، أول 10 ثواني هي اللي بتفرق.
-مش مية على وشه ولا بصل. نادي عليه، اطلب 123، افتح الزور وشوف بيتنفس ولا لأ.
-بيتنفس؟ على جنبه. مش بيتنفس؟ اضغط على نص الصدر لحد ما الإسعاف توصل.
-احفظ الفيديو وابعته لحد بتحبه.
 
+نادي عليه واخبطه على كتافه
+اطلب الإسعاف 123
+ارفع راسه لورا وبص على صدره
+بيتنفس؟ على جنبه
+مش بيتنفس؟ اضغط على نص صدره
+
+احفظ الفيديو وابعته لحد بتحبه، يمكن يحتاجه يوم.
 #إيه_الحكاية #إسعافات_أولية #إغماء #الإنعاش_القلبي #CPR
-
-## Facebook (edit the post after it's shared)
-لو حد أغمى عليه قدامك تعمل إيه؟ في دقيقتين: الغلط اللي كلنا بنعمله، والخطوات الصح بالترتيب. شيّره، يمكن ينقذ حد.
-
+```
+Facebook description (paste it into the Facebook reel with Edit after it is published):
+```
+لو حد أغمى عليه قدامك، تعمل إيه؟
+🚫 ليه المية على الوش والبصل بيضيعوا وقت
+⏱️ إزاي تعرف في 10 ثواني إذا كانت إغماءة ولا القلب وقف
+🛌 وضع الإفاقة: تنيّمه على جنبه إزاي وليه
+🫀 تضغط فين وبأي سرعة لحد ما الإسعاف توصل
+والغريبة إنك ممكن تحس ضلع بيطقطق وإنت بتضغط، وده عادي.
+حد فيكم حصل قدامه موقف زي ده قبل كده؟
 #إيه_الحكاية #إسعافات_أولية #الإنعاش_القلبي
-
-## Pinned comment
+```
+Comment to pin:
+```
 حد فيكم شاف حد بيقع قدامه قبل كده؟ عملتوا إيه؟ 👇
-وعايزين الحلقة الجاية عن إيه؟
+```
 
 ## YouTube Shorts
-Title: لو حد فقد الوعي قدامك تعمل إيه؟ أول 10 ثواني #shorts
-Description:
-الغلط اللي بنعمله لما حد يقع، والخطوات الصح: الأمان، تنادي، تطلب 123، تفتح الزور، تشوف النفس، وضع الإفاقة، والضغط على الصدر.
-ده محتوى توعوي ومش بديل عن كورس إسعافات أولية معتمد.
+```
+لو حد فقد الوعي قدامك تعمل إيه؟ أول 10 ثواني #shorts
+```
+```
+الغلط اللي أغلبنا بيعمله لما حد يقع، والخطوات الصح بالترتيب: تنادي، تطلب 123، تفتح الزور، تشوف النفس، وبعدين وضع الإفاقة أو الضغط على الصدر.
+محتوى توعوي، ومش بديل عن كورس إسعافات أولية معتمد.
+```
 
-## Posting reminders
-- Pick the cover in TikTok's cover picker (tiktok-cover-fainting-1080x1920.png); on Instagram upload it as the cover so the grid shows the headline.
-- Make sure the bio link is live before posting (the video tells people to tap it).
-- Instagram: 5 hashtags at most, or they get dropped.
-- After it is shared to Facebook, edit the Facebook post to the shorter text above.
-- Pin the comment right after posting.
+## Posting steps
+- **TikTok:** the title, then the description and hashtags in the caption; the cover from the image; no ads disclosure; turn on the AI label and high-quality upload.
+- **Instagram:** a Reel; the cover from the camera roll (the 3:4 crop is safe); Share to Facebook on the channel's page; the AI label; highest quality.
+- **Facebook:** don't upload it to the page again; just Edit the shared reel and paste the Facebook description.
