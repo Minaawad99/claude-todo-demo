@@ -15,3 +15,8 @@
 ## Drawings
 `sketch/draw.js` (module `DK`), review page `sketch/review.html` + `sketch/panels.js`, sheet `review-drawings.png`.
 People: the shared person kit (the woman at the desk, the woman with the dark neck, the woman doctor, the hand on the phone).
+
+## Sound
+Sound effects only, no music. Page flips, paper, pencil scribble and ding from the shared «اسكتش» kit
+(`_templates/sketch/sfx/`, Pixabay clips, credits there); wipes for the loofah, thuds, drips, pops and ticks are synthesized by
+`audio/sfx.py`. Cues in `cues.js`.
