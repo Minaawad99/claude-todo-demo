@@ -130,6 +130,10 @@ in its cartoon mode, never another way of drawing people:
 - The face is a cartoon face: big oval eyes with a dark iris and two catchlights, thick rounded brows, a button nose, a
   plain mouth line or an open grin with a band of teeth (with `braces`), pink cheeks. The outline round the whole figure is
   thick, and the shading has hard edges (cel shading). Front and side view both have it.
+- Three looks, picked with `style`: `toon: {style: "line"}` (the default: a thick ink outline round the figure,
+  hard-edged shading), `{style: "flat"}` (flat vector: faint body lines, one hard shadow tone, solid dark dot eyes, a
+  half-circle nose) and `{style: "soft"}` (a soft 3D cartoon: no outline, deep soft shading with a rim of light, the big
+  white eyes). The face keeps a dark line in every look.
 - `o.y` is still the hip point. Stand a front figure on a floor with `PERSON.frontHipY(o, floorY)`, and a side figure
   with `PERSON.sideHipY(o, floorY)`. Cartoon figures are shorter, so frame them smaller: the whole body in the shot,
   not a head and chest filling it.
