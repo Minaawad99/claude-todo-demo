@@ -931,7 +931,7 @@ function pSimpleFront(o) {
   var head = '<g transform="translate(' + f(hc[0]) + ' ' + f(hc[1]) + ') rotate(' + f(hd.tilt || 0) + ' 0 ' + f(66 * K.h - 10) + ') scale(' + f(K.h) + ')">' + H.front + '</g>';
   g += head;
   J.head = W(hc);
-  return { svg: '<g transform="translate(' + f(o.x) + ' ' + f(o.y) + ') rotate(' + f(o.lean || 0) + ') scale(' + f(s) + ')">' + g + '</g>', joints: J };
+  return { svg: '<g data-flat="1" transform="translate(' + f(o.x) + ' ' + f(o.y) + ') rotate(' + f(o.lean || 0) + ') scale(' + f(s) + ')">' + g + '</g>', joints: J };
 }
 function pSimpleSide(o) {
   var s = o.s || 1, dir = o.dir || 1, K = pSK(o), cc = pSimpleCol(o), c = cc.c, OF = cc.OF, L = SIMPLE.line, br = (o.breath || 0) * 2, hd = o.head || {}, fc = o.face || {};
@@ -984,11 +984,13 @@ function pSimpleSide(o) {
   var upper = '<g transform="rotate(' + f(lean) + ')">' + part.arm[1] + backG + neck + trunk + headG + '</g>', upperFront = '<g transform="rotate(' + f(lean) + ')">' + part.arm[0] + '</g>';
   var body = part.leg[1] + part.leg[0] + upper + upperFront;
   var la = lean * Math.PI / 180, RL = function (p) { return [p[0] * Math.cos(la) - p[1] * Math.sin(la), p[0] * Math.sin(la) + p[1] * Math.cos(la)]; };
+  var ta = (hd.tilt || 0) * Math.PI / 180, mx = 44 * K.h, mY = (my + 2) * K.h - 50;   // the mouth, turned with the head about its pivot (0, 50)
+  J.mouth = RL([hx + mx * Math.cos(ta) - mY * Math.sin(ta), hy + 50 + mx * Math.sin(ta) + mY * Math.cos(ta)]);
   J.head = RL([hx, hy]); J.wrist = RL(J.wrist); J.elbow = RL(J.elbow); J.toLocal = function (p) { return p; };
   var tr = "translate(" + f(o.x) + " " + f(o.y) + ") rotate(" + f(o.rot || 0) + ") scale(" + f(s * dir) + " " + f(s) + ")";
   function Wd(p) { var a = (o.rot || 0) * Math.PI / 180, x = p[0] * s * dir, y = p[1] * s; return [o.x + x * Math.cos(a) - y * Math.sin(a), o.y + x * Math.sin(a) + y * Math.cos(a)]; }
   var JW = {}, k; for (k in J) if (Array.isArray(J[k]) && typeof J[k][0] === "number") JW[k] = Wd(J[k]); JW.foot0 = J.foot0.map(Wd); JW.foot1 = J.foot1.map(Wd);
-  return { svg: '<g transform="' + tr + '">' + body + '</g>', joints: JW };
+  return { svg: '<g data-flat="1" transform="' + tr + '">' + body + '</g>', joints: JW };
 }
 function person(o) { var tp = pToonP(o); return tp.on && tp.style === "simple" ? pSimpleFront(o) : withInk(o, person0); }
 function personSide(o) { var tp = pToonP(o); return tp.on && tp.style === "simple" ? pSimpleSide(o) : withInk(o, personSide0); }
