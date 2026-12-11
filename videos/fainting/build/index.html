@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <title>لو حد فقد الوعي قدامك</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;700;900&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;700;900&family=JetBrains+Mono:wght@700&family=Noto+Sans:wght@700;800&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;width:360px;height:640px;overflow:hidden;background:#0d1417;font-family:'Noto Sans Arabic',sans-serif}
 #stage{position:absolute;inset:0;overflow:hidden}
@@ -10,8 +10,12 @@ html,body{margin:0;width:360px;height:640px;overflow:hidden;background:#0d1417;f
 #ov{position:absolute;inset:0}
 #cap{position:absolute;left:18px;right:18px;top:128px;text-align:center;color:#fff;font-weight:900;font-size:23px;line-height:1.35;
  text-shadow:0 2px 0 #000,0 0 10px rgba(0,0,0,.85),0 0 22px rgba(0,0,0,.6)}
-#cap span{opacity:.3}
+#cap .ar b{font-weight:900}
+#cap .en{direction:ltr;font-family:"Noto Sans",sans-serif;font-weight:700;font-size:12.5px;line-height:1.3;color:#d9e6ec;margin-top:4px}
+#cap .en b.ey{color:#ffd23f;font-weight:800}
+#cap.hook .en{font-size:14px}
 #cap .y{color:#ffd23f}
+#cap .ar b.r{color:#ff6b5a}
 #cap .r{color:#ff6b5a}
 #cap.hook{top:112px;font-size:30px}
 #hud{position:absolute;left:14px;top:58px;direction:rtl;background:rgba(10,16,19,.72);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:5px 9px 4px;color:#cfd8dc}
@@ -38,5 +42,6 @@ html,body{margin:0;width:360px;height:640px;overflow:hidden;background:#0d1417;f
 <div id="wm">إيه الحكاية؟</div>
 <script src="../timing.js"></script>
 <script src="../../_templates/people/person.js"></script>
+<script src="caps.js"></script>
 <script src="shots.js"></script>
 </body></html>

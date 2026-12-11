@@ -189,15 +189,15 @@
     ov: function (u, d, t, P) { return pill("مش نفس طبيعي", 180, 540, 16, RED, WHT, (u - d * .3) / .3); } });
   // 18 — the bio line: blur, a hand taps the link
   shot([18, 0], { clip: "V5-gasp", from: 6.5, rate: 0, blur: 8, cam: [[0, .55, .45, 1.15]], nohud: 1,
-    ov: function (u, d, t, P) { var k = eout(u / .4), tap = Math.max(0, Math.sin(clamp((u - .9) / 2.4) * Math.PI * 3)), wy = 346 - tap * 12 + (1 - k) * 300, wx = 196;
+    ov: function (u, d, t, P) { var k = eout(u / .4), tap = Math.max(0, Math.sin(clamp((u - .9) / 2.4) * Math.PI * 3)), wy = 381 - tap * 12 + (1 - k) * 300, wx = 196;
       var C = PERSON.colors, ang = -Math.PI / 2 - .22, ex = 300, ey = 720;
       // forearm: tapered from the elbow (off screen) to the wrist, with the olive sleeve of the rescuer
       var nx = -(wy - ey), ny = (wx - ex), nl = Math.hypot(nx, ny); nx /= nl; ny /= nl;
       var arm = '<path d="M' + f(wx + nx * 9) + ' ' + f(wy + ny * 9) + ' L' + f(ex + nx * 24) + ' ' + f(ey + ny * 24) + ' L' + f(ex - nx * 24) + ' ' + f(ey - ny * 24) + ' L' + f(wx - nx * 9) + ' ' + f(wy - ny * 9) + ' Z" fill="' + C.skin + '" stroke="' + C.skinD + '" stroke-width="2"/>' +
         '<path d="M' + f(lerp(wx, ex, .62) + nx * 21) + ' ' + f(lerp(wy, ey, .62) + ny * 21) + ' L' + f(ex + nx * 30) + ' ' + f(ey + ny * 30) + ' L' + f(ex - nx * 30) + ' ' + f(ey - ny * 30) + ' L' + f(lerp(wx, ex, .62) - nx * 21) + ' ' + f(lerp(wy, ey, .62) - ny * 21) + ' Z" fill="#6f7a4a" stroke="#3c4226" stroke-width="2"/>';
       var hand = PERSON.hand([wx, wy], ang, "point", 1, 1.7);
-      return dim(.35) + pill("اللينك في البايو ↑", 180, 250, 19, YEL, INK, u / .4) + G('', arm + hand, k) +
-        (tap > .85 ? '<circle cx="180" cy="250" r="' + f(30 + 40 * (tap - .85)) + '" fill="none" stroke="' + YEL + '" stroke-width="2.5" opacity="' + f(1 - (tap - .85) / .15) + '"/>' : ''); } });
+      return dim(.35) + pill("اللينك في البايو ↑", 180, 285, 19, YEL, INK, u / .4) + G('', arm + hand, k) +
+        (tap > .85 ? '<circle cx="180" cy="285" r="' + f(30 + 40 * (tap - .85)) + '" fill="none" stroke="' + YEL + '" stroke-width="2.5" opacity="' + f(1 - (tap - .85) / .15) + '"/>' : ''); } });
   // 19 — back to the gasp: not breath, the heart has stopped
   shot([19, 0], { src: still("I13-gasp"), cam: [[0, .5, .48, 1.05], [3, .5, .48, 1.12]], red: function () { return .6; },
     ov: function (u, d, t, P) { var m = P(.48, .49); return label(m, [m[0] + 30, m[1] - 140], "دي مش نفس", (u - .1) / .5, RED) +
@@ -268,27 +268,22 @@
   var VIDEO_END = DUR + 0.2; window.VIDEO_END = VIDEO_END;
 
   // ───────────────── captions ─────────────────
-  var REP = [["العشر ثواني", "الـ10 ثواني"], ["مية تلاتة وعشرين", "123"], ["عشر ثواني", "10 ثواني"], ["تلاتين سنتي", "30 سم"], ["خمسة سنتي", "5 سم"], ["مية لمية وعشرين", "100 لـ 120"], ["عشرة في المية", "10%"]];
-  var KEY = /^(الإسعاف|اضغط\.?|جنبه|جنبه:|الشهقة|القلب|وقف\.?|مستحيل|غلط|السبيكر\.?|الأمان)$/;
+  // whole phrase at once (the channel's caption style, as in lash-curler and birth): Arabic with key words in yellow,
+  // the English line under it; timed by each chunk's share of the line's characters
   var CH = [];
   LN.forEach(function (l, li) {
-    var s = l.text; REP.forEach(function (r) { s = s.split(r[0]).join(r[1].replace(/ /g, " ")); });
-    var words = s.split(/\s+/).filter(Boolean), chunks = [], cur = [];
-    words.forEach(function (w, wi) { cur.push(w); var end = /[،؟:.…!]$/.test(w);
-      if ((end && cur.length >= 2) || cur.length >= 4 || wi === words.length - 1) { chunks.push(cur); cur = []; } });
-    var tot = chunks.reduce(function (a, c) { return a + c.join(" ").length; }, 0), acc = 0;
-    chunks.forEach(function (c) { var len = c.join(" ").length; CH.push({ li: li, t0: l.start + (l.end - l.start) * acc / tot, t1: l.start + (l.end - l.start) * (acc + len) / tot, w: c }); acc += len; });
+    var cs = CAPS[li], tot = cs.reduce(function (a, c) { return a + c.n; }, 0), acc = 0;
+    cs.forEach(function (c) { CH.push({ li: li, t0: l.start + (l.end - l.start) * acc / tot, t1: 0, c: c }); acc += c.n; });
   });
-  CH.forEach(function (c, i) { if (CH[i + 1] && CH[i + 1].li === c.li) c.t1 = CH[i + 1].t0; else c.t1 = Math.min(c.t1 + .25, CH[i + 1] ? CH[i + 1].t0 : 1e9); });
+  CH.forEach(function (c, i) { var nx = CH[i + 1]; c.t1 = nx && nx.li === c.li ? nx.t0 : Math.min(LN[c.li].end + .35, nx ? nx.t0 : 1e9); });
   var capEl = document.getElementById("cap"), capCur = -1;
   function renderCap(t, hide) {
     var ci = -1; for (var i = 0; i < CH.length; i++) if (t >= CH[i].t0 - .05 && t < CH[i].t1) { ci = i; break; }
     if (hide || ci < 0) { capEl.style.display = "none"; capCur = -1; return; }
     capEl.style.display = "block"; var c = CH[ci];
-    capEl.className = c.li <= 2 ? "hook" : "";
-    if (ci !== capCur) { capEl.innerHTML = c.w.map(function (w) { var cls = /\d/.test(w) || KEY.test(w) ? "y" : (/^لأ/.test(w) ? "r" : ""); return '<span class="' + cls + '">' + w + '</span>'; }).join(" "); capCur = ci; }
-    var sp = capEl.children, n = sp.length;
-    for (var j = 0; j < n; j++) { var wt = c.t0 + (c.t1 - c.t0) * j / n * .85; sp[j].style.opacity = (t < wt ? .3 : .3 + .7 * eout((t - wt) / .18)).toFixed(3); }
+    if (ci !== capCur) { capEl.className = c.li <= 2 ? "hook" : ""; capEl.innerHTML = '<div class="ar">' + c.c.ar.replace(/<b class="y">لأ\.<\/b>/, '<b class="r">لأ.</b>') + '</div><div class="en">' + c.c.en + '</div>'; capCur = ci; }
+    var k = eout((t - c.t0 + .05) / .16);
+    capEl.style.opacity = k.toFixed(3); capEl.style.transform = "translateY(" + ((1 - k) * 6).toFixed(2) + "px)";
   }
 
   // ───────────────── HUD: clock and steps ─────────────────
