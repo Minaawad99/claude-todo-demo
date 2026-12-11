@@ -255,7 +255,7 @@ function scalpCut(x, y, s, o) {
 function manFlakes(x, y, s, o) {
   o = o || {}; var t = now(), sc = o.scratch == null ? 1 : o.scratch;
   var hipY = y + 166 * s;
-  var arms = [{ rel: [-2, 122], bend: 1, hand: "relaxed" }, sc ? { to: [x + 22 * s, y - 22 * s + Math.sin(t * 14) * 2 * s], bend: 1, hand: "relaxed", rot: 200 } : { rel: [12, 118], bend: 1, hand: "relaxed" }];
+  var arms = [sc ? { rel: [-2, 122], bend: 1, hand: "relaxed" } : { rel: [3, 124], bend: 1, hand: "relaxed" }, sc ? { to: [x + 22 * s, y - 22 * s + Math.sin(t * 14) * 2 * s], bend: 1, hand: "relaxed", rot: 200 } : { rel: [-3, 124], bend: -1, hand: "relaxed" }];
   var P = PERSON.front({ x: x, y: hipY, s: s, breath: (Math.sin(t * 1.6) + 1) / 2, outfit: { base: "casual", colors: { shirt: "#2d3a55", shirtD: "#1f2840" } },
     arms: arms, head: { tilt: sc ? -6 : 0, turn: o.turn || .15 }, face: { brows: "worried", mouth: o.mouth || "frown", look: [.3, -.6], eyes: 1 } });
   var out = P.svg, hc = P.joints && P.joints.head ? P.joints.head : [x, y], u = s * 1;
