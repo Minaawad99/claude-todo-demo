@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>TikTok cover — lash curler (sketch)</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Noto+Sans+Arabic:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  /* «إيه الحكاية؟» — THE COVER TEXT STYLE, fixed by the user for every reel cover, on any picture, in every skill
+     (first used on the birth cover, cover-birth-gemini-tiktok.html, after the user's warm-shower sample). Copy this file to
+     cover-<slug>-tiktok.html, put the picture in .art (an <img> of the Gemini art, a frame, or the episode's own SVG),
+     and change only the words. Keep:
+       - the dark pill «إيه الحكاية؟» (Noto Sans Arabic 800 15px, top 86);
+       - the headline on ONE line in Lalezar 58px, white with the key words in yellow #f2c230 (top 128); only if it
+         cannot fit in one line, two lines at 50px, never more;
+       - one yellow Lalezar 25px line under it (top 196): the shocking number or the promise;
+       - the picture right under that, its subject (face, the key part) inside y 230–800;
+       - near the bottom a big Lalezar 40px line, white with one yellow word (top 838), and under it a white rounded box
+         with dark Lalezar 26px text (top 890): the punch line;
+       - dark bands top and bottom (#15171d) so the white text reads on any picture; small coloured Noto tags on the art.
+     Safe areas: TikTok's cover picker shows about y 45–805, Instagram's profile grid the 3:4 middle (y 120–840), so the
+     headline, the yellow line and the subject stay inside y 120–805; the bottom line and box are for the full cover.
+     Keep away from the right-hand buttons (nothing important right of x 470 below y 450).
+     Check: shoot at 1080×1920, then crop (0,240,1080,1680) for Instagram and (0,90,1080,1610) for TikTok and look at both. */
+  body { margin: 0; background: #000; }
+  .cover { position: relative; width: 540px; height: 960px; overflow: hidden; background: #15171d; }
+  .art { position: absolute; left: 0; top: -40px; width: 540px; height: 967px; object-fit: cover; }
+  .fade { position: absolute; left: 0; right: 0; }
+  .t { position: absolute; left: 20px; right: 20px; margin: 0; text-align: center; font-family: 'Lalezar'; color: #fff; text-shadow: 0 3px 0 #0008, 0 4px 14px #000a; }
+  .y { color: #f2c230; }
+  .pill { position: absolute; left: 50%; transform: translateX(-50%); top: 86px; padding: 3px 24px 6px; border-radius: 22px; background: #1e2027e6; border: 1.5px solid #ffffff2e; font: 800 15px 'Noto Sans Arabic'; color: #fff; white-space: nowrap; }
+  .box { position: absolute; left: 38px; right: 38px; top: 890px; padding: 8px 10px 12px; border-radius: 16px; background: #fff; text-align: center; font: 26px 'Lalezar'; color: #1b1b1f; box-shadow: 0 6px 18px #0007; }
+  .tag { position: absolute; font: 800 19px 'Noto Sans Arabic'; color: #fff; padding: 2px 14px 5px; border-radius: 6px; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+</style></head><body>
+<div class="cover">
+  <svg class="art" id="art" viewBox="0 0 540 967" style="top:0"></svg>
+  <div class="fade" style="top:0;height:270px;background:linear-gradient(#15171df7 0%,#15171de6 68%,#15171d99 86%,#15171d00)"></div>
+  <div class="fade" style="top:800px;height:160px;background:linear-gradient(#15171d00,#15171db0 30%,#15171df2 55%,#15171d)"></div>
+  <div class="pill">إيه الحكاية؟</div>
+  <p class="t" style="top:128px;font-size:50px;line-height:1.05;white-space:nowrap">مين <span class="y">ساكن</span> في رموشك؟</p>
+  <p class="t y" style="top:196px;font-size:25px">بيطلعوا يتمشوا على وشك وانت نايم</p>
+  <div class="tag" style="left:330px;top:282px;background:#bd552f">ديموديكس</div>
+  <p class="t" style="top:838px;font-size:40px">وانت <span class="y">كمان</span> عندك منهم</p>
+  <div class="box">وبيرجعوا قبل ما تصحى!</div>
+</div>
+<script src="../../videos/_templates/people/person.js"></script>
+<script src="../../videos/lash-curler/sketch/draw.js"></script>
+<script src="../../videos/eyelash-mites/sketch/draw.js"></script>
+<script>
+(function () { window.__t = 1.0; var s = LC.DEFS + DM.DEFS;
+  var L = DM.lidMargin({ night: .45, mites: function (H) {
+    function w(h, dist, turn, sc) { var a = h[2] + Math.PI / 2 + .1 + Math.PI + turn; return DM.mite(h[0] + Math.cos(a) * dist, h[1] + Math.sin(a) * dist, sc, a * 57.3 + 180, { walk: 1 }); }
+    return w(H[4], 150, .15, .62) + w(H[8], 60, -.2, .62) + w(H[18], 70, 0, .56); } }).svg;
+  s += '<g transform="translate(270 520) scale(1.3) translate(-320 -400)">' + L + '</g>';
+  var ix = 380, iy = 440;
+  s += '<clipPath id="ci"><circle cx="' + ix + '" cy="' + iy + '" r="118"/></clipPath><circle cx="' + ix + '" cy="' + iy + '" r="124" fill="#eee5d0" stroke="#2a2016" stroke-width="4"/><g clip-path="url(#ci)"><rect x="250" y="310" width="270" height="270" fill="#eee5d0"/>' + DM.mite(ix - 108, iy - 22, .78, 12, { walk: 1 }) + '</g><circle cx="' + ix + '" cy="' + iy + '" r="122" fill="none" stroke="#bd552f" stroke-width="5"/>';
+  document.getElementById("art").innerHTML = s; })();
+</script>
+</body></html>
