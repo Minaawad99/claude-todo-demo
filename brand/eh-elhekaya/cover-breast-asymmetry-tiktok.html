@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>TikTok cover — breast asymmetry</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Noto+Sans+Arabic:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  /* «إيه الحكاية؟» — THE COVER TEXT STYLE, fixed by the user for every reel cover, on any picture, in every skill
+     (first used on the birth cover, cover-birth-gemini-tiktok.html, after the user's warm-shower sample). Copy this file to
+     cover-<slug>-tiktok.html, put the picture in .art (an <img> of the Gemini art, a frame, or the episode's own SVG),
+     and change only the words. Keep:
+       - the dark pill «إيه الحكاية؟» (Noto Sans Arabic 800 15px, top 86);
+       - the headline on ONE line in Lalezar 58px, white with the key words in yellow #f2c230 (top 128); only if it
+         cannot fit in one line, two lines at 50px, never more;
+       - one yellow Lalezar 25px line under it (top 196): the shocking number or the promise;
+       - the picture right under that, its subject (face, the key part) inside y 230–800;
+       - near the bottom a big Lalezar 40px line, white with one yellow word (top 838), and under it a white rounded box
+         with dark Lalezar 26px text (top 890): the punch line;
+       - dark bands top and bottom (#15171d) so the white text reads on any picture; small coloured Noto tags on the art.
+     Safe areas: TikTok's cover picker shows about y 45–805, Instagram's profile grid the 3:4 middle (y 120–840), so the
+     headline, the yellow line and the subject stay inside y 120–805; the bottom line and box are for the full cover.
+     Keep away from the right-hand buttons (nothing important right of x 470 below y 450).
+     Check: shoot at 1080×1920, then crop (0,240,1080,1680) for Instagram and (0,90,1080,1610) for TikTok and look at both. */
+  body { margin: 0; background: #000; }
+  .cover { position: relative; width: 540px; height: 960px; overflow: hidden; background: #15171d; }
+  .art { position: absolute; left: 0; top: -40px; width: 540px; height: 967px; object-fit: cover; }
+  .fade { position: absolute; left: 0; right: 0; }
+  .t { position: absolute; left: 20px; right: 20px; margin: 0; text-align: center; font-family: 'Lalezar'; color: #fff; text-shadow: 0 3px 0 #0008, 0 4px 14px #000a; }
+  .y { color: #f2c230; }
+  .pill { position: absolute; left: 50%; transform: translateX(-50%); top: 86px; padding: 3px 24px 6px; border-radius: 22px; background: #1e2027e6; border: 1.5px solid #ffffff2e; font: 800 15px 'Noto Sans Arabic'; color: #fff; white-space: nowrap; }
+  .box { position: absolute; left: 38px; right: 38px; top: 890px; padding: 8px 10px 12px; border-radius: 16px; background: #fff; text-align: center; font: 26px 'Lalezar'; color: #1b1b1f; box-shadow: 0 6px 18px #0007; }
+  .tag { position: absolute; font: 800 19px 'Noto Sans Arabic'; color: #fff; padding: 2px 14px 5px; border-radius: 6px; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+</style></head><body>
+<div class="cover">
+  <svg class="art" id="art" viewBox="0 0 540 967" style="top:0;height:967px"></svg>
+  <div class="fade" style="top:0;height:270px;background:linear-gradient(#15171df7 0%,#15171de6 68%,#15171d99 86%,#15171d00)"></div>
+  <div class="fade" style="top:800px;height:160px;background:linear-gradient(#15171d00,#15171db0 30%,#15171df2 55%,#15171d)"></div>
+  <div class="pill">إيه الحكاية؟</div>
+  <p class="t" style="top:128px;font-size:54px;line-height:1.05">ليه ناحية <span class="y">أكبر</span> من التانية؟</p>
+  <p class="t y" style="top:196px;font-size:25px">عند كل ست تقريباً… ومش مشكلة</p>
+  <div class="tag" style="left:40px;top:300px;background:#b8545c">الشمال غالباً أكبر</div>
+  <p class="t" style="top:838px;font-size:40px">الناحيتين <span class="y">مش</span> زي بعض</p>
+  <div class="box">وده طبيعي… إمتى تقلقي؟</div>
+</div>
+<script src="../../videos/_templates/people/person.js"></script>
+<script src="../../videos/breast-asymmetry/sketch/draw.js"></script>
+<script>
+window.__t = 1.2;
+var INK = "#2a2016", me = { x: 190, y: 480, s: 1.2, outfit: "womanCasual", breath: .5, face: { brows: "raised", mouth: "o", look: [.7, .1] }, head: { turn: .45, tilt: 4 },
+  arms: [{ rel: [-26, 120], bend: 1, hand: "relaxed" }, { rel: [40, 100], bend: -1, hand: "relaxed" }] };
+var b = PERSON.front(me).svg, grid = "";
+for (var x = 0; x <= 540; x += 27) grid += '<path d="M' + x + ' 0 V967" stroke="#ddd1b6" stroke-width="1"/>'; for (var y = 0; y <= 967; y += 27) grid += '<path d="M0 ' + y + ' H540" stroke="#ddd1b6" stroke-width="1"/>';
+var scene = '<ellipse cx="490" cy="740" rx="150" ry="14" fill="' + INK + '" opacity=".15"/><rect x="372" y="96" width="236" height="600" rx="110" fill="#cfdde3"/>' +
+  '<clipPath id="mir1"><rect x="372" y="96" width="236" height="600" rx="110"/></clipPath><g clip-path="url(#mir1)" opacity=".8"><g transform="translate(680 60) scale(-1 .9)">' + b + '</g>' +
+  '<path d="M400 120 L470 120 L380 300 Z" fill="#fff" opacity=".35"/><path d="M520 140 L560 140 L430 420 L410 420 Z" fill="#fff" opacity=".25"/></g>' +
+  '<rect x="364" y="88" width="252" height="616" rx="118" fill="none" stroke="#7a5a3a" stroke-width="16"/><rect x="364" y="88" width="252" height="616" rx="118" fill="none" stroke="' + INK + '" stroke-width="2.4"/>' + b;
+document.getElementById("art").innerHTML = BA.DEFS + '<rect width="540" height="967" fill="#eee5d0"/>' + grid +
+  '<radialGradient id="glow"><stop offset="0" stop-color="#f2c230" stop-opacity=".35"/><stop offset="1" stop-color="#f2c230" stop-opacity="0"/></radialGradient><circle cx="270" cy="520" r="300" fill="url(#glow)"/>' +
+  '<g transform="translate(-14 196) scale(.84)">' + scene + '</g>' +
+  '<g transform="translate(450 318)"><circle r="62" fill="#eee5d0" stroke="#bd552f" stroke-width="5"/><clipPath id="ins"><circle r="59"/></clipPath><g clip-path="url(#ins)">' + BA.place(-90, -100, .22, BA.sagittal({})) + '</g></g>';
+</script>
+</body></html>
