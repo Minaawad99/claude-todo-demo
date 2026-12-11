@@ -11,3 +11,6 @@
 - الأكياس في الاسم هي جريبات (بويضات) وقفت في نص نموها، مش أكياس حقيقية.
 - أغلبهم بيقدروا يخلّفوا مع العلاج (أول اختيار عادة letrozole).
 - القلق والاكتئاب أكتر عندهم من غيرهم (دراسات تجميعية).
+
+## صور الحركة (مرجع لأوضاع الناس والمفاصل)
+- Freepik/Magnific: «Couple sitting at a table to eat smiling» و«Couple eating food at home» (الدراعين على الترابيزة، الدقن على الإيد)، «Young beautiful woman in blue pajamas sitting in bed touching her head» (قاعدة في السرير وإيدها على جبهتها)، «Man calming woman at table» و«Couple sitting on a gray couch» (ماسك إيدها)، «Couple walking hand in hand» (المشية: الرجل والدراع عكس بعض).
