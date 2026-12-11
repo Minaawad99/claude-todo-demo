@@ -803,8 +803,195 @@ function handHold(r, s, o) {
 }
 // a cartoon style draws the body's lines in its own colour (STYLE_INK), set while the figure is drawn and put back after
 function withInk(o, fn) { var tp = pToonP(o), keep = INK; if (tp.on && STYLE_INK[tp.style]) INK = STYLE_INK[tp.style]; try { return fn(o); } finally { INK = keep; } }
-function person(o) { return withInk(o, person0); }
-function personSide(o) { return withInk(o, personSide0); }
+// ── style "simple": the plain flat cartoon a client asked for from a sample (a round head under a bowl of hair, happy arc
+// eyes, pink cheeks, a rounded sweater, straight legs, round hands, no lines on the body). The same pose API as front() and
+// side(): limbs are thick round strokes, so a pose, a walk or a seat works as with the real figure; clothes come from the
+// outfit (scrubs, lab coat with a stethoscope, vest and hard hat, pilot, chef, office, a woman's long hair) and o.age
+// "child" makes a child. Units: the hip point at 0,0; an adult stands about 330 tall at s = 1, the head a third of it.
+var SIMPLE = { skin: "#f6d3b1", skinD: "#dfae8a", line: "#3b2a22", mouth: "#7a2a22", tongue: "#e8747a", blush: "#f2957f" };
+function pSimpleCol(o) { var c = {}, k; for (k in PSN) c[k] = PSN[k]; var OF = pOutfit(o, c);
+  if (!(o.colors && o.colors.skin)) { c.skin = SIMPLE.skin; c.skinD = SIMPLE.skinD; } return { c: c, OF: OF }; }
+function pSK(o) { return o.age === "child" ? { t: .7, l: .7, a: .7, h: .9, w: .82 } : { t: 1, l: 1, a: 1, h: 1, w: 1 }; }
+function sTube(a, b, col, w, cap) { return '<path d="M' + f(a[0]) + ' ' + f(a[1]) + ' L' + f(b[0]) + ' ' + f(b[1]) + '" stroke="' + col + '" stroke-width="' + f(w) + '" stroke-linecap="' + (cap || "round") + '" fill="none"/>'; }
+function sLimb(p, col, w, cap, edge) { var d = 'M' + p.map(function (q) { return f(q[0]) + ' ' + f(q[1]); }).join(' L');
+  return (edge ? '<path d="' + d + '" stroke="' + edge + '" stroke-width="' + f(w + 3) + '" stroke-linecap="' + (cap || "round") + '" stroke-linejoin="round" fill="none"/>' : "") +
+    '<path d="' + d + '" stroke="' + col + '" stroke-width="' + f(w) + '" stroke-linecap="' + (cap || "round") + '" stroke-linejoin="round" fill="none"/>'; }
+// a round hand at the wrist w, the forearm pointing along ang (radians); kinds: relaxed, open, fist, point, thumb, wave
+function sHand(w, ang, kind, c, r) {
+  var L = SIMPLE.line, g = "", ca = Math.cos(ang), sa = Math.sin(ang), P = function (u, v) { return [w[0] + ca * u - sa * v, w[1] + sa * u + ca * v]; };
+  if (kind === "point") { var t = P(r * 2.1, 0); g += sTube(P(r * .4, 0), t, c.skinD, r * .78) + sTube(P(r * .4, 0), t, c.skin, r * .52); }
+  if (kind === "thumb") { var u = [w[0], w[1] - r * 1.9]; g += sTube([w[0], w[1] - r * .3], u, c.skinD, r * .82) + sTube([w[0], w[1] - r * .3], u, c.skin, r * .56); }
+  g += '<circle cx="' + f(w[0] + ca * r * .35) + '" cy="' + f(w[1] + sa * r * .35) + '" r="' + f(r * (kind === "open" || kind === "wave" ? 1.12 : 1)) + '" fill="' + c.skin + '" stroke="' + c.skinD + '" stroke-width="' + f(r * .14) + '"/>';
+  if (kind === "open" || kind === "wave") [-.5, 0, .5].forEach(function (k) { var a = P(r * .9, k * r * .9), b = P(r * 1.45, k * r * 1.05); g += sTube(a, b, c.skinD, r * .12); });
+  return g;
+}
+// the face, centred on the head centre (0,0) in head units (head about 114 wide, 108 tall); tr turns it (-1..1)
+function sFace(fc, c, tr, fem, nod) {
+  var L = SIMPLE.line, g = "", eo = fc.eyes, mo = fc.mouth || "smile", look = fc.look || [0, 0], X = function (x) { return x + tr * 9; }, dy = (nod || 0) * 8;
+  var happy = eo == null && (mo === "smile" || mo === "grin");
+  [-1, 1].forEach(function (sd) { var x = X(sd * 21), y = 2 + dy;
+    if (happy) g += '<path d="M' + f(x - 8) + ' ' + f(y + 3) + ' Q' + f(x) + ' ' + f(y - 8) + ' ' + f(x + 8) + ' ' + f(y + 3) + '" stroke="' + L + '" stroke-width="3.6" fill="none" stroke-linecap="round"/>';
+    else { var e = eo == null ? 1 : eo;
+      if (e < .15) g += '<path d="M' + f(x - 7) + ' ' + f(y + 1) + ' Q' + f(x) + ' ' + f(y + 4) + ' ' + f(x + 7) + ' ' + f(y + 1) + '" stroke="' + L + '" stroke-width="3.2" fill="none" stroke-linecap="round"/>';
+      else { var ex = x + look[0] * 2.5, ey = y + look[1] * 2.5, ry = 6.2 * Math.min(e, 1.2);
+        g += '<ellipse cx="' + f(ex) + '" cy="' + f(ey) + '" rx="5.2" ry="' + f(ry) + '" fill="' + L + '"/><circle cx="' + f(ex - 1.6) + '" cy="' + f(ey - ry * .4) + '" r="1.7" fill="#fff"/>'; } }
+    if (fem) g += sTube([x + sd * 7.5, y - 1], [x + sd * 11, y - 5], L, 2.2);
+    var br = fc.brows; if (br && br !== "neutral") { var by = y - 15 + (br === "raised" ? -4 : 0), ti = br === "worried" ? -4 : br === "angry" ? 4 : 0;
+      g += '<path d="M' + f(x - sd * 8) + ' ' + f(by + ti) + ' Q' + f(x) + ' ' + f(by - 3) + ' ' + f(x + sd * 8) + ' ' + f(by - ti * .3) + '" stroke="' + c.hair + '" stroke-width="3.2" fill="none" stroke-linecap="round"/>'; }
+  });
+  var mx = X(0) * .9 + tr * 2, my = 25 + dy, M = SIMPLE.mouth;
+  var D = function (w, top, dep, teeth) { var d = 'M' + f(mx - w) + ' ' + f(my + top) + ' Q' + f(mx) + ' ' + f(my + top + 2.5) + ' ' + f(mx + w) + ' ' + f(my + top) + ' Q' + f(mx + w * .85) + ' ' + f(my + dep) + ' ' + f(mx) + ' ' + f(my + dep) + ' Q' + f(mx - w * .85) + ' ' + f(my + dep) + ' ' + f(mx - w) + ' ' + f(my + top) + ' Z', id = "sm" + (++CLIPN);
+    var t = '<clipPath id="' + id + '"><path d="' + d + '"/></clipPath><path d="' + d + '" fill="' + M + '"/><g clip-path="url(#' + id + ')"><ellipse cx="' + f(mx) + '" cy="' + f(my + dep) + '" rx="' + f(w * .6) + '" ry="' + f((dep - top) * .45) + '" fill="' + SIMPLE.tongue + '"/>';
+    if (teeth) { t += '<rect x="' + f(mx - w) + '" y="' + f(my + top - 3) + '" width="' + f(2 * w) + '" height="8" fill="#fff"/>';
+      for (var u = -w + 4.5; u < w - 2; u += 4.5) t += sTube([mx + u, my + top], [mx + u, my + top + 4.6], "#d8cfc4", .9, "butt");
+      if (fc.braces) { t += sTube([mx - w + 1, my + top + 2.4], [mx + w - 1, my + top + 2.4], "#7d8a94", 1, "butt");
+        for (var v = -w + 2.5; v < w - 2; v += 4.5) t += '<rect x="' + f(mx + v - 1.3) + '" y="' + f(my + top + 1.1) + '" width="2.6" height="2.6" rx=".5" fill="#e4e9ee" stroke="' + (typeof fc.braces === "string" ? fc.braces : "#7f93a3") + '" stroke-width=".7"/>'; } }
+    return t + '</g><path d="' + d + '" fill="none" stroke="' + L + '" stroke-width="2.6" stroke-linejoin="round"/>'; };
+  g += ({
+    smile: '<path d="M' + f(mx - 12) + ' ' + f(my - 1) + ' Q' + f(mx) + ' ' + f(my + 11) + ' ' + f(mx + 12) + ' ' + f(my - 1) + '" stroke="' + L + '" stroke-width="3.4" fill="none" stroke-linecap="round"/>',
+    grin: D(15, -3, 15, true), open: D(8, -2, 9, false), yawn: D(9, -4, 15, false),
+    o: '<ellipse cx="' + f(mx) + '" cy="' + f(my + 3) + '" rx="5" ry="6.4" fill="' + M + '" stroke="' + L + '" stroke-width="2.4"/>',
+    neutral: sTube([mx - 8, my + 2], [mx + 8, my + 2], L, 3.2),
+    frown: '<path d="M' + f(mx - 10) + ' ' + f(my + 6) + ' Q' + f(mx) + ' ' + f(my - 3) + ' ' + f(mx + 10) + ' ' + f(my + 6) + '" stroke="' + L + '" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
+  })[mo] || "";
+  [-1, 1].forEach(function (sd) { g += '<ellipse cx="' + f(X(sd * 36)) + '" cy="' + f(19 + dy) + '" rx="8.5" ry="6" fill="' + SIMPLE.blush + '" opacity="' + (mo === "grin" || mo === "smile" ? .5 : .32) + '"/>'; });
+  return g;
+}
+// hats in head units (head centre 0,0, top of the head at -54)
+function sHat(kind, c) {
+  var L = SIMPLE.line;
+  if (kind === "hardhat") return '<path d="M-52 -26 C-54 -76 54 -76 52 -26 Z" fill="' + c.hat + '"/><path d="M-62 -26 Q0 -34 62 -26 Q0 -18 -62 -26 Z" fill="' + c.hatD + '"/><path d="M0 -70 V-30" stroke="' + c.hatD + '" stroke-width="6"/>';
+  if (kind === "pilot") return '<path d="M-50 -34 L-58 -72 Q0 -88 58 -72 L50 -34 Z" fill="' + c.pants + '"/><path d="M-50 -34 H50 V-24 H-50 Z" fill="#14161c"/><path d="M-44 -24 Q0 -10 44 -24 Z" fill="#14161c"/><path d="M-6 -62 L0 -68 L6 -62 L0 -54 Z" fill="#d9a72e"/>';
+  if (kind === "cap") return '<path d="M-46 -32 C-60 -60 -40 -92 -16 -84 C-8 -100 14 -100 20 -84 C44 -92 62 -60 46 -32 Z" fill="' + (c.hat || "#f4f2ec") + '"/><path d="M-48 -32 H48 V-20 H-48 Z" fill="' + (c.hatD || "#d6d2c6") + '"/>';
+  if (kind === "surgical") return '<path d="M-54 -14 C-58 -70 58 -70 54 -14 Q0 -26 -54 -14 Z" fill="' + c.shirt + '"/><path d="M-54 -14 Q0 -26 54 -14" stroke="' + c.shirtD + '" stroke-width="3" fill="none"/>';
+  return "";
+}
+function sHead(c, OF, o, s) {   // returns {back, front}: long hair behind the body, and the head itself (centre 0,0)
+  var L = SIMPLE.line, fc = o.face || {}, hd = o.head || {}, tr = hd.turn || 0, rx = 57, ry = 54, back = "", g = "";
+  var long = OF.hair === "long", fem = OF.fem;
+  if (long) back = '<path d="M' + f(-rx - 7) + ' -6 C' + f(-rx - 9) + ' ' + f(-ry - 16) + ' ' + f(rx + 9) + ' ' + f(-ry - 16) + ' ' + f(rx + 7) + ' -6 L' + f(rx + 10) + ' ' + f(ry + 40) + ' Q' + f(rx + 4) + ' ' + f(ry + 48) + ' ' + f(rx - 10) + ' ' + f(ry + 44) + ' L' + f(-rx + 10) + ' ' + f(ry + 44) + ' Q' + f(-rx - 4) + ' ' + f(ry + 48) + ' ' + f(-rx - 10) + ' ' + f(ry + 40) + ' Z" fill="' + c.hair + '"/>';
+  if (!long) [-1, 1].forEach(function (sd) { var ex = sd * (rx - 3) - tr * 4;
+    g += '<circle cx="' + f(ex) + '" cy="6" r="11" fill="' + c.skin + '" stroke="' + L + '" stroke-width="2.4"/><path d="M' + f(ex + sd * -2) + ' 1 Q' + f(ex + sd * 5) + ' 5 ' + f(ex + sd * -1) + ' 11" stroke="' + c.skinD + '" stroke-width="2.2" fill="none" stroke-linecap="round"/>'; });
+  g += '<ellipse cx="0" cy="0" rx="' + rx + '" ry="' + ry + '" fill="' + c.skin + '" stroke="' + L + '" stroke-width="2.8"/>';
+  var hx = tr * 6, fr = OF.hat === "hardhat" || OF.hat === "pilot" ? -30 : -24;
+  if (long) g += '<path d="M' + f(-rx - 4) + ' 26 C' + f(-rx - 8) + ' -40 ' + f(-rx * .6) + ' ' + f(-ry - 8) + ' 0 ' + f(-ry - 7) + ' C' + f(rx * .6) + ' ' + f(-ry - 8) + ' ' + f(rx + 8) + ' -40 ' + f(rx + 4) + ' 26 L' + f(rx - 6) + ' 24 C' + f(rx - 4) + ' -2 ' + f(rx - 10) + ' -14 ' + f(rx - 18) + ' -20 Q' + f(hx) + ' ' + f(fr - 2) + ' ' + f(-rx + 18) + ' -20 C' + f(-rx + 10) + ' -14 ' + f(-rx + 4) + ' -2 ' + f(-rx + 6) + ' 24 Z" fill="' + c.hair + '"/>';
+  else g += '<path d="M' + f(-rx - 3) + ' 2 C' + f(-rx - 5) + ' ' + f(-ry - 24) + ' ' + f(rx + 5) + ' ' + f(-ry - 24) + ' ' + f(rx + 3) + ' 2 L' + f(rx - 1) + ' -6 Q' + f(rx - 6) + ' ' + f(fr + 4) + ' ' + f(rx - 20) + ' ' + f(fr) + ' Q' + f(hx) + ' ' + f(fr - 3) + ' ' + f(-rx + 20) + ' ' + f(fr) + ' Q' + f(-rx + 6) + ' ' + f(fr + 4) + ' ' + f(-rx + 1) + ' -6 Z" fill="' + c.hair + '"/>';
+  g += sFace(fc, c, tr, fem, hd.nod) + sHat(OF.hat, c);
+  return { back: back, front: g };
+}
+function pSimpleFront(o) {
+  var s = o.s || 1, K = pSK(o), cc = pSimpleCol(o), c = cc.c, OF = cc.OF, L = SIMPLE.line, br = (o.breath || 0) * 2.2, hd = o.head || {};
+  var lean = (o.lean || 0) * Math.PI / 180, J = { hip: [], knee: [], ankle: [], sh: [], el: [], wr: [] };
+  function W(p) { var x = p[0] * s, y = p[1] * s; return [o.x + x * Math.cos(lean) - y * Math.sin(lean), o.y + x * Math.sin(lean) + y * Math.cos(lean)]; }
+  var top = -160 * K.t - br, wT = 60 * K.w, wB = 70 * K.w, rr = 34 * K.w, legs = typeof o.legs === "object" ? o.legs : PLEGS[o.legs || "stand"], LK = 82 / 196 * K.l;
+  var coat = OF.over === "labcoat", sc = coat ? c.coat : c.shirt, scD = coat ? c.coatD : c.shirtD, g = "", back = "";
+  // legs: thigh and shin in one thick stroke, a rounded shoe
+  [-1, 1].forEach(function (sd, i) { var hp = [sd * 19 * K.w, -2], kn = [hp[0] + legs.k[i][0] * LK, legs.k[i][1] * LK], an = [hp[0] + legs.a[i][0] * LK, legs.a[i][1] * LK];
+    J.hip.push(W(hp)); J.knee.push(W(kn)); J.ankle.push(W(an));
+    g += sLimb([hp, kn, an], c.pants, 27 * K.w, "butt") + '<rect x="' + f(an[0] - (sd > 0 ? 13 : 19) * K.w) + '" y="' + f(an[1] - 2) + '" width="' + f(32 * K.w) + '" height="' + f(OF.feet === "boots" ? 18 : 15) + '" rx="7" fill="' + (OF.feet === "socks" ? c.socks : c.shoes) + '"/>';
+  });
+  if (coat) g += '<path d="M' + f(-wB - 2) + ' ' + f(top + 40) + ' L' + f(-wB - 6) + ' 44 H' + f(-10) + ' L-8 ' + f(top + 50) + ' Z M' + f(wB + 2) + ' ' + f(top + 40) + ' L' + f(wB + 6) + ' 44 H10 L8 ' + f(top + 50) + ' Z" fill="' + c.coat + '"/>';
+  // neck, the long hair's back, the torso (a rounded sweater) with its far side a shade darker
+  var hc = [hd.turn ? hd.turn * 3 : 0, top - 66 * K.h], H = sHead(c, OF, o, s);
+  back += H.back ? '<g transform="translate(' + f(hc[0]) + ' ' + f(hc[1]) + ') rotate(' + f(hd.tilt || 0) + ') scale(' + f(K.h) + ')">' + H.back + '</g>' : "";
+  g = back + g + '<path d="M-11 ' + f(top - 18) + ' H11 V' + f(top + 8) + ' H-11 Z" fill="' + c.skin + '"/><path d="M-11 ' + f(top - 4) + ' Q0 ' + f(top + 2) + ' 11 ' + f(top - 4) + '" stroke="' + c.skinD + '" stroke-width="3" fill="none"/>';
+  var tor = 'M' + f(-wT + rr) + ' ' + f(top) + ' H' + f(wT - rr) + ' Q' + f(wT + 2) + ' ' + f(top) + ' ' + f(wT + 4) + ' ' + f(top + rr) + ' L' + f(wB) + ' -6 Q' + f(wB) + ' 4 ' + f(wB - 10) + ' 4 H' + f(-wB + 10) + ' Q' + f(-wB) + ' 4 ' + f(-wB) + ' -6 L' + f(-wT - 4) + ' ' + f(top + rr) + ' Q' + f(-wT - 2) + ' ' + f(top) + ' ' + f(-wT + rr) + ' ' + f(top) + ' Z', tid = "st" + (++CLIPN);
+  g += '<clipPath id="' + tid + '"><path d="' + tor + '"/></clipPath><path d="' + tor + '" fill="' + c.shirt + '"/><g clip-path="url(#' + tid + ')">' +
+    '<path d="M' + f(wT * .5) + ' ' + f(top - 4) + ' Q' + f(wB * .62) + ' ' + f(top * .45) + ' ' + f(wB * .56) + ' 8 H' + f(wB + 8) + ' V' + f(top - 4) + ' Z" fill="' + c.shirtD + '" opacity=".38"/>';
+  if (OF.top === "sweater") g += sTube([-wB, -4], [wB, -4], c.shirtD, 6, "butt");
+  if (OF.vneck) g += '<path d="M-17 ' + f(top - 2) + ' L0 ' + f(top + 30) + ' L17 ' + f(top - 2) + ' Z" fill="' + c.skin + '"/><path d="M-19 ' + f(top - 2) + ' L0 ' + f(top + 33) + ' L19 ' + f(top - 2) + '" stroke="' + c.shirtD + '" stroke-width="4" fill="none" stroke-linejoin="round"/>';
+  else if (OF.top === "shirt") { g += sTube([0, top + 16], [0, 0], c.shirtD, 2, "butt"); for (var by = top + 34; by < -8; by += 26) g += '<circle cx="4" cy="' + f(by) + '" r="2.4" fill="' + c.shirtD + '"/>';
+    if (OF.tie) g += '<path d="M-6 ' + f(top + 6) + ' H6 L4 ' + f(top + 14) + ' H-4 Z M-4 ' + f(top + 14) + ' H4 L8 ' + f(top + 74) + ' L0 ' + f(top + 84) + ' L-8 ' + f(top + 74) + ' Z" fill="' + c.tie + '"/>';
+    g += '<path d="M-13 ' + f(top - 2) + ' L-2 ' + f(top + 14) + ' L-20 ' + f(top + 12) + ' Z M13 ' + f(top - 2) + ' L2 ' + f(top + 14) + ' L20 ' + f(top + 12) + ' Z" fill="' + c.shirt + '" stroke="' + c.shirtD + '" stroke-width="2" stroke-linejoin="round"/>'; }
+  else g += '<path d="M-17 ' + f(top - 1) + ' Q0 ' + f(top + 14) + ' 17 ' + f(top - 1) + '" stroke="' + c.shirtD + '" stroke-width="4" fill="none" stroke-linecap="round"/>';
+  if (OF.pocket) g += '<path d="M' + f(wT * .3) + ' ' + f(top + 44) + ' h22 v20 q-11 5 -22 0 Z" fill="' + c.shirtD + '" opacity=".55"/><path d="M' + f(wT * .3 + 6) + ' ' + f(top + 36) + ' v14" stroke="#2c3e5a" stroke-width="3" stroke-linecap="round"/>';
+  if (OF.over === "vest") [-1, 1].forEach(function (sd) { g += '<path d="M' + f(sd * 20) + ' ' + f(top - 2) + ' L' + f(sd * (wT + 6)) + ' ' + f(top + 18) + ' L' + f(sd * (wB + 4)) + ' 6 H' + f(sd * 12) + ' Z" fill="' + c.vest + '"/>' + sTube([sd * 13, top + 70], [sd * (wB + 2), top + 70], c.reflect, 9, "butt") + sTube([sd * 13, top + 110], [sd * (wB + 2), top + 110], c.reflect, 9, "butt"); });
+  if (OF.over === "apron") g += '<path d="M-30 ' + f(top + 24) + ' H30 V30 Q0 36 -30 30 Z" fill="' + c.apron + '"/>' + sTube([-28, top + 24], [-18, top - 2], c.apron, 4) + sTube([28, top + 24], [18, top - 2], c.apron, 4);
+  if (coat) g += '<path d="M' + f(-wT - 6) + ' ' + f(top - 4) + ' H-12 L-9 8 H' + f(-wB - 6) + ' Z M' + f(wT + 6) + ' ' + f(top - 4) + ' H12 L9 8 H' + f(wB + 6) + ' Z" fill="' + c.coat + '"/>' +
+    '<path d="M-14 ' + f(top - 2) + ' L-30 ' + f(top + 52) + ' L-12 ' + f(top + 60) + ' Z M14 ' + f(top - 2) + ' L30 ' + f(top + 52) + ' L12 ' + f(top + 60) + ' Z" fill="' + c.coatD + '"/>' +
+    '<path d="M' + f(wT * .25 + 8) + ' ' + f(top + 104) + ' h26 v4 h-26 Z" fill="' + c.coatD + '"/>';
+  if (OF.epaulettes) [-1, 1].forEach(function (sd) { g += sTube([sd * (wT - 30), top + 3], [sd * (wT - 6), top + 7], "#262a36", 8, "butt") + sTube([sd * (wT - 24), top + 4], [sd * (wT - 16), top + 6], "#d9a72e", 3, "butt"); });
+  if (o.steth || coat) g += '<path d="M-20 ' + f(top - 3) + ' C-28 ' + f(top + 40) + ' -8 ' + f(top + 64) + ' 2 ' + f(top + 66) + ' M20 ' + f(top - 3) + ' C26 ' + f(top + 30) + ' 18 ' + f(top + 48) + ' 2 ' + f(top + 66) + ' L4 ' + f(top + 96) + '" stroke="#3d4650" stroke-width="4.5" fill="none" stroke-linecap="round"/><circle cx="4" cy="' + f(top + 102) + '" r="8" fill="#c9d2da" stroke="#3d4650" stroke-width="3"/>';
+  g += '</g>';
+  // arms: a sleeve (short over a bare forearm for a T-shirt or scrubs), a round hand; drawn over the sweater's sides
+  var arms = o.arms || [{}, {}], armSvg = ["", ""], fr = [false, false];
+  [-1, 1].forEach(function (sd, i) { var A = arms[i] || {}, sp = [sd * (wT - 8), top + 22], l1 = 56 * K.a, l2 = 50 * K.a;
+    var Wl = function (p) { return p; }, toL = function (p) { var x = (p[0] - o.x) / s, y = (p[1] - o.y) / s; return [x * Math.cos(-lean) - y * Math.sin(-lean), x * Math.sin(-lean) + y * Math.cos(-lean)]; };
+    var tg = A.to ? toL(A.to) : A.rel ? [sp[0] + A.rel[0] * .8 * K.a, sp[1] + A.rel[1] * .8 * K.a] : [sp[0] + sd * 12 * K.a, sp[1] + 100 * K.a];
+    if (A.straight) { var dx0 = tg[0] - sp[0], dy0 = tg[1] - sp[1], dl0 = Math.hypot(dx0, dy0) || 1; tg = [sp[0] + dx0 / dl0 * (l1 + l2), sp[1] + dy0 / dl0 * (l1 + l2)]; }
+    var el = pIK(sp, tg, l1, l2, A.bend == null ? -sd : A.bend), dx = tg[0] - el[0], dy = tg[1] - el[1], dl = Math.hypot(dx, dy) || 1, wr = [el[0] + dx / dl * Math.min(dl, l2), el[1] + dy / dl * Math.min(dl, l2)];
+    J.sh.push(W(sp)); J.el.push(W(el)); J.wr.push(W(wr));
+    var bare = OF.top === "tshirt" && !coat, a = "", ang = A.rot != null ? A.rot * Math.PI / 180 : Math.atan2(dy, dx);
+    if (bare) { var mid = [sp[0] + (el[0] - sp[0]) * .62, sp[1] + (el[1] - sp[1]) * .62]; a += sLimb([sp, el, wr], c.skin, 20 * K.w, "round", c.skinD) + sLimb([[sp[0], sp[1] - 4], mid], sc, 28 * K.w, "round", scD); }
+    else a += sLimb([sp, el, wr], sc, 25 * K.w, "round", scD) + sTube([wr[0] - dx / dl * 4, wr[1] - dy / dl * 4], [wr[0] - dx / dl * 7, wr[1] - dy / dl * 7], scD, 26 * K.w, "butt");
+    a += sHand(wr, ang, A.hand || "relaxed", c, 12 * K.w);
+    armSvg[i] = a; fr[i] = !!A.front;
+  });
+  g += armSvg[0] + armSvg[1];
+  var head = '<g transform="translate(' + f(hc[0]) + ' ' + f(hc[1]) + ') rotate(' + f(hd.tilt || 0) + ' 0 ' + f(66 * K.h - 10) + ') scale(' + f(K.h) + ')">' + H.front + '</g>';
+  g += head;
+  J.head = W(hc);
+  return { svg: '<g transform="translate(' + f(o.x) + ' ' + f(o.y) + ') rotate(' + f(o.lean || 0) + ') scale(' + f(s) + ')">' + g + '</g>', joints: J };
+}
+function pSimpleSide(o) {
+  var s = o.s || 1, dir = o.dir || 1, K = pSK(o), cc = pSimpleCol(o), c = cc.c, OF = cc.OF, L = SIMPLE.line, br = (o.breath || 0) * 2, hd = o.head || {}, fc = o.face || {};
+  var V = function (a) { a = a * Math.PI / 180; return [Math.sin(a), Math.cos(a)]; }, J = {}, part = { leg: ["", ""], arm: ["", ""] };
+  var legs = o.legs || [{ hip: 0, knee: 0 }, { hip: 0, knee: 0 }], arms = o.arms || [{ sh: 2, el: 12 }, { sh: -2, el: 12 }], coat = OF.over === "labcoat", sc = coat ? c.coat : c.shirt, scD = coat ? c.coatD : c.shirtD;
+  legs.forEach(function (Lg, i) { var hp = [0, -2], kn = [hp[0] + V(Lg.hip)[0] * 42 * K.l, hp[1] + V(Lg.hip)[1] * 42 * K.l], b = Lg.hip - (Lg.knee || 0), an = [kn[0] + V(b)[0] * 40 * K.l, kn[1] + V(b)[1] * 40 * K.l];
+    var fa = (b - (Lg.ankle || 0)) * Math.PI / 180, fw = [Math.cos(fa), -Math.sin(fa)], dn = [-fw[1], fw[0]], P = function (u, v) { return [an[0] + fw[0] * u + dn[0] * v, an[1] + fw[1] * u + dn[1] * v]; };
+    var shoe = '<path d="M' + [P(-12, -2), P(22, -2), P(26, 6), P(24, 14), P(-12, 14)].map(function (q) { return f(q[0]) + ' ' + f(q[1]); }).join(' L') + ' Z" fill="' + (i ? "#1e1b18" : c.shoes) + '" stroke="' + (i ? "#1e1b18" : c.shoes) + '" stroke-width="4" stroke-linejoin="round"/>';
+    part.leg[i] = sLimb([hp, kn, an], i ? c.pantsD : c.pants, 27 * K.w, "butt") + shoe;
+    if (!i) { J.knee = kn; J.ankle = an; J.toe = P(26, 6); J.heel = P(-12, 13); }
+    J["foot" + i] = [P(-12, 16), P(26, 16)];
+  });
+  var lean = o.lean || 0, top = -160 * K.t - br, ww = 40 * K.w;
+  var tor = 'M' + f(-ww + 16) + ' ' + f(top) + ' H' + f(ww - 22) + ' Q' + f(ww + 2) + ' ' + f(top) + ' ' + f(ww + 2) + ' ' + f(top + 30) + ' L' + f(ww + 4) + ' -6 Q' + f(ww + 4) + ' 4 ' + f(ww - 6) + ' 4 H' + f(-ww + 4) + ' Q' + f(-ww - 4) + ' 4 ' + f(-ww - 4) + ' -6 L' + f(-ww - 2) + ' ' + f(top + 22) + ' Q' + f(-ww - 2) + ' ' + f(top) + ' ' + f(-ww + 16) + ' ' + f(top) + ' Z';
+  var trunk = '<path d="' + tor + '" fill="' + c.shirt + '"/><path d="M' + f(-ww - 4) + ' -6 L' + f(-ww - 2) + ' ' + f(top + 22) + ' Q' + f(-ww - 2) + ' ' + f(top) + ' ' + f(-ww + 16) + ' ' + f(top) + ' L' + f(-ww * .2) + ' ' + f(top) + ' Q' + f(-ww * .5) + ' ' + f(top * .5) + ' ' + f(-ww * .4) + ' 4 H' + f(-ww + 4) + ' Z" fill="' + c.shirtD + '" opacity=".38"/>';
+  if (OF.vneck) trunk += '<path d="M' + f(ww - 26) + ' ' + f(top - 1) + ' L' + f(ww - 12) + ' ' + f(top + 26) + ' L' + f(ww) + ' ' + f(top + 2) + ' Z" fill="' + c.skin + '"/>';
+  if (OF.over === "vest") trunk += '<path d="M' + f(-ww - 3) + ' ' + f(top + 8) + ' H' + f(ww + 3) + ' V2 H' + f(-ww - 3) + ' Z" fill="' + c.vest + '"/>' + sTube([-ww - 3, top + 70], [ww + 3, top + 70], c.reflect, 9, "butt") + sTube([-ww - 3, top + 110], [ww + 3, top + 110], c.reflect, 9, "butt");
+  if (OF.over === "apron") trunk += '<path d="M' + f(ww - 8) + ' ' + f(top + 24) + ' L' + f(ww + 6) + ' ' + f(top + 26) + ' L' + f(ww + 8) + ' 30 L' + f(ww - 10) + ' 30 Z" fill="' + c.apron + '"/>';
+  if (coat) trunk += '<path d="M' + f(-ww - 6) + ' ' + f(top + 2) + ' H' + f(ww + 6) + ' L' + f(ww + 10) + ' 44 H' + f(-ww - 8) + ' Z" fill="' + c.coat + '"/><path d="M' + f(ww - 20) + ' ' + f(top + 2) + ' L' + f(ww + 2) + ' ' + f(top + 56) + ' L' + f(ww + 8) + ' ' + f(top + 40) + ' Z" fill="' + c.coatD + '"/>';
+  if (o.steth || coat) trunk += '<path d="M' + f(ww - 22) + ' ' + f(top - 2) + ' C' + f(ww - 10) + ' ' + f(top + 40) + ' ' + f(ww + 2) + ' ' + f(top + 60) + ' ' + f(ww + 4) + ' ' + f(top + 92) + '" stroke="#3d4650" stroke-width="4.5" fill="none" stroke-linecap="round"/><circle cx="' + f(ww + 4) + '" cy="' + f(top + 98) + '" r="7" fill="#c9d2da" stroke="#3d4650" stroke-width="3"/>';
+  arms.forEach(function (A, i) { var sp = [2, top + 24], ua = A.sh || 0, el = [sp[0] + V(ua)[0] * 54 * K.a, sp[1] + V(ua)[1] * 54 * K.a], fa = ua + (A.el || 0), wr = [el[0] + V(fa)[0] * 48 * K.a, el[1] + V(fa)[1] * 48 * K.a];
+    var bare = OF.top === "tshirt" && !coat, a = "", cs = i ? (bare ? c.skinD : scD) : (bare ? c.skin : sc);
+    if (bare) { var mid = [sp[0] + (el[0] - sp[0]) * .62, sp[1] + (el[1] - sp[1]) * .62]; a += sLimb([sp, el, wr], i ? c.skinD : c.skin, 20 * K.w, "round", c.skinD) + sLimb([[sp[0], sp[1] - 4], mid], i ? scD : sc, 28 * K.w, "round", scD); }
+    else a += sLimb([sp, el, wr], i ? scD : sc, 25 * K.w, "round", scD);
+    a += sHand(wr, Math.atan2(wr[1] - el[1], wr[0] - el[0]), A.hand || "relaxed", i ? Object.assign({}, c, { skin: c.skinD }) : c, 12 * K.w);
+    part.arm[i] = a; if (!i) { J.wrist = wr; J.elbow = el; }
+  });
+  // the head in profile: a round head facing +x, the hair over the top and the back, one ear, one eye, a little nose
+  var hy = top - 66 * K.h, hx = 6, rx = 55, ry = 54, h = "", long = OF.hair === "long", mo = fc.mouth || "smile", eo = fc.eyes, happy = eo == null && (mo === "smile" || mo === "grin");
+  var backH = long ? '<path d="M-48 -30 C-66 0 -66 60 -60 ' + f(ry + 44) + ' L8 ' + f(ry + 44) + ' L4 0 Z" fill="' + c.hair + '"/>' : "";
+  h += '<path d="M44 30 Q' + f(rx + 10) + ' 14 ' + f(rx + 2) + ' 6 Z" fill="' + c.skin + '"/>';
+  h += '<ellipse cx="0" cy="0" rx="' + rx + '" ry="' + ry + '" fill="' + c.skin + '" stroke="' + L + '" stroke-width="2.8"/>';
+  h += '<path d="M' + f(rx - 2) + ' 2 q11 5 2 14" fill="' + c.skin + '" stroke="' + L + '" stroke-width="2.6" stroke-linecap="round"/>';   // the nose
+  h += long ? '<path d="M-' + (rx + 6) + ' 30 C-' + (rx + 10) + ' -40 -10 -' + (ry + 10) + ' 20 -' + (ry + 6) + ' C' + (rx - 6) + ' -' + (ry + 2) + ' ' + (rx + 4) + ' -36 ' + (rx - 2) + ' -22 Q20 -30 -6 -18 C-14 -6 -16 14 -10 30 Z" fill="' + c.hair + '"/>'
+            : '<path d="M' + (rx - 2) + ' -22 C' + (rx + 8) + ' -' + (ry + 14) + ' -6 -' + (ry + 24) + ' -' + (rx + 5) + ' -14 C-' + (rx + 8) + ' 10 -' + (rx - 2) + ' 28 -' + (rx - 12) + ' 34 L-20 30 C-26 12 -22 -6 -8 -14 Q20 -25 ' + (rx - 4) + ' -22 Z" fill="' + c.hair + '"/>';
+  if (!long) h += '<ellipse cx="-12" cy="10" rx="9" ry="11" fill="' + c.skin + '" stroke="' + L + '" stroke-width="2.4"/><path d="M-14 4 Q-7 9 -13 15" stroke="' + c.skinD + '" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+  var ex = 30, ey = 2 + (hd.nod || 0) * 6;
+  if (happy) h += '<path d="M' + f(ex - 7) + ' ' + f(ey + 3) + ' Q' + f(ex) + ' ' + f(ey - 7) + ' ' + f(ex + 7) + ' ' + f(ey + 3) + '" stroke="' + L + '" stroke-width="3.6" fill="none" stroke-linecap="round"/>';
+  else if ((eo == null ? 1 : eo) < .15) h += '<path d="M' + f(ex - 6) + ' ' + f(ey + 1) + ' Q' + f(ex) + ' ' + f(ey + 4) + ' ' + f(ex + 6) + ' ' + f(ey + 1) + '" stroke="' + L + '" stroke-width="3.2" fill="none" stroke-linecap="round"/>';
+  else h += '<ellipse cx="' + f(ex + 1) + '" cy="' + f(ey) + '" rx="4.6" ry="' + f(6 * Math.min(eo == null ? 1 : eo, 1.2)) + '" fill="' + L + '"/><circle cx="' + f(ex) + '" cy="' + f(ey - 2.4) + '" r="1.6" fill="#fff"/>';
+  if (OF.fem) h += sTube([ex + 6, ey - 2], [ex + 10, ey - 6], L, 2.2);
+  var my = 26 + (hd.nod || 0) * 6;
+  h += ({ smile: '<path d="M32 ' + f(my) + ' Q41 ' + f(my + 7) + ' 49 ' + f(my - 2) + '" stroke="' + L + '" stroke-width="3.2" fill="none" stroke-linecap="round"/>',
+          grin: '<path d="M30 ' + f(my - 2) + ' Q41 ' + f(my) + ' 51 ' + f(my - 4) + ' Q48 ' + f(my + 12) + ' 36 ' + f(my + 10) + ' Z" fill="#fff" stroke="' + L + '" stroke-width="2.6" stroke-linejoin="round"/>',
+          open: '<ellipse cx="44" cy="' + f(my + 2) + '" rx="5" ry="6" fill="' + SIMPLE.mouth + '" stroke="' + L + '" stroke-width="2.4"/>', o: '<ellipse cx="45" cy="' + f(my + 2) + '" rx="4" ry="5.5" fill="' + SIMPLE.mouth + '" stroke="' + L + '" stroke-width="2.4"/>',
+          neutral: sTube([36, my + 1], [48, my], L, 3.2), frown: '<path d="M34 ' + f(my + 5) + ' Q41 ' + f(my - 2) + ' 48 ' + f(my + 4) + '" stroke="' + L + '" stroke-width="3.2" fill="none" stroke-linecap="round"/>' })[mo] || "";
+  h += '<ellipse cx="28" cy="20" rx="8" ry="5.5" fill="' + SIMPLE.blush + '" opacity=".45"/>' + sHat(OF.hat, c);
+  var headG = '<g transform="translate(' + f(hx) + ' ' + f(hy) + ') rotate(' + f(hd.tilt || 0) + ' 0 50) scale(' + f(K.h) + ')">' + h + '</g>', backG = backH ? '<g transform="translate(' + f(hx) + ' ' + f(hy) + ') rotate(' + f(hd.tilt || 0) + ' 0 50) scale(' + f(K.h) + ')">' + backH + '</g>' : "";
+  var neck = '<path d="M-6 ' + f(top - 16) + ' H14 V' + f(top + 8) + ' H-6 Z" fill="' + c.skin + '"/>';
+  var upper = '<g transform="rotate(' + f(lean) + ')">' + part.arm[1] + backG + neck + trunk + headG + '</g>', upperFront = '<g transform="rotate(' + f(lean) + ')">' + part.arm[0] + '</g>';
+  var body = part.leg[1] + part.leg[0] + upper + upperFront;
+  var la = lean * Math.PI / 180, RL = function (p) { return [p[0] * Math.cos(la) - p[1] * Math.sin(la), p[0] * Math.sin(la) + p[1] * Math.cos(la)]; };
+  J.head = RL([hx, hy]); J.wrist = RL(J.wrist); J.elbow = RL(J.elbow); J.toLocal = function (p) { return p; };
+  var tr = "translate(" + f(o.x) + " " + f(o.y) + ") rotate(" + f(o.rot || 0) + ") scale(" + f(s * dir) + " " + f(s) + ")";
+  function Wd(p) { var a = (o.rot || 0) * Math.PI / 180, x = p[0] * s * dir, y = p[1] * s; return [o.x + x * Math.cos(a) - y * Math.sin(a), o.y + x * Math.sin(a) + y * Math.cos(a)]; }
+  var JW = {}, k; for (k in J) if (Array.isArray(J[k]) && typeof J[k][0] === "number") JW[k] = Wd(J[k]); JW.foot0 = J.foot0.map(Wd); JW.foot1 = J.foot1.map(Wd);
+  return { svg: '<g transform="' + tr + '">' + body + '</g>', joints: JW };
+}
+function person(o) { var tp = pToonP(o); return tp.on && tp.style === "simple" ? pSimpleFront(o) : withInk(o, person0); }
+function personSide(o) { var tp = pToonP(o); return tp.on && tp.style === "simple" ? pSimpleSide(o) : withInk(o, personSide0); }
 // the hip point that stands a front-view figure (o.legs "stand" or a pose) with its soles on floorY, toon or not
 function frontHipY(o, floorY) { var p = person(Object.assign({}, o, { y: 0 })), lo = -1e9; p.joints.ankle.forEach(function (q) { lo = Math.max(lo, q[1]); }); return floorY - lo - 16 * (o.s || 1); }
 var API = { frontHipY: frontHipY, handTap: handTap, handHold: handHold, outfits: OUTFITS, front: person, side: personSide, walkPose: walkPose, sideHipY: sideHipY, mix: personMix, sofaFront: sofaFront, hand: pHand, head: pHead, colors: PSN,
