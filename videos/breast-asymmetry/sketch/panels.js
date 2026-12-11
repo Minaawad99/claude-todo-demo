@@ -4,10 +4,15 @@ function woman(o) { var b = { x: 320, y: 470, s: 1.25, outfit: "womanCasual", br
 function dash(x1, y1, x2, y2) { return '<path d="M' + x1 + ' ' + y1 + ' L' + x2 + ' ' + y2 + '" stroke="#2a2016" stroke-width="2.4" stroke-dasharray="10 8" opacity=".7"/>'; }
 var S = 0.62; // the sagittal section at panel scale (896×1036 local → ~555×642)
 
-// 1 hook: a woman, the body's midline, the two sides are not the same
-panel("ناحية من صدرها أكبر من التانية", woman({ face: { brows: "raised", mouth: "o", look: [-.3, .2] }, head: { tilt: -6 },
-  arms: [{ rel: [-30, 120], bend: 1, hand: "relaxed" }, { to: [352, 340], bend: -1, hand: "relaxed" }] }) + dash(320, 150, 320, 760) +
-  chip(140, 330, "يمين", C.BLUE) + chip(500, 330, "شمال", C.ROSE) + chip(320, 70, "كل ست تقريباً", "#2a2016"));
+// 1 hook: a woman in front of the mirror, her reflection
+function mirrorScene() { var me = { x: 190, y: 480, s: 1.2, outfit: "womanCasual", breath: .5, face: { brows: "raised", mouth: "o", look: [.7, .1] }, head: { turn: .45, tilt: 4 },
+    arms: [{ rel: [-26, 120], bend: 1, hand: "relaxed" }, { rel: [40, 100], bend: -1, hand: "relaxed" }] };
+  var glass = '<rect x="372" y="96" width="236" height="600" rx="110" fill="#cfdde3"/>';
+  var refl = '<clipPath id="mir1"><rect x="372" y="96" width="236" height="600" rx="110"/></clipPath><g clip-path="url(#mir1)" opacity=".78"><g transform="translate(680 60) scale(-1 .9)">' + PERSON.front(me).svg + '</g>' +
+    '<path d="M400 120 L470 120 L380 300 Z" fill="#fff" opacity=".35"/><path d="M520 140 L560 140 L430 420 L410 420 Z" fill="#fff" opacity=".25"/></g>';
+  var frame = '<rect x="364" y="88" width="252" height="616" rx="118" fill="none" stroke="#7a5a3a" stroke-width="16"/><rect x="364" y="88" width="252" height="616" rx="118" fill="none" stroke="#2a2016" stroke-width="2.4"/><rect x="356" y="80" width="268" height="632" rx="126" fill="none" stroke="#2a2016" stroke-width="2.4"/>';
+  return '<ellipse cx="490" cy="740" rx="150" ry="14" fill="#2a2016" opacity=".15"/>' + glass + refl + frame + PERSON.front(me).svg; }
+panel("لو وقفتي قدام المراية وبصيتي كويس", mirrorScene() + chip(150, 70, "كل ست تقريباً", "#2a2016"));
 // 2 the breast cut open, labelled
 panel("الصدر من جوه شكله إيه؟", Z.place(30, 40, S, Z.sagittal({ labels: true })));
 // 3 the tree analogy: a real oak | one lobe of the breast as a tree
@@ -42,8 +47,8 @@ panel("الهرمونات بتملا الصدر مية… مع الدورة", Z.
 // 11 when to worry: four signs
 var B = 290;
 panel("إمتى أقلق؟", iconBox(20, 20, B, B, Z.place(-10, -110, .5, Z.sagittal({ lump: 1 }))) + iconBox(330, 20, B, B, Z.place(145, 145, 1.1, Z.peel())) +
-  iconBox(20, 350, B, B, Z.drop(145, 140, 1.7, "#efe2a8")) + iconBox(330, 350, B, B, Z.place(4, 90, .15, Z.sagittal({})) + Z.place(140, 70, .15, Z.sagittal({ grow: 1.22 })) + Z.arrow(150, 60, 250, 60, C.ORANGE, 6)) +
-  chip(165, 300, "كتلة جديدة", C.ORANGE) + chip(475, 300, "زي قشر البرتقان", C.ORANGE) + chip(165, 630, "إفرازات", C.ORANGE) + chip(475, 630, "تغيير مفاجئ", C.ORANGE) +
+  iconBox(20, 350, B, B, Z.place(60, -380, .9, Z.sagittal({})) + '<circle cx="112" cy="138" r="78" fill="none" stroke="#2a2016" stroke-width="7"/><path d="M168 194 L230 256" stroke="#2a2016" stroke-width="14" stroke-linecap="round"/>') + iconBox(330, 350, B, B, Z.place(4, 90, .15, Z.sagittal({})) + Z.place(140, 70, .15, Z.sagittal({ grow: 1.22 })) + Z.arrow(150, 60, 250, 60, C.ORANGE, 6)) +
+  chip(165, 300, "كتلة جديدة", C.ORANGE) + chip(475, 300, "زي قشر البرتقان", C.ORANGE) + chip(165, 630, "الحلمة اتغيرت", C.ORANGE) + chip(475, 630, "تغيير مفاجئ", C.ORANGE) +
   Z.place(570, 700, .28, Z.orange()));
 // 12 the woman doctor
 panel("روحي للدكتورة على طول", '<rect x="330" y="110" width="280" height="330" rx="8" fill="#fbf8f1" stroke="#2a2016" stroke-width="3"/>' + Z.place(345, 125, .3, Z.sagittal({})) +
