@@ -59,12 +59,23 @@ its own `person()`, so in `story-2d` always call `PERSON.front` / `PERSON.side`.
    - poses: `open`, `relaxed`, `flat`, `fist`, `point`, `thumb`;
    - a curled finger shortens toward the viewer, as a real fist does; it does not coil;
    - a hand lands on the real spot: the forehead with the elbow out to the side, the thigh, the belly.
-5. **A face that acts**:
-   - eyes with lids, iris and a highlight;
-   - brows: `neutral`, `raised`, `worried`, `angry`;
-   - mouth: `neutral`, `smile`, `grin`, `open`, `o`, `frown`, `yawn`;
-   - tired eyes, blinks;
-   - a three-quarter `turn` and a profile head in `side()`.
+5. **A face that acts, drawn close to a real one** (the user's rule after the orthodontics ad, Dec 2026: "more detail, closer
+   to life"):
+   - eyes: an almond shape with the inner corner low, the lid's shadow on the white, an iris with a dark rim, two catchlights,
+     a lid crease, the lower lid, a tear duct; a smile pushes the lower lid up;
+   - brows: a tapered mass (thick inside, an arch, a thin tail), `neutral`, `raised`, `worried`, `angry`;
+   - nose: the bridge's shade, a lit tip, both wings and nostrils in a dark skin tone (never heavy ink);
+   - mouth: philtrum, lips with a cupid's bow and a fuller lower lip, smile folds; `neutral`, `smile`, `grin` (upper teeth one
+     by one), `open`, `o`, `frown`, `yawn`; `face.braces: true` or a colour puts brackets and a wire on a grin;
+     `face.stubble: true` darkens the beard area;
+   - ears with rim, inner fold and bowl; a man's short hair is fuller on top, swept from a side parting, faded at the sides,
+     with thin sideburns; a man's jaw is wider and squarer;
+   - the neck is 0.065H wide, with its muscles, an Adam's apple on a man and the chin's shadow; in profile it leans forward
+     from the shoulders, with the jaw's angle under the ear;
+   - tired eyes, blinks; a three-quarter `turn` and a profile head in `side()`.
+   - Sleeves start on the shoulder's slope and round over the deltoid (front and side views), so no square sleeve end ever
+     sticks up above the shoulder. In front view the top line slopes down from the neck to the shoulder point and the sleeve
+     cap sits under it, so a T-shirt never looks padded; the shoulder rises with the arm when the arm is raised.
 
    The face shows every reaction: shock, relief, dizziness, sleepiness.
 6. **The right view for the action**:
@@ -89,15 +100,16 @@ PERSON.front({ ..., outfit: { top: "shirt", tie: true, over: "labcoat", hat: nul
 
 - **Presets** (`PERSON.outfits`): `home` (sweater, socks; the default), `casual` (T-shirt, shoes), `office` (shirt and tie),
   `doctor` (shirt, tie, lab coat), `worker` (T-shirt, hi-vis vest, hard hat, boots), `pilot` (white shirt, tie, epaulettes,
-  pilot's cap), `chef` (shirt, apron, cap). See them all, front and side: `videos/person-demo/outfits.html`.
+  pilot's cap), `chef` (shirt, apron, cap), `scrubs` (a dentist's or nurse's scrubs: V neck, short sleeves, chest
+  pocket, scrub trousers; added for a dental clinic ad). See them all, front and side: `videos/person-demo/outfits.html`.
 - **A woman** (added for «الليزر», approved by the user): `woman` (rose sweater, jeans) and `womanCasual` (T-shirt). The
   same joints; `hair: "long"` (wavy hair over the shoulders, a side parting, a fringe) and `fem: true` (lashes, tinted lips,
   blush, softer shoulders, a waist, the bust, wider hips and seat, front and side), which work with any outfit, e.g.
   `{ base: "doctor", hair: "long", fem: true }`. Demo: `videos/person-demo/woman.html`. Keep it modest and clothed.
 - **The parts:**
   - `top`: `sweater`, `tshirt` (bare forearms), `shirt` (collar, buttons, pocket, cuffs);
-  - `over`: `labcoat`, `vest`, `apron`;
-  - `tie`, `epaulettes`;
+  - `over`: `labcoat`, `vest`, `apron`, `xray` (a lead X-ray apron, teal; colours `xray`, `xrayD`);
+  - `tie`, `epaulettes`, `vneck` and `pocket` (scrubs);
   - `hat`: `hardhat`, `cap`, `pilot`;
   - `feet`: `socks`, `shoes`, `boots`;
   - `colors` for any of them (shirt, pants, tie, vest, coat, hat, shoes…).
@@ -105,6 +117,36 @@ PERSON.front({ ..., outfit: { top: "shirt", tie: true, over: "labcoat", hat: nul
   weather, the country.
 - **A missing outfit:** a firefighter, police, a nurse, a galabeya, a woman's dress, a child, a diver. Add it to
   `person.js` as a new part or preset, front and side, and add it to `outfits.html`. Never draw a different body for it.
+
+## Cartoon figures (`toon`)
+
+When a video asks for people that look more like a cartoon (asked for as «كارتوني أكتر… شخصيات أصغر»), use the same kit
+in its cartoon mode, never another way of drawing people:
+
+- `toon: true` on one figure, or `window.PERSON_TOON = true` before `person.js` loads its first figure to turn every figure
+  on the page into a cartoon (`toon: false` keeps one real).
+- The head grows 1.6 times from the chin, the legs are 0.78 as long, the trunk 0.9 and the arms 0.86. Widths, hands and
+  feet keep their size, so the body reads chunkier. Change a part with `toon: {head: 1.8, leg: .7}`; a number sets the head alone.
+- The face is a cartoon face: big oval eyes with a dark iris and two catchlights, thick rounded brows, a button nose, a
+  plain mouth line or an open grin with a band of teeth (with `braces`), pink cheeks. The outline round the whole figure is
+  thick, and the shading has hard edges (cel shading). Front and side view both have it.
+- Three looks, picked with `style`: `toon: {style: "line"}` (the default: a thick ink outline round the figure,
+  hard-edged shading), `{style: "flat"}` (flat vector: faint body lines, one hard shadow tone, solid dark dot eyes, a
+  half-circle nose) and `{style: "soft"}` (a soft 3D cartoon: no outline, deep soft shading with a rim of light, the big
+  white eyes). The face keeps a dark line in every look.
+- `{style: "simple"}`: the plain flat cartoon (a round head under a bowl of hair, happy arc eyes, pink cheeks, a rounded
+  sweater, straight legs, round hands, no lines on the body), from a sample a client sent. Same pose API (`legs`, `arms`
+  with `to` / `rel` / `hand`, `walkPose`, `legs: "sit"`, `face`, `head`, `lean`, `breath`), front and side. Clothes come
+  from the outfit like the real figure (scrubs with `hat: "surgical"` for a dentist, `doctor` gets a lab coat and a
+  stethoscope, `worker`, `pilot`, `chef`, `office`, `woman`); `age: "child"` draws a child. Hands: relaxed, open, wave,
+  point, thumb. With the mouth on `smile` or `grin` and no `eyes` given, the eyes are happy arcs; give `eyes` for dots
+  that look and blink. Simple figures carry `data-flat`, so the sketch template's `autoShade()` leaves them flat as drawn.
+  The side view also returns `joints.mouth` (it turns with `head.tilt`), for a tool, a spoon or a mirror to aim at.
+  The simple figures are shorter than the real ones: a scene built round the real height (a dental chair, a counter) may
+  need its furniture a little lower, or the figures placed further apart, so the big heads don't overlap.
+- `o.y` is still the hip point. Stand a front figure on a floor with `PERSON.frontHipY(o, floorY)`, and a side figure
+  with `PERSON.sideHipY(o, floorY)`. Cartoon figures are shorter, so frame them smaller: the whole body in the shot,
+  not a head and chest filling it.
 
 ## In each skill
 
