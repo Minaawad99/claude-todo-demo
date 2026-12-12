@@ -166,3 +166,11 @@ in its cartoon mode, never another way of drawing people:
 - **A new skill:** load `person.js` and follow these rules from the first episode.
 
 When a pose is missing, add it to `person.js` (and to the demo) so every skill gets it. Don't draw a person any other way.
+
+## A newborn (`PERSON.baby`)
+
+Added for «البيبي بيصرّخ في البانيو» (`videos/baby-bath/`), traced from a photo of a crying newborn lying on his back.
+`PERSON.baby({x, y, s, rot, flip, face: "cry" | "calm" | "awake", arms: "rest" | "moro" | "up" | 0..1, tilt, kick, cloth, wet, fat})`
+draws him from the side: the head a quarter of his length, a round belly, short bowed legs with fat rolls, fists or spread
+fingers, fine hair, tears when he cries. `arms: "moro"` with `tilt` is the Moro reflex; `fat` shows the brown fat. Returns
+`{svg, joints}` (head, mouth, chest, belly, hip, foot, toe, nape, back, ear) to place hands, labels and water on him.

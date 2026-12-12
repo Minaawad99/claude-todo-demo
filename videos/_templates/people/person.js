@@ -801,6 +801,100 @@ function handHold(r, s, o) {
     hNail([[x0 + 26 * k, ty - 12 * k], [x0 + 44 * k, ty - 12 * k], [x0 + 49 * k, ty - 3 * k], [x0 + 42 * k, ty + 6 * k], [x0 + 26 * k, ty + 4 * k]], c) + hLine([[x0 + 4 * k, ty - 4 * k], [x0 + 8 * k, ty + 18 * k]], c.skinD, 1.3, .7);
   return { back: D.defs + back, front: front };
 }
+// ── a newborn (added for «البيبي بيصرّخ في البانيو», videos/baby-bath/): lying on the back, seen from the side and a little
+//  above, traced from a photo of a crying newborn on a changing mat (videos/baby-bath/refs/SOURCES.md). Real newborn
+//  proportions: the head a quarter of the length, a round belly, short bowed legs with the soles turned in, fat rolls at
+//  the wrists, knees and thighs, fists or spread fingers. Local units are the photo's pixels (toes 40 … crown 1310); the
+//  outline stays thin at any scale. baby(o): o.x, o.y place the hip point (local 470, 560); o.s scale (0.4 ≈ 500 wide);
+//  o.rot (deg) tilts the whole baby about the hip (+ lifts the head); o.flip mirrors it (head to the left).
+//    o.face: "cry" | "calm" (eyes shut, soft mouth) | "awake" (eyes open) · o.arms: "rest" | "moro" (flung up and out,
+//    fingers spread) | "up" (the far fist raised, as in the photo) or a number 0..1 blending rest → moro · o.tilt: the head
+//    tips back (deg, Moro) · o.kick 0..1 how much the legs kick (moves with window.__t) · o.breath 0..1
+//    o.cloth: a washcloth over the chest and belly (colour o.clothC) · o.wet: drops on the skin · o.fat: the brown fat shown
+//    (0..1) · o.hair colour. Returns {svg, joints: {head, mouth, chest, belly, hip, foot, nape, back}} in world coords.
+function baby(o) {
+  o = o || {}; var c = Object.assign({}, PSN, o.colors || {}), D = hDefs(c), g = D.id, t = (window.__t || 0), S = o.s || .4, rot = (o.rot || 0) * Math.PI / 180, fl = o.flip ? -1 : 1;
+  c.skin = (o.colors && o.colors.skin) || "#efb79c"; c.skinD = (o.colors && o.colors.skinD) || "#cf8d74"; c.skinL = "#f8d6c4";
+  var LG = g + 'l', LGD = '<defs><linearGradient id="' + LG + '" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="' + c.skinD + '" stop-opacity=".15"/><stop offset="1" stop-color="#a8634c" stop-opacity=".6"/></linearGradient></defs>'; var ra = -rot * fl; function W(p) { var x = (p[0] - 470) * S * fl, y = (p[1] - 560) * S; return [o.x + x * Math.cos(ra) - y * Math.sin(ra), o.y + x * Math.sin(ra) + y * Math.cos(ra)]; }
+  function Wl(pts) { return pts.map(W); }
+  function part(pts, fill) { var d = hCR(Wl(pts), true); return '<path d="' + d + '" fill="' + (fill || c.skin) + '"/><path d="' + d + '" fill="url(#' + LG + ')"/><path d="' + d + '" fill="url(#' + g + ')"/><path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="2.2" stroke-linejoin="round"/>'; }
+  function ln(pts, col, w, op) { return hLine(Wl(pts), col || c.skinD, w || 1.3, op || .8); }
+  function rotAbout(pts, cx, cy, a) { a = a * Math.PI / 180; return pts.map(function (p) { var dx = p[0] - cx, dy = p[1] - cy; return [cx + dx * Math.cos(a) - dy * Math.sin(a), cy + dx * Math.sin(a) + dy * Math.cos(a)]; }); }
+  var br = (o.breath == null ? .5 + .5 * Math.sin(t * 2.6) : o.breath) * 6, kick = (o.kick || 0), face = o.face || "cry";
+  var mo = typeof o.arms === "number" ? o.arms : o.arms === "moro" ? 1 : 0, up = o.arms === "up";
+  function mix(a, b, k) { return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; }
+  // a limb from a centre line and widths, drawn as one flowing outline with volume
+  function limb(ptsL, ws, cap, fill) { var lb = pLimb(Wl(ptsL), ws.map(function (v) { return v * S; }), cap);
+    return '<path d="' + lb.fill + '" fill="' + (fill || c.skin) + '"/><path d="' + lb.fill + '" fill="url(#' + LG + ')"/><path d="' + lb.fill + '" fill="url(#' + g + ')"/>' + pShade(Wl(ptsL), ws.map(function (v) { return v * S; }), c.skinD, 1, .35) + '<path d="' + lb.fill + '" fill="none" stroke="' + INK + '" stroke-width="2.1" stroke-linejoin="round"/>'; }
+  function hand(wr, dir, kind, side) { var a = Math.atan2(dir[1], dir[0]); var w = W(wr), b = W([wr[0] + dir[0], wr[1] + dir[1]]); return pHand(w, Math.atan2(b[1] - w[1], b[0] - w[0]), kind, side * fl, 2.5 * S * (kind === "open" ? 1.05 : 1), c); }
+  function foot(an, toe, w, k) { // the foot: a plump heel under the ankle, the sole turned to the viewer, the ball, five toes
+    var dx = toe[0] - an[0], dy = toe[1] - an[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+    function F(u, v) { return [an[0] + ux * u * L + nx * v * w, an[1] + uy * u * L + ny * v * w]; }
+    var out = "";
+    for (var i = 4; i >= 0; i--) { var v = -.5 + i * .26, r = [.22, .17, .16, .15, .13][i] * w, q = F(.93 + .06 * Math.cos(v * 2.2), v * 1.02); out += part([[q[0] - r * ux - r * nx * .9, q[1] - r * uy - r * ny * .9], [q[0] + r * ux * .9, q[1] + r * uy * .9], [q[0] + r * ux * 1.2 + r * nx * .8, q[1] + r * uy * 1.2 + r * ny * .8], [q[0] - r * ux * .2 + r * nx * 1.05, q[1] - r * uy * .2 + r * ny * 1.05]]); }
+    out += part([F(-.18, -.42), F(.1, -.62), F(.45, -.66), F(.78, -.6), F(.92, -.25), F(.92, .25), F(.78, .55), F(.45, .58), F(.12, .5), F(-.16, .38), F(-.25, 0)]);
+    out += ln([F(.72, -.45), F(.62, 0), F(.72, .45)], c.skinD, 1.3, .6) + ln([F(.1, -.3), F(.3, .05), F(.15, .35)], c.skinD, 1.2, .55);
+    return out; }
+  // ── poses ──
+  var kk = kick * Math.sin(t * 3.1), kk2 = kick * Math.sin(t * 3.1 + 1.9);
+  var farLeg = [[565, 485], [470, 415], [395, 385 + kk * 20], [300, 400 + kk * 30], [215, 425 + kk * 34]], nearLeg = [[480, 575], [400, 548], [320, 532 + kk2 * 18], [245, 520 + kk2 * 26], [178, 505 + kk2 * 30]];
+  var shF = [955, 392], shN = [1000, 470];
+  var farArm = up ? [shF, [930, 300], [905, 235], [955, 195], [985, 175]] : [shF, mix([915, 340], [985, 300], mo), mix([890, 300], [1020, 215], mo), mix([915, 290], [1065, 150], mo), mix([940, 300], [1100, 100], mo)];
+  var nearArm = [shN, mix([965, 530], [930, 360], mo), mix([935, 565], [870, 260], mo), mix([905, 500], [830, 190], mo), mix([895, 450], [800, 140], mo)];
+  var out = D.defs + LGD;
+  // far arm (behind the body), far leg
+  out += limb(farArm, [84, 80, 70, 66, 54], false) + ln([farArm[2], farArm[2]].map(function (p, i) { return [p[0] + (i ? 14 : -14), p[1] + (i ? 4 : -4)]; }), c.skinD, 1.2, .6);
+  out += hand(farArm[4], [farArm[4][0] - farArm[3][0], farArm[4][1] - farArm[3][1]], mo > .5 ? "open" : "fist", -1);
+  out += limb(farLeg, [150, 118, 88, 92, 62], false) + ln([[392, 368 + kk * 20], [402, 404 + kk * 20]], c.skinD, 1.3, .7) + ln([[232, 410 + kk * 34], [236, 442 + kk * 34]], c.skinD, 1.3, .7);
+  out += foot([205, 432 + kk * 34], [118, 312 + kk * 30], 70, kk);
+  // the trunk: chest under the near arm, a round belly that rises and falls, the bottom, the back on the mat
+  var T = [[1050, 480], [1010, 425], [950, 400 - br * .3], [870, 392 - br * .6], [770, 382 - br], [680, 376 - br], [600, 384 - br * .7], [540, 404], [488, 432], [446, 470], [420, 520], [416, 575], [434, 622], [470, 650], [540, 662], [650, 660], [770, 656], [880, 658], [965, 660], [1025, 644], [1062, 606], [1074, 560], [1066, 515]];
+  out += part(T) + ln([[580, 400 - br * .6], [620, 414], [660, 412], [684, 398 - br * .6]], c.skinD, 1.2, .5) + '<ellipse cx="' + f(W([650, 396 - br])[0]) + '" cy="' + f(W([650, 396 - br])[1]) + '" rx="' + f(9 * S * 1.6) + '" ry="' + f(5 * S * 1.6) + '" fill="' + c.skinD + '" opacity=".7"/>';
+  out += ln([[470, 600], [520, 640], [600, 655]], c.skinD, 1.2, .45) + ln([[905, 382 - br * .4], [912, 390]], "#c9806f", 2.2, .6);
+  // the near leg, in front of the bottom
+  out += limb(nearLeg.slice().reverse(), [66, 96, 94, 128, 168], true) + ln([[330, 500 + kk2 * 18], [318, 566 + kk2 * 18]], c.skinD, 1.4, .7) + ln([[430, 540], [445, 600]], c.skinD, 1.2, .5) + ln([[196, 488 + kk2 * 30], [190, 524 + kk2 * 30]], c.skinD, 1.3, .7);
+  out += foot([172, 512 + kk2 * 30], [42, 460 + kk2 * 28], 72, kk2);
+  // the head, tipped back about the neck for the Moro reflex
+  var tilt = (o.tilt || 0) + (face === "cry" ? 2 * Math.sin(t * 7) : 0), pv = [1050, 500];
+  function HR(pts) { return rotAbout(pts, pv[0], pv[1], tilt); }
+  var H = [[1035, 440], [1030, 395], [1045, 352], [1085, 330], [1140, 322], [1200, 335], [1255, 370], [1295, 425], [1310, 490], [1300, 555], [1270, 600], [1220, 620], [1160, 618], [1110, 598], [1070, 560], [1048, 510]];
+  out += part(HR([[1030, 470], [1050, 430], [1075, 470], [1080, 560], [1050, 600], [1030, 560]])) + hPart(Wl(HR(H)), c.skin, g);
+  // fine newborn hair over the back of the head, strand by strand
+  var hairC = o.hair || "#5a3a28", hs = "";
+  for (var i = 0; i < 70; i++) { var a = -.75 + i / 69 * 2.4, r0 = 150 + (i % 3) * 6, cx = 1160, cy = 478, p0 = [cx + Math.cos(a) * (r0 - 52), cy + Math.sin(a) * (r0 - 52) * .95], p1 = [cx + Math.cos(a + .05) * r0 * .99, cy + Math.sin(a + .05) * r0 * .92];
+    hs += hLine(Wl(HR([p0, [(p0[0] + p1[0]) / 2 + 6, (p0[1] + p1[1]) / 2 - 4], p1])), hairC, 1.1, .32 + .2 * rnd(i)); }
+  var cap = HR([[1205, 370], [1260, 400], [1300, 470], [1300, 550], [1265, 605], [1200, 622], [1165, 600], [1200, 540], [1215, 470], [1195, 410]]);
+  out += '<g clip-path="url(#' + g + 'hc)"><path d="' + hCR(Wl(cap), true) + '" fill="' + hairC + '" opacity=".45" filter="blur(1px)"/>' + hs + '</g>';
+  out = out.replace(D.defs, D.defs + '<defs><clipPath id="' + g + 'hc"><path d="' + hCR(Wl(HR(H)), true) + '"/></clipPath></defs>');
+  // the ear: helix, the fold inside, the lobe
+  out += hPart(Wl(HR([[1100, 520], [1126, 503], [1160, 512], [1170, 545], [1152, 570], [1122, 568], [1102, 550]])), c.skin, g, 1.8) + ln(HR([[1118, 522], [1145, 520], [1152, 545], [1135, 556]]), c.skinD, 1.4, .9);
+  // the face: the brow, the eyes (squeezed shut when crying), the nose, the mouth, a flushed cheek
+  var cry = face === "cry", opn = face === "awake";
+  out += '<ellipse cx="' + f(W(HR([[1112, 400]])[0])[0]) + '" cy="' + f(W(HR([[1112, 400]])[0])[1]) + '" rx="' + f(34 * S) + '" ry="' + f(24 * S) + '" fill="#e8857a" opacity="' + (cry ? .55 : .3) + '"/>';
+  if (cry) out += ln(HR([[1148, 352], [1168, 344], [1192, 352]]), INK, 2, 1) + ln(HR([[1152, 364], [1170, 360], [1188, 368]]), c.skinD, 1.4, .8) + ln(HR([[1160, 325], [1172, 336], [1186, 330]]), c.skinD, 1.3, .7) + ln(HR([[1140, 340], [1150, 330]]), c.skinD, 1.2, .6);
+  else if (opn) { var e = W(HR([[1170, 350]])[0]); out += '<ellipse cx="' + f(e[0]) + '" cy="' + f(e[1]) + '" rx="' + f(16 * S) + '" ry="' + f(11 * S) + '" fill="#fbf6f0" stroke="' + INK + '" stroke-width="1.4"/><circle cx="' + f(e[0] - 4 * S) + '" cy="' + f(e[1]) + '" r="' + f(8 * S) + '" fill="#3b2a20"/><circle cx="' + f(e[0] - 6 * S) + '" cy="' + f(e[1] - 3 * S) + '" r="' + f(2.6 * S) + '" fill="#fff"/>' + ln(HR([[1150, 340], [1172, 334], [1192, 342]]), INK, 1.6, 1); }
+  else out += ln(HR([[1150, 352], [1170, 360], [1192, 352]]), INK, 1.8, 1) + ln(HR([[1156, 358], [1150, 366]]), INK, 1, .7) + ln(HR([[1168, 362], [1166, 370]]), INK, 1, .7) + ln(HR([[1180, 360], [1182, 368]]), INK, 1, .7);
+  out += ln(HR([[1132, 338], [1118, 342], [1112, 356], [1122, 362]]), c.skinD, 1.8, 1);
+  var M = HR(cry ? [[1048, 380], [1062, 356], [1088, 350], [1104, 368], [1098, 396], [1070, 404]] : [[1060, 378], [1078, 372], [1094, 380]]);
+  if (cry) { out += hPart(Wl(M), "#8f2f2f", g, 2) + '<path d="' + hCR(Wl(HR([[1062, 392], [1080, 384], [1096, 390], [1086, 400], [1068, 401]])), true) + '" fill="#d9707a"/>'; }
+  else out += hLine(Wl(M), "#9b4a44", 2, .9);
+  out += ln(HR([[1040, 420], [1050, 432], [1062, 430]]), c.skinD, 1.2, .6);
+  if (cry) [[1196, 372], [1204, 392]].forEach(function (q, i) { var p = W(HR([[q[0], q[1] + ((t * 40 + i * 13) % 26)]])[0]); out += '<ellipse cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" rx="' + f(4 * S * 1.6) + '" ry="' + f(6 * S * 1.6) + '" fill="#bfe0ef" stroke="#4a6f8a" stroke-width="1"/>'; });
+  // the near arm in front: shoulder, a fat roll at the elbow and wrist, the hand
+  out += limb(nearArm.slice(0, 4).reverse(), [72, 76, 88, 96], true) + limb(nearArm.slice(2), [76, 72, 58], false) + ln([[nearArm[3][0] - 16, nearArm[3][1] - 4], [nearArm[3][0] + 16, nearArm[3][1] + 4]], c.skinD, 1.3, .7);
+  out += hand(nearArm[4], [nearArm[4][0] - nearArm[3][0], nearArm[4][1] - nearArm[3][1]], mo > .5 ? "open" : "fist", 1);
+  // the brown fat: between the shoulder blades, at the back of the neck, along the spine and round the kidneys
+  if (o.fat) { var fo = clamp(o.fat) * (.75 + .1 * Math.sin(t * 2));
+    out += '<path d="' + hCR(Wl(T), true) + '" fill="#fff" opacity="' + f(.35 * fo) + '"/>';
+    [[[870, 590], [960, 572], [1040, 580], [1058, 612], [1010, 636], [900, 638]], [[1020, 520], [1052, 504], [1066, 552], [1050, 592], [1024, 570]], [[680, 600], [770, 588], [820, 612], [772, 634], [696, 632]], [[540, 610], [620, 600], [650, 626], [580, 638]]].forEach(function (q) { var d = hCR(Wl(q), true); out += '<path d="' + d + '" fill="#8a4a22" opacity="' + f(fo) + '" stroke="#5a2e12" stroke-width="1.6"/><path d="' + d + '" fill="url(#' + g + ')" opacity=".8"/>'; for (var i = 0; i < 4; i++) { var m = W([q[1][0] - 20 + i * 18, q[1][1] + 18 + (i % 2) * 8]); out += '<circle cx="' + f(m[0]) + '" cy="' + f(m[1]) + '" r="' + f(10 * S) + '" fill="#c98a4e" opacity="' + f(fo) + '"/>'; } }); }
+  // the washcloth: wet towelling over the chest and belly, its weave and folds
+  if (o.cloth) { var cc = o.clothC || "#f3efe6", CL = [[930, 365], [860, 352 - br * .6], [760, 344 - br], [660, 338 - br], [570, 346 - br * .7], [540, 380], [560, 430], [640, 448], [760, 452], [880, 446], [950, 420]];
+    out += hPart(Wl(CL), cc, g); for (var j = 0; j < 9; j++) out += ln([[575 + j * 42, 352 - br], [585 + j * 42, 440]], "#c9c2b2", 1, .5);
+    out += ln([[600, 420], [700, 430], [820, 428], [920, 410]], "#b8b0a0", 1.3, .7); }
+  if (o.wet) for (var k = 0; k < 16; k++) { var q = W([560 + rnd(k) * 480, 360 + rnd(k + 9) * 40 + (k % 3) * 8]); out += '<ellipse cx="' + f(q[0]) + '" cy="' + f(q[1]) + '" rx="' + f(5 * S * 1.4) + '" ry="' + f(6.5 * S * 1.4) + '" fill="#d8eef7" stroke="#4a6f8a" stroke-width=".9" opacity=".95"/><circle cx="' + f(q[0] - 1.2) + '" cy="' + f(q[1] - 1.6) + '" r="1.1" fill="#fff"/>'; }
+  return { svg: out, joints: { head: W(HR([[1175, 470]])[0]), mouth: W(M[2]), chest: W([900, 360]), belly: W([680, 352]), hip: W([470, 560]), foot: W([120, 470]), nape: W([1050, 620]), back: W([960, 675]), ear: W(HR([[1135, 540]])[0]), toe: W([48, 462]) } };
+}
+function rnd(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
 // a cartoon style draws the body's lines in its own colour (STYLE_INK), set while the figure is drawn and put back after
 function withInk(o, fn) { var tp = pToonP(o), keep = INK; if (tp.on && STYLE_INK[tp.style]) INK = STYLE_INK[tp.style]; try { return fn(o); } finally { INK = keep; } }
 // ── style "simple": the plain flat cartoon a client asked for from a sample (a round head under a bowl of hair, happy arc
@@ -996,7 +1090,7 @@ function person(o) { var tp = pToonP(o); return tp.on && tp.style === "simple" ?
 function personSide(o) { var tp = pToonP(o); return tp.on && tp.style === "simple" ? pSimpleSide(o) : withInk(o, personSide0); }
 // the hip point that stands a front-view figure (o.legs "stand" or a pose) with its soles on floorY, toon or not
 function frontHipY(o, floorY) { var p = person(Object.assign({}, o, { y: 0 })), lo = -1e9; p.joints.ankle.forEach(function (q) { lo = Math.max(lo, q[1]); }); return floorY - lo - 16 * (o.s || 1); }
-var API = { frontHipY: frontHipY, handTap: handTap, handHold: handHold, outfits: OUTFITS, front: person, side: personSide, walkPose: walkPose, sideHipY: sideHipY, mix: personMix, sofaFront: sofaFront, hand: pHand, head: pHead, colors: PSN,
+var API = { baby: baby, frontHipY: frontHipY, handTap: handTap, handHold: handHold, outfits: OUTFITS, front: person, side: personSide, walkPose: walkPose, sideHipY: sideHipY, mix: personMix, sofaFront: sofaFront, hand: pHand, head: pHead, colors: PSN,
   setInk: function (c) { INK = c; } };
 window.PERSON = API;
 [["person", person], ["personSide", personSide], ["walkPose", walkPose], ["sideHipY", sideHipY], ["personMix", personMix], ["sofaFront", sofaFront], ["pHand", pHand], ["pHead", pHead], ["PSN", PSN]].forEach(function (q) { if (!(q[0] in window)) window[q[0]] = q[1]; });
