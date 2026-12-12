@@ -32,7 +32,7 @@ function G(tr, inner, op) { return '<g' + (tr ? ' transform="' + tr + '"' : "") 
 function R(x, y, w, h, fill, sw, rx, ex) { return '<rect x="' + f(x) + '" y="' + f(y) + '" width="' + f(w) + '" height="' + f(h) + '"' + (rx ? ' rx="' + rx + '"' : "") + ' fill="' + fill + '" stroke="' + INK + '" stroke-width="' + (sw == null ? 2 : sw) + '"' + (ex || "") + '/>'; }
 // outfits: the body never changes, the clothes follow the topic. o.outfit = a preset name or {base, top, over, tie, epaulettes, hat, feet, colors}
 //   top: "sweater" (ribbed) | "tshirt" (short sleeves) | "shirt" (collar, buttons, cuffs) · vneck, pocket (scrubs) · over: "labcoat" | "vest" (hi-vis) | "apron" | "xray" (lead X-ray apron)
-//   hat: "hardhat" | "cap" | "pilot" · feet: "socks" | "shoes" | "boots" · tie, epaulettes: true · hair: "long" · fem: true (lashes, lips)
+//   hat: "hardhat" | "cap" | "pilot" · feet: "socks" | "shoes" | "boots" · tie, epaulettes: true · hair: "long" · thin: 0..1 (receding, thinning hair, front view) · fem: true (lashes, lips)
 var OUTFITS = {
   home:   { top: "sweater", feet: "socks" },
   casual: { top: "tshirt", feet: "shoes", colors: { shirt: "#c9a77c", shirtD: "#a5845c", pants: "#4b5a6e", pantsD: "#38445a" } },
@@ -198,6 +198,16 @@ function pHead(hc, s, rot, o, c) {
   g += pLine([[X(-6.5), -34.6], [X(-7.5), -29.5], [X(-8.6), -24.5]], "#120d0a", .7, ' opacity=".6"');
   [[[X(-6), -33.6], [X(1), -32], [X(8), -28.6], [14, -23.6], [17.6, -18]], [[X(-6.8), -30], [X(0), -28.2], [X(6), -25.2], [X(11), -21.8]], [[X(-8), -26], [X(-2), -24.2], [X(4), -22.6]], [[X(-7), -33.6], [-12, -31.6], [-16.6, -26.6], [-18.6, -20]], [[X(-8.4), -28.5], [-14, -25.6], [-17, -20]]].forEach(function (p) { g += pLine(p, c.hairL, .9, ' opacity=".9"'); });
   [[[X(-4), -31.6], [X(4), -29.2], [X(10), -25.6]], [[-13, -28.6], [-17.4, -22.6]], [[X(2), -26.2], [X(8), -23.8], [X(13), -20.2]]].forEach(function (p) { g += pLine(p, "#120d0a", .6, ' opacity=".45"'); });
+  }
+  if (o._of && o._of.thin) {   // thinning hair (added for «الحباية الزرقا والشعر»): thin 0..1. The hairline recedes at both temples into an M,
+    // the middle of the top thins so the scalp shows through, a few fine hairs are left on the bare skin, and the old hairline leaves a soft shade
+    var tk = clamp(+o._of.thin), up = function (v) { return v * tk; };
+    var sk = [[-18, -15.6], [-17.4, -20 - up(5)], [-13.5, -24 - up(7)], [X(-6), -22 - up(4)], [X(-2), -23 - up(8)], [X(2), -23 - up(8)], [X(6), -22 - up(4)], [13.5, -24 - up(7)], [17.4, -20 - up(5)], [18.6, -15.6], [X(8), -18.6], [X(0), -19.6], [X(-8), -18.6]];
+    g += '<path d="' + pPath(sk, true) + '" fill="' + c.skin + '"/>';
+    g += '<path d="' + pPath([[-13, -22 - up(6)], [X(-6), -21 - up(3)], [X(0), -22 - up(7)], [X(6), -21 - up(3)], [13, -22 - up(6)]], false) + '" stroke="' + c.skinD + '" stroke-width="1.6" fill="none" opacity=".45"/>';
+    g += '<ellipse cx="' + f(X(1)) + '" cy="-30.5" rx="' + f(up(8.5)) + '" ry="' + f(up(3.6)) + '" fill="' + c.skin + '" opacity=".78"/>';
+    for (var ti2 = 0; ti2 < 16; ti2++) { var ux = -13 + ti2 * 1.75, uy = -20 - up(4) - Math.abs(Math.sin(ti2 * 1.7)) * up(4); g += pLine([[X(ux), uy + 1.6], [X(ux + 1.4), uy - 2.4]], c.hair, .55, ' opacity="' + f(.85 - .4 * tk) + '"'); }
+    for (var tj = 0; tj < 10; tj++) { var vx = X(-6 + tj * 1.4); g += pLine([[vx, -28.6], [vx + 1.2, -32.4]], c.hair, .6, ' opacity=".7"'); }
   }
   }
   if (TOON) return G("translate(" + f(hc[0]) + " " + f(hc[1]) + ") rotate(" + f(rot) + ") scale(" + f(s) + ")", g + pToonFace(fc, X, c, tr, FEM, pToonP(o).style) + pHat(o._of && o._of.hat, c, false));
