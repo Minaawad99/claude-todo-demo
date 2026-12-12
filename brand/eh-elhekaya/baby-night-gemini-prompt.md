@@ -30,3 +30,28 @@ No text, no letters, no numbers except on the clock face, no watermark, no logo.
 - Baby looks older or doll-like: add "a real newborn, tiny, curled fists, no teeth, no hair or very fine hair".
 - Picture too busy behind the title: repeat "the top quarter is an empty dark navy area".
 - Want it more shocking: change the mother to "slumped against the crib, almost asleep standing".
+
+## Photorealistic version
+
+```
+Vertical 9:16 photorealistic photo, cinematic, shot on a full-frame camera with a 35mm lens at f/1.8, natural film
+grain. A real nursery at 2 a.m., dark, lit only by a small warm bedside lamp (2700K) and cold blue moonlight through
+half-open curtains.
+
+Centre of the frame: a real newborn baby, about 3 weeks old, lying on his back in a white wooden crib, WIDE AWAKE,
+eyes wide open and sparkling with the lamp's catchlight, a big gummy open-mouth smile, tiny fists and chubby legs
+kicking up in the air, soft light grey cotton footed sleeper, fine baby hair, realistic newborn skin with slight
+redness. Sharp focus on the baby's face, the brightest point of the image.
+
+Behind the crib, softly out of focus (shallow depth of field), a young mother in pyjamas, exhausted: messy bun, dark
+circles under heavy eyes, yawning, one hand rubbing her eye, the other holding a coffee mug. A round wall clock
+above the crib clearly showing 2:00, slightly soft but readable.
+
+Colour: teal-blue shadows on the left, warm amber lamp glow on the right, high contrast, moody, emotional, like a
+documentary parenting photo. Keep the top 25% of the frame and the bottom 15% very dark and empty (dark wall,
+shadow), for title text. Baby and mother inside the middle 60%.
+No text, no letters, no logo, no watermark, no extra fingers, natural newborn anatomy.
+```
+
+- Baby looks like a 6-month-old: add "a tiny newborn, 3 weeks old, curled posture, no teeth".
+- Want more drama: "the mother sits on the floor leaning on the crib, eyes almost closed".
