@@ -343,9 +343,110 @@ function months(o) { o = o || {}; var out = '<g data-flat="1">', n = o.n || 12, 
     if (m === "shot") out += place(x + w / 2, 33, .12, syringe({ fill: .7 }), -45);
   } return out + '</g>'; }
 
+// ═══ the female pelvis cut down the middle, seen from her left (belly to the left, back to the right) — traced from a
+//   sagittal-section anatomy picture (refs/SOURCES.md): skin and fat, the belly muscle, the pubic bone, the bladder and
+//   urethra, the uterus tipped forward over the bladder with its lining, the cervix, the vagina, the rectum, a loop of bowel,
+//   the lumbar spine and sacrum, the ovary and tube above. Local units = the picture's 700 × 900 px.
+//   o.lining 0.25 (thin) .. 1 · o.bleed 0..1 a period: lining sheds and blood runs down · o.egg 0..1 an egg leaves the ovary
+//   o.sleep no follicle ripening · o.mucus 0..1 the thick plug in the cervix · o.sperm · o.pool (the myth) · o.hl "uterus"|"ovary"|"cervix"
+var PSKIN = [[40, 96], [26, 230], [24, 380], [46, 520], [78, 640], [92, 730], [84, 808], [560, 808], [610, 770], [662, 690], [690, 560], [688, 420], [655, 280], [622, 176], [596, 96]];
+var PCAV = [[96, 112], [318, 112], [326, 182], [362, 262], [410, 330], [452, 360], [492, 392], [518, 470], [522, 560], [490, 610], [432, 648], [352, 652], [286, 632], [238, 606], [196, 566], [164, 504], [124, 456], [98, 380], [86, 250]];
+var PUT = [[248, 388], [258, 356], [298, 338], [350, 342], [396, 364], [428, 398], [442, 440], [436, 476], [414, 488], [394, 474], [376, 444], [340, 424], [298, 416], [264, 410]];
+var PBLAD = [[186, 474], [238, 444], [298, 444], [344, 462], [356, 502], [334, 560], [292, 600], [262, 610], [228, 584], [198, 532]];
+var PREC = [[462, 372], [500, 388], [530, 442], [542, 520], [524, 600], [494, 662], [462, 694], [440, 684], [430, 604], [440, 522], [446, 444]];
+var PSP = [[395, 118], [412, 186], [442, 254], [480, 322], [508, 392], [528, 462], [542, 532], [548, 594]];
+function pelvisSide(o) { o = o || {}; var t = now(), out = "", i, k = o.lining == null ? 1 : o.lining, br = 1 + .006 * Math.sin(t * 1.3);
+  // body: skin, the fat under it (thick at the back), the cut surface on top
+  out += solid(PSKIN, SKIN, 2.4, 'csv');
+  var FATI = [[62, 100], [50, 230], [50, 380], [70, 510], [102, 624], [120, 720], [120, 786], [540, 786], [586, 752], [632, 680], [656, 560], [652, 424], [622, 290], [592, 190], [570, 100]];
+  out += shape(FATI, FAT, 1.4); var lob = ""; for (i = 0; i < 70; i++) { var a = rnd(i * 3) * 6.283, rr = .9 + rnd(i * 5) * .08, px = 350 + Math.cos(a) * 300 * rr, py = 450 + Math.sin(a) * 350 * rr;
+    lob += '<circle cx="' + f(px) + '" cy="' + f(py) + '" r="' + f(7 + rnd(i) * 8) + '" fill="#f9e3a8" stroke="' + FATD + '" stroke-width="1" opacity=".8"/>'; }
+  out += clipTo(FATI, lob);
+  // the belly muscle (rectus) down the front to the pubic bone, the muscle of the buttock behind
+  out += line([[84, 104], [74, 250], [86, 390], [124, 470], [168, 512]], INK, 22) + line([[84, 104], [74, 250], [86, 390], [124, 470], [168, 512]], MUS, 18) + line([[80, 110], [70, 250], [82, 380]], MUSL, 4, ' opacity=".7"');
+  out += shape([[560, 520], [604, 560], [620, 650], [590, 740], [540, 770], [520, 700], [540, 620]], MUS, 1.6) + vol([[560, 520], [604, 560], [620, 650], [590, 740], [540, 770], [520, 700], [540, 620]]);
+  // the inside of the belly (the pelvic cavity), shaded
+  out += shape(PCAV, "#e2a497", 1.8) + vol(PCAV, 'csin') + hatchBand([[300, 120], [340, 200], [400, 300], [470, 360]], 30, .35);
+  // the back muscles behind the spine
+  var BM = [[414, 100], [566, 100], [600, 196], [620, 320], [626, 450], [612, 560], [584, 640], [552, 650], [556, 560], [548, 470], [526, 400], [482, 330], [426, 250], [400, 170]];
+  out += solid(BM, "#c77a6a", 1.6, 'css') + clipTo(BM, [0, 1, 2, 3, 4, 5, 6].map(function (j) { return line([[430 + j * 22, 110], [470 + j * 20, 300], [530 + j * 10, 520]], "#a85e50", 2, ' opacity=".6"'); }).join(""));
+  // spine: five lumbar vertebrae (bodies with their discs) curving back into the sacrum and coccyx; the canal and cord behind
+  var SPC = [[330, 100], [342, 166], [370, 232], [412, 296], [466, 352], [508, 414], [532, 484], [542, 554], [544, 610]], SW = [64, 66, 68, 70, 68, 58, 46, 34, 24];
+  function nrm(i) { var a = SPC[Math.max(0, i - 1)], b = SPC[Math.min(SPC.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy); return [dy / L, -dx / L]; }
+  var back = SPC.map(function (p, i) { var n = nrm(i); return [p[0] + n[0] * SW[i], p[1] + n[1] * SW[i]]; });
+  for (i = 0; i < 4; i++) { var p0 = SPC[i], p1 = SPC[i + 1], q0 = back[i], q1 = back[i + 1], g0 = .1, g1 = .9;
+    var bd = [[lerp(p0[0], p1[0], g0), lerp(p0[1], p1[1], g0)], [lerp(p0[0], p1[0], g1), lerp(p0[1], p1[1], g1)], [lerp(q0[0], q1[0], g1), lerp(q0[1], q1[1], g1)], [lerp(q0[0], q1[0], g0), lerp(q0[1], q1[1], g0)]];
+    out += solidP(bd, "#f3e6cc", 1.8) + clipD(PD(bd), dotsIn(bd, i) + '<path d="' + PD(bd) + '" fill="none" stroke="#d9c39a" stroke-width="6" opacity=".7"/>');
+    var dA = [lerp(p0[0], p1[0], g1), lerp(p0[1], p1[1], g1)], dB = [lerp(q0[0], q1[0], g1), lerp(q0[1], q1[1], g1)], dC = [lerp(q0[0], q1[0], 1.1), lerp(q0[1], q1[1], 1.1)], dD = [lerp(p0[0], p1[0], 1.1), lerp(p0[1], p1[1], 1.1)];
+    out += solidP([dA, dB, dC, dD], "#b9cbd8", 1.4, 'css'); }
+  var sac = SPC.slice(4).concat(back.slice(4).reverse()); out += solid(sac, "#efdcba", 2, 'csv') + clipTo(sac, [5, 6, 7].map(function (i) { return line([SPC[i], back[i]], "#c9a97a", 2.4); }).join("") + dotsIn([SPC[5], SPC[7], back[7], back[5]], 9));
+  out += solid([[544, 610], [556, 630], [560, 656], [548, 668], [534, 650], [532, 624]], "#efdcba", 1.6, 'css');
+  var cord2 = back.map(function (q, i) { var n = nrm(i); return [q[0] + n[0] * 14, q[1] + n[1] * 14]; });
+  out += line(cord2.slice(0, 7), INK, 16) + line(cord2.slice(0, 7), "#f4e7b9", 12) + line(cord2.slice(0, 7), "#e2cf8f", 2.4);
+  for (i = 0; i < 4; i++) { var n2 = nrm(i), c = [(cord2[i][0] + cord2[i + 1][0]) / 2 + n2[0] * 12, (cord2[i][1] + cord2[i + 1][1]) / 2 + n2[1] * 12];
+    out += solidP([[c[0] - 10, c[1] - 10], [c[0] + n2[0] * 40 - 8, c[1] + n2[1] * 40 - 6], [c[0] + n2[0] * 40 + 8, c[1] + n2[1] * 40 + 10], [c[0] + 10, c[1] + 12]], "#f3e6cc", 1.4, 'css'); }
+  // pubic bone (the symphysis with its disc)
+  out += '<g transform="rotate(-22 168 548)">' + solid(ellPts(168, 548, 32, 56, 22), "#efe2c4", 2, 'csv') + '<ellipse cx="168" cy="548" rx="10" ry="40" fill="#cfdde2" stroke="' + INK + '" stroke-width="1.2"/></g>';
+  // bladder and urethra
+  out += solid(PBLAD, "#f2c9a6", 1.8, 'csv') + clipTo(PBLAD, line([[214, 500], [270, 476], [330, 488]], "#d39c7e", 2.4) + line([[220, 540], [280, 520], [338, 530]], "#d39c7e", 2.4) + hatchBand([[340, 480], [330, 560], [280, 604]], 16, .5)) +
+    line([[262, 604], [252, 660], [244, 720]], INK, 11) + line([[262, 604], [252, 660], [244, 720]], "#f2c9a6", 7);
+  // rectum (muscle folds inside), the vagina in front of it, a loop of bowel above
+  var RC = [[438, 350], [470, 384], [494, 440], [506, 510], [500, 580], [484, 640], [474, 700]], RW = [26, 30, 34, 36, 34, 26, 14], RO = tubeOutline(RC, RW);
+  out += solid(RO, MUS, 1.8, 'csv') + clipTo(RO, RC.slice(1).map(function (p, j) { return line([[p[0] - 30, p[1] - 6], [p[0], p[1] + 4], [p[0] + 30, p[1] - 6]], MUSD, 2.4); }).join("")) + line(RC.slice(1, 6), "#a8594d", 12) + line(RC.slice(1, 6), "#8f4a40", 3);
+  var VL = [[404, 472], [384, 526], [360, 604], [334, 690]], VR = [[440, 474], [422, 534], [398, 612], [374, 694]], VAG = VL.concat(VR.slice().reverse());
+  out += solid(VAG, "#e99a95", 1.8, 'css') + line([[422, 480], [400, 560], [372, 640], [354, 690]], "#c86f6b", 2.4) + [0, 1, 2, 3, 4, 5].map(function (j) { var y = 500 + j * 32, x = 412 - j * 12; return line([[x - 10, y], [x + 4, y + 4], [x + 18, y]], "#c86f6b", 1.4); }).join("");
+  out += solid(ellPts(426, 318, 30, 28, 20), "#d98880", 1.8, 'csv') + '<circle cx="426" cy="318" r="18" fill="#8a6a3a" stroke="' + INK + '" stroke-width="1.4"/>';
+  // the tube and ovary above the uterus (seen beyond it)
+  var tube = [[300, 344], [268, 300], [248, 262], [262, 236], [300, 238], [326, 262], [332, 290]];
+  out += line(tube, INK, 16) + line(tube, TUBE, 12) + line(tube, TUBED, 3, ' opacity=".6"');
+  for (i = 0; i < 6; i++) { var a2 = (40 + i * 22) * Math.PI / 180, sw = 2 * Math.sin(t * 1.4 + i); out += line([[332, 290], [332 + Math.cos(a2) * 18 + sw, 290 + Math.sin(a2) * 18]], INK, 6) + line([[332, 290], [332 + Math.cos(a2) * 18 + sw, 290 + Math.sin(a2) * 18]], TUBE, 3.4); }
+  if (o.hl === "ovary") out += '<ellipse cx="282" cy="298" rx="58" ry="44" fill="' + ORANGE + '" opacity="' + f(.2 + .1 * Math.sin(t * 3)) + '" filter="url(#csglow)"/>';
+  var OV = ellPts(282, 298, 38, 25, 26, .1, 4); out += solid(OV, OVARY, 2, 'csv');
+  [[-16, -6, 6], [4, 8, 5], [18, -8, 4], [-4, -12, 3.5]].forEach(function (q) { out += '<circle cx="' + (282 + q[0]) + '" cy="' + (298 + q[1]) + '" r="' + q[2] + '" fill="' + FOL + '" stroke="' + OVARYD + '" stroke-width="1.2"/>'; });
+  if (!o.sleep) out += '<circle cx="296" cy="292" r="11" fill="#fff8e8" stroke="' + INK + '" stroke-width="1.4"/><circle cx="299" cy="289" r="4" fill="#f3d08a"/>';
+  if (o.egg) { var e = clamp(o.egg), ep = e < .5 ? [lerp(300, 332, e * 2), lerp(290, 290, e * 2)] : [lerp(332, 300, (e - .5) * 2) - 30 * Math.sin((e - .5) * 3), lerp(290, 344, (e - .5) * 2) - 40 * Math.sin((e - .5) * 3)]; out += egg(ep[0], ep[1], 8); }
+  // the uterus: muscle wall with its fibres, the lining round the cavity (thick or thin), the cervix with its canal
+  var UTB = scaleAbout(PUT, 340, 410, br);
+  out += solid(UTB, o.hl === "uterus" ? "#f0b07a" : MYO, 2.4, 'csv') + clipTo(UTB, [0, 1, 2, 3, 4, 5].map(function (j) { return line([[250, 372 + j * 10], [320, 360 + j * 12], [400, 390 + j * 12]], MYOD, 1.3, ' opacity=".5"'); }).join("") + '<path d="M262 380 Q300 346 350 350" stroke="#fff" stroke-width="5" fill="none" opacity=".4"/>');
+  var slit = [[276, 382], [320, 380], [362, 396], [396, 428], [416, 470]];
+  var lin = 4 + 10 * k; out += line(slit.slice(0, 4), ENDOD, lin + 3) + line(slit.slice(0, 4), ENDO, lin) + line(slit.slice(0, 4), ENDOL, Math.max(1, lin - 7), ' opacity=".7"');
+  out += line(slit.slice(0, 4), "#f4b8b6", 2.2);
+  if (o.pool) out += solid([[296, 372], [330, 366], [360, 380], [350, 396], [312, 396]], "#7a1f28", 1.4);
+  if (o.hl === "cervix") out += '<circle cx="420" cy="470" r="' + f(30 + 4 * Math.sin(t * 4)) + '" fill="' + ORANGE + '" opacity=".25"/>';
+  out += line(slit.slice(3), INK, 7) + line(slit.slice(3), "#f4b8b6", 4);
+  if (o.mucus) { var mk = clamp(o.mucus); out += line(slit.slice(3), "#dcebf2", 6, ' opacity="' + f(mk) + '"'); for (i = 0; i < 6; i++) out += '<circle cx="' + f(lerp(398, 416, i / 5) + (i % 2 ? 2 : -2)) + '" cy="' + f(lerp(432, 470, i / 5)) + '" r="' + f(3 + (i % 3)) + '" fill="#eef6f9" stroke="' + BLUE + '" stroke-width="1" opacity="' + f(mk) + '"/>'; }
+  if (o.bleed) { var bk = clamp(o.bleed); out += line(slit.slice(0, 4), "#8e1d28", lin * .7, ' opacity="' + f(bk) + '"');
+    for (i = 0; i < 4; i++) { var u = ((t * .45 + i / 4) % 1), dp = [lerp(416, 350, u), lerp(470, 680, u)]; out += G("", drop(dp[0], dp[1], 6, "#9e1f2b"), bk * (u < .9 ? 1 : (1 - u) * 10)); } }
+  if (o.sperm) for (i = 0; i < 4; i++) { var u2 = ((t * .3 + i / 4) % 1) * (o.mucus ? .55 : 1); out += sperm(lerp(352, 418, u2) + i * 4, lerp(690, 478, u2), -72, .45, t * 9 + i); }
+  return out; }
+function dotsIn(b, s) { var c = [(b[0][0] + b[2][0]) / 2, (b[0][1] + b[2][1]) / 2], g = ""; for (var j = 0; j < 7; j++) g += '<circle cx="' + f(c[0] + (rnd(j + s * 9) - .5) * 30) + '" cy="' + f(c[1] + (rnd(j * 3 + s) - .5) * 30) + '" r="' + f(1.5 + rnd(j) * 2) + '" fill="#c9a97a" opacity=".6"/>'; return g; }
+
+// ═══ a wall calendar (traced from a photo of a spiral-bound wall calendar): hanger hole, twin-wire binding, the month
+//   name band, 5 × 7 day grid; o.title, o.head colour, o.marks {day: "drop"|"spot"|"shot"|"egg"|"x"} (day 1..31),
+//   o.flip 0..1 the page curling up and over; o.under the page underneath shows through while flipping. Local: −150..150 × −40..300
+function calendar(o) { o = o || {}; var out = "", i, fl = clamp(o.flip || 0);
+  out += '<circle cx="0" cy="-30" r="6" fill="none" stroke="' + INK + '" stroke-width="2"/>' + line([[0, -24], [-60, 6]], "#8d969d", 2) + line([[0, -24], [60, 6]], "#8d969d", 2);
+  function page(title, marks, head) { var s = solidP([[-150, 4], [150, 4], [150, 300], [-150, 300]], "#fbf8f1", 2.2, 'css') + '<rect x="-150" y="4" width="300" height="56" fill="' + (head || "#c96a4a") + '" stroke="' + INK + '" stroke-width="2"/>' +
+      '<text x="0" y="44" text-anchor="middle" style="font:800 26px \'Noto Sans Arabic\';fill:#fbf8f1">' + (title || "") + '</text>';
+    for (var d = 0; d < 35; d++) { var cx = 125 - (d % 7) * 41.5, cy = 84 + Math.floor(d / 7) * 44, day = d + 1; if (day > 30) break;
+      s += '<rect x="' + f(cx - 18) + '" y="' + f(cy - 14) + '" width="36" height="38" fill="#f3eee2" stroke="#d6cbb4" stroke-width="1"/><text x="' + f(cx + 12) + '" y="' + f(cy) + '" text-anchor="end" style="font:700 11px \'Noto Sans\';fill:#6d6a64">' + day + '</text>';
+      var m = marks && marks[day]; if (!m) continue;
+      if (m === "drop") s += drop(cx, cy + 12, 7, RED); else if (m === "spot") s += '<circle cx="' + f(cx - 4) + '" cy="' + f(cy + 10) + '" r="3" fill="' + RED + '"/><circle cx="' + f(cx + 5) + '" cy="' + f(cy + 16) + '" r="2.2" fill="' + RED + '"/>';
+      else if (m === "shot") s += place(cx + 6, cy + 10, .14, syringe({ fill: .7 }), -45) + '<circle cx="' + f(cx) + '" cy="' + f(cy + 6) + '" r="19" fill="none" stroke="' + ORANGE + '" stroke-width="2.6"/>';
+      else if (m === "egg") s += egg(cx, cy + 10, 7); else if (m === "x") s += '<path d="M' + f(cx - 10) + ' ' + f(cy) + ' l20 20 M' + f(cx + 10) + ' ' + f(cy) + ' l-20 20" stroke="' + RED + '" stroke-width="3" stroke-linecap="round"/>'; }
+    return s; }
+  out += page(o.underTitle || o.title, o.underMarks || {}, o.head);
+  if (fl > 0 && fl < 1) { var h = 296 * (1 - fl), bow = 30 * Math.sin(fl * Math.PI);   // the old page lifts from the bottom and rolls up over the rings
+    out += '<path d="M-150 ' + f(4 + h) + ' Q0 ' + f(4 + h + bow) + ' 150 ' + f(4 + h) + '" fill="none" stroke="#2a2016" stroke-width="6" opacity=".15" filter="url(#cssoft)"/>' +
+      clipD('M-152 0 H152 V' + f(4 + h) + ' Q0 ' + f(4 + h + bow) + ' -152 ' + f(4 + h) + ' Z', page(o.title, o.marks || {}, o.head)) +
+      '<path d="M-150 ' + f(4 + h) + ' Q0 ' + f(4 + h + bow) + ' 150 ' + f(4 + h) + ' Q0 ' + f(4 + h - 50 * Math.sin(fl * Math.PI)) + ' -150 ' + f(4 + h) + ' Z" fill="#e6dcc6" stroke="' + INK + '" stroke-width="1.6"/>'; }
+  else if (fl === 0) out += page(o.title, o.marks || {}, o.head);
+  for (i = 0; i < 14; i++) { var x = -130 + i * 20; out += '<path d="M' + x + ' 10 q0 -14 6 -14 q6 0 6 14" fill="none" stroke="#6f777d" stroke-width="2.4"/>'; }
+  return out; }
+
 return { DEFS: DEFS, uterus: uterus, uterusAt: uterusAt, brain: brain, syringe: syringe, syringeAt: syringeAt, vial: vial, vialAt: vialAt,
   armShot: armShot, muscleBlock: muscleBlock, vessel: vessel, acUnit: acUnit, glassIce: glassIce, baby: baby, bubbleInjector: bubbleInjector,
-  months: months, egg: egg, sperm: sperm, steroid: steroid, drop: drop, label: label, chip: chip, cross: cross, check: check, arrow: arrow,
+  months: months, pelvisSide: pelvisSide, calendar: calendar, egg: egg, sperm: sperm, steroid: steroid, drop: drop, label: label, chip: chip, cross: cross, check: check, arrow: arrow,
   solid: solid, shape: shape, line: line, vol: vol, place: place, G: G, CR: CR, clipTo: clipTo, f: f, rnd: rnd, ellPts: ellPts,
   C: { INK: INK, ORANGE: ORANGE, BLUE: BLUE, OLIVE: OLIVE, PAPER: PAPER, RED: RED, HORM: HORM, ESTR: ESTR, MILKY: MILKY, OIL: OIL, SKIN: SKIN } };
 })();
