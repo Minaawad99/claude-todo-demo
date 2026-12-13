@@ -21,3 +21,8 @@ Wikimedia's image host is blocked from this environment, so Commons files were n
 
 ## Drawings
 `sketch/draw.js` (module `CS`), review page `sketch/review.html` + `sketch/panels.js`, sheet `review-drawings.jpg`.
+- `pelvisSide()`: traced from a sagittal-view stock illustration of the female pelvis (Freepik preview, `img/sag2-…jpg`, kept out of git).
+- `calendar()`: a wall calendar with spiral rings, drawn from ordinary wall-calendar photos.
+- `armShot()` (v3): traced from a deltoid-injection photo (`img/arm-inject2.jpg`): a bare arm below a short sleeve, the needle
+  entering the side of the shoulder; the lens view turns `muscleBlock()` so the skin faces the needle and shows the liquid
+  leaving the bevel into the muscle.
