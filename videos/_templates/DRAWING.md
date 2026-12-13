@@ -19,6 +19,10 @@ examples of the same method are «الولادة» (`videos/birth-sample/sketch/
 1. **Real pictures first, for every thing in the script.**
    - Get one or two real photos of each thing (Wikimedia Commons direct file URLs, Magnific `stock_search`, Pexels), plus a
      labelled diagram or cross-section when the video shows the inside (a hair shaft, an eyelid, an engine).
+   - **Anything inside the body is drawn from real anatomy pictures** (a labelled anatomy diagram or cross-section, and a
+     real photo of the outside), with every real part in it, clear and eye-catching at phone size (the user's rule again
+     after «المسام», `videos/pores/`, for every skill and every drawing style: «تفاصيلها دقيقة ومرسومة بوضوح من صور حقيقية
+     أو صور تشريح حقيقية وتكون واضحة وتشد»).
    - Look at the matching reference video too (`videos/_reference/README.md`).
    - Save the pictures in `<slug>/img/`, which is gitignored, and list every source in `<slug>/refs/SOURCES.md`.
    - If a host blocks you, try the next source. Never draw from memory alone.
