@@ -41,6 +41,7 @@ var OUTFITS = {
   worker: { top: "tshirt", over: "vest", hat: "hardhat", feet: "boots", colors: { shirt: "#7f97a6", shirtD: "#61798a", pants: "#4b5a6e", pantsD: "#38445a" } },
   pilot:  { top: "shirt", tie: true, epaulettes: true, hat: "pilot", feet: "shoes", colors: { shirt: "#f4f2ec", shirtD: "#d6d2c6", pants: "#262a36", pantsD: "#191c25", tie: "#262a36" } },
   scrubs: { top: "tshirt", vneck: true, pocket: true, feet: "shoes", colors: { shirt: "#6f9bb3", shirtD: "#527d96", pants: "#6f9bb3", pantsD: "#527d96" } },   // a dentist's or nurse's scrubs: V neck, short sleeves, a chest pocket
+  gym:    { top: "tshirt", bottom: "shorts", feet: "bare", colors: { shirt: "#7d8f63", shirtD: "#5f7048", pants: "#3e4350", pantsD: "#2b2f39", stripe: "#e9e4d8" } },   // a gym T-shirt, shorts and bare feet (added for «الإن بودي»: you step on the machine barefoot)
   chef:   { top: "shirt", over: "apron", hat: "cap", feet: "shoes", colors: { shirt: "#f4f2ec", shirtD: "#d6d2c6", pants: "#3b3f4a", pantsD: "#2a2d36", hat: "#f4f2ec", hatD: "#d6d2c6" } },
   // a woman: the same joints; long hair over the shoulders, lashes, tinted lips, softer shoulders, a waist, the bust and wider hips and seat (front and side) (hair: "long", fem: true work with any outfit)
   woman:  { top: "sweater", feet: "shoes", hair: "long", fem: true, colors: { shirt: "#d79b8e", shirtD: "#b57a6e", pants: "#4b5a6e", pantsD: "#38445a", hair: "#3b2519", hairL: "#7a5238", lip: "#b8545c" } },
@@ -439,12 +440,35 @@ function person0(o) {
            '<path d="' + pPath([[top[0] + sd * 6 * s, top[1] + 16 * s], [kn[0] + sd * 10 * s, kn[1] - 18 * s]], false) + '" stroke="' + c.pantsD + '" stroke-width="' + f(1.2 * s) + '" fill="none" opacity=".8"/>';
     } else {      // standing: hip, thigh, knee, calf, ankle in one outline
       var pts = [top, L2p(top, kn, .45, sd * 1 * s), kn, L2p(kn, hem, .3, sd * 1.2 * s), hem], ws = [40 * s, 35 * s, 27 * s, 27 * s, 22 * s];
+      if (OF.bottom === "shorts") {   // gym shorts: the bare leg (thigh, kneecap, calf bulging out, slim ankle), the shorts over the upper thigh
+        var lp = [top, L2p(top, kn, .45, sd * 1 * s), kn, L2p(kn, hem, .3, sd * 2.4 * s), L2p(kn, hem, .75, 0), [an[0], an[1] - 2 * s]], lw = [36 * s, 31 * s, 23 * s, 25.5 * s, 17 * s, 15 * s];
+        g += pLimbDraw(pLimb(lp, lw, false), c.skin, s, pShade(lp, lw, c.skinD, s, .5), 2.2);
+        g += '<path d="' + pPath([[kn[0] - 7 * s, kn[1] - 3 * s], [kn[0] - 2 * s, kn[1] + 4 * s], [kn[0] + 6 * s, kn[1] + 2 * s], [kn[0] + 5 * s, kn[1] - 6 * s]], false) + '" stroke="' + c.skinD + '" stroke-width="' + f(1.2 * s) + '" fill="none" opacity=".8"/>' +   // kneecap
+             '<path d="' + pPath([L2p(kn, hem, .22, -sd * 9 * s), L2p(kn, hem, .45, -sd * 11 * s), L2p(kn, hem, .7, -sd * 6 * s)], false) + '" stroke="' + c.skinD + '" stroke-width="' + f(1.1 * s) + '" fill="none" opacity=".7"/>' +   // calf muscle
+             '<path d="' + pPath([L2p(top, kn, .72, sd * 8 * s), L2p(top, kn, .9, sd * 3 * s)], false) + '" stroke="' + c.skinD + '" stroke-width="' + f(1 * s) + '" fill="none" opacity=".6"/>';   // the thigh muscle above the knee
+        var sp = [top, L2p(top, kn, .3, sd * 1.5 * s), L2p(top, kn, .56, sd * 1.5 * s)], sw2 = [43 * s, 41 * s, 40 * s];
+        g += pLimbDraw(pLimb(sp, sw2, false), c.pants, s, pShade(sp, sw2, c.pantsD, s), 2.3);
+        var hm = L2p(top, kn, .56, sd * 1.5 * s), sdn = [kn[0] - top[0], kn[1] - top[1]], sdl = Math.hypot(sdn[0], sdn[1]) || 1, nx = -sdn[1] / sdl, ny = sdn[0] / sdl;
+        g += pLine([[hm[0] - nx * 19 * s - sdn[0] / sdl * 5 * s, hm[1] - ny * 19 * s - sdn[1] / sdl * 5 * s], [hm[0] + nx * 19 * s - sdn[0] / sdl * 5 * s, hm[1] + ny * 19 * s - sdn[1] / sdl * 5 * s]], c.pantsD, 1.4 * s) +   // hem stitch
+             pLine([L2p(top, kn, .05, -sd * 16 * s), L2p(top, kn, .55, -sd * 17 * s)], c.stripe || "#e9e4d8", 2.2 * s, ' opacity=".9"');   // side stripe
+      } else
       g += pLimbDraw(pLimb(pts, ws, false), c.pants, s, pShade(pts, ws, c.pantsD, s), 2.3);
       g += '<path d="' + pPath([[kn[0] - 8 * s, kn[1] - 4 * s], [kn[0], kn[1] - 1 * s], [kn[0] + 7 * s, kn[1] - 3 * s]], false) + '" stroke="' + c.pantsD + '" stroke-width="' + f(1.2 * s) + '" fill="none"/>' +
            '<path d="' + pPath([[hem[0] - 9 * s, hem[1] - 10 * s], [hem[0] - 2 * s, hem[1] - 7 * s], [hem[0] + 8 * s, hem[1] - 9 * s]], false) + '" stroke="' + c.pantsD + '" stroke-width="' + f(1.1 * s) + '" fill="none"/>';
     }
     legSvg += g;
     var fx = an[0] + sd * 3 * s, fy = an[1] + 14 * s;
+    if (OF.feet === "bare") {   // a bare foot seen from the front: the instep widening to five toes, the big toe inside, nails, ankle bones
+      var bt = -sd;   // the big toe sits toward the body's middle
+      feet += '<path d="' + pPath([[an[0] - 8 * s, an[1] - 6 * s], [an[0] + 8 * s, an[1] - 6 * s], [an[0] + 10 * s - bt * 2 * s, fy - 8 * s], [fx + 14 * s, fy - 3 * s], [fx + 13 * s, fy + 2 * s], [fx - 13 * s, fy + 2 * s], [fx - 14 * s, fy - 3 * s], [an[0] - 10 * s - bt * 2 * s, fy - 8 * s]], true) + '" fill="' + c.skin + '" stroke="' + INK + '" stroke-width="' + f(2 * s) + '" stroke-linejoin="round"/>' +
+        '<path d="' + pPath([[an[0] - bt * 6 * s, an[1] - 2 * s], [fx - bt * 6 * s, fy - 6 * s]], false) + '" stroke="' + c.skinD + '" stroke-width="' + f(1.6 * s) + '" fill="none" opacity=".5"/>' +   // the instep's shade
+        '<ellipse cx="' + f(an[0] + bt * 9 * s) + '" cy="' + f(an[1] - 3 * s) + '" rx="' + f(2.6 * s) + '" ry="' + f(3.4 * s) + '" fill="' + c.skinD + '" opacity=".55"/>';   // inner ankle bone
+      for (var tq = 0; tq < 5; tq++) {   // toes from the big one (inside) to the little one (outside)
+        var tw = [7.2, 5, 4.6, 4.2, 3.6][tq] * s, tx = fx + bt * 10 * s - bt * [0, 7, 12.6, 17.6, 22.2][tq] * s, ty = fy + 1 * s - [0, .6, 1.2, 2, 3][tq] * s, th = [5.5, 5, 4.6, 4.2, 3.8][tq] * s;
+        feet += '<ellipse cx="' + f(tx) + '" cy="' + f(ty) + '" rx="' + f(tw / 2 + .4 * s) + '" ry="' + f(th / 2 + .6 * s) + '" fill="' + c.skin + '" stroke="' + INK + '" stroke-width="' + f(1.3 * s) + '"/>' +
+          '<ellipse cx="' + f(tx) + '" cy="' + f(ty - th * .12) + '" rx="' + f(tw * .28) + '" ry="' + f(th * .22) + '" fill="#f3d6c6" stroke="' + c.skinD + '" stroke-width="' + f(.6 * s) + '"/>';   // nail
+      }
+    } else
     feet += '<path d="M' + f(an[0] - 10 * s) + ' ' + f(an[1] - 6 * s) + ' L' + f(an[0] + 10 * s) + ' ' + f(an[1] - 6 * s) + ' L' + f(fx + 13 * s + sd * 3 * s) + ' ' + f(fy - 3 * s) + ' Q' + f(fx + 14 * s + sd * 4 * s) + ' ' + f(fy + 2 * s) + ' ' + f(fx + 6 * s) + ' ' + f(fy + 2 * s) + ' L' + f(fx - 8 * s) + ' ' + f(fy + 2 * s) + ' Q' + f(fx - 15 * s + sd * 2 * s) + ' ' + f(fy + 1 * s) + ' ' + f(fx - 13 * s + sd * 2 * s) + ' ' + f(fy - 4 * s) + ' Z" fill="' + (OF.feet === "socks" ? c.socks : c.shoes) + '" stroke="' + INK + '" stroke-width="' + f(2 * s) + '" stroke-linejoin="round"/>' +
              pLine([[fx - 9 * s, fy - 2 * s], [fx + 8 * s, fy - 2 * s]], OF.feet === "socks" ? "#6e6e75" : "#5a534c", 1.2 * s) +
              (OF.feet === "boots" ? '<path d="M' + f(an[0] - 12 * s) + ' ' + f(an[1] - 6 * s) + ' L' + f(an[0] - 12 * s) + ' ' + f(an[1] - 24 * s) + ' L' + f(an[0] + 12 * s) + ' ' + f(an[1] - 24 * s) + ' L' + f(an[0] + 12 * s) + ' ' + f(an[1] - 6 * s) + ' Z" fill="' + c.shoes + '" stroke="' + INK + '" stroke-width="' + f(2 * s) + '"/>' + pLine([[an[0] - 12 * s, an[1] - 20 * s], [an[0] + 12 * s, an[1] - 20 * s]], "#5a534c", 1.2 * s) : "");
@@ -623,12 +647,34 @@ function personSide0(o) {
     var hp = [0, 2], kn = [hp[0] + V(L.hip)[0] * 98 * TP.leg, hp[1] + V(L.hip)[1] * 98 * TP.leg], b = L.hip - (L.knee || 0), an = [kn[0] + V(b)[0] * 98 * TP.leg, kn[1] + V(b)[1] * 98 * TP.leg];
     var fw = [Math.cos((b - (L.ankle || 0)) * Math.PI / 180), -Math.sin((b - (L.ankle || 0)) * Math.PI / 180)], dn = [-fw[1], fw[0]];
     var hem = [an[0] - V(b)[0] * 6, an[1] - V(b)[1] * 6], top = [hp[0] + 4, hp[1] - 14];
-    var pts = [top, L2p(top, kn, .45, 0), kn, L2p(kn, hem, .35, 0), hem], ws = [46, 39, 30, 31, 23];
-    var g = pLimbDraw(pLimb(pts, ws, false), i ? c.pantsD : c.pants, 1, pShade(pts, ws, c.pantsD, 1, i ? .3 : .55), 2.3);
-    g += '<path d="' + pPath([L2p(kn, top, .08, -10), L2p(kn, hem, .1, -8)], false) + '" stroke="' + c.pantsD + '" stroke-width="1.3" fill="none"/>';   // crease behind the knee
+    var pts = [top, L2p(top, kn, .45, 0), kn, L2p(kn, hem, .35, 0), hem], ws = [46, 39, 30, 31, 23], g;
+    if (OF.bottom === "shorts") {   // gym shorts in profile: the bare leg (thigh, knee, the calf bulging behind, the Achilles to the heel), the shorts over the upper thigh
+      var lp = [top, L2p(top, kn, .45, 0), kn, L2p(kn, hem, .3, -4), L2p(kn, hem, .72, 0), [an[0] - V(b)[0] * 2, an[1] - V(b)[1] * 2]], lw = [46, 38, 28, 35, 21, 17];
+      g = pLimbDraw(pLimb(lp, lw, false), i ? c.skinD : c.skin, 1, pShade(lp, lw, c.skinD, 1, i ? .3 : .5), 2.2);
+      g += '<path d="' + pPath([L2p(kn, top, .1, -9), L2p(kn, top, .02, -13), L2p(kn, hem, .08, -10)], false) + '" stroke="' + c.skinD + '" stroke-width="1.2" fill="none" opacity=".8"/>' +   // the kneecap's edge
+           '<path d="' + pPath([L2p(kn, hem, .2, -6), L2p(kn, hem, .48, -9), L2p(kn, hem, .74, -4)], false) + '" stroke="' + c.skinD + '" stroke-width="1.1" fill="none" opacity=".65"/>';   // the calf
+      var sp = [top, L2p(top, kn, .3, 0), L2p(top, kn, .58, 0)], sw2 = [50, 47, 45];
+      g += pLimbDraw(pLimb(sp, sw2, false), i ? c.pantsD : c.pants, 1, pShade(sp, sw2, c.pantsD, 1, i ? .3 : .55), 2.3) +
+           pLine([L2p(top, kn, .52, 22), L2p(top, kn, .52, -22)], c.pantsD, 1.4) + pLine([L2p(top, kn, .04, 0), L2p(top, kn, .56, 0)], c.stripe || "#e9e4d8", 2.4, ' opacity=".9"');
+    } else {
+      g = pLimbDraw(pLimb(pts, ws, false), i ? c.pantsD : c.pants, 1, pShade(pts, ws, c.pantsD, 1, i ? .3 : .55), 2.3);
+      g += '<path d="' + pPath([L2p(kn, top, .08, -10), L2p(kn, hem, .1, -8)], false) + '" stroke="' + c.pantsD + '" stroke-width="1.3" fill="none"/>';   // crease behind the knee
+    }
     // the foot: heel behind the ankle, sole along fw, toes 47 ahead (foot 61 = 0.152H)
     var P = function (u, v) { return [an[0] + fw[0] * u + dn[0] * v, an[1] + fw[1] * u + dn[1] * v]; };
     var foot = [P(-14, -4), P(-15, 8), P(-10, 14), P(30, 14), P(46, 12), P(48, 6), P(40, 0), P(22, -6), P(6, -10), P(-8, -10)];
+    if (OF.feet === "bare") {   // a bare foot in profile: round heel, the arch lifted off the floor, the ball, the big toe with its nail, the ankle bone
+      foot = [P(-13, -6), P(-16, 4), P(-12, 12), P(-2, 14), P(12, 11), P(26, 13), P(38, 14), P(46, 13), P(50, 9), P(47, 4), P(38, 1), P(24, -3), P(8, -9), P(-6, -10)];
+      var bc = i ? c.skinD : c.skin;
+      g = '<path d="' + pPath(foot, true) + '" fill="' + bc + '" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>' +
+        '<path d="' + pPath([P(0, 12), P(12, 9), P(24, 11)], false) + '" stroke="' + c.skinD + '" stroke-width="1.2" fill="none" opacity=".7"/>' +   // the arch
+        '<ellipse cx="' + f(P(-2, -3)[0]) + '" cy="' + f(P(-2, -3)[1]) + '" rx="3" ry="3.6" fill="' + c.skinD + '" opacity=".5"/>' +   // ankle bone
+        '<path d="' + pPath([P(38, 2), P(40, 8), P(37, 13)], false) + '" stroke="' + c.skinD + '" stroke-width="1.1" fill="none"/>' + '<path d="' + pPath([P(31, 3), P(33, 9), P(30, 13.5)], false) + '" stroke="' + c.skinD + '" stroke-width="1" fill="none" opacity=".7"/>' +   // toe joints
+        '<path d="' + pPath([P(43, 4.5), P(48.5, 6), P(48, 9.5), P(43.5, 9)], true) + '" fill="#f3d6c6" stroke="' + c.skinD + '" stroke-width=".8"/>' + g;   // big toenail
+      part.leg[i] = g; if (!i) { J.knee = kn; J.ankle = an; J.toe = P(50, 9); J.heel = P(-14, 13); }
+      J["foot" + i] = [P(-14, 14), P(48, 13)];
+      return;
+    }
     var fcol = OF.feet === "socks" ? (i ? "#46464b" : c.socks) : (i ? "#1e1b18" : c.shoes);
     var boot = OF.feet === "boots" ? '<path d="' + pPath([P(-15, 6), P(-15, -24), P(12, -24), P(14, 0)], false) + '" fill="' + fcol + '" stroke="' + INK + '" stroke-width="2"/>' : "";
     g = '<path d="' + pPath(foot, true) + '" fill="' + fcol + '" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>' + pLine([P(-12, 12), P(44, 11)], OF.feet === "socks" ? "#6e6e75" : "#5a534c", 1.1) + g + boot;

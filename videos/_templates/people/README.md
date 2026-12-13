@@ -101,7 +101,7 @@ PERSON.front({ ..., outfit: { top: "shirt", tie: true, over: "labcoat", hat: nul
 - **Presets** (`PERSON.outfits`): `home` (sweater, socks; the default), `casual` (T-shirt, shoes), `office` (shirt and tie),
   `doctor` (shirt, tie, lab coat), `worker` (T-shirt, hi-vis vest, hard hat, boots), `pilot` (white shirt, tie, epaulettes,
   pilot's cap), `chef` (shirt, apron, cap), `scrubs` (a dentist's or nurse's scrubs: V neck, short sleeves, chest
-  pocket, scrub trousers; added for a dental clinic ad). See them all, front and side: `videos/person-demo/outfits.html`.
+  pocket, scrub trousers; added for a dental clinic ad). `gym` (T-shirt, shorts with a side stripe, bare feet; added for «الإن بودي», where you step on the machine barefoot). See them all, front and side: `videos/person-demo/outfits.html`.
 - **A woman** (added for «الليزر», approved by the user): `woman` (rose sweater, jeans) and `womanCasual` (T-shirt). The
   same joints; `hair: "long"` (wavy hair over the shoulders, a side parting, a fringe) and `fem: true` (lashes, tinted lips,
   blush, softer shoulders, a waist, the bust, wider hips and seat, front and side), which work with any outfit, e.g.
@@ -111,7 +111,8 @@ PERSON.front({ ..., outfit: { top: "shirt", tie: true, over: "labcoat", hat: nul
   - `over`: `labcoat`, `vest`, `apron`, `xray` (a lead X-ray apron, teal; colours `xray`, `xrayD`);
   - `tie`, `epaulettes`, `vneck` and `pocket` (scrubs);
   - `hat`: `hardhat`, `cap`, `pilot`;
-  - `feet`: `socks`, `shoes`, `boots`;
+  - `bottom`: `shorts` (bare knees and calves, front and side);
+  - `feet`: `socks`, `shoes`, `boots`, `bare` (toes and nails from the front, the arch and big toe in profile);
   - `colors` for any of them (shirt, pants, tie, vest, coat, hat, shoes…).
 - **The time and place:** clothes match the setting too. Period clothes in a story, the right uniform for the job, the
   weather, the country.

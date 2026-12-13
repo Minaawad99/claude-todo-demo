@@ -4,7 +4,7 @@
 <script src="../_templates/people/person.js"></script>
 <script>
 // the outfit presets, front and side: the body stays the same, the clothes follow the topic
-var out = "", names = {home:"البيت", casual:"كاجوال", office:"مكتب", doctor:"دكتور", worker:"عامل موقع", pilot:"طيار", chef:"شيف", scrubs:"سكراب"}, i = 0, s = .95;
+var out = "", names = {home:"البيت", casual:"كاجوال", office:"مكتب", doctor:"دكتور", worker:"عامل موقع", pilot:"طيار", chef:"شيف", scrubs:"سكراب", gym:"جيم (حافي)"}, i = 0, s = .95;
 for (var k in PERSON.outfits) {
   var x = 120 + i * 236, fy = 470 - 210 * s;
   out += PERSON.front({ x: x - 40, y: fy, s: s, outfit: k, face: { mouth: "smile" } }).svg;
