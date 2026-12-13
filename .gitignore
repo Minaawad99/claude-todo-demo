@@ -1,2 +1,4 @@
 __pycache__/
 videos/contraceptive-shot/img/
+videos/contraceptive-shot/*.mp4
+videos/contraceptive-shot/*-sheet.jpg
