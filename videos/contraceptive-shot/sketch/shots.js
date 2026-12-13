@@ -52,8 +52,14 @@ var PV = [320, 393, 1], CERV = [372, 410, 1.8], LINV = [300, 350, 1.7], OVV = [2
 function pel(o) { return Z.place(-5, -20, .92, Z.pelvisSide(o)); }
 function pt(x, y) { return [x * .92 - 5, y * .92 - 20]; }
 // the shot in the upper arm: gloved fingertip on the plunger (liquid: milky = 3-month, oil = monthly)
-function armScene(liq, push) { return Z.place(430, 420, 1.45, Z.armShot({ depot: .4 * (push || 0) })) + Z.syringeAt(405, 333, .7, -6, { liquid: liq, fill: .55, push: .3 * (push || 0) }) +
-  PK.handTap([183 + 12 * (push || 0), 363], -.1, 1.15, { sleeve: "#9fc6dc", colors: { skin: "#d9e6ee", skinD: "#9fb8c6" } }); }
+// the shot in her bare arm, the injection point at panel (ix, iy): the needle slides in and vanishes under the skin (ins),
+// then the gloved thumb presses the plunger (pk)
+function armAt(ix, iy, s, liq, ins, pk, ss, hs) { var X = ix - Z.ARM_IP[0] * s, Y = iy - Z.ARM_IP[1] * s, a = -6 * Math.PI / 180, d = (-18 + 40 * ins) * ss / .7, tx = ix + Math.cos(a) * d, ty = iy + Math.sin(a) * d;
+  return Z.place(X, Y, s, Z.armShot({ depot: .5 * pk, ins: ins })) + Z.outsideArm(X, Y, s, Z.syringeAt(tx, ty, ss, -6, { liquid: liq, fill: .55, push: .35 * pk }) +
+    PK.handTap([tx - 222 * ss / .7 + 14 * pk, ty + 30 * ss / .7], -.1, 1.15 * hs, { sleeve: "#9fc6dc", colors: { skin: "#d9e6ee", skinD: "#9fb8c6" } })); }
+function armScene(liq, push) { var p = push || 0; return armAt(386, 333, 1.15, liq, clamp(p / .35), clamp((p - .35) / .65), .7, 1); }
+// what the lens shows: skin, fat and muscle turned so the skin faces the needle, the needle in the muscle letting the liquid out
+function inMuscle(cx, cy, s, liq, inj, pk) { return Z.place(cx, cy, s, Z.muscleBlock({ needle: true, inject: inj, push: pk, liquid: liq, depot: inj * .9 }), -90); }
 // a magnifier on a point, showing what is inside
 function lens(cx, cy, r, inner, k, from) { k = pop(k == null ? 1 : k); if (k <= 0) return ""; var id = "ln" + Math.round(cx) + Math.round(cy) + Math.round(r);
   return (from ? G("", Z.line([from, [cx - r * .7, cy + r * .7]], INK, 1.8), k) : "") + G('translate(' + f(cx) + ' ' + f(cy) + ') scale(' + f(k) + ') translate(' + f(-cx) + ' ' + f(-cy) + ')',
@@ -78,8 +84,8 @@ shot(5, still(BR[0], BR[1], BR[2]), function (u, d, t) { return pp() + brainOv({
 shot([5, 1], camPath(BR, [[.0, 1.4, PIT], [1.5, 1.4, BR]]), function (u, d, t) { return pp() + brainOv({ hl: true, signal: at(u, .2, .8), arrow: at(u, 1.3, .6) }) + label(282, 241, 290, 330, "الغدة النخامية", BLUE, at(u, .4, .4), 18) + label(390, 400, 520, 330, "إشارة", BLUE, at(u, 1.6, .4), 21); });
 shot([5, 2], fly(BR, OV, 1.4), function (u, d, t) { return pp() + brainOv({ signal: 1, egg: .02 + .5 * at(u, .3, 1.6), ring: true }) + label(475, 590, 540, 720, "بويضة", ORANGE, at(u, .5, .4), 21); });
 // 6 · the shot has a hormone like progesterone, the one that rises in pregnancy
-shot(6, still(320, 393, 1), function (u, d, t) { return pp() + armScene(CO.MILKY, at(u, .2, 1.2)) + label(330, 326, 470, 150, "هرمون", ORANGE, at(u, .4, .4), 24); }, { tr: "in" });
-shot([6, 1], still(320, 393, 1), function (u, d, t) { return pp() + armScene(CO.MILKY, 1) + lens(430, 180, 120, molecules(430, 180, 120, 7, CO.HORM, 0, t), at(u, 0, .5), [330, 326]) + label(430, 300, 420, 380, "شبه البروجسترون", ORANGE, at(u, .4, .4), 22); });
+shot(6, still(320, 393, 1), function (u, d, t) { return pp() + armScene(CO.MILKY, at(u, .2, 1.2)) + label(384, 330, 300, 120, "هرمون", ORANGE, at(u, .4, .4), 24); }, { tr: "in" });
+shot([6, 1], still(320, 393, 1), function (u, d, t) { return pp() + armScene(CO.MILKY, 1) + lens(220, 170, 115, molecules(220, 170, 115, 7, CO.HORM, 0, t), at(u, 0, .5), [384, 330]) + label(250, 62, 360, 46, "شبه البروجسترون", ORANGE, at(u, .4, .4), 22); });
 shot([6, 2], still(W[0], W[1], W[2]), function (u, d, t) { var n = Math.round(3 + 9 * at(u, .1, 1.3));
   return pp() + veinH(n) + label(240, 470, 160, 640, "الدم", RED, at(u, .2, .4), 22) + label(400, 420, 470, 180, "بيعلى في الحمل", ORANGE, at(u, .3, .4), 22) + G("", '<path d="M520 300 V180 M500 205 L520 180 L540 205" stroke="' + ORANGE + '" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>', at(u, .6, .3)); }, { tr: "out" });
 // 7 · the brain sees it high in the blood, acts as if pregnant, stops the signal… no egg
@@ -122,8 +128,8 @@ shot([13, 2], fly([310, 440, 1.7], W, 1.4), function (u, d, t) { return pp() + m
 shot(14, still(320, 400, 1), function (u, d, t) { return pp() + Z.place(320, 400, 1.6, Z.glassIce({ melt: .05 + .1 * at(u, 0, d) })); }, { tr: "out" });
 shot([14, 1], fly([320, 400, 1], [320, 330, 1.6], 1.4), function (u, d, t) { return pp() + Z.place(320, 400, 1.6, Z.glassIce({ melt: .15 + .1 * at(u, 0, d) })) + chipK("بالراحة", 320, 520, BLUE, at(u, .8, .3), 22); });
 // 15 · the monthly shot: two hormones, progesterone and estrogen
-shot(15, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + armScene(CO.OIL, at(u, .2, 1.2)) + label(330, 326, 470, 150, "حقنة الشهر", PURPLE, at(u, .3, .4), 24); }, { tr: "in" });
-shot([15, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + armScene(CO.OIL, 1) + lens(430, 180, 120, molecules(430, 180, 120, 4, CO.HORM, Math.round(4 * at(u, .3, .6)), t), at(u, 0, .5), [330, 326]) + label(430, 300, 470, 380, "هرمونين", ORANGE, at(u, .4, .4), 22); });
+shot(15, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + armScene(CO.OIL, at(u, .2, 1.2)) + label(384, 330, 300, 120, "حقنة الشهر", PURPLE, at(u, .3, .4), 24); }, { tr: "in" });
+shot([15, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + armScene(CO.OIL, 1) + lens(220, 170, 115, molecules(220, 170, 115, 4, CO.HORM, Math.round(4 * at(u, .3, .6)), t), at(u, 0, .5), [384, 330]) + label(250, 62, 360, 46, "هرمونين", ORANGE, at(u, .4, .4), 22); });
 shot([15, 2], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + veinH(6, 6) + label(200, 420, 150, 200, "بروجسترون", ORANGE, at(u, 0, .4), 21) + label(420, 450, 500, 640, "إستروجين", PURPLE, at(u, .3, .4), 21); }, { tr: "out" });
 // 16 · estrogen keeps the cycle regular: the lining builds and sheds, a period every month about on time
 shot(16, still(LINV[0], LINV[1], 1.3), function (u, d, t) { var l = pt(330, 386); return pp() + pel({ lining: .6 + .4 * at(u, 0, d), bleed: at(u, d * .6, .4) }) + label(l[0], l[1], 240, 190, "الدورة", RED, at(u, .4, .4), 22); }, { tr: "in" });
@@ -147,11 +153,11 @@ shot([18, 4], still(400, 360, 1.3), function (u, d, t) { var s = ""; for (var i 
   return pp() + mother() + s + Z.steroid(520, 260, 1.5, CO.ESTR) + crossK(520, 262, 30, at(u, .1, .4)) + label(345, 480, 520, 420, "اللبن يقل", BLUE, at(u, .5, .4), 20); });
 // 19 · planning a pregnancy soon → the monthly shot; fertility comes back fast
 shot(19, fly(PV, OVV, 1.4), function (u, d, t) { var o = pt(282, 298); return pp() + pel({ lining: 1, egg: .1 + .6 * at(u, .4, d), hl: "ovary" }) + label(o[0], o[1], 215, 190, "حمل قريب", OLIVE, at(u, .3, .4), 16); }, { tr: "out" });
-shot([19, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + armScene(CO.OIL, 1) + label(330, 326, 470, 150, "الشهر أحسن", PURPLE, at(u, 0, .4), 24) + checkK(560, 230, 22, at(u, .3, .4)); }, { tr: "in" });
+shot([19, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + armScene(CO.OIL, 1) + label(384, 330, 300, 120, "الشهر أحسن", PURPLE, at(u, 0, .4), 24) + checkK(240, 200, 22, at(u, .3, .4)); }, { tr: "in" });
 shot([19, 2], still(320, 330, 1.25), function (u, d, t) { return pp() + cal(320, 220, 1.3, { title: "آخر حقنة", marks: { 8: "shot" }, head: PURPLE }) + label(240, 270, 170, 120, "آخر حقنة", PURPLE, at(u, .2, .4), 20); }, { tr: "out" });
 shot([19, 3], still(320, 330, 1.25), function (u, d, t) { var fl = clamp(u / .8); return pp() + cal(320, 220, 1.3, { title: "الشهر اللي بعده", marks: { 14: "egg" }, head: OLIVE, flip: fl < 1 ? fl : 0, underTitle: "الشهر اللي بعده" }) + label(320, 300, 470, 120, "الخصوبة رجعت", OLIVE, at(u, 1.0, .4), 20); });
 // 20 · after the 3-month shot, pregnancy can be delayed about 10 months from the last shot
-shot(20, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + armScene(CO.MILKY, 1) + label(330, 326, 470, 150, "الـ3 شهور", ORANGE, at(u, 0, .4), 24); }, { tr: "in" });
+shot(20, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + armScene(CO.MILKY, 1) + label(384, 330, 300, 120, "الـ3 شهور", ORANGE, at(u, 0, .4), 24); }, { tr: "in" });
 shot([20, 1], still(320, 330, 1.25), function (u, d, t) { var m = Math.min(9, Math.floor(u / d * 10)), fl = (u / d * 10) % 1;
   return pp() + cal(320, 220, 1.3, { title: "شهر " + (m + 1), head: ORANGE, marks: m === 0 ? { 8: "shot" } : {}, flip: m < 9 ? fl : 0, underTitle: "شهر " + (m + 2) }); }, { tr: "out" });
 shot([20, 2], still(320, 330, 1.25), function (u, d, t) { return pp() + cal(320, 220, 1.3, { title: "شهر 10", head: ORANGE, marks: { 16: "egg" } }) + label(320, 300, 470, 120, "حوالي 10 شهور", ORANGE, at(u, .1, .4), 22); });
@@ -189,10 +195,13 @@ shot([24, 2], fly([200, 330, 1.4], W, 1.3), function (u, d, t) { return pp() + d
 
 // ── opening card, bumper and summary art ──
 window.SCENE = window.SCENE || {};
-SCENE.intro = function (svg, t, li) {
+SCENE.intro = function (svg, t, li) { return introArt(svg, t, li).replace(/id="cs/g, 'id="ci').replace(/url\(#cs/g, 'url(#ci'); };
+function introArt(svg, t, li) {
   // line 0: the shot in the arm. line 1: the ovaries asleep for 3 months. line 2: the monthly shot and the period on time
   var s = Z.DEFS, l = LN[li], u = t - l.start;
-  if (li === 0) { var k = clamp(u / 1.6); s += '<rect width="608" height="660" fill="#f4efe4"/>' + Z.place(410, 360, 1.3, Z.armShot({ depot: .4 * k })) + Z.syringeAt(388, 285, .62, -6, { fill: .55, push: .3 * k }) + PK.handTap([187, 312], -.1, 1.05, { sleeve: "#f6f4ee", colors: { skin: "#d9a07f", skinD: "#b5785a" } }); }
+  if (li === 0) { var ins = at(u, .1, .45), pk = at(u, .75, 1.1), lk = at(u, .55, .35);
+    s += '<rect width="608" height="660" fill="#f4efe4"/>' + armAt(318, 310, .92, CO.MILKY, ins, pk, .56, .86) +
+      lens(160, 150, 130, inMuscle(200, 150, .5, CO.MILKY, pk, pk), lk, [318, 310]) + label(232, 95, 300, 40, "العضلة", ORANGE, at(u, .9, .3), 22) + label(206, 152, 300, 128, "الدوا", PURPLE, at(u, 1.1, .3), 22); }
   else if (li === 1) s += Z.place(-8, -48, .9, Z.pelvisSide({ sleep: true, lining: .4 })) + zz(250, 190, 1) + crossK(248, 230, 14, at(u, .4, .3));
   else s += Z.syringeAt(420, 110, .8, 0, { liquid: CO.OIL, fill: .9, hub: "#9fc6dc" }) + Z.place(304, 230, 1.25, Z.calendar({ title: "كل شهر", head: PURPLE, marks: u > .6 ? DROPS : {} }));
   return s;

@@ -215,31 +215,54 @@ function vial(o) { o = o || {}; var out = "", liq = o.liquid || MILKY;
   return out; }
 function vialAt(x, y, s, o) { return place(x, y, s, vial(o)); }
 
-// ═══ the upper arm getting the shot (traced from the photo; local = image − (500, 200)), the t-shirt sleeve rolled up ═══
-//   o.depot: a small white bleb seen through the skin · o.push 0..1 the plunger going in
-var ARM = [[505, 18], [540, 4], [585, 4], [615, 24], [626, 60], [616, 120], [602, 190], [593, 250], [590, 330], [588, 560], [418, 560], [418, 420], [422, 340], [425, 310], [440, 260], [455, 200], [470, 140], [487, 85], [496, 48]].map(function (p) { return [p[0] - 500, p[1] - 200]; });
-function armShot(o) { o = o || {}; var t = now(), out = "", b = Math.sin(t * 1.7) * 1.5;
-  var TOR = [[60, -340], [260, -340], [320, -200], [340, -60], [330, 120], [310, 260], [90, 270]];
-  out += solid(TOR, "#e9d6c3", 2.4, 'csv') + line([[150, -150], [190, 0], [200, 180]], "#c9b29c", 2.4, ' opacity=".7"') + hatchBand([[300, -150], [310, 60], [290, 240]], 16, .4);
-  out += '<path d="' + CR(ARM, true) + '" transform="translate(12 14)" fill="#2a2016" opacity=".15" filter="url(#cssoft)"/>';
-  out += solid(ARM, "url(#csskin)", 2.6, 'csv');
-  // the deltoid's edge and its V at the insertion, the biceps' line, the elbow crease, a few skin marks
-  out += line([[-5, -150], [10, -60], [28, -12]], SKIND, 2.2, ' opacity=".7"') + line([[90, -150], [70, -60], [28, -12]], SKIND, 2.2, ' opacity=".55"');
-  out += line([[-38, 20], [-50, 100], [-60, 160]], SKIND, 2, ' opacity=".5"') + line([[60, 40], [66, 140], [70, 260]], SKIND, 2, ' opacity=".4"');
-  out += '<ellipse cx="40" cy="-70" rx="40" ry="70" fill="#fff" opacity=".18"/>' + hatchBand([[96, -130], [92, -10], [90, 110]], 14, .5);
-  // the sleeve: the t-shirt runs up over the shoulder off the frame; its edge is rolled up twice into a soft cuff that
-  // wraps round the arm (a curved band, lower in the middle where the arm bulges toward us), with folds pulling to the seam
-  var SH = [[-60, -330], [140, -330], [128, -168], [96, -150], [50, -140], [6, -148], [-20, -160], [-40, -250]];
-  out += solid(SH, "#e9d6c3", 2.4, 'csv') + line([[20, -320], [30, -230], [44, -176]], "#c9b29c", 2.2, ' opacity=".7"') + line([[90, -320], [84, -240], [80, -180]], "#c9b29c", 2.2, ' opacity=".6"');
-  var CU = [[-24, -168], [8, -156], [50, -150], [96, -158], [128, -176], [126, -146], [96, -124], [50, -116], [6, -124], [-20, -136]];
-  out += solid(CU, "#efdfcd", 2.4, 'csv') + line([[-18, -152], [10, -140], [50, -134], [96, -142], [124, -160]], "#c9b29c", 2.4) + line([[-14, -144], [50, -126], [118, -150]], "#fff", 2, ' opacity=".6"');
-  for (var fi = 0; fi < 5; fi++) out += line([[-8 + fi * 28, -126 + Math.abs(fi - 2) * 3], [-2 + fi * 28, -120 + Math.abs(fi - 2) * 3]], "#c9b29c", 1.8);
-  out += '<path d="' + CR([[-20, -118], [50, -104], [120, -128]], false) + '" stroke="#b98d70" stroke-width="10" fill="none" opacity=".35" filter="url(#cssoft)"/>';   // the cuff's shadow on the skin
-  if (o.depot) out += '<ellipse cx="-25" cy="-58" rx="' + f(10 + 6 * o.depot) + '" ry="' + f(7 + 4 * o.depot) + '" fill="#fff" opacity=".55" filter="url(#cssoft)"/>';
-  out += '<circle cx="-30" cy="-60" r="3" fill="#c9806a"/>';
-  // the alcohol swab mark (cooler, cleaner skin)
-  out += '<ellipse cx="-22" cy="-60" rx="26" ry="18" fill="#fff" opacity=".12"/>';
+// ═══ the woman's bare upper arm getting the shot, traced from a photo of a deltoid injection (img/arm-inject2.jpg,
+//   local = (image − (382, 185)) × 2.4 + (−28, −60)): a coloured short-sleeve t-shirt, the bare arm below its hem, the shot
+//   going into the side of the shoulder muscle at IP. o.depot: a small bleb under the skin · o.ins 0..1 the needle in
+var ARM = [[12, -186], [56, -212], [112, -204], [124, -120], [126, -24], [118, 80], [102, 176], [84, 262], [64, 362], [48, 460], [42, 520], [-98, 520], [-90, 460], [-76, 330], [-62, 222], [-50, 122], [-43, 62], [-46, 0], [-43, -60], [-34, -106], [-14, -150]];
+var IP = [-43, -60], SHIRT = "#3f9a9a", SHIRTD = "#2a7474", SHIRTL = "#7cc4c0";
+function armShot(o) { o = o || {}; var t = now(), out = "", b = Math.sin(t * 1.7) * 1.2, i;
+  // the torso in the t-shirt, behind the arm: shoulder line rising to the neck, the crew neck's ribbed band, a fold from the armpit
+  var TOR = [[30, -214], [130, -240], [230, -262], [300, -300], [330, -250], [350, -120], [350, 120], [330, 340], [300, 560], [0, 560], [40, 400], [80, 280], [104, 150], [118, 40], [126, -100]];
+  out += '<g transform="translate(0 ' + f(b) + ')">' + solid(TOR, SHIRT, 2.4, 'csv');
+  out += '<path d="' + CR([[230, -262], [262, -226], [300, -214], [340, -226]], false) + '" stroke="' + INK + '" stroke-width="14" fill="none" stroke-linecap="round"/><path d="' + CR([[230, -262], [262, -226], [300, -214], [340, -226]], false) + '" stroke="' + SHIRTL + '" stroke-width="10" fill="none" stroke-linecap="round"/>';
+  for (i = 0; i < 9; i++) { var cu = i / 8, cx = 232 + cu * 106, cy = -258 + Math.sin(cu * 3.14) * 40 + cu * 30; out += line([[cx - 1, cy - 4], [cx + 1, cy + 4]], SHIRTD, 1.2); }
+  out += line([[128, 70], [190, 20], [250, -30]], SHIRTD, 2.6, ' opacity=".8"') + line([[124, 130], [200, 110], [280, 60]], SHIRTD, 2.2, ' opacity=".6"') + line([[140, -200], [200, -150], [250, -150]], SHIRTD, 2, ' opacity=".5"');
+  out += '<path d="' + CR([[118, -180], [124, 0], [100, 220], [60, 420]], false) + '" stroke="#12302f" stroke-width="26" fill="none" opacity=".25" filter="url(#cssoft)"/>';
+  // her long dark hair falling over the back of the shoulder, strands catching the light, swaying a little
+  var hs = Math.sin(t * 1.3) * 4, HR = [[150, -420], [250, -420], [262, -300], [256, -170], [240, -40], [238 + hs, 30], [216 + hs, 66], [190 + hs, 60], [176, 0], [160, -150], [146, -280]];
+  out += '<path d="' + CR(HR, true) + '" transform="translate(8 10)" fill="#12302f" opacity=".3" filter="url(#cssoft)"/>' + solid(HR, "#4a2e22", 2.4, 'css');
+  for (i = 0; i < 7; i++) out += line([[160 + i * 13, -400], [168 + i * 12, -250], [176 + i * 9 + hs * .5, -100], [192 + i * 5 + hs, 30 - Math.abs(i - 3) * 8]], i % 2 ? "#6e4632" : "#2e1a12", 1.8, ' opacity=".8"');
+  out += line([[176, -380], [186, -240], [196, -120]], "#a7745a", 3, ' opacity=".55"') + '</g>';
+  // the bare arm: warm skin, shaded on the side away from the light, the deltoid's round cap and its V, the biceps, the triceps edge
+  out += '<path d="' + CR(ARM, true) + '" transform="translate(10 12)" fill="#2a2016" opacity=".14" filter="url(#cssoft)"/>';
+  out += solid(ARM, SKIN, 2.6, 'csv');
+  out += clipTo(ARM, '<path d="' + CR([[-60, -200], [-70, 100], [-100, 520]], false) + '" stroke="' + SKINL + '" stroke-width="60" fill="none" opacity=".7" filter="url(#cssoft)"/><path d="' + CR([[124, -200], [118, 0], [96, 220], [56, 420], [30, 520]], false) + '" stroke="#b77a5c" stroke-width="44" fill="none" opacity=".35" filter="url(#cssoft)"/>' +
+    '<path d="' + CR([[-30, -120], [-40, 40], [-62, 240], [-80, 480]], false) + '" stroke="#fff" stroke-width="18" fill="none" opacity=".22" filter="url(#cssoft)"/>' +
+    '<ellipse cx="18" cy="-60" rx="52" ry="78" fill="#fff" opacity=".16" filter="url(#cssoft)"/>');
+  out += line([[-44, 40], [-14, 70], [26, 88]], SKIND, 2.2, ' opacity=".7"') + line([[104, -30], [70, 30], [26, 88]], SKIND, 2, ' opacity=".5"');
+  out += line([[90, 150], [64, 250], [40, 350]], SKIND, 2, ' opacity=".45"') + line([[-58, 180], [-72, 280]], SKIND, 1.8, ' opacity=".35"');
+  for (i = 0; i < 10; i++) out += '<circle cx="' + f(-30 + rnd(i) * 110) + '" cy="' + f(120 + rnd(i + 9) * 240) + '" r="1.1" fill="' + SKIND + '" opacity=".5"/>';
+  // the alcohol swab's cool sheen, the bleb of the medicine, the entry point (a dimple and a bead of red once the needle is in)
+  out += '<ellipse cx="' + f(IP[0] + 26) + '" cy="-60" rx="30" ry="22" fill="#fff" opacity=".14"/>';
+  if (o.depot) out += '<ellipse cx="' + f(IP[0] + 30) + '" cy="-58" rx="' + f(12 + 8 * o.depot) + '" ry="' + f(9 + 5 * o.depot) + '" fill="#fff" opacity=".5" filter="url(#cssoft)"/>';
+  if (o.ins) out += '<path d="M' + f(IP[0] + 2) + ' ' + f(IP[1] - 9) + ' Q' + f(IP[0] + 10) + ' ' + f(IP[1]) + ' ' + f(IP[0] + 2) + ' ' + f(IP[1] + 9) + '" stroke="#b77a5c" stroke-width="2.4" fill="none" opacity="' + f(.8 * o.ins) + '"/>';
+  else out += '<circle cx="' + f(IP[0] + 4) + '" cy="' + IP[1] + '" r="2.6" fill="#c9806a"/>';
+  // the short sleeve: it covers the shoulder cap and stops above the muscle; a turned hem with its stitching, a little
+  // darkness inside the opening, and its soft shadow on the skin
+  out += '<g transform="translate(0 ' + f(b * .6) + ')">';
+  out += '<path d="' + CR([[-24, -116], [30, -96], [90, -84], [130, -80]], false) + '" stroke="#7a4a36" stroke-width="16" fill="none" opacity=".3" filter="url(#cssoft)"/>';
+  var SL = [[150, -238], [90, -232], [40, -222], [4, -200], [-22, -168], [-38, -132], [-42, -112], [-10, -104], [30, -96], [80, -88], [132, -82], [140, -140]];
+  out += solid(SL, SHIRT, 2.6, 'csv');
+  out += '<path d="M-42 -112 Q-36 -104 -22 -103 L-18 -110 Z" fill="#12302f" opacity=".7"/>';
+  out += line([[-39, -128], [0, -120], [40, -112], [90, -104], [134, -98]], SHIRTD, 2.4) + line([[-28, -122], [40, -106], [134, -92]], "#fff", 1.4, ' opacity=".25"');
+  for (i = 0; i < 12; i++) { var su = i / 11, sx = -24 + su * 152, sy = -124 + su * 28 - Math.sin(su * 3.14) * 4; out += line([[sx, sy], [sx + 7, sy + 1.5]], SHIRTL, 1.4); }
+  out += line([[20, -200], [40, -160], [52, -128]], SHIRTD, 2, ' opacity=".6"') + line([[90, -220], [96, -170], [92, -130]], SHIRTD, 1.8, ' opacity=".5"') + line([[-6, -176], [10, -150]], SHIRTL, 3, ' opacity=".5"');
+  out += '</g>';
   return out; }
+// draws inner (panel coordinates) only outside the arm placed at (X, Y, s): the needle vanishes into the skin
+var OAN = 0;
+function outsideArm(X, Y, s, inner) { var id = "csoa" + (++OAN), pts = ARM.map(function (p) { return [X + p[0] * s, Y + p[1] * s]; });
+  return '<clipPath id="' + id + '"><path clip-rule="evenodd" d="M-3000 -3000 H4000 V4000 H-3000 Z ' + CR(pts, true) + '"/></clipPath><g clip-path="url(#' + id + ')">' + inner + '</g>'; }
 
 // ═══ the skin–fat–muscle block (traced from the intramuscular-injection diagram): o.needle, o.depot 0..1, o.release 0..1 ═══
 //   local: x −230..230, y −150..170; epidermis on top, the dermis, fat lobules, the muscle with fascicles and a capillary
@@ -269,7 +292,18 @@ function muscleBlock(o) { o = o || {}; var t = now(), out = "", i, W = 230;
     out += '<ellipse cx="-10" cy="20" rx="' + f(66 * dk) + '" ry="' + f(42 * dk) + '" fill="#fff" opacity=".25" filter="url(#cssoft)"/>' + dp;
     if (rel) for (i = 0; i < 12; i++) { var u2 = ((t * .35 + i / 12) % 1), px = -10 + (rnd(i + 3) - .5) * 60, py = 20 + u2 * 60; out += '<circle cx="' + f(px + (rnd(i) - .5) * 20 * u2) + '" cy="' + f(py) + '" r="3" fill="' + HORM + '" stroke="' + INK + '" stroke-width=".8" opacity="' + f(1 - u2 * .4) + '"/>'; } }
   if (o.needle === "sc") { out += line([[-120, -260], [-10, -80]], INK, 5) + line([[-120, -260], [-10, -80]], "#c4cbd0", 3); }
-  else if (o.needle) { out += line([[-10, -260], [-10, 10]], INK, 5) + line([[-10, -260], [-10, 10]], "#c4cbd0", 3) + line([[-11, -260], [-11, 8]], "#fff", 1, ' opacity=".8"'); }
+  else if (o.needle) { var inj = o.inject || 0, lc = o.liquid || MILKY;
+    // the liquid leaving the bevel: a plume of drops pushed out into the gaps between the muscle bundles, spreading as it goes
+    if (inj > 0) { for (i = 0; i < 26; i++) { var age = ((t * .9 + rnd(i + 300)) % 1), a2 = -1.2 + rnd(i + 310) * 5.5, rr = (8 + age * 70) * Math.min(1, inj * 1.6), px2 = -10 + Math.cos(a2) * rr * 1.5, py2 = 14 + Math.sin(a2) * rr * .75 + age * 10;
+        out += '<circle cx="' + f(px2) + '" cy="' + f(py2) + '" r="' + f(3 + 3 * (1 - age)) + '" fill="' + lc + '" stroke="#8a8c90" stroke-width=".8" opacity="' + f((1 - age) * .95) + '"/>'; }
+      out += '<path d="M-10 6 Q' + f(-10 - 12 * inj) + ' ' + f(20 + 10 * inj) + ' -10 ' + f(26 + 18 * inj) + ' Q' + f(-10 + 12 * inj) + ' ' + f(20 + 10 * inj) + ' -10 6Z" fill="' + lc + '" stroke="#8a8c90" stroke-width="1"/>'; }
+    // the steel needle with its bevelled tip, the hub, and the bottom of the clear barrel with the liquid and the stopper coming down
+    out += '<path d="M-15 -420 L-5 -420 L-5 0 L-15 14 Z" fill="#c4cbd0" stroke="' + INK + '" stroke-width="1.6"/>' + line([[-11, -418], [-11, 4]], "#fff", 1.2, ' opacity=".8"');
+    out += solid([[-24, -470], [4, -470], [-2, -420], [-18, -420]], "#c48bc4", 1.8, 'css');
+    var top2 = -700 + 150 * (o.push || 0);
+    out += '<rect x="-46" y="-720" width="72" height="250" rx="5" fill="#f2f5f7" stroke="' + INK + '" stroke-width="2"/><rect x="-44" y="' + f(top2 + 20) + '" width="68" height="' + f(-472 - top2 - 20) + '" fill="' + lc + '" opacity=".92"/>';
+    out += '<rect x="-44" y="' + f(top2) + '" width="68" height="22" rx="3" fill="#2b2b2e"/><rect x="-46" y="-720" width="72" height="250" rx="5" fill="url(#csbarrel)"/>';
+    for (i = 0; i < 9; i++) out += line([[18, -490 - i * 22], [26, -490 - i * 22]], INK, 1.3); }
   return out; }
 
 // ═══ the blood vessel cut open lengthwise: wall layers, red cells, the hormone molecules (o.n, o.col, o.n2 purple) ═══
@@ -445,7 +479,7 @@ function calendar(o) { o = o || {}; var out = "", i, fl = clamp(o.flip || 0);
   return out; }
 
 return { DEFS: DEFS, uterus: uterus, uterusAt: uterusAt, brain: brain, syringe: syringe, syringeAt: syringeAt, vial: vial, vialAt: vialAt,
-  armShot: armShot, muscleBlock: muscleBlock, vessel: vessel, acUnit: acUnit, glassIce: glassIce, baby: baby, bubbleInjector: bubbleInjector,
+  armShot: armShot, outsideArm: outsideArm, ARM_IP: IP, muscleBlock: muscleBlock, vessel: vessel, acUnit: acUnit, glassIce: glassIce, baby: baby, bubbleInjector: bubbleInjector,
   months: months, pelvisSide: pelvisSide, calendar: calendar, egg: egg, sperm: sperm, steroid: steroid, drop: drop, label: label, chip: chip, cross: cross, check: check, arrow: arrow,
   solid: solid, shape: shape, line: line, vol: vol, place: place, G: G, CR: CR, clipTo: clipTo, f: f, rnd: rnd, ellPts: ellPts,
   C: { INK: INK, ORANGE: ORANGE, BLUE: BLUE, OLIVE: OLIVE, PAPER: PAPER, RED: RED, HORM: HORM, ESTR: ESTR, MILKY: MILKY, OIL: OIL, SKIN: SKIN } };
