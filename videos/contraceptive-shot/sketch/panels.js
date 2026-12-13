@@ -1,9 +1,9 @@
 // the drawings for review, one panel per key moment of the script (caption = the line it goes with)
 var L = Z.label, CH = Z.chip, P = PERSON;
 // 1 hook: the shot in the upper arm (deltoid), a thumb pushing the plunger
-panel("لو أخدتي حقنة منع الحمل في العضل…", Z.place(430, 400, 1.3, Z.armShot({ depot: .4 })) +
-  Z.syringeAt(404, 322, .7, -6, { fill: .55, push: .3 }) + P.handTap([182, 352], -.1, 1.15, { sleeve: "#f6f4ee", colors: { skin: "#d9a07f", skinD: "#b5785a" } }) +
-  L(400, 330, 520, 120, "العضل", C.OLIVE) + CH(200, 640, "حقنة منع الحمل", C.ORANGE, 26));
+panel("لو أخدتي حقنة منع الحمل في العضل…", Z.place(430, 420, 1.45, Z.armShot({ depot: .4 })) +
+  Z.syringeAt(405, 333, .7, -6, { fill: .55, push: .3 }) + P.handTap([183, 363], -.1, 1.15, { sleeve: "#f6f4ee", colors: { skin: "#d9a07f", skinD: "#b5785a" } }) +
+  L(400, 340, 540, 640, "العضل", C.OLIVE) + CH(180, 600, "حقنة منع الحمل", C.ORANGE, 26));
 // 2 the ovaries asleep for three months
 panel("جسمك هيبطّل يبيّض تلات شهور كاملة", Z.uterusAt(320, 300, 1.18, { sleep: true }) +
   '<text x="470" y="210" style="font:800 30px \'Noto Serif\';fill:#4a6f8a">z<tspan dy="-12" font-size="22">z</tspan><tspan dy="-10" font-size="16">z</tspan></text><text x="110" y="210" style="font:800 30px \'Noto Serif\';fill:#4a6f8a">z<tspan dy="-12" font-size="22">z</tspan></text>' +
@@ -50,9 +50,10 @@ panel("الشهر: الدورة في ميعادها… التلات شهور: ت
   CH(320, 330, "حقنة التلات شهور", C.ORANGE) + Z.place(46, 370, 1, Z.months({ n: 12, w: 42, marks: ["spot", "drop", "spot", "spot", "none", "spot", "none", "none", "spot", "none", "none", "none"] })) +
   '<text x="590" y="470" text-anchor="end" style="font:800 22px \'Noto Sans Arabic\';fill:#2a2016">بعد سنة: نص الستات الدورة بتقف</text>' + Z.place(46, 540, 1, Z.months({ n: 12, w: 42 })));
 // 15 breastfeeding: the mother (person kit) holding her baby
-(function () { var w = P.front({ x: 320, y: 520, s: 1.25, outfit: "woman", legs: "stand", head: { tilt: 8, turn: -.15 }, face: { eyes: .55, look: [-.3, .6], mouth: "smile", brows: "neutral" },
-    arms: [{ to: [290, 430], bend: -1, hand: "relaxed" }, { to: [360, 400], bend: 1, hand: "relaxed" }] });
-  panel("لو بترضعي، التلات شهور أنسب", w.svg + Z.place(335, 420, .95, Z.baby({ suck: true })) + CH(470, 120, "الإستروجين يقلّل اللبن", "#7a5a9a", 20) + Z.cross(470, 175, 14) + CH(160, 120, "التلات شهور", C.ORANGE) + Z.check(160, 175, 16)); })();
+(function () { var w = P.front({ x: 320, y: 560, s: 1.3, outfit: "woman", legs: "stand", head: { tilt: 10, turn: -.2, nod: .25 }, face: { eyes: .45, look: [-.4, .8], mouth: "smile", brows: "neutral" },
+    arms: [{ to: [335, 468], bend: -1, hand: "fist" }, { to: [345, 470], bend: 1, hand: "relaxed" }] });
+  panel("لو بترضعي، التلات شهور أنسب", w.svg + Z.place(318, 478, .95, Z.baby({ suck: true })) + P.hand([300, 506], -.3, "relaxed", 1, 1.3) + P.hand([372, 466], -2.6, "relaxed", -1, 1.3) +
+    CH(470, 120, "الإستروجين يقلّل اللبن", "#7a5a9a", 20) + Z.cross(470, 175, 14) + CH(160, 120, "التلات شهور", C.ORANGE) + Z.check(160, 175, 16)); })();
 // 16 when fertility comes back
 panel("بعد التلات شهور، الحمل ممكن يتأخر حوالي ١٠ شهور", '<g data-flat="1">' + '<path d="M60 560 H600" stroke="#2a2016" stroke-width="2"/>' +
   [0, 2, 4, 6, 8, 10, 12].map(function (m) { var x = 60 + m * 45; return '<path d="M' + x + ' 552 V568" stroke="#2a2016" stroke-width="2"/><text x="' + x + '" y="596" text-anchor="middle" style="font:700 20px \'Noto Sans\';fill:#2a2016">' + m + '</text>'; }).join("") +
@@ -63,10 +64,12 @@ panel("بعد التلات شهور، الحمل ممكن يتأخر حوالي 
 panel("الدم لما يقف بيتجمع جوه؟ لأ", Z.uterusAt(320, 330, 1.5, { lining: .25, pool: true }) + Z.cross(320, 320, 34) +
   L(300, 290, 120, 150, "بطانة رفيعة", C.ORANGE) + CH(320, 690, "مافيش حاجة بتتجمع", C.OLIVE, 26));
 // 18 the self-injected version, under the skin of the belly
-panel("نسخة الست بتديها لنفسها… تحت جلد بطنها", '<path d="M-20 260 Q320 170 660 250 L660 800 L-20 800 Z" fill="#eec1a3" stroke="#2a2016" stroke-width="2.4"/>' +
-  '<path d="M-20 260 Q320 170 660 250 L660 800 L-20 800 Z" fill="url(#csv)"/><ellipse cx="300" cy="430" rx="14" ry="22" fill="#c98a72" stroke="#2a2016" stroke-width="2"/><path d="M292 420 q8 14 0 24" stroke="#a86a52" stroke-width="2" fill="none"/>' +
-  Z.line([[60, 330], [200, 300], [330, 300]], "#d39c7e", 2) + Z.place(470, 520, 1.6, Z.bubbleInjector({ squeeze: .3 }), 90) + P.handTap([470, 455], 1.57, 1.05, { sleeve: "#e9d6c3", colors: { skin: "#e0a98a" } }) +
-  L(470, 590, 560, 720, "تحت الجلد", C.BLUE) + L(470, 470, 160, 640, "بتضغطي الفقاعة", C.ORANGE));
+panel("نسخة الست بتديها لنفسها… تحت جلد بطنها", '<path d="M-20 300 Q320 210 660 290 L660 800 L-20 800 Z" fill="#eec1a3" stroke="#2a2016" stroke-width="2.4"/><path d="M-20 300 Q320 210 660 290 L660 800 L-20 800 Z" fill="url(#csv)"/>' +
+  '<ellipse cx="200" cy="470" rx="13" ry="20" fill="#c98a72" stroke="#2a2016" stroke-width="2"/><path d="M193 460 q8 12 0 22" stroke="#a86a52" stroke-width="2" fill="none"/>' +
+  Z.solid([[300, 420], [360, 376], [430, 370], [480, 400], [470, 440], [380, 446]], "#f1c7ab", 2.2) + Z.line([[330, 430], [400, 404], [460, 420]], "#d39c7e", 2) +
+  Z.place(392, 382, 1.25, Z.bubbleInjector({ squeeze: .35 }), 45) + P.handTap([300, 292], .8, 1.0, { sleeve: "#e9d6c3", colors: { skin: "#e0a98a" } }) +
+  '<circle cx="150" cy="650" r="118" fill="#eee5d0" stroke="#2a2016" stroke-width="3"/>' + '<clipPath id="ins18"><circle cx="150" cy="650" r="115"/></clipPath><g clip-path="url(#ins18)">' + Z.place(150, 700, .62, Z.muscleBlock({ needle: "sc" })) + '</g>' + Z.line([[262, 610], [370, 440]], "#2a2016", 1.6) +
+  L(428, 420, 540, 560, "تحت الجلد", C.BLUE) + L(318, 312, 470, 170, "بتضغطي الفقاعة", C.ORANGE) + L(145, 645, 330, 600, "في الدهون", "#a88a2e"));
 // 19 decide with the doctor
 (function () { var d = P.front({ x: 190, y: 560, s: 1.2, outfit: { base: "doctor", hair: "long", fem: true, tie: false }, legs: "stand", face: { mouth: "smile", look: [.4, 0] }, arms: [{ rel: [-10, 150], hand: "relaxed" }, { to: [285, 545], bend: 1, hand: "open", palm: true }] });
   var w = P.front({ x: 470, y: 560, s: 1.2, outfit: "womanCasual", legs: "stand", face: { mouth: "neutral", look: [-.4, 0], brows: "raised" }, arms: [{ rel: [-10, 150], hand: "relaxed" }, { rel: [10, 150], hand: "relaxed" }] });
