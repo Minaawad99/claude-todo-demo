@@ -43,7 +43,33 @@ a(L(SUMMARY) + 0.1, 'chime', 0.35); for (let k = 0; k < 5; k++) a(L(SUMMARY) + 0
 paper(L(ASK) + 0.1); a(L(ASK) + 0.3, 'pop', 0.4);                                                       // ask box
 
 // ── this episode: one or two sounds per line, matched to what moves (see videos/tides/cues.js) ──
-// e.g. lab(5, 0.4); ding(L(6) + 1.6); scribble(L(9) + 1.2); sea(L(0), L(PROMISE) - L(0) + 0.6, 0.45);
+// the machine hums low; the current = soft zaps and sparks; water = slosh and drips; numbers on the screen = dings;
+// the link hook: whoosh in, taps, whoosh out
+a(L(0) + 0.6, 'hum', 0.08, D(0)); a(L(0) + 1.2, 'thud', 0.22);                                          // steps on the plates
+ding(L(1) + 0.5); for (let k = 0; k < 3; k++) a(L(1) + 0.9 + k * 0.25, 'tick', 0.15);                       // the screen fills
+scribble(L(2) + 1.0);                                                                                     // the eye is crossed
+a(L(4) + 0.3, 'hum', 0.1, D(4)); lab(4, 0.9);
+a(L(5) + 0.6, 'zap', 0.12); a(L(5) + 2.4, 'spark', 0.12); lab(5, 1.4);
+a(L(6) + 0.3, 'thud', 0.25); a(L(6) + 0.8, 'thud', 0.2); a(L(6) + 2.0, 'zap', 0.1);
+a(L(7) + 0.4, 'slosh', 0.25); a(L(7) + 2.4, 'drip', 0.25);
+a(L(8) + 0.5, 'drip', 0.22); a(L(8) + 1.6, 'zap', 0.14); ding(L(8) + 2.6);
+a(L(9) + 0.6, 'creak', 0.22); a(L(9) + 1.8, 'squeeze', 0.15);
+a(L(10) + 0.2, 'rev', 0.16); a(L(10) + 1.8, 'idle', 0.14, 1.2);
+a(L(11) + 0.4, 'spark', 0.14); lab(11, 1.6); lab(11, 2.4);
+a(L(12), 'whoosh', 0.3); a(L(12) + 0.6, 'paper', 0.25); for (let k = 0; k < 3; k++) a(L(12) + 1.4 + k * 0.7, 'pop', 0.35);
+a(L(13), 'whoosh', 0.3); ding(L(13) + 1.4);
+for (let k = 0; k < 4; k++) a(L(14) + 0.6 + k * 1.0, 'zap', 0.1);
+ding(L(15) + 1.4);
+paper(L(16) + 0.2); a(L(16) + 1.0, 'drip', 0.22);
+a(L(17) + 0.4, 'slosh', 0.2); lab(17, 2.0);
+a(L(18) + 0.4, 'hum', 0.08, 2.0); a(L(18) + 2.6, 'zap', 0.12); ding(L(18) + 4.2);
+ding(L(19) + 1.6);
+for (let k = 0; k < 3; k++) a(L(20) + 0.4 + k * 1.2, 'paper', 0.2); ding(L(20) + 4.0);
+a(L(21) + 0.4, 'fill', 0.2, 1.4); a(L(21) + 2.2, 'clink', 0.25); scribble(L(21) + 3.6); ding(L(21) + 5.0);
+scribble(L(22) + 2.4);
+for (let k = 0; k < 3; k++) a(L(23) + 0.4 + k * 0.6, 'pop', 0.3);
+a(L(24) + 0.4, 'zap', 0.12); a(L(24) + 1.6, 'drip', 0.2); a(L(24) + 2.6, 'creak', 0.18);
+a(L(25) + 0.6, 'thud', 0.2); ding(L(25) + 3.4);
 
 // music plays only when sfx.py is run with --music, and that only when the user asked for music in this video
 const MUSIC = has('music-soft') ? 'music-soft' : null;
