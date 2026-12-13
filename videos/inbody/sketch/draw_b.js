@@ -37,7 +37,7 @@ function screenFace(o) {
     '<rect x="8" y="46" width="5.6" height="36" rx="2.8" fill="' + sg[3] + '"/><rect x="14.4" y="46" width="5.6" height="36" rx="2.8" fill="' + sg[4] + '"/></g>';
   var rows = w ? [["مية", "#4a8fc4", v.wat, .9]] : [["عضل", "#c0544a", v.mus, .72], ["دهون", "#d6a531", v.fat, .46], ["مية", "#4a8fc4", v.wat, .9]];
   rows.forEach(function (r, i) { var yy = 18 + i * 27;
-    g += '<g transform="translate(96 ' + (yy + 6) + ') scale(.32 .56)">' + txt(0, 0, r[0], 20, "#2a3a44", 800, "end") + '</g>';
+    g += '<g transform="translate(96 ' + (yy + 6) + ') scale(.32 .56)">' + txt(0, 0, r[0], 20, "#2a3a44", 800, "start") + '</g>';
     g += '<rect x="36" y="' + (yy + 9) + '" width="44" height="9" rx="2" fill="#dde6ea"/><rect x="36" y="' + (yy + 9) + '" width="' + f(44 * r[3] * k) + '" height="9" rx="2" fill="' + r[1] + '"/>';
     g += '<g transform="translate(37 ' + (yy + 5.5) + ') scale(.3 .52)">' + txt(0, 0, (r[2] * k).toFixed(1) + " kg", 17, r[1], 800, "start", "'Noto Serif'") + '</g>';
   });
@@ -240,8 +240,8 @@ function cellsField(x, y, s, o) {
     g += '<ellipse cx="' + f(q[0] - r * .45) + '" cy="' + f(q[1] - r * .4) + '" rx="' + f(r * .22) + '" ry="' + f(r * .1) + '" fill="#fff" opacity=".7" transform="rotate(-30 ' + f(q[0] - r * .45) + ' ' + f(q[1] - r * .4) + ')"/>';
   });
   // the slow wave: a long gentle wave weaving in the gaps; the fast wave: a tight one straight through the middle row
-  if (mode !== "fast") { var d = "M" + (-W / 2) + " -62"; for (var xx = -W / 2; xx <= W / 2; xx += 6) d += " L" + xx + " " + f(-62 + 14 * Math.sin(xx / 70 * Math.PI)); g += '<path d="' + d + '" stroke="' + ORANGE + '" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="' + f(o.k == null ? 2000 : o.k * 2000) + ' 2000"/>'; }
-  if (mode !== "slow") { var d2 = "M" + (-W / 2) + " 4"; for (var x2 = -W / 2; x2 <= W / 2; x2 += 2) d2 += " L" + x2 + " " + f(4 + 12 * Math.sin(x2 / 11 * Math.PI)); g += '<path d="' + d2 + '" stroke="' + C.CUR + '" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="' + f(o.k2 == null ? 4000 : o.k2 * 4000) + ' 4000"/>'; }
+  if (mode !== "fast" && mode !== "none") { var d = "M" + (-W / 2) + " -62"; for (var xx = -W / 2; xx <= W / 2; xx += 6) d += " L" + xx + " " + f(-62 + 14 * Math.sin(xx / 70 * Math.PI)); g += '<path d="' + d + '" stroke="' + ORANGE + '" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="' + f(o.k == null ? 2000 : o.k * 2000) + ' 2000"/>'; }
+  if (mode !== "slow" && mode !== "none") { var d2 = "M" + (-W / 2) + " 4"; for (var x2 = -W / 2; x2 <= W / 2; x2 += 2) d2 += " L" + x2 + " " + f(4 + 12 * Math.sin(x2 / 11 * Math.PI)); g += '<path d="' + d2 + '" stroke="' + C.CUR + '" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="' + f(o.k2 == null ? 4000 : o.k2 * 4000) + ' 4000"/>'; }
   return place(x, y, s, clipD('M' + (-W / 2) + ' ' + (-H / 2) + ' h' + W + ' v' + H + ' h' + (-W) + ' Z', g));
 }
 
@@ -253,11 +253,11 @@ function stackChart(x, y, s, o) {
   parts.forEach(function (p, i) { if (i >= k) return; var ph = h(p[0]); yy -= ph;
     g += '<rect x="' + (-W / 2) + '" y="' + f(yy) + '" width="' + W + '" height="' + f(ph) + '" fill="' + p[1] + '" stroke="' + INK + '" stroke-width="2.4"/>' +
       (i === 2 ? '<rect x="' + (-W / 2) + '" y="' + f(yy) + '" width="' + W + '" height="' + f(ph) + '" fill="url(#ibh)"/>' : '') +
-      txt(0, yy + ph / 2 + 10, p[3], 30, i === 0 ? "#fff" : INK, 800, "middle", "'Noto Serif'") + txt(W / 2 + 18, yy + ph / 2 + 8, p[2], 24, i === 0 ? C.WATERD : i === 2 ? "#a77a12" : OLIVE, 800, "start");
+      txt(0, yy + ph / 2 + 10, p[3], 30, i === 0 ? "#fff" : INK, 800, "middle", "'Noto Serif'") + txt(W / 2 + 18, yy + ph / 2 + 8, p[2], 24, i === 0 ? C.WATERD : i === 2 ? "#a77a12" : OLIVE, 800, "end");
   });
   g += lin([-W / 2 - 30, B], [W / 2 + 30, B], INK, 3);
-  if (k >= 3) g += txt(-W / 2 - 22, B - h(78.8) - 12, "78.8 kg على الميزان", 22, INK, 800, "start");
-  if (o.brace) g += '<path d="M' + (-W / 2 - 16) + ' ' + B + ' Q' + (-W / 2 - 30) + ' ' + f(B - h(30)) + ' ' + (-W / 2 - 24) + ' ' + f(B - h(60.2) / 2) + ' Q' + (-W / 2 - 30) + ' ' + f(B - h(45)) + ' ' + (-W / 2 - 16) + ' ' + f(B - h(60.2)) + '" stroke="' + OLIVE + '" stroke-width="3" fill="none"/>' + txt(-W / 2 - 36, B - h(30), "من غير دهون", 22, OLIVE, 800, "end");
+  if (k >= 3) g += txt(0, B - h(78.8) - 14, "على الميزان: 78.8 kg", 24, INK, 800, "middle");
+  if (o.brace) g += '<path d="M' + (-W / 2 - 16) + ' ' + B + ' Q' + (-W / 2 - 30) + ' ' + f(B - h(30)) + ' ' + (-W / 2 - 24) + ' ' + f(B - h(60.2) / 2) + ' Q' + (-W / 2 - 30) + ' ' + f(B - h(45)) + ' ' + (-W / 2 - 16) + ' ' + f(B - h(60.2)) + '" stroke="' + OLIVE + '" stroke-width="3" fill="none"/>' + txt(-W / 2 - 36, B - h(30), "من غير دهون", 22, OLIVE, 800, "start");
   return place(x, y, s, g + '</g>');
 }
 
