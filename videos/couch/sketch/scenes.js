@@ -243,11 +243,11 @@ shot([5, 1], fly(W, [330, 330, 1.6], 1.8), function (u, d, t) { return pp() + ki
 // 6 · emergency mode: the adrenal gland on the kidney, adrenaline and cortisol into the blood
 shot(6, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + Z.adrenal(270, 470, 1.55, { flow: 0 }) + label(250, 205, 160, 90, "الغدة الكظرية", ORANGE, at(u, .3, .5), 24) + label(180, 560, 120, 690, "الكلية", OLIVE, at(u, .8, .5), 24); }, { tr: "fade" });
 shot([6, 1], fly(W, [290, 230, 1.7], 1.8), function (u, d, t) { return pp() + Z.adrenal(270, 470, 1.55, { flow: at(u, .4, 1.4) }) + chip("وضع الطوارئ", 320, 80, ORANGE, at(u, .2, .3)) + label(300, 210, 450, 150, "اللب", "#9c4a3a", at(u, 1, .5), 22); });
-shot([6, 2], fly([290, 230, 1.7], W, 1.8), function (u, d, t) { return pp() + Z.adrenal(270, 470, 1.55, { flow: 1 }) + label(430, 120, 520, 300, "أدرينالين", ORANGE, at(u, .6, .5), 26) + label(500, 320, 540, 440, "كورتيزول", OLIVE, at(u, 1.1, .5), 26) + chip("في الدم", 430, 660, BLUE, at(u, 1.5, .3)); });
+shot([6, 2], fly([290, 230, 1.7], W, 1.8), function (u, d, t) { return pp() + Z.adrenal(270, 470, 1.55, { flow: 1 }) + label(430, 120, 520, 300, "أدرينالين", ORANGE, at(u, .6, .5), 26) + label(500, 320, 540, 440, "كورتيزول", OLIVE, at(u, 1.1, .5), 26) + chip("في الدم", 430, 620, BLUE, at(u, 1.5, .3)); });
 // 7 · faster heart, alert brain, tiredness hidden underneath
 shot(7, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + Z.watch(320, 380, 1.3, { bpm: 104 }) + label(370, 300, 480, 150, "النبض", "#c8373c", at(u, .3, .5), 26); }, { tr: "fade" });
-shot([7, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + Z.brain(320, 360, 1.45, { glow: true }) + chip("صاحي", 320, 680, ORANGE, at(u, .2, .3)); });
-shot([7, 2], fly(W, [320, 330, 1.35], 1.8), function (u, d, t) { var k = at(u, .3, 1); return pp() + Z.brain(320, 360, 1.45, { glow: true, aden: .45 }) + '<rect x="0" y="0" width="640" height="786" fill="#eee5d0" opacity="0"/>' + chip("التعب مستخبي", 320, 680, BLUE, at(u, .8, .3)); });
+shot([7, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + Z.brain(320, 360, 1.45, { glow: true }) + chip("صاحي", 320, 620, ORANGE, at(u, .2, .3)); });
+shot([7, 2], fly(W, [320, 330, 1.35], 1.8), function (u, d, t) { var k = at(u, .3, 1); return pp() + Z.brain(320, 360, 1.45, { glow: true, aden: .45 }) + '<rect x="0" y="0" width="640" height="786" fill="#eee5d0" opacity="0"/>' + chip("التعب مستخبي", 320, 620, BLUE, at(u, .8, .3)); });
 // 8 · like a spinning wheel: while it spins it needs no effort
 shot(8, still(320, 380, 1), function (u, d, t) { return pp() + Z.wheel(320, 380, 1.2, { spin: t * 4.2, blur: .85 }); }, { tr: "fade" });
 shot([8, 1], fly([320, 380, 1], [320, 380, 1.3], 1.8), function (u, d, t) { return pp() + Z.wheel(320, 380, 1.2, { spin: t * 4.2, blur: .85 }); });
@@ -279,7 +279,7 @@ shot([15, 3], fly(W, [320, 440, 1.5], 1.8), function (u, d, t) { return pp() + Z
 // 16 · doze five minutes: wake up heavy and foggy — sleep inertia
 shot(16, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + room({ slump: 1, nap: true, min: Math.round(lerp(345, 350, at(u, 0, d))), hand: "lap" }) + chip("5 دقايق", 330, 100, ORANGE, at(u, .3, .3)); }, { tr: "fade" });
 shot([16, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + room({ slump: .9, eyes: .2, min: 351 }) + chip("تقيلة", 450, 120, ORANGE, at(u, .3, .3)); }, { tr: "fade" });
-shot([16, 2], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + Z.brain(320, 330, 1.45, { fog: .5 + .4 * at(u, 0, 1), aden: .4 }) + chip("خمول ما بعد النوم", 320, 660, BLUE, at(u, .4, .3), 28); }, { tr: "in" });
+shot([16, 2], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + Z.brain(320, 330, 1.45, { fog: .5 + .4 * at(u, 0, 1), aden: .4 }) + chip("خمول ما بعد النوم", 320, 620, BLUE, at(u, .4, .3), 28); }, { tr: "in" });
 // 17 · the brain rates getting up from zero as harder than the work itself
 shot(17, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + room({ slump: .9, eyes: .4, min: 352 }) + '<rect x="40" y="40" width="560" height="160" rx="16" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2.4" opacity="' + f(at(u, .2, .4)) + '"/>' + G("", bar(150, 70, 300, .55 * at(u, .4, .8), OLIVE, "الشغل"), at(u, .3, .3)); }, { tr: "fade" });
 shot([17, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + room({ slump: .9, eyes: .4, min: 352 }) + '<rect x="40" y="40" width="560" height="160" rx="16" fill="#fbf8f1" stroke="' + INK + '" stroke-width="2.4"/>' + bar(150, 70, 300, .55, OLIVE, "الشغل") + bar(150, 130, 300, 1.0 * at(u, .2, 1), ORANGE, "القومة"); });
@@ -311,7 +311,7 @@ shot([22, 3], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + room({
 shot([22, 4], fly(W, [250, 300, 1.5], 1.8), function (u, d, t) { return pp() + room({ slump: 1, min: 356 }) + chip("والقومة أصعب", 400, 160, ORANGE, at(u, .6, .3)); });
 // 23 · the oddest: first three minutes after waking, the brain is slower than someone awake a whole day
 shot(23, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + Z.alarmClock(320, 400, 1.2, { min: 420, ring: 1 }) + chip("والأغرب…", 320, 110, ORANGE, at(u, .1, .3), 30); }, { tr: "fade" });
-shot([23, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + Z.brain(320, 330, 1.3, { fog: .9 }) + chip("أول 3 دقايق", 320, 660, BLUE, at(u, .2, .3), 30); }, { tr: "fade" });
+shot([23, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + Z.brain(320, 330, 1.3, { fog: .9 }) + chip("أول 3 دقايق", 320, 620, BLUE, at(u, .2, .3), 30); }, { tr: "fade" });
 shot([23, 2], fly(W, [320, 360, 1.25], 1.8), function (u, d, t) { return pp() + Z.brain(320, 330, 1.3, { fog: .9 }) + chip("أبطأ", 320, 110, ORANGE, at(u, .6, .3), 34); });
 shot([23, 3], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + Z.brain(170, 330, .75, { fog: .9 }) + Z.brain(470, 330, .75, { aden: 1 }) + T("&lt;", 320, 360, 90, INK, 800) + T("3 دقايق", 170, 160, 34, BLUE, 800) + T("سهران يوم كامل", 470, 160, 30, ORANGE, 800) + Z.alarmClock(170, 600, .55, { min: 423 }); }, { tr: "fade" });
 

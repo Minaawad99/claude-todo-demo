@@ -44,6 +44,31 @@ paper(L(ASK) + 0.1); a(L(ASK) + 0.3, 'pop', 0.4);                               
 
 // ── this episode: one or two sounds per line, matched to what moves (see videos/tides/cues.js) ──
 // e.g. lab(5, 0.4); ding(L(6) + 1.6); scribble(L(9) + 1.2); sea(L(0), L(PROMISE) - L(0) + 0.6, 0.45);
+// kitchen = tap water + steam; the sofa = a creak; the nap = clock ticks; the wheel = a spin; emergency = beeps (heart);
+// the mode dial = a clank; adenosine = drops; waking up = the alarm bell; the hook: whoosh in, taps, whoosh out
+rec(L(0) + 0.2, 'water-rush', 0.12, 3, 2.6, 1.0, 'fill', 0.15); a(L(0) + 0.4, 'steam', 0.15, 1.8); a(L(0) + 2.4, 'clink', 0.25); a(L(0) + 3.2, 'clink', 0.2);
+a(L(1) + 0.5, 'creak', 0.3); a(L(1) + 1.0, 'thud', 0.2);
+rec(L(2), 'clock-ticking', 0.22, 0, Math.min(D(2), 4.5), 1.0, 'tick', 0.12);
+lab(4, 0.5); a(L(4) + 3.0, 'thud', 0.2);
+a(L(5) + 0.3, 'pop', 0.25);
+for (let k = 0; k < 4; k++) a(L(6) + 0.6 + k * 0.45, 'tick', 0.18); ding(L(6) + 2.6);
+for (let k = 0; k < 5; k++) a(L(7) + 0.3 + k * 0.4, 'bump', 0.22);
+a(L(8) + 0.3, 'spin', 0.2, 2.2);
+a(L(9) + 0.5, 'creak', 0.28);
+a(L(10) + 1.6, 'clank', 0.3); a(L(10) + 1.9, 'servo', 0.15, 0.6);
+for (let k = 0; k < 3; k++) a(L(11) + 0.3 + k * 0.7, 'bump', 0.15 - k * 0.03); a(L(11) + 2.8, 'whoosh', 0.2);
+a(L(12), 'whoosh', 0.3); a(L(12) + 0.6, 'paper', 0.25); for (let k = 0; k < 3; k++) a(L(12) + 1.4 + k * 1.1, 'pop', 0.35);
+a(L(13), 'whoosh', 0.3);
+for (let k = 0; k < 4; k++) a(L(14) + 1.0 + k * 0.5, 'drop', 0.18); lab(14, 0.5);
+a(L(15) + 2.0, 'creak', 0.22);
+a(L(16) + 0.4, 'bell', 0.25); scribble(L(16) + 3.0);
+lab(17, 0.6); ding(L(17) + 2.4);
+a(L(18) + 0.4, 'thud', 0.25); a(L(18) + 1.2, 'spin', 0.2, 2.0);
+scribble(L(19) + 1.6);
+scribble(L(20) + 0.6); ding(L(20) + 2.8);
+a(L(21) + 0.5, 'creak', 0.2); a(L(21) + 2.6, 'bell', 0.2);
+for (let k = 0; k < 4; k++) a(L(22) + 0.8 + k * 1.2, 'tick', 0.2);
+ding(L(23) + 1.2); scribble(L(23) + 3.2);
 
 // music plays only when sfx.py is run with --music, and that only when the user asked for music in this video
 const MUSIC = has('music-soft') ? 'music-soft' : null;
