@@ -463,12 +463,12 @@ function bottle(x, y, s, o) {
   out += solid([[-12, -232], [-12, -262], [12, -262], [12, -232]], "url(#bhchrome)", 1.6) + solid([[-36, -262], [-36, -290], [34, -290], [100, -286], [104, -276], [34, -268], [34, -262]], "url(#bhcap)", 2);
   // the label
   out += solid([[-88, -120], [88, -120], [88, 290], [-88, 290]], "#fbf8f0", 1.6, 'bhs');
-  out += '<text x="0" y="-86" text-anchor="middle" style="font:800 20px \'Noto Sans\';fill:#2a2016;letter-spacing:1px">INGREDIENTS</text>' + line([[-70, -74], [70, -74]], INK, 1.2);
+  out += '<text x="0" y="-86" direction="ltr" text-anchor="middle" style="font:800 20px \'Noto Sans\';fill:#2a2016;letter-spacing:1px">INGREDIENTS</text>' + line([[-70, -74], [70, -74]], INK, 1.2);
   var ing = ["Aqua, Glycerin,", "Coco-Glucoside,", "Salicylic Acid,", "Niacinamide,", "Panthenol,", "Allantoin,", "Sodium Citrate,", "Citric Acid,", "Phenoxyethanol."];
   ing.forEach(function (w, k) { var yy = -48 + k * 30, hit = (w.indexOf("Salicylic") === 0 && o.mark) || (w.indexOf("Niacinamide") === 0 && o.mark === 2);
     if (hit) out += '<rect x="-80" y="' + (yy - 20) + '" width="160" height="27" rx="5" fill="' + (w.indexOf("Nia") === 0 ? "#9fc1de" : "#f2b48f") + '"/>';
-    out += '<text x="-72" y="' + yy + '" style="font:' + (hit ? 800 : 600) + ' 17px \'Noto Sans\';fill:#2a2016">' + w + '</text>'; });
-  out += line([[-70, 236], [70, 236]], INK, 1) + '<text x="0" y="262" text-anchor="middle" style="font:600 13px \'Noto Sans\';fill:#6d6a64">200 ml</text>';
+    out += '<text x="-72" y="' + yy + '" direction="ltr" text-anchor="start" style="font:' + (hit ? 800 : 600) + ' 17px \'Noto Sans\';fill:#2a2016">' + w + '</text>'; });
+  out += line([[-70, 236], [70, 236]], INK, 1) + '<text x="0" y="262" direction="ltr" text-anchor="middle" style="font:600 13px \'Noto Sans\';fill:#6d6a64">200 ml</text>';
   return place(x, y, s, out);
 }
 // a calendar page torn off (days later): binder rings, the red header, the day number
