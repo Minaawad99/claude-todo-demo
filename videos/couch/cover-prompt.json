@@ -1,0 +1,44 @@
+{
+  "task": "vertical reel cover illustration",
+  "format": { "aspect_ratio": "9:16", "resolution": "1080x1920" },
+  "text_rules": "NO text, NO letters, NO numbers, NO logos anywhere in the image; the clock face has tick marks only",
+  "concept": "The 'I'll just sit for 5 minutes' trap: a huge sofa swallows a tired woman like quicksand while the kitchen full of dishes glows far away",
+  "subject": {
+    "who": "young Egyptian woman just home from work",
+    "outfit": "white office shirt, dark jeans, long dark hair, work bag still on her shoulder",
+    "pose": "sinking into the sofa up to her waist; one hand reaches up and forward toward the kitchen, fingers spread",
+    "face": "the focal point; heavy half-closed eyelids, eyebrows raised in shock and exhaustion, mouth slightly open",
+    "anatomy": "realistic adult proportions, five fingers, expressive face; not chibi, not anime, not a cartoon blob"
+  },
+  "sofa": {
+    "look": "huge soft slate-grey three-seat sofa, mustard-yellow pillow, patterned cream pillow",
+    "action": "the cushions physically rise up and wrap around her arms and waist like thick dough, pulling her down"
+  },
+  "background": {
+    "kitchen": "through an open doorway on the right, far behind her: a sink piled high with dirty plates, pots and mugs, a tap running, steam rising from a pot on the stove",
+    "kitchen_light": "warm golden-orange glow, like a goal she cannot reach",
+    "room": "evening living room, a window with a night sky and city lights, a floor lamp, a wall clock, wood floor, terracotta rug, shoes kicked off"
+  },
+  "props": [
+    { "item": "brass twin-bell alarm clock", "where": "floating above her head", "detail": "shaking, motion lines, minute hand jumping forward" },
+    { "item": "sleep 'Z' shapes", "where": "rising from the sofa", "detail": "soft paper cut-out shapes, not readable letters" },
+    { "item": "cut-away circle on her temple", "where": "side of her head", "detail": "technical-drawing inset of a pink brain with a small gauge whose needle has swung from a red zone to a blue zone, tiny glowing dots piling up around it" }
+  ],
+  "style": {
+    "medium": "hand-drawn editorial explainer illustration",
+    "lines": "bold dark ink outlines of varying thickness",
+    "shading": "solid 3D-looking shading on every shape: soft gradients, rim light, soft cast shadow on the floor, fine cross-hatching in the shadows",
+    "texture": "warm cream-paper grain over the whole image",
+    "palette": "slate grey, mustard yellow, terracotta, warm wood, cream; rich but not neon"
+  },
+  "lighting": "strong contrast: the sofa corner in dim sleepy blue-violet evening light from the lamp; the kitchen glowing warm orange-gold",
+  "camera": "slightly low angle, sofa close to camera and looking huge, kitchen far behind; strong depth",
+  "composition": {
+    "top_22_percent": "calm and dark (evening wall, night window), empty space for a headline",
+    "middle_band": "her face and reaching hand between 25% and 80% of the height",
+    "bottom_15_percent": "simple floor and rug, empty space for a caption box",
+    "right_edge_lower_half": "nothing important (app buttons sit there)"
+  },
+  "mood": "funny, relatable and a little dramatic; every woman knows this moment",
+  "avoid": ["any written text", "extra fingers", "distorted face", "flat clip-art look", "photorealism", "neon colours", "clutter in the top and bottom bands"]
+}
