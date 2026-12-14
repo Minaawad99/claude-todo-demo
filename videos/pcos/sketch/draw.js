@@ -318,7 +318,7 @@ function muscleBundle(x, y, s, o) { o = o || {}; var t = now(), out = "", br = a
 //    sugar piles up outside) · "move" (no key; the moving muscle lifts the gates itself). o.keys: extra keys crowding (0..1) ──
 function membrane(x, y, s, o) { o = o || {}; var t = now(), out = "", st = o.state || "closed", W = 600, open = st === "open" || st === "move";
   out += '<rect x="-300" y="-330" width="600" height="300" fill="#f3d6cf"/><rect x="-300" y="30" width="600" height="300" fill="#f1ddc7"/>';
-  out += T(-286, -296, "الدم", 24, RED, 800, "start") + T(-286, 300, "جوه خلية العضلة", 24, OLIVE, 800, "start");
+  out += T(-230, -296, "الدم", 24, RED, 800, "middle") + T(-160, 300, "جوه خلية العضلة", 24, OLIVE, 800, "middle");
   // red cells drifting in the blood
   for (var i = 0; i < 6; i++) { var rx = -260 + ((i * 110 + t * 18) % 560), ry = -270 + (i % 3) * 34; out += '<ellipse cx="' + f(rx) + '" cy="' + f(ry) + '" rx="20" ry="13" fill="' + RED + '" stroke="' + REDD + '" stroke-width="1.4"/><ellipse cx="' + f(rx) + '" cy="' + f(ry) + '" rx="9" ry="5" fill="' + REDD + '" opacity=".5"/>'; }
   // the bilayer: two rows of heads, tails meeting in the middle

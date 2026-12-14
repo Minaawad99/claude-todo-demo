@@ -12,3 +12,6 @@
 | cell wall: lipid bilayer, receptor, GLUT4 gates (`membrane`) | Freepik "Human cell membrane structure illustration"; insulin receptor / GLUT4 layout from textbook diagrams |
 | leg muscles placement | Gray's Anatomy fig. 1239 (Commons, PD) |
 | people | the shared person kit `videos/_templates/people/person.js` |
+
+The scan in the video (`sketch/us-pcos.jpg`) is a copy of Commons `PCOS.jpg`; its licence could not be checked from here, so it
+stays out of git (gitignored). To rebuild: copy `img/PCOS.jpg` to `sketch/us-pcos.jpg`.
