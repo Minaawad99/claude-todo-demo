@@ -33,6 +33,6 @@ Description:
 قولولنا، عايزين تعرفوا حكاية إيه المرة الجاية؟ #إيه_الحكاية
 
 ## Posting
-1. TikTok: upload the video, set the cover from `cover-couch.png` (Edit cover → Upload), choose one hook, paste the description.
-2. Instagram: Reel → cover from the camera roll (`cover-couch.png`) → paste the caption → turn on "Share to Facebook" → after it posts, paste the long description on the Facebook copy and pin the comment.
+1. TikTok: upload the video, set the cover from `brand/eh-elhekaya/tiktok-cover-couch-gemini-1080x1920.png` (the Gemini cover; `cover-couch.png` is the drawn one) (Edit cover → Upload), choose one hook, paste the description.
+2. Instagram: Reel → cover from the camera roll (the Gemini cover) → paste the caption → turn on "Share to Facebook" → after it posts, paste the long description on the Facebook copy and pin the comment.
 3. YouTube Shorts: upload, paste the title and description, add the cover as the thumbnail if the app offers it.
