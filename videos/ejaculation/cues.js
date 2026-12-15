@@ -67,7 +67,7 @@ scribble(L(19) + 0.6); for (let k = 0; k < 3; k++) a(L(19) + 1.8 + k * 0.5, 'pin
 a(L(20) + 0.3, 'pop', 0.25); scribble(L(20) + 2.6);
 lab(21, 0.6); for (let k = 0; k < 6; k++) a(L(21) + 2.2 + k * 0.2, 'tick', 0.14); ding(L(21) + 3.6);
 for (let k = 0; k < 4; k++) a(L(22) + 0.9 + k * 1.0, 'pop', 0.25);
-a(L(23) + 0.6, 'pop', 0.22); a(L(23) + 2.2, 'whoosh', 0.2); a(L(23) + 4.2, 'pop', 0.25); a(L(23) + 5.8, 'pop', 0.25);
+{ const q = f => L(23) + (T[23].end - T[23].start) * f; a(L(23) + 0.9, 'pop', 0.22); a(q(.3), 'whoosh', 0.2); a(q(.6429) + .3, 'pop', 0.25); a(q(.8214) + .3, 'pop', 0.25); }
 
 // music plays only when sfx.py is run with --music, and that only when the user asked for music in this video
 const MUSIC = has('music-soft') ? 'music-soft' : null;

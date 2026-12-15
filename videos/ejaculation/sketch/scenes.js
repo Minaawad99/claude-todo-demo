@@ -1,4 +1,4 @@
-window.CHUNKS = [[0.0, 0.587], [0.0], [0.0, 0.2609, 0.5797, 0.7971], [0.0, 0.4194], [0.0, 0.2875, 0.575], [0.0, 0.4205, 0.7614], [0.0, 0.3929], [0.0, 0.2371, 0.4021, 0.5361, 0.7835], [0.0], [0.0, 0.4375], [0.0, 0.3585, 0.6226], [0.0], [0.0, 0.3333, 0.5873], [0.0, 0.2333, 0.5, 0.75], [0.0], [0.0, 0.3684, 0.6842], [0.0, 0.2667, 0.6889], [0.0, 0.3585, 0.6981], [0.0, 0.4074, 0.6111], [0.0, 0.4219, 0.6875], [0.0, 0.3774, 0.6604], [0.0, 0.1667, 0.4048, 0.6786, 0.881], [0.0, 0.1948, 0.4675, 0.6234, 0.8182], [0.0, 0.1077, 0.2615, 0.3923, 0.5846, 0.6846, 0.8308], [0.0], [0.0, 0.6304]];
+window.CHUNKS = [[0.0, 0.587], [0.0], [0.0, 0.2609, 0.5797, 0.7971], [0.0, 0.4194], [0.0, 0.2875, 0.575], [0.0, 0.4205, 0.7614], [0.0, 0.3929], [0.0, 0.2371, 0.4021, 0.5361, 0.7835], [0.0], [0.0, 0.4375], [0.0, 0.3585, 0.6226], [0.0], [0.0, 0.3333, 0.5873], [0.0, 0.2333, 0.5, 0.75], [0.0], [0.0, 0.3684, 0.6842], [0.0, 0.2667, 0.6889], [0.0, 0.3585, 0.6981], [0.0, 0.4074, 0.6111], [0.0, 0.4219, 0.6875], [0.0, 0.3774, 0.6604], [0.0, 0.1667, 0.4048, 0.6786, 0.881], [0.0, 0.1948, 0.4675, 0.6234, 0.8182], [0.0, 0.0643, 0.2143, 0.3, 0.5143, 0.6429, 0.8214], [0.0], [0.0, 0.6304]];
 /* «إيه الحكاية؟» — «الرسم الهندسي» drawing helpers. build.py puts this file in front of the episode's shots.js, so every
    name here is in scope for the shots. The panel world is 640×786 (portrait, the panel's own aspect); a shot's camera
    [cx, cy, zoom] picks what is in view. Everything is redrawn every frame from t, so the render is deterministic.
@@ -308,8 +308,8 @@ shot([22, 3], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + sag({ 
 shot([22, 4], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + sag({ neck: 1, push: 1 }, SGS) + steps(4, u); });
 // ── 23 · the oddest: if that muscle doesn't shut, the fluid goes back into the bladder — diabetes, some prostate drugs ──
 shot(23, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + Z.neckCut(320, 380, .95, { close: 0 }) + label(390, 474, 520, 560, "مفتوحة", ORANGE, at(u, .4, .5), 22); }, { tr: "fade" });
-shot([23, 2], fly(W, [320, 300, 1.3], 1.8), function (u, d, t) { return pp() + Z.neckCut(320, 380, .95, { retro: at(u, .2, 1.6), pool: 1 - at(u, .2, 1.6) }) + arrow(320, 440, 320, 260, ORANGE, 5, at(u, .3, .6)); });
-shot([23, 4], fly([320, 300, 1.3], W, 1.8), function (u, d, t) { return pp() + G("", Z.neckCut(250, 330, .8, { retro: 1 }), 1) + Z.meter(520, 330, .8, 240) + chip("السكر", 520, 470, ORANGE, at(u, .3, .3), 22); });
+shot([23, 3], fly(W, [320, 300, 1.3], 1.8), function (u, d, t) { return pp() + Z.neckCut(320, 380, .95, { retro: at(u, .2, 1.6), pool: 1 - at(u, .2, 1.6) }) + arrow(320, 440, 320, 260, ORANGE, 5, at(u, .3, .6)); });
+shot([23, 5], fly([320, 300, 1.3], W, 1.8), function (u, d, t) { return pp() + G("", Z.neckCut(250, 330, .8, { retro: 1 }), 1) + Z.meter(520, 330, .8, 240) + chip("السكر", 520, 470, ORANGE, at(u, .3, .3), 22); });
 shot([23, 6], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + Z.neckCut(250, 330, .8, { retro: 1 }) + Z.meter(520, 330, .8, 240) + chip("السكر", 520, 470, ORANGE, 1, 22) + Z.pills(500, 620, .8) + chip("أدوية البروستاتا", 470, 730, ORANGE, at(u, .2, .3), 20); });
 
 // ── opening card (the hook, extra detail), bumper and summary art ──

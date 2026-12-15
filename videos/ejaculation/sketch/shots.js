@@ -92,8 +92,8 @@ shot([22, 3], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + sag({ 
 shot([22, 4], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + sag({ neck: 1, push: 1 }, SGS) + steps(4, u); });
 // ── 23 · the oddest: if that muscle doesn't shut, the fluid goes back into the bladder — diabetes, some prostate drugs ──
 shot(23, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + Z.neckCut(320, 380, .95, { close: 0 }) + label(390, 474, 520, 560, "مفتوحة", ORANGE, at(u, .4, .5), 22); }, { tr: "fade" });
-shot([23, 2], fly(W, [320, 300, 1.3], 1.8), function (u, d, t) { return pp() + Z.neckCut(320, 380, .95, { retro: at(u, .2, 1.6), pool: 1 - at(u, .2, 1.6) }) + arrow(320, 440, 320, 260, ORANGE, 5, at(u, .3, .6)); });
-shot([23, 4], fly([320, 300, 1.3], W, 1.8), function (u, d, t) { return pp() + G("", Z.neckCut(250, 330, .8, { retro: 1 }), 1) + Z.meter(520, 330, .8, 240) + chip("السكر", 520, 470, ORANGE, at(u, .3, .3), 22); });
+shot([23, 3], fly(W, [320, 300, 1.3], 1.8), function (u, d, t) { return pp() + Z.neckCut(320, 380, .95, { retro: at(u, .2, 1.6), pool: 1 - at(u, .2, 1.6) }) + arrow(320, 440, 320, 260, ORANGE, 5, at(u, .3, .6)); });
+shot([23, 5], fly([320, 300, 1.3], W, 1.8), function (u, d, t) { return pp() + G("", Z.neckCut(250, 330, .8, { retro: 1 }), 1) + Z.meter(520, 330, .8, 240) + chip("السكر", 520, 470, ORANGE, at(u, .3, .3), 22); });
 shot([23, 6], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + Z.neckCut(250, 330, .8, { retro: 1 }) + Z.meter(520, 330, .8, 240) + chip("السكر", 520, 470, ORANGE, 1, 22) + Z.pills(500, 620, .8) + chip("أدوية البروستاتا", 470, 730, ORANGE, at(u, .2, .3), 20); });
 
 // ── opening card (the hook, extra detail), bumper and summary art ──
