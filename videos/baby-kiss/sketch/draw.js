@@ -88,6 +88,8 @@ DEFS = DEFS.replace('</defs>',
   '<pattern id="bkknit" width="10" height="8" patternUnits="userSpaceOnUse"><path d="M0 0 L5 6 L10 0" fill="none" stroke="#2a2016" stroke-width=".8" opacity=".18"/></pattern>' +
   '<pattern id="bkgrain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#2a2016" opacity=".16"/><circle cx="5.5" cy="5" r=".7" fill="#2a2016" opacity=".12"/></pattern>' +
   '<linearGradient id="bkmetx" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7f888f"/><stop offset=".3" stop-color="#e9ecee"/><stop offset=".55" stop-color="#a9b1b7"/><stop offset=".8" stop-color="#d5dadd"/><stop offset="1" stop-color="#6f787f"/></linearGradient>' +
+  '<radialGradient id="bkbv" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fde9db"/><stop offset=".45" stop-color="#f6d0b6"/><stop offset=".8" stop-color="#eab497"/><stop offset="1" stop-color="#d99b7e"/></radialGradient>' +
+  '<linearGradient id="bkblank" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdfbf6"/><stop offset=".6" stop-color="#efe9dd"/><stop offset="1" stop-color="#d6cdbd"/></linearGradient>' +
   '</defs>');
 function T(pts, dx, dy, k) { return pts.map(function (p) { return [(p[0] + dx) * k, (p[1] + dy) * k]; }); }
 function circ(x, y, r, fill, sw, ex) { return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" fill="' + fill + '"' + (sw ? ' stroke="' + INK + '" stroke-width="' + sw + '"' : '') + (ex || '') + '/>'; }
@@ -124,61 +126,61 @@ function virion(x, y, r, o) {
 // a small far-away virion (for swarms)
 function vdot(x, y, r, op) { return virion(x, y, r, { rot: rnd(x + y) * 60 }) + (op ? '' : ''); }
 
-// ── the sleeping newborn's head, three-quarter view looking up to the left (traced from a photo, refs: baby-c): the big
-//    skull, the fine hair, the ear (helix, antihelix, bowl, lobe), the closed eye with lashes, the soft brow, the button
-//    nose with its nostril, the lips, the round cheek, the double chin, and the swaddle. Units are the photo's pixels,
-//    centred on (340, 490). o: breath, flush (fever), blisters, mouth (0..1 open), fist (a hand at the mouth), swaddle. ──
-var BH_OUT = [[232,346],[214,366],[202,388],[197,408],[196,420],[190,430],[187,438],[192,446],[204,450],[198,458],[180,465],[173,476],[176,486],[170,494],[172,506],[182,516],[176,528],[170,542],[173,560],[184,584],[204,608],[234,628],[272,641],[320,648],[372,644],[420,632],[456,614],[486,592],[505,566],[514,530],[516,486],[510,442],[494,402],[468,368],[432,340],[388,321],[340,313],[292,318],[258,330]];
-var BH_EAR = [[412,568],[404,548],[408,530],[422,518],[442,514],[462,520],[476,536],[480,560],[473,584],[456,600],[434,605],[418,596]];
-var BH_HAIR = [[330,314],[388,321],[432,340],[468,368],[494,402],[510,442],[516,486],[514,530],[505,566],[486,592],[470,560],[480,520],[476,470],[458,420],[430,385],[396,356],[360,336]];
+// ── the sleeping newborn's head, vector style (re-drawn after the user's note: the first one came out flat). Real newborn
+//    proportions from the photos (refs baby-c, kiss-a, kiss-b): the cranium is big and round, the face sits in its lower
+//    third, the closed eyes on the head's mid-line, a button nose, a small pouting mouth, full cheeks, a tiny chin tucked
+//    into the swaddle, the ear behind the jaw at eye-to-nose height, fine hair swirling from the crown. Three-quarter view
+//    facing left. Smooth gradient shading (light top-left, soft shade at the back and under the jaw), thin warm outline.
+//    Units: the head centre at 0,0, about 340 wide and 390 tall. o: breath, flush (fever), blisters, mouth, swaddle. ──
+var BH_OUT = [[-118,-128],[-80,-178],[-20,-204],[50,-206],[115,-180],[160,-128],[180,-56],[178,20],[162,84],[130,130],[82,162],[22,184],[-38,188],[-78,174],[-104,152],[-128,124],[-150,86],[-160,46],[-152,12],[-148,-22],[-142,-72]];
+var BH_EAR = [[98,-6],[114,-26],[138,-26],[154,-2],[154,40],[142,70],[120,82],[102,68],[106,42],[98,20]];
+var BH_SW = [[-230,150],[-150,170],[-70,206],[40,206],[132,160],[196,110],[262,190],[290,400],[-280,400],[-262,230]];
+var BOUT = "#7a4a36";
 function babyHead(x, y, s, o) {
-  o = o || {}; var t = now(), br = o.breath == null ? 1 : o.breath, b = alive(t, 2, 1.6 * br, .9), g = "", i;
-  var sw = 2.4 / s;
-  // swaddle under the head (knit blanket wrapped round the neck)
-  if (o.swaddle !== false) {
-    var SW = [[120,600],[180,580],[240,640],[330,666],[430,650],[500,610],[560,640],[600,760],[560,860],[300,900],[80,860],[60,720]];
-    g += solid(SW, BLANK, sw) + '<path d="' + CR(SW, true) + '" fill="url(#bkknit)"/>' +
-      line([[200,626],[260,660],[340,680],[430,668],[510,628]], BLANKD, 3) + line([[150,700],[250,740],[380,750],[520,700]], BLANKD, 2.4) +
-      hatchBand([[100,780],[300,860],[560,820]], 26, .7) + line([[240,640],[300,700],[330,800]], INK, 1.4, ' opacity=".45"');
-  }
-  g += solid(BH_OUT, "url(#bkbskin)", sw);
-  // cheek blush and fever
-  g += ell(262, 505, 62, 50, -10, "url(#bkblush)") + (o.flush ? ell(270, 470, 150, 130, 0, "url(#bkfever)", ' opacity="' + o.flush + '"') : '');
-  // shade: back of the head and under the jaw, light on the forehead
-  g += clipTo(BH_OUT, ell(470, 480, 90, 170, 0, BSKIND, ' opacity=".35" filter="url(#bksoft)"') + ell(320, 640, 170, 40, 0, BSKIND, ' opacity=".55" filter="url(#bksoft)"') +
-    ell(290, 365, 70, 30, -20, "#fff", ' opacity=".45" filter="url(#bksoft)"') + ell(225, 470, 18, 30, 0, "#fff", ' opacity=".35" filter="url(#bksoft)"') + hatchBand([[505,450],[500,540],[470,600],[420,635]], 34, .6));
-  // fine hair: many short strands swept back
-  var hs = "";
-  for (i = 0; i < 260; i++) { var u = rnd(i + 7), v = rnd(i + 77), p = along(BH_HAIR.slice(0, 10), u), q = [lerp(p[0], 430, .05 + v * .35), lerp(p[1], 470, .05 + v * .35)];
-    var a = Math.atan2(p[1] - 470, p[0] - 430) + Math.PI * .55 + (rnd(i + 5) - .5) * .5, L = 10 + rnd(i + 11) * 16;
-    hs += '<path d="M' + f(q[0]) + ' ' + f(q[1]) + ' q' + f(Math.cos(a) * L * .5 + 3) + ' ' + f(Math.sin(a) * L * .5) + ' ' + f(Math.cos(a) * L) + ' ' + f(Math.sin(a) * L) + '" stroke="' + (i % 4 ? HAIRB : "#7a5a44") + '" stroke-width="' + f(1 + rnd(i) * .9) + '" fill="none" stroke-linecap="round" opacity="' + f(.35 + rnd(i + 2) * .45) + '"/>'; }
-  g += clipTo(BH_OUT, '<path d="' + CR(BH_HAIR, true) + '" fill="' + HAIRB + '" opacity=".22" filter="url(#bksoft)"/>' + hs);
-  // ear
-  g += solid(BH_EAR, BSKIN, sw * .9) + line([[438,530],[456,538],[462,556],[456,578],[444,590]], BSKIND, 3.2) + line([[438,530],[456,538],[462,556],[456,578],[444,590]], INK, 1.3) +
-    ell(440, 565, 12, 18, 10, "#b9765e", ' opacity=".7"') + line([[426,548],[428,570],[436,588]], INK, 1.2, ' opacity=".6"') + ell(452, 528, 12, 5, 20, "#fff", ' opacity=".35"');
-  // closed eye: the lid line, lashes, the crease and a soft brow
-  var lid = [[268,416],[286,424],[306,428],[326,425],[340,419]], lashes = "";
-  for (i = 0; i < 16; i++) { var k = i / 15, p2 = along(lid, k), la = Math.PI * .58 - k * .5 + alive(t, i, .02); lashes += '<path d="M' + f(p2[0]) + ' ' + f(p2[1]) + ' q' + f(Math.cos(la) * 4) + ' ' + f(Math.sin(la) * 6) + ' ' + f(Math.cos(la) * 3 - 3) + ' ' + f(Math.sin(la) * 11) + '" stroke="' + HAIRB + '" stroke-width="1.3" fill="none" stroke-linecap="round"/>'; }
-  g += line([[266,404],[292,410],[318,412],[340,408]], BSKIND, 3, ' opacity=".7"') + line(lid, INK, 2.4) + lashes +
-    line([[258,384],[284,382],[312,386],[336,394]], "#b78a6c", 5, ' opacity=".35"') + ell(305, 440, 40, 9, 5, BSKIND, ' opacity=".35" filter="url(#bksoft)"');
-  // nose: bridge shade, tip highlight, nostril and the ala
-  g += line([[214,392],[206,416],[196,432]], BSKIND, 4, ' opacity=".5"') + ell(200, 436, 9, 7, 0, "#fff", ' opacity=".5"') +
-    '<path d="M206 450 C214 452 224 451 230 445 C232 438 226 433 220 434" fill="none" stroke="' + INK + '" stroke-width="1.8" stroke-linecap="round"/>' +
-    ell(214, 446, 6, 3.2, -10, "#7a3e34") + ell(209, 449, 3, 1.5, 0, "#fff", ' opacity=".4"');
-  for (i = 0; i < 14; i++) g += circ(196 + rnd(i) * 26, 430 + rnd(i + 9) * 14, .9, "#fffaf0", 0, ' opacity=".8"');   // milia: tiny white spots on a newborn's nose
-  // lips and mouth
-  var mo = (o.mouth || 0) + alive(t, 5, .05 * br);
-  g += '<path d="M180 468 C188 462 198 464 206 470 C214 472 222 476 226 482 C214 486 196 486 178 483 Z" fill="url(#bklipl)" stroke="' + INK + '" stroke-width="1.6" stroke-linejoin="round" opacity=".95"/>' +
-    '<path d="M176 486 C192 ' + f(489 + mo * 6) + ' 210 ' + f(489 + mo * 6) + ' 226 484" fill="' + (mo > .1 ? "#7a3434" : "none") + '" stroke="' + INK + '" stroke-width="2" stroke-linecap="round"/>' +
-    '<path d="M178 ' + f(490 + mo * 6) + ' C186 ' + f(504 + mo * 6) + ' 206 ' + f(506 + mo * 6) + ' 222 ' + f(490 + mo * 3) + '" fill="url(#bklip)" stroke="' + INK + '" stroke-width="1.6" opacity=".95"/>' +
-    ell(196, 497 + mo * 6, 9, 3, 0, "#fff", ' opacity=".55"') + line([[198,452],[192,462]], BSKIND, 3, ' opacity=".6"') +
-    line([[232,462],[240,480],[236,496]], BSKIND, 3, ' opacity=".45"');
-  // double chin and neck creases
-  g += line([[196,600],[240,620],[300,630],[352,626]], BSKIND, 3.5, ' opacity=".8"') + line([[196,600],[240,620],[300,630],[352,626]], INK, 1.3, ' opacity=".6"') +
-    line([[230,640],[290,650],[350,648]], INK, 1.2, ' opacity=".45"') + line([[178,530],[186,546]], BSKIND, 3, ' opacity=".6"');
-  // blisters (neonatal herpes on the skin)
-  if (o.blisters) [[300,520],[312,532],[292,540],[330,560],[344,548],[250,580]].forEach(function (p, j) { if (j / 6 < o.blisters) g += vesicle(p[0], p[1], 7 + rnd(j) * 4); });
-  return place(x, y, s, G('translate(-340 ' + f(-490 + b) + ')', g));
+  o = o || {}; var t = now(), br = o.breath == null ? 1 : o.breath, b = alive(t, 2, 1.6 * br, .9), g = "", i, sw = 1.8 / s;
+  var sh = function (pts, fill, w) { return '<path d="' + CR(pts, true) + '" fill="' + fill + '" stroke="' + BOUT + '" stroke-width="' + f(w == null ? sw : w) + '" stroke-linejoin="round"/>'; };
+  var pth = function (d, col, w, ex) { return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + f(w) + '" stroke-linecap="round" stroke-linejoin="round"' + (ex || '') + '/>'; };
+  // swaddle (behind the chin)
+  if (o.swaddle !== false) g += sh(BH_SW, "url(#bkblank)", sw) + '<path d="' + CR(BH_SW, true) + '" fill="url(#bkknit)" opacity=".7"/>';
+  // the head
+  g += sh(BH_OUT, "url(#bkbv)");
+  g += clipTo(BH_OUT,
+    ell(150, 10, 70, 200, -8, "#c98366", ' opacity=".38" filter="url(#bksoft)"') +              // shade at the back of the head
+    ell(20, 196, 170, 46, 0, "#c98366", ' opacity=".45" filter="url(#bksoft)"') +              // under the jaw
+    ell(-50, -130, 90, 48, -12, "#fff", ' opacity=".55" filter="url(#bksoft)"') +              // light on the forehead
+    ell(12, 84, 66, 50, -10, "url(#bkblush)") + ell(-140, 72, 22, 30, 0, "url(#bkblush)") +       // cheeks
+    ell(-10, 50, 30, 18, -20, "#fff", ' opacity=".45" filter="url(#bksoft)"') +                 // cheek light
+    (o.flush ? ell(-30, 60, 190, 160, 0, "url(#bkfever)", ' opacity="' + o.flush + '"') : ''));
+  // hair: a soft cap and fine strands from the crown whorl
+  var hs = "", cw = [62, -168];
+  for (i = 0; i < 220; i++) { var a = -Math.PI * .95 + rnd(i + 7) * Math.PI * 1.45, L = 26 + rnd(i + 11) * 70, r0 = rnd(i + 3) * 30, sx = cw[0] + Math.cos(a) * r0, sy = cw[1] + Math.sin(a) * r0 * .6, bend = .5 + rnd(i) * .4;
+    var ex = sx + Math.cos(a) * L, ey = sy + Math.sin(a) * L * .55 + L * .25; if (ex < -90 && ey > -120) continue;
+    hs += pth('M' + f(sx) + ' ' + f(sy) + ' Q' + f(sx + Math.cos(a + bend) * L * .6) + ' ' + f(sy + Math.sin(a + bend) * L * .4) + ' ' + f(ex) + ' ' + f(ey), i % 5 ? "#6a4a36" : "#a07a5e", .7 + rnd(i + 2) * .8, ' opacity="' + f(.22 + rnd(i + 4) * .35) + '"'); }
+  g += clipTo(BH_OUT, ell(70, -150, 130, 70, 15, "#8a6248", ' opacity=".18" filter="url(#bksoft)"') + hs);
+  // the ear
+  g += sh(BH_EAR, "url(#bkbv)", sw * .9) + pth('M114 -12 C132 -14 142 2 140 28 C138 50 128 62 116 66', BOUT, 1.4) + ell(124, 30, 9, 18, 8, "#c27f66", ' opacity=".55"') + pth('M108 8 C112 24 112 40 118 52', BOUT, 1, ' opacity=".6"') + ell(132, -10, 9, 5, 20, "#fff", ' opacity=".5"');
+  // brows (faint)
+  g += pth('M-58 -36 Q-20 -46 20 -38', "#b88a6e", 4, ' opacity=".35"') + pth('M-146 -30 Q-128 -38 -110 -34', "#b88a6e", 3.4, ' opacity=".3"');
+  // closed eyes: a soft lid fold, the lid line sagging down, lashes
+  var lash = function (x0, x1, yy, sag, n) { var o2 = "", k; for (k = 0; k < n; k++) { var u = k / (n - 1), px = lerp(x0, x1, u), py = yy + sag * 4 * u * (1 - u), la = Math.PI * (.62 - u * .22);
+      o2 += pth('M' + f(px) + ' ' + f(py) + ' q' + f(Math.cos(la) * 4) + ' ' + f(Math.sin(la) * 4) + ' ' + f(Math.cos(la) * 3 - 3) + ' ' + f(Math.sin(la) * 9), "#4a3024", 1.2); } return o2; };
+  g += pth('M-54 -10 Q-16 -26 24 -14', "#d4a088", 3, ' opacity=".7"') + pth('M-52 2 Q-16 24 22 0', "#4a3024", 2.4) + lash(-48, 18, 3, 9, 13) +
+    pth('M-146 -6 Q-126 -14 -106 -6', "#d4a088", 2.4, ' opacity=".6"') + pth('M-144 4 Q-124 16 -104 6', "#4a3024", 2) + lash(-142, -106, 5, 6, 7) +
+    ell(-16, 22, 34, 8, 4, "#c98366", ' opacity=".25" filter="url(#bksoft)"');
+  // nose: soft bridge, round tip with a light, the near wing, nostrils, and milia
+  g += ell(-86, 20, 10, 34, 12, "#c98366", ' opacity=".22" filter="url(#bksoft)"') + ell(-98, 78, 22, 7, 0, "#c98366", ' opacity=".35" filter="url(#bksoft)"') + pth('M-118 66 Q-122 52 -108 46 Q-92 42 -86 58', "#d9a084", 2, ' opacity=".7"') +
+    ell(-106, 54, 6, 4, -20, "#fff", ' opacity=".55"') + pth('M-86 62 C-74 64 -74 76 -86 78', BOUT, 1.5) + ell(-98, 74, 7, 3.6, -8, "#7a3e34") + ell(-117, 72, 4, 2.6, 0, "#7a3e34", ' opacity=".8"');
+  // mouth: philtrum, upper lip with its bow, the closed line, the pout of the lower lip
+  var mo = (o.mouth || 0) * 8 + alive(t, 5, .4 * br);
+  g += pth('M-100 84 Q-98 92 -100 98', "#c98366", 2.4, ' opacity=".7"') + pth('M-90 84 Q-88 92 -88 98', "#c98366", 2, ' opacity=".5"') +
+    '<path d="M-126 106 Q-114 96 -102 100 Q-96 95 -88 98 Q-70 101 -58 110 Q-92 112 -126 108 Z" fill="url(#bklip)" stroke="' + BOUT + '" stroke-width="1.3" stroke-linejoin="round"/>' +
+    '<path d="M-126 108 Q-92 ' + f(114 + mo) + ' -58 110" fill="' + (mo > 2 ? "#7a3434" : "none") + '" stroke="#5a2a26" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<path d="M-122 ' + f(110 + mo * .6) + ' Q-94 ' + f(134 + mo) + ' -62 ' + f(112 + mo * .4) + ' Q-92 ' + f(118 + mo) + ' -122 ' + f(110 + mo * .6) + ' Z" fill="url(#bklipl)" stroke="' + BOUT + '" stroke-width="1.3"/>' +
+    ell(-92, 122 + mo, 9, 3, 0, "#fff", ' opacity=".6"') + ell(-86, 152, 22, 12, 0, "#c98366", ' opacity=".25" filter="url(#bksoft)"');
+  // the swaddle collar over the chin line
+  if (o.swaddle !== false) g += '<path d="M-236 160 Q-150 186 -70 214 Q30 226 134 170 Q180 140 206 120 L220 150 Q150 210 40 236 Q-80 240 -240 196 Z" fill="url(#bkblank)" stroke="' + BOUT + '" stroke-width="' + f(sw) + '"/>' + pth('M-200 190 Q-60 230 140 184', "#d8cfc0", 3);
+  if (o.blisters) [[10,70],[24,84],[0,92],[40,110],[56,96],[-30,140]].forEach(function (p, j) { if (j / 6 < o.blisters) g += vesicle(p[0], p[1], 7 + rnd(j) * 4); });
+  return place(x, y + b, s, g);
 }
 // one blister: a red halo, a clear dome with a highlight
 function vesicle(x, y, r, crust) {
@@ -387,10 +389,10 @@ function babyBody(x, y, s, o) {
   g += '<path d="' + CR([[170,760],[520,760],[560,1000],[500,1150],[200,1150],[140,1000]], true) + '" fill="#f3c9ad" opacity=".75" stroke="' + INK + '" stroke-width="1.6" stroke-dasharray="8 6"/>';
   for (i = 0; i < 5; i++) g += line([[190, 780 + i * 34], [350, 770 + i * 30], [510, 780 + i * 34]], "#e2b49a", 6, ' opacity=".7"');   // ribs
   g += liver(170, 880, 1.05, { red: sp > .6 });
-  g = place(0, 0, 1, g) + babyHead(340, 490, 1, { swaddle: false });
-  g += '<path d="' + CR(BH_OUT, true) + '" fill="#fff" opacity=".2"/>' + brain(350, 410, .95, { red: sp > .8 });
+  g = place(0, 0, 1, g) + babyHead(340, 440, 1, { swaddle: false });
+  g += brain(352, 350, .95, { red: sp > .8 });
   // blood route: mouth → neck → liver, and up to the brain
-  var R1 = [[200,500],[260,600],[320,700],[330,820],[300,930]], R2 = [[320,700],[380,560],[380,450]];
+  var R1 = [[250,548],[290,620],[320,700],[330,820],[300,930]], R2 = [[320,700],[380,560],[370,390]];
   g += line(R1, RED, 3, ' stroke-dasharray="6 7" opacity=".7"') + line(R2, RED, 3, ' stroke-dasharray="6 7" opacity=".7"');
   for (i = 0; i < 6; i++) { var k = clamp(sp * 1.3 - i * .1); if (k > 0) { var p = along(i % 2 ? R2 : R1, k); g += virion(p[0], p[1], 12, { rot: i * 20 }); } }
   return place(x, y, s, G('translate(-340 -800)', g));

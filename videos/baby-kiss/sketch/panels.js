@@ -5,8 +5,8 @@
     '<rect x="0" y="470" width="300" height="120" fill="url(#bklip)"/><path d="M20 590 C80 580 200 600 290 586" stroke="#2a2016" stroke-width="2" fill="none"/>' +
     '<rect x="0" y="592" width="300" height="160" fill="#f3c9ad"/>' + [0,1,2,3,4,5,6,7].map(function (i) { return '<path d="M' + (20 + i * 38) + ' 600 q10 20 0 50" stroke="#d9a184" stroke-width="2" fill="none"/>'; }).join("") +
     Z.vesicle(110, 560, 22) + Z.virion(170, 548, 20) + Z.virion(212, 600, 18) + Z.virion(132, 622, 16) + Z.virion(232, 660, 15) + Z.virion(80, 680, 14) + '</g>';
-  panel("لو حد باس طفلك… ممكن يبقى في خطر على حياته", Z.grandma(0, 30, .8, { sore: 1, part: "back" }) + Z.babyHead(455, 520, 1.12, {}) + Z.grandma(0, 30, .8, { sore: 1, part: "front" }) +
-    Z.line([[420, 330], [250, 520]], "#2a2016", 1.6) + '<circle cx="420" cy="322" r="16" fill="none" stroke="#c0392b" stroke-width="3"/>' + inset +
+  panel("لو حد باس طفلك… ممكن يبقى في خطر على حياته", Z.grandma(-60, 30, .8, { sore: 1, part: "back" }) + Z.babyHead(512, 432, 1.05, {}) + Z.grandma(-60, 30, .8, { sore: 1, part: "front" }) +
+    Z.line([[360, 330], [250, 520]], "#2a2016", 1.6) + '<circle cx="360" cy="322" r="16" fill="none" stroke="#c0392b" stroke-width="3"/>' + inset +
     lab(118, 548, 150, 430, "حباية البرد", "#c0392b") + lab(60, 640, 90, 740, "جلد البيبي", "#5e653a") + lab(212, 600, 520, 640, "فيروس الهربس", "#bd552f") + chip(520, 740, "خطر", "#c0392b"));
 })();
 // 2 the virion
@@ -57,7 +57,7 @@ panel("والفيروس ممكن يوصل للكبد والمخ", Z.babyBody(330
   panel("ممنوع البوس على الوش… واغسل إيدك الأول", Z.babyHead(280, 400, .9, {}) + no + iconBox(300, 520, 320, 240, Z.faucet(230, 70, .42, {}) + PERSON.hand([70, 230], -1.35, "open", 1, 2.6) + PERSON.hand([150, 236], -1.8, "open", -1, 2.6) + [0,1,2,3,4].map(function (i) { return '<circle cx="' + (90 + i * 18) + '" cy="' + (170 + (i % 2) * 14) + '" r="' + (8 + i % 3 * 3) + '" fill="#fff" stroke="#8fb3c9" stroke-width="1.5" opacity=".9"/>'; }).join("")));
 })();
 // 15 myth: the baby's hand goes to the mouth
-panel("البيبي بيحط إيده في بقه وعينه", Z.babyHead(380, 390, 1.0, { mouth: .3 }) + Z.babyFist(240, 430, 1.1, { virus: 1 }) + lab(280, 440, 120, 640, "فيروس على إيده", "#bd552f"));
+panel("البيبي بيحط إيده في بقه وعينه", Z.babyHead(380, 390, 1.0, { mouth: .3 }) + Z.babyFist(186, 470, 1.1, { virus: 1 }) + lab(230, 500, 120, 660, "فيروس على إيده", "#bd552f"));
 // 16 mum with a sore: mask, wash, keep breastfeeding
 (function () {
   var m = PERSON.front({ x: 320, y: 800, s: 2.7, outfit: "woman", head: { tilt: 14, turn: -.25 }, face: { eyes: .45, mouth: "smile", look: [-.2, .8] }, arms: [{ to: [300, 640], hand: "open", bend: 1 }, { to: [420, 690], hand: "open", bend: -1 }] }), h = m.joints.head;
