@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@600;700;800&family=Noto+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#d9d0bb}svg{display:block}</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../../_templates/people/person.js"></script>
+<script src="draw.js"></script>
+<script src="plan.js"></script>
+<script>
+var q = new URLSearchParams(location.search), sc = q.get("scene") || "crash", W = +(q.get("w") || 640), H = +(q.get("h") || 786), ppm = +(q.get("ppm") || 22);
+function render(u) { var V = { ppm: ppm, w: W, h: H, cx: W / 2, cy: H * .55, camY: 0 };
+  var fn = { habits: PL.sceneHabits, crash: PL.sceneCrash, junction: PL.sceneJunction, pass: PL.scenePass }[sc];
+  var s = document.getElementById("s"); s.setAttribute("width", W); s.setAttribute("height", H); s.setAttribute("viewBox", "0 0 " + W + " " + H);
+  s.innerHTML = WD.DEFS + PL.DEFS + '<g>' + fn(u, V) + '</g>'; }
+window.render = render; render(+(q.get("u") || 0));
+</script></body></html>
