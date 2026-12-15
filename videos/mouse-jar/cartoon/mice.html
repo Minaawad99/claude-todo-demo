@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@800&display=swap" rel="stylesheet"><style>body{margin:0;background:#5a4636}svg{display:block}</style></head><body>
+<svg id="s" width="1600" height="1000" viewBox="0 0 1600 1000"></svg>
+<script src="draw.js"></script>
+<script>window.__t=1.3;var t=1.3,M=MJ,s=M.DEFS+'<rect width="1600" height="1000" fill="#3b2c20"/>';
+function cap(x,y,txt){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" style="font:800 26px \'Noto Sans Arabic\';fill:#ffcf4a">'+txt+'</text>';}
+s+=M.mouse({pose:"side",x:330,y:330,s:7.5,dir:1,t:t})+cap(330,385,"ماشي على القمح");
+s+=M.mouse({pose:"sit",x:1080,y:360,s:7,dir:1,t:t,chew:1,grain:1})+cap(1080,400,"قاعد ياكل حبة قمح");
+s+=M.mouse({pose:"sleep",x:330,y:700,s:6,dir:1,t:t})+cap(330,745,"نايم");
+s+=M.mouse({pose:"up",x:760,y:960,s:6,dir:-1,t:t,look:[0,-1]})+cap(760,995,"بيبص لفوق");
+s+=M.mouse({pose:"jump",x:1060,y:950,s:4.6,dir:-1,t:t,lift:40,stretch:1})+cap(1060,995,"بينط");
+s+=M.G('translate(1380 640) scale(14)',M.kernel(0,0,-20,1))+cap(1380,720,"حبة القمح (كلوز)");
+s+=M.lid(1380,860,3)+cap(1380,960,"الغطا");
+document.getElementById("s").innerHTML=s;</script></body></html>
