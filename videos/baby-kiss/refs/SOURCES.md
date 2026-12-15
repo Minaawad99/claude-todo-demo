@@ -14,7 +14,7 @@
 - The topic video the user sent (a parenting explainer on kissing newborns) was watched for the subject only; no drawing or
   line copied.
 
-## Facts (from standard medical references; to be confirmed online before the render)
+## Facts (checked online on 2026-12-15)
 - About two in three people under 50 carry HSV-1 (WHO fact sheet, 2024: 3.8 billion, 64 %).
 - HSV-1 stays latent in the trigeminal ganglion and is reactivated by fever, stress, sun; it is shed from the lips with no
   visible sore (asymptomatic shedding).
@@ -32,3 +32,12 @@ mother in a mask, the washing hands. The newborn and the kissing close-up are fa
   (file https://cdn.pixabay.com/photo/2016/11/17/13/03/breastfeeding-1831510_1280.png). Pixabay Content License: free to use,
   no attribution needed; not redistributed on its own, so it stays in the git-ignored `img/` as `img/bf-hijab-pixabay.png`
   (download it again from the link above). The surgical mask is drawn over it.
+
+## Fact check (2026-12-15)
+- WHO herpes fact sheet: 3.8 billion people under 50 (64%) have HSV-1 (2020 estimate) → «اتنين من كل تلاتة».
+- NHS «Neonatal herpes» (nhs.uk/conditions/neonatal-herpes): a baby is most at risk in the first 6 weeks after birth; don't kiss a
+  baby if you have a cold sore; wash hands; cover cold sores.
+- MSD/Merck Manual, Neonatal HSV infection: untreated disseminated disease mortality 85% → «أكتر من 8 من كل 10».
+- CDC, Herpes simplex virus and breastfeeding: breastfeeding goes on if no lesion is on the breast and any other lesion is fully
+  covered; hand hygiene. (The mask is an extra precaution many hospital leaflets give for a cold sore near the baby, not a CDC line.)
+- Live Science, «Deadly kiss»: HSV-1 can be shed with or without a visible cold sore.
