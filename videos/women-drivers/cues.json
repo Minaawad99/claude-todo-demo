@@ -538,21 +538,20 @@
    "dur": 1
   },
   {
-   "t": 66.03,
-   "fx": "squeeze",
-   "gain": 0.18,
-   "dur": 0.8
+   "t": 65.98,
+   "file": "sfx/px-tyre-screech.mp3",
+   "gain": 0.4,
+   "from": 0.05,
+   "dur": 0.8,
+   "duck": 1
   },
   {
    "t": 66.79,
-   "fx": "boom",
-   "gain": 0.45,
-   "dur": 2.2
-  },
-  {
-   "t": 66.84,
-   "fx": "clank",
-   "gain": 0.3
+   "file": "sfx/px-car-crash.mp3",
+   "gain": 0.5,
+   "from": 0,
+   "dur": 1.69,
+   "duck": 1
   },
   {
    "t": 67.04,
@@ -595,21 +594,20 @@
    "duck": 1
   },
   {
-   "t": 72.3,
-   "fx": "squeeze",
-   "gain": 0.18,
-   "dur": 0.85
+   "t": 72.25,
+   "file": "sfx/px-tyre-screech.mp3",
+   "gain": 0.4,
+   "from": 0.05,
+   "dur": 0.85,
+   "duck": 1
   },
   {
    "t": 73.11,
-   "fx": "boom",
-   "gain": 0.45,
-   "dur": 2.2
-  },
-  {
-   "t": 73.16,
-   "fx": "clank",
-   "gain": 0.3
+   "file": "sfx/px-car-crash.mp3",
+   "gain": 0.5,
+   "from": 0,
+   "dur": 1.69,
+   "duck": 1
   },
   {
    "t": 73.36,
