@@ -45,8 +45,8 @@ paper(L(ASK) + 0.1); a(L(ASK) + 0.3, 'pop', 0.4);                               
 // ── this episode: one or two sounds per line, matched to what moves ──
 // cars = rev / motor hum; the plan crashes: tyre screech (px-tyre-screech, else a synthesized squeeze) at the late brake,
 // the hit (px-car-crash, else boom + clank), glass and debris (clink); the hook: whoosh in, taps, whoosh out
-const screech = (t, dur) => rec(t, 'tyre-screech', 0.35, 0, dur, 1.0, 'squeeze', 0.18);
-const crash = t => { rec(t, 'car-crash', 0.55, 0, 2.2, 1.0, 'boom', 0.45); a(t + 0.05, 'clank', 0.3); for (let k = 0; k < 4; k++) a(t + 0.25 + k * 0.17, 'clink', 0.16); };
+const screech = (t, dur) => rec(t - 0.05, 'tyre-screech', 0.4, 0.05, dur, 1.0, 'squeeze', 0.18);   // px-tyre-screech: sound 0.05–1.28 s
+const crash = t => { rec(t, 'car-crash', 0.5, 0, 1.69, 1.0, 'boom', 0.45); if (!has('car-crash')) a(t + 0.05, 'clank', 0.3);   // px-car-crash: impact at 0, tail to 1.69 s for (let k = 0; k < 4; k++) a(t + 0.25 + k * 0.17, 'clink', 0.16); };
 a(L(0) + 0.1, 'idle', 0.12, 2.4); a(L(1) + 0.4, 'snip', 0.3);                                  // the hook: engine, the bubble crossed
 a(L(3) + 0.2, 'motor', 0.1, 2.2); lab(4, 0.6); lab(4, 1.0);
 for (let k = 0; k < 4; k++) a(L(5) + 1.2 + k * 0.32, 'thud', 0.25);

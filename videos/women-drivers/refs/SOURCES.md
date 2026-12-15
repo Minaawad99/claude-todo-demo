@@ -27,3 +27,10 @@
 ## Drawings
 `sketch/draw.js` (module `WD`), review page `sketch/review.html` + `sketch/panels.js`, sheet `review-drawings.jpg`.
 People: the shared person kit (`videos/_templates/people/person.js`); the link-in-bio panel: `videos/_templates/link-hook/hook.js`.
+
+## Sound recordings (sent by the user from Pixabay)
+
+| file | use | slice |
+|---|---|---|
+| `sfx/px-tyre-screech.mp3` | the late hard braking before both crashes (plan view) | 0.05–1.28 s |
+| `sfx/px-car-crash.mp3` | the impact in both crashes | 0–1.69 s (impact at 0) |
