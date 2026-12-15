@@ -1,0 +1,440 @@
+/* «بوسة البيبي» — the episode's own drawings in the «اسكتش» hand after «الولادة» and «مكبس الرموش»: solid fills with volume
+   (light top-left, shade bottom-right, the «solid» rim filter), ink outline, hatching on the shade side, real shapes traced
+   from reference photos (refs/SOURCES.md): the sleeping newborn's head from a three-quarter photo, the grandmother kissing the
+   forehead from a photo of a woman kissing a newborn, lips with a cold sore from a clinical photo, the herpes virion from an
+   electron micrograph and the textbook layers, the trigeminal nerve and its ganglion from Gray's Anatomy fig. 778, the old
+   kitchen tap from a photo, the liver from an anatomy plate. Each drawing works in its own units, placed with (x, y, s). */
+var BK = (function () {
+var INK = "#2a2016", ORANGE = "#bd552f", BLUE = "#4a6f8a", OLIVE = "#5e653a", PAPER = "#eee5d0";
+var SKIN = "#eec1a3", SKIND = "#d39c7e", SKINL = "#f6d6c0", LID = "#dca68a", LIDD = "#c48a6f", PINK = "#e7a3a0", PINKD = "#cf7f7c",
+    SCL = "#f7f3ec", SCLD = "#e3d9cc", IRIS = "#8a5530", IRISD = "#4a2a15", IRISL = "#c08a4e", LASH = "#1e1712", LASHL = "#4a3a2e",
+    STEEL = "#c9cfd4", STEELD = "#8d969d", STEELL = "#f2f4f5", PAD = "#d9767a", PADD = "#b65459", BROW = "#3a2a20",
+    KER = "#b98a52", KERD = "#8c6234", KERL = "#dcb57d", CUT = "#e9c99a", CUTD = "#c79f6a", MED = "#f0dfc0",
+    MUS = "#c7685a", MUSD = "#a44c40", TARS = "#f1e6d0", TARSD = "#d8c6a2", GLAND = "#eccd7a", GLANDD = "#c9a64e", CONJ = "#e99a95";
+var DEFS = '<defs><pattern id="bkh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V6" stroke="#2a2016" stroke-width="1.1" opacity=".32"/></pattern>' +
+  '<pattern id="bkhf" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M0 0 V4" stroke="#2a2016" stroke-width=".8" opacity=".28"/></pattern>' +
+  '<radialGradient id="bkv" cx=".5" cy=".5" r=".72" fx=".3" fy=".26"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".38" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#2a2016" stop-opacity="0"/><stop offset="1" stop-color="#2a2016" stop-opacity=".42"/></radialGradient>' +
+  '<radialGradient id="bks" cx=".5" cy=".5" r=".7" fx=".32" fy=".28"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".75" stop-color="#2a2016" stop-opacity="0"/><stop offset="1" stop-color="#2a2016" stop-opacity=".22"/></radialGradient>' +
+  '<radialGradient id="bkin" cx=".5" cy=".5" r=".62"><stop offset=".55" stop-color="#2a2016" stop-opacity="0"/><stop offset="1" stop-color="#2a2016" stop-opacity=".3"/></radialGradient>' +
+  '<linearGradient id="bkmet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfcfc"/><stop offset=".35" stop-color="#d5dadd"/><stop offset=".55" stop-color="#8f989f"/><stop offset=".8" stop-color="#c6ccd0"/><stop offset="1" stop-color="#eef0f1"/></linearGradient>' +
+  '<linearGradient id="bkmetx" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eef0f1"/><stop offset=".3" stop-color="#9aa3a9"/><stop offset=".5" stop-color="#e9ecee"/><stop offset=".75" stop-color="#b9c0c5"/><stop offset="1" stop-color="#7f888f"/></linearGradient>' +
+  '<linearGradient id="bkpad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a4a6"/><stop offset=".5" stop-color="#d9767a"/><stop offset="1" stop-color="#a94b50"/></linearGradient>' +
+  '<linearGradient id="bkcu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c79a"/><stop offset=".45" stop-color="#d0864f"/><stop offset=".6" stop-color="#9c5a2c"/><stop offset="1" stop-color="#e0a16a"/></linearGradient>' +
+  '<radialGradient id="bkiris" cx=".5" cy=".5" r=".5"><stop offset=".25" stop-color="#c9924f"/><stop offset=".55" stop-color="#8a5530"/><stop offset=".88" stop-color="#5a3219"/><stop offset="1" stop-color="#2c180b"/></radialGradient>' +
+  '<radialGradient id="bkscl" cx=".55" cy=".45" r=".6"><stop offset=".4" stop-color="#2a2016" stop-opacity="0"/><stop offset="1" stop-color="#7b5a46" stop-opacity=".38"/></radialGradient>' +
+  '<radialGradient id="bkskin" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#f7d9c5"/><stop offset=".6" stop-color="#eec1a3"/><stop offset="1" stop-color="#d9a283"/></radialGradient>' +
+  '<radialGradient id="bkfade" cx=".5" cy=".5" r=".5"><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>' +
+  '<linearGradient id="bklidsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2418" stop-opacity=".55"/><stop offset="1" stop-color="#3a2418" stop-opacity="0"/></linearGradient>' +
+  '<linearGradient id="bkglass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2f38"/><stop offset=".5" stop-color="#151820"/><stop offset="1" stop-color="#2b2f38"/></linearGradient>' +
+  '<filter id="bksol" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="6" result="bl"/>' +
+  '<feOffset in="bl" dx="-5" dy="-5" result="up"/><feComposite in="SourceAlpha" in2="up" operator="out" result="sm"/><feFlood flood-color="#2a2016" flood-opacity=".45"/><feComposite in2="sm" operator="in" result="shade"/>' +
+  '<feOffset in="bl" dx="5" dy="5" result="dn"/><feComposite in="SourceAlpha" in2="dn" operator="out" result="lm"/><feFlood flood-color="#fff" flood-opacity=".42"/><feComposite in2="lm" operator="in" result="light"/>' +
+  '<feMerge><feMergeNode in="shade"/><feMergeNode in="light"/></feMerge><feComposite in2="SourceAlpha" operator="in"/></filter>' +
+  '<linearGradient id="bkfadeR" x1="0" y1="0" x2="1" y2="0"><stop offset=".55" stop-color="#eec1a3" stop-opacity="0"/><stop offset="1" stop-color="#eec1a3" stop-opacity="1"/></linearGradient>' +
+  '<filter id="bksoft"><feGaussianBlur stdDeviation="3"/></filter>' +
+  '<filter id="bkblur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="9"/></filter>' +
+  '</defs>';
+function f(n) { return (+n).toFixed(1); }
+function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+function lerp(a, b, k) { return a + (b - a) * k; }
+function rnd(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function now() { return (typeof window !== 'undefined' && window.__t) || 0; }
+function CR(pts, closed, tens) {
+  var n = pts.length, t = tens == null ? 1 : tens, d = "M" + f(pts[0][0]) + " " + f(pts[0][1]);
+  for (var i = 0; i < (closed ? n : n - 1); i++) {
+    var p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+    if (!closed) { if (i === 0) p0 = p1; if (i === n - 2) p3 = p2; }
+    var c1 = [p1[0] + (p2[0] - p0[0]) / 6 * t, p1[1] + (p2[1] - p0[1]) / 6 * t], c2 = [p2[0] - (p3[0] - p1[0]) / 6 * t, p2[1] - (p3[1] - p1[1]) / 6 * t];
+    d += " C" + f(c1[0]) + " " + f(c1[1]) + " " + f(c2[0]) + " " + f(c2[1]) + " " + f(p2[0]) + " " + f(p2[1]);
+  }
+  return d + (closed ? " Z" : "");
+}
+function shape(pts, fill, sw, ex) { return '<path d="' + CR(pts, true) + '" fill="' + fill + '" stroke="' + INK + '" stroke-width="' + (sw == null ? 2 : sw) + '" stroke-linejoin="round"' + (ex || "") + '/>'; }
+function line(pts, col, w, ex) { return '<path d="' + CR(pts, false) + '" stroke="' + col + '" stroke-width="' + (w || 2) + '" fill="none" stroke-linecap="round" stroke-linejoin="round"' + (ex || "") + '/>'; }
+var CID = 0;
+function clipTo(pts, inner) { var id = "bkc" + (++CID); return '<clipPath id="' + id + '"><path d="' + CR(pts, true) + '"/></clipPath><g clip-path="url(#' + id + ')">' + inner + '</g>'; }
+function clipD(d, inner) { var id = "bkc" + (++CID); return '<clipPath id="' + id + '"><path d="' + d + '"/></clipPath><g clip-path="url(#' + id + ')">' + inner + '</g>'; }
+function hatchBand(pts, w, op) { return '<path d="' + CR(pts, false) + '" stroke="url(#bkh)" stroke-width="' + w + '" fill="none" stroke-linecap="round" opacity="' + (op || 1) + '"/>'; }
+function vol(pts, id) { var d = CR(pts, true); return '<path d="' + d + '" fill="url(#' + (id || 'bkv') + ')" stroke="none"/>' + (id === 'bkin' ? '' : '<path d="' + d + '" fill="#000" filter="url(#bksol)"/>'); }
+function solid(pts, fill, sw, id) { return shape(pts, fill, 0) + vol(pts, id) + '<path d="' + CR(pts, true) + '" fill="none" stroke="' + INK + '" stroke-width="' + (sw == null ? 2 : sw) + '" stroke-linejoin="round"/>'; }
+function G(tr, inner, op) { return '<g' + (tr ? ' transform="' + tr + '"' : "") + (op != null && op < 1 ? ' opacity="' + op.toFixed(3) + '"' : "") + '>' + inner + '</g>'; }
+function place(x, y, s, inner, rot) { return G('translate(' + f(x) + ' ' + f(y) + ')' + (rot ? ' rotate(' + f(rot) + ')' : '') + ' scale(' + f(s) + ')', inner); }
+// a point along a Catmull-Rom polyline (approx: linear between samples)
+function along(pts, t) { var n = pts.length - 1, u = clamp(t) * n, i = Math.min(n - 1, Math.floor(u)), k = u - i; return [lerp(pts[i][0], pts[i + 1][0], k), lerp(pts[i][1], pts[i + 1][1], k)]; }
+function alongDir(pts, t) { var a = along(pts, Math.max(0, t - .01)), b = along(pts, Math.min(1, t + .01)); return Math.atan2(b[1] - a[1], b[0] - a[0]); }
+function sample(pts, n) { var d = CR(pts, false), out = []; // sample a smooth curve by re-evaluating the bezier segments
+  var segs = d.split(" C").slice(1).map(function (s) { return s.trim().split(" ").map(Number); }), p = pts[0], i, j;
+  out.push([p[0], p[1]]);
+  for (i = 0; i < segs.length; i++) { var s = segs[i]; for (j = 1; j <= n; j++) { var t = j / n, mt = 1 - t; out.push([mt * mt * mt * p[0] + 3 * mt * mt * t * s[0] + 3 * mt * t * t * s[2] + t * t * t * s[4], mt * mt * mt * p[1] + 3 * mt * mt * t * s[1] + 3 * mt * t * t * s[3] + t * t * t * s[5]]); } p = [s[4], s[5]]; }
+  return out; }
+
+// ── extra defs for this episode ──
+var BSKIN = "#f3c9ad", BSKINL = "#fbe3d2", BSKIND = "#d9a184", BLUSH = "#e98f86", HAIRB = "#4a3426",
+    WSKIN = "#e9b896", WSKINL = "#f5d3ba", WSKIND = "#c98f6d", LIPW = "#c77b78", LIPWD = "#a65a5a", GREY = "#c9c4bc", GREYD = "#8f8a83", GREYL = "#ece8e1",
+    VIR = "#d0603f", VIRD = "#8e3424", VIRL = "#f0a07c", CAPS = "#7d3b2c", NERVE = "#e8c45a", NERVED = "#b58f2d", NERVEL = "#f8e6a4",
+    RED = "#c0392b", SORE = "#d4505a", VES = "#f7eed6", CRUST = "#c98a3a", BLANK = "#f4efe6", BLANKD = "#d8cfc0";
+DEFS = DEFS.replace('</defs>',
+  '<radialGradient id="bkbskin" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="' + BSKINL + '"/><stop offset=".55" stop-color="' + BSKIN + '"/><stop offset="1" stop-color="' + BSKIND + '"/></radialGradient>' +
+  '<radialGradient id="bkwskin" cx=".55" cy=".35" r=".75"><stop offset="0" stop-color="' + WSKINL + '"/><stop offset=".6" stop-color="' + WSKIN + '"/><stop offset="1" stop-color="' + WSKIND + '"/></radialGradient>' +
+  '<radialGradient id="bkblush" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="' + BLUSH + '" stop-opacity=".55"/><stop offset="1" stop-color="' + BLUSH + '" stop-opacity="0"/></radialGradient>' +
+  '<radialGradient id="bkfever" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#d83a2a" stop-opacity=".5"/><stop offset="1" stop-color="#d83a2a" stop-opacity="0"/></radialGradient>' +
+  '<radialGradient id="bkglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
+  '<linearGradient id="bklip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98a88"/><stop offset=".55" stop-color="#c46c6d"/><stop offset="1" stop-color="#9c4a4e"/></linearGradient>' +
+  '<linearGradient id="bklipl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9585b"/><stop offset=".35" stop-color="#d98a88"/><stop offset="1" stop-color="#c26a6b"/></linearGradient>' +
+  '<radialGradient id="bkvir" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#f6c2a4"/><stop offset=".6" stop-color="' + VIRL + '"/><stop offset="1" stop-color="' + VIR + '"/></radialGradient>' +
+  '<radialGradient id="bkves" cx=".38" cy=".32" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f8efd8"/><stop offset="1" stop-color="#e2c79a"/></radialGradient>' +
+  '<linearGradient id="bknerve" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + NERVEL + '"/><stop offset=".5" stop-color="' + NERVE + '"/><stop offset="1" stop-color="' + NERVED + '"/></linearGradient>' +
+  '<radialGradient id="bkhalo" cx=".5" cy=".5" r=".5"><stop offset=".6" stop-color="' + SORE + '" stop-opacity=".55"/><stop offset="1" stop-color="' + SORE + '" stop-opacity="0"/></radialGradient>' +
+  '<pattern id="bkknit" width="10" height="8" patternUnits="userSpaceOnUse"><path d="M0 0 L5 6 L10 0" fill="none" stroke="#2a2016" stroke-width=".8" opacity=".18"/></pattern>' +
+  '<pattern id="bkgrain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#2a2016" opacity=".16"/><circle cx="5.5" cy="5" r=".7" fill="#2a2016" opacity=".12"/></pattern>' +
+  '<linearGradient id="bkmetx" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7f888f"/><stop offset=".3" stop-color="#e9ecee"/><stop offset=".55" stop-color="#a9b1b7"/><stop offset=".8" stop-color="#d5dadd"/><stop offset="1" stop-color="#6f787f"/></linearGradient>' +
+  '</defs>');
+function T(pts, dx, dy, k) { return pts.map(function (p) { return [(p[0] + dx) * k, (p[1] + dy) * k]; }); }
+function circ(x, y, r, fill, sw, ex) { return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" fill="' + fill + '"' + (sw ? ' stroke="' + INK + '" stroke-width="' + sw + '"' : '') + (ex || '') + '/>'; }
+function ell(x, y, rx, ry, rot, fill, ex) { return '<ellipse cx="' + f(x) + '" cy="' + f(y) + '" rx="' + f(rx) + '" ry="' + f(ry) + '" transform="rotate(' + f(rot || 0) + ' ' + f(x) + ' ' + f(y) + ')" fill="' + fill + '"' + (ex || '') + '/>'; }
+function soft(inner, b) { return '<g filter="url(#bksoft)"' + (b ? ' opacity="' + b + '"' : '') + '>' + inner + '</g>'; }
+function alive(t, seed, amp, sp) { return Math.sin(t * (sp || 1) * 2.1 + seed * 1.7) * amp + Math.sin(t * (sp || 1) * 1.3 + seed * 3.1) * amp * .5; }
+
+// ── the herpes virion (HSV-1), after the electron micrograph and the textbook layers: a lipid envelope (double line) studded
+//    with glycoprotein spikes, the tegument (protein granules), the icosahedral capsid (hexagonal outline, shaded facets with
+//    capsomers) and the coiled DNA inside. (x, y) centre, r outer radius. o.cut: show the inside; o.dim: asleep (faded). ──
+function virion(x, y, r, o) {
+  o = o || {}; var t = now(), sp = "", i, n = 30, rot = (o.rot != null ? o.rot : alive(t, x * .01, 6, .4)), g = "";
+  for (i = 0; i < n; i++) { var a = i / n * Math.PI * 2 + rnd(i + 3) * .08, l = r * (.2 + rnd(i) * .06), c = Math.cos(a), s = Math.sin(a), r0 = r * .96;
+    sp += '<path d="M' + f(c * r0) + ' ' + f(s * r0) + ' L' + f(c * (r0 + l)) + ' ' + f(s * (r0 + l)) + '" stroke="' + VIRD + '" stroke-width="' + f(Math.max(1, r * .045)) + '" stroke-linecap="round"/>' +
+      circ(c * (r0 + l), s * (r0 + l), r * .065, i % 3 ? VIR : "#e7b25a", Math.max(.6, r * .018)); }
+  var env = [], k;
+  for (k = 0; k < 40; k++) { var aa = k / 40 * Math.PI * 2, rr = r * (1 + .025 * Math.sin(k * 3.3)); env.push([Math.cos(aa) * rr, Math.sin(aa) * rr]); }
+  g += sp + solid(env, "url(#bkvir)", Math.max(1.2, r * .035)) + '<path d="' + CR(env.map(function (p) { return [p[0] * .91, p[1] * .91]; }), true) + '" fill="none" stroke="' + VIRD + '" stroke-width="' + f(Math.max(.7, r * .02)) + '" opacity=".7"/>';
+  // tegument granules
+  for (i = 0; i < 46; i++) { var ga = rnd(i + 40) * Math.PI * 2, gr = r * (.58 + rnd(i + 90) * .27); g += circ(Math.cos(ga) * gr, Math.sin(ga) * gr, r * (.022 + rnd(i) * .02), i % 2 ? "#b4523a" : "#e08a68"); }
+  // capsid: icosahedron seen along a 3-fold axis → a hexagon split into 6 facets
+  var hx = [], R = r * .52; for (i = 0; i < 6; i++) { var ha = Math.PI / 6 + i * Math.PI / 3; hx.push([Math.cos(ha) * R, Math.sin(ha) * R]); }
+  var fills = ["#c46a4e", "#a9533c", "#8a3f2e", "#7a3527", "#94452f", "#b85d43"];
+  for (i = 0; i < 6; i++) { var p = hx[i], q = hx[(i + 1) % 6];
+    g += '<path d="M0 0 L' + f(p[0]) + ' ' + f(p[1]) + ' L' + f(q[0]) + ' ' + f(q[1]) + ' Z" fill="' + fills[i] + '" stroke="' + INK + '" stroke-width="' + f(Math.max(.6, r * .016)) + '" stroke-linejoin="round"' + (o.cut ? ' opacity=".55"' : '') + '/>';
+    for (var u = 1; u < 4; u++) for (var v = 1; v < 4 - u + 1; v++) { var a1 = u / 4, b1 = v / 4; if (a1 + b1 > .95) continue;
+      g += circ(p[0] * a1 + q[0] * b1, p[1] * a1 + q[1] * b1, r * .035, "#e9b08e", 0, ' opacity="' + (o.cut ? .5 : .85) + '"'); } }
+  g += '<path d="M' + hx.map(function (p) { return f(p[0]) + ' ' + f(p[1]); }).join(' L') + ' Z" fill="none" stroke="' + INK + '" stroke-width="' + f(Math.max(1, r * .03)) + '" stroke-linejoin="round"/>';
+  if (o.cut) { var dna = []; for (i = 0; i < 60; i++) { var da = i * .55, dr = R * .72 * (1 - i / 75); dna.push([Math.cos(da) * dr, Math.sin(da) * dr]); }
+    g += line(dna, "#3b5a7a", Math.max(1.2, r * .03)) + line(dna.map(function (p) { return [p[0] * .9 + r * .02, p[1] * .9]; }), "#6f93b3", Math.max(.8, r * .018)); }
+  g += ell(-r * .35, -r * .42, r * .22, r * .11, -35, "#fff", ' opacity=".45"');
+  return G('translate(' + f(x) + ' ' + f(y) + ') rotate(' + f(rot) + ')', g, o.dim ? .55 : 1);
+}
+// a small far-away virion (for swarms)
+function vdot(x, y, r, op) { return virion(x, y, r, { rot: rnd(x + y) * 60 }) + (op ? '' : ''); }
+
+// ── the sleeping newborn's head, three-quarter view looking up to the left (traced from a photo, refs: baby-c): the big
+//    skull, the fine hair, the ear (helix, antihelix, bowl, lobe), the closed eye with lashes, the soft brow, the button
+//    nose with its nostril, the lips, the round cheek, the double chin, and the swaddle. Units are the photo's pixels,
+//    centred on (340, 490). o: breath, flush (fever), blisters, mouth (0..1 open), fist (a hand at the mouth), swaddle. ──
+var BH_OUT = [[232,346],[214,366],[202,388],[197,408],[196,420],[190,430],[187,438],[192,446],[204,450],[198,458],[180,465],[173,476],[176,486],[170,494],[172,506],[182,516],[176,528],[170,542],[173,560],[184,584],[204,608],[234,628],[272,641],[320,648],[372,644],[420,632],[456,614],[486,592],[505,566],[514,530],[516,486],[510,442],[494,402],[468,368],[432,340],[388,321],[340,313],[292,318],[258,330]];
+var BH_EAR = [[412,568],[404,548],[408,530],[422,518],[442,514],[462,520],[476,536],[480,560],[473,584],[456,600],[434,605],[418,596]];
+var BH_HAIR = [[330,314],[388,321],[432,340],[468,368],[494,402],[510,442],[516,486],[514,530],[505,566],[486,592],[470,560],[480,520],[476,470],[458,420],[430,385],[396,356],[360,336]];
+function babyHead(x, y, s, o) {
+  o = o || {}; var t = now(), br = o.breath == null ? 1 : o.breath, b = alive(t, 2, 1.6 * br, .9), g = "", i;
+  var sw = 2.4 / s;
+  // swaddle under the head (knit blanket wrapped round the neck)
+  if (o.swaddle !== false) {
+    var SW = [[120,600],[180,580],[240,640],[330,666],[430,650],[500,610],[560,640],[600,760],[560,860],[300,900],[80,860],[60,720]];
+    g += solid(SW, BLANK, sw) + '<path d="' + CR(SW, true) + '" fill="url(#bkknit)"/>' +
+      line([[200,626],[260,660],[340,680],[430,668],[510,628]], BLANKD, 3) + line([[150,700],[250,740],[380,750],[520,700]], BLANKD, 2.4) +
+      hatchBand([[100,780],[300,860],[560,820]], 26, .7) + line([[240,640],[300,700],[330,800]], INK, 1.4, ' opacity=".45"');
+  }
+  g += solid(BH_OUT, "url(#bkbskin)", sw);
+  // cheek blush and fever
+  g += ell(262, 505, 62, 50, -10, "url(#bkblush)") + (o.flush ? ell(270, 470, 150, 130, 0, "url(#bkfever)", ' opacity="' + o.flush + '"') : '');
+  // shade: back of the head and under the jaw, light on the forehead
+  g += clipTo(BH_OUT, ell(470, 480, 90, 170, 0, BSKIND, ' opacity=".35" filter="url(#bksoft)"') + ell(320, 640, 170, 40, 0, BSKIND, ' opacity=".55" filter="url(#bksoft)"') +
+    ell(290, 365, 70, 30, -20, "#fff", ' opacity=".45" filter="url(#bksoft)"') + ell(225, 470, 18, 30, 0, "#fff", ' opacity=".35" filter="url(#bksoft)"') + hatchBand([[505,450],[500,540],[470,600],[420,635]], 34, .6));
+  // fine hair: many short strands swept back
+  var hs = "";
+  for (i = 0; i < 260; i++) { var u = rnd(i + 7), v = rnd(i + 77), p = along(BH_HAIR.slice(0, 10), u), q = [lerp(p[0], 430, .05 + v * .35), lerp(p[1], 470, .05 + v * .35)];
+    var a = Math.atan2(p[1] - 470, p[0] - 430) + Math.PI * .55 + (rnd(i + 5) - .5) * .5, L = 10 + rnd(i + 11) * 16;
+    hs += '<path d="M' + f(q[0]) + ' ' + f(q[1]) + ' q' + f(Math.cos(a) * L * .5 + 3) + ' ' + f(Math.sin(a) * L * .5) + ' ' + f(Math.cos(a) * L) + ' ' + f(Math.sin(a) * L) + '" stroke="' + (i % 4 ? HAIRB : "#7a5a44") + '" stroke-width="' + f(1 + rnd(i) * .9) + '" fill="none" stroke-linecap="round" opacity="' + f(.35 + rnd(i + 2) * .45) + '"/>'; }
+  g += clipTo(BH_OUT, '<path d="' + CR(BH_HAIR, true) + '" fill="' + HAIRB + '" opacity=".22" filter="url(#bksoft)"/>' + hs);
+  // ear
+  g += solid(BH_EAR, BSKIN, sw * .9) + line([[438,530],[456,538],[462,556],[456,578],[444,590]], BSKIND, 3.2) + line([[438,530],[456,538],[462,556],[456,578],[444,590]], INK, 1.3) +
+    ell(440, 565, 12, 18, 10, "#b9765e", ' opacity=".7"') + line([[426,548],[428,570],[436,588]], INK, 1.2, ' opacity=".6"') + ell(452, 528, 12, 5, 20, "#fff", ' opacity=".35"');
+  // closed eye: the lid line, lashes, the crease and a soft brow
+  var lid = [[268,416],[286,424],[306,428],[326,425],[340,419]], lashes = "";
+  for (i = 0; i < 16; i++) { var k = i / 15, p2 = along(lid, k), la = Math.PI * .58 - k * .5 + alive(t, i, .02); lashes += '<path d="M' + f(p2[0]) + ' ' + f(p2[1]) + ' q' + f(Math.cos(la) * 4) + ' ' + f(Math.sin(la) * 6) + ' ' + f(Math.cos(la) * 3 - 3) + ' ' + f(Math.sin(la) * 11) + '" stroke="' + HAIRB + '" stroke-width="1.3" fill="none" stroke-linecap="round"/>'; }
+  g += line([[266,404],[292,410],[318,412],[340,408]], BSKIND, 3, ' opacity=".7"') + line(lid, INK, 2.4) + lashes +
+    line([[258,384],[284,382],[312,386],[336,394]], "#b78a6c", 5, ' opacity=".35"') + ell(305, 440, 40, 9, 5, BSKIND, ' opacity=".35" filter="url(#bksoft)"');
+  // nose: bridge shade, tip highlight, nostril and the ala
+  g += line([[214,392],[206,416],[196,432]], BSKIND, 4, ' opacity=".5"') + ell(200, 436, 9, 7, 0, "#fff", ' opacity=".5"') +
+    '<path d="M206 450 C214 452 224 451 230 445 C232 438 226 433 220 434" fill="none" stroke="' + INK + '" stroke-width="1.8" stroke-linecap="round"/>' +
+    ell(214, 446, 6, 3.2, -10, "#7a3e34") + ell(209, 449, 3, 1.5, 0, "#fff", ' opacity=".4"');
+  for (i = 0; i < 14; i++) g += circ(196 + rnd(i) * 26, 430 + rnd(i + 9) * 14, .9, "#fffaf0", 0, ' opacity=".8"');   // milia: tiny white spots on a newborn's nose
+  // lips and mouth
+  var mo = (o.mouth || 0) + alive(t, 5, .05 * br);
+  g += '<path d="M180 468 C188 462 198 464 206 470 C214 472 222 476 226 482 C214 486 196 486 178 483 Z" fill="url(#bklipl)" stroke="' + INK + '" stroke-width="1.6" stroke-linejoin="round" opacity=".95"/>' +
+    '<path d="M176 486 C192 ' + f(489 + mo * 6) + ' 210 ' + f(489 + mo * 6) + ' 226 484" fill="' + (mo > .1 ? "#7a3434" : "none") + '" stroke="' + INK + '" stroke-width="2" stroke-linecap="round"/>' +
+    '<path d="M178 ' + f(490 + mo * 6) + ' C186 ' + f(504 + mo * 6) + ' 206 ' + f(506 + mo * 6) + ' 222 ' + f(490 + mo * 3) + '" fill="url(#bklip)" stroke="' + INK + '" stroke-width="1.6" opacity=".95"/>' +
+    ell(196, 497 + mo * 6, 9, 3, 0, "#fff", ' opacity=".55"') + line([[198,452],[192,462]], BSKIND, 3, ' opacity=".6"') +
+    line([[232,462],[240,480],[236,496]], BSKIND, 3, ' opacity=".45"');
+  // double chin and neck creases
+  g += line([[196,600],[240,620],[300,630],[352,626]], BSKIND, 3.5, ' opacity=".8"') + line([[196,600],[240,620],[300,630],[352,626]], INK, 1.3, ' opacity=".6"') +
+    line([[230,640],[290,650],[350,648]], INK, 1.2, ' opacity=".45"') + line([[178,530],[186,546]], BSKIND, 3, ' opacity=".6"');
+  // blisters (neonatal herpes on the skin)
+  if (o.blisters) [[300,520],[312,532],[292,540],[330,560],[344,548],[250,580]].forEach(function (p, j) { if (j / 6 < o.blisters) g += vesicle(p[0], p[1], 7 + rnd(j) * 4); });
+  return place(x, y, s, G('translate(-340 ' + f(-490 + b) + ')', g));
+}
+// one blister: a red halo, a clear dome with a highlight
+function vesicle(x, y, r, crust) {
+  return circ(x, y, r * 1.9, "url(#bkhalo)") + circ(x, y, r, crust ? CRUST : "url(#bkves)", 1.2) + ell(x - r * .35, y - r * .4, r * .35, r * .22, -30, "#fff", ' opacity=".9"');
+}
+
+// ── the grandmother kissing (traced from a photo of a woman kissing a newborn's forehead, mirrored: refs kiss-a): her face
+//    in three-quarter view tilted down to the right, the closed eye with lashes and crease, crow's-feet, the brow, the nose
+//    pressed to the baby's forehead, the lips puckered in the kiss, the chin and jaw to the ear with a gold stud, grey hair
+//    in strands, the neck and a cardigan. Units are the photo's pixels (800 wide). o.sore: a cold sore at the lip corner. ──
+var W_FACE = [[430,134],[500,119],[570,111],[640,117],[690,140],[682,180],[666,220],[646,256],[628,286],[618,306],[613,322],[602,334],[586,336],[578,343],[566,350],[546,357],[526,361],[506,368],[480,376],[450,381],[420,372],[380,352],[344,325],[314,294],[298,264],[280,236],[262,190],[268,160],[300,148],[360,140]];
+var W_EAR = [[232,112],[262,100],[294,116],[304,152],[298,196],[288,228],[272,248],[256,240],[244,206],[232,162],[228,128]];
+var W_NECK = [[290,250],[344,325],[380,352],[420,376],[432,440],[424,520],[300,532],[236,470],[248,360]];
+var W_HAIR = [[0,0],[800,0],[800,64],[748,102],[696,140],[640,117],[570,110],[500,118],[430,132],[360,138],[312,120],[278,98],[238,98],[212,126],[200,190],[176,242],[116,272],[40,282],[0,272]];
+var W_TOP = [[0,272],[96,282],[180,306],[226,420],[290,500],[430,486],[480,530],[520,640],[0,640]];
+function grandma(x, y, s, o) {
+  o = o || {}; var t = now(), b = alive(t, 7, 1.2), g = "", i, sw = 2.4 / s;
+  if (o.part !== "front") g += solid(W_TOP, "#7d5a78", sw) + '<path d="' + CR(W_TOP, true) + '" fill="url(#bkknit)"/>' + line([[226,420],[290,500],[430,486]], "#5e4058", 8) + line([[226,420],[290,500],[430,486]], INK, 1.4) + hatchBand([[40,420],[200,520],[420,600]], 40, .6);
+  if (o.part !== "front") g += solid(W_NECK, "url(#bkwskin)", sw) + line([[300,300],[340,360],[400,400]], WSKIND, 4, ' opacity=".5"') + line([[330,420],[380,440]], WSKIND, 3, ' opacity=".5"');
+  if (o.part === "back") return place(x, y + b, s, g);
+  g += solid(W_FACE, "url(#bkwskin)", sw);
+  g += clipTo(W_FACE, ell(330, 250, 70, 110, 0, WSKIND, ' opacity=".4" filter="url(#bksoft)"') + ell(560, 160, 90, 30, -5, "#fff", ' opacity=".4" filter="url(#bksoft)"') +
+    ell(520, 300, 60, 34, -20, "#e49a8a", ' opacity=".35" filter="url(#bksoft)"') + ell(640, 230, 30, 60, 10, WSKIND, ' opacity=".35" filter="url(#bksoft)"') + hatchBand([[300,260],[350,330],[430,372]], 26, .5));
+  // ear and earring
+  g += solid(W_EAR, WSKIN, sw * .9) + line([[262,124],[284,140],[288,178],[278,212],[268,232]], WSKIND, 3, ' opacity=".8"') + line([[262,124],[284,140],[288,178],[278,212],[268,232]], INK, 1.2) +
+    ell(262, 180, 9, 20, -8, "#b47a5c", ' opacity=".6"') + circ(268, 244, 6.5, "#e2b54a", 1.2) + circ(266, 242, 2, "#fff6c8");
+  // the eye, closed: crease, lid line, lashes, crow's feet; the brow
+  var lid = [[474,232],[492,240],[512,245],[532,246],[552,241]], ls = "";
+  for (i = 0; i < 18; i++) { var k = i / 17, p = along(lid, k), la = Math.PI * .62 - k * .3; ls += '<path d="M' + f(p[0]) + ' ' + f(p[1]) + ' q' + f(Math.cos(la) * 4 - 2) + ' ' + f(Math.sin(la) * 5) + ' ' + f(Math.cos(la) * 7 - 5) + ' ' + f(Math.sin(la) * 11) + '" stroke="#3a2a20" stroke-width="1.5" fill="none" stroke-linecap="round"/>'; }
+  g += line([[470,214],[500,218],[530,222],[556,228]], WSKIND, 4, ' opacity=".7"') + line([[470,214],[500,218],[530,222],[556,228]], INK, 1.1, ' opacity=".5"') +
+    line(lid, INK, 2.4) + ls + [[466,236,452,230],[466,242,450,244],[468,248,456,256]].map(function (q) { return line([[q[0], q[1]], [q[2], q[3]]], WSKIND, 2, ' opacity=".9"'); }).join("") +
+    line([[452,192],[490,182],[530,180],[566,188]], GREYD, 7, ' opacity=".55"') + line([[452,192],[490,182],[530,180],[566,188]], "#6f6a64", 1.4, ' opacity=".6"');
+  // nose: bridge, tip, nostril, ala crease
+  g += line([[566,222],[586,262],[604,296]], WSKIND, 5, ' opacity=".45"') + ell(606, 312, 8, 6, 0, "#fff", ' opacity=".45"') +
+    '<path d="M584 324 C590 334 604 336 610 328" fill="none" stroke="' + INK + '" stroke-width="1.8"/>' + ell(594, 330, 6, 3, 10, "#6e3a30") +
+    line([[578,316],[572,330],[560,344]], WSKIND, 3, ' opacity=".7"');
+  // lips in a kiss (puckered), the mouth corner, chin
+  g += '<path d="M586 336 C576 340 568 344 564 350 C556 352 544 352 530 356 C536 348 552 340 566 338 C572 334 580 334 586 336 Z" fill="url(#bklip)" stroke="' + INK + '" stroke-width="1.6"/>' +
+    '<path d="M530 358 C540 362 552 366 562 362 C568 358 568 354 566 351 C554 354 542 356 530 358 Z" fill="url(#bklipl)" stroke="' + INK + '" stroke-width="1.6"/>' +
+    line([[536,353],[548,352],[562,350]], "#7a3434", 1.6) + ell(552, 361, 7, 2.4, -10, "#fff", ' opacity=".5"') + line([[522,360],[514,364]], INK, 1.4) +
+    line([[488,368],[470,374]], WSKIND, 3, ' opacity=".6"') + ell(470, 372, 22, 8, -10, WSKIND, ' opacity=".35" filter="url(#bksoft)"');
+  if (o.sore) g += vesicle(524, 368, 6) + vesicle(513, 373, 5) + vesicle(531, 377, 4.6) + vesicle(520, 380, 4);
+  // grey hair: the mass, then strands
+  var hs = "";
+  for (i = 0; i < 220; i++) { var u = rnd(i + 21), y0 = 6 + rnd(i + 31) * 120, x0 = 80 + u * 690, a = .25 + (u - .5) * .5 + (rnd(i) - .5) * .25, L = 60 + rnd(i + 3) * 120;
+    hs += '<path d="M' + f(x0) + ' ' + f(y0) + ' q' + f(Math.cos(a) * L * .5) + ' ' + f(Math.sin(a) * L * .5 - 10) + ' ' + f(Math.cos(a) * L) + ' ' + f(Math.sin(a) * L) + '" stroke="' + (i % 3 ? "#f4f1ec" : GREYD) + '" stroke-width="' + f(1.2 + rnd(i + 5) * 1.6) + '" fill="none" opacity="' + f(.45 + rnd(i + 6) * .5) + '"/>'; }
+  g += solid(W_HAIR, GREY, sw) + clipTo(W_HAIR, hs + ell(500, 40, 200, 40, 0, "#fff", ' opacity=".35" filter="url(#bksoft)"') + hatchBand([[150,120],[200,220],[80,270]], 40, .6));
+  return place(x, y + b, s, g);
+}
+
+// ── lips with a cold sore, from a clinical photo (refs lip-hsv3): skin round the mouth, the upper lip and its border, the
+//    upper teeth, the dark mouth, the lower teeth, the full lower lip with its vertical lines, and the sore: a cluster of
+//    clear blisters on a red base. o.sore 0..1 (0 = none), o.crust, o.shed (virions on a lip with no sore). Photo pixels. ──
+var L_UP = [[16,262],[60,212],[130,150],[220,96],[320,58],[420,42],[520,48],[620,82],[700,132],[760,190],[790,236],[694,370],[640,320],[560,272],[480,240],[400,214],[300,196],[200,206],[120,238],[44,264]];
+var L_LO = [[30,282],[160,292],[260,300],[360,322],[460,348],[560,378],[650,410],[700,446],[730,420],[680,460],[600,486],[500,502],[380,500],[262,480],[160,440],[80,378]];
+var L_MOUTH = [[44,266],[120,240],[200,208],[300,198],[400,216],[480,242],[560,274],[640,322],[694,372],[700,446],[650,410],[560,378],[460,348],[360,322],[260,300],[160,292],[40,276]];
+function lips(x, y, s, o) {
+  o = o || {}; var t = now(), g = "", i, sw = 2.6 / s;
+  if (!o.bare) g += '<rect x="-60" y="-80" width="920" height="720" fill="url(#bkwskin)"/>' + ell(400, 280, 470, 330, 0, "none", ' stroke="' + WSKIND + '" stroke-width="80" opacity=".25" filter="url(#bksoft)"');
+  g += solid(L_MOUTH, "#4a2222", sw);
+  // teeth: upper row and lower row, each tooth with its own shade
+  var up = [[200,206],[250,200],[300,198],[352,204],[400,216],[450,232],[500,248],[548,270]], tg = "";
+  for (i = 0; i < up.length - 1; i++) { var a = up[i], c = up[i + 1], h = 52 - Math.abs(i - 2.5) * 6; tg += solid([[a[0] + 2, a[1]], [c[0] - 2, c[1]], [c[0] - 4, c[1] + h], [(a[0] + c[0]) / 2, c[1] + h + 6], [a[0] + 4, a[1] + h]], "#f6f1e6", 1.4) + line([[a[0] + 8, a[1] + 8], [a[0] + 10, a[1] + h - 6]], "#fff", 3, ' opacity=".7"'); }
+  var lo = [[170,292],[230,298],[300,306],[370,322],[440,342],[510,362],[580,384],[640,408]];
+  for (i = 0; i < lo.length - 1; i++) { var a2 = lo[i], c2 = lo[i + 1]; tg += solid([[a2[0] + 2, a2[1] + 4], [c2[0] - 2, c2[1] + 4], [c2[0] - 2, c2[1] - 34], [a2[0] + 2, a2[1] - 34]], "#efe7d6", 1.3); }
+  g += clipTo(L_MOUTH, tg + ell(420, 300, 250, 40, 15, "#2a1010", ' opacity=".45" filter="url(#bksoft)"'));
+  // lips with volume and vertical lines
+  g += solid(L_UP, "url(#bklip)", sw) + solid(L_LO, "url(#bklipl)", sw);
+  var ln = "";
+  for (i = 0; i < 46; i++) { var u = i / 45, p = along([[70,250],[220,140],[420,70],[620,110],[740,200]], u), q = along([[70,262],[200,214],[400,222],[600,290],[700,370]], u);
+    ln += line([[p[0], p[1] + 10], [lerp(p[0], q[0], .5) + (rnd(i) - .5) * 8, lerp(p[1], q[1], .5)], [q[0], q[1] - 6]], LIPWD, 1, ' opacity=".35"'); }
+  for (i = 0; i < 54; i++) { var u2 = i / 53, p2 = along([[60,300],[200,320],[380,350],[560,400],[680,440]], u2), q2 = along([[100,380],[240,460],[400,492],[560,486],[660,462]], u2);
+    ln += line([[p2[0], p2[1] + 8], [lerp(p2[0], q2[0], .5) + (rnd(i + 9) - .5) * 10, lerp(p2[1], q2[1], .5)], [q2[0], q2[1] - 8]], LIPWD, 1.1, ' opacity=".35"'); }
+  g += clipTo(L_UP, ln) + clipTo(L_LO, ln) + ell(420, 430, 150, 26, 8, "#fff", ' opacity=".35" filter="url(#bksoft)"') + ell(400, 110, 140, 18, -4, "#fff", ' opacity=".3" filter="url(#bksoft)"') +
+    line([[60,212],[130,150],[220,96],[320,58],[420,42],[520,48],[620,82],[700,132]], "#fff", 3, ' opacity=".35"');
+  if (o.sore) { var k = o.sore, pts = [[182,384],[166,370],[198,368],[176,400],[204,392],[156,392],[214,378],[190,410],[150,375],[258,340],[272,350],[264,330]];
+    g += ell(184, 386, 72 * k, 50 * k, -10, "url(#bkhalo)") + ell(264, 342, 34 * k, 24 * k, 0, "url(#bkhalo)") + ell(184, 388, 46 * k, 32 * k, -10, SORE, ' opacity=".35"');
+    pts.forEach(function (p, j) { if (j / pts.length < k + .05) g += vesicle(p[0], p[1], 9 + rnd(j + 4) * 7, o.crust); }); }
+  if (o.shed) for (i = 0; i < 7; i++) g += virion(150 + i * 70 + rnd(i) * 30, 360 + rnd(i + 4) * 80 - (i * 70 > 300 ? 0 : 20), 13, {});
+  return place(x, y, s, G('translate(-400 -270)', g));
+}
+
+// ── the head in profile with the trigeminal nerve (after Gray's Anatomy fig. 778, refs gray778): the skull outline with brow,
+//    nose, lips and chin, the ear, short hair; under the skin the nerve as a yellow cable with fascicle lines: the
+//    trigeminal ganglion (a crescent in front of the ear), its three branches (to the forehead, to the cheek and upper lip,
+//    to the jaw, chin and lower lip) and their twigs. Photo pixels of the plate. o.sleep: virions asleep in the ganglion;
+//    o.travel 0..1: virions running down to the lip; o.sore: the blister on the lip; o.glow: the ganglion highlighted. ──
+var H_OUT = [[140,-30],[220,-70],[320,-62],[400,-30],[445,20],[460,80],[462,124],[472,152],[484,186],[502,214],[520,240],[512,254],[492,262],[488,282],[496,298],[480,311],[492,326],[476,346],[470,372],[478,400],[465,432],[430,450],[380,458],[340,470],[322,520],[318,600],[110,600],[105,500],[70,420],[38,330],[22,240],[30,150],[70,50]];
+var H_HAIR = [[140,-30],[220,-70],[320,-62],[400,-30],[436,6],[412,10],[350,-6],[270,2],[206,40],[160,100],[130,128],[96,120],[60,140],[40,110],[70,50]];
+var H_EAR = [[58,132],[96,116],[128,150],[132,196],[122,236],[100,258],[76,248],[66,212],[62,172]];
+var NV = {
+  v1: [[204,138],[260,128],[330,118],[390,104],[432,84],[452,50],[452,16]], v1b: [[390,104],[420,60],[430,10]], lac: [[300,122],[350,132],[378,140]],
+  v2: [[208,156],[262,174],[320,186],[380,194],[430,204],[456,214]], v2n: [[440,208],[470,232],[488,226]], v2l: [[436,210],[458,250],[476,282],[486,300]], v2l2: [[420,206],[436,252],[456,290],[470,306]],
+  sa: [[300,190],[316,236],[334,262]], v3: [[194,172],[190,230],[200,290],[220,350],[246,410],[290,438],[350,444],[410,438],[452,410],[468,370],[480,336]],
+  lin: [[196,238],[240,320],[300,388],[350,418]], buc: [[204,214],[262,264],[330,298],[400,318],[462,322]], at: [[190,188],[146,200],[112,180],[112,110],[124,60]]
+};
+var GANG = [[150,128],[176,121],[206,131],[214,150],[202,171],[178,180],[158,171],[146,150]];
+function nerve(pts, w) { return line(pts, NERVED, w + 2.4) + line(pts, NERVE, w) + line(pts.map(function (p) { return [p[0] - w * .15, p[1] - w * .2]; }), NERVEL, w * .32, ' opacity=".9"'); }
+function headNerve(x, y, s, o) {
+  o = o || {}; var t = now(), g = "", sw = 2.4 / s, i;
+  g += solid(H_OUT, "url(#bkwskin)", sw) + clipTo(H_OUT, ell(120, 300, 110, 260, 0, WSKIND, ' opacity=".35" filter="url(#bksoft)"') + ell(400, 40, 90, 50, 0, "#fff", ' opacity=".35" filter="url(#bksoft)"') +
+    ell(330, 260, 140, 150, 0, "#f6e2d2", ' opacity=".55"') + hatchBand([[60,420],[120,560],[300,590]], 40, .5));
+  // the face: eye (open, looking ahead), brow, nostril, lips line, chin crease
+  g += '<path d="M380 136 C392 128 408 130 418 140 C408 148 392 150 380 146 Z" fill="#f7f3ec" stroke="' + INK + '" stroke-width="1.6"/>' + circ(408, 139, 6.5, "#6b4a2e", 1) + circ(410, 138, 3, "#1e1712") + circ(407, 136, 1.4, "#fff") +
+    line([[378,132],[396,124],[418,134]], INK, 2) + line([[364,116],[400,106],[444,112]], "#5a4030", 6, ' opacity=".8"') + line([[392,154],[410,156]], WSKIND, 2.4) +
+    '<path d="M494 250 C486 256 478 256 474 250" fill="none" stroke="' + INK + '" stroke-width="1.8"/>' + line([[480,311],[466,312]], INK, 1.8) +
+    '<path d="M488 282 C494 290 496 296 496 298 L480 311 C484 300 486 292 488 282 Z" fill="' + LIPW + '" opacity=".7"/>' + '<path d="M480 311 L492 326 C486 334 480 338 476 340 C478 330 478 318 480 311 Z" fill="' + LIPW + '" opacity=".7"/>' + line([[470,356],[458,352]], WSKIND, 2.4);
+  // the nerve (the cut shown as a lighter window of the cheek, then the cables)
+  var NW = [[180,100],[330,90],[440,120],[470,240],[470,360],[440,446],[300,448],[200,420],[160,300],[150,160]];
+  g += '<path d="' + CR(NW, true) + '" fill="#fff" opacity=".28"/>';
+  g += nerve(NV.at, 3) + nerve(NV.lin, 4) + nerve(NV.buc, 3.4) + nerve(NV.sa, 3) + nerve(NV.v3, 6) + nerve(NV.v2n, 2.6) + nerve(NV.v2l2, 2.6) + nerve(NV.v2l, 3) + nerve(NV.v2, 6) + nerve(NV.lac, 2.6) + nerve(NV.v1b, 2.8) + nerve(NV.v1, 5.4) +
+    nerve([[150,140],[120,136],[96,128]], 7);
+  g += solid(GANG, o.glow ? "#f0b43c" : NERVE, 2) + line([[160,140],[200,148]], NERVED, 1.4) + line([[160,156],[198,162]], NERVED, 1.4) + ell(170, 140, 14, 6, -10, "#fff", ' opacity=".6"');
+  if (o.glow) g += circ(180, 150, 46, "none", 0, ' stroke="' + ORANGE + '" stroke-width="3" stroke-dasharray="7 6"');
+  if (o.sleep) g += virion(168, 150, 10, { dim: 0, rot: 10 }) + virion(192, 158, 9, { rot: 40 }) + virion(184, 138, 8, { rot: 70 });
+  if (o.travel) for (i = 0; i < 4; i++) { var k = clamp(o.travel - i * .12); if (k <= 0) continue; var path = NV.v2.slice(0, 4).concat(NV.v2l.slice(1)), p = along(path, k); g += virion(p[0], p[1], 8, { rot: i * 30 }); }
+  if (o.sore) g += vesicle(492, 322, 5) + vesicle(486, 330, 4) + vesicle(497, 331, 3.6);
+  // ear and hair on top
+  g += solid(H_EAR, WSKIN, sw * .9) + line([[78,140],[108,156],[116,196],[104,232]], WSKIND, 3) + line([[78,140],[108,156],[116,196],[104,232]], INK, 1.3) + ell(92, 192, 9, 18, 0, "#b47a5c", ' opacity=".6"');
+  var hs = ""; for (i = 0; i < 120; i++) { var u = rnd(i + 3), p2 = along(H_HAIR.slice(0, 6), u); hs += line([[p2[0], p2[1] + 4], [p2[0] - 14 - rnd(i) * 10, p2[1] + 18 + rnd(i + 1) * 26]], "#2b211b", 1.6, ' opacity=".6"'); }
+  g += solid(H_HAIR, "#3a2c24", sw) + clipTo(H_HAIR, hs + ell(300, -40, 120, 20, 0, "#fff", ' opacity=".25" filter="url(#bksoft)"'));
+  return place(x, y, s, G('translate(-270 -260)', g));
+}
+
+// ── the old kitchen tap (traced from a photo, refs faucet): the round base on the sink, the column with its rings, the two
+//    cross handles (closed), the swan-neck spout with its aerator; a drop forms at the mouth and falls; ripples below. ──
+function faucet(x, y, s, o) {
+  o = o || {}; var t = now(), g = "", ph = ((t * .55) % 1);
+  var MET = "url(#bkmetx)";
+  g += ell(0, 300, 200, 26, 0, "#2f3a44") + ell(0, 296, 190, 20, 0, "#45525e") + ell(-40, 292, 90, 8, 0, "#6f7f8d", ' opacity=".6"');   // the dark sink
+  g += solid([[-60,250],[60,250],[66,272],[-66,272]], MET, 2) + solid([[-34,120],[34,120],[38,250],[-38,250]], MET, 2) + solid([[-42,226],[42,226],[42,244],[-42,244]], MET, 2) + solid([[-40,118],[40,118],[40,132],[-40,132]], MET, 2);
+  // cross handles
+  [-1, 1].forEach(function (sd) { var cx = sd * 96, cy = 196; g += solid([[sd * 34, 190], [cx, 184], [cx, 208], [sd * 34, 214]], MET, 2) + solid([[cx - 12, 170], [cx + 12, 170], [cx + 12, 222], [cx - 12, 222]], MET, 2) +
+    solid([[cx - 6, 140], [cx + 6, 140], [cx + 4, 196], [cx - 4, 196]], MET, 1.8) + circ(cx, 138, 10, "#d8dde1", 1.8) + solid([[cx - 34, 192], [cx + 34, 192], [cx + 34, 200], [cx - 34, 200]], MET, 1.6) + circ(cx, 196, 6, "#7f8a93", 1.4); });
+  // swan neck spout
+  var SP = [[-14,120],[-18,40],[-30,-20],[-70,-56],[-130,-66],[-190,-56],[-226,-32],[-236,-6],[-212,-4],[-200,-26],[-170,-40],[-130,-44],[-86,-34],[-56,-8],[-42,40],[-40,120]];
+  g += solid(SP, MET, 2.2) + line([[-30,110],[-34,30],[-52,-20],[-100,-46],[-170,-50]], "#fff", 4, ' opacity=".6"') + solid([[-244,-10],[-206,-10],[-206,6],[-244,6]], "#9aa3a9", 2) + line([[-240,0],[-210,0]], INK, 1, ' opacity=".5"');
+  // the drop: grows at the mouth, then falls
+  var dy = ph < .6 ? 0 : (ph - .6) / .4 * 280, dr = ph < .6 ? 4 + ph / .6 * 7 : 11;
+  g += '<path d="M' + f(-225 - dr * .8) + ' ' + f(12 + dy) + ' C' + f(-225 - dr) + ' ' + f(12 + dy + dr * 1.4) + ' ' + f(-225 + dr) + ' ' + f(12 + dy + dr * 1.4) + ' ' + f(-225 + dr * .8) + ' ' + f(12 + dy) + ' C' + f(-225 + dr * .4) + ' ' + f(dy + 2) + ' ' + f(-225 - dr * .4) + ' ' + f(dy + 2) + ' ' + f(-225 - dr * .8) + ' ' + f(12 + dy) + ' Z" fill="#a9cbe0" stroke="' + INK + '" stroke-width="1.6"/>' + circ(-228, 14 + dy + dr * .3, dr * .3, "#fff", 0, ' opacity=".8"');
+  var rp = ph < .3 ? ph / .3 : 0; if (rp) g += ell(-225, 294, 20 + rp * 60, 4 + rp * 10, 0, "none", ' stroke="#a9cbe0" stroke-width="2" opacity="' + f(1 - rp) + '"');
+  return place(x, y, s, g);
+}
+
+// ── immune cells (after textbook micrographs): a neutrophil (round cell, granular cytoplasm, a nucleus of three to five
+//    lobes), antibodies (Y-shaped: two heavy and two light chains). ──
+function wcell(x, y, r, o) {
+  o = o || {}; var g = "", i, out = [];
+  for (i = 0; i < 26; i++) { var a = i / 26 * Math.PI * 2; out.push([Math.cos(a) * r * (1 + .06 * Math.sin(i * 2.7 + x)), Math.sin(a) * r * (1 + .06 * Math.cos(i * 1.9 + y))]); }
+  g += solid(out, "#eef0f6", 2) + clipTo(out, '<rect x="' + f(-r) + '" y="' + f(-r) + '" width="' + f(2 * r) + '" height="' + f(2 * r) + '" fill="url(#bkgrain)"/>');
+  [[-.35, -.1, .3], [0, .2, .28], [.32, -.05, .27], [.05, -.35, .24]].forEach(function (q) { g += ell(q[0] * r, q[1] * r, q[2] * r, q[2] * r * .78, q[0] * 60, "#7a5aa8", ' stroke="' + INK + '" stroke-width="1.2"'); });
+  g += line([[-.12 * r, 0], [0, .05 * r], [.15 * r, -.02 * r]], "#7a5aa8", r * .1) + ell(-r * .35, -r * .45, r * .25, r * .12, -30, "#fff", ' opacity=".7"');
+  return G('translate(' + f(x) + ' ' + f(y) + ')' + (o.small ? ' scale(.6)' : ''), g);
+}
+function antibody(x, y, s, rot) {
+  var g = line([[0, 0], [0, 22]], "#4a6f8a", 6) + line([[0, 0], [-16, -18]], "#4a6f8a", 6) + line([[0, 0], [16, -18]], "#4a6f8a", 6) + line([[-8, -10], [-22, -26]], "#88aac4", 4) + line([[8, -10], [22, -26]], "#88aac4", 4);
+  return G('translate(' + f(x) + ' ' + f(y) + ') rotate(' + f(rot || 0) + ') scale(' + f(s) + ')', g);
+}
+
+// ── the spark on a wet tile floor vs. on dry paper (the analogy, drawn from photos of a tiled floor and a paper stack):
+//    tiles in perspective with grout, a puddle with reflections, the spark (a hot core and rays); paper sheets with their
+//    curled corners, and flames (layered tongues, hot core) with smoke. ──
+function tiles(w, h) { var g = '<rect x="0" y="0" width="' + w + '" height="' + h + '" fill="#d9d2c4"/>', i;
+  for (i = 0; i <= 10; i++) g += line([[w / 2 + (i - 5) * 30, 0], [w / 2 + (i - 5) * 130, h]], "#b3a994", 2);
+  for (i = 0; i < 7; i++) { var yy = h * Math.pow(i / 6, 1.6); g += line([[0, yy], [w, yy]], "#b3a994", 2); }
+  return g; }
+function spark(x, y, r) { var g = circ(x, y, r * 1.8, "url(#bkglow)"), i; for (i = 0; i < 10; i++) { var a = i / 10 * Math.PI * 2 + now() * 2; g += line([[x + Math.cos(a) * r * .4, y + Math.sin(a) * r * .4], [x + Math.cos(a) * r * (1.1 + rnd(i) * .6), y + Math.sin(a) * r * (1.1 + rnd(i) * .6)]], i % 2 ? "#f2b632" : "#e85a2a", 3); }
+  return g + circ(x, y, r * .38, "#fff6c8", 1.4); }
+function wetFloor(x, y, s, o) {
+  o = o || {}; var g = tiles(640, 420), out = o.out || 0;
+  var PU = [[120,220],[220,180],[380,186],[520,230],[540,300],[440,350],[260,356],[120,320],[90,270]];
+  g += solid(PU, "#8fb3c9", 2, "bks") + '<path d="' + CR(PU, true) + '" fill="#a9cbe0" opacity=".5"/>' + ell(300, 230, 120, 16, -4, "#fff", ' opacity=".55"') + ell(420, 300, 60, 8, -4, "#fff", ' opacity=".4"');
+  g += out < 1 ? spark(320, 250 - (1 - out) * 120, 30 * (1 - out * .7)) : '';
+  if (out > .3) for (var i = 0; i < 3; i++) g += line([[300 + i * 20, 230 - out * 40], [292 + i * 20, 190 - out * 60], [306 + i * 20, 150 - out * 70]], "#c9c3b8", 4, ' opacity="' + f(1 - out * .5) + '"');
+  return place(x, y, s, g);
+}
+function paperFire(x, y, s, o) {
+  o = o || {}; var g = "", k = o.fire == null ? 1 : o.fire, t = now(), i;
+  for (i = 0; i < 5; i++) { var yy = 300 - i * 14, dx = (rnd(i) - .5) * 30; g += solid([[100 + dx, yy], [480 + dx, yy - 20], [540 + dx, yy + 30], [160 + dx, yy + 52]], i % 2 ? "#f6f1e4" : "#ece4d0", 1.8) + line([[150 + dx, yy + 26], [440 + dx, yy + 6]], "#b9ae98", 1.2); }
+  if (k > 0) { var FL = function (cx, h, w, c, sd) { var sway = Math.sin(t * 6 + sd) * w * .15; return '<path d="M' + f(cx - w) + ' 260 C' + f(cx - w) + ' ' + f(260 - h * .4) + ' ' + f(cx - w * .2 + sway) + ' ' + f(260 - h * .6) + ' ' + f(cx + sway) + ' ' + f(260 - h) + ' C' + f(cx + w * .3 + sway) + ' ' + f(260 - h * .6) + ' ' + f(cx + w) + ' ' + f(260 - h * .4) + ' ' + f(cx + w) + ' 260 Z" fill="' + c + '" stroke="' + INK + '" stroke-width="1.6"/>'; };
+    g += FL(320, 250 * k, 150, "#e85a2a", 1) + FL(250, 180 * k, 80, "#f08a2a", 2) + FL(400, 200 * k, 80, "#f08a2a", 3) + FL(320, 170 * k, 90, "#f6b632", 4) + FL(320, 90 * k, 50, "#fff0a8", 5);
+    for (i = 0; i < 4; i++) g += circ(200 + i * 70, 60 - ((t * 40 + i * 30) % 80), 8 + i * 2, "#8a8378", 0, ' opacity=".35"'); }
+  return place(x, y, s, g);
+}
+
+// ── a newborn lying on its back, three-quarter (the head as above, the body in a sleepsuit from the same photo), with a
+//    see-through cut: the brain inside the skull (lobes and folds), the liver under the right ribs (traced from an anatomy
+//    plate: the big right lobe, the left lobe, the falciform notch, the gallbladder), blood vessels; o.spread 0..1 red
+//    virions travel to the liver and brain; o.red: the organs inflamed. ──
+var LIV = [[0,30],[30,-10],[110,-30],[200,-26],[250,-10],[300,0],[340,20],[300,40],[230,70],[150,110],[80,150],[30,150],[6,110]];
+function liver(x, y, s, o) { o = o || {};
+  var g = solid(LIV, o.red ? "#b8323a" : "#a8443e", 2.4 / s) + line([[150,-26],[160,40],[150,110]], "#6e2523", 2.4) + ell(120, 70, 60, 30, -20, "#fff", ' opacity=".25" filter="url(#bksoft)"') +
+    solid([[96,128],[120,108],[146,116],[136,152],[110,158]], "#8db06a", 1.6) + hatchBand([[20,120],[100,150],[220,80]], 22, .6);
+  return place(x, y, s, g); }
+var BRAIN = [[-120,10],[-112,-40],[-70,-80],[0,-96],[70,-84],[116,-46],[124,0],[100,40],[40,56],[-20,58],[-80,50]];
+function brain(x, y, s, o) { o = o || {}; var g = solid(BRAIN, o.red ? "#e08a8a" : "#e8b8b0", 2.4 / s), i;
+  for (i = 0; i < 9; i++) g += line([[-100 + i * 24, -60 + rnd(i) * 20], [-90 + i * 24 + rnd(i + 3) * 10, -20 + rnd(i + 1) * 20], [-100 + i * 24, 20 + rnd(i + 2) * 20], [-92 + i * 24, 44]], "#b36f6a", 2);
+  g += line([[-100,8],[-40,-4],[30,-2],[110,10]], "#9a5550", 2.4) + ell(-30, -60, 50, 14, -10, "#fff", ' opacity=".35"');
+  return place(x, y, s, g); }
+var BODY = [[150,600],[240,640],[330,664],[430,652],[520,620],[600,700],[640,860],[620,1060],[560,1240],[300,1260],[120,1200],[70,1000],[80,780]];
+function babyBody(x, y, s, o) {
+  o = o || {}; var g = "", sp = o.spread || 0, i;
+  g += solid(BODY, "#f2ede4", 2.4 / s) + '<path d="' + CR(BODY, true) + '" fill="url(#bkknit)"/>' + line([[340,670],[345,900],[350,1220]], "#cfc5b4", 3) + hatchBand([[560,700],[620,900],[580,1200]], 40, .6);
+  for (i = 0; i < 9; i++) g += circ(342, 720 + i * 50, 5, "#e5ddd0", 1);
+  // the see-through window over the trunk
+  g += '<path d="' + CR([[170,760],[520,760],[560,1000],[500,1150],[200,1150],[140,1000]], true) + '" fill="#f3c9ad" opacity=".75" stroke="' + INK + '" stroke-width="1.6" stroke-dasharray="8 6"/>';
+  for (i = 0; i < 5; i++) g += line([[190, 780 + i * 34], [350, 770 + i * 30], [510, 780 + i * 34]], "#e2b49a", 6, ' opacity=".7"');   // ribs
+  g += liver(170, 880, 1.05, { red: sp > .6 });
+  g = place(0, 0, 1, g) + babyHead(340, 490, 1, { swaddle: false });
+  g += '<path d="' + CR(BH_OUT, true) + '" fill="#fff" opacity=".2"/>' + brain(350, 410, .95, { red: sp > .8 });
+  // blood route: mouth → neck → liver, and up to the brain
+  var R1 = [[200,500],[260,600],[320,700],[330,820],[300,930]], R2 = [[320,700],[380,560],[380,450]];
+  g += line(R1, RED, 3, ' stroke-dasharray="6 7" opacity=".7"') + line(R2, RED, 3, ' stroke-dasharray="6 7" opacity=".7"');
+  for (i = 0; i < 6; i++) { var k = clamp(sp * 1.3 - i * .1); if (k > 0) { var p = along(i % 2 ? R2 : R1, k); g += virion(p[0], p[1], 12, { rot: i * 20 }); } }
+  return place(x, y, s, G('translate(-340 -800)', g));
+}
+
+// ── the six-week calendar (a flat chart): a spiral-bound sheet, 6 rows of 7 days, filled day by day; a baby on top. ──
+function calendar(x, y, s, o) {
+  o = o || {}; var k = o.fill == null ? 1 : o.fill, g = "", i;
+  g += '<rect x="-224" y="-244" width="460" height="520" rx="10" fill="#2a2016" opacity=".18"/><rect x="-230" y="-250" width="460" height="520" rx="10" fill="#f7f3ea" stroke="' + INK + '" stroke-width="2.4"/><path d="M-220 -250 H220 A10 10 0 0 1 230 -240 V-170 H-230 V-240 A10 10 0 0 1 -220 -250 Z" fill="#bd552f" stroke="' + INK + '" stroke-width="2.4"/><text x="0" y="-196" text-anchor="middle" style="font:800 34px \'Noto Sans Arabic\';fill:#fbf8f1">أول ٦ أسابيع</text>';
+  for (i = 0; i < 9; i++) g += '<rect x="' + (-200 + i * 50) + '" y="-268" width="10" height="34" rx="5" fill="#8d969d" stroke="' + INK + '" stroke-width="1.4"/>';
+  for (i = 0; i < 42; i++) { var r = Math.floor(i / 7), c = i % 7, on = i / 42 < k;
+    g += '<rect x="' + (-205 + c * 59) + '" y="' + (-150 + r * 68) + '" width="52" height="60" rx="6" fill="' + (on ? "#e7a38f" : "#efe8da") + '" stroke="' + INK + '" stroke-width="1.4"/>' + (on ? '<path d="M' + (-195 + c * 59) + ' ' + (-130 + r * 68) + ' l14 16 l20 -28" stroke="#c0392b" stroke-width="3.4" fill="none"/>' : ''); }
+  for (i = 0; i < 6; i++) g += '<text x="-222" y="' + (-112 + i * 68) + '" style="font:800 20px \'Noto Sans Arabic\';fill:#2a2016" text-anchor="end">' + (i + 1) + '</text>';
+  return place(x, y, s, g);
+}
+
+// ── a tiny swaddled newborn for counts (the same head, small) ──
+function babyIcon(x, y, s, grey) { return G('', babyHead(x, y, s, { breath: 0 }), grey ? .3 : 1); }
+
+// ── the newborn's fist at its mouth (traced from a photo of a newborn's hand by its face, refs baby-a): the plump fist with
+//    four curled fingers, their knuckle dimples and tiny nails, the thumb tucked, wrist creases, a sleeve cuff. ──
+function babyFist(x, y, s, o) {
+  o = o || {}; var g = "", i;
+  g += solid([[-120,70],[-60,40],[-10,48],[10,90],[-20,130],[-120,140]], "#f2ede4", 2) + '<path d="M-120 70 L-60 40 L-10 48 L10 90 L-20 130 L-120 140 Z" fill="url(#bkknit)"/>';
+  var FI = [[-20,48],[10,10],[48,-6],[86,0],[104,24],[106,58],[92,86],[60,100],[20,104],[-6,92]];
+  g += solid(FI, "url(#bkbskin)", 2);
+  for (i = 0; i < 4; i++) { var cx = 40 + i * 16, cy = 18 + i * 14; g += line([[cx - 20, cy - 6], [cx + 6, cy + 2], [cx + 22, cy + 14]], BSKIND, 2.6) + ell(cx + 22, cy + 10, 6, 4, 30, "#f7ddd0", ' stroke="' + INK + '" stroke-width="1"'); }
+  g += line([[20,30],[30,60],[50,80]], BSKIND, 3) + line([[-4,70],[0,96]], BSKIND, 2.4) + line([[-10,60],[-6,84]], BSKIND, 2) + ell(50, 14, 22, 8, -20, "#fff", ' opacity=".5"');
+  if (o.virus) for (i = 0; i < 4; i++) g += virion(20 + i * 24, 36 + rnd(i) * 44, 12, { rot: i * 33 });
+  return place(x, y, s, g);
+}
+
+// ── a surgical face mask over the kit's head (three pleats, ear loops) ──
+function mask(cx, cy, w) { var h = w * .62;
+  return '<path d="M' + f(cx - w / 2) + ' ' + f(cy - h * .4) + ' C' + f(cx - w * .2) + ' ' + f(cy - h * .55) + ' ' + f(cx + w * .2) + ' ' + f(cy - h * .55) + ' ' + f(cx + w / 2) + ' ' + f(cy - h * .4) + ' L' + f(cx + w * .46) + ' ' + f(cy + h * .3) + ' C' + f(cx + w * .2) + ' ' + f(cy + h * .6) + ' ' + f(cx - w * .2) + ' ' + f(cy + h * .6) + ' ' + f(cx - w * .46) + ' ' + f(cy + h * .3) + ' Z" fill="#cfe3ee" stroke="' + INK + '" stroke-width="1.6"/>' +
+    [-.15, .05, .25].map(function (k) { return line([[cx - w * .45, cy + h * k], [cx, cy + h * (k + .04)], [cx + w * .45, cy + h * k]], "#8fb3c9", 1.6); }).join("") + line([[cx - w / 2, cy - h * .3], [cx - w * .62, cy - h * .1]], "#e9f1f5", 2.4) + line([[cx + w / 2, cy - h * .3], [cx + w * .62, cy - h * .1]], "#e9f1f5", 2.4); }
+
+// ── the digital thermometer (from a photo): the white body, the grey display with the reading, the button, the steel tip ──
+function thermo(x, y, s, rot, txt) {
+  var g = solid([[-20,-150],[20,-150],[24,60],[8,120],[-8,120],[-24,60]], "#f4f2ec", 2) + solid([[-14,-120],[14,-120],[14,-40],[-14,-40]], "#b7c4b0", 1.6) + solid([[-6,110],[6,110],[5,150],[-5,150]], "#c9cfd4", 1.6) + circ(0, 0, 9, "#4a6f8a", 1.4) +
+    '<text transform="translate(5 -80) rotate(90)" text-anchor="middle" style="font:800 22px \'Noto Serif\';fill:#c0392b">' + (txt || "38.5°") + '</text>';
+  return G('translate(' + f(x) + ' ' + f(y) + ') rotate(' + f(rot || 0) + ') scale(' + f(s) + ')', g);
+}
+
+return { DEFS: DEFS, C: { INK: INK, ORANGE: ORANGE, BLUE: BLUE, OLIVE: OLIVE, RED: RED, VIR: VIR, NERVE: NERVE }, f: f, CR: CR, line: line, solid: solid, shape: shape, place: place, G: G, circ: circ, ell: ell, rnd: rnd, alive: alive,
+  virion: virion, babyHead: babyHead, vesicle: vesicle, grandma: grandma, lips: lips, clipTo: clipTo, hatchBand: hatchBand, vol: vol, headNerve: headNerve, faucet: faucet, wcell: wcell, antibody: antibody, wetFloor: wetFloor, paperFire: paperFire, babyBody: babyBody, liver: liver, brain: brain, calendar: calendar, babyIcon: babyIcon, babyFist: babyFist, mask: mask, thermo: thermo, spark: spark };
+})();
