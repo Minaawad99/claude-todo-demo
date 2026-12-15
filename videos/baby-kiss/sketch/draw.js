@@ -279,30 +279,51 @@ var NV = {
 };
 var GANG = [[150,128],[176,121],[206,131],[214,150],[202,171],[178,180],[158,171],[146,150]];
 function nerve(pts, w) { return line(pts, NERVED, w + 2.4) + line(pts, NERVE, w) + line(pts.map(function (p) { return [p[0] - w * .15, p[1] - w * .2]; }), NERVEL, w * .32, ' opacity=".9"'); }
+// the head itself, redrawn after the user's note (the first one looked like a mannequin): an adult profile with the
+// canonical proportions (eyes at mid-height, the ear between brow and nose base, the skull deeper than the face), vector
+// shading, full hair in locks, the eye with lid and lashes, the nostril wing, coloured lips, the jaw and the neck.
+// Units: head centre 0,0; crown -230, chin 200. The Gray nerve paths are mapped into it (ganglion just in front of the ear).
+var HP_OUT = [[-20,-232],[60,-222],[122,-190],[160,-142],[178,-90],[188,-44],[181,-24],[187,0],[204,28],[226,52],[232,62],[222,74],[204,80],[196,84],[201,96],[204,104],[194,112],[202,122],[198,132],[186,142],[192,160],[196,176],[186,196],[160,208],[118,214],[96,224],[88,262],[84,330],[-112,330],[-104,250],[-118,186],[-170,130],[-206,60],[-218,-20],[-210,-100],[-172,-170],[-110,-214]];
+var HP_HAIR = [[-24,-248],[64,-240],[132,-206],[176,-150],[172,-128],[148,-150],[110,-176],[60,-188],[20,-170],[-14,-140],[-40,-96],[-60,-60],[-94,-40],[-134,-20],[-170,40],[-196,96],[-214,40],[-226,-30],[-216,-112],[-176,-182],[-110,-230]];
+var HP_EAR = [[-34,-30],[-6,-40],[16,-26],[22,4],[16,40],[6,70],[-8,92],[-26,94],[-36,76],[-30,50],[-40,20],[-44,-6]];
+function hpm(pts) { return pts.map(function (p) { return [40 + .508 * (p[0] - 175), -5 + .714 * (p[1] - 150)]; }); }
 function headNerve(x, y, s, o) {
-  o = o || {}; var t = now(), g = "", sw = 2.4 / s, i;
-  g += solid(H_OUT, "url(#bkwskin)", sw) + clipTo(H_OUT, ell(120, 300, 110, 260, 0, WSKIND, ' opacity=".35" filter="url(#bksoft)"') + ell(400, 40, 90, 50, 0, "#fff", ' opacity=".35" filter="url(#bksoft)"') +
-    ell(330, 260, 140, 150, 0, "#f6e2d2", ' opacity=".55"') + hatchBand([[60,420],[120,560],[300,590]], 40, .5));
-  // the face: eye (open, looking ahead), brow, nostril, lips line, chin crease
-  g += '<path d="M380 136 C392 128 408 130 418 140 C408 148 392 150 380 146 Z" fill="#f7f3ec" stroke="' + INK + '" stroke-width="1.6"/>' + circ(408, 139, 6.5, "#6b4a2e", 1) + circ(410, 138, 3, "#1e1712") + circ(407, 136, 1.4, "#fff") +
-    line([[378,132],[396,124],[418,134]], INK, 2) + line([[364,116],[400,106],[444,112]], "#5a4030", 6, ' opacity=".8"') + line([[392,154],[410,156]], WSKIND, 2.4) +
-    '<path d="M494 250 C486 256 478 256 474 250" fill="none" stroke="' + INK + '" stroke-width="1.8"/>' + line([[480,311],[466,312]], INK, 1.8) +
-    '<path d="M488 282 C494 290 496 296 496 298 L480 311 C484 300 486 292 488 282 Z" fill="' + LIPW + '" opacity=".7"/>' + '<path d="M480 311 L492 326 C486 334 480 338 476 340 C478 330 478 318 480 311 Z" fill="' + LIPW + '" opacity=".7"/>' + line([[470,356],[458,352]], WSKIND, 2.4);
-  // the nerve (the cut shown as a lighter window of the cheek, then the cables)
-  var NW = [[180,100],[330,90],[440,120],[470,240],[470,360],[440,446],[300,448],[200,420],[160,300],[150,160]];
-  g += '<path d="' + CR(NW, true) + '" fill="#fff" opacity=".28"/>';
-  g += nerve(NV.at, 3) + nerve(NV.lin, 4) + nerve(NV.buc, 3.4) + nerve(NV.sa, 3) + nerve(NV.v3, 6) + nerve(NV.v2n, 2.6) + nerve(NV.v2l2, 2.6) + nerve(NV.v2l, 3) + nerve(NV.v2, 6) + nerve(NV.lac, 2.6) + nerve(NV.v1b, 2.8) + nerve(NV.v1, 5.4) +
-    nerve([[150,140],[120,136],[96,128]], 7);
-  g += solid(GANG, o.glow ? "#f0b43c" : NERVE, 2) + line([[160,140],[200,148]], NERVED, 1.4) + line([[160,156],[198,162]], NERVED, 1.4) + ell(170, 140, 14, 6, -10, "#fff", ' opacity=".6"');
-  if (o.glow) g += circ(180, 150, 46, "none", 0, ' stroke="' + ORANGE + '" stroke-width="3" stroke-dasharray="7 6"');
-  if (o.sleep) g += virion(168, 150, 10, { dim: 0, rot: 10 }) + virion(192, 158, 9, { rot: 40 }) + virion(184, 138, 8, { rot: 70 });
-  if (o.travel) for (i = 0; i < 4; i++) { var k = clamp(o.travel - i * .12); if (k <= 0) continue; var path = NV.v2.slice(0, 4).concat(NV.v2l.slice(1)), p = along(path, k); g += virion(p[0], p[1], 8, { rot: i * 30 }); }
-  if (o.sore) g += vesicle(492, 322, 5) + vesicle(486, 330, 4) + vesicle(497, 331, 3.6);
-  // ear and hair on top
-  g += solid(H_EAR, WSKIN, sw * .9) + line([[78,140],[108,156],[116,196],[104,232]], WSKIND, 3) + line([[78,140],[108,156],[116,196],[104,232]], INK, 1.3) + ell(92, 192, 9, 18, 0, "#b47a5c", ' opacity=".6"');
-  var hs = ""; for (i = 0; i < 120; i++) { var u = rnd(i + 3), p2 = along(H_HAIR.slice(0, 6), u); hs += line([[p2[0], p2[1] + 4], [p2[0] - 14 - rnd(i) * 10, p2[1] + 18 + rnd(i + 1) * 26]], "#2b211b", 1.6, ' opacity=".6"'); }
-  g += solid(H_HAIR, "#3a2c24", sw) + clipTo(H_HAIR, hs + ell(300, -40, 120, 20, 0, "#fff", ' opacity=".25" filter="url(#bksoft)"'));
-  return place(x, y, s, G('translate(-270 -260)', g));
+  o = o || {}; var g = "", sw = 1.9 / s, i, OUT = "#7a4a36";
+  var sh = function (pts, fill, w) { return '<path d="' + CR(pts, true) + '" fill="' + fill + '" stroke="' + OUT + '" stroke-width="' + f(w == null ? sw : w) + '" stroke-linejoin="round"/>'; };
+  // shirt collar and shoulders below the neck
+  g += sh([[-260,300],[-140,270],[66,300],[150,320],[240,420],[-280,420]], "#7f97a6") + line([[-140,272],[-40,330],[66,300]], "#61798a", 3);
+  g += sh(HP_OUT, "url(#bkwskin)") + clipTo(HP_OUT,
+    ell(-120, 40, 110, 240, 0, WSKIND, ' opacity=".35" filter="url(#bksoft)"') + ell(80, 250, 100, 60, 0, WSKIND, ' opacity=".5" filter="url(#bksoft)"') +
+    ell(110, -140, 60, 30, -20, "#fff", ' opacity=".3" filter="url(#bksoft)"') + ell(140, 60, 40, 30, 0, "#e49a8a", ' opacity=".35" filter="url(#bksoft)"') +
+    ell(70, 190, 120, 24, 0, WSKIND, ' opacity=".45" filter="url(#bksoft)"') + ell(200, -40, 14, 30, 0, WSKIND, ' opacity=".35" filter="url(#bksoft)"'));
+  // the jaw line with the shade under it, and the throat
+  g += line([[-12,104],[40,160],[110,200],[160,206]], OUT, 1.4, ' opacity=".55"') + clipTo(HP_OUT, '<path d="M-20 110 L40 166 L112 206 L170 210 L170 260 L-20 260 Z" fill="' + WSKIND + '" opacity=".35" filter="url(#bksoft)"/>') + line([[90,232],[96,270]], WSKIND, 3, ' opacity=".6"');
+  // a lighter window where the cheek is "opened" to show the nerve
+  var NW = hpm([[180,100],[330,90],[440,120],[470,240],[470,360],[440,446],[300,448],[200,420],[160,300],[150,160]]);
+  g += '<path d="' + CR(NW, true) + '" fill="#fff" opacity=".3" stroke="' + OUT + '" stroke-width="1.2" stroke-dasharray="6 6" stroke-opacity=".5"/>';
+  var nv = function (k, w) { return nerve(hpm(NV[k]), w); };
+  g += nv("at", 2.2) + nv("lin", 2.6) + nv("buc", 2.4) + nv("sa", 2) + nv("v3", 4) + nv("v2n", 1.8) + nv("v2l2", 1.8) + nv("v2l", 2.2) + nv("v2", 4) + nv("lac", 1.8) + nv("v1b", 2) + nv("v1", 3.8) + nerve(hpm([[150,140],[120,136],[96,128]]), 4.6);
+  var GG = hpm(GANG);
+  g += solid(GG, o.glow ? "#f0b43c" : NERVE, 1.8) + ell(36, -12, 9, 4, -10, "#fff", ' opacity=".6"');
+  if (o.glow) g += circ(40, -6, 34, "none", 0, ' stroke="' + ORANGE + '" stroke-width="3" stroke-dasharray="7 6"');
+  if (o.sleep) g += virion(32, -6, 8, { rot: 10 }) + virion(48, -2, 7, { rot: 40 }) + virion(44, -16, 6, { rot: 70 });
+  if (o.travel) for (i = 0; i < 4; i++) { var k = clamp(o.travel - i * .12); if (k <= 0) continue; var path = hpm(NV.v2.slice(0, 4).concat(NV.v2l.slice(1))), p = along(path, k); g += virion(p[0], p[1], 7, { rot: i * 30 }); }
+  // the eye in profile: the lid fold, the eye wedge with iris, lashes, brow
+  g += '<path d="M150 -22 C160 -32 174 -32 182 -22 C174 -14 160 -12 150 -18 Z" fill="#f7f3ec" stroke="' + OUT + '" stroke-width="1.4"/>' + ell(172, -22, 5, 7, 0, "#6b4a2e") + circ(174, -22, 2.6, "#1e1712") + circ(172, -24, 1.2, "#fff") +
+    line([[148,-24],[164,-34],[184,-24]], "#2a1a12", 2.2) + [0,1,2,3,4].map(function (j) { return line([[166 + j * 4, -32], [170 + j * 5, -40]], "#2a1a12", 1.1); }).join("") +
+    line([[150,-38],[166,-44],[184,-38]], WSKIND, 2.4, ' opacity=".7"') + line([[136,-56],[160,-66],[190,-58]], "#4a3226", 6, ' opacity=".85"') + line([[156,-10],[176,-6]], WSKIND, 2, ' opacity=".6"');
+  // nose wing and nostril, the smile line
+  g += '<path d="M196 70 C186 64 182 76 190 82 C198 84 206 80 206 80" fill="none" stroke="' + OUT + '" stroke-width="1.6"/>' + ell(202, 78, 5, 2.4, 10, "#6e3a30") + line([[186,70],[176,96],[180,118]], WSKIND, 2.4, ' opacity=".6"');
+  // lips
+  g += '<path d="M196 84 C202 92 204 98 204 104 L194 111 C190 102 190 92 196 84 Z" fill="url(#bklip)" opacity=".9"/><path d="M194 112 L202 122 C200 130 194 136 188 138 C186 128 188 118 194 112 Z" fill="url(#bklipl)" opacity=".9"/>' + line([[194,112],[180,112]], "#5a2a26", 1.8);
+  if (o.sore) g += vesicle(201, 126, 4.6) + vesicle(195, 132, 3.8) + vesicle(203, 134, 3.2);
+  // the ear: rim, inner fold, bowl, tragus, lobe
+  g += sh(HP_EAR, "url(#bkwskin)", sw * .9) + line([[-26,-22],[0,-26],[10,0],[4,36],[-6,60]], OUT, 1.3) + ell(-14, 30, 9, 18, 0, "#b47a5c", ' opacity=".6"') + line([[-30,40],[-18,52]], OUT, 1.2) + ell(-4, -30, 8, 4, 0, "#fff", ' opacity=".5"');
+  // hair: the mass and locks
+  var hs = ""; for (i = 0; i < 140; i++) { var u = rnd(i + 3), p2 = along([[160,-148],[110,-196],[40,-232],[-60,-228],[-150,-190],[-206,-110],[-220,-20]], u), L = 30 + rnd(i) * 60, a = Math.atan2(p2[1] + 20, p2[0] + 20) + Math.PI + .9 + (rnd(i + 5) - .5) * .4;
+    hs += '<path d="M' + f(p2[0]) + ' ' + f(p2[1]) + ' q' + f(Math.cos(a) * L * .5 + 6) + ' ' + f(Math.sin(a) * L * .5) + ' ' + f(Math.cos(a) * L) + ' ' + f(Math.sin(a) * L) + '" stroke="' + (i % 3 ? "#5a4236" : "#1e1612") + '" stroke-width="' + f(1.2 + rnd(i + 2)) + '" fill="none" opacity=".6"/>'; }
+  g += sh(HP_HAIR, "#2f241e") + clipTo(HP_HAIR, hs + ell(40, -210, 120, 22, -10, "#fff", ' opacity=".22" filter="url(#bksoft)"'));
+  return place(x, y, s, g);
 }
 
 // ── the old kitchen tap (traced from a photo, refs faucet): the round base on the sink, the column with its rings, the two

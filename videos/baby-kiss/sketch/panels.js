@@ -32,10 +32,10 @@ panel("وخصوصًا في أول ست أسابيع من عمره", Z.calendar(3
     mark(115, 140) + mark(320, 140) + chip(525, 140, "سليم", "#5e653a") + chip(320, 50, "٢ من كل ٣", "#c0392b"));
 })();
 // 7 asleep in the nerve
-panel("جوه عصب في الوش جنب الودن… نايم", Z.headNerve(330, 390, 1.12, { sleep: 1, glow: 1 }) + lab(120, 260, 140, 90, "العقدة العصبية", "#bd552f") + lab(430, 250, 520, 90, "العصب الخامس", "#5e653a") +
-  '<text x="150" y="215" style="font:800 30px \'Noto Serif\';fill:#4a6f8a">z<tspan dy="-12" font-size="24">z</tspan><tspan dy="-10" font-size="18">z</tspan></text>');
+panel("جوه عصب في الوش جنب الودن… نايم", Z.headNerve(320, 400, 1.22, { sleep: 1, glow: 1 }) + lab(369, 393, 140, 120, "العقدة العصبية", "#bd552f") + lab(548, 330, 520, 100, "العصب الخامس", "#5e653a") +
+  '<text x="410" y="340" style="font:800 30px \'Noto Serif\';fill:#4a6f8a">z<tspan dy="-12" font-size="24">z</tspan><tspan dy="-10" font-size="18">z</tspan></text>');
 // 8 it wakes and runs down to the lip
-panel("مع تعب أو سخونية أو شمس… بيصحى وينزل على الشفايف", Z.headNerve(330, 390, 1.12, { travel: .9, sore: 1 }) + lab(568, 448, 560, 620, "حباية", "#c0392b") +
+panel("مع تعب أو سخونية… بيصحى وينزل للشفايف", Z.headNerve(320, 400, 1.22, { travel: .9, sore: 1 }) + lab(565, 556, 560, 680, "حباية", "#c0392b") +
   iconBox(20, 600, 120, 150, Z.thermo(60, 75, .45, 20)) + iconBox(150, 640, 110, 110, '<circle cx="55" cy="55" r="22" fill="#f6b632" stroke="#2a2016" stroke-width="2"/>' + [0,1,2,3,4,5,6,7].map(function (i) { var a = i * Math.PI / 4; return '<path d="M' + (55 + Math.cos(a) * 30) + ' ' + (55 + Math.sin(a) * 30) + ' L' + (55 + Math.cos(a) * 44) + ' ' + (55 + Math.sin(a) * 44) + '" stroke="#e08a2a" stroke-width="4" stroke-linecap="round"/>'; }).join("")));
 // 9 shedding with no sore, like a closed tap that drips
 panel("من غير ولا حباية تبان… زي حنفية مقفولة وبتنقط", Z.lips(320, 250, .62, { shed: 1 }) + Z.faucet(420, 470, .9, {}) + lab(240, 360, 130, 520, "فيروس من غير حباية", "#bd552f"));
