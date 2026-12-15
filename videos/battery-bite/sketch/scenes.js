@@ -301,8 +301,8 @@ shot([10, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + sectio
 shot([10, 2], fly(W, [170, 470, 1.6], 1.8), function (u, d, t) { return pp() + section({ flow: 1, speed: .3 }) + label(150, 470, 70, 640, "لسه فيها مواد", INK, at(u, 1.0, .5), 22); });
 // 11 · the reaction leaves gas bubbles and leftovers round the rod
 shot(11, fly([170, 470, 1.6], W, 1.8), function (u, d, t) { return pp() + section({ flow: 1, gas: .5 * at(u, 0, 1.6) }); });
-shot([11, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + section({ flow: 1, gas: .5 + .5 * at(u, 0, 1) }) + label(222, 520, 310, 590, "فقاعات غاز", BLUE, at(u, .5, .5), 24) + label(186, 300, 300, 230, "بواقي", MUTE, at(u, .9, .5), 24); });
-shot([11, 2], fly(W, [200, 400, 1.9], 1.8), function (u, d, t) { return pp() + section({ flow: 1, gas: 1 }) + label(222, 520, 310, 590, "فقاعات غاز", BLUE, 1, 24) + label(186, 300, 300, 230, "بواقي", MUTE, 1, 24); });
+shot([11, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + section({ flow: 1, gas: .5 + .5 * at(u, 0, 1) }) + label(222, 520, 310, 590, "فقاقيع غاز", BLUE, at(u, .5, .5), 24) + label(186, 300, 300, 230, "بواقي", MUTE, at(u, .9, .5), 24); });
+shot([11, 2], fly(W, [200, 400, 1.9], 1.8), function (u, d, t) { return pp() + section({ flow: 1, gas: 1 }) + label(222, 520, 310, 590, "فقاقيع غاز", BLUE, 1, 24) + label(186, 300, 300, 230, "بواقي", MUTE, 1, 24); });
 // 12 · they coat it like a layer, the reaction slows, the remote stops
 shot(12, still(ZB[0], ZB[1], 1), function (u, d, t) { return pp() + zoomBig({ clear: 0 }) + label(272, 380, 120, 700, "طبقة", MUTE, at(u, .5, .5), 26); }, { tr: "in" });
 shot([12, 2], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + section({ flow: 1, gas: 1, speed: .25 }) + chip("بيبطّأ", 470, 690, ORANGE, at(u, .2, .3)); }, { tr: "out" });
