@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>cover — الستات والسواقة</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Noto+Sans+Arabic:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  /* «إيه الحكاية؟» — THE COVER TEXT STYLE, fixed by the user for every reel cover, on any picture, in every skill
+     (first used on the birth cover, cover-birth-gemini-tiktok.html, after the user's warm-shower sample). Copy this file to
+     cover-<slug>-tiktok.html, put the picture in .art (an <img> of the Gemini art, a frame, or the episode's own SVG),
+     and change only the words. Keep:
+       - the dark pill «إيه الحكاية؟» (Noto Sans Arabic 800 15px, top 86);
+       - the headline on ONE line in Lalezar 58px, white with the key words in yellow #f2c230 (top 128); only if it
+         cannot fit in one line, two lines at 50px, never more;
+       - one yellow Lalezar 25px line under it (top 196): the shocking number or the promise;
+       - the picture right under that, its subject (face, the key part) inside y 230–800;
+       - near the bottom a big Lalezar 40px line, white with one yellow word (top 838), and under it a white rounded box
+         with dark Lalezar 26px text (top 890): the punch line;
+       - dark bands top and bottom (#15171d) so the white text reads on any picture; small coloured Noto tags on the art.
+     Safe areas: TikTok's cover picker shows about y 45–805, Instagram's profile grid the 3:4 middle (y 120–840), so the
+     headline, the yellow line and the subject stay inside y 120–805; the bottom line and box are for the full cover.
+     Keep away from the right-hand buttons (nothing important right of x 470 below y 450).
+     Check: shoot at 1080×1920, then crop (0,240,1080,1680) for Instagram and (0,90,1080,1610) for TikTok and look at both. */
+  body { margin: 0; background: #000; }
+  .cover { position: relative; width: 540px; height: 960px; overflow: hidden; background: #15171d; }
+  .art { position: absolute; left: 0; top: -40px; width: 540px; height: 967px; object-fit: cover; }
+  .fade { position: absolute; left: 0; right: 0; }
+  .t { position: absolute; left: 20px; right: 20px; margin: 0; text-align: center; font-family: 'Lalezar'; color: #fff; text-shadow: 0 3px 0 #0008, 0 4px 14px #000a; }
+  .y { color: #f2c230; }
+  .pill { position: absolute; left: 50%; transform: translateX(-50%); top: 86px; padding: 3px 24px 6px; border-radius: 22px; background: #1e2027e6; border: 1.5px solid #ffffff2e; font: 800 15px 'Noto Sans Arabic'; color: #fff; white-space: nowrap; }
+  .box { position: absolute; left: 38px; right: 38px; top: 890px; padding: 8px 10px 12px; border-radius: 16px; background: #fff; text-align: center; font: 26px 'Lalezar'; color: #1b1b1f; box-shadow: 0 6px 18px #0007; }
+  .tag { position: absolute; font: 800 19px 'Noto Sans Arabic'; color: #fff; padding: 2px 14px 5px; border-radius: 6px; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+</style></head><body>
+<div class="cover">
+  <svg class="art" id="art" viewBox="0 0 640 1150" preserveAspectRatio="xMidYMid slice" style="background:#eee5d0"></svg>
+<script src="../../videos/_templates/people/person.js"></script><script src="../../videos/women-drivers/sketch/draw.js"></script>
+<script>
+var Z = WD; window.__t = 1.3;
+function face(x, y, s, m) { return PERSON.front({ x: x, y: y, s: s, outfit: "office", head: { tilt: -6 }, face: m }).svg; }
+var grid = ""; for (var x = 0; x <= 640; x += 32) grid += '<path d="M' + x + ' 0 V1150" stroke="#ddd1b6"/>'; for (var y = 0; y <= 1150; y += 32) grid += '<path d="M0 ' + y + ' H640" stroke="#ddd1b6"/>';
+var bub = '<path d="M250 370 H600 Q620 370 620 390 V450 Q620 470 600 470 H300 L250 510 L270 470 H250 Q230 470 230 450 V390 Q230 370 250 370 Z" fill="#fbf8f1" stroke="#2a2016" stroke-width="3"/><text x="425" y="433" text-anchor="middle" style="font:800 27px Noto Sans Arabic;fill:#2a2016">الستات مابيعرفوش يسوقوا!</text>';
+var bx = '<g transform="translate(30 340)"><clipPath id="cb"><rect width="190" height="190"/></clipPath><rect width="190" height="190" fill="#e8dfc9"/><g clip-path="url(#cb)">' + face(95, 260, 1.3, { mouth: "open", brows: "angry", eyes: 1.1 }) + '</g><rect width="190" height="190" fill="none" stroke="#2a2016" stroke-width="3"/></g>';
+document.getElementById("art").innerHTML = Z.DEFS + '<rect width="640" height="1150" fill="#eee5d0"/>' + grid + bx + bub + Z.road(880, 640, { speed: 0 }) + Z.sedan(320, 880, 1.45, { driver: "woman", cut: true, col: "#c9a24a", rot: 1.2, face: { mouth: "smile", look: [1, 0] } });
+</script>
+  <div class="fade" style="top:0;height:270px;background:linear-gradient(#15171df7 0%,#15171de6 68%,#15171d99 86%,#15171d00)"></div>
+  <div class="fade" style="top:800px;height:160px;background:linear-gradient(#15171d00,#15171db0 30%,#15171df2 55%,#15171d)"></div>
+  <div class="pill">إيه الحكاية؟</div>
+  <p class="t" style="top:128px;font-size:52px;line-height:1.05">الستات مابيعرفوش <span class="y">يسوقوا؟</span></p>
+  <p class="t y" style="top:196px;font-size:25px">الأرقام بتقول: الراجل بيعمل حوادث قاتلة ×1.5</p>
+  <div class="tag" style="left:40px;top:640px;background:#bd552f">7 من 10 ماتوا رجالة</div>
+  <p class="t" style="top:838px;font-size:40px">السرعة مش <span class="y">شطارة</span></p>
+  <div class="box">المشكلة في العادات… مش في المهارة!</div>
+</div>
+</body></html>
