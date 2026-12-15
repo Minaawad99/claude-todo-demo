@@ -313,11 +313,9 @@ shot(12, still(W[0], W[1], W[2]), function (u, d, t) {
 });
 shot([12, 1], still(W[0], W[1], W[2]), function (u, d, t) { return plan(PL.sceneHabits, u + .5, 18) + chip("العادات", 320, 740, ORANGE, at(u, .2, .3), 28); });
 // 13 · speeding in fatal crashes: 20% of men, 12% of women — the needle climbs past the limit
-shot(13, still(W[0], W[1], W[2]), function (u, d, t) { var v = 90 + 75 * at(u, .2, 1.6) + 2 * Math.sin(t * 5);
-  return pp() + Z.cluster(320, 420, 1.02, { speed: v, warn: v > 140 }); }, { tr: "fade" });
-shot([13, 1], fly(W, [320, 420, 1.3], 1.8), function (u, d, t) { var v = 165 + 2 * Math.sin(t * 5);
-  return pp() + Z.cluster(320, 420, 1.02, { speed: v, warn: true }) + chip("رجالة 20%", 200, 140, ORANGE, at(u, .3, .3), 24); });
-shot([13, 2], fly([320, 420, 1.3], W, 1.8), function (u, d, t) { var v = 165 + 2 * Math.sin(t * 5);
+shot([13, 1], still(W[0], W[1], W[2]), function (u, d, t) { var v = 90 + 75 * at(u, 0, 1.2) + 2 * Math.sin(t * 5);
+  return pp() + Z.cluster(320, 420, 1.02, { speed: v, warn: v > 140 }) + chip("رجالة 20%", 170, 70, ORANGE, at(u, .6, .3), 24); }, { tr: "fade" });
+shot([13, 2], fly(W, [320, 330, 1.2], 1.8), function (u, d, t) { var v = 165 + 2 * Math.sin(t * 5);
   return pp() + Z.cluster(320, 420, 1.02, { speed: v, warn: true }) + chip("رجالة 20%", 170, 70, ORANGE, 1, 24) + chip("ستات 12%", 470, 70, GREY, at(u, .2, .3), 24); });
 // 14 · a third of the men killed at the wheel had been drinking; women, a quarter
 shot(14, still(W[0], W[1], W[2]), function (u, d, t) {
@@ -345,11 +343,7 @@ shot([16, 3], fly(W, [330, 400, 1.3], 1.8), function (u, d, t) {
   var k = at(u, 0, .8), pj = runner(t, 270, 1); return pp() + Z.stairs(0, 300, 6, 110, 75) + pj.svg + Z.tray(pj.joints.wrist[0] + 30, pj.joints.wrist[1] - 4, 1.1, 6 + 30 * k, k) + chip("وحشة", 470, 160, ORANGE, at(u, .6, .3), 28);
 });
 // 17 · so a crash with a man at the wheel is usually worse: from above — tailgating, late braking, the hit, the spin
-shot(17, still(W[0], W[1], W[2]), function (u, d, t) { return plan(PL.sceneCrash, u + 2.4, 24); }, { tr: "fade" });
-shot([17, 2], still(W[0], W[1], W[2]), function (u, d, t) {
-  return pp() + road2(600, 0) + Z.barrier(500, 600, 220) + Z.sedan(250, 600, 1.0, { driver: "man", crush: 1, airbag: 1, col: STEEL }) +
-    label(336, 474, 300, 300, "الوسادة الهوائية", BLUE, at(u, .3, .5), 22) + label(456, 500, 470, 320, "مقدمة اتطبقت", ORANGE, at(u, .6, .5), 22);
-}, { tr: "fade" });
+shot(17, still(W[0], W[1], W[2]), function (u, d, t) { return plan(PL.sceneCrash, u + 2.7, 24); }, { tr: "fade" });
 // 18 · «طب يعني الست في أمان؟ لأ.»
 shot(18, still(W[0], W[1], W[2]), function (u, d, t) {
   return pp() + road2(600, 120) + Z.sedan(300, 600, 1.4, { driver: "woman", col: GOLD, rot: 2.5, speed: 1, face: { mouth: "neutral" } }) + chip("أمان؟", 320, 170, BLUE, at(u, .2, .3), 30) + cross(320, 170, 1.5, at(u, chunkT(18, 1) - LN[18].start, .5));
