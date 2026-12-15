@@ -90,6 +90,7 @@ DEFS = DEFS.replace('</defs>',
   '<linearGradient id="bkmetx" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7f888f"/><stop offset=".3" stop-color="#e9ecee"/><stop offset=".55" stop-color="#a9b1b7"/><stop offset=".8" stop-color="#d5dadd"/><stop offset="1" stop-color="#6f787f"/></linearGradient>' +
   '<radialGradient id="bkbv" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fde9db"/><stop offset=".45" stop-color="#f6d0b6"/><stop offset=".8" stop-color="#eab497"/><stop offset="1" stop-color="#d99b7e"/></radialGradient>' +
   '<linearGradient id="bkblank" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdfbf6"/><stop offset=".6" stop-color="#efe9dd"/><stop offset="1" stop-color="#d6cdbd"/></linearGradient>' +
+  '<linearGradient id="bkpil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa6b6"/><stop offset=".6" stop-color="#6f7b8c"/><stop offset="1" stop-color="#4d5766"/></linearGradient>' +
   '</defs>');
 function T(pts, dx, dy, k) { return pts.map(function (p) { return [(p[0] + dx) * k, (p[1] + dy) * k]; }); }
 function circ(x, y, r, fill, sw, ex) { return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" fill="' + fill + '"' + (sw ? ' stroke="' + INK + '" stroke-width="' + sw + '"' : '') + (ex || '') + '/>'; }
@@ -182,6 +183,31 @@ function babyHead(x, y, s, o) {
   if (o.blisters) [[10,70],[24,84],[0,92],[40,110],[56,96],[-30,140]].forEach(function (p, j) { if (j / 6 < o.blisters) g += vesicle(p[0], p[1], 7 + rnd(j) * 4); });
   return place(x, y + b, s, g);
 }
+// ── the newborn lying swaddled in the arms (for the cradle hold): the same head turned face-up, the wrapped bundle running
+//    to the left (blanket folds, the wrap edge across the chest, the rounded foot end), head units as babyHead. ──
+function babyLying(x, y, s, o) {
+  o = o || {}; var g = "", sw = 1.8 / s, t = now(), b = alive(t, 3, 2, .9);
+  var BU = [[-60,-150],[-200,-170],[-360,-160],[-500,-120],[-580,-40],[-590,60],[-540,140],[-400,180],[-220,186],[-80,170],[-10,120],[0,0],[-20,-100]];
+  g += '<path d="' + CR(BU, true) + '" fill="url(#bkblank)" stroke="' + BOUT + '" stroke-width="' + f(sw) + '"/>' + '<path d="' + CR(BU, true) + '" fill="url(#bkknit)" opacity=".7"/>' +
+    clipTo(BU, ell(-300, 160, 320, 60, 0, "#c9bfae", ' opacity=".5" filter="url(#bksoft)"') + ell(-320, -120, 240, 40, 0, "#fff", ' opacity=".6" filter="url(#bksoft)"')) +
+    line([[-120,-150],[-260,-40],[-330,120],[-320,182]], "#cfc5b4", 3) + line([[-120,-150],[-260,-40],[-330,120],[-320,182]], BOUT, 1.2, ' opacity=".5"') +
+    line([[-470,-110],[-520,0],[-500,120]], "#d8cfc0", 2.6) + line([[-160,40],[-240,90],[-300,100]], "#d8cfc0", 2.4);
+  g += G('rotate(' + (90 + (o.turn || 0)) + ')', babyHead(0, 0, 1, { swaddle: false, mouth: o.mouth || 0 }).replace(/^<g transform="translate\(0\.0 [^)]*\) scale\(1\.0\)">/, '<g>'));
+  g += '<path d="M-120 -170 C-60 -150 -10 -150 30 -190 L40 -150 C0 -110 -40 -100 -110 -110 Z" fill="url(#bkblank)" stroke="' + BOUT + '" stroke-width="' + f(sw) + '" opacity="0"/>';
+  // the wrap edge round the neck
+  g += '<path d="M-150 -160 C-120 -120 -110 -40 -130 40 C-140 100 -130 150 -110 176 L-170 186 C-190 120 -196 40 -186 -40 C-180 -100 -176 -140 -190 -168 Z" fill="url(#bkblank)" stroke="' + BOUT + '" stroke-width="' + f(sw) + '"/>' + line([[-160,-140],[-150,0],[-150,150]], "#d8cfc0", 2.4);
+  return place(x, y + b * s, s, g);
+}
+
+// ── a U-shaped nursing pillow on the lap (from a photo of a woman nursing on a sofa, refs bf4): the soft grey crescent with
+//    its seam and fabric shading. ──
+function nursingPillow(x, y, s) {
+  var P = [[-300,-20],[-200,-60],[0,-70],[200,-60],[300,-20],[320,60],[260,120],[0,140],[-260,120],[-320,60]];
+  var g = '<path d="' + CR(P, true) + '" fill="url(#bkpil)" stroke="' + BOUT + '" stroke-width="2"/>' + clipTo(P, ell(0, 120, 320, 50, 0, "#3d4552", ' opacity=".35" filter="url(#bksoft)"') + ell(-60, -40, 220, 26, 0, "#fff", ' opacity=".35" filter="url(#bksoft)"')) +
+    line([[-290,20],[-150,-10],[0,-16],[150,-10],[290,20]], "#56606e", 2, ' stroke-dasharray="6 6" opacity=".6"');
+  return place(x, y, s, g);
+}
+
 // one blister: a red halo, a clear dome with a highlight
 function vesicle(x, y, r, crust) {
   return circ(x, y, r * 1.9, "url(#bkhalo)") + circ(x, y, r, crust ? CRUST : "url(#bkves)", 1.2) + ell(x - r * .35, y - r * .4, r * .35, r * .22, -30, "#fff", ' opacity=".9"');
@@ -459,5 +485,5 @@ function thermo(x, y, s, rot, txt) {
 }
 
 return { DEFS: DEFS, C: { INK: INK, ORANGE: ORANGE, BLUE: BLUE, OLIVE: OLIVE, RED: RED, VIR: VIR, NERVE: NERVE }, f: f, CR: CR, line: line, solid: solid, shape: shape, place: place, G: G, circ: circ, ell: ell, rnd: rnd, alive: alive,
-  virion: virion, babyHead: babyHead, vesicle: vesicle, grandma: grandma, lips: lips, clipTo: clipTo, hatchBand: hatchBand, vol: vol, headNerve: headNerve, faucet: faucet, wcell: wcell, antibody: antibody, wetFloor: wetFloor, paperFire: paperFire, babyBody: babyBody, liver: liver, brain: brain, calendar: calendar, babyIcon: babyIcon, babyFist: babyFist, mask: mask, thermo: thermo, spark: spark };
+  virion: virion, babyHead: babyHead, vesicle: vesicle, grandma: grandma, lips: lips, clipTo: clipTo, hatchBand: hatchBand, vol: vol, headNerve: headNerve, faucet: faucet, wcell: wcell, antibody: antibody, wetFloor: wetFloor, paperFire: paperFire, babyBody: babyBody, babyLying: babyLying, nursingPillow: nursingPillow, liver: liver, brain: brain, calendar: calendar, babyIcon: babyIcon, babyFist: babyFist, mask: mask, thermo: thermo, spark: spark };
 })();
