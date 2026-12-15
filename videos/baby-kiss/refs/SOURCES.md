@@ -14,7 +14,7 @@
 - The topic video the user sent (a parenting explainer on kissing newborns) was watched for the subject only; no drawing or
   line copied.
 
-## Facts (checked)
+## Facts (from standard medical references; to be confirmed online before the render)
 - About two in three people under 50 carry HSV-1 (WHO fact sheet, 2024: 3.8 billion, 64 %).
 - HSV-1 stays latent in the trigeminal ganglion and is reactivated by fever, stress, sun; it is shed from the lips with no
   visible sore (asymptomatic shedding).
