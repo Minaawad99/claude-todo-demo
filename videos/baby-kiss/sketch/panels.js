@@ -58,22 +58,9 @@ panel("والفيروس ممكن يوصل للكبد والمخ", Z.babyBody(330
 })();
 // 15 myth: the baby's hand goes to the mouth
 panel("البيبي بيحط إيده في بقه وعينه", Z.babyHead(380, 390, 1.0, { mouth: .3 }) + Z.babyFist(186, 470, 1.1, { virus: 1 }) + lab(230, 500, 120, 660, "فيروس على إيده", "#bd552f"));
-// 16 mum with a sore: a mask, the sore covered, breastfeeding on the sofa with a nursing pillow (after a photo, refs bf4)
+// 16 mum with a sore: a mask on, breastfeeding on the sofa with a nursing pillow (traced vector, after a photo, refs bf5)
 (function () {
-  var S = 2.5, Y = 740, fl = Y + 104 * S, bx = 448, by = 574;
-  var softHand = function (x, y) {
-    var g = '<g transform="translate(' + x + ' ' + y + ') rotate(-8)">';
-    [[-6, 30], [4, 26], [14, 21], [22, 14]].forEach(function (q, i) { g += '<rect x="' + (q[0] - 5) + '" y="-10" width="11" height="' + (q[1] + 10) + '" rx="5.5" fill="#e8b49a" stroke="#7a4a36" stroke-width="1.6" transform="rotate(' + (-8 + i * 6) + ' ' + q[0] + ' -6)"/>'; });
-    g += '<path d="M-22 -14 C-10 -22 20 -20 30 -8 C32 4 18 10 0 8 C-14 8 -24 2 -22 -14 Z" fill="#eebda4" stroke="#7a4a36" stroke-width="1.6"/>';
-    g += '<path d="M-14 -2 C-8 2 4 2 14 -2" stroke="#c98c72" stroke-width="1.4" fill="none"/><path d="M26 -10 C34 -4 36 6 30 12" stroke="#7a4a36" stroke-width="1.6" fill="#e8b49a"/>';
-    return g + '</g>';
-  };
-  var sleeve = function (pts, w) { return Z.line(pts, "#2a2016", w + 4) + Z.line(pts, "#d79b8e", w) + Z.line(pts.map(function (p) { return [p[0], p[1] - w * .22]; }), "#e8b7aa", w * .3, ' opacity=".7"'); };
-  var m = PERSON.front({ x: 320, y: Y, s: S, legs: "sit", outfit: { base: "woman", colors: { shirt: "#d79b8e", shirtD: "#b57a6e" } }, head: { tilt: 20, turn: .35 }, face: { eyes: .25, mouth: "smile", look: [.6, 1] },
-    arms: [{ to: [330, 600], hand: "relaxed", bend: -1 }, { to: [440, 612], hand: "relaxed", bend: 1 }] }), h = m.joints.head;
-  panel("غطيها، والبسي ماسك، واغسلي إيدك… وكملي رضاعة", PERSON.sofaFront(320, fl, 640, S) + m.svg + Z.nursingPillow(330, 660, .9) + sleeve([[520, 650], [500, 600], [470, 572], [430, 566]], 40) +
-    '<g transform="rotate(-10 ' + bx + ' ' + by + ')">' + Z.babyLying(bx, by, .3, { turn: -30, mouth: .3 }) + '</g>' + sleeve([[180, 640], [240, 610], [320, 588], [360, 584]], 40) + softHand(368, 588) +
-    Z.mask(h[0] + 8, h[1] + 44, 104) + chip(320, 60, "كملي رضاعة عادي", "#5e653a") + lab(h[0] + 30, h[1] + 44, 540, 130, "ماسك", "#4a6f8a"));
+  panel("غطيها، والبسي ماسك، واغسلي إيدك… وكملي رضاعة", Z.nursingMum(-300, 70, .97, { mask: 1 }) + chip(160, 56, "كملي رضاعة عادي", "#5e653a") + lab(470, 352, 590, 300, "ماسك", "#4a6f8a"));
 })();
 // 17 warning signs → emergency
 panel("سخن، بطل يرضع، أو حبوب مية… على الطوارئ", Z.babyHead(330, 400, 1.0, { flush: 1, blisters: 1 }) + Z.thermo(560, 300, .8, 25, "38.5°") + lab(330, 380, 520, 600, "حبوب مية", "#c0392b") + chip(160, 120, "طوارئ فورًا", "#c0392b"));

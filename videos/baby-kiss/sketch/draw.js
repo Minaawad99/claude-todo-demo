@@ -484,6 +484,75 @@ function thermo(x, y, s, rot, txt) {
   return G('translate(' + f(x) + ' ' + f(y) + ') rotate(' + f(rot || 0) + ') scale(' + f(s) + ')', g);
 }
 
-return { DEFS: DEFS, C: { INK: INK, ORANGE: ORANGE, BLUE: BLUE, OLIVE: OLIVE, RED: RED, VIR: VIR, NERVE: NERVE }, f: f, CR: CR, line: line, solid: solid, shape: shape, place: place, G: G, circ: circ, ell: ell, rnd: rnd, alive: alive,
+// ── a mother breastfeeding on a sofa, traced from a photo (refs bf5: a young woman in a pink sweater, a grey U pillow on her
+//    lap, the baby lying across in a white sleepsuit with its face at her breast, her left arm cradling the head and holding
+//    the bottom, her right hand at the baby's cheek). Coordinates are photo pixels (1200×800). o.mask puts a surgical mask on. ──
+var M_HAIRB = [[700,56],[646,80],[614,130],[600,200],[598,268],[590,330],[640,352],[880,362],[912,396],[906,336],[880,276],[862,214],[846,148],[818,94],[770,60]];
+var M_FACE = [[652,160],[680,146],[730,146],[774,158],[788,190],[786,228],[772,262],[752,288],[730,300],[706,296],[684,280],[664,252],[654,214]];
+var M_NECK = [[706,284],[762,276],[768,330],[732,346],[700,332]];
+var M_HAIRL = [[700,56],[650,78],[622,128],[612,190],[616,258],[624,318],[646,338],[660,300],[656,250],[650,196],[658,164],[694,140],[700,96]];
+var M_HAIRR = [[700,56],[700,96],[712,132],[750,140],[784,160],[796,206],[798,250],[812,292],[848,336],[884,368],[906,384],[904,336],[880,278],[860,216],[846,150],[818,94],[770,60]];
+var M_TORSO = [[628,322],[676,308],[716,334],[742,348],[784,326],[836,312],[880,330],[904,372],[914,450],[904,526],[860,566],[640,566],[600,500],[588,420],[598,356]];
+var M_JEANS = [[300,600],[420,606],[530,640],[640,700],[720,760],[730,830],[300,830]];
+var M_PIL = [[352,498],[430,478],[560,488],[700,520],[812,540],[896,528],[930,580],[924,676],[884,738],[760,760],[600,732],[462,692],[362,642],[332,580]];
+var M_UPR = [[632,342],[600,348],[540,362],[470,374],[430,382],[432,418],[480,410],[560,398],[630,392]];
+var M_FORE = [[440,356],[470,330],[520,322],[570,318],[584,350],[530,360],[478,372],[446,384]];
+var M_HANDR = [[568,320],[598,304],[636,306],[664,324],[686,348],[694,368],[680,374],[664,358],[646,352],[650,368],[640,372],[620,360],[598,362],[576,360]];
+var M_BABY = [[404,430],[418,402],[460,386],[530,372],[586,352],[636,340],[690,352],[716,378],[712,420],[650,430],[600,440],[560,470],[500,490],[440,482],[410,462]];
+var M_BHEAD = [[700,372],[716,350],[752,340],[792,348],[818,374],[826,414],[818,452],[790,478],[752,482],[720,468],[704,440],[698,406]];
+var M_ARML = [[872,336],[904,360],[918,430],[912,500],[884,536],[820,540],[740,512],[660,478],[600,456],[560,446],[562,412],[610,420],[680,446],[760,474],[830,488],[862,470],[866,420],[850,370]];
+var M_HANDL = [[566,410],[540,394],[506,384],[474,384],[456,392],[470,400],[458,408],[470,416],[462,424],[478,430],[520,434],[566,446]];
+var M_SOFA = [[300,380],[460,360],[980,370],[980,830],[300,830]];
+function nursingMum(x, y, s, o) {
+  o = o || {}; var t = now(), b = alive(t, 5, 2.2, .7), g = "", i, sw = 2.2 / s, PINK = "#e7a7a9", PINKD = "#c27f84", PINKL = "#f6cfcd", HAIR = "#5a3a28", HAIRD = "#2e1c12", HAIRL = "#9a6a48";
+  // the sofa behind and the seat, then the jeans
+  g += solid(M_SOFA, "#cdbfae", sw) + line([[300,500],[980,510]], "#a8998a", 3) + line([[930,380],[934,820]], "#a8998a", 3) + hatchBand([[320,560],[600,580],[960,600]], 60, .35);
+  g += solid(M_JEANS, "#3f5f8a", sw) + line([[330,660],[470,670],[620,740]], "#2c4468", 3) + line([[360,700],[520,720]], "#7f9cc0", 2, ' opacity=".6"');
+  // the hair behind the shoulders
+  g += solid(M_HAIRB, HAIRD, sw);
+  // the torso in a pink knit sweater, the neck, the neckline
+  g += solid(M_TORSO, PINK, sw) + clipTo(M_TORSO, '<rect x="580" y="300" width="340" height="280" fill="url(#bkknit)" opacity=".5"/>' + ell(640, 460, 50, 120, 0, PINKD, ' opacity=".5" filter="url(#bksoft)"') + ell(780, 360, 90, 30, 0, PINKL, ' opacity=".6" filter="url(#bksoft)"'));
+  g += solid(M_NECK, "url(#bkwskin)", sw) + clipTo(M_NECK, ell(734, 286, 50, 26, 0, "#9a6450", ' opacity=".75" filter="url(#bksoft)"')) +
+    '<path d="M690 330 C710 352 750 356 780 326 L784 336 C752 366 708 362 686 340 Z" fill="' + PINKD + '" stroke="' + INK + '" stroke-width="' + f(sw) + '"/>' + line([[690,338],[730,356],[782,332]], PINKL, 2, ' opacity=".8"');
+  // the face: tilted down to her baby
+  g += G('translate(0 ' + f(b * .4) + ')', (function () {
+    var h = solid(M_FACE, "url(#bkwskin)", sw) + clipTo(M_FACE, ell(660, 230, 26, 70, 0, "#b77b62", ' opacity=".55" filter="url(#bksoft)"') + ell(740, 176, 44, 20, 0, "#fff", ' opacity=".45" filter="url(#bksoft)"') +
+      ell(690, 250, 18, 12, 0, "#e88f86", ' opacity=".5" filter="url(#bksoft)"') + ell(772, 238, 14, 12, 0, "#e88f86", ' opacity=".45" filter="url(#bksoft)"') + ell(736, 298, 50, 14, 0, "#b77b62", ' opacity=".45" filter="url(#bksoft)"'));
+    // brows, lowered lids with lashes (she looks down at the baby)
+    h += line([[662,206],[678,199],[698,201]], "#4a2f22", 4.2) + line([[724,188],[742,182],[762,185]], "#4a2f22", 4.2);
+    [[[676,222],[688,228],[702,225]], [[724,207],[740,213],[758,208]]].forEach(function (L) {
+      h += line([[L[0][0], L[0][1] - 6], L[1].map(function (v, k) { return k ? v - 8 : v; }), [L[2][0], L[2][1] - 6]], "#b77b62", 2, ' opacity=".7"') + line(L, INK, 2.6);
+      for (var j = 0; j < 7; j++) { var p = along(L, j / 6); h += line([p, [p[0] - 3 + j * .6, p[1] + 6]], "#2a1a12", 1.4); }
+    });
+    // nose, the smile
+    h += line([[724,214],[726,236],[730,250]], "#b77b62", 3, ' opacity=".7"') + '<path d="M716 252 C722 258 732 258 738 252" fill="none" stroke="' + INK + '" stroke-width="1.8"/>' + ell(726, 255, 4, 2, 0, "#7a4236") +
+      '<path d="M712 268 C726 274 744 272 756 262 C748 278 724 280 712 268 Z" fill="url(#bklip)" stroke="' + INK + '" stroke-width="1.6"/>' + line([[712,268],[734,271],[756,262]], "#7a3434", 1.6);
+    return h;
+  })());
+  // the hair framing the face, with strands
+  var hs = "";
+  for (i = 0; i < 160; i++) { var u = rnd(i + 3), left = u < .45, x0 = left ? 620 + rnd(i + 7) * 60 : 720 + rnd(i + 7) * 140, y0 = 70 + rnd(i + 11) * 60, L = 120 + rnd(i + 13) * 220;
+    hs += '<path d="M' + f(x0) + ' ' + f(y0) + ' q' + f(left ? -20 : 40) + ' ' + f(L * .5) + ' ' + f(left ? -10 + rnd(i) * 20 : 60 + rnd(i) * 40) + ' ' + f(L) + '" stroke="' + (i % 4 ? HAIRL : HAIRD) + '" stroke-width="' + f(1 + rnd(i + 5) * 1.8) + '" fill="none" opacity="' + f(.35 + rnd(i + 6) * .5) + '"/>'; }
+  g += solid(M_HAIRL, HAIR, sw) + clipTo(M_HAIRL, hs) + solid(M_HAIRR, HAIR, sw) + clipTo(M_HAIRR, hs + ell(780, 100, 50, 26, -20, "#c99a74", ' opacity=".5" filter="url(#bksoft)"')) + line([[700,62],[700,100],[712,132]], HAIRD, 2.4);
+  if (o.mask) g += G('rotate(-6 735 266)', mask(735, 266, 104));
+  // the pillow on her lap
+  g += solid(M_PIL, "url(#bkpil)", sw) + clipTo(M_PIL, ell(640, 720, 300, 50, 0, "#3d4552", ' opacity=".35" filter="url(#bksoft)"') + ell(520, 520, 160, 20, 0, "#fff", ' opacity=".35" filter="url(#bksoft)"')) + line([[380,600],[560,640],[760,700],[900,690]], "#56606e", 2, ' stroke-dasharray="7 6" opacity=".6"');
+  // her right arm: upper arm out to the elbow, forearm back to the baby, sleeve folds
+  g += solid(M_UPR, PINK, sw) + clipTo(M_UPR, ell(520, 410, 110, 16, 0, PINKD, ' opacity=".6" filter="url(#bksoft)"')) + solid(M_FORE, PINK, sw) + clipTo(M_FORE, ell(510, 330, 80, 10, 0, PINKL, ' opacity=".7" filter="url(#bksoft)"')) + line([[560,322],[568,350]], PINKD, 3);
+  // the baby: sleepsuit body and legs, the round head with fine hair and the ear, its face pressed to her breast
+  var bb = G('translate(0 ' + f(b * .5) + ')', solid(M_BABY, "url(#bkblank)", sw) + clipTo(M_BABY, ell(560, 432, 150, 16, 0, "#c9bfae", ' opacity=".6" filter="url(#bksoft)"')) + line([[420,440],[470,446],[540,440],[600,420]], "#cfc5b4", 3) + line([[420,440],[470,446],[540,440],[600,420]], BOUT, 1.2, ' opacity=".6"') + ell(414, 418, 16, 12, -10, "#f4f0e8", ' stroke="' + BOUT + '" stroke-width="1.4"') + ell(420, 458, 16, 12, 10, "#f4f0e8", ' stroke="' + BOUT + '" stroke-width="1.4"') + line([[580,360],[600,420]], "#d8cfc0", 2.4) +
+    solid(M_BHEAD, "url(#bkbskin)", sw) + clipTo(M_BHEAD, (function () { var s2 = ""; for (var j = 0; j < 70; j++) { var a = rnd(j + 40) * Math.PI * 2, r = 14 + rnd(j + 50) * 46, a2 = a + .5 + rnd(j + 60) * .4; s2 += '<path d="M' + f(784 + Math.cos(a) * r) + ' ' + f(392 + Math.sin(a) * r) + ' A' + f(r) + ' ' + f(r) + ' 0 0 1 ' + f(784 + Math.cos(a2) * r) + ' ' + f(392 + Math.sin(a2) * r) + '" stroke="#7a4e32" stroke-width="' + f(.9 + rnd(j) * 1.1) + '" fill="none" opacity=".5"/>'; } s2 += ell(784, 392, 34, 34, 0, "#7a4e32", ' opacity=".18" filter="url(#bksoft)"'); return s2; })() + ell(790, 440, 40, 50, 0, "#c98a6a", ' opacity=".5" filter="url(#bksoft)"') + ell(748, 366, 30, 14, -20, "#fff", ' opacity=".5" filter="url(#bksoft)"')) +
+    ell(730, 404, 12, 17, -10, "url(#bkbskin)", ' stroke="' + INK + '" stroke-width="1.6"') + line([[726,396],[734,404],[730,414]], "#b77b62", 1.6));
+  g += bb;
+  // her right hand at the baby's cheek
+  g += solid(M_HANDR, "url(#bkwskin)", sw) + [[[640,320],[672,350]], [[628,330],[650,356]], [[610,336],[628,358]]].map(function (L) { return line(L, "#b77b62", 1.8); }).join("") + ell(680, 365, 6, 3, 30, "#f3d6cc");
+  // her left arm cradling the head and holding the bottom, the cuff, the hand with its fingers
+  g += solid(M_ARML, PINK, sw) + clipTo(M_ARML, '<rect x="540" y="330" width="400" height="220" fill="url(#bkknit)" opacity=".5"/>' + ell(760, 520, 150, 22, 10, PINKD, ' opacity=".6" filter="url(#bksoft)"') + ell(880, 400, 14, 60, 0, PINKL, ' opacity=".6" filter="url(#bksoft)"')) +
+    line([[880,470],[860,500],[820,510]], PINKD, 3) + line([[574,414],[576,446]], PINKD, 3);
+  g += solid(M_HANDL, "url(#bkwskin)", sw) + [[[540,404],[470,398]], [[540,414],[470,412]], [[540,424],[476,426]]].map(function (L) { return line(L, "#b77b62", 1.8); }).join("") + ell(464, 396, 5, 3, 0, "#f3d6cc");
+  return place(x, y, s, g);
+}
+
+return { nursingMum: nursingMum, DEFS: DEFS, C: { INK: INK, ORANGE: ORANGE, BLUE: BLUE, OLIVE: OLIVE, RED: RED, VIR: VIR, NERVE: NERVE }, f: f, CR: CR, line: line, solid: solid, shape: shape, place: place, G: G, circ: circ, ell: ell, rnd: rnd, alive: alive,
   virion: virion, babyHead: babyHead, vesicle: vesicle, grandma: grandma, lips: lips, clipTo: clipTo, hatchBand: hatchBand, vol: vol, headNerve: headNerve, faucet: faucet, wcell: wcell, antibody: antibody, wetFloor: wetFloor, paperFire: paperFire, babyBody: babyBody, babyLying: babyLying, nursingPillow: nursingPillow, liver: liver, brain: brain, calendar: calendar, babyIcon: babyIcon, babyFist: babyFist, mask: mask, thermo: thermo, spark: spark };
 })();
