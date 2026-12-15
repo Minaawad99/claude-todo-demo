@@ -58,9 +58,11 @@ panel("والفيروس ممكن يوصل للكبد والمخ", Z.babyBody(330
 })();
 // 15 myth: the baby's hand goes to the mouth
 panel("البيبي بيحط إيده في بقه وعينه", Z.babyHead(380, 390, 1.0, { mouth: .3 }) + Z.babyFist(186, 470, 1.1, { virus: 1 }) + lab(230, 500, 120, 660, "فيروس على إيده", "#bd552f"));
-// 16 mum with a sore: a mask on, breastfeeding on the sofa with a nursing pillow (traced vector, after a photo, refs bf5)
+// 16 mum with a sore: a mask on, still breastfeeding. Vector by Pixabay (Content License, no attribution needed; refs/SOURCES.md), the mask drawn on top.
 (function () {
-  panel("غطيها، والبسي ماسك، واغسلي إيدك… وكملي رضاعة", Z.nursingMum(-300, 70, .97, { mask: 1 }) + chip(160, 56, "كملي رضاعة عادي", "#5e653a") + lab(470, 352, 590, 300, "ماسك", "#4a6f8a"));
+  var S = .56, X = 4, Y = 64, mx = X + 800 * S, my = Y + 384 * S;
+  panel("غطيها، والبسي ماسك، واغسلي إيدك… وكملي رضاعة", '<ellipse cx="330" cy="770" rx="260" ry="18" fill="#2a2016" opacity=".12"/><image href="../img/bf-hijab-pixabay.png" x="' + X + '" y="' + Y + '" width="' + 1139 * S + '" height="' + 1280 * S + '"/>' +
+    '<g transform="rotate(-12 ' + mx + ' ' + my + ')">' + Z.mask(mx, my, 94) + '</g>' + chip(160, 56, "كملي رضاعة عادي", "#5e653a") + lab(mx + 30, my + 4, 580, 330, "ماسك", "#4a6f8a"));
 })();
 // 17 warning signs → emergency
 panel("سخن، بطل يرضع، أو حبوب مية… على الطوارئ", Z.babyHead(330, 400, 1.0, { flush: 1, blisters: 1 }) + Z.thermo(560, 300, .8, 25, "38.5°") + lab(330, 380, 520, 600, "حبوب مية", "#c0392b") + chip(160, 120, "طوارئ فورًا", "#c0392b"));

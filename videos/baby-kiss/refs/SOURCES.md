@@ -26,3 +26,9 @@
 `sketch/draw.js` (module `BK`), review page `sketch/review.html` + `sketch/panels.js`, sheet `review-drawings.png`.
 People: the shared person kit (`videos/_templates/people/person.js`): the three women at the crib, the three adults, the
 mother in a mask, the washing hands. The newborn and the kissing close-up are face close-ups traced from the photos.
+
+## Card 16 (breastfeeding with a mask)
+- Vector illustration "breastfeeding muslim maternity" from Pixabay, https://pixabay.com/vectors/breastfeeding-muslim-maternity-1831510/
+  (file https://cdn.pixabay.com/photo/2016/11/17/13/03/breastfeeding-1831510_1280.png). Pixabay Content License: free to use,
+  no attribution needed; not redistributed on its own, so it stays in the git-ignored `img/` as `img/bf-hijab-pixabay.png`
+  (download it again from the link above). The surgical mask is drawn over it.
