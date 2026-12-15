@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}</style></head><body>
+<!-- the reel cover picture: the mouse at the bottom of the empty jar, looking up at the far opening (shot 4 drawn portrait) -->
+<script src="../../_templates/people/person.js"></script>
+<script src="draw.js"></script>
+<script>document.body.insertAdjacentHTML("beforeend", '<svg width="0" height="0" style="position:absolute">' + MJ.DEFS + '</svg>');
+var M = MJ, JX = 320, JY = 314, JW = 112, JH = 232, t = 3.3;
+var s = M.room(t, { table: JY, coneW: 170 });
+var J = M.jar({ x: JX, y: JY, w: JW, h: JH, level: .1, t: t, light: true, inside: function (sy) { return M.mouse({ pose: "up", x: JX - 8, y: sy + 4, s: 1.5, dir: -1, t: t, look: [0, -1], eyes: 1.15 }); } });
+s += J.svg + M.spill(JX - 150, JX - 70, JY + 4, 2, 9) + M.spill(JX + 70, JX + 120, JY + 6, 5, 6) + M.lid(JX + 100, JY + 8, 1.0) + M.dust(t, JX, JY, 30);
+document.body.insertAdjacentHTML("beforeend", '<svg id="cov" width="1080" height="1350" viewBox="196 40 248 300">' + s + '</svg>');
+</script></body></html>
