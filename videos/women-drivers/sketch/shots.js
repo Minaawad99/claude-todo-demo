@@ -32,7 +32,7 @@ function chunkT(i, c) { var l = LN[i], ch = window.CHUNKS[i]; return l.start + (
 // the hook drawing, shared by the opening card and line 0's art: the woman driving (cut-open door: seat, belt, pedals,
 // hands on the wheel, eyes on the road), the man who says it shouting from his box, the speedometer at a calm 60
 function hookArt(t, k) {
-  return road2(660, 120) + Z.sedan(250, 660, 1.95, { driver: "woman", cut: true, col: GOLD, rot: 1.2 + .3 * Math.sin(t * 9), speed: 1, face: { mouth: "neutral", look: [1, 0] } }) +
+  return road2(660, 120) + Z.sedan(250, 660, 1.95, { driver: "woman", cut: true, col: GOLD, rot: 1.2, speed: 1, face: { mouth: "neutral", look: [1, 0] } }) +
     box(20, 24, 180, 180, face("man", { mouth: Math.sin(t * 11) > 0 ? "open" : "o", brows: "angry", eyes: 1.1, tilt: -6 }, 90, 250)) +
     bubble(222, 50, 400, 84, "الستات مابيعرفوش يسوقوا!", 26, [250, 150, 280], k) +
     inset(530, 280, 86, Z.cluster(0, 50, .48, { speed: 60 + 2 * Math.sin(t * 2) }), at(k, .4, .5)) + chip("60 كم/س", 530, 392, OLIVE, at(k, .6, .4)) +

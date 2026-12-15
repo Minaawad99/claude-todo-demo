@@ -136,6 +136,8 @@ function sedan(x, y, s, o) {
     if (p[1] < -80 && p[0] > 120) dy = -cr * 16 * Math.sin(clamp((p[0] - 120) / 120) * Math.PI);   // the bonnet folds up
     return [p[0] + dx + (u > .6 ? (rnd(p[0] * 3.1) - .5) * 9 * cr : 0), p[1] + dy + (u > .6 ? (rnd(p[1] * 1.7) - .5) * 7 * cr : 0)]; }
   var body = BODY.map(C), wf = cr ? [WF[0] - cr * 14, WF[1], WF[2]] : WF, rot = o.rot || 0;
+  // the wheels roll with the road under the car, without slipping: angle = distance / radius (o.roll overrides the road's speed)
+  var roll = o.roll != null ? o.roll : (o.speed ? ROADV : 0); if (roll) rot += now() * roll / (WR[2] * s);
   // soft cast shadow on the road
   out += '<ellipse cx="0" cy="2" rx="270" ry="10" fill="#2a2016" opacity=".22" filter="url(#wdsoft)"/>';
   // motion lines behind
@@ -264,8 +266,10 @@ function target(cx, cy, r) { return '<circle cx="' + f(cx) + '" cy="' + f(cy) + 
 
 // ─────────────────────────────────────────── the road ───────────────────────────────────────────
 // a road in side view at eye level: asphalt band with grain, lane dashes running by (speed px/s), kerb, verge
+var ROADV = 0;
 function road(y, w, o) {
   o = o || {}; var t = now(), out = "", sp = o.speed == null ? 0 : o.speed, off = (t * sp) % 80;
+  ROADV = sp;   // the road's speed (panel units/s): a moving car drawn after it rolls its wheels to match
   out += rect(-20, y, w + 40, 70, "#5b5a58", 0) + '<rect x="-20" y="' + y + '" width="' + (w + 40) + '" height="70" fill="url(#wdasph)"/>' + '<rect x="-20" y="' + y + '" width="' + (w + 40) + '" height="70" fill="url(#wdv)" opacity=".5"/>';
   for (var i = -1; i < w / 80 + 2; i++) out += rect(i * 80 - off, y + 30, 44, 6, "#f4efe2", .8);
   out += line([[-20, y], [w + 20, y]], INK, 2.4) + rect(-20, y + 66, w + 40, 10, "#b8ad94", 1.4) + hatchBand([[-20, y + 70], [w + 20, y + 70]], 8, .6);
