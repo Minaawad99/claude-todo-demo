@@ -320,7 +320,7 @@ function spill(x0, x1, y, seed, n) { var s = ""; for (var i = 0; i < n; i++) s +
 // ═════════════════ the human side ═════════════════
 function note(x, y, rot, lines, t, o) {
   // a sticky note: square paper with a soft gradient, a strip of tape, the curled lower corner and its shadow, handwriting
-  o = o || {}; var w = o.w || 92, h = o.h || 70, sw = Math.sin(t * 2 + x) * 1.2;
+  o = o || {}; var w = o.w || 92, h = o.h || 70, sw = Math.sin(t * 2.4 + x) * 4;
   var s = '<path d="M' + f(-w / 2 + 3) + ' ' + f(-h / 2 + 5) + ' H' + f(w / 2 + 3) + ' V' + f(h / 2 - 6) + ' Q' + f(w / 2) + ' ' + f(h / 2 + 4) + ' ' + f(w / 2 - 14) + ' ' + f(h / 2 + 5) + ' H' + f(-w / 2 + 3) + ' Z" fill="#000" opacity=".35" filter="url(#mjsoft)"/>' +
     '<path d="M' + f(-w / 2) + ' ' + f(-h / 2) + ' H' + f(w / 2) + ' V' + f(h / 2 - 12) + ' Q' + f(w / 2 - 4) + ' ' + f(h / 2 - 2) + ' ' + f(w / 2 - 16) + ' ' + f(h / 2) + ' H' + f(-w / 2) + ' Z" fill="url(#mjnote)" stroke="#8a7420" stroke-width="1"/>' +
     '<path d="M' + f(w / 2) + ' ' + f(h / 2 - 12) + ' Q' + f(w / 2 - 9) + ' ' + f(h / 2 - 10) + ' ' + f(w / 2 - 16) + ' ' + f(h / 2) + '" fill="#e2c54a" stroke="#8a7420" stroke-width=".8"/>' +

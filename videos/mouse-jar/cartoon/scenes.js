@@ -169,7 +169,7 @@
     var s = '<rect x="-400" y="-300" width="1440" height="960" fill="#3a2c22"/><rect x="-400" y="-300" width="1440" height="600" fill="#4a382b"/>';
     for (var i = -10; i < 26; i++) s += '<rect x="' + (i * 42) + '" y="-300" width="2" height="600" fill="#3d2e23" opacity=".6"/>';
     s += '<rect x="-400" y="300" width="1440" height="360" fill="#2a1d14"/><path d="M-400 300 H1040" stroke="#5a4230" stroke-width="3"/>';
-    s += '<ellipse cx="230" cy="100" rx="220" ry="150" fill="#ffb867" opacity="' + f(.12 + .02 * Math.sin(t * 3)) + '" filter="url(#mjsoft)"/>';
+    s += '<ellipse cx="230" cy="100" rx="220" ry="150" fill="#ffb867" opacity="' + f(.14 + .06 * Math.sin(t * 2.3)) + '" filter="url(#mjsoft)"/>';
     s += '<rect x="470" y="40" width="110" height="90" fill="#1a2738" stroke="#2a1a10" stroke-width="3"/><path d="M525 40 V130 M470 85 H580" stroke="#2a1a10" stroke-width="3"/><circle cx="555" cy="62" r="9" fill="#f4efd8" opacity=".8"/>';
     for (i = 0; i < 6; i++) s += '<circle cx="' + f(480 + hash(i) * 90) + '" cy="' + f(48 + hash(i * 3) * 70) + '" r=".9" fill="#fff" opacity="' + f(.3 + .6 * Math.abs(Math.sin(t * 2 + i))) + '"/>';
     // a floor lamp
@@ -224,7 +224,7 @@
     return s;
   });
   // 4 — one day it looks up: the camera climbs from the mouse to the opening, far away
-  shot(4, function (u, d) { var k = E(u, .6, d - 1); return [JX, lerp(JY - 30, JTOP + 40, k), lerp(2.6, 1.15, k)]; }, function (u, d, t) {
+  shot(4, function (u, d) { var k = E(u, .6, d - 1); return [JX + 70 * u / d, lerp(JY - 30, JTOP + 40, k) - 25 * clamp((u - 2) / (d - 2)), lerp(2.6, 1.15, k) + .3 * clamp((u - 2) / (d - 2))]; }, function (u, d, t) {
     var s = jarScene(t, .1, function (sy) { return M.mouse({ pose: u < .5 ? "sit" : "up", x: JX - 4, y: sy + 3, s: 1, dir: u < .5 ? 1 : -1, t: t, look: [0, -1], eyes: u > 1.5 ? 1.15 : 1 }); });
     s += lab(JX, JTOP + 2, JX + 170, JTOP + 24, "الفتحة", u, 1.6);
     // the distance: a ruler line from the mouse's head to the rim
@@ -252,13 +252,13 @@
   // 8 — and you? the hook clears onto a man on the sofa, phone in hand
   function room8(t) { return livingRoom(t) + manSofa(230, t); }
   shot(8, function () { return [320, 180, 1]; }, function (u, d, t) {
-    var sc = '<g transform="translate(320 180) scale(' + f(1.25 + .05 * u) + ') translate(-250 -230)">' + room8(t) + '</g>';
+    var sc = '<g transform="translate(320 180) scale(' + f(1.2 + .12 * u) + ') translate(' + f(-250 - 12 * u) + ' -230)">' + room8(t) + '</g>';
     chip(470, 70, "طب وانت؟", u, .9, "#ffcf4a");
     return { raw: u < 1 ? LINKHOOK.frame(sc, u, { phase: "out", w: 640, h: 360, dark: true }) : sc };
   });
   // 9 — «from tomorrow» notes stick up one by one
-  shot(9, function (u, d) { return [320, 190, lerp(1.0, 1.08, u / d)]; }, function (u, d, t) {
-    var s = livingRoom(t) + manSofa(230, t, { face: { eyes: .5, mouth: "neutral", brows: "neutral", tired: true, look: [0, .6] } });
+  shot(9, function (u, d) { return [lerp(270, 390, u / d), lerp(200, 175, u / d), lerp(1.2, 1.0, u / d) + .06 * Math.sin(u * 1.9)]; }, function (u, d, t) {
+    var s = livingRoom(t) + manSofa(230, t, { turn: .2 + .25 * Math.sin(u * 1.6), face: { eyes: .5, mouth: "neutral", brows: "neutral", tired: true, look: [.4 * Math.sin(u * 1.6), .6] } });
     var N = [[470, 190, -6, ["من بكرة", "هتمرّن"], .2], [575, 230, 7, ["من بكرة", "هذاكر"], 1.9], [430, 285, 4, ["من بكرة", "هبطّل الموبايل"], 3.6]];
     N.forEach(function (n, i) { var k = pop((u - n[4]) / .9); if (k > 0) s += '<g transform="translate(' + n[0] + ' ' + n[1] + ') scale(' + f(k) + ') translate(' + (-n[0]) + ' ' + (-n[1]) + ')">' + M.note(n[0], n[1], n[2], n[3], t, i === 2 ? { w: 112 } : {}) + '</g>'; });
     return s;
@@ -277,8 +277,8 @@
     return s;
   });
   // 12 — comfort isn't wrong… it's wrong when it's the jar you live in: a giant glass jar comes down over him
-  shot(12, function (u, d) { return [260, 190, lerp(1.05, .95, u / d)]; }, function (u, d, t) {
-    var drop = E(u, .9, 1.0), s = livingRoom(t) + manSofa(250, t, { slump: .7, face: { eyes: drop > .9 ? 1.15 : .5, brows: drop > .9 ? "worried" : "neutral", mouth: drop > .9 ? "o" : "neutral" } });
+  shot(12, function (u, d) { return [lerp(240, 280, u / d), lerp(210, 180, u / d), lerp(1.25, .95, u / d)]; }, function (u, d, t) {
+    var drop = E(u, .5, 1.3), s = livingRoom(t) + manSofa(250, t, { slump: .7, face: { eyes: drop > .9 ? 1.15 : .5, brows: drop > .9 ? "worried" : "neutral", mouth: drop > .9 ? "o" : "neutral" } });
     var J = M.jar({ x: 250, y: 348 - (1 - drop) * 420, w: 330, h: 380, level: 0, t: t });
     s += J.svg.replace(/<ellipse[^>]*opacity=".55"[^>]*\/>/, "");
     if (drop > .98 && u < 2.3) s += '<path d="M60 345 l-20 -6 M440 345 l20 -6 M250 352 v10" stroke="#ffcf4a" stroke-width="3" stroke-linecap="round" opacity="' + f(1 - (u - 1.9) / .4) + '"/>';
@@ -320,8 +320,8 @@
   window.__panel = function (svg, t) {
     var i = at(t), sh = SH[i], next = i + 1 < SH.length ? SH[i + 1].a : L(LN.length), u = t - sh.a, d = Math.max(0.5, next - sh.a);
     OVER = ""; window.__t = t;
-    var c = sh.cam(u, d), z = c[2] * (1 + 0.025 * Math.sin(t * 1.1)), cx = c[0] + 10 * Math.sin(t * 1.2) / z, cy = c[1] + 7 * Math.cos(t * 1.2) / z;   // a slow circle that never rests
-    var r = sh.draw(u, d, t), body = r && r.raw ? '<g transform="translate(320 180) rotate(' + f(0.8 * Math.sin(t * 0.9)) + ') scale(' + f(1.03 + 0.02 * Math.sin(t * 1.3)) + ') translate(' + f(-320 + 4 * Math.sin(t * 1.1)) + ' ' + f(-180 + 3 * Math.cos(t * 1.4)) + ')">' + r.raw + '</g>' : '<g transform="translate(320 180) rotate(' + f(0.6 * Math.sin(t * 0.83)) + ') scale(' + z.toFixed(4) + ') translate(' + f(-cx) + ' ' + f(-cy) + ')">' + r + '</g>';
+    var c = sh.cam(u, d), z = c[2] * (1 + 0.035 * Math.sin(t * 1.1)), cx = c[0] + 16 * Math.sin(t * 1.2) / z, cy = c[1] + 11 * Math.cos(t * 1.2) / z;   // a slow circle that never rests
+    var r = sh.draw(u, d, t), body = r && r.raw ? '<g transform="translate(320 180) rotate(' + f(1.2 * Math.sin(t * 0.9)) + ') scale(' + f(1.05 + 0.04 * Math.sin(t * 1.3)) + ') translate(' + f(-320 + 9 * Math.sin(t * 1.1)) + ' ' + f(-180 + 7 * Math.cos(t * 1.4)) + ')">' + r.raw + '</g>' : '<g transform="translate(320 180) rotate(' + f(0.6 * Math.sin(t * 0.83)) + ') scale(' + z.toFixed(4) + ') translate(' + f(-cx) + ' ' + f(-cy) + ')">' + r + '</g>';
     svg.innerHTML = body + OVER + '<rect width="640" height="360" filter="url(#grain)"/>';
     return i;
   };
