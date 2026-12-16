@@ -260,7 +260,7 @@ function gauntlet(x, y, s, o) {
    projector beam with dust, rows of red seats in perspective with their armrests and cup holders, the aisle steps' lights,
    and a ticket in the front. o.screen: SVG drawn on the screen (screen box 120..520 × 90..300). ══ */
 function cinema(o) {
-  o = o || {}; var t = now(), out = '<rect width="640" height="786" fill="#16100d"/>';
+  o = o || {}; var t = now(), out = '<rect data-flat="1" width="640" height="786" fill="#16100d"/>';
   out += '<rect x="90" y="70" width="460" height="250" fill="#050403"/><rect x="110" y="88" width="420" height="214" fill="url(#dsscreen)" stroke="#000" stroke-width="2"/>';
   if (o.screen) out += clipTo([[110, 88], [530, 88], [530, 302], [110, 302]], o.screen, true);
   out += '<rect x="110" y="88" width="420" height="214" fill="#fff" opacity=".08"/>';
@@ -283,12 +283,37 @@ function ticket(x, y, s, o) { o = o || {}; var out = "";
   return place(x, y, s, out, o.rot || -6); }
 
 /* ══ People with the shared person kit, dressed by the topic: armour, cloak, hood and helmet go over the kit's body. ══ */
-function suitMan(x, floor, s, o) { // Iron Man's suit on the kit's body: red/gold, the arc reactor, the helmet
-  o = o || {}; var P = PERSON.front({ x: x, y: PERSON.frontHipY({ s: s }, floor), s: s, outfit: { top: "sweater", feet: "boots", colors: { shirt: RED, shirtD: REDD, pants: RED, pantsD: REDD, socks: GOLD } }, arms: o.arms, legs: o.legs || "stand", breath: .5 + .5 * Math.sin(now() * 2), head: o.head, face: o.face || { brows: "angry" } });
-  var J = P.joints, out = P.svg, hc = J.head || J.headC || [x, floor - 380 * s];
-  // gold plates on the shins and thighs, the reactor on the chest
-  var ch = [lerp(J.sh ? J.sh[0][0] : x - 40 * s, J.sh ? J.sh[1][0] : x + 40 * s, .5), (J.sh ? J.sh[0][1] : floor - 320 * s) + 30 * s];
-  out += glowDot(ch[0], ch[1], 44 * s, 'dsglow', .9) + '<circle cx="' + f(ch[0]) + '" cy="' + f(ch[1]) + '" r="' + f(11 * s) + '" fill="#eafcff" stroke="' + INK + '" stroke-width="' + f(1.6 * s) + '"/><circle cx="' + f(ch[0]) + '" cy="' + f(ch[1]) + '" r="' + f(6 * s) + '" fill="none" stroke="#7fd7ea" stroke-width="' + f(2 * s) + '"/>';
+function limbPlate(a, b, w0, w1, fill, k0, k1, bands, bandCol) { // an armour plate wrapped on a limb from a to b (fractions k0..k1), tapering w0→w1, with bands
+  var dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, P0 = [a[0] + dx * k0, a[1] + dy * k0], P1 = [a[0] + dx * k1, a[1] + dy * k1];
+  var q = [[P0[0] + nx * w0, P0[1] + ny * w0], [P1[0] + nx * w1, P1[1] + ny * w1], [P1[0] - nx * w1, P1[1] - ny * w1], [P0[0] - nx * w0, P0[1] - ny * w0]], out = solid(q, fill, 1.8, null, true);
+  for (var i = 1; i <= (bands || 0); i++) { var k = i / (bands + 1), c = [lerp(P0[0], P1[0], k), lerp(P0[1], P1[1], k)], w = lerp(w0, w1, k) * .92;
+    out += seg([[c[0] + nx * w, c[1] + ny * w], [c[0] + dx / L * 4, c[1] + dy / L * 4], [c[0] - nx * w, c[1] - ny * w]], bandCol || INK, 1.3); }
+  // a highlight line down the lit side
+  out += seg([[P0[0] - nx * w0 * .55, P0[1] - ny * w0 * .55], [P1[0] - nx * w1 * .55, P1[1] - ny * w1 * .55]], "#fff", 1.4, ' opacity=".45"');
+  return out; }
+function suitMan(x, floor, s, o) { // Iron Man's Mark III suit (img/ironman2.png) over the kit's body: red shell, gold upper arms, thighs and
+  // knees, big shoulder shells, pec plates around the arc reactor, segmented abs, gold hip cup, red forearm and shin shells, the helmet
+  o = o || {}; var P = PERSON.front({ x: x, y: PERSON.frontHipY({ s: s }, floor), s: s, outfit: { base: "ironsuit", colors: { skin: RED, skinD: REDD } }, arms: o.arms, legs: o.legs || "stand", breath: .5 + .5 * Math.sin(now() * 2), head: o.head, face: o.face || { brows: "angry" } });
+  var J = P.joints, out = P.svg, hc = J.head, sw = s;
+  [0, 1].forEach(function (i) { // limbs: gold thigh and knee, red shin; gold upper arm in bands, red forearm shell
+    out += limbPlate(J.hip[i], J.knee[i], 21 * s, 15 * s, "url(#dsgold)", .2, .9, 2, GOLDD) + ell(J.knee[i][0], J.knee[i][1], 13 * s, 11 * s, "url(#dsgold)", 1.6 * sw);
+    out += limbPlate(J.knee[i], J.ankle[i], 15 * s, 12 * s, "url(#dsred)", .14, .9, 1, REDD);
+    out += limbPlate(J.sh[i], J.el[i], 15 * s, 12 * s, "url(#dsgold)", .3, .95, 3, GOLDD);
+    out += limbPlate(J.el[i], J.wr[i], 14 * s, 11 * s, "url(#dsred)", .06, .92, 1, REDD) + ell(J.wr[i][0], J.wr[i][1] - 2 * s, 14 * s, 6 * s, "url(#dsred)", 1.4 * sw); });
+  var mx = (J.sh[0][0] + J.sh[1][0]) / 2, sy = (J.sh[0][1] + J.sh[1][1]) / 2, hy = (J.hip[0][1] + J.hip[1][1]) / 2, sh = J.sh[1][0] - mx, H = hy - sy;
+  // torso: chest shell, the pec plates and the abs in rows, the gold cup at the hips
+  out += solid([[mx - sh * 1.02, sy + 4 * s], [mx + sh * 1.02, sy + 4 * s], [mx + sh * .9, sy + H * .5], [mx + sh * .7, hy - 4 * s], [mx - sh * .7, hy - 4 * s], [mx - sh * .9, sy + H * .5]], "url(#dsred)", 2 * sw, null, true);
+  [-1, 1].forEach(function (d) { out += solid([[mx + d * 6 * s, sy + 18 * s], [mx + d * sh * .9, sy + 10 * s], [mx + d * sh * .86, sy + H * .36], [mx + d * 8 * s, sy + H * .42]], "url(#dsred)", 1.6 * sw) + seg([[mx + d * sh * .3, sy + 14 * s], [mx + d * sh * .78, sy + H * .3]], "#fff", 1.3, ' opacity=".45"'); });
+  for (var r = 0; r < 3; r++) for (var c = -1; c <= 1; c += 2) { var y0 = sy + H * (.48 + r * .15), w = sh * (.5 - r * .06);
+    out += solid([[mx + c * 3 * s, y0], [mx + c * w, y0 - 3 * s], [mx + c * w * .94, y0 + H * .12], [mx + c * 3 * s, y0 + H * .13]], "url(#dsred)", 1.3 * sw, null, true); }
+  out += solid([[mx - sh * .6, hy - 6 * s], [mx + sh * .6, hy - 6 * s], [mx + 8 * s, hy + 18 * s], [mx - 8 * s, hy + 18 * s]], "url(#dsgold)", 1.6 * sw, null, true);
+  [0, 1].forEach(function (i) { var p = J.sh[i], d = i ? 1 : -1; // shoulder shells, layered
+    out += solid([[p[0] - d * 18 * s, p[1] - 16 * s], [p[0] + d * 22 * s, p[1] - 14 * s], [p[0] + d * 30 * s, p[1] + 16 * s], [p[0] + d * 20 * s, p[1] + 36 * s], [p[0] - d * 6 * s, p[1] + 24 * s]], "url(#dsred)", 1.8 * sw) +
+      seg([[p[0] - d * 8 * s, p[1] + 2 * s], [p[0] + d * 22 * s, p[1] + 4 * s]], REDD, 1.4) + rivet(p[0] + d * 6 * s, p[1] - 6 * s, 2.6 * s); });
+  // the arc reactor, round and glowing, and the two small lights above it
+  var ch = [mx, sy + H * .26];
+  out += glowDot(ch[0], ch[1], 46 * s, 'dsglow', .9) + '<circle cx="' + f(ch[0]) + '" cy="' + f(ch[1]) + '" r="' + f(13 * s) + '" fill="#3b4850" stroke="' + INK + '" stroke-width="' + f(1.8 * s) + '"/><circle cx="' + f(ch[0]) + '" cy="' + f(ch[1]) + '" r="' + f(10 * s) + '" fill="#eafcff"/><circle cx="' + f(ch[0]) + '" cy="' + f(ch[1]) + '" r="' + f(6 * s) + '" fill="none" stroke="#7fd7ea" stroke-width="' + f(2 * s) + '"/>';
+  [-1, 1].forEach(function (d) { out += ell(mx + d * sh * .55, sy + 14 * s, 4 * s, 3 * s, "#dfe8ea", 1 * sw); });
   if (o.helmet !== false) out += helmet(hc[0], hc[1] + 4 * s, .19 * s, { glow: 1, damage: o.damage || 0 });
   return { svg: out, joints: J };
 }

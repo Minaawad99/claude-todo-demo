@@ -44,7 +44,13 @@ var OUTFITS = {
   chef:   { top: "shirt", over: "apron", hat: "cap", feet: "shoes", colors: { shirt: "#f4f2ec", shirtD: "#d6d2c6", pants: "#3b3f4a", pantsD: "#2a2d36", hat: "#f4f2ec", hatD: "#d6d2c6" } },
   // a woman: the same joints; long hair over the shoulders, lashes, tinted lips, softer shoulders, a waist, the bust and wider hips and seat (front and side) (hair: "long", fem: true work with any outfit)
   woman:  { top: "sweater", feet: "shoes", hair: "long", fem: true, colors: { shirt: "#d79b8e", shirtD: "#b57a6e", pants: "#4b5a6e", pantsD: "#38445a", hair: "#3b2519", hairL: "#7a5238", lip: "#b8545c" } },
-  womanCasual: { top: "tshirt", feet: "shoes", hair: "long", fem: true, colors: { shirt: "#e9d6c3", shirtD: "#c9b29c", pants: "#5a6b80", pantsD: "#435266", hair: "#3b2519", hairL: "#7a5238", lip: "#b8545c" } }
+  womanCasual: { top: "tshirt", feet: "shoes", hair: "long", fem: true, colors: { shirt: "#e9d6c3", shirtD: "#c9b29c", pants: "#5a6b80", pantsD: "#435266", hair: "#3b2519", hairL: "#7a5238", lip: "#b8545c" } },
+  // armour: the base layer under plates drawn by the episode (videos/doomsday/sketch/draw.js suitMan, doomFull): a close sweater and
+  // boots in the armour's colours, the plates go over the joints the kit returns
+  ironsuit: { top: "sweater", feet: "boots", colors: { shirt: "#c2281f", shirtD: "#7a1410", pants: "#c2281f", pantsD: "#7a1410", socks: "#d9a83c" } },
+  steel:  { top: "sweater", feet: "boots", colors: { shirt: "#6e7776", shirtD: "#454c4c", pants: "#5d6566", pantsD: "#3a4040", socks: "#454c4c" } },
+  // a long hooded robe in deep green (a costume on stage, a monk): sweater sleeves, the robe drawn over the legs by the episode
+  robe:   { top: "sweater", feet: "boots", colors: { shirt: "#2c5a33", shirtD: "#173d20", pants: "#173d20", pantsD: "#0f2a15", socks: "#173d20" } }
 };
 function pOutfit(o, c) {
   var x = o.outfit, of = {}, k;

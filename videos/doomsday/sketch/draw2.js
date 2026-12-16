@@ -179,7 +179,7 @@ function callPhone(cx, cy, s, o) { o = o || {}; var t = now(), out = "";
    His castle behind, green lightning. ══ */
 function doomFull(x, floor, s, o) {
   o = o || {}; var t = now();
-  var p = PERSON.front({ x: x, y: PERSON.frontHipY({ s: s }, floor), s: s, outfit: { top: "sweater", feet: "boots", colors: { shirt: "#6e7776", shirtD: "#454c4c", pants: "#5d6566", pantsD: "#3a4040", socks: "#454c4c", skin: "#9aa3a4", skinD: "#5d6566" } },
+  var p = PERSON.front({ x: x, y: PERSON.frontHipY({ s: s }, floor), s: s, outfit: { base: "steel", colors: { skin: "#9aa3a4", skinD: "#5d6566" } },
     breath: breath(), head: { tilt: 0 }, face: { eyes: .4, brows: "angry", mouth: "neutral" }, arms: o.arms || [{ rel: [-46, 120], bend: 1, hand: "fist" }, { rel: [46, 120], bend: -1, hand: "fist" }] });
   var J = p.joints, hx = J.head[0], hy = J.head[1], out = "";
   // cloak behind the body: from the shoulders to the floor, folds
@@ -248,18 +248,26 @@ function badge(cx, cy, r, kind) { var out = ell(cx, cy, r, r, kind === "x" ? "#1
 
 /* ══ The convention stage (Hall H, July 2024): the dark hall full of heads from behind with phones up (img/hall_audience.jpg),
    the stage with its spotlights, robed figures in Doom masks, the one in the middle lifting his mask off, back to us. ══ */
-function stage(o) { o = o || {}; var t = now(), lift = o.lift == null ? 1 : o.lift, out = '<rect width="640" height="786" fill="#0e0d12"/>';
+function stage(o) { o = o || {}; var t = now(), lift = o.lift == null ? 1 : o.lift, out = '<rect data-flat="1" width="640" height="786" fill="#0e0d12"/>';
   out += '<rect x="0" y="80" width="640" height="300" fill="#1b1a24"/><rect x="40" y="96" width="560" height="200" fill="#26324a"/>' + txt(320, 210, "HALL H", 40, "#3d4d6e", 900, "middle", "'Noto Sans'");
   [[120, 0], [320, 0], [520, 0]].forEach(function (q) { out += '<path d="M' + q[0] + ' 0 L' + (q[0] - 70) + ' 420 L' + (q[0] + 70) + ' 420 Z" fill="#fff3d0" opacity=".08"/>' + glowDot(q[0], 6, 40, 'dsglowo', .8); });
   out += '<rect x="0" y="380" width="640" height="30" fill="#2a2630" stroke="' + INK + '" stroke-width="2"/>';
-  // robed figures in masks on the stage
-  [110, 210, 430, 530].forEach(function (x, i) { out += place(x, 380, .5, solid([[-70, 0], [-50, -230], [-30, -300], [30, -300], [50, -230], [70, 0]], "url(#dscloak)", 2) + D.doomMask(0, -300, .22, { glow: .6 })); });
-  // the one in the middle, his back to us, lifting his mask high
-  var bx = 320, by = 380;
-  out += place(bx, by, .62, solid([[-80, 0], [-62, -240], [-34, -320], [34, -320], [62, -240], [80, 0]], "url(#dscloak)", 2.2) + hatchBand([[50, -240], [70, -10]], 22, .8) +
-    solid([[-36, -300], [36, -300], [34, -356], [0, -380], [-34, -356]], "#2a1a12", 2) + // the back of his head: dark hair
-    solid([[30, -300], [70, -330], [100, -400 - 40 * lift], [84, -410 - 40 * lift], [54, -350], [20, -330]], "url(#dscloakv)", 2)) +
-    D.doomMask(bx + 58, by - 270 - 25 * lift, .2, { hood: false, glow: 0 });
+  // robed figures in Doom masks on the stage: kit men in the «robe» outfit, the robe skirt to the floor, the hood and mask
+  function robed(x, floor, sc, o) { o = o || {}; var p = PERSON.front({ x: x, y: PERSON.frontHipY({ s: sc }, floor), s: sc, outfit: "robe", breath: .5 + .5 * Math.sin(t * 1.7 + x), head: { tilt: o.tilt || 0 },
+      face: { brows: "neutral" }, arms: o.arms || [{ rel: [-30, 122], bend: 1, hand: "relaxed" }, { rel: [30, 122], bend: -1, hand: "relaxed" }] }), J = p.joints, h = J.hip, s2 = "";
+    var cape = [[J.sh[0][0] - 14 * sc, J.sh[0][1]], [J.sh[1][0] + 14 * sc, J.sh[1][1]], [x + 70 * sc, floor + 4], [x - 70 * sc, floor + 4]];
+    s2 += solid(cape, "url(#dscloak)", 2, null, true) + p.svg;
+    s2 += solid([[h[0][0] - 16 * sc, h[0][1] - 18 * sc], [h[1][0] + 16 * sc, h[1][1] - 18 * sc], [x + 52 * sc, floor + 2], [x - 52 * sc, floor + 2]], "url(#dscloakv)", 1.8, null, true);
+    for (var i = -1; i <= 1; i++) s2 += line([[x + i * 14 * sc, h[0][1]], [x + i * 30 * sc, floor - 4]], "#173d20", 1.6 * sc);
+    s2 += solid([[h[0][0] - 12 * sc, h[0][1] - 22 * sc], [h[1][0] + 12 * sc, h[1][1] - 22 * sc], [h[1][0] + 12 * sc, h[1][1] - 12 * sc], [h[0][0] - 12 * sc, h[0][1] - 12 * sc]], "#3a2a1c", 1.2, null, true);
+    if (o.mask !== false) s2 += D.doomMask(J.head[0], J.head[1] + 4 * sc, .17 * sc, { glow: .6 });
+    return { svg: s2, J: J }; }
+  [110, 210, 430, 530].forEach(function (x) { out += robed(x, 392, .5).svg; });
+  // the one in the middle, facing the crowd, his own face out, lifting Doom's mask high in his right hand
+  var bx = 320, by = 392, mid = robed(bx, by, .62, { mask: false, arms: [{ rel: [-30, 122], bend: 1, hand: "relaxed" }, { rel: [64, -96 - 20 * lift], bend: -1, hand: "fist" }] });
+  out += mid.svg + '<path d="M' + f(mid.J.head[0] - 40) + ' ' + f(mid.J.head[1] + 20) + ' Q' + f(mid.J.head[0]) + ' ' + f(mid.J.head[1] - 70) + ' ' + f(mid.J.head[0] + 40) + ' ' + f(mid.J.head[1] + 20) + '" fill="none" stroke="#173d20" stroke-width="10" opacity=".9"/>';
+  var mw = mid.J.wr[1];
+  out += D.doomMask(mw[0] + 4, mw[1] - 46, .16, { hood: false, glow: 0 });
   out += glowDot(bx, 240, 160, 'dsglowo', .35);
   // the audience: rows of heads from behind, phones held up and lit
   for (var row = 0; row < 5; row++) for (var c = 0; c < 9 + row; c++) { var x = (c + (row % 2) * .5) * 640 / (8 + row), y = 470 + row * 70, r = 24 + row * 6;
