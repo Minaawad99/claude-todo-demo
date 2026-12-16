@@ -10,7 +10,7 @@
    Everything is redrawn from the pose, so a pose can be tweened (PERSON.mix) and the render stays deterministic.
 
    person(o) — o.x, o.y: the point between the hip joints; o.s: scale.
-     o.lean (deg, + leans to the viewer's right) · o.slump (0..1: shoulders drop, head sinks) · o.breath (0..1)
+     o.lean (deg, + leans to the viewer's right) · o.slump (0..1: shoulders drop, head sinks) · o.breath (0..1) · o.heavy (0..1: a heavier man, wider belly and waist)
      o.legs: "stand" | "sit" | {k: [[dx,dy],[dx,dy]], a: [[dx,dy],[dx,dy]]} knee and ankle offsets from each hip joint (units)
      o.arms: [viewer-left arm, viewer-right arm], each {to: [x, y] wrist target in world coords | rel: [dx, dy] from the
              shoulder in units, bend: ±1 (elbow side), hand: "open" | "relaxed" | "flat" | "fist" | "point" | "thumb",
@@ -451,18 +451,22 @@ function person0(o) {
   });
   svg += OF.feet === "boots" ? legSvg + feet : feet + legSvg;
   // ── trunk: sweater with ribbed hem, crew collar, side folds; the trousers' waist under the hem ──
-  var wy = 7 + br * .3;
+  var wy = 7 + br * .3, hv = o.heavy || 0;   // o.heavy 0..1: a heavier man, the belly and waist wider (bariatric-surgery episodes)
   if (OF.fem) {   // a woman's hips: wider below a slimmer waist, flowing into the thighs (filled, outlined only on the outer curves)
     var hipF = [T(12, -35), T(-4, -43), T(-22, -47.5), T(-42, -46), T(-60, -42), T(-84, -33.5), T(-70, -14), T(-40, -2), T(-40, 2), T(-70, 14), T(-84, 33.5), T(-60, 42), T(-42, 46), T(-22, 47.5), T(-4, 43), T(12, 35)];
     svg += '<path d="' + pPath(hipF, true) + '" fill="' + c.pants + '"/>';
     [-1, 1].forEach(function (sd) { svg += '<path d="' + pPath([T(12, sd * 35), T(-4, sd * 43), T(-22, sd * 47.5), T(-42, sd * 46), T(-60, sd * 42), T(-84, sd * 33.5)], false) + '" stroke="' + INK + '" stroke-width="' + f(2.3 * s) + '" fill="none" stroke-linecap="round"/>'; });
     svg += pLine([T(-10, 0), T(-40, 0)], INK, 1.8 * s) + pLine([T(-14, -26), T(-30, -34)], c.pantsD, 1.2 * s) + pLine([T(-14, 26), T(-30, 34)], c.pantsD, 1.2 * s);
   } else
-  svg += '<path d="' + pPath([T(-8, -40), T(10, -38), T(10, 38), T(-8, 40), T(-16, 0)], true) + '" fill="' + c.pants + '" stroke="' + INK + '" stroke-width="' + f(2.2 * s) + '"/>';
-  var tor = [T(wy, -37), T(30, -33 - br * .3), T(70, -38 - br * .4), T(96, -42), T(hSh - 2, -45 + 2 * sl), T(hSh + 5.5, -28), T(hNeck + 2, -13), T(hNeck + 2, 13), T(hSh + 5.5, 28), T(hSh - 2, 45 - 2 * sl), T(96, 42), T(70, 38 + br * .4), T(30, 33 + br * .3), T(wy, 37)];
+  svg += '<path d="' + pPath([T(-8, -40 - 9 * hv), T(10, -38 - 12 * hv), T(10, 38 + 12 * hv), T(-8, 40 + 9 * hv), T(-16, 0)], true) + '" fill="' + c.pants + '" stroke="' + INK + '" stroke-width="' + f(2.2 * s) + '"/>';
+  var tor = [T(wy, -37 - 12 * hv), T(30, -33 - br * .3 - 21 * hv), T(70, -38 - br * .4 - 12 * hv), T(96, -42 - 3 * hv), T(hSh - 2, -45 + 2 * sl), T(hSh + 5.5, -28), T(hNeck + 2, -13), T(hNeck + 2, 13), T(hSh + 5.5, 28), T(hSh - 2, 45 - 2 * sl), T(96, 42 + 3 * hv), T(70, 38 + br * .4 + 12 * hv), T(30, 33 + br * .3 + 21 * hv), T(wy, 37 + 12 * hv)];
   if (OF.fem) tor = [T(wy, -36), T(28, -31 - br * .3), T(60, -34 - br * .4), T(92, -41), T(hSh, -45 + 2 * sl), T(hSh + 6, -33), T(hNeck + 2, -12), T(hNeck + 2, 12), T(hSh + 6, 33), T(hSh, 45 - 2 * sl), T(92, 41), T(60, 34 + br * .4), T(28, 31 + br * .3), T(wy, 36)];   // the same joints; softer shoulders, a slight waist
   svg += '<path d="' + pPath(tor, true) + '" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="' + f(2.4 * s) + '"/>';
   svg += '<path d="' + pPath([T(hSh, 22), T(90, 36), T(50, 33), T(wy + 6, 34), T(wy + 6, 22), T(50, 24), T(86, 22)], true) + '" fill="' + c.shirtD + '" opacity=".55"/>';   // shaded far side
+  if (hv && !OF.fem) {   // the belly: a round front under the shirt, its lower curve and the shade under it
+    svg += '<path d="' + pPath([T(62, -30 - 8 * hv), T(36, -38 - 16 * hv), T(14, -30 - 14 * hv), T(10, 0), T(14, 30 + 14 * hv), T(36, 38 + 16 * hv), T(62, 30 + 8 * hv)], false) + '" stroke="' + c.shirtD + '" stroke-width="' + f(6 * s * hv) + '" fill="none" opacity=".4" stroke-linecap="round"/>';
+    svg += '<path d="' + pPath([T(22, -26 - 10 * hv), T(14, -10), T(13, 10), T(22, 26 + 10 * hv)], false) + '" stroke="' + c.shirtD + '" stroke-width="' + f(1.8 * s) + '" fill="none" stroke-linecap="round"/>';
+  }
   if (OF.fem) {   // the bust under the sweater: a soft shadow and the lower curve of each side, nothing more
     [-1, 1].forEach(function (sd) {
       svg += '<path d="' + pPath([T(94, sd * 31), T(82, sd * 29), T(75, sd * 18), T(77, sd * 7), T(84, sd * 3)], false) + '" stroke="' + c.shirtD + '" stroke-width="' + f(5 * s) + '" fill="none" opacity=".45" stroke-linecap="round"/>';
@@ -471,7 +475,7 @@ function person0(o) {
     svg += pLine([T(50, -20), T(42, -10)], c.shirtD, 1.3 * s) + pLine([T(40, 12), T(32, 20)], c.shirtD, 1.3 * s);
   } else
   svg += pLine([T(60, -20), T(52, -6), T(56, 6)], c.shirtD, 1.4 * s) + pLine([T(34, 8), T(26, 18)], c.shirtD, 1.3 * s) + pLine([T(40, -26), T(30, -16)], c.shirtD, 1.3 * s);
-  var hem = [T(wy, -37), T(wy + 9, -36), T(wy + 9, 36), T(wy, 37)];
+  var hem = [T(wy, -37 - 12 * hv), T(wy + 9, -36 - 15 * hv), T(wy + 9, 36 + 15 * hv), T(wy, 37 + 12 * hv)];
   svg += '<path d="M' + hem.map(function (p) { return f(p[0]) + " " + f(p[1]); }).join(" L") + ' Z" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="' + f(2 * s) + '"/>';
   if (OF.top === "sweater") for (var r = -32; r <= 32; r += 4) svg += pLine([T(wy + 1, r), T(wy + 8, r)], c.shirtD, .9 * s);
   else svg += pLine([T(wy + 2, -34), T(wy + 2, 34)], c.shirtD, 1.1 * s);
