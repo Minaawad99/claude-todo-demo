@@ -47,3 +47,29 @@ AVOID: any text or numbers, nudity or anything below the clothes, extra or missi
 - It refuses or gets awkward about the scratching → drop the scratching hand: "his hand rests on his belt, he looks around embarrassed".
 - It looks flat → "shade every single shape with a gradient, a hatched shadow band and a cast shadow; nothing flat".
 - The man looks like a cartoon → "realistic adult proportions, editorial illustration, not chibi, not anime".
+
+## Second version — a different look: the "jungle of hair" monster shot (cinematic painted illustration)
+
+```
+Vertical 9:16 reel cover, 1080x1920. ABSOLUTELY NO TEXT: no letters, no numbers, no logos, no signs.
+
+STYLE: a cinematic, richly painted digital illustration, like a nature-documentary poster or a movie key art. Dramatic lighting, deep shadows, glowing rim light, fine texture everywhere, a shallow depth of field with soft bokeh in the background. Realistic and detailed but painted, not a photo and not a 3D plastic render. Warm amber, deep brown and terracotta tones with one cold blue-teal backlight.
+
+THE IDEA: shrink down to 1 mm and you are in a jungle of hair where a crab-like monster lives.
+
+THE SCENE: a worm's-eye view inside a dense forest of thick, dark, curly hair shafts that rise like giant tree trunks, each with a scaly cuticle bark texture and a glossy highlight. The ground is warm skin texture like a soft desert with pores like small craters. A warm amber light glows from behind the hairs, a blue-teal light from the side.
+
+THE MONSTER (the centre, big, filling the middle of the picture): a REAL crab louse (Pthirus pubis) drawn with scientific accuracy, seen from slightly below and in front, clinging between two hair-trunks: a short, very wide, crab-like translucent amber body with a dark red gut full of blood glowing through it, a row of breathing pores along each side, fine bristles along the edges, a small cone-shaped head with two short segmented antennae and tiny dark eyes. Six legs only: two slender front legs and four huge, thick, muscular legs ending in giant curved crab-like claws, clamped tightly around the hair-trunks. Pearly oval eggs (nits) glued to the trunks around it, one hatching. It looks menacing and impressive, like a monster in a documentary, but anatomically correct, no teeth, no smiling face.
+
+SCALE: at the bottom, standing on the skin ground and looking up at the monster in shock, a tiny human explorer figure (a man in khaki clothes with a headlamp), about 1/12 of the image height, his headlamp beam lighting the louse's claw. Dust particles float in the light beams.
+
+LAYOUT FOR THE COVER TEXT:
+- Top 22%: dark, out-of-focus hair-trunks only, calm, empty for a headline.
+- The louse and its claws inside the band between 25% and 80% of the height.
+- Bottom 15%: the skin ground and the tiny explorer, simple, room for a caption box.
+- Nothing important near the right edge in the lower half (app buttons sit there).
+
+AVOID: any text or numbers, a spider, tick, bed bug or cartoon bug, more or fewer than six legs, teeth or a face with expressions, gore, nudity, neon colours, flat clip-art, clutter in the top and bottom bands.
+```
+
+If it misses: more than six legs → "exactly six legs, the back four ending in big crab claws gripping the hair"; it looks too scary or gory → "awe-inspiring, clean, documentary, no slime, no gore".
