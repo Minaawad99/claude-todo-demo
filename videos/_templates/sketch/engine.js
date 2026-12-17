@@ -28,7 +28,10 @@
     var c = "M6 16 V6 H16 M344 6 H354 V16 M354 624 V634 H344 M16 634 H6 V624";
     svg.innerHTML = seg("M14 14 H346 V626 H14 Z", 1.1, k * 1.3) + seg("M18.5 18.5 H341.5 V621.5 H18.5 Z", .5, k * 1.3 - .3) + '<path d="' + c + '" fill="none" stroke="#6f6556" stroke-width=".7" opacity="' + clamp(k * 2 - 1).toFixed(2) + '"/>';
   }
-  function show(el, op) { el.style.display = op > 0.001 ? "block" : "none"; el.style.opacity = op.toFixed(3); }
+  // hide with visibility, never display:none: the hook, bumper, main and outro svgs share gradient and filter ids
+  // (vol/solid/DEFS), and Chrome resolves url(#id) to the FIRST element with that id; inside a display:none subtree that
+  // paint server does not render, so the hook card's drawings came out pale and uncoloured until the panel showed.
+  function show(el, op) { el.style.display = "block"; el.style.visibility = op > 0.001 ? "visible" : "hidden"; el.style.opacity = op.toFixed(3); }
 
   // hook: the words of the current hook line appear one by one, timed by their place in the line
   var hookCur = -1;
