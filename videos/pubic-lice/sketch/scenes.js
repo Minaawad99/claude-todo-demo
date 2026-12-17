@@ -419,7 +419,7 @@ SCENE.intro = function (svg, t, li) {
     s += '<g transform="translate(-16 -40)">' + classroom(t) + P.svg + lens("hk" + li, 490, 430, 110, headLiceInside(t, 490, 430), [P.joints.head[0] + 18, P.joints.head[1] - 42], li === 0 ? at(u, .5, .4) : 1) +
       (li === 1 ? cross(490, 430, 2.4, at(u, .3, .6)) : chip("قملة الراس", 490, 570, ORANGE, at(u, .9, .3))) + '</g>'; }
   else { var M = itchMan(t, { x: 290, y: 400, s: 1.3 });
-    s += '<g transform="translate(-16 -40)">' + office(t) + M.svg + lens("hk2", 520, 215, 104, crabInside(t, 520, 215), M.groin, at(u, .9, .45)) + chip("قمل العانة", 520, 355, ORANGE, at(u, 1.6, .3)) + '</g>'; }
+    s += '<g transform="translate(-16 -40)">' + office(t) + M.svg + lens("hk2", 500, 215, 100, crabInside(t, 500, 215), M.groin, at(u, .9, .45)) + chip("قمل العانة", 500, 350, ORANGE, at(u, 1.6, .3)) + '</g>'; }
   return s;
 };
 SCENE.bumper = function (u, t) { return Z.DEFS + Z.louse(90, 150, .14, { detail: 0, shadow: false, blood: .5 }); };
