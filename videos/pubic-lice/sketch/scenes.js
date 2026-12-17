@@ -32,7 +32,8 @@ function hatch(d) { return '<path d="' + d + '" fill="url(#hatch)" stroke="none"
 function G(tr, inner, op) { return '<g' + (tr ? ' transform="' + tr + '"' : "") + (op != null && op < 1 ? ' opacity="' + op.toFixed(3) + '"' : "") + '>' + inner + '</g>'; }
 
 // ── the motion vocabulary ──
-// appear: grey and faint first, then full colour (reference: every new thing). k 0..1
+// appear: grey and faint first, then full colour (reference: every new thing). k 0..1. Ramp it over 0.2–0.3 s only, as the «طب إزاي؟» videos do
+// (v01, v13): a drawing is never left pale or uncoloured for seconds (the user flagged that after «قمل العانة»).
 function appear(k, inner) { k = clamp(k); if (k <= 0) return ""; return '<g opacity="' + (0.3 + 0.7 * k).toFixed(3) + '" style="filter:saturate(' + k.toFixed(3) + ')">' + inner + '</g>'; }
 // dim: the parts not being talked about fade back to a ghost. k 0..1 (1 = dimmed)
 function dim(k, inner) { k = clamp(k); return '<g opacity="' + (1 - 0.65 * k).toFixed(3) + '" style="filter:saturate(' + (1 - 0.8 * k).toFixed(3) + ')">' + inner + '</g>'; }
@@ -243,6 +244,50 @@ function blinkAt(t) { var p = (t % 3.7) / 3.7; return p > .955 ? Math.sin((p - .
 function eyeLice(t) { return LC.eyeFront(320, 380, 1.45, { curl: 1, blink: blinkAt(t) * .4 }) + [[-128, -18, 20], [-52, -64, 5], [20, -70, -8], [98, -46, -20], [140, -22, -30]].map(function (q, i) { var x = 320 + q[0] * 1.45, y = 380 + q[1] * 1.45;
   return Z.nit(x + 6, y - 26, .075, { rot: q[2] - 8, embryo: false }) + (i % 2 ? '' : Z.louse(x, y + 2, .042, { detail: 0, shadow: false, rot: q[2] * 2, blood: 1 })); }).join(""); }
 
+// ── scenes with people, the way the other account's episodes open and breathe (eyelash-mites, covered-face, smoking):
+// a full coloured room behind a person-kit figure, and a magnifier circle that shows the hidden thing on them ──
+var N = CF;   // the night bedroom, the nightstand and the bed with a sleeper (night.js, from «البطانية على الوش»)
+function classroom(t) { var o = '<defs><linearGradient id="clw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3d6ac"/><stop offset="1" stop-color="#cbbd8f"/></linearGradient>' +
+    '<linearGradient id="clb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d5a47"/><stop offset="1" stop-color="#253b2e"/></linearGradient></defs>';
+  o += '<rect x="-40" y="-40" width="720" height="880" fill="url(#clw)"/>';
+  for (var i = 0; i < 12; i++) o += '<path d="M' + (i * 60) + ' 0 V600" stroke="#fff" stroke-width="14" opacity=".04"/>';
+  o += N.box([[-40, 470], [680, 470], [680, 640], [-40, 640]], "#8d9b6c", 2) + '<path d="M-40 470 H680" stroke="#5f6c43" stroke-width="5"/>';   // painted dado
+  // the chalkboard: wooden frame, chalk tray, faint sums and letters, an eraser smudge
+  o += N.box([[24, 58], [470, 58], [470, 330], [24, 330]], "#7a4f30", 2.4) + N.box([[40, 74], [454, 74], [454, 314], [40, 314]], "url(#clb)", 2) +
+    '<ellipse cx="300" cy="180" rx="120" ry="44" fill="#fff" opacity=".06"/>' +
+    T("٢ + ٣ = ٥", 360, 150, 38, "#eef0e6", 700).replace('<text ', '<text opacity=".75" ') + T("أ  ب  ت  ث", 180, 150, 34, "#eef0e6", 700).replace('<text ', '<text opacity=".7" ') +
+    '<path d="M70 230 Q140 210 200 236 T330 228" stroke="#eef0e6" stroke-width="3" fill="none" opacity=".5"/>' +
+    N.box([[30, 330], [464, 330], [470, 346], [24, 346]], "#a7774f", 2) + '<rect x="90" y="322" width="44" height="12" rx="3" fill="#f3efe4" stroke="' + INK + '" stroke-width="1.4"/><rect x="380" y="320" width="56" height="16" rx="3" fill="#6d5844" stroke="' + INK + '" stroke-width="1.4"/>';
+  // the wall clock, ticking
+  var a = t * 6 * Math.PI / 180;
+  o += '<circle cx="560" cy="130" r="50" fill="#f6f1e2" stroke="' + INK + '" stroke-width="4"/><circle cx="560" cy="130" r="44" fill="none" stroke="#9c2a1e" stroke-width="3"/>';
+  for (i = 0; i < 12; i++) { var b = i * Math.PI / 6; o += '<path d="M' + f(560 + Math.sin(b) * 36) + ' ' + f(130 - Math.cos(b) * 36) + ' L' + f(560 + Math.sin(b) * 41) + ' ' + f(130 - Math.cos(b) * 41) + '" stroke="' + INK + '" stroke-width="2.4"/>'; }
+  o += '<path d="M560 130 L560 102" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/><path d="M560 130 L' + f(560 + Math.sin(a) * 34) + ' ' + f(130 - Math.cos(a) * 34) + '" stroke="#9c2a1e" stroke-width="2"/><circle cx="560" cy="130" r="4" fill="' + INK + '"/>';
+  // the floor and a school desk with a bag
+  o += '<rect x="-40" y="640" width="720" height="200" fill="#a27650"/>'; for (i = 0; i < 9; i++) o += '<path d="M' + (i * 90 - 80) + ' 840 L' + (i * 76 - 10) + ' 640" stroke="#6e4c31" stroke-width="2" opacity=".7"/>';
+  o += '<path d="M-40 640 H680" stroke="' + INK + '" stroke-width="2.4"/>';
+  o += N.box([[460, 548], [660, 548], [640, 578], [440, 578]], "#c99a62", 2.2) + N.box([[440, 578], [640, 578], [640, 592], [440, 592]], "#8f6638", 2) + '<path d="M458 592 V780 M624 592 V780" stroke="#5c5f66" stroke-width="9"/><path d="M458 592 V780 M624 592 V780" stroke="' + INK + '" stroke-width="1.5" opacity=".6"/>' +
+    N.box([[500, 500], [580, 494], [592, 548], [496, 548]], "#c45a3c", 2) + '<path d="M512 512 Q540 488 572 506" stroke="#8a3524" stroke-width="5" fill="none"/>';
+  return o; }
+// the schoolboy scratching his head (the review sheet's boy), breathing, the scratching hand moving
+function boy(t) { var sc = 5 * Math.sin(t * 9);
+  return PERSON.front({ x: 230, y: 600, s: 1.3, outfit: { base: "casual", colors: { shirt: "#6f9bb3", shirtD: "#527d96" } }, legs: "stand", breath: .5 + .5 * Math.sin(t * 1.4),
+    arms: [{ to: [210 + sc, 318], bend: -1, hand: "relaxed" }, { rel: [12, 70], hand: "relaxed" }], face: { brows: "worried", mouth: "frown", look: [.3, -.3] }, head: { tilt: -6 } }); }
+// a magnifier: a lens with a handle-free rim, a leader to the spot, and what it shows inside
+function lens(id, cx, cy, r, inner, to, k) { k = pop(k == null ? 1 : k); if (k <= 0) return ""; var a = Math.atan2(to[1] - cy, to[0] - cx), ex = cx + Math.cos(a) * (r + 6), ey = cy + Math.sin(a) * (r + 6);
+  return '<path d="M' + f(ex) + ' ' + f(ey) + ' L' + f(to[0]) + ' ' + f(to[1]) + '" stroke="#f4eee0" stroke-width="6" opacity="' + f(k) + '"/><path d="M' + f(ex) + ' ' + f(ey) + ' L' + f(to[0]) + ' ' + f(to[1]) + '" stroke="' + ORANGE + '" stroke-width="2.6" stroke-dasharray="7 5" opacity="' + f(k) + '"/><circle cx="' + f(to[0]) + '" cy="' + f(to[1]) + '" r="6" fill="' + ORANGE + '" stroke="' + INK + '" stroke-width="1.5" opacity="' + f(k) + '"/>' +
+    circ(id, cx, cy, r, inner, k) + '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r + 1) + '" fill="none" stroke="' + ORANGE + '" stroke-width="6" transform="translate(' + f(cx) + ' ' + f(cy) + ') scale(' + f(pop(k)) + ') translate(' + f(-cx) + ' ' + f(-cy) + ')"/>'; }
+function headLiceInside(t, cx, cy) { var sw = 3 * Math.sin(t * 1.1);
+  return '<rect x="' + (cx - 200) + '" y="' + (cy - 200) + '" width="400" height="400" fill="#e9c6a6"/>' + Z.hair([[cx - 150, cy + 160], [cx - 90, cy + 20], [cx - 40 + sw, cy - 180]], 11, {}) + Z.hair([[cx - 60, cy + 170], [cx, cy + 10], [cx + 60 + sw, cy - 180]], 11, {}) + Z.hair([[cx + 40, cy + 170], [cx + 90, cy], [cx + 160 + sw, cy - 170]], 11, {}) +
+    Z.nit(cx - 92, cy + 40, .12, { rot: 30, embryo: false }) + Z.headLouse(cx + 6, cy + 10, .3, { rot: 30 + 4 * Math.sin(t * 1.3) }); }
+// the man in bed at night, awake and scratching under the duvet: scratch marks flicker over the groin
+function scratchMarks(x, y, t, k) { var o = "", ph = (t * 3) % 1; for (var i = 0; i < 3; i++) { var a = -1.2 + i * .5, r = 34 + 8 * Math.sin(t * 9 + i);
+  o += '<path d="M' + f(x + Math.cos(a) * r) + ' ' + f(y + Math.sin(a) * r) + ' q' + f(10 + 4 * Math.sin(t * 11 + i)) + ' -6 ' + f(18) + ' -16" stroke="' + RED + '" stroke-width="4" fill="none" stroke-linecap="round" opacity="' + f(k * (.55 + .45 * Math.sin(t * 13 + i * 2))) + '"/>'; } return o; }
+function nightBed(t, o) { o = o || {}; var bx = 20, by = 600, bs = 1.45, B = N.bed(bx, by, bs, { cover: "chest", face: { eyes: o.eyes == null ? 1 : o.eyes, brows: "worried", mouth: "frown" }, breath: .5 + .5 * Math.sin(t * 1.6) });
+  var gx = bx + 262 * bs, gy = by - 40 * bs;
+  return { svg: N.room({ stand: false }) + B.svg + scratchMarks(gx, gy, t, o.itch == null ? 1 : o.itch), head: B.head, groin: [gx, gy + 20] }; }
+function crabInside(t, cx, cy) { return '<rect x="' + (cx - 200) + '" y="' + (cy - 200) + '" width="400" height="400" fill="#e7c3a2"/>' + G('translate(' + f(cx - 300) + ' ' + f(cy - 380) + ')', hero(300, 380, .34, t)); }
+
 // 4 · «اسمه قمل العانة… وطوله حوالي 1.5 ملّي بس» — the hero, then a fly onto it with the scale bar
 shot(4, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + hero(300, 380, .56, t) + label(300, 360, 470, 90, "قمل العانة", OLIVE, at(u, .3, .5), 26); });
 shot([4, 1], fly(W, [320, 400, 1.25], 1.8), function (u, d, t) { var k = at(u, .4, .8);
@@ -269,8 +314,8 @@ shot([8, 1], fly(W, [320, 380, 1.45], 1.8), function (u, d, t) { return pp() + s
 shot([8, 2], fly([320, 380, 1.45], W, 1.8), function (u, d, t) { return pp() + skin(t, { feed: 1, blood: .4 + .5 * at(u, 0, d) }) + label(316, 412, 450, 610, "الوعاء الدموي", RED, at(u, .3, .5), 22) + chip("كذا مرة في اليوم", 320, 150, ORANGE, at(u, .6, .3)); });
 // 9 · its saliva makes the itch; worse at night
 shot(9, fly(W, [330, 370, 1.4], 1.8), function (u, d, t) { return pp() + skin(t, { feed: 1, itch: at(u, .2, 1.4) }) + label(312, 452, 200, 610, "لعاب", "#5e7d24", at(u, 1.2, .5), 24); });
-shot([9, 1], fly([330, 370, 1.4], W, 1.8), function (u, d, t) { var g = .5 + .5 * Math.sin(t * 2);
-  return pp() + skin(t, { feed: 1, itch: .8 + .2 * g }) + G('translate(540 100) scale(' + f(pop(at(u, .1, 1))) + ')', '<path d="M0 -40 A40 40 0 1 0 30 30 A32 32 0 1 1 0 -40 Z" fill="' + BLUE + '" stroke="' + INK + '" stroke-width="2"/>') + chip("بيزيد بالليل", 450, 170, BLUE, at(u, .4, .3)); });
+shot([9, 1], fly(W, [330, 500, 1.3], 1.8), function (u, d, t) { var B = nightBed(t, { itch: at(u, .2, .5) });
+  return pp() + N.DEFS + B.svg + chip("بيزيد بالليل", 200, 330, BLUE, at(u, .4, .3)); }, { tr: "fade" });
 // 10 · small bluish-grey spots
 shot(10, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + Z.bluePatch(320, 393, 1.0, { show: at(u, .1, 1.4) }); }, { tr: "in" });
 shot([10, 1], fly(W, [230, 300, 1.5], 1.8), function (u, d, t) { return pp() + Z.bluePatch(320, 393, 1.0) + label(200, 245, 210, 120, "أزرق رمادي", BLUE, at(u, 1.0, .5), 24) + label(320, 323, 400, 420, "مكان القرصة", RED, at(u, 1.5, .5), 20); });
@@ -283,7 +328,9 @@ shot([11, 2], fly(W, [310, 560, 1.6], 1.8), function (u, d, t) { var s = ""; for
 shot(12, fly([310, 560, 1.6], W, 1.8), function (u, d, t) { return nitScene(t, 0) + chip("7 أيام", 140, 120, ORANGE, at(u, .2, .3)); });
 shot([12, 1], still(W[0], W[1], W[2]), function (u, d, t) { var h = at(u, 0, 1.4); return nitScene(t, h) + chip("7 أيام", 140, 120, ORANGE, 1) + G('translate(' + f(lerp(380, 470, at(u, .8, 1))) + ' ' + f(lerp(330, 250, at(u, .8, 1))) + ')', Z.louse(0, 0, .16, { blood: .1 }), at(u, .8, .4)); });
 // 13 · «طب ده كله بيوصلك إزاي أصلًا؟» — a cliffhanger over the hero
-shot(13, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + hero(300, 380, .56, t) + q(540, 700, at(u, .2, .3), 140); }, { tr: "out" });
+shot(13, still(W[0], W[1], W[2]), function (u, d, t) { var P = PERSON.front({ x: 300, y: 470, s: 1.15, outfit: "casual", legs: "stand", breath: .5 + .5 * Math.sin(t * 1.4),
+    arms: [{ to: [285 + 4 * Math.sin(t * 2.2), 232], bend: -1, hand: "relaxed" }, { rel: [14, 72], hand: "relaxed" }], face: { stubble: true, brows: "worried", mouth: "o", look: [.4, -.4] }, head: { tilt: -8 } });
+  return pp() + P.svg + q(470, 230, at(u, .2, .3), 120) + q(540, 330, at(u, .5, .3), 80) + G("", Z.louse(520, 520, .12, { blood: .5, shadow: false }), at(u, .8, .3)) + '<path d="M500 500 Q440 420 400 380" stroke="' + ORANGE + '" stroke-width="3" stroke-dasharray="8 6" fill="none" opacity="' + f(at(u, .9, .4)) + '"/>'; }, { tr: "out" });
 // 14–15 · the link-in-bio hook over the hero, then back to the louse
 function heroScene(t) { return Z.DEFS + LC.DEFS + hero(300, 380, .56, t); }
 shot(14, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + LINKHOOK.frame(heroScene(t), u, { phase: "in" }); });
@@ -341,11 +388,15 @@ shot([24, 3], still(380, 420, 1.2), function (u, d, t) { return pp() + Z.gorilla
 // ── opening card, bumper and summary art ──
 window.SCENE = window.SCENE || {};
 SCENE.intro = function (svg, t, li) {
-  // line 0: head lice on a child's head hair, big. line 1: a head louse crossed out. line 2: the crab louse, every detail
-  var s = Z.DEFS + LC.DEFS, l = LN[li], u = t - l.start;
-  if (li === 0) { var sw = 4 * Math.sin(t * 1.1); s += Z.hair([[120, 700], [200, 400], [260 + sw, 120], [300 + sw, -40]], 16, {}) + Z.hair([[300, 700], [340, 420], [380 + sw, 140], [430 + sw, -40]], 16, {}) + Z.hair([[470, 700], [470, 420], [500 + sw, 160], [560 + sw, -40]], 16, {}) + Z.headLouse(320, 330, .78, { rot: 12 + 3 * Math.sin(t * 1.3) }); }
-  else if (li === 1) { s += Z.headLouse(304, 330, .78, { rot: 12 }) + cross(304, 330, 3.2, at(u, .3, .6)); }
-  else { s += hero(304, 330, .62, t); }
+  // like the other account's openings: a real moment with a person, in colour, and a lens on the hidden thing.
+  // line 0: a schoolboy scratching his head in class, the lens shows a head louse on his hair. line 1: the same, the head
+  // louse crossed out. line 2: a man awake in bed at night, scratching under the duvet; the lens shows the crab louse.
+  var s = Z.DEFS + LC.DEFS + N.DEFS, l = LN[li], u = t - l.start;
+  if (li < 2) { var P = boy(t);
+    s += '<g transform="translate(-16 -40)">' + classroom(t) + P.svg + lens("hk" + li, 490, 430, 110, headLiceInside(t, 490, 430), [P.joints.head[0] + 18, P.joints.head[1] - 42], li === 0 ? at(u, .5, .4) : 1) +
+      (li === 1 ? cross(490, 430, 2.4, at(u, .3, .6)) : chip("قملة الراس", 490, 570, ORANGE, at(u, .9, .3))) + '</g>'; }
+  else { var B = nightBed(t, { itch: at(u, .1, .5) });
+    s += '<g transform="translate(-16 -40)">' + B.svg + lens("hk2", 210, 250, 150, crabInside(t, 210, 250), B.groin, at(u, .9, .45)) + chip("قمل العانة", 210, 430, ORANGE, at(u, 1.6, .3)) + '</g>'; }
   return s;
 };
 SCENE.bumper = function (u, t) { return Z.DEFS + Z.louse(90, 150, .14, { detail: 0, shadow: false, blood: .5 }); };

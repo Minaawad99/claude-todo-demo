@@ -2,7 +2,7 @@
 CFG = {
     "title": "قمل العانة… الكابوريا الصغيرة",
     "category": "صحة",
-    "libs": ["../../lash-curler/sketch/draw.js", "draw.js"],
+    "libs": ["../../lash-curler/sketch/draw.js", "night.js", "draw.js"],
     "chunk": 3.5,
     "intro_lines": 3,
     "outro": '<div class="q">قمل العانة<span class="en">The pubic louse</span></div><div class="art"><svg id="outroArt" viewBox="0 0 600 280"></svg></div>'
