@@ -1,0 +1,49 @@
+# Gemini cover prompt — «قمل العانة… كابوريا عايشة في شعرك؟» (house drawing method)
+
+Written with the channel's drawing method (`videos/_templates/DRAWING.md`, the «الولادة» / «البروتين» look): real shapes,
+every inner detail, solid shading on everything, cream sketch paper, ink outlines, a cut-away lens. The scene follows the
+video's hook (the man standing at the office, scratching and embarrassed, the lens on the crab louse). Paste into Gemini
+(image), then put the picture into `brand/eh-elhekaya/cover-pubic-lice-tiktok.html` for the fixed text style.
+
+```
+Vertical 9:16 reel cover, 1080x1920. ABSOLUTELY NO TEXT: no letters, no numbers, no logos, no signs, no writing on screens or papers. Clock faces have tick marks only.
+
+STYLE (follow exactly):
+A hand-drawn technical explainer illustration on warm cream paper (#efe6d2) with a faint graph-paper grid and paper grain, like a page from a medical field guide. Every object is drawn from its REAL shape, as if traced from a reference photo: true proportions, no simplified boxes or blobs. Bold dark-brown ink outlines (#2a2016), 2–3 px, slightly varying like a fine pen. Every shape is shaded so it looks solid: a soft gradient lit from the top-left and darker to the bottom-right, a thin rim light on the lit edge, a hatched band of fine pen lines on the shaded side, a soft cast shadow under everything, shine on glass, metal and the insect's shell, soft blush and shade on skin. Nothing is left flat. Rich earthy colours, never neon: amber gold, terracotta orange (#bd552f), slate blue, olive green, warm wood, cream. Crisp and readable on a phone.
+
+THE IDEA IN ONE PICTURE: a "tiny crab" is living on a man without him daring to say it, and a giant magnifying lens shows us the monster.
+
+THE HERO — A GIANT MAGNIFIER LENS (the biggest thing in the picture, upper-middle, about 60% of the width):
+A thick round lens with a brass rim and a short wooden handle, a terracotta-orange glowing ring around it and a glass reflection streak. Inside the lens, hugely enlarged, a REAL crab louse (Pthirus pubis) drawn exactly like a microscope photograph, seen from above:
+- a short, very wide, almost round body like a tiny crab, translucent amber-gold, with a dark red-brown gut full of blood showing through the middle and small breathing pores (spiracles) in a row on each side;
+- a small cone-shaped head at the front with two short segmented antennae and two tiny dark eyes;
+- six legs: the two front legs slender, the four middle and back legs very thick and muscular, each ending in a huge curved claw like a crab's pincer, with a little thumb opposite it;
+- the big claws are CLAMPED around two thick, dark, slightly curly hair shafts that run diagonally through the lens, the claw wrapped around each hair exactly like a key in a lock; the hair shafts show their scaly cuticle texture;
+- fine bristles (setae) on the body edges and tufts of long hairs at the back end;
+- one small oval egg (nit) glued to one hair shaft near the bottom of the lens, pearly white with a little cap on top.
+Make the louse look slightly menacing and very detailed, like a monster in a documentary.
+
+THE MAN (bottom-left third, smaller than the lens, real adult proportions, not chibi, not anime):
+A young Egyptian office worker with short dark hair and light stubble, in a white shirt with a pointed collar, buttons and fold creases, a dark red tie, dark grey trousers with a belt. He stands in an office, fully dressed. One hand is discreetly scratching at his trouser front just below the belt (fully clothed, nothing shown), the other hand on his hip. His face is the joke: embarrassed, eyebrows raised and worried, eyes glancing sideways to check that nobody is watching, a tight awkward half-smile, a drop of sweat on his temple, a light blush. Small red motion marks show the scratching. A dashed terracotta leader line runs from the spot he is scratching up to the lens, like a technical callout.
+
+THE ROOM:
+A bright office behind him: a window with white horizontal blinds and daylight, a desk with a computer monitor (blank blue screen), a red mug, a wooden door, a potted snake plant, a grey floor. Keep it softer and lighter than the man and the lens so they stand out. Optional far in the background: a coworker at a desk, not looking at him.
+
+LIGHT AND CAMERA:
+Clean daylight from the left. The lens glows slightly warm. Slight low angle so the lens looms over the man like a giant. Strong depth: lens in front, man behind it, office behind him.
+
+LAYOUT FOR THE COVER TEXT:
+- Top 22% of the image: calm and plain (the office wall and the top of the window only), empty for a headline.
+- The lens with the louse and the man's face inside the band between 25% and 80% of the height.
+- Bottom 15%: just the floor, empty for a caption box.
+- Nothing important near the right edge in the lower half (app buttons sit there).
+
+AVOID: any text or numbers, nudity or anything below the clothes, extra or missing fingers, a distorted face, a louse that looks like a spider, tick, bed bug or cartoon bug with a smiling face, flat clip-art, photorealism, 3D-render plastic look, neon colours, clutter in the top and bottom bands.
+```
+
+## If it misses
+- It writes letters or numbers → add "the image must contain zero written characters in any language".
+- The louse looks like a spider or a tick → "a crab louse: six legs only, a short wide body, two slender front legs and four thick legs with huge crab-like claws gripping hair shafts".
+- It refuses or gets awkward about the scratching → drop the scratching hand: "his hand rests on his belt, he looks around embarrassed".
+- It looks flat → "shade every single shape with a gradient, a hatched shadow band and a cast shadow; nothing flat".
+- The man looks like a cartoon → "realistic adult proportions, editorial illustration, not chibi, not anime".
