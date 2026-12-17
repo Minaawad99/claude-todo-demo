@@ -97,3 +97,4 @@ LAYOUT FOR THE COVER TEXT:
 - Nothing important near the right edge in the top-right corner (the play icon sits there).
 
 AVOID: any text or numbers, nudity or anything shown below the clothes, a spider, tick or cartoon bug, extra or missing fingers, a distorted face, flat clip-art, neon colours, a cluttered top band.
+```
