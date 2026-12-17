@@ -73,3 +73,27 @@ AVOID: any text or numbers, a spider, tick, bed bug or cartoon bug, more or fewe
 ```
 
 If it misses: more than six legs → "exactly six legs, the back four ending in big crab claws gripping the hair"; it looks too scary or gory → "awe-inspiring, clean, documentary, no slime, no gore".
+
+## Third version — the account's own grid style (the user's screenshots of the Instagram grid, Dec 2026)
+
+The best-performing covers on the grid (661K, 409K, 3.4M) are semi-realistic painted portraits of an Egyptian person with a
+big readable emotion, a real room in warm cinematic light, and one glowing orange-ringed inset circle showing the inside.
+
+```
+Vertical 9:16 reel cover, 1080x1920. ABSOLUTELY NO TEXT anywhere in the image: no letters, no numbers, no labels, no logos.
+
+STYLE: a semi-realistic digital painting, like a high-end editorial illustration or a graphic-novel cover: real human proportions, painterly skin with soft brush texture, strong expressive face, cinematic warm lighting with a cool fill, shallow depth of field, rich detail. Not a photo, not anime, not 3D plastic.
+
+THE MAN (the hero, centre, framed from mid-thigh up, big in the frame): a young Egyptian man, late 20s, short dark wavy hair, light stubble, olive-tan skin, wearing a fitted grey T-shirt and dark jeans with a belt. He is standing in his bedroom at night. His face says it all and is the focus: wide shocked eyes looking down toward his lap, eyebrows raised and pulled together, mouth slightly open in an embarrassed "oh no", a bead of sweat on his temple, a slight blush. One hand is scratching at the front of his jeans just below the belt, fully clothed, small motion marks around the fingers; the other hand is raised to his mouth in embarrassment. Five fingers on each hand, natural joints.
+
+THE INSET (bottom-right, about 35% of the width, overlapping the lower body but never covering the face or hands): a round magnifier circle with a thick glowing orange ring (#f08a1e) and a soft orange glow, like a medical zoom. Inside it, hugely enlarged and scientifically accurate: a crab louse (Pthirus pubis) seen from above, a short, very wide translucent amber body with a dark red gut full of blood, a small cone-shaped head with two short antennae, six legs, the four back legs thick with huge crab-like claws clamped around two thick dark curly hair shafts that cross the circle, and one small pearly oval egg glued to a hair. A thin glowing orange leader line runs from the circle to the spot he is scratching.
+
+THE ROOM: a real Egyptian bedroom at night, slightly blurred behind him: a bed with rumpled sheets, a bedside lamp with a warm orange glow on the left, a window with blue moonlight and half-closed blinds on the right, a wall clock showing about 3 o'clock (tick marks only). Warm lamp light on his face, cool blue moonlight on the other side.
+
+LAYOUT FOR THE COVER TEXT:
+- Top 20% of the image: dark, plain wall and shadow only, empty for a two-line headline.
+- His face in the band between 25% and 55% of the height; the inset circle between 55% and 85%.
+- Bottom 10%: dark and plain.
+- Nothing important near the right edge in the top-right corner (the play icon sits there).
+
+AVOID: any text or numbers, nudity or anything shown below the clothes, a spider, tick or cartoon bug, extra or missing fingers, a distorted face, flat clip-art, neon colours, a cluttered top band.
