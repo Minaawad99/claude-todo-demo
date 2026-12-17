@@ -27,6 +27,7 @@ It is self-contained (its own helpers) and exposes `window.PERSON`:
 | `PERSON.hand(...)`, `PERSON.head(...)` | a hand or a head alone, for close-ups |
 | `PERSON.handTap(tip, ang, s, o)` | a big close-up hand pointing and tapping (back of the hand, knuckles, creases, tendons, nails, sleeve cuff), fingertip on `tip` (added for «مكبس الرموش») |
 | `PERSON.handHold(rect, s, o)` | a hand holding a phone `{x0,y0,x1,y1}`: returns `{back, front}`, draw back, the phone, then front |
+| `PERSON.baby(o)` | an infant on its back seen from above (arms up by the head, frog legs, footed sleepsuit, sleeping face; `hat`, `flush`, `sweat`, `face.eyes`), added for «البطانية على الوش» |
 | `PERSON.outfits` | the outfit presets (see «Clothes follow the topic») |
 | `PERSON.colors`, `PERSON.setInk(c)` | the palette (skin, hair, shirt, trousers, socks) and the outline colour, to match the skill's look |
 
@@ -110,7 +111,7 @@ PERSON.front({ ..., outfit: { top: "shirt", tie: true, over: "labcoat", hat: nul
   - `top`: `sweater`, `tshirt` (bare forearms), `shirt` (collar, buttons, pocket, cuffs);
   - `over`: `labcoat`, `vest`, `apron`, `xray` (a lead X-ray apron, teal; colours `xray`, `xrayD`);
   - `tie`, `epaulettes`, `vneck` and `pocket` (scrubs);
-  - `hat`: `hardhat`, `cap`, `pilot`;
+  - `hat`: `hardhat`, `cap`, `pilot`, `beanie` (a light knitted beanie, for «البطانية على الوش»);
   - `feet`: `socks`, `shoes`, `boots`;
   - `colors` for any of them (shirt, pants, tie, vest, coat, hat, shoes…).
 - **The time and place:** clothes match the setting too. Period clothes in a story, the right uniform for the job, the
