@@ -134,8 +134,15 @@
     for (var st = 0; st < 16; st++) { var k = st / 15, ax = lerp(-170, 140, k), ay = -46 - 126 * Math.pow(k, 1.6) - 14 * k; g += P("M" + f(ax) + " " + f(ay) + " l-2 -13", "none", { s: "#6a4630", w: 1.4 }); }
     // the anchor crane's post and winch housings on deck
     g += R(20, -120, 12, 40, "url(#ttRust)", { w: 1.4 }) + E(-40, -66, 18, 8, "url(#ttRust)", { w: 1.4 }) + E(-90, -56, 14, 6, "url(#ttRust)", { w: 1.2 }) + E(60, -100, 12, 5, "url(#ttRust)", { w: 1.2 });
+    // two rows of portholes along the hull, each with its rim and a dark glass
+    for (var ph = 0; ph < 12; ph++) { var kk2 = ph / 11, phx = lerp(-150, 110, kk2), phy = lerp(-14, -100, Math.pow(kk2, 1.4)) + 26; g += C(phx, phy, 4.2, "#0c0d0f", { s: "#8a6a4a", w: 1.6 }) + C(phx, phy + 30, 3.6, "#0c0d0f", { s: "#8a6a4a", w: 1.4 }) + P("M" + f(phx - 3) + " " + f(phy + 4) + " q3 " + f(8 + hash(ph) * 10) + " 6 0Z", "#c96a2c", { w: .5 }); }
+    // light catching the upper edge of each plate
+    for (var pl = 0; pl < 8; pl++) g += P("M" + f(-160 + pl * 34) + " " + f(-12 - pl * 13) + " l30 -10", "none", { s: "#8a8478", w: 1.2, op: .7 });
+    // sea anemones and a deep-sea crab living on the wreck
+    for (var an = 0; an < 9; an++) { var axx = -140 + hash(an + 60) * 260, ayy = -6 - hash(an + 61) * 40 + (axx + 140) * -.25; g += C(axx, ayy, 2.4, "#f2e6d8", { w: .6 }) + P("M" + f(axx - 3) + " " + f(ayy - 2) + " l-2 -4 M" + f(axx) + " " + f(ayy - 3) + " v-5 M" + f(axx + 3) + " " + f(ayy - 2) + " l2 -4", "none", { s: "#f2e6d8", w: .7 }); }
+    g += G('translate(-30 70)', E(0, 0, 7, 4.5, "#d86a3a", { w: 1 }) + P("M-6 2 l-6 4 M-6 -1 l-7 0 M6 2 l6 4 M6 -1 l7 0 M-3 -4 l-3 -5 M3 -4 l3 -5", "none", { s: "#d86a3a", w: 1.2 }));
     // rusticles: hanging orange icicles from every edge, seeded
-    var ru = ""; for (var q = 0; q < 70; q++) { var kk = hash(q * 3), ex = lerp(-170, 150, kk), ey = lerp(-46, -170, Math.pow(kk, 1.5)) + 4, len = 8 + hash(q + 5) * 26, w = 1.5 + hash(q + 7) * 3; ru += P("M" + f(ex - w) + " " + f(ey) + " Q" + f(ex) + " " + f(ey + len * 1.1) + " " + f(ex + w) + " " + f(ey) + "Z", q % 3 ? "#c96a2c" : "#e08a44", { w: .6 }); }
+    var ru = ""; for (var q = 0; q < 120; q++) { var kk = hash(q * 3), ex = lerp(-170, 150, kk), ey = lerp(-46, -170, Math.pow(kk, 1.5)) + 4, len = 8 + hash(q + 5) * 26, w = 1.5 + hash(q + 7) * 3; ru += P("M" + f(ex - w) + " " + f(ey) + " Q" + f(ex) + " " + f(ey + len * 1.1) + " " + f(ex + w) + " " + f(ey) + "Z", q % 3 ? "#c96a2c" : "#e08a44", { w: .6 }); }
     for (var q2 = 0; q2 < 40; q2++) { var hx = -160 + hash(q2 + 90) * 300, hy = -20 + hash(q2 + 95) * 130; ru += P("M" + f(hx) + " " + f(hy) + " q3 " + f(8 + hash(q2) * 14) + " 6 0Z", "#b85e26", { w: .5, op: .85 }); }
     g += ru;
     // the stem (prow edge) and the anchor hawse hole
@@ -200,9 +207,19 @@
     return G('translate(' + f(x) + ' ' + f(y) + ') rotate(' + f(o.rot || 0) + ') scale(' + f(s) + ')', g); }
 
   // ── the hull close-up for the implosion: carbon layers seen edge-on, peeling apart, water pressure arrows ──
-  function layers(x, y, s, k, t) { var g = "", n = 9; for (var i = 0; i < n; i++) { var off = k * (i - n / 2) * 6 * (0.6 + hash(i)), wav = k * 8 * Math.sin(i * 1.3 + t * 3); g += P("M-150 " + f(-40 + i * 10 + off) + " C-60 " + f(-40 + i * 10 + off + wav) + " 60 " + f(-40 + i * 10 + off - wav) + " 150 " + f(-40 + i * 10 + off), "none", { s: i % 2 ? "#3a3e45" : "#1a1c20", w: 8 }); g += P("M-150 " + f(-40 + i * 10 + off) + " H150", "none", { s: "#000", w: .6, op: .5 }); }
-    for (var a = 0; a < 6; a++) { var ax = -130 + a * 52; g += P("M" + ax + " -110 V-70", "none", { s: "#9fd0f4", w: 4 }) + P("M" + (ax - 8) + " -80 L" + ax + " -64 L" + (ax + 8) + " -80Z", "#9fd0f4", { w: 1 }); }
-    if (k > .3) for (var c = 0; c < 12; c++) { var cx = -140 + hash(c) * 280; g += P("M" + f(cx) + " -46 l" + f(4 - hash(c + 1) * 8) + " " + f(30 + hash(c + 2) * 50) + " l6 10", "none", { s: "#ffefc0", w: 1.6, op: k }); }
+  function layers(x, y, s, k, t) {
+    // the hull wall seen edge-on: nine thick carbon plies with their weave, glued in layers; under the load they open,
+    // the glue turns to powder, fibres fray at the gaps and white cracks run through; water pressure pushes from above
+    var g = "", n = 7, th = 14, y0 = -60;
+    g += R(-170, -150, 340, 90, "#0d2a40", { s: 0, op: .6 });
+    for (var a = 0; a < 7; a++) { var ax = -150 + a * 50, ay = -138 + 6 * Math.sin(t * 4 + a); g += P("M" + ax + " " + f(ay) + " V" + f(ay + 34), "none", { s: "#9fd0f4", w: 5 }) + P("M" + (ax - 9) + " " + f(ay + 26) + " L" + ax + " " + f(ay + 44) + " L" + (ax + 9) + " " + f(ay + 26) + "Z", "#9fd0f4", { w: 1 }); }
+    for (var i = 0; i < n; i++) {
+      var gap = k * (i - (n - 1) / 2) * 7 * (.6 + hash(i)), top = y0 + i * th + gap, wav = k * 6 * Math.sin(i * 1.7 + t * 2);
+      var d = "M-160 " + f(top) + " C-60 " + f(top + wav) + " 60 " + f(top - wav) + " 160 " + f(top) + " L160 " + f(top + th - 2) + " C60 " + f(top + th - 2 - wav) + " -60 " + f(top + th - 2 + wav) + " -160 " + f(top + th - 2) + " Z";
+      g += P(d, "url(#ttCarbon)", { w: 1.4 }) + P(d, "url(#ttWeave)", { s: 0, op: .7 }) + P("M-160 " + f(top + 2) + " C-60 " + f(top + 2 + wav) + " 60 " + f(top + 2 - wav) + " 160 " + f(top + 2), "none", { s: "#8a9099", w: 1, op: .7 });
+      if (k > .2 && i < n - 1) for (var q = 0; q < 10; q++) { var fx = -150 + hash(i * 13 + q) * 300, fy = top + th - 2; g += P("M" + f(fx) + " " + f(fy) + " q" + f(-3 + hash(q + i) * 6) + " " + f(3 + gap * .4) + " " + f(-2 + hash(q + 2) * 4) + " " + f(6 + gap * .7), "none", { s: "#4a4f57", w: .9, op: k }); g += C(fx + 4, fy + 3, .9, "#d8d4c6", { s: 0, op: k * .8 }); }
+    }
+    if (k > .3) for (var c = 0; c < 7; c++) { var cx = -140 + hash(c + 20) * 280, cy = y0 + 4; var d2 = "M" + f(cx) + " " + f(cy); for (var j = 0; j < 6; j++) { cx += -8 + hash(c * 7 + j) * 16; cy += 12 + hash(c + j) * 6; d2 += " L" + f(cx) + " " + f(cy); } g += P(d2, "none", { s: "#ffefc0", w: 2, op: k }) + P(d2, "none", { s: "#fff6d8", w: 6, op: k * .25, x: ' filter="url(#ttSoft2)"' }); }
     return G('translate(' + f(x) + ' ' + f(y) + ') scale(' + f(s) + ')', g); }
 
   // ── a laptop / screen showing the text link: the message bubbles and the ping trace ──

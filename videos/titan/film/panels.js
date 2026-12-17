@@ -51,12 +51,15 @@ panel("مهندس من بوينج بعتله رسمة جمجمة… عند عم�
   F.R(0, 0, 360, 640, "#1c2028", { s: 0 }) + '<circle cx="180" cy="300" r="190" fill="url(#ttGlow)" opacity=".12"/>' + F.email(180, 300, 1.05, t) + lab(250, 250, 290, 140, "خطر", "#e23a2a"));
 
 // 9 — the five aboard
-function bust(x, s, outfit, face, head) { return PERSON.front({ x: x, y: 560 + 166 * s * 0, s: s, outfit: outfit, face: face, head: head || {}, arms: [{ rel: [16, 150], hand: "relaxed" }, { rel: [-16, 150], hand: "relaxed" }] }).svg; }
+function bust(x, s, outfit, face, head, extra) { var r = PERSON.front({ x: x, y: 560, s: s, outfit: outfit, face: face, head: head || {}, arms: [{ rel: [16, 150], hand: "relaxed" }, { rel: [-16, 150], hand: "relaxed" }] }), h = r.joints.head, g = r.svg;
+  if (extra === "mustache") g += '<path d="M' + (h[0] - 8 * s) + ' ' + (h[1] + 13 * s) + ' q' + (8 * s) + ' ' + (-5 * s) + ' ' + (16 * s) + ' 0 q' + (-8 * s) + ' ' + (4 * s) + ' ' + (-16 * s) + ' 0Z" fill="#f4f1ea" stroke="#121419" stroke-width="1"/>';
+  if (extra === "glasses") g += '<g fill="rgba(200,230,255,.25)" stroke="#121419" stroke-width="1.6"><rect x="' + (h[0] - 14 * s) + '" y="' + (h[1] - 5 * s) + '" width="' + (11 * s) + '" height="' + (8 * s) + '" rx="2"/><rect x="' + (h[0] + 3 * s) + '" y="' + (h[1] - 5 * s) + '" width="' + (11 * s) + '" height="' + (8 * s) + '" rx="2"/><path d="M' + (h[0] - 3 * s) + ' ' + (h[1] - 2 * s) + ' h' + (6 * s) + '" fill="none"/></g>';
+  return g; }
 panel("الخمسة دخلوا تايتن… والباب اتقفل عليهم",
   F.R(0, 0, 360, 640, "#1e2a36", { s: 0 }) + F.rays(t, 180, -60, 5, 500, .06) + F.lars(180, 180, .62, t) + F.R(-10, 215, 380, 30, "url(#ttSea)", { s: 0, op: .8 }) +
-  bust(52, .82, { top: "shirt", colors: { shirt: "#3a4a5a", shirtD: "#26323e", hair: "#f0ede6", hairL: "#fff", skin: "#e8b89a" } }, { brows: "neutral", mouth: "smile" }) +
+  bust(52, .82, { top: "shirt", colors: { shirt: "#3a4a5a", shirtD: "#26323e", hair: "#f0ede6", hairL: "#fff", skin: "#e8b89a" } }, { brows: "neutral", mouth: "smile" }, {}, "mustache") +
   bust(124, .86, RUSH.outfit, { stubble: true, mouth: "smile" }) +
-  bust(196, .84, { top: "sweater", colors: { shirt: "#5a4a3a", shirtD: "#3a2e24", hair: "#9a9590", hairL: "#c0bcb6" } }, { mouth: "neutral" }) +
+  bust(196, .84, { top: "sweater", colors: { shirt: "#5a4a3a", shirtD: "#3a2e24", hair: "#9a9590", hairL: "#c0bcb6" } }, { mouth: "neutral" }, {}, "glasses") +
   bust(262, .85, { top: "shirt", colors: { shirt: "#e8eef3", shirtD: "#bccbd6", hair: "#1e1814", skin: "#b98058", skinD: "#8e5a3c" } }, { mouth: "smile", stubble: true }) +
   bust(326, .8, { top: "tshirt", colors: { shirt: "#2a4a7a", shirtD: "#1a3050", hair: "#1a1410", skin: "#c98f66", skinD: "#9c6a48" } }, { mouth: "neutral", brows: "worried" }) +
   chip(52, 600, "نارجوليه", "#4a6f8a", 11) + chip(124, 600, "راش", "#121419", 11) + chip(196, 600, "هاردينج", "#4a6f8a", 11) + chip(262, 600, "شاهزاده", "#5e653a", 11) + chip(326, 600, "سليمان ١٩", "#e0662f", 11));
@@ -73,7 +76,7 @@ panel("كل ربع ساعة… رسالة: كله تمام هنا",
 
 // 12 — six seconds later: the signal is gone
 panel("وبعدها بست ثواني… الإشارة اختفت",
-  F.R(0, 0, 360, 640, "#0e1620", { s: 0 }) + F.screen(180, 300, 1.05, t, { msgs: [["dropped two wts", "#5a4a2a"]], dead: true }) + big("—", 180, 160, 40, "#e23a2a") + lab(250, 372, 290, 480, "مفيش إشارة", "#e23a2a"));
+  F.R(0, 0, 360, 640, "#0e1620", { s: 0 }) + F.screen(180, 300, 1.05, t, { msgs: [["dropped two wts", "#5a4a2a"]], dead: true }) + F.G("translate(180 150)", [0, 1, 2].map(function (k) { return '<path d="M' + (-18 - k * 16) + ' ' + (-10 - k * 10) + ' A' + (22 + k * 18) + ' ' + (22 + k * 18) + ' 0 0 1 ' + (18 + k * 16) + ' ' + (-10 - k * 10) + '" fill="none" stroke="#8a929c" stroke-width="5" stroke-linecap="round"/>'; }).join("") + F.C(0, 10, 7, "#8a929c", { w: 1.4 }) + '<path d="M-40 -60 L40 30 M40 -60 L-40 30" stroke="#e23a2a" stroke-width="7" stroke-linecap="round"/>') + big("10:47:33", 180, 470, 26, "#fff") + lab(250, 372, 290, 480, "مفيش إشارة", "#e23a2a"));
 
 // 13 — the link-in-bio hook over the deep scene
 panel("ولو عايز تعمل فيديوهات زي دي… دوس على اللينك اللي في البايو",
@@ -92,7 +95,7 @@ panel("«دي مهمة بحث وإنقاذ… مية في المية»",
 
 // 16 — the implosion: the carbon layers peel apart under the water's weight
 panel("الغواصة اتهرست على نفسها… في جزء من الثانية",
-  F.deep(t, { n: 60 }) + F.layers(180, 220, 1.05, .9, t) + F.titan(180, 470, .6, { t: t, crack: 1, crush: .35 }) + lab(60, 230, 80, 120, "طبقات الكربون اتفصلت", "#e0662f") + lab(300, 130, 300, 60, "ضغط المية", "#4a6f8a"));
+  F.deep(t, { n: 60 }) + F.layers(180, 250, 1.12, .9, t) + F.titan(180, 470, .6, { t: t, crack: 1, crush: .35 }) + lab(60, 230, 80, 120, "طبقات الكربون اتفصلت", "#e0662f") + lab(300, 130, 300, 60, "ضغط المية", "#4a6f8a"));
 
 // 17 — the debris near the Titanic's bow (the real ROV photo as a card)
 panel("روبوت نزل للقاع… ولقى حطام",
