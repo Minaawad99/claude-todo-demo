@@ -17,3 +17,9 @@ the repo (`img/` is local only). The topic video the user sent was used only for
 - Skin: Structure of Young Skin Layers; Aged Skin Cross-Section Diagram; Skin aging process collagen infographic (panel 11)
 - Analogies: Exhaust pipe of ATV close up; Sack full cereals; White sack full of corn grains; Man watering plants;
   Hose watering green salad (panels 8, 10)
+
+## Sound
+- Narration: Gemini TTS (Puck), from `script.txt` and `style.txt`.
+- Effects: the shared «اسكتش» kit (`videos/_templates/sketch/sfx/`: Pixabay «Paper Flipping», «Paper Slide Short»,
+  «Pencil on Paper Scribble 2», «Minimal Ding SFX», «Clock Ticking Down») and the synthesized effects of `videos/audio/sfx.py`.
+  No music.
