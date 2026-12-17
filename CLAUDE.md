@@ -17,6 +17,10 @@
   (`videos/_templates/sketch/tools/trace.py`), draw every real inner detail, shade every part so it looks solid
   (`vol()` / `solid()` in the template helpers; the person kit shades every man and woman itself), and keep living things
   moving a little (breathing, a turn, a kick, a sway). Never boxes, pipes or flat shapes standing in for real ones.
+- **The drawings of «البروتين» (`videos/keratin-hair/review-drawings.jpg`) are the locked look for every drawing, in every
+  skill and every session** (the user's rule, December 17 2026): open that sheet before drawing, rebuild the hook from a real
+  photo with over-the-top detail, hair strand by strand with a soft sheen, real tools traced with every part, everything
+  shaded. The details are in `videos/_templates/DRAWING.md` («The «البروتين» look»).
 - **Drawing method and the link-in-bio line, fixed for every video in every skill (the user's rule after «مكبس الرموش»,
   `videos/lash-curler/`), without being asked:**
   - Read `videos/_templates/DRAWING.md` before drawing.

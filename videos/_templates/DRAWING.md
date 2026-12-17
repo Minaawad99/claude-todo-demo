@@ -11,8 +11,12 @@ this way without being asked:
 The user's words: «ترسم الحاجات بشكل واضح وبتفاصيل بالظبط من الصور الحقيقية وتخلّي الرسم أفضل حاجة من حيث الجودة والتظليل».
 Each skill keeps its own style (cream sketch paper, cel-shaded film, 2.5D vector), but the method below is the same in all of them.
 
-The reference is `videos/lash-curler/sketch/draw.js` and its review sheet `videos/lash-curler/review-drawings.png`. Earlier
-examples of the same method are «الولادة» (`videos/birth-sample/sketch/draw.js`) and «الليزر» (`videos/laser-hair/sketch/draw.js`).
+**The locked reference (the user's rule after «البروتين», December 17 2026: «ثبتلي طريقة واسلوب الرسومات دي… اشتغل بيها على
+اي سيشن»):** `videos/keratin-hair/review-drawings.jpg`, drawn by `videos/keratin-hair/sketch/draw.js` + `draw2.js` +
+`panels.js`. Open that sheet before drawing anything, in every skill and every session, and reach the same level; the
+section «The «البروتين» look» below says what makes it. Earlier examples of the same method are «مكبس الرموش»
+(`videos/lash-curler/sketch/draw.js`, `review-drawings.png`), «الولادة» (`videos/birth-sample/sketch/draw.js`) and «الليزر»
+(`videos/laser-hair/sketch/draw.js`).
 
 ## The method (every object, body part, machine, animal, place and person)
 
@@ -64,7 +68,33 @@ examples of the same method are «الولادة» (`videos/birth-sample/sketch/
    - Redraw what they name.
    - Write the shots and render only after they approve («تمام الرسومات»).
 
+## The «البروتين» look (locked, `videos/keratin-hair/`)
+
+What the user approved and wants in every video:
+- **The hook frames are over-detailed on purpose** («الهوك تكون تفاصيلها زيادة عن اللزوم عشان تشد»): rebuild a real photo of the
+  moment almost one to one. In «البروتين» panel 1 is the salon photo from behind: the cape with its ribbed collar, the
+  top section twisted into a bun of three rope wraps with twist ridges and fly-aways, a real claw clip (two curved jaws,
+  hinge, long teeth), a red duck-bill clip with its spring, the pink wide-plate iron with its LCD «230°» and buttons, smoke,
+  a red tail comb in a black-gloved hand, the stylist's hand on the iron. Then a face close-up that acts (tears, squint).
+- **Hair is drawn strand by strand**, hundreds of seeded strands over a dark base (`lock()` in `keratin-hair/sketch/draw2.js`),
+  with a soft feathered sheen band (a vertical gradient clipped to the lock), never a box of light and never
+  strand highlights that all start and stop on one line (jitter each one).
+- **Real tools traced from photos**, each with every real part (the iron's arms, plate edge, chrome band, LCD, swivel cord;
+  the dryer's outline traced with `trace.py`, its grille, switch and cord).
+- **Real objects for comparisons** (the roof tiles for the cuticle overlap, upper rows over lower rows; fabric with
+  stitches; a lab jar), each shaded.
+- **Science close-ups** in shaded circles (keratin coils and their bonds, the H2C=O molecule as ball and stick, cuticle
+  scales on a shaded fibre, a skin cut with each layer).
+- **People only from the person kit**, big in the frame, labels pinned to `joints` (head, chest), never guessed offsets.
+- Leader-line labels and coloured chips in Arabic, one caption line under a rule, the cream graph-paper card.
+- Make the sheet with `review.html` + `panels.js` + `shot.js` (copy them from `videos/keratin-hair/sketch/`) and send it
+  before any shot or render.
+
 **Pitfalls already met:**
+- `o.x || default` treats 0 as missing: an opacity or size option of 0 needs `o.x == null ? default : o.x` (an overlay
+  lock with `baseOp: 0` came out as an opaque box over the hair).
+- Highlights on a lock that all start and end at the same height read as rectangles: jitter them per strand.
+- `PERSON.front`: `joints.head` is 166 units above the hip at s=1; place faces and labels from `joints`, not by hand.
 - A horizontal gradient on a shape with zero height renders black: use a plain colour there.
 - Mirror a bend's sign when a part faces the other way (lashes on the lid cut first bent the wrong way).
 - Check a label runs inside the frame at the zoom the camera uses.
