@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@600;700;800;900&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#1a1c20}svg{display:block}</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>window.PERSON_INK = "#121419";</script>
+<script src="../../_templates/people/person.js"></script>
+<script src="../../_templates/link-hook/hook.js"></script>
+<script src="draw.js"></script>
+<script>
+window.__t = +(new URLSearchParams(location.search).get("t") || 1.3);
+var Z = TT, out = "", N = 0, COLS = +(new URLSearchParams(location.search).get("cols") || 6), SC = 1.5, PW = 360 * SC, PH = 640 * SC;
+var ONLY = (new URLSearchParams(location.search).get("only") || "").split(",").filter(Boolean).map(Number);
+// a leader-line label with a dark halo, readable on the dark story frames
+function lab(px, py, lx, ly, txt, col) { var w = txt.length * 8.2 + 18, ax = lx < px ? lx + w / 2 : lx - w / 2;
+  return '<path d="M' + px + ' ' + py + ' L' + ax + ' ' + ly + '" stroke="#000" stroke-width="3.4" opacity=".55"/><path d="M' + px + ' ' + py + ' L' + ax + ' ' + ly + '" stroke="#f4efe2" stroke-width="1.2"/><circle cx="' + px + '" cy="' + py + '" r="3.2" fill="#f4efe2" stroke="#121419" stroke-width="1.2"/>' +
+  '<rect x="' + (lx - w / 2) + '" y="' + (ly - 12) + '" width="' + w + '" height="23" rx="5" fill="' + (col || "#121419") + '" stroke="#f4efe2" stroke-width=".8"/><text x="' + lx + '" y="' + (ly + 5) + '" text-anchor="middle" style="font:800 12.5px \'Noto Sans Arabic\';fill:#fbf8f1">' + txt + '</text>'; }
+function chip(x, y, txt, col, sz) { sz = sz || 14; var w = txt.length * sz * .62 + 22; return '<rect x="' + (x - w / 2) + '" y="' + (y - sz) + '" width="' + w + '" height="' + (sz * 1.75) + '" rx="7" fill="' + (col || "#121419") + '" stroke="#f4efe2" stroke-width=".8"/><text x="' + x + '" y="' + (y + sz * .38) + '" text-anchor="middle" style="font:800 ' + sz + 'px \'Noto Sans Arabic\';fill:#fbf8f1">' + txt + '</text>'; }
+function big(txt, x, y, sz, col) { return Z.T(txt, x, y, sz, col || "#f2c230", { font: "'Noto Serif'", wt: 700, ltr: 1, st: "rgba(0,0,0,.75)", sw: 5 }); }
+function rec(src, y) { y = y || 96; var b = ""; for (var i = 0; i < 24; i++) { var h = 4 + 20 * Math.abs(Math.sin(window.__t * (5 + Z.hash(i) * 6) + i)); b += '<rect x="' + (72 + i * 9) + '" y="' + (y + 30 - h / 2).toFixed(1) + '" width="5" height="' + h.toFixed(1) + '" fill="#e0662f"/>'; }
+  return '<rect x="40" y="' + (y - 18) + '" width="280" height="66" rx="8" fill="#0b0f18" opacity=".8"/><circle cx="300" cy="' + (y - 1) + '" r="5" fill="#e23a2a"/><text x="288" y="' + (y + 4) + '" text-anchor="end" style="font:800 13px \'Noto Sans Arabic\';fill:#fff">تسجيل حقيقي · ' + src + '</text>' + b; }
+function photoCard(file, x, y, w, h, rot, cap) { return '<g transform="translate(' + x + ' ' + y + ') rotate(' + rot + ')"><rect x="' + (-w / 2 - 5) + '" y="' + (-h / 2 - 5) + '" width="' + (w + 10) + '" height="' + (h + 26) + '" fill="#f6f1e4" stroke="#121419" stroke-width="1.4"/><image href="../img/' + file + '" x="' + (-w / 2) + '" y="' + (-h / 2) + '" width="' + w + '" height="' + h + '" preserveAspectRatio="xMidYMid slice"/><text x="0" y="' + (h / 2 + 15) + '" text-anchor="middle" style="font:800 9.5px \'Noto Sans Arabic\';fill:#3a3428">' + (cap || "صورة حقيقية") + '</text></g>'; }
+function finish() { return '<rect width="360" height="640" fill="url(#ttVig)"/><rect width="360" height="640" filter="url(#ttGrain)"/>'; }
+function panel(cap, inner) {
+  var i = N++; if (ONLY.length && ONLY.indexOf(i + 1) < 0) return; var j = ONLY.length ? ONLY.indexOf(i + 1) : i;
+  var x = 20 + (j % COLS) * (PW + 20), y = 20 + Math.floor(j / COLS) * (PH + 70), id = "c" + i;
+  out += '<g transform="translate(' + x + ' ' + y + ')"><clipPath id="' + id + '"><rect width="360" height="640"/></clipPath><g transform="scale(' + SC + ')"><g clip-path="url(#' + id + ')">' + inner + finish() + '</g><rect width="360" height="640" fill="none" stroke="#000" stroke-width="2"/></g>' +
+    '<text x="' + (PW / 2) + '" y="' + (PH + 40) + '" text-anchor="middle" style="font:800 17px \'Noto Sans Arabic\';fill:#f4efe2">' + cap + '</text>' +
+    '<text x="14" y="36" style="font:800 28px \'Noto Serif\';fill:#f2c230" stroke="#000" stroke-width="4" paint-order="stroke">' + (i + 1) + '</text></g>';
+}
+</script>
+<script src="panels.js"></script>
+<script>
+var n = ONLY.length || N, rows = Math.ceil(n / COLS), W = 20 + Math.min(n, COLS) * (PW + 20), H = 20 + rows * (PH + 70);
+var s = document.getElementById("s"); s.setAttribute("width", W); s.setAttribute("height", H); s.setAttribute("viewBox", "0 0 " + W + " " + H);
+s.innerHTML = Z.DEFS + out;
+</script></body></html>
