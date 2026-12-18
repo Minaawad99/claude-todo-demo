@@ -51,7 +51,7 @@
 
   // ═════════ the shots ═════════
   // 0 — the real voice of Stockton Rush over the hook frame: Titan's lamps in the black water above the Titanic
-  shot(0, push([180, 320], [180, 330], 1.0, 1.14), function (u, d, t) { return hook(t, u); }, { hud: function (t) { return rec(t, "CBS · 2022", 400); } });
+  shot(0, push([180, 320], [180, 330], 1.0, 1.14), function (u, d, t) { return hook(t, u); }, { hud: function (t) { return rec(t, "CBS · 2022", 392); } });
   // 1 — the voice is real: the owner of the sub, on TV a year before
   shot(1, push([180, 330], [180, 320], 1.12, 1.0), function (u, d, t) { return rush(t, { mouth: Math.sin(t * 8) > .2 ? "open" : "neutral", brows: "raised", look: [-.2, 0] }) + lower("STOCKTON RUSH · OceanGate CEO", "CBS Sunday Morning · 2022"); });
   // 2 — 18 June 2023, mid-Atlantic: the support ship at dawn
@@ -96,7 +96,7 @@
   // 20 — a year before, a loud crack in the hull on the way up
   shot(20, push([180, 325], [180, 320], 1.0, 1.0), function (u, d, t) { return rush(t, { mouth: Math.sin(t * 7) > .1 ? "open" : "neutral", brows: "raised", look: [.15, 0] }, [{ rel: [30, 150], hand: "relaxed" }, { to: [250, 470], hand: "open" }]) + lower("STOCKTON RUSH", "CBS · 2022") + word(u, D(20) * .6, "لقاء تلفزيوني", 180, 120, 24, "#f2c230"); });
 
-  shot(21, push([180, 320], [180, 312], 1.04, 1.12), function (u, d, t) { return rush(t, { mouth: Math.sin(t * 9) > 0 ? "open" : "neutral", brows: "raised", look: [-.1, 0] }, [{ rel: [30, 150], hand: "relaxed" }, { to: [255 + 8 * Math.sin(t * 2.5), 470], hand: "open" }]) + word(u, 1.2, "«الأمان مجرد إهدار»", 180, 178, 26, "#f2c230"); }, { hud: function (t) { return rec(t, "ستوكتون راش · ٢٠٢٢", 90); } });
+  shot(21, push([180, 320], [180, 312], 1.04, 1.12), function (u, d, t) { return rush(t, { mouth: Math.sin(t * 9) > 0 ? "open" : "neutral", brows: "raised", look: [-.1, 0] }, [{ rel: [30, 150], hand: "relaxed" }, { to: [255 + 8 * Math.sin(t * 2.5), 470], hand: "open" }]) + word(u, 1.2, "«الأمان مجرد إهدار»", 180, 178, 26, "#f2c230"); }, { hud: function (t) { return rec(t, "ستوكتون راش · ٢٠٢٢", 392); } });
 
   shot(22, push([180, 300], [180, 300], 1.1, 1.25), function (u, d, t) { var hit = clamp((u - D(22) * .55) / .25), sh = hit > 0 && hit < 1 ? 4 * Math.sin(u * 60) : 0; return F.deep(t, { n: 90 }) + F.G('translate(' + f(sh) + ' 0)', F.titan(180, lerp(360, 280, clamp(u / d)), .8, { t: t, lights: 1, crack: hit > 0 ? .6 : 0 })) + (hit > 0 ? [0, 1, 2].map(function (k) { var r = ((u - D(22) * .55) * 120 + k * 40) % 160; return '<circle cx="180" cy="300" r="' + f(r) + '" fill="none" stroke="#ffefc0" stroke-width="2" opacity="' + (1 - r / 160).toFixed(2) + '"/>'; }).join("") : "") + word(u, D(22) * .55, "طَقّة!", 180, 140, 34, "#f2c230"); });
   // 21 — the sensors showed the hull had changed… and the dives went on
@@ -140,7 +140,7 @@
   // 40 — the US Coast Guard told the cameras:
   shot(42, push([180, 320], [180, 300], 1.0, 1.1), function (u, d, t) { return podium(t); });
   // 41 — the real clip: «a search and rescue mission, 100 percent»
-  shot(43, push([180, 300], [180, 290], 1.1, 1.2), function (u, d, t) { return podium(t); }, { hud: function (t) { return rec(t, "خفر السواحل الأمريكي", 90); } });
+  shot(43, push([180, 300], [180, 290], 1.1, 1.2), function (u, d, t) { return podium(t); }, { hud: function (t) { return rec(t, "خفر السواحل الأمريكي", 392); } });
   // 42 — Thursday: the air ran out on paper; a robot went down
   shot(44, push([180, 300], [180, 360], 1.0, 1.08), function (u, d, t) { var k = clamp(u / d); return F.deep(t, { n: 80 }) + big(u, .2, "00:00:00", 180, 140, 36, "#e23a2a") + F.G('translate(180 ' + f(lerp(240, 420, k)) + ')', F.R(-40, -24, 80, 48, "#e2b23a", { rx: 6, w: 1.6 }) + F.R(-46, 20, 92, 10, "url(#ttBlack)", { w: 1.2 }) + F.C(-24, 0, 6, "#fff6d8", { w: 1 }) + F.C(24, 0, 6, "#fff6d8", { w: 1 }) + '<path d="M0 -24 V-400" stroke="#9aa1a8" stroke-width="2"/>') + F.beam(150, lerp(240, 420, k), 80, 260, 60, .6); });
   // 43 — it found debris near the Titanic's bow
@@ -148,7 +148,7 @@
   // 44 — the same commander came out to say:
   shot(46, push([180, 320], [180, 300], 1.0, 1.08), function (u, d, t) { return podium(t); });
   // 45 — the real clip: «consistent with a catastrophic loss of the pressure chamber»
-  shot(47, push([180, 300], [180, 290], 1.1, 1.2), function (u, d, t) { return podium(t); }, { hud: function (t) { return rec(t, "خفر السواحل الأمريكي", 90); } });
+  shot(47, push([180, 300], [180, 290], 1.1, 1.2), function (u, d, t) { return podium(t); }, { hud: function (t) { return rec(t, "بيلاجيك · فريق الروبوت", 392); } });
   // 46 — Titan imploded, crushed by the water in a split second
   shot(48, push([180, 300], [180, 300], 1.0, 1.12), function (u, d, t) { var k = clamp(u / (d * .7)); return F.deep(t, { n: 60 }) + F.layers(180, 200, 1.12, k, t) + F.titan(180, 360, .5, { t: t, crack: k, crush: .5 * k }) + lab(u, .8, 60, 230, 80, 120, "طبقات الكربون اتفصلت", "#e0662f"); });
   // 47 — all five died instantly
