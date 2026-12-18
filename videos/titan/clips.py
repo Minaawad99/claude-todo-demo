@@ -5,10 +5,10 @@ cues.js mixes the clips themselves in at the times in TIMING.clips. Run: python3
 import json, numpy as np, soundfile as sf
 # after = the narrator line (index in voice-script.txt) the clip follows, -1 = before the first line.
 # slot = seconds of gap; say = how long the clip line's words stay as the timed line; text = the words heard.
-CLIPS = [   # slots are provisional until the clip files arrive; set them to each clip's length + about 1 s
-    {"after": -1, "file": "cbs-rush", "slot": 5.0, "say": 4.0, "text": "«في لحظة معيّنة… الأمان بيبقى مجرد إهدار.»"},
-    {"after": 39, "file": "uscg-100", "slot": 4.5, "say": 3.5, "text": "«دي مهمة بحث وإنقاذ… مية في المية.»"},
-    {"after": 42, "file": "uscg-loss", "slot": 6.0, "say": 5.0, "text": "«الحطام بيقول إن غرفة الضغط… اتدمرت تدمير كامل.»"},
+CLIPS = [   # slot = each clip's length + about 1 s
+    {"after": -1, "file": "cbs-rush", "slot": 6.2, "say": 5.3, "text": "«إحنا بنسوق الحاجة كلها… بدراع الألعاب ده.» — «بجد؟!»"},
+    {"after": 40, "file": "uscg-100", "slot": 3.5, "say": 2.6, "text": "«دي مهمة بحث وإنقاذ… مية في المية.»"},
+    {"after": 43, "file": "pelagic-found", "slot": 8.0, "say": 7.0, "text": "«لقينا حطام الغواصة تايتن… وللأسف، الإنقاذ اتحوّل لانتشال.»"},
 ]
 T = json.loads(open("narr-timing.js", encoding="utf-8").read().split("=", 1)[1].rstrip().rstrip(";"))
 NL = T["lines"]; x, sr = sf.read("voice-narr.wav", dtype="float32")
