@@ -65,7 +65,7 @@
   // 6 — how does a sub vanish after an hour and a half while the world searches four days?
   shot(6, push([180, 320], [180, 330], 1.0, 1.08), function (u, d, t) { return F.deep(t, { n: 120 }) + F.titan(180, 300, .6, { t: t, lights: .5 + .5 * Math.abs(Math.sin(t * 2)), op: lerp(1, .15, clamp(u / d)) }) + big(u, .4, "1:30", 100, 180, 34, "#fff") + big(u, D(6) * .55, "4 أيام", 260, 180, 30); });
   // 7 — and why did no one say the answer was known from day one?
-  shot(7, push([180, 320], [180, 320], 1.1, 1.18), function (u, d, t) { return F.deep(t, { n: 60 }) + F.T("؟", 180, 360, 160, "#f2c230", { st: "rgba(0,0,0,.6)", sw: 8 }); });
+  shot(7, push([180, 320], [180, 320], 1.1, 1.18), function (u, d, t) { var k = clamp(u / d); return F.deep(t, { n: 90 }) + F.rays(t, 180, -60, 4, 520, .07) + F.titan(lerp(-40, 400, k), 150, .35, { t: t, lights: .6, op: .6 }) + F.snow(t, 60, 17, .8) + F.G("translate(180 330) scale(" + (1 + .05 * Math.sin(t * 3)).toFixed(3) + ") rotate(" + (4 * Math.sin(t * 1.4)).toFixed(2) + ")", F.T("؟", 0, 30, 160, "#f2c230", { st: "rgba(0,0,0,.6)", sw: 8 })); });
   // 8 — hour by hour; it starts with the man who built the sub
   shot(8, push([180, 330], [180, 320], 1.0, 1.08), function (u, d, t) { return rush(t, { mouth: "neutral" }) + word(u, .4, "ساعة بساعة", 180, 120, 26); });
   // 9 — Stockton Rush, engineer, owner of OceanGate
