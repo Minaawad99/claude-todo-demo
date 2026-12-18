@@ -7,6 +7,7 @@ import json, numpy as np, soundfile as sf
 # slot = seconds of gap; say = how long the clip line's words stay as the timed line; text = the words heard.
 CLIPS = [   # slot = each clip's length + about 1 s
     {"after": -1, "file": "cbs-rush", "slot": 6.2, "say": 5.3, "text": "«إحنا بنسوق الحاجة كلها… بدراع الألعاب ده.» — «بجد؟!»"},
+    {"after": 19, "file": "rush-safety", "slot": 5.7, "say": 4.8, "text": "«في لحظة… الأمان بيبقى مجرد إهدار. عايز أمان؟ ماتقومش من سريرك.»"},
     {"after": 40, "file": "uscg-100", "slot": 3.5, "say": 2.6, "text": "«دي مهمة بحث وإنقاذ… مية في المية.»"},
     {"after": 43, "file": "pelagic-found", "slot": 8.0, "say": 7.0, "text": "«لقينا حطام الغواصة تايتن… وللأسف، الإنقاذ اتحوّل لانتشال.»"},
 ]
