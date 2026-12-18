@@ -98,7 +98,7 @@ function room(o) { o = o || {}; var t = now(), out = "", s = o.s || 1.32, fl = 6
   out += rect(wx - 60, wy - 32, ww + 120, 10, "#6a4a32", 1.8) + ell(wx - 62, wy - 27, 8, 8, "#c9a24a", 1.4) + ell(wx + ww + 62, wy - 27, 8, 8, "#c9a24a", 1.4);
   // framed photo and the clock
   out += rect(40, 100, 120, 92, "#7a5233", 2) + rect(50, 110, 100, 72, "#d9e6ec", 1.2) + '<path d="M50 182 L82 140 L104 162 L120 146 L150 182 Z" fill="#8aa37a" stroke="' + INK + '" stroke-width="1"/>' + ell(126, 128, 9, 9, "#f2d36b", 1);
-  out += clock(250, 110, 46, { h: 4, m: 12 });
+  out += clock(250, 110, 46, { h: 4, m: 12, fast: o.live });
   // floor lamp
   out += line([[70, fl - 84], [70, 300]], "#3a3a40", 5) + ell(70, fl - 84, 30, 7, "#3a3a40", 1.6) + '<circle cx="70" cy="290" r="90" fill="url(#iaGlow)"/>' + solid([[30, 300], [110, 300], [94, 236], [46, 236]], "#f3e2b8", 2);
   // plant in a pot
@@ -124,7 +124,7 @@ function room(o) { o = o || {}; var t = now(), out = "", s = o.s || 1.32, fl = 6
   out += teaGlass(510, st - 30, .8) + solid(rr(546, st - 40, 46, 10, 3), "#1d1e22", 1.4);
   // the breath leaving her lips (on the exhale)
   var hd = P.joints && P.joints.head ? P.joints.head : [cx, hip - 166 * s];
-  if (br < .6) out += G('', breath(hd[0] + 10 * s, hd[1] + 16 * s, .9, { dir: 1 }), 1 - br);
+  out += G('', breath(hd[0] + 10 * s, hd[1] + 16 * s, 1.1, { dir: 1 }), o.live ? .55 + .45 * (1 - br) : (br < .6 ? 1 - br : 0));
   return { svg: out, P: P, head: hd }; }
 
 
