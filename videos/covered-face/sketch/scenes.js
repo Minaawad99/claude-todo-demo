@@ -299,7 +299,10 @@ shot(23, still(W[0], W[1], W[2]), function (u, d, t) { var s = ""; for (var i = 
 
 // ── opening card, bumper and summary art ──
 window.SCENE = window.SCENE || {};
-SCENE.intro = function (svg, t, li) {
+SCENE.intro = function (svg, t, li) {   // a slow push-in on every hook drawing so the opening never freezes (qa.py --steady)
+  var z = 1 + .04 * t, dx = 16 * Math.sin(t * .9), dy = 8 * Math.sin(t * .6); return '<g transform="translate(' + f(320 + dx) + ' ' + f(393 + dy) + ') scale(' + f(z) + ') translate(-320 -393)">' + introArt(t, li) + '</g>';
+};
+function introArt(t, li) {
   // line 0: the man asleep with the duvet over his head. line 1: the cut-away, his own breath round his face. line 2: a baby under a blanket
   if (li === 0) return Z.DEFS + '<g transform="translate(-20 -60) scale(1.06)">' + Z.room() + Z.bed(120, 640, 1.18, { cover: "all" }).svg + '<rect width="640" height="786" fill="url(#cfred)"/></g>';
   if (li === 1) return Z.DEFS + '<g transform="translate(-20 -60) scale(1.06)">' + Z.room() + Z.bed(70, 560, 2.5, { cover: "all", cut: 1, co2: .7, heat: .5 }).svg + '</g>';
