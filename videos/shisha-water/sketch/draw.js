@@ -32,6 +32,7 @@ var DEFS = '<defs><pattern id="shh" width="6" height="6" patternUnits="userSpace
   '<radialGradient id="shbubc" cx=".5" cy=".5" r=".5" fx=".4" fy=".36"><stop offset="0" stop-color="#ffffff" stop-opacity=".2"/><stop offset=".7" stop-color="#dff2f5" stop-opacity=".25"/><stop offset=".92" stop-color="#2f5f6b" stop-opacity=".45"/><stop offset="1" stop-color="#ffffff" stop-opacity=".9"/></radialGradient>' +
   '<radialGradient id="shball" cx=".5" cy=".5" r=".5" fx=".32" fy=".28"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>' +
   '<radialGradient id="shsmk" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".55" stop-color="#f1efea" stop-opacity=".7"/><stop offset="1" stop-color="#e6e2da" stop-opacity="0"/></radialGradient>' +
+  '<radialGradient id="shheart" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#e07468"/><stop offset=".6" stop-color="#b8433b"/><stop offset="1" stop-color="#7e2a25"/></radialGradient>' +
   '<radialGradient id="shlung" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#f0a29a"/><stop offset=".6" stop-color="#d9706a"/><stop offset="1" stop-color="#a8423f"/></radialGradient>' +
   '<radialGradient id="shtea" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#e07a2a"/><stop offset=".6" stop-color="#9a3a10"/><stop offset="1" stop-color="#5a1c06"/></radialGradient>' +
   '<filter id="shsol" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="6" result="bl"/>' +
@@ -294,30 +295,62 @@ function bubbleCut(x, y, s, o) { o = o || {}; var t = now(), out = "", r = 150;
   return place(x, y, s, out);
 }
 
-// ════════ THE LUNGS (traced from the anatomy plate): both lungs with their lobes and fissures, the trachea with its
-//   C-rings, the bronchi branching; o.smoke 0..1: grey smoke particles and a grey haze inside; o.breath swells them ══
-var LUNG_R = [[-46, 0], [-56, 14], [-66, 32], [-74, 54], [-78, 80], [-80, 104], [-80, 124], [-76, 138], [-62, 140], [-46, 136], [-32, 132], [-24, 124], [-22, 96], [-28, 88], [-24, 74], [-22, 40], [-26, 14], [-34, 2]];
-var LUNG_L = [[40, 2], [52, 12], [64, 30], [74, 52], [80, 78], [82, 104], [82, 126], [78, 138], [64, 140], [50, 136], [40, 130], [32, 118], [34, 104], [28, 96], [22, 84], [22, 40], [26, 14], [32, 4]];
-function lungs(x, y, s, o) { o = o || {}; var t = now(), b = 1 + (o.breath || 0) * .06 * (1 + Math.sin(t * 1.6)) / 2, out = "", sm = o.smoke || 0;
+// ════════ LUNGS IN THE CHEST (front view), traced from a real chest X-ray (img/female-chest-x-ray_1101-452.jpg, dark lung
+//   fields at threshold 125, smoothed) and sized against the 3D male figure (img/3d-medical-illustration-…-12259.jpg): the
+//   right lung (viewer's left) wider with its three lobes, the left lung longer with the heart's notch; the heart between
+//   them, the aortic knob and the vena cava, the trachea with its rings splitting at the carina into the two main bronchi
+//   and the bronchial tree. o.chest draws the see-through rib cage around them (outline, ribs, clavicles, sternum).
+//   Local units: y 0 = the clavicles, the bases at y ~140; on a man drawn at scale s use lungs(…, .39 * s). ══
+var LUNG_R = [[-36, -8], [-46, -5], [-54, 4], [-60, 18], [-64, 34], [-66.5, 52], [-67, 72], [-66.5, 92], [-65.5, 110], [-62.5, 124], [-58, 131], [-50, 126], [-42, 123], [-34, 124], [-27, 122], [-22, 108], [-18, 88], [-16, 70], [-14, 50], [-13, 30], [-14, 12], [-19, 0], [-27, -6]].map(function (p) { return [p[0] * 1.06, p[1]]; });
+var LUNG_L = [[30, -8], [40, -4], [49, 8], [56, 24], [60.5, 42], [63, 60], [63.5, 80], [63, 100], [62, 118], [60, 132], [56, 140], [49, 138], [42, 132], [36, 116], [30, 102], [24, 90], [19, 78], [15, 62], [12.5, 46], [14.5, 36], [14, 26], [10, 18], [10.5, 6], [17, -2], [23, -7]].map(function (p) { return [p[0] * 1.06, p[1]]; });
+var HEART = [[-12, 58], [-3, 52], [9, 51], [15, 61], [21, 79], [30, 97], [39, 115], [46, 130], [39, 137], [21, 140], [3, 137], [-12, 131], [-21, 119], [-22, 101], [-19, 82], [-15, 68]];
+var THORAX = [[0, -16], [-30, -20], [-58, -10], [-73, 14], [-81, 50], [-83, 90], [-81, 130], [-76, 158], [-58, 170], [-32, 150], [-9, 124], [0, 120], [9, 124], [32, 150], [58, 170], [76, 158], [81, 130], [83, 90], [81, 50], [73, 14], [58, -10], [30, -20]];
+function lungs(x, y, s, o) { o = o || {}; var t = now(), b = 1 + (o.breath || 0) * .05 * (1 + Math.sin(t * 1.6)) / 2, out = "", sm = o.smoke || 0, trTop = o.trTop == null ? -44 : o.trTop;
+  var BONE = "#efe4cf";
+  if (o.chest) { // the see-through chest: skin-pink cavity with a soft dark rim, dashed cut line
+    out += '<path d="' + CR(THORAX, true, .7) + '" fill="#ecd0bf" opacity=".93"/>' + clipTo(THORAX, '<rect x="-90" y="-25" width="180" height="200" fill="url(#shv)" opacity=".5"/><path d="' + CR(THORAX, true, .7) + '" fill="none" stroke="#b9877a" stroke-width="10" opacity=".45" filter="url(#shblur1)"/>') +
+      '<path d="' + CR(THORAX, true, .7) + '" fill="none" stroke="' + INK + '" stroke-width="1.6" stroke-dasharray="6 4"/>'; }
+  // great vessels behind: the superior vena cava (right) and the aortic arch with its knob (left)
+  out += line([[-11, -12], [-12, 20], [-13, 52]], INK, 9.5) + line([[-11, -12], [-12, 20], [-13, 52]], "#7d8fb8", 7);
+  out += line([[-2, 50], [-3, 30], [4, 20], [14, 24], [16, 40], [15, 60]], INK, 11) + line([[-2, 50], [-3, 30], [4, 20], [14, 24], [16, 40], [15, 60]], "#c4483f", 8) + line([[-1, 46], [-2, 31], [4, 23]], "#e9837a", 2.4);
+  // the heart between the lungs, its apex to the left (viewer's right)
+  out += shape(HEART, "url(#shheart)", 1.8) + clipTo(HEART, '<rect x="-30" y="44" width="90" height="110" fill="url(#shv)" opacity=".55"/>' +
+    // the right atrium (its own rounded bulge on the right border), the groove between the ventricles with the coronary
+    // artery and its yellow fat, small vessels branching off it, a soft highlight
+    '<path d="M-22 96 Q-10 92 -6 104 Q-6 122 -16 130" stroke="#7e2a25" stroke-width="1.6" fill="none" opacity=".8"/>' +
+    '<path d="M4 54 Q12 92 34 132" stroke="#e2c27a" stroke-width="4.2" fill="none" opacity=".85"/><path d="M4 54 Q12 92 34 132" stroke="#9a2c26" stroke-width="1.6" fill="none"/>' +
+    '<path d="M10 78 l-10 8 M14 92 l-12 10 M20 106 l-12 12 M12 72 l10 4 M18 90 l12 2" stroke="#9a2c26" stroke-width="1" fill="none" opacity=".8"/>' +
+    '<ellipse cx="2" cy="82" rx="8" ry="14" fill="#fff" opacity=".18"/>');
   [LUNG_R, LUNG_L].forEach(function (L, side) {
-    var P = L.map(function (p) { return [p[0] * b, p[1] * b]; });
-    out += shape(P, "url(#shlung)", 0) + clipTo(P, '<rect x="-90" y="-5" width="180" height="150" fill="url(#shv)" opacity=".7"/>' +
-      // vessels and alveoli texture
-      Array.apply(null, Array(70)).map(function (_, i) { var px = (side ? 26 : -78) + rnd(i * 3 + side) * 52, py = 6 + rnd(i * 5 + side) * 130; return '<circle cx="' + f(px) + '" cy="' + f(py) + '" r="' + f(1.6 + rnd(i) * 1.8) + '" fill="#b44a44" opacity=".35"/>'; }).join('') +
-      (sm ? '<rect x="-90" y="-5" width="180" height="150" fill="#5f5a54" opacity="' + f(.35 * sm) + '"/>' + Array.apply(null, Array(46)).map(function (_, i) { var px = (side ? 26 : -78) + rnd(i * 7 + side * 3) * 52, py = 8 + rnd(i * 11 + side) * 128 + Math.sin(t + i) * 2; return '<circle cx="' + f(px) + '" cy="' + f(py) + '" r="' + f(1.4 + rnd(i * 3) * 2.2) + '" fill="#3a3530" opacity="' + f(.8 * sm) + '"/>'; }).join('') : '') +
-      '<path d="' + CR(P, true) + '" fill="#000" filter="url(#shsol)" opacity=".7"/>');
-    out += '<path d="' + CR(P, true) + '" fill="none" stroke="' + INK + '" stroke-width="2"/>';
-    // fissures (oblique on both, horizontal on the right lung)
-    out += line(side ? [[78 * b, 50 * b], [56 * b, 80 * b], [36 * b, 118 * b]] : [[-78 * b, 54 * b], [-56 * b, 84 * b], [-34 * b, 122 * b]], "#7a2c28", 1.6);
-    if (!side) out += line([[-79 * b, 86 * b], [-50 * b, 84 * b], [-30 * b, 88 * b]], "#7a2c28", 1.4);
+    var P = L.map(function (p) { return [p[0] * b, p[1] * b]; }), x0 = side ? 12 : -72, w0 = 60;
+    var tex = '<rect x="-80" y="-10" width="160" height="160" fill="url(#shv)" opacity=".7"/>' +
+      Array.apply(null, Array(90)).map(function (_, i) { var px = x0 + rnd(i * 3 + side) * w0, py = -6 + rnd(i * 5 + side) * 146; return '<circle cx="' + f(px) + '" cy="' + f(py) + '" r="' + f(.9 + rnd(i) * 1.2) + '" fill="#b44a44" opacity=".35"/>'; }).join('');
+    // the bronchial tree inside the lung
+    var hil = side ? [21, 52] : [-18, 52], d = side ? 1 : -1, tree = [[hil, [d * 34, 22], [d * 42, 6]], [hil, [d * 44, 40], [d * 58, 32]], [hil, [d * 44, 74], [d * 60, 80]], [hil, [d * 40, 100], [d * 54, 122]], [hil, [d * 30, 98], [d * 34, 124]], [[d * 34, 22], [d * 26, 4]], [[d * 44, 74], [d * 52, 98]], [[d * 40, 100], [d * 46, 130]]];
+    tree.forEach(function (br, i) { tex += line(br, "#c9877f", i < 5 ? 2.6 : 1.6, ' opacity=".85"') + line(br, "#f4c9c0", i < 5 ? 1 : .6, ' opacity=".8"'); });
+    if (sm) tex += '<rect x="-80" y="-10" width="160" height="160" fill="#5f5a54" opacity="' + f(.3 * sm) + '"/>' + Array.apply(null, Array(60)).map(function (_, i) { var px = x0 + rnd(i * 7 + side * 3) * w0, py = -4 + rnd(i * 11 + side) * 142 + Math.sin(t + i) * 1.5; return '<circle cx="' + f(px) + '" cy="' + f(py) + '" r="' + f(.8 + rnd(i * 3) * 1.5) + '" fill="#3a3530" opacity="' + f(.8 * sm) + '"/>'; }).join('');
+    out += shape(P, "url(#shlung)", 0) + clipTo(P, tex + '<path d="' + CR(P, true) + '" fill="#000" filter="url(#shsol)" opacity=".6"/>');
+    out += '<path d="' + CR(P, true) + '" fill="none" stroke="' + INK + '" stroke-width="1.8"/>';
+    // fissures: oblique on both lungs, horizontal on the right one
+    out += line(side ? [[47, 136], [56, 100], [66, 56]] : [[-38, 124], [-56, 100], [-70, 74]], "#7a2c28", 1.4);
+    if (!side) out += line([[-70, 74], [-46, 74], [-22, 78]], "#7a2c28", 1.2);
   });
-  // trachea with cartilage rings, the carina and the bronchi going into each lung
-  var tr = '<rect x="-9" y="-46" width="18" height="54" rx="6" fill="#e8c1b5" stroke="' + INK + '" stroke-width="1.8"/>';
-  for (var i = 0; i < 6; i++) tr += '<path d="M-9 ' + (-40 + i * 8) + ' q9 4 18 0" stroke="#b78f84" stroke-width="2.2" fill="none"/>';
-  tr += line([[0, 6], [-14, 18], [-30, 36], [-40, 60]], "#e8c1b5", 9) + line([[0, 6], [14, 18], [30, 38], [38, 64]], "#e8c1b5", 9) + line([[0, 6], [-14, 18], [-30, 36], [-40, 60]], INK, 1, ' opacity=".0"');
-  var br = ""; [[-30, 36, -1], [30, 38, 1]].forEach(function (q) { for (var j = 0; j < 4; j++) { var ex = q[0] + q[2] * (8 + j * 9), ey = q[1] + 18 + j * 20; br += line([[q[0], q[1]], [q[0] + q[2] * 6, q[1] + 10 + j * 6], [ex, ey]], "#d7a597", 4 - j * .6) + line([[ex, ey], [ex + q[2] * 10, ey + 10]], "#d7a597", 2); } });
-  out += br + tr + line([[0, 6], [-14, 18], [-30, 36], [-40, 60]], INK, 1.2, ' opacity=".6"') + line([[0, 6], [14, 18], [30, 38], [38, 64]], INK, 1.2, ' opacity=".6"');
-  if (sm) for (var p = 0; p < 7; p++) { var u = (t * .4 + p / 7) % 1; out += '<circle cx="' + f(Math.sin(p * 2) * 3) + '" cy="' + f(-46 + u * 66) + '" r="3" fill="#4a4540" opacity="' + f(sm * Math.sin(u * Math.PI)) + '"/>'; }
+  // trachea with its C-rings, the carina, the two main bronchi (the right one shorter and steeper)
+  var tr = '<rect x="-6" y="' + f(trTop) + '" width="12" height="' + f(36 - trTop) + '" rx="4" fill="#e8c1b5" stroke="' + INK + '" stroke-width="1.5"/>';
+  for (var i = trTop + 4; i < 32; i += 5.5) tr += '<path d="M-6 ' + f(i) + ' q6 2.6 12 0" stroke="#b78f84" stroke-width="1.8" fill="none"/>';
+  tr += '<rect x="-4.6" y="' + f(trTop) + '" width="3" height="' + f(36 - trTop) + '" fill="#fff" opacity=".35"/>';
+  var bR = [[0, 33], [-8, 41], [-18, 52]], bL = [[0, 33], [10, 39], [21, 52]];
+  out += line(bR, INK, 9) + line(bL, INK, 9) + line(bR, "#e8c1b5", 6.4) + line(bL, "#e8c1b5", 6.4) + tr;
+  if (sm) for (var p = 0; p < 7; p++) { var u = (t * .4 + p / 7) % 1; out += '<circle cx="' + f(Math.sin(p * 2) * 2) + '" cy="' + f(trTop + u * (34 - trTop)) + '" r="2" fill="#4a4540" opacity="' + f(sm * Math.sin(u * Math.PI)) + '"/>'; }
+  if (o.chest) { // ribs over the lungs (front parts, up from the sternum then down the side), the sternum, the clavicles
+    var ribs = ""; for (var r = 0; r < 9; r++) { var ry = 6 + r * 14.5, rw = Math.min(80, 58 + r * 4); [-1, 1].forEach(function (d) {
+      var dd = 'M' + f(d * 8) + ' ' + f(ry + 6) + ' Q' + f(d * rw * .55) + ' ' + f(ry - 8) + ' ' + f(d * rw) + ' ' + f(ry + 6 + r * .8);
+      ribs += '<path d="' + dd + '" stroke="' + INK + '" stroke-width="4.6" fill="none" opacity=".35" stroke-linecap="round"/><path d="' + dd + '" stroke="' + BONE + '" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/>'; }); }
+    out += clipTo(THORAX, ribs);
+    out += '<path d="M-7 -8 L7 -8 L9 8 L4.5 12 L5 96 L0 112 L-5 96 L-4.5 12 L-9 8 Z" fill="' + BONE + '" stroke="' + INK + '" stroke-width="1" opacity=".22"/>' +
+      '<path d="M-7 -8 L7 -8 L9 8 L4.5 12 L-4.5 12 L-9 8 Z" fill="' + BONE + '" stroke="' + INK + '" stroke-width="1.2" opacity=".7"/>';
+    [-1, 1].forEach(function (d) { var cd = 'M' + f(d * 7) + ' -9 C' + f(d * 26) + ' -2 ' + f(d * 46) + ' -20 ' + f(d * 76) + ' -15';
+      out += '<path d="' + cd + '" stroke="' + INK + '" stroke-width="7.4" fill="none" stroke-linecap="round"/><path d="' + cd + '" stroke="' + BONE + '" stroke-width="5" fill="none" stroke-linecap="round"/><path d="' + cd + '" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8" transform="translate(0 -1.2)"/>'; }); }
   return place(x, y, s, out);
 }
 

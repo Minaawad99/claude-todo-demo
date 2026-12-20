@@ -102,12 +102,12 @@ function hook2() { var out = "", k = 2.15, V = Z.vase({ k: k, yellow: .95, level
 panel("المية اللي تحت بتفلتر… وبتصفّر", hook2());
 
 // 3 the smoke goes on to the chest: the man from the front, lungs drawn in his chest filling with grey particles
-function chest() { var s = 2.0, hip = 210 + 166 * s, m = PERSON.front({ x: 320, y: hip, s: s, outfit: M1, breath: .6, face: { eyes: .8, brows: "worried", mouth: "o" }, arms: [{ rel: [-10, 150], hand: "relaxed" }, { rel: [10, 150], hand: "relaxed" }] }), j = m.joints, out = m.svg;
+function chest() { var s = 3.3, hip = 150 + 166 * s, m = PERSON.front({ x: 320, y: hip, s: s, outfit: M1, breath: .6, face: { eyes: .8, brows: "worried", mouth: "o" }, arms: [{ rel: [-10, 150], hand: "relaxed" }, { rel: [10, 150], hand: "relaxed" }] }), j = m.joints, out = m.svg;
   var shY = j.sh[0][1];
-  out += '<ellipse cx="320" cy="' + (shY + 110) + '" rx="112" ry="120" fill="#fbf8f1" opacity=".55"/>';
-  out += Z.lungs(320, shY + 30, 1.2, { smoke: 1, breath: 1 });
+  // lungs at their real size in his chest (traced from a chest X-ray, see draw.js), seen through the cut-open chest
+  out += Z.lungs(320, shY - 4, .39 * s, { smoke: 1, breath: 1, chest: true });
   var mo = mouthOf(j, s); out += Z.cloud(mo[0] + 110, mo[1] - 10, 42, 3, .85) + arrow([[mo[0] + 70, mo[1] - 6], [mo[0] + 26, mo[1] + 2]], "#5d5a56", 4);
-  out += lab(320 + 70, shY + 110, 560, shY + 40, "صدرك", "#c3203a");
+  out += lab(320 + 60, shY + 80, 560, shY - 40, "صدرك", "#c3203a");
   return out; }
 panel("معظم اللي في الدخان… عدّى على صدرك", chest());
 
@@ -206,8 +206,8 @@ function cool() { var t = window.__t || 0, out = "";
 panel("بتبرّد الدخان… فيبقى ناعم ومبيكحّش", cool());
 
 // 18 deeper and longer: the man draws a deep breath, the clock runs on
-function deeper() { var t = window.__t || 0, s = 1.9, hip = 210 + 166 * s, m = PERSON.front({ x: 250, y: hip, s: s, outfit: M1, breath: 1, face: { eyes: .2, brows: "raised", mouth: "o" }, arms: [{ rel: [-10, 150], hand: "relaxed" }, { rel: [10, 150], hand: "relaxed" }] }), j = m.joints, out = m.svg;
-  out += '<ellipse cx="250" cy="' + (j.sh[0][1] + 100) + '" rx="100" ry="110" fill="#fbf8f1" opacity=".55"/>' + Z.lungs(250, j.sh[0][1] + 28, 1.1, { smoke: .7, breath: 1 });
+function deeper() { var t = window.__t || 0, s = 3.0, hip = 170 + 166 * s, m = PERSON.front({ x: 250, y: hip, s: s, outfit: M1, breath: 1, face: { eyes: .2, brows: "raised", mouth: "o" }, arms: [{ rel: [-10, 150], hand: "relaxed" }, { rel: [10, 150], hand: "relaxed" }] }), j = m.joints, out = m.svg;
+  out += Z.lungs(250, j.sh[0][1] - 4, .39 * s, { smoke: .7, breath: 1, chest: true });
   out += Z.clock(520, 220, 80, { min: 50 + (t * 8 % 10), hour: 11, sweep: .85 }) + chip(520, 340, "أعمق", "#bd552f") + chip(520, 400, "وأطول", "#bd552f");
   return out; }
 panel("فبتشد أعمق، وبتقعد أطول", deeper());

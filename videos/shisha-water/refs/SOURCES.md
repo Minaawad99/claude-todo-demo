@@ -28,7 +28,9 @@ Downloaded previews sit in `img/` (git-ignored). Each is `https://img.magnific.c
 | `hookah-still-life-composition_23-2149213323.jpg` | reference: the man smoking, the cafe, the hose and mouthpiece, the smoke |
 | `hookah-still-life-composition_23-2149213325.jpg` | reference: the man smoking, the cafe, the hose and mouthpiece, the smoke |
 | `hookah-with-glass-flask-earthenware-bowl-with-smoke-dark-background_546139-149.jpg` | reference: the man smoking, the cafe, the hose and mouthpiece, the smoke |
-| `human-lungs-anatomy_1308-84394.jpg` | lungs — outline traced for `LUNG_R` / `LUNG_L` |
+| `human-lungs-anatomy_1308-84394.jpg` | lung lobes and fissures |
+| `female-chest-x-ray_1101-452.jpg` | lungs — the dark lung fields traced (threshold 125, smoothed) for `LUNG_R` / `LUNG_L`, the heart's outline, the rib cage, clavicles, trachea and carina level |
+| `3d-medical-illustration-with-male-figure-showing-symptoms-covid-19-virus_1048-12259.jpg` | size of the lungs on a man's body: from the collarbones to mid-chest, inside the shoulders |
 | `human-respiratory-system_1308-83497.jpg` | trachea and bronchi |
 | `man-relaxing-by-vaping-from-hookah-bar_23-2149191816.jpg` | reference: the man smoking, the cafe, the hose and mouthpiece, the smoke |
 | `man-relaxing-by-vaping-from-hookah-bar_23-2149191819.jpg` | reference: the man smoking, the cafe, the hose and mouthpiece, the smoke |
