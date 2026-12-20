@@ -173,6 +173,10 @@ def fx_fizz(d=1.4):           # tablet dissolving
 def fx_snip(d=0.25):          # small scissors
     t = t_(d); x = hp_fast(noise(len(t)), 3500) * np.exp(-t * 40) + 0.5 * np.sin(2 * np.pi * 3200 * t) * np.exp(-t * 60)
     return x.astype(np.float32)
+def fx_gurgle(d=1.6):         # a shisha base bubbling while someone draws: a stream of low, round bubbles under water, swelling in and out
+    n = int(d * SR); t = t_(d); x = bubbles(d, rate=20, lo=170, hi=480, decay=False) + 0.45 * bubbles(d, rate=8, lo=480, hi=850, decay=False)
+    x = x + 0.2 * lp_fast(noise(n), 380, 2) * (0.6 + 0.4 * np.sin(2 * np.pi * 2.6 * t))
+    return (lp_fast(x, 2400, 1) * env(n, .2, .35)).astype(np.float32)
 def fx_drip(d=0.35):          # a single drop
     return np.pad(bubble(rng.uniform(900, 1400), 0.09, 2.2), (0, int(d * SR)))[: int(d * SR)]
 def fx_hum(d=2.0):            # heater / pump electrical hum

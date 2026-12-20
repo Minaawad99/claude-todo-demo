@@ -7,7 +7,7 @@
    - the lungs traced from a labelled anatomy plate (outline, fissures, trachea, bronchi);
    - the tea glass from a photo of a tea glass on its saucer; the bag in water from a photo of a plastic bag under water.
    Each drawing works in its own local units and is placed with (x, y, s). Self-contained: own defs and helpers. */
-var SH = (function () {
+var SHW = (function () {
 var INK = "#2a2016", ORANGE = "#bd552f", BLUE = "#4a6f8a", OLIVE = "#5e653a", PAPER = "#eee5d0";
 var CLAY = "#b8643c", CLAYD = "#8a4426", CLAYL = "#d98a5e", BRASS = "#c9a24e", BRASSD = "#8c6a26", COAL = "#2e2c2b", EMBER = "#ff7a2a",
     TOB = "#4a2614", TOBL = "#7a4422", MOL = "#a8561c", GLY = "#f1e3a8", WATER = "#8fc2cc", WATERD = "#5e9aa8", YEL = "#d8b04e", YELD = "#a7802c",
