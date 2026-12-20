@@ -25,3 +25,11 @@ Every drawing was traced or measured from real pictures first (the channel's rul
 
 People are all drawn with the shared person kit (`videos/_templates/people/person.js`); the hand on the forehead is the
 kit's own pose from `videos/person-demo/`.
+
+## Sound (effects only, no music)
+
+From the shared «اسكتش» kit (`videos/_templates/sketch/sfx/`, Pixabay clips the channel picked): «Paper Flipping»
+(koiroylers 351981) on every shot change, «Paper Slide Short» (oxidvideos 478835), «Pencil on Paper Scribble 2» (68772)
+for the ✗ and ✓, «Minimal Ding SFX» (virtual_vibes 383725) on «عايز», «Clock Ticking Down» (Dragon Studio 376897) for the
+longer time and the hour of scrolling, «Ocean Waves» (Dragon Studio 376898) under the wave. Everything else (whoosh, pop,
+tick, chime, notify, clink, fizz, drop, bump, thud, servo, wipe) is synthesized by `videos/audio/sfx.py`.
