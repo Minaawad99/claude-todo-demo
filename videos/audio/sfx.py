@@ -270,6 +270,21 @@ def fx_rotor(d=4.0, rate=6.5):   # main rotor "chop": low thumps per blade pass 
 def fx_windmill(d=3.0):          # rotor coasting without the engine: slower chop, airy
     return fx_rotor(d, 4.2) * 0.6 + lp_fast(noise(int(d * SR)), 1200, 1) * 0.3 * env(int(d * SR), .5, .5)
 
+def fx_heartbeat(d=2.0):      # lub-dub heartbeats, about 80 a minute (faster if d is short)
+    t = t_(d); x = np.zeros(len(t), np.float32)
+    for b in np.arange(0.05, d - 0.3, 0.75):
+        for off, f0, g in [(0, 55, 1.0), (0.16, 70, 0.7)]:
+            s = int((b + off) * SR); tt = t[: len(t) - s]
+            x[s:] += g * (np.sin(2 * np.pi * f0 * tt) * np.exp(-tt * 22)).astype(np.float32)
+    return lp_fast(x, 300, 2) * 2.2
+def fx_breath(d=1.6):         # short, fast breaths (out of breath)
+    t = t_(d); x = lp_fast(hp_fast(noise(len(t)), 300), 2200, 2) * 1.6
+    return x * (np.abs(np.sin(2 * np.pi * 1.6 * t)) ** 2) * env(len(t), .05, .3)
+def fx_crack(d=0.4):          # a dry crack (bone, twig)
+    t = t_(d); x = hp_fast(noise(len(t)), 1200) * np.exp(-t * 45) * 1.4 + 0.5 * np.sin(2 * np.pi * (300 * np.exp(-t * 20) + 90) * t) * np.exp(-t * 30)
+    return x.astype(np.float32)
+def fx_bubble(d=1.8):         # water bubbling in a shisha base
+    return (0.9 * bubbles(d, rate=16, lo=250, hi=700, decay=False) * env(int(d * SR), .1, .3)).astype(np.float32)
 FX = {k[3:]: v for k, v in globals().items() if k.startswith("fx_")}
 
 # ── music bed: soft chords + plucks, 84 bpm, voice band carved out ──
