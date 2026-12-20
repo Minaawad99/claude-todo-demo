@@ -22,7 +22,7 @@ function brainV(o) { return S.brain(320, 360, .95, o || { glow: 1, nic: 1 }); }
 function staircase(face) { return S.stairs(-20, 770, 1.05, 8) + woman(320, 230, 3.2, face || { eyes: .7, mouth: "open", brows: "worried" }, [{ to: [300, 420], bend: 1, hand: "flat" }, { to: [470, 560], bend: -1, hand: "relaxed" }], { tilt: 4 }).svg; }
 function teeth(cx, cy) { return S.lipsClose(cx, cy + 10, .5, { damage: .3 }) + '<rect x="' + (cx - 40) + '" y="' + (cy + 8) + '" width="80" height="12" fill="#e8d9a0" stroke="#2a2016" stroke-width="1.4" rx="3"/>' + [-30, -14, 2, 18].map(function (x) { return '<path d="M' + (cx + x + 8) + ' ' + (cy + 8) + ' v12" stroke="#b5a060" stroke-width="1.4"/>'; }).join(''); }
 function cigGrid(n) { var o = ""; for (var i = 0; i < n; i++) { var x = 372 + (i % 5) * 50, y = 110 + Math.floor(i / 5) * 28; o += '<g data-flat="1"><rect x="' + x + '" y="' + y + '" width="44" height="12" rx="2" fill="url(#swPaper)" stroke="#2a2016" stroke-width="1.2"/><rect x="' + x + '" y="' + y + '" width="13" height="12" rx="2" fill="url(#swCork)" stroke="#2a2016" stroke-width="1.2"/></g>'; } return o; }
-function four(k) { k = k == null ? [1, 1, 1, 1] : k; return ring(170, 200, 140, S.heart(170, 200, .4, {}), k[0]) + ring(470, 200, 140, S.skinBlock(360, 100, .62, {}), k[1]) + ring(170, 540, 140, S.uterus(170, 560, .55, {}), k[2]) + ring(470, 540, 140, S.femur(460, 560, .75, {}), k[3]); }
+function four(k) { k = k == null ? [1, 1, 1, 1] : k; return ring(170, 200, 140, S.heart(170, 200, .4, {}), k[0]) + ring(470, 200, 140, S.skinBlock(345, 140, .62, {}), k[1]) + ring(170, 540, 140, S.uterus(170, 560, .55, {}), k[2]) + ring(470, 540, 140, S.femur(460, 560, .75, {}), k[3]); }
 
 // 4 · «طب إيه اللي بيحصل في جسمك أول ما تولّعيها؟»
 shot(4, still(W[0], W[1], W[2]), function (u, d, t) { var lit = at(u, .6, .5); return pp() + lightUp(lit) + q(500, 680, at(u, .2, .3)); }, { tr: "fade" });
@@ -57,9 +57,9 @@ shot(10, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + LINKHOOK.fr
 shot(11, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + LINKHOOK.frame(cliff(), u, { phase: "out" }); });
 shot([11, 1], fly([320, 300, 1.4], W, 1.8), function (u, d, t) { return pp() + S.hookScene({}).svg + chip("بعد سنين", 470, 110, DARK, at(u, .6, .3)) + q(540, 720, at(u, .9, .3), 120); }, { tr: "fade" });
 // 12 · smoke breaks the collagen that holds the skin tight: early wrinkles, round the mouth
-shot(12, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + S.skinBlock(120, 200, 1.0, { damage: at(u, .3, 1.6) }) + label(240, 320, 230, 140, "الكولاجين", VIO, at(u, .2, .5), 24); }, { tr: "fade" });
-shot([12, 1], fly(W, [300, 330, 1.5], 1.8), function (u, d, t) { return pp() + S.skinBlock(120, 200, 1.0, { damage: 1 }) + label(240, 320, 230, 180, "كولاجين مكسّر", VIO, 1, 24); });
-shot([12, 2], fly([300, 330, 1.5], W, 1.8), function (u, d, t) { return pp() + S.skinBlock(120, 200, 1.0, { damage: 1 }) + label(300, 202, 520, 120, "تجعيدة", PINKL, at(u, 1.0, .5), 24); });
+shot(12, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + S.skinBlock(80, 230, 1.3, { damage: at(u, .3, 1.6) }) + label(205, 459, 160, 660, "الكولاجين", VIO, at(u, .2, .5), 24); }, { tr: "fade" });
+shot([12, 1], fly(W, [290, 420, 1.5], 1.8), function (u, d, t) { return pp() + S.skinBlock(80, 230, 1.3, { damage: 1 }) + label(205, 459, 170, 620, "كولاجين مكسّر", VIO, 1, 24); });
+shot([12, 2], fly([290, 420, 1.5], W, 1.8), function (u, d, t) { return pp() + S.skinBlock(80, 230, 1.3, { damage: 1 }) + label(314, 226, 450, 150, "تجعيدة", PINKL, at(u, .3, .5), 24); });
 shot([12, 3], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + ring(320, 390, 230, S.lipsClose(320, 390, .95, { damage: at(u, .1, 1.2) }), 1, PINKL) + chip("حوالين البُق", 320, 700, PINKL, at(u, .5, .3)); }, { tr: "fade" });
 // 13 · it harms the eggs: pregnancy harder, menopause 1–2 years early
 shot(13, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + S.uterus(320, 360, 1.0, { damage: 0 }) + label(530, 360, 520, 600, "البويضات", VIO, at(u, .2, .5), 24); }, { tr: "fade" });

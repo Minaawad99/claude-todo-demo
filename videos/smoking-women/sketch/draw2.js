@@ -5,7 +5,7 @@
    young / aged skin diagrams; the pill pack after img/pills.jpg. Same hand as draw.js. */
 (function () {
 var K = KH, S = SW, f = K.f, rnd = K.rnd, line = K.line, solid = K.solid, vol = K.vol, place = K.place, G = K.G, CR = K.CR, clipTo = K.clipTo;
-var psolid = S.psolid, circ = S.circ, ell = S.ell, rect = S.rect, shadow = S.shadow, cyl = S.cyl, vessel = S.vessel, now = S.now, lerp = S.lerp, clamp = S.clamp, uid = S.uid;
+var pd = S.pd, psolid = S.psolid, circ = S.circ, ell = S.ell, rect = S.rect, shadow = S.shadow, cyl = S.cyl, vessel = S.vessel, now = S.now, lerp = S.lerp, clamp = S.clamp, uid = S.uid;
 var INK = "#2a2016", ORANGE = "#bd552f", BLUE = "#4a6f8a", OLIVE = "#5e653a", RED = "#c3203a";
 function hb(pts, w, op) { return '<path d="' + CR(pts, false) + '" stroke="url(#khh)" stroke-width="' + w + '" fill="none" stroke-linecap="round" opacity="' + (op || 1) + '"/>'; }
 function inside(P, x, y) { var c = false; for (var i = 0, j = P.length - 1; i < P.length; j = i++) { if (((P[i][1] > y) !== (P[j][1] > y)) && (x < (P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0])) c = !c; } return c; }
@@ -19,23 +19,26 @@ function brain(x, y, s, o) {
   out += shadow(320, 560, 220, 18, .18);
   // the brainstem and the cerebellum, behind the cerebrum
   out += psolid([[392, 440], [430, 440], [444, 520], [420, 552], [400, 550], [396, 500]], "#c9725e", 2.2) + line([[404, 450], [410, 540]], "#fff", 3, ' opacity=".35"');
-  var CB = [[360, 400], [420, 372], [490, 378], [516, 404], [508, 440], [470, 462], [410, 462], [370, 440]];
-  out += solid(CB, "#d99887", 2.4) + clipTo(CB, Array.apply(null, Array(16)).map(function (_, i) { var yy = 382 + i * 5.4; return line([[352, yy + 10], [420, yy - 4 + Math.sin(i) * 3], [520, yy + 8]], "#9a5244", 1.3, ' opacity=".75"'); }).join('') + hb([[520, 410], [470, 466]], 30, .5));
   // the cerebrum
   var CE = B.filter(function (p) { return !(p[0] > 360 && p[1] > 430); });
   out += solid(CE, "url(#swBrain)", 2.6);
-  // gyri: seeded meandering sulci inside the cerebrum (dark groove with a lit ridge beside it)
-  var g = "", n = 0;
-  for (var i = 0; i < 110; i++) { var px = 70 + rnd(i * 2.3) * 500, py = 110 + rnd(i * 4.1 + 1) * 300; if (!inside(CE, px, py) || (py > 330 && px > 230 && px < 500 && py < 345)) continue;
-    var pts = [[px, py]], a = rnd(i * 7) * 6.28, L = 4 + Math.floor(rnd(i * 5) * 4);
-    for (var k = 0; k < L; k++) { a += (rnd(i * 13 + k) - .5) * 2.2; px += Math.cos(a) * 14; py += Math.sin(a) * 14; pts.push([px, py]); }
-    g += line(pts, "#8e4638", 5.5, ' opacity=".85"') + line(pts.map(function (p) { return [p[0] - 5, p[1] - 5]; }), "#fff", 3.5, ' opacity=".4"') + line(pts.map(function (p) { return [p[0] + 4, p[1] + 5]; }), "#c27a68", 4, ' opacity=".5"'); n++; }
-  // the Sylvian fissure and the temporal lobe's upper edge, the central sulcus
-  g += line([[236, 350], [300, 318], [380, 298], [450, 296], [500, 312]], "#7e3a30", 5) + line([[240, 344], [304, 312], [384, 292], [452, 290]], "#fff", 2.4, ' opacity=".4"');
-  g += line([[330, 106], [320, 160], [300, 220], [296, 280]], "#7e3a30", 4.2, ' opacity=".9"');
+  // gyri: the real sulci of the model photo (SWT.sulci, black-hat of img/brain2.jpg): each groove a dark recess with a lit
+  //  ridge on its upper-left lip and a warm shade on its lower-right one, so the folds stand out as in the photo
+  var g = "", SP = SWT.sulci.map(function (P) { return CR(P, true); }).join(" ");
+  // the gyri bulge: a wide soft shade along every groove rounds the folds between them, a light ridge on the upper-left lip
+  g += '<path d="' + SP + '" fill="#9a4a3c" stroke="#9a4a3c" stroke-width="14" stroke-linejoin="round" opacity=".3" filter="url(#khsoft)"/>';
+  g += '<path d="' + SP + '" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" opacity=".5" transform="translate(-3.5 -3.5)" filter="url(#khSm)"/>';
+  g += '<path d="' + SP + '" fill="#8a3d31" stroke="#8a3d31" stroke-width="1" stroke-linejoin="round" opacity=".9" transform="translate(314 330) scale(.995) translate(-314 -330)"/>';
+  g += '<path d="' + SP + '" fill="none" stroke="#5a221a" stroke-width="1.6" stroke-linejoin="round" opacity=".6" transform="translate(1.2 1.4)"/>';
   g += hb([[560, 220], [540, 360], [470, 440], [300, 400]], 50, .45) + ell(250, 190, 120, 60, "#fff", 0, ' opacity=".25" filter="url(#khSm)"');
   out += clipTo(CE, g);
   out += '<path d="' + CR(CE, true) + '" fill="none" stroke="' + INK + '" stroke-width="2.6"/>';
+  // the cerebellum (photo: under the occipital lobe, its folia fine curved parallel ridges), over the cerebrum's lower back
+  var CB = [[352, 430], [372, 402], [410, 388], [458, 386], [498, 396], [516, 420], [512, 456], [490, 482], [452, 494], [408, 490], [372, 474], [352, 452]];
+  out += solid(CB, "#c97a68", 2.4) + clipTo(CB, Array.apply(null, Array(22)).map(function (_, i) { var yy = 384 + i * 5.2, bend = 10 + i * .4;
+      var P = [[340, yy + 18], [400, yy - bend * .3], [450, yy - bend * .5], [520, yy + 6]]; return line(P, "#8a3e30", 1.7, ' opacity=".8"') + line(P.map(function (p) { return [p[0] - 1, p[1] - 2]; }), "#f3b9a6", 1.1, ' opacity=".6"'); }).join('') +
+    hb([[516, 430], [480, 494], [380, 486]], 26, .45) + ell(420, 410, 50, 14, "#fff", 0, ' opacity=".3" filter="url(#khSm)"'));
+  out += line([[360, 438], [420, 404], [500, 404]], "#6a2a20", 2.2, ' opacity=".7"');
   if (o.glow) { var k2 = .7 + .3 * Math.sin(t * 4);
     out += circ(300, 300, 120 * o.glow, "url(#swDopa)", 0, ' opacity="' + f(.9 * k2) + '"');
     for (i = 0; i < 18; i++) { var aa = i / 18 * 6.28 + t * .4, rr = (30 + ((t * 40 + i * 17) % 110)) * o.glow; out += circ(300 + Math.cos(aa) * rr, 300 + Math.sin(aa) * rr * .7, 4, "#ffd54a", 1, ' opacity="' + f(1 - rr / 140) + '"'); } }
@@ -181,46 +184,186 @@ function busSeat(x, y, s, o) {
   return place(x, y, s, out);
 }
 
-// ════════ A SKIN BLOCK, cut on two faces (after the young / aged skin diagrams): the epidermis with its wavy base, the dermis
-//  with collagen bundles (thick pink-violet ropes) and elastin (thin teal springs), fibroblast cells, small vessels, the
-//  fat lobules below; o.damage (0..1): collagen bundles broken into short bits, elastin unravelled, the surface folds into
-//  a wrinkle, vessels narrowed and fewer. Local: the front face 360 × 300 from 0,0. ══
+// ════════ A BLOCK OF SKIN, cut open (traced after the anatomical block img/skinR1.jpg, the young / old pair img/skinYO.jpg and
+//  the layered chart img/skinR2.jpg; drawn in that picture's pixels, x 50–570, y 35–500, then scaled ×0.8):
+//  the top surface with its furrows, pores and hairs; the epidermis (horny layer, living layer, the wavy base with its
+//  ridges); the papillary dermis with a capillary loop in every papilla and a Meissner corpuscle; the reticular dermis
+//  woven of collagen bundles with elastin fibres; two hair follicles (the root sheath, the dark bulb on its dermal
+//  papilla), the sebaceous gland's lobes, the arrector muscles, a coiled sweat gland and its duct, a Pacinian corpuscle,
+//  nerves, the superficial and deep plexus of arteries and veins with blood running in them, and the fat lobules below.
+//  o.damage (0..1), the smoker's skin: collagen broken into frayed bits and fewer, elastin in clumps, the epidermis thinner
+//  and its ridges flat, the vessels narrower, the colour duller, and the surface folds into a wrinkle that cuts down.
+//  Local: the front face's top-left corner is 0,0 (front face 332 × 252, the side to x 416, hair tips to y -120). ══
 function skinBlock(x, y, s, o) {
-  o = o || {}; var t = now(), dm = o.damage || 0, out = "", W = 360, D = 70, wr = dm * 34;
-  out += shadow(W / 2 + 30, 306, W * .6, 12, .2);
-  var surf = []; for (var i = 0; i <= 24; i++) { var u = i / 24; surf.push([u * W, -wr * Math.exp(-Math.pow((u - .5) / .06, 2)) + Math.sin(u * 40) * 1.2]); }
-  // the top surface (receding) and the side
-  out += psolid([[0, 0], [D, -D * .6], [W + D, -D * .6], [W, 0]], "#f1c2a8", 2.2) + psolid([[W, 0], [W + D, -D * .6], [W + D, 300 - D * .6], [W, 300]], "#e9b597", 2.2);
-  if (dm > 0) out += line([[W * .5 - 10, 0], [W * .5 + D - 10, -D * .6]], "#a06a52", 3 + dm * 3);
-  var FR = surf.concat([[W, 300], [0, 300]]);
-  var body = '<rect x="-10" y="-60" width="' + (W + 20) + '" height="380" fill="url(#swDerm)"/>';
-  // epidermis band
-  var base = []; for (i = 0; i <= 30; i++) { var u2 = i / 30; base.push([u2 * W, 46 + Math.sin(u2 * 22) * 9 * (1 - dm * .7)]); }
-  body += '<path d="' + CR(surf.concat(base.slice().reverse()), true) + '" fill="#f6c7b0" stroke="#c98a72" stroke-width="1.4"/>' + line(surf.map(function (p) { return [p[0], p[1] + 8]; }), "#e9a890", 1.2, ' opacity=".7"');
-  // fat lobules
-  for (i = 0; i < 14; i++) body += ell(14 + i * 26, 262 + (i % 2) * 10, 16, 20, "url(#swFat)", 1.2);
-  // collagen bundles and elastin
-  for (i = 0; i < 9; i++) { var yy = 80 + i * 18, pts = []; for (var k = 0; k <= 12; k++) pts.push([k * W / 12, yy + Math.sin(k * 1.3 + i) * 8]);
-    if (dm < .5) body += line(pts, "#7a3e72", 9) + line(pts, "#b76aa8", 6) + line(pts.map(function (p) { return [p[0], p[1] - 2]; }), "#e7b6dc", 1.6, ' opacity=".8"');
-    else for (k = 0; k < 12; k += 2) { var a = pts[k], b = pts[k + 1]; body += line([a, [lerp(a[0], b[0], .6), lerp(a[1], b[1], .6) + 4]], "#7a3e72", 7) + line([a, [lerp(a[0], b[0], .6), lerp(a[1], b[1], .6) + 4]], "#b76aa8", 4.5); } }
-  for (i = 0; i < 7; i++) { var ex = 30 + i * 50, sp2 = []; for (k = 0; k <= 16; k++) sp2.push([ex + Math.sin(k * 1.6) * (dm > .5 ? 14 : 6), 70 + k * 10]);
-    body += line(dm > .5 ? sp2.slice(0, 7) : sp2, "#2f8a8a", 2.2); }
-  for (i = 0; i < 10; i++) body += ell(20 + rnd(i * 3) * 320, 90 + rnd(i * 5) * 140, 7, 4, "#5a7ec8", 1.2) + circ(20 + rnd(i * 3) * 320, 90 + rnd(i * 5) * 140, 2, "#22305a", 0);
-  body += line([[0, 230], [120, 218], [240, 236], [W, 222]], "#c43a30", dm > .5 ? 2.2 : 4.5) + line([[0, 240], [140, 230], [260, 246], [W, 234]], "#3f6fb8", dm > .5 ? 2 : 4);
-  body += hb([[W - 10, 20], [W - 10, 290]], 30, .45);
-  out += clipTo(FR, body) + '<path d="' + CR(FR, true) + '" fill="none" stroke="' + INK + '" stroke-width="2.6"/>';
-  return place(x, y, s, out);
+  o = o || {}; var t = now(), dm = clamp(o.damage || 0), out = "", X0 = 50, X1 = 465, TOP = 185, BOT = 500, DX = 105, DY = -45;
+  function lp(a, b, k) { return a + (b - a) * k; }
+  function mix(c1, c2, k) { var a = parseInt(c1.slice(1), 16), b = parseInt(c2.slice(1), 16), r = [16, 8, 0].map(function (sh) { return Math.round(lp((a >> sh) & 255, (b >> sh) & 255, k)); }); return "#" + r.map(function (v) { return (v < 16 ? "0" : "") + v.toString(16); }).join(""); }
+  function taper(p0, p1, p2, w0, col, hi) {   // a hair: a quadratic curve that tapers to a point, with a sheen line
+    var L = [], R = [], C = [];
+    for (var i = 0; i <= 14; i++) { var u = i / 14, a = (1 - u) * (1 - u), b = 2 * u * (1 - u), c = u * u, px = a * p0[0] + b * p1[0] + c * p2[0], py = a * p0[1] + b * p1[1] + c * p2[1];
+      var dx = 2 * (1 - u) * (p1[0] - p0[0]) + 2 * u * (p2[0] - p1[0]), dy = 2 * (1 - u) * (p1[1] - p0[1]) + 2 * u * (p2[1] - p1[1]), l = Math.hypot(dx, dy) || 1, w = w0 * Math.pow(1 - u, .7) / 2;
+      L.push([px - dy / l * w, py + dx / l * w]); R.push([px + dy / l * w, py - dx / l * w]); C.push([px - dy / l * w * .4, py + dx / l * w * .4]); }
+    return '<path d="' + K.CR(L.concat(R.reverse()), true) + '" fill="' + col + '" stroke="#2a1a10" stroke-width="1.2"/>' + line(C.slice(1, 11), hi || "#c79a6a", Math.max(1, w0 * .18), ' opacity=".8"');
+  }
+  var DERM = mix("#f4b4ae", "#e3b2a2", dm), DERM2 = mix("#eea0a0", "#d8a294", dm), PAP = mix("#f9cfc8", "#efcdbf", dm), EPI = mix("#fbd9c6", "#ecd2b8", dm), SURF = mix("#f2c09f", "#d9b896", dm);
+  var g = "";
+  // ── the side face (the cut continues round the corner, receding) ──
+  var SIDE = [[X1, TOP], [X1 + DX, TOP + DY], [X1 + DX, BOT + DY], [X1, BOT]];
+  var sd = psolid(SIDE, DERM2, 0);
+  function band(y0, y1, col) { return '<path d="M' + X1 + ' ' + y0 + ' L' + (X1 + DX) + ' ' + (y0 + DY) + ' L' + (X1 + DX) + ' ' + (y1 + DY) + ' L' + X1 + ' ' + y1 + ' Z" fill="' + col + '"/>'; }
+  sd += band(TOP, TOP + 62 - 14 * dm, EPI) + band(TOP, TOP + 7, mix("#efd2b6", "#d7c3a8", dm)) + band(TOP + 62 - 14 * dm, 300, PAP) + band(440, BOT, "#f2d27a");
+  for (var i = 0; i < 16; i++) { var u = rnd(i * 7 + 1), v = rnd(i * 11 + 3); sd += ell(X1 + 8 + u * (DX - 16), 450 + v * 44 + DY * (8 + u * (DX - 16)) / DX, 9, 7, "url(#swFat)", 1, ' transform="skewY(-23)" opacity=".95"').replace('transform="skewY(-23)"', ''); }
+  for (i = 0; i < 6; i++) { var yy = 320 + i * 20, u2 = .2 + .12 * i; sd += line([[X1 + 4, yy], [X1 + DX - 4, yy + DY + 6 * Math.sin(i)]], mix("#e07c88", "#c9a090", dm), 5 - 2 * dm, ' opacity=".55"'); }
+  sd += ell(X1 + 30, 452 + DY * 30 / DX, 9 * (1 - .3 * dm), 6, "#c3203a", 1.4) + ell(X1 + 58, 458 + DY * 58 / DX, 10 * (1 - .3 * dm), 7, "#3f6fb8", 1.4) + ell(X1 + 80, 296 + DY * 80 / DX, 5, 3.5, "#c3203a", 1.1) + ell(X1 + 20, 300 + DY * 20 / DX, 5, 3.5, "#3f6fb8", 1.1);
+  sd += '<path d="M' + X1 + ' ' + TOP + ' L' + (X1 + DX) + ' ' + (TOP + DY) + ' L' + (X1 + DX) + ' ' + (BOT + DY) + ' L' + X1 + ' ' + BOT + ' Z" fill="#000" opacity=".16"/>';
+  g += clipTo(SIDE, sd) + '<path d="' + pd(SIDE) + '" fill="none" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>';
+  // ── the top surface: the skin seen from above, with its furrows, pores, and (damaged) the wrinkle ──
+  var TOPF = [[X0, TOP], [X1, TOP], [X1 + DX, TOP + DY], [X0 + DX, TOP + DY]];
+  var tp = '<path d="' + pd(TOPF) + '" fill="' + SURF + '"/>';
+  for (i = 0; i < 26; i++) { var a0 = rnd(i * 5 + 2), b0 = rnd(i * 9 + 4), px = X0 + a0 * (X1 - X0 + DX), py = TOP + b0 * DY, ang = rnd(i * 3) * 3.1;
+    tp += line([[px - 26 * Math.cos(ang), py - 9 * Math.sin(ang)], [px + 26 * Math.cos(ang), py + 9 * Math.sin(ang)]], "#b97f63", 1, ' opacity=".45"'); }
+  for (i = 0; i < 22; i++) tp += circ(X0 + 20 + rnd(i * 13) * (X1 - X0 + DX - 30) - rnd(i * 17) * 0, TOP + rnd(i * 19) * DY * .9 - 2, 2.2, "#8a5a44", 0, ' opacity=".7"');
+  tp += '<path d="' + pd(TOPF) + '" fill="url(#khs)" opacity=".5"/>';
+  if (dm > 0) { var wx = 275; tp += '<path d="M' + (wx - 10 * dm) + ' ' + TOP + ' L' + (wx + DX - 8 * dm) + ' ' + (TOP + DY) + ' L' + (wx + DX + 8 * dm) + ' ' + (TOP + DY) + ' L' + (wx + 10 * dm) + ' ' + TOP + ' Z" fill="#8a5240" opacity="' + f(.65 * dm) + '"/>' +
+    line([[wx - 12 * dm, TOP], [wx + DX - 10 * dm, TOP + DY]], "#fff", 2, ' opacity="' + f(.6 * dm) + '"') + line([[wx, TOP], [wx + DX, TOP + DY]], "#5a2e22", 1 + 2.4 * dm, ' opacity="' + f(dm) + '"');
+    for (i = 0; i < 4; i++) { var wx2 = 120 + i * 95 + (i > 1 ? 40 : 0); tp += line([[wx2, TOP], [wx2 + DX * .9, TOP + DY * .9]], "#7a4a38", 1.4, ' opacity="' + f(.6 * dm) + '"'); } }
+  g += clipTo(TOPF, tp) + '<path d="' + pd(TOPF) + '" fill="none" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>';
+  // ── the front face, layer by layer ──
+  var wrk = function (xx) { return dm * 22 * Math.exp(-Math.pow((xx - 275) / 10, 2)); };   // the wrinkle cutting down at x 275
+  var surf = [], base = [], epB = 252 - 16 * dm, amp = 13 * (1 - .75 * dm);
+  for (i = 0; i <= 60; i++) { var xx = X0 + (X1 - X0) * i / 60; surf.push([xx, TOP + wrk(xx) + 1.2 * Math.sin(xx * .3)]); base.push([xx, epB + wrk(xx) * .8 - amp * Math.pow(Math.max(0, Math.cos((xx - X0) / 34 * 6.283)), 2) + 3]); }
+  var FRONT = surf.concat([[X1, BOT], [X0, BOT]]), fr = "", FD = K.CR(surf, false) + " L" + X1 + " " + BOT + " L" + X0 + " " + BOT + " Z", FID = uid("skf");
+  fr += '<rect x="' + X0 + '" y="' + TOP + '" width="' + (X1 - X0) + '" height="' + (BOT - TOP) + '" fill="' + DERM + '"/>';
+  // reticular dermis shading and the papillary layer
+  fr += '<rect x="' + X0 + '" y="330" width="' + (X1 - X0) + '" height="120" fill="' + DERM2 + '" opacity=".55"/>';
+  fr += '<path d="' + K.CR(base.concat([[X1, 300], [X0, 300]]), true) + '" fill="' + PAP + '"/>';
+  // collagen: thick wavy bundles of fibres, woven (each bundle = five fibres with a light top edge); damaged = fewer, frayed bits
+  var nB = Math.round(9 - 4 * dm);
+  for (i = 0; i < nB; i++) {
+    var yb = 312 + i * (128 / nB), ph = i * 1.7, pts2 = [];
+    for (var k = 0; k <= 26; k++) { var xk = X0 - 10 + (X1 - X0 + 20) * k / 26; pts2.push([xk, yb + 7 * Math.sin(xk / 28 + ph) + 3 * Math.sin(xk / 9 + i)]); }
+    var segs = [];
+    if (dm < .3) segs.push(pts2); else for (k = 0; k < 26; k += 4) { var len = 2 + Math.floor(rnd(i * 31 + k) * 2); segs.push(pts2.slice(k, Math.min(26, k + len) + 1)); }
+    segs.forEach(function (sg, j) { if (sg.length < 2) return; var w = 11 - 4 * dm;
+      fr += line(sg, mix("#c0506a", "#a87a78", dm), w + 2.5) + line(sg, mix("#ec8fa0", "#d3aaa0", dm), w);
+      for (var q = -2; q <= 2; q++) fr += line(sg.map(function (p) { return [p[0], p[1] + q * w * .18]; }), mix("#f7c0c8", "#e9d0c6", dm), .9, ' opacity=".8"');
+      if (dm >= .3) { var e = sg[sg.length - 1]; for (q = -1; q <= 1; q++) fr += line([e, [e[0] + 7, e[1] + q * 6]], "#c0506a", 1.2); } });
+  }
+  // elastin: thin wavy fibres (young), clumped knots (damaged)
+  for (i = 0; i < 9; i++) { var ex = X0 + 20 + rnd(i * 23 + 5) * (X1 - X0 - 40), ey = 315 + rnd(i * 29 + 7) * 115;
+    if (dm < .5) { var sp = []; for (k = 0; k <= 10; k++) sp.push([ex + k * 6, ey + 5 * Math.sin(k * 1.4 + i)]); fr += line(sp, "#d8a42a", 2.2); }
+    else fr += circ(ex, ey, 6 + rnd(i) * 4, "#cfa848", 1.2) + line([[ex - 6, ey], [ex - 2, ey - 4], [ex + 3, ey + 3], [ex + 7, ey - 2]], "#8a6a1a", 1.2); }
+  // the epidermis: the living layer (cells), the horny layer on top, the basal layer along its wavy base
+  var EP = surf.concat(base.slice().reverse());
+  var ep = '<path d="' + K.CR(EP, true) + '" fill="' + EPI + '"/>';
+  for (i = 0; i < 70; i++) { var cx2 = X0 + 4 + (i % 35) * 12 + (Math.floor(i / 35) % 2) * 6, cy2 = TOP + 16 + Math.floor(i / 35) * 16 + 6 * (1 - dm); ep += ell(cx2, cy2, 5.2, 3.6, "none", 0, ' stroke="#d79c86" stroke-width=".9" opacity=".7"') + circ(cx2, cy2, 1.3, "#b66e5a", 0, ' opacity=".6"'); }
+  ep += line(base.map(function (p) { return [p[0], p[1] - 3]; }), "#b0705a", 4, ' opacity=".45"') + line(surf.map(function (p) { return [p[0], p[1] + 6]; }), "#e7c6a6", 5) + line(surf.map(function (p) { return [p[0], p[1] + 9]; }), "#c9946e", 1, ' opacity=".7"');
+  fr += clipTo(EP, ep) + line(base, "#c27a66", 1.6);
+  // the vessels: the superficial plexus with a capillary loop in each papilla, the deep artery and vein, blood running
+  var pR = [], pB = [];
+  for (i = 0; i <= 40; i++) { var xv = X0 + (X1 - X0) * i / 40; pR.push([xv, 298 + 5 * Math.sin(xv / 22)]); pB.push([xv, 306 + 5 * Math.sin(xv / 22 + 1.4)]); }
+  for (i = 0; i < 12; i++) { var cxp = X0 + 17 + i * 34; if (Math.abs(cxp - 118) < 18 || Math.abs(cxp - 268) < 22) continue; var top2 = epB - amp + 10 + wrk(cxp) * .8 + rnd(i * 7) * 6, wd = 5 + rnd(i * 5) * 3;
+    var loop = [[cxp - wd, 300], [cxp - wd - 1, top2 + 14], [cxp - wd * .6, top2 + 3], [cxp, top2], [cxp + wd * .6, top2 + 3], [cxp + wd + 1, top2 + 14], [cxp + wd, 304]];
+    fr += line(loop.slice(3), "#3f6fb8", 2.2 * (1 - .3 * dm)) + line(loop.slice(0, 4), "#c3203a", 2.4 * (1 - .45 * dm)) + line(loop, "#fff", .8, ' opacity=".35"'); }
+  fr += vessel(pR, "#c3203a", 4.5 * (1 - .4 * dm)) + vessel(pB, "#3f6fb8", 4.5 * (1 - .3 * dm));
+  var aR = [], aB = [];
+  for (i = 0; i <= 40; i++) { var xa = X0 - 5 + (X1 - X0 + 10) * i / 40; aR.push([xa, 446 + 9 * Math.sin(xa / 40 + .5)]); aB.push([xa, 458 + 9 * Math.sin(xa / 40 + 2)]); }
+  // the fat below, then the deep vessels over its top edge
+  var fat = '<rect x="' + X0 + '" y="440" width="' + (X1 - X0) + '" height="70" fill="#e9c35a"/>';
+  for (i = 0; i < 44; i++) { var fx = X0 + 6 + (i % 15) * 28 + (Math.floor(i / 15) % 2) * 14, fy = 452 + Math.floor(i / 15) * 20 + rnd(i) * 4, r = 11 + rnd(i * 3) * 4;
+    fat += ell(fx, fy, r, r * .78, "url(#swFat)", 1.2, ' stroke="#c9952e"') + ell(fx - r * .3, fy - r * .3, r * .3, r * .2, "#fff8d0", 0, ' opacity=".7"'); }
+  fr += clipTo([[X0, 440 + 4 * Math.sin(1)], [X1, 444], [X1, BOT], [X0, BOT]], fat);
+  fr += vessel(aR, "#c3203a", 9 * (1 - .35 * dm), "#ffb0b0") + vessel(aB, "#3f6fb8", 10 * (1 - .25 * dm), "#a8c8ff");
+  for (i = 0; i < 7; i++) { var kk = ((t * .12 + i / 7) % 1), ia = Math.floor(kk * 40), pa = aR[ia]; fr += ell(pa[0], pa[1], 3.4, 2.2, "#7a0a14", 0, ' opacity=".7"'); }
+  // nerves (yellow), rising from the deep plexus to the papillae
+  [[90, 455, 95, 300, 110, 265], [200, 452, 190, 340, 188, 282], [330, 455, 322, 360, 345, 285], [440, 452, 436, 330, 420, 275]].forEach(function (n, j) {
+    fr += line([[n[0], n[1]], [n[2], n[3]], [n[4], n[5]]], "#9a7a1a", 3.6) + line([[n[0], n[1]], [n[2], n[3]], [n[4], n[5]]], "#e0b83a", 2) + line([[n[2], n[3]], [n[2] + (j % 2 ? 22 : -22), n[3] - 30]], "#d0a830", 1.6); });
+  fr += vessel([[X0, 470], [150, 474], [300, 468], [X1, 472]], "#e0b83a", 3.4, "#fff2a8");
+  // Meissner corpuscle in a papilla, Pacinian corpuscle deep (onion layers)
+  fr += ell(188, 283, 5, 9, "#e8c27a", 1.2) + line([[186, 278], [190, 281], [186, 285], [190, 288]], "#9a7a1a", 1);
+  var pc = ""; for (i = 0; i < 6; i++) pc += ell(0, 0, 18 - i * 2.6, 30 - i * 4.4, i % 2 ? "#f3d6a0" : "#e5bd78", 1, ' stroke="#b8904a"'); fr += G('translate(352 410) rotate(-18)', pc + line([[0, 30], [0, 0]], "#9a7a1a", 2));
+  // the sweat gland: a coiled tube deep in the dermis, its duct winding up to a pore
+  var duct = []; for (i = 0; i <= 20; i++) duct.push([408 + 5 * Math.sin(i * 1.1), TOP + 4 + i * 9]); fr += line(duct, "#b4505e", 6) + line(duct, "#f0a4ae", 3.6);
+  var coil = []; for (i = 0; i <= 60; i++) { var aa = i / 60 * 6.283 * 3; coil.push([416 + Math.cos(aa) * (10 + 6 * Math.sin(i * .5)), 392 + Math.sin(aa) * (9 + 5 * Math.cos(i * .4)) + i * .1]); } fr += line(coil, "#b4505e", 6.5) + line(coil, "#f0a4ae", 4);
+  // hair follicle A with its sebaceous gland (lobes) and arrector muscle
+  var sb = [[112, 262], [92, 270], [84, 300], [88, 340], [100, 372], [122, 380], [138, 360], [142, 320], [134, 282]];
+  fr += solid(sb, "#e9a64a", 1.8) + clipTo(sb, [[100, 300], [118, 330], [104, 355], [128, 300], [124, 352]].map(function (p) { return ell(p[0], p[1], 13, 15, "#f2c070", 1, ' stroke="#b8762a"'); }).join('') + '<path d="M90 280 Q110 310 96 350" stroke="#fff" stroke-width="5" fill="none" opacity=".4"/>');
+  fr += line([[78, 258], [90, 300], [104, 348]], "#8a1e2a", 9) + line([[78, 258], [90, 300], [104, 348]], "#d0505e", 6) + line([[79, 262], [91, 302], [103, 344]], "#f08a90", 1.2, ' stroke-dasharray="3 4"');
+  fr += solid([[113, TOP + 4], [123, TOP + 4], [126, 360], [131, 384], [120, 392], [108, 384], [112, 360]], "#f2c6b4", 1.6) + line([[118, TOP + 2], [118, 360]], "#4a2a18", 4) + ell(119, 380, 9, 8, "#5a3420", 1.4) + ell(119, 389, 5, 3.5, "#f09a9a", 1);
+  // hair follicle B: root sheath, the dark hair widening into its bulb on the dermal papilla, arrector muscle
+  var fol = [[258, TOP + 4], [278, TOP + 4], [286, 300], [300, 360], [298, 398], [282, 414], [254, 414], [238, 398], [236, 360], [250, 300]];
+  fr += solid(fol, "#f0c0b2", 1.8) + clipTo(fol, line([[248, 300], [244, 400]], "#e8a898", 5, ' opacity=".7"'));
+  var bulb = [[263, TOP + 4], [273, TOP + 4], [276, 330], [292, 372], [288, 398], [276, 404], [268, 394], [260, 404], [248, 398], [244, 372], [260, 330]];
+  fr += solid(bulb, "#3a2216", 1.6, 'khv') + line([[266, TOP + 10], [266, 350], [262, 385]], "#8a5a3a", 2, ' opacity=".7"');
+  fr += '<path d="M260 404 Q268 380 276 404 Z" fill="#f29a98" stroke="#a04a4a" stroke-width="1.2"/>' + line([[268, 420], [268, 396]], "#c3203a", 2);
+  fr += line([[296, 372], [312, 320], [330, 268]], "#8a1e2a", 10) + line([[296, 372], [312, 320], [330, 268]], "#d0505e", 7) + line([[297, 368], [313, 320], [329, 272]], "#f08a90", 1.2, ' stroke-dasharray="3 4"');
+  // shade: a hatched band down the front's right side, a dark line under the horny layer
+  fr += hb([[X1 - 14, TOP + 10], [X1 - 14, BOT - 4]], 26, .35);
+  g += '<clipPath id="' + FID + '"><path d="' + FD + '"/></clipPath><g clip-path="url(#' + FID + ')">' + fr + '</g><path d="' + FD + '" fill="none" stroke="' + INK + '" stroke-width="2.8" stroke-linejoin="round"/>';
+  // ── hairs out of the skin (sway a little) ──
+  var sw = Math.sin(t * 1.3) * 3;
+  [[118, TOP, 128, 120, 150 + sw, 45, 7.5], [268, TOP, 300, 120, 420 + sw, 35, 10], [182, 170, 200, 120, 255 + sw, 52, 5.5], [380, 172, 395, 135, 470 + sw, 60, 5.5], [475, 196, 492, 140, 545 + sw, 55, 6], [90, 168, 98, 130, 112 + sw, 72, 4.5], [330, 160, 345, 130, 362 + sw, 95, 4]].forEach(function (h) {
+    g += taper([h[0], h[1]], [h[2], h[3]], [h[4], h[5]], h[6], "url(#swHair)"); });
+  out += shadow(330, 505, 290, 16, .22) + g;
+  return place(x, y, s * .8, G('translate(-50 -185)', out));
 }
 
-// ════════ LIPS close up with the smoker's lines (vertical creases round the mouth) ══
+// ════════ LIPS, close up (traced from the photo img/mouthW.jpg in its pixels, lips x 190–425, y 160–262, centred on the
+//  mouth line at 307, 205): the upper lip with its Cupid's bow and tubercle, the lower lip fuller, the vertical lip lines
+//  on the red, the white roll along the border, the philtrum and its two ridges above, the corners tucked in, the soft
+//  shine on the lower lip, the skin round with its shading. o.damage (0..1), the smoker's mouth: the red thinner, darker and
+//  drier, cracked lines deeper, and the "smoker's lines" (vertical creases) above the upper lip and below the lower,
+//  with the lines at the corners. Local: centred on the mouth, ±170 × ±130. ══
 function lipsClose(x, y, s, o) {
-  o = o || {}; var dm = o.damage || 0, out = "";
-  out += ell(0, 0, 230, 150, "#e9b497", 0, ' filter="url(#khblur)"') + ell(0, 10, 210, 130, "#e7b092", 0);
-  var UP = [[-150, 0], [-90, -40], [-30, -52], [0, -40], [30, -52], [90, -40], [150, 0], [60, 6], [0, 10], [-60, 6]], LO = [[-150, 0], [-60, 10], [0, 12], [60, 10], [150, 0], [90, 54], [0, 70], [-90, 54]];
-  out += solid(UP, "#c46a6e", 2.4) + solid(LO, "#d07a7c", 2.4) + line([[-140, 2], [0, 12], [140, 2]], "#6e2a30", 3);
-  out += ell(0, 40, 50, 12, "#fff", 0, ' opacity=".35" filter="url(#khSm2)"');
-  for (var i = 0; i < 18; i++) { var u = -1 + i / 8.5, px = u * 150, top = i % 2 === 0; if (dm < .1) continue;
-    out += line([[px, top ? -48 + Math.abs(u) * 30 : 60 - Math.abs(u) * 26], [px + rnd(i) * 6 - 3, top ? -48 + Math.abs(u) * 30 - 40 * dm : 60 - Math.abs(u) * 26 + 40 * dm]], "#8a4a3a", 2.8, ' opacity="' + f(dm) + '"'); }
+  o = o || {}; var dm = clamp(o.damage || 0), out = "", L = (typeof SWT !== "undefined" && SWT.lips) || [];
+  function mix(c1, c2, k) { var a = parseInt(c1.slice(1), 16), b = parseInt(c2.slice(1), 16), r = [16, 8, 0].map(function (sh) { return Math.round(((a >> sh) & 255) + (((b >> sh) & 255) - ((a >> sh) & 255)) * k); }); return "#" + r.map(function (v) { return (v < 16 ? "0" : "") + v.toString(16); }).join(""); }
+  var SK = mix("#f0c4a6", "#dcb49a", dm), SKD = mix("#c98a6c", "#b08670", dm), SKL = mix("#fbe0cc", "#ecd2c0", dm), RD = mix("#d86c78", "#a8646c", dm), RU = mix("#b44858", "#874650", dm), CX = 307, CY = 205, th = 1 - .22 * dm;
+  var LM = [[-117, -3], [-96, -13], [-72, -28], [-48, -40], [-30, -45], [-14, -41], [0, -36], [15, -41], [33, -46], [52, -41], [76, -28], [99, -13], [118, -5], [106, 9], [86, 27], [60, 43], [30, 54], [0, 58], [-30, 55], [-60, 45], [-86, 29], [-105, 11]];
+  var P = LM.map(function (p) { return [p[0], p[1] * th]; }), id = uid("lp"), sid = uid("lps"), bid = uid("lpb");
+  // the lower face: skin with its light and shade (the photo's soft light from the upper left)
+  out += '<defs><radialGradient id="' + sid + '" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="' + SKL + '"/><stop offset=".55" stop-color="' + SK + '"/><stop offset="1" stop-color="' + SKD + '"/></radialGradient>' +
+    '<linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + RU + '"/><stop offset=".47" stop-color="' + mix("#c85a68", "#985a60", dm) + '"/><stop offset=".53" stop-color="' + mix("#c45664", "#94545c", dm) + '"/><stop offset=".72" stop-color="' + RD + '"/><stop offset="1" stop-color="' + mix("#b8505e", "#84464e", dm) + '"/></linearGradient></defs>';
+  out += '<rect x="-260" y="-260" width="520" height="520" fill="url(#' + sid + ')"/>';
+  // the nose base (from the photo): the rounded tip lit from the upper left, the wings with their crease, the nostrils, the columella, its shadow
+  out += '<defs><radialGradient id="' + bid + '" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="' + SKL + '"/><stop offset=".7" stop-color="' + SK + '"/><stop offset="1" stop-color="' + SKD + '"/></radialGradient></defs>';
+  var NO = [[-80, -94], [-92, -112], [-86, -134], [-64, -148], [-42, -156], [-34, -210], [34, -210], [42, -156], [64, -148], [86, -134], [92, -112], [80, -94], [56, -88], [30, -92], [12, -86], [0, -84], [-12, -86], [-30, -92], [-56, -88]];
+  out += ell(0, -80, 70, 9, SKD, 0, ' opacity=".4" filter="url(#khSm2)"');
+  var gid = uid("lpg"), fid = uid("lpf");
+  out += '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset=".38" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity="1"/></linearGradient><mask id="' + gid + 'm"><rect x="-120" y="-220" width="240" height="160" fill="url(#' + gid + ')"/></mask><filter id="' + fid + '" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.8"/></filter><filter id="' + fid + 'b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".45"/></filter></defs>';
+  out += '<g mask="url(#' + gid + 'm)"><path d="' + K.CR(NO, true) + '" fill="url(#' + bid + ')"/>' + line([[-34, -200], [-40, -160]], SKD, 10, ' opacity=".35" filter="url(#khSm)"') + line([[34, -200], [40, -160]], SKD, 10, ' opacity=".35" filter="url(#khSm)"') + '</g>' + line(NO.slice(0, 5).concat([]), SKD, 1.6, ' opacity=".7"') + line(NO.slice(7, 12), SKD, 1.6, ' opacity=".7"') + clipTo(NO,
+    '<path d="M-64 -146 Q-44 -136 -46 -100 M64 -146 Q44 -136 46 -100" stroke="' + SKD + '" stroke-width="8" fill="none" opacity=".55" filter="url(#khSm)"/>' +
+    ell(-80, -112, 16, 22, SKD, 0, ' opacity=".35" filter="url(#khSm)"') + ell(80, -112, 16, 22, SKD, 0, ' opacity=".35" filter="url(#khSm)"') +
+    ell(-10, -146, 18, 12, "#fff", 0, ' opacity=".28" filter="url(#khSm2)"') + ell(0, -96, 70, 10, SKD, 0, ' opacity=".55" filter="url(#khSm)"') +
+    '<path d="M-48 -94 Q-34 -104 -16 -96 Q-30 -88 -48 -94 Z" fill="#4a2420" opacity=".9"/><path d="M48 -94 Q34 -104 16 -96 Q30 -88 48 -94 Z" fill="#4a2420" opacity=".9"/>');
+  // the philtrum: a groove between two soft ridges, from the nose to the Cupid's bow
+  out += '<path d="M-16 -84 Q-18 -64 -16 -44 L16 -44 Q18 -64 16 -84 Z" fill="' + SKD + '" opacity=".3" filter="url(#khSm)"/>' + '<path d="M-24 -84 Q-28 -62 -26 -44 M24 -84 Q28 -62 26 -44" stroke="' + SKL + '" stroke-width="10" fill="none" opacity=".55" filter="url(#khSm)"/>';
+  // the shadows round the mouth: under the lower lip, the corners, the chin fold
+  out += ell(0, 78 * th, 110, 18, SKD, 0, ' opacity=".55" filter="url(#khSm2)"') + ell(-128, 2, 14, 22, SKD, 0, ' opacity=".6" filter="url(#khSm)"') + ell(128, -2, 14, 22, SKD, 0, ' opacity=".6" filter="url(#khSm)"') +
+    '<path d="M-120 190 Q0 150 120 190" stroke="' + SKD + '" stroke-width="16" fill="none" opacity=".25" filter="url(#khSm2)"/>';
+  // the lips: the traced outline, upper lip darker, lower fuller and lit, the white roll on the border
+  var lips = clipTo(P, '<rect x="-200" y="-100" width="400" height="200" fill="url(#' + id + ')"/>' +
+    ell(-14, 32 * th, 56, 11 * th, "#fff", 0, ' opacity="' + f(.26 - .16 * dm) + '" filter="url(#khSm2)"') + ell(-20, 30 * th, 18, 4, "#fff", 0, ' opacity="' + f(.45 - .3 * dm) + '" filter="url(#khSm)"') + ell(-40, -30 * th, 34, 7, "#fff", 0, ' opacity="' + f(.3 - .15 * dm) + '" filter="url(#khSm)"') + ell(40, -30 * th, 28, 6, "#fff", 0, ' opacity="' + f(.2 - .1 * dm) + '" filter="url(#khSm)"') +
+    ell(0, 60 * th, 120, 14, "#6a2028", 0, ' opacity=".35" filter="url(#khSm2)"') +
+    // the real lip texture (its vertical lines, the grain and the gloss of the photo img/mouthW.jpg, high-pass), deeper when dry
+    '<image href="' + SWT.lipTex + '" x="-127" y="' + f(-60 * th) + '" width="255" height="' + f(130 * th) + '" preserveAspectRatio="none" opacity="' + f(.38 + .5 * dm) + '"/>' +
+    (dm > 0 ? '<image href="' + SWT.lipTex + '" x="-127" y="' + f(-60 * th) + '" width="255" height="' + f(130 * th) + '" preserveAspectRatio="none" opacity="' + f(.6 * dm) + '"/>' : '') + '<path d="' + K.CR(P, true) + '" fill="url(#khs)" opacity=".45"/>');
+  out += '<path d="' + K.CR(P, true) + '" fill="' + RD + '"/>' + lips;
+  out += line([[-114, -2], [-90, 2], [-50, 5], [-16, 3], [0, 7], [16, 3], [50, 5], [90, 2], [114, -4]], "#4a141c", 3) + line([[-100, 5], [-50, 9], [0, 11], [50, 9], [100, 4]], "#2a0a10", 1.2, ' opacity=".3"');
+  out += '<path d="' + K.CR(P, true) + '" fill="none" stroke="' + mix("#9a4a4a", "#7a4444", dm) + '" stroke-width="1.6"/>';
+  var up = P.filter(function (p) { return p[1] < -6; }).sort(function (a, b) { return a[0] - b[0]; });
+  out += line(up.map(function (p) { return [p[0], p[1] - 3]; }), SKL, 3, ' opacity=".75"');
+  // the smoker's mouth: fine creases fanning out above the upper lip and below the lower, deeper at the corners; dry flakes
+  if (dm > 0) {
+    // like the photos (img/lipsOld.jpg, lipsSenior.jpg): many fine creases, thin and tapering, rising from the lip border,
+    //  each a fine shadow with a lit lip beside it, longer near the middle, plus a faint cross-texture of the aged skin
+    var cr = "", crease = function (x0, y0, dx, dy, i, k) { var m = [x0 + dx * .5 + Math.sin(i * 2.3) * 1.6, y0 + dy * .5], e = [x0 + dx, y0 + dy];
+      return line([[x0, y0], m], "#7a4636", 1.7, ' opacity="' + f(.62 * k) + '"') + line([m, e], "#7a4636", 1.1, ' opacity="' + f(.38 * k) + '"') +
+        line([[x0 + 2, y0], [m[0] + 2, m[1]]], "#fff4ea", 1.3, ' opacity="' + f(.55 * k) + '"'); };
+    var k5 = 1.05; cr += '<image href="' + SWT.wrinkleTex + '" x="' + f(-308 * k5) + '" y="' + f(-182 * k5) + '" width="' + f(626 * k5) + '" height="' + f(417 * k5) + '" opacity="' + f(dm) + '" preserveAspectRatio="none"/>';
+    out += '<g filter="url(#' + fid + 'b)">' + cr + '</g>';
+    out += '<g filter="url(#khSm)">' + line([[-128, 6], [-142, 40], [-140, 84]], "#8a5240", 2 + 2 * dm, ' opacity="' + f(.6 * dm) + '"') + line([[-126, 8], [-138, 40]], "#fff", 1, ' opacity="' + f(.4 * dm) + '"') +
+      line([[126, 2], [140, 36], [138, 80]], "#8a5240", 2 + 2 * dm, ' opacity="' + f(.6 * dm) + '"') + '</g>' + line([[-150, -70], [-170, -20], [-176, 30]], "#a06650", 2.4 * dm, ' opacity="' + f(.4 * dm) + '" filter="url(#khSm)"') + line([[150, -74], [170, -24], [176, 26]], "#a06650", 2.4 * dm, ' opacity="' + f(.4 * dm) + '" filter="url(#khSm)"');
+  }
   return place(x, y, s, out);
 }
 

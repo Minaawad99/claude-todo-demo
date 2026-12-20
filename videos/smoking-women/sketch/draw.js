@@ -18,6 +18,7 @@ function shadow(cx, cy, rx, ry, op) { return ell(cx, cy, rx, ry, '#2a2016', 0, '
 function T(arr, s, dx, dy) { return arr.map(function (p) { return [p[0] * s + (dx || 0), p[1] * s + (dy || 0)]; }); }
 
 var DEFS3 = '<defs>' +
+  '<linearGradient id="swHair" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a160c"/><stop offset=".45" stop-color="#7a4a26"/><stop offset="1" stop-color="#3a2010"/></linearGradient>' +
   '<linearGradient id="swPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#f4f2ee"/><stop offset=".75" stop-color="#d9d5cc"/><stop offset="1" stop-color="#b9b3a7"/></linearGradient>' +
   '<linearGradient id="swCork" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c27a"/><stop offset=".4" stop-color="#d99a48"/><stop offset=".8" stop-color="#b8742c"/><stop offset="1" stop-color="#8f5620"/></linearGradient>' +
   '<radialGradient id="swEmber" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3a0"/><stop offset=".35" stop-color="#ffb02e"/><stop offset=".7" stop-color="#e2461b"/><stop offset="1" stop-color="#7a1608"/></radialGradient>' +
