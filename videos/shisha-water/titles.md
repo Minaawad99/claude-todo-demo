@@ -83,3 +83,22 @@ Vertical 9:16 semi-realistic hand-drawn digital illustration with ink outlines a
 ```
 Vertical 9:16 semi-realistic hand-drawn digital illustration with ink outlines and soft painterly shading on a dark charcoal background with a faint graph-paper grid and one warm yellow glow behind the subject. Close-up, chest up: a young Egyptian man in his twenties, short dark hair, open-collar light shirt, holding a shisha hose near his mouth, freezing mid-exhale with wide shocked eyes, looking straight at the viewer. His chest is a glowing semi-transparent X-ray window showing real lungs at their true size filling with grey smoke and dark tar specks. A magnified inset circle with a thick orange ring, lower left, shows one smoke bubble in water: wet on the outside, full of dark particles inside. Keep the top 22% calm and empty for a headline and the bottom 15% simple for text; his face and chest between 25% and 82% of the height. No text, no letters, no logos, no watermark.
 ```
+
+**4ب · الوش نصّين: النهارده وبعد 20 سنة شيشة** (اختيار المستخدم) — «إنت فاكر المية بتفلتر؟» + تاجات «النهارده» / «بعد 20 سنة شيشة» بالقالب
+```
+Vertical 9:16 semi-realistic hand-drawn digital illustration with ink outlines and soft painterly shading on a dark charcoal background with a faint graph-paper grid and one warm yellow glow behind the subject.
+
+Close-up, chest up: one young Egyptian man looking straight at the viewer, holding a shisha hose near his mouth, frozen mid-exhale with a thin stream of smoke. His face and body are split exactly down the middle by a thin glowing vertical seam: the same person, the same pose and the same lighting on both sides.
+
+Right half (today, age 25): healthy smooth warm skin, thick black hair, a bright clear eye wide open in shock, clean white teeth.
+
+Left half (the same man after 20 years of daily shisha): dull greyish sallow skin, deep wrinkles around the eye and the mouth, a sagging cheek, dark puffy bags under a tired bloodshot eye, thinning grey hair, yellow-stained teeth and lips darkened by smoke, a thicker cloud of grey smoke around him.
+
+His chest is a glowing semi-transparent X-ray window through the shirt, split the same way: on the right a healthy pink lung at its true anatomical size, on the left the same lung grey and blackened with tar specks and smoke.
+
+A small magnified inset circle with a thick orange ring, lower left, shows one smoke bubble in water: wet on the outside, full of dark particles inside.
+
+Mood: striking and unsettling, realistic ageing, never gory or monstrous.
+
+Composition: keep the top 22% calm and empty for a headline and the bottom 15% simple for text; his face and chest between 25% and 82% of the height, the face centred on the seam. Nothing important on the lower right edge. No text, no letters, no numbers, no logos, no watermark.
+```
