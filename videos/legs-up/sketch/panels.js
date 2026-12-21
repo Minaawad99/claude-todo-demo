@@ -1,6 +1,14 @@
 // the drawings for review, one panel per key moment of the script (caption = the line it goes with)
 var RED = "#c3203a", GREEN = "#4f8a3a", OLV = "#5e653a", BLU = "#4a6f8a", ORG = "#bd552f", GRY = "#6d6a64";
 function face(cx, cy, s, fc) { var hip = cy + 166 * s; return PERSON.front({ x: cx, y: hip, s: s, outfit: Z.PJ, face: fc, breath: .4, arms: [{ rel: [60, -40], hand: "flat" }, {}] }).svg; }
+function strands(cx, cy, s) { // strand-by-strand long hair over the kit's hair mass: seeded strands, a soft sheen, fly-aways
+  var t = window.__t || 0, g = "", i; for (i = 0; i < 260; i++) { var sd = i % 2 ? 1 : -1, u = Z.rnd(i * 1.7), x0 = cx + sd * (2 + u * 19) * s, y0 = cy - (25 - u * 6) * s,
+    x1 = cx + sd * (19 + u * 9 + Z.rnd(i * 3.1) * 5) * s, y1 = cy + (58 + Z.rnd(i * 2.3) * 34) * s, sw = Math.sin(t * .9 + i) * 1.5;
+    var col = ["#2a1810", "#3b2519", "#4e3222", "#6a4530"][i % 4];
+    g += '<path d="M' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' C' + (x0 + sd * 16 * s).toFixed(1) + ' ' + (cy - 12 * s).toFixed(1) + ' ' + (x1 + sw - sd * 2 * s).toFixed(1) + ' ' + (cy + 20 * s).toFixed(1) + ' ' + (x1 + sw).toFixed(1) + ' ' + y1.toFixed(1) + '" stroke="' + col + '" stroke-width="' + (0.9 + Z.rnd(i * 5) * 1.4).toFixed(2) + '" fill="none" opacity=".75"/>'; }
+  for (i = 0; i < 46; i++) { var sd2 = i % 2 ? 1 : -1, v = Z.rnd(i * 9.1), xs = cx + sd2 * (12 + v * 12) * s, ys = cy - 8 * s + Z.rnd(i * 4) * 50 * s;
+    g += '<path d="M' + xs.toFixed(1) + ' ' + ys.toFixed(1) + ' q' + (sd2 * 3 * s).toFixed(1) + ' ' + (9 * s).toFixed(1) + ' ' + (sd2 * 4 * s).toFixed(1) + ' ' + (20 * s).toFixed(1) + '" stroke="#b78a62" stroke-width="1.3" fill="none" opacity="' + (.25 + v * .35).toFixed(2) + '"/>'; }
+  return g; }
 function bigQ(x, y, r) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#fbf8f1" stroke="#2a2016" stroke-width="3"/><text x="' + x + '" y="' + (y + r * .45) + '" text-anchor="middle" style="font:800 ' + (r * 1.3) + 'px \'Noto Sans Arabic\';fill:#bd552f">؟</text>'; }
 function cross(x, y, r) { return '<path d="M' + (x - r) + ' ' + (y - r) + ' L' + (x + r) + ' ' + (y + r) + ' M' + (x + r) + ' ' + (y - r) + ' L' + (x - r) + ' ' + (y + r) + '" stroke="#c3203a" stroke-width="' + r / 4 + '" stroke-linecap="round"/>'; }
 function check(x, y, r) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#4f8a3a" stroke="#2a2016" stroke-width="2.4"/><path d="M' + (x - r * .45) + ' ' + y + ' L' + (x - r * .1) + ' ' + (y + r * .35) + ' L' + (x + r * .5) + ' ' + (y - r * .35) + '" stroke="#fff" stroke-width="' + r / 4 + '" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'; }
@@ -18,10 +26,10 @@ function labAt(ix, iy, lx, ly, txt, col) { var p = L(ix, iy); return lab(p[0], p
 panel("بعد العلاقة… نامي على ضهرك وارفعي رجليكي على الحيطة", Z.bedroom({ pose: "wall" }) + bigQ(380, 250, 40));
 
 // 2 hook: she got up straight away
-panel("طب ولو قومتي على طول… كده الفرصة ضاعت؟", Z.bedroom({ pose: "sit" }) + bigQ(470, 260, 44));
+panel("طب ولو قومتي على طول… كده الفرصة ضاعت؟", Z.bedroom({ pose: "sit" }) + bigQ(470, 230, 44));
 
 // 3 hook: the worry, close up
-panel("وليه بتحسي إن جزء بينزل منك… وتقلقي؟", face(320, 300, 5, { brows: "worried", mouth: "frown", look: [.15, .1] }) + chip(500, 110, "قلقانة", RED));
+panel("وليه بتحسي إن جزء بينزل منك… وتقلقي؟", face(320, 300, 5, { brows: "worried", mouth: "frown", look: [.15, .1] }) + strands(320, 300, 5) + chip(500, 110, "قلقانة", RED));
 
 // 4 the cut: uterus, tubes, ovaries; millions in the vagina
 panel("من أربعين لتلتمية مليون حيوان منوي", Z.repro(X0, Y0, S0, { sperm: 90, k: .12, pool: 1 }) +

@@ -84,6 +84,9 @@ its own `person()`, so in `story-2d` always call `PERSON.front` / `PERSON.side`.
      (`PERSON.side({... rot: -90})`), head on the pillow, not propped up;
    - walking uses `walkPose` and `sideHipY`. The leg on the floor stays straight, the other bends just after it leaves
      the floor, and the arms swing against the legs.
+6b. **The seat turns with the thigh** (the user's fix after «رفع الرجلين», Dec 2026): in `side()` a woman's seat follows the
+   near thigh when the hip bends (sitting, legs raised, lying with the legs up the wall), so it never hangs below the hip like a
+   bag or a tail. Never draw a seat or hip bulge fixed to the trunk.
 7. **Alive in every frame**: breathing (`breath`), a small head sway, blinks. He is never frozen through a line.
 
 ## Clothes follow the topic (the user's rule)

@@ -215,7 +215,7 @@ function repro(x, y, s, o) {
     if (u > .3 && u < .55) jj = (rnd(i * 5.7) - .5) * 2 * Math.min(70, 90 * (u - .3) / .25);
     var px = p1[0] + Math.cos(dir + Math.PI / 2) * jj, py = p1[1] + Math.sin(dir + Math.PI / 2) * jj;
     var fadeIt = o.fade && rnd(i * 9.9) < o.fade && u > .6;
-    out += sperm(px, py, .5 + rnd(i) * .1, dir + (rnd(i * 2) - .5) * .4, t + i * .37, { op: fadeIt ? .3 : 1 }); }
+    out += sperm(px, py, .72 + rnd(i) * .12, dir + (rnd(i * 2) - .5) * .4, t + i * .37, { op: fadeIt ? .3 : 1 }); }
   if (o.reservoir) for (i = 0; i < 16; i++) { var sdr = i % 2 ? 1 : -1, ry = 620 + rnd(i * 4) * 140; out += sperm(MX + sdr * (17 + rnd(i * 6) * 7), ry, .38, sdr > 0 ? Math.PI : 0, t * .3 + i, { still: 1 }); }
   if (sq) [-1, 1].forEach(function (sd) { for (var j = 0; j < 3; j++) { var yy = 700 - j * 110, xx = MX + sd * (110 - j * 12) - sd * sq * 10;
     out += '<path d="M' + f(xx + sd * 34) + ' ' + f(yy) + ' L' + f(xx + sd * 10) + ' ' + f(yy) + '" stroke="' + ORANGE + '" stroke-width="5" stroke-linecap="round"/><path d="M' + f(xx + sd * 18) + ' ' + f(yy - 9) + ' L' + f(xx + sd * 8) + ' ' + f(yy) + ' L' + f(xx + sd * 18) + ' ' + f(yy + 9) + '" stroke="' + ORANGE + '" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'; } });
@@ -236,11 +236,14 @@ function cervixCut(x, y, s, o) {
   out += shape(W, UT, 0) + '<rect width="440" height="640" fill="url(#luv)" opacity=".5"/>';
   for (i = 0; i < 40; i++) out += line([[rnd(i) * 440, rnd(i * 2) * 640], [rnd(i) * 440 + 20, rnd(i * 2) * 640 + 6]], UTD, 1, ' opacity=".35"');
   var crypts = [];
-  [-1, 1].forEach(function (sd) { for (var k = 0; k < 6; k++) { var cy = 40 + k * 104 + (sd > 0 ? 50 : 0), base = 220 + sd * 58, dx = sd * (70 + rnd(k * 3 + sd) * 30);
-    var cr = [[base, cy - 16], [base + dx * .5, cy - 30], [base + dx, cy - 22], [base + dx * 1.15, cy - 2], [base + dx, cy + 18], [base + dx * .5, cy + 14], [base, cy + 16]];
-    crypts.push({ sd: sd, c: [base + dx * .8, cy - 4] });
-    out += shape(cr, "#f6cfcb", 1.8) + vol(cr, "luin");
-    for (var j = 0; j < 5; j++) { var pp = along(cr, j / 6 + .05); out += '<ellipse cx="' + f(pp[0]) + '" cy="' + f(pp[1]) + '" rx="5" ry="3" fill="#e9a2a0" stroke="' + UTD + '" stroke-width=".8"/>'; } } });
+  // crypts after endocervix histology: deep clefts that branch into the wall, lined with tall mucus cells (the dots)
+  [-1, 1].forEach(function (sd) { for (var k = 0; k < 6; k++) { var cy = 50 + k * 102 + (sd > 0 ? 48 : 0), bx = 220 + sd * 60, L = 90 + rnd(k * 3 + sd) * 50, a0 = (rnd(k + sd * 7) - .5) * .5;
+    var main = [[bx, cy], [bx + sd * L * .35, cy + Math.sin(a0) * 20 - 4], [bx + sd * L * .7, cy + Math.sin(a0) * 34 + 6], [bx + sd * L, cy + Math.sin(a0) * 40]];
+    var br1 = [main[1], [main[1][0] + sd * 26, main[1][1] - 26], [main[1][0] + sd * 48, main[1][1] - 40]], br2 = [main[2], [main[2][0] + sd * 22, main[2][1] + 24], [main[2][0] + sd * 34, main[2][1] + 44]];
+    [main, br1, br2].forEach(function (pl, j) { var rb = ribbon(pl, j ? 16 : 24, j ? 9 : 12); out += shape(rb, "#f7d3cf", 1.6) + vol(rb, "luin");
+      for (var m = 0; m < 7; m++) { var pp = along(pl, m / 7 + .05), aa = alongDir(pl, m / 7 + .05), ww = (j ? 8 : 11); [-1, 1].forEach(function (e) { out += '<ellipse cx="' + f(pp[0] - Math.sin(aa) * ww * e) + '" cy="' + f(pp[1] + Math.cos(aa) * ww * e) + '" rx="3.4" ry="2.2" transform="rotate(' + f(aa * 57.3) + ' ' + f(pp[0] - Math.sin(aa) * ww * e) + ' ' + f(pp[1] + Math.cos(aa) * ww * e) + ')" fill="#e39390" opacity=".85"/>'; }); }
+      out += line(pl, "#e6f3f8", j ? 3 : 4, ' opacity=".9"'); });
+    crypts.push({ sd: sd, c: main[2] }); } });
   var CAN = [[150, 0], [290, 0], [278, 160], [286, 320], [276, 480], [290, 640], [150, 640], [162, 480], [154, 320], [162, 160]];
   out += shape(CAN, o.dry ? "#e7b9b7" : MUCUS, 2) + '<path d="' + CR(CAN, true) + '" fill="url(#lumucus)" opacity=".8"/>';
   // mucus strands: long parallel micelles that make the channels
@@ -369,7 +372,7 @@ function egg(x, y, s, o) {
 //  a nightstand with a glowing lamp, an alarm clock, a phone and a glass of water, a rug, slippers, and the right-hand
 //  wall the legs rest on. The woman (person kit, pyjamas) lies on her back. o.pose: "wall" (legs up the wall), "flat",
 //  "sit" (sitting on the edge, worried). Panel units 640×786.
-var PJ = { base: "woman", feet: "socks", colors: { shirt: "#c97a86", shirtD: "#a65a67", pants: "#d9a3ad", pantsD: "#b27f89", hair: "#3b2519", hairL: "#7a5238", lip: "#b8545c" } };
+var PJ = { base: "woman", feet: "socks", colors: { shirt: "#c97a86", shirtD: "#a65a67", pants: "#d9a3ad", pantsD: "#b27f89", socks: "#efe2d6", hair: "#3b2519", hairL: "#7a5238", lip: "#b8545c" } };
 function bedroom(o) {
   o = o || {}; var t = now(), out = "", i, pose = o.pose || "wall", FL = 640, MT = 478;
   // back wall + damask wallpaper
@@ -439,11 +442,12 @@ function bedroom(o) {
   out += solid(PIL, "#f9f6ef", 2) + line([[180, MT - 22], [212, MT - 14], [240, MT - 24]], "#d9d2c4", 1.6) + line([[196, MT - 6], [230, MT - 10]], "#d9d2c4", 1.4);
   // the person
   if (pose === "sit") {
-    var pf = PERSON.front({ x: 330, y: MT + 4, s: 1.4, outfit: PJ, legs: "sit", face: { brows: "worried", mouth: "frown", look: [-.2, .1] }, breath: (Math.sin(t * 1.5) + 1) / 2 });
-    out += pf.svg;
+    var SS = 1.25, ps = PERSON.side({ x: 300, y: MT - 6 * SS, s: SS, dir: 1, lean: -4, outfit: PJ, legs: [{ hip: 90, knee: 4, ankle: -6 }, { hip: 88, knee: 8, ankle: -4 }],
+      arms: [{ sh: 34, el: 14, hand: "flat" }, { sh: 30, el: 10, hand: "flat" }], head: { tilt: 14 }, face: { eyes: 1, brows: "worried", mouth: "frown" }, breath: (Math.sin(t * 1.5) + 1) / 2 });
+    out += ps.svg;
   } else {
-    var S = pose === "wall" ? 1.32 : .98, hx = pose === "wall" ? 532 : 372, legs = pose === "wall" ? [{ hip: 90, knee: 0, ankle: -14 }, { hip: 88, knee: 2, ankle: -10 }] : [{ hip: -5, knee: 3, ankle: -8 }, { hip: -6, knee: 2, ankle: -10 }];
-    var pp = PERSON.side({ x: hx, y: MT - 29 * S, s: S, dir: 1, rot: -90, outfit: PJ, legs: legs, arms: [{ sh: -4, el: 38, hand: "flat" }, { sh: -2, el: 8, hand: "relaxed" }], head: { tilt: -6 }, face: { eyes: o.eyesClosed ? 0 : 1, mouth: "neutral", brows: o.brows || "raised" }, breath: (Math.sin(t * 1.5) + 1) / 2 });
+    var S = pose === "wall" ? 1.32 : .98, hx = pose === "wall" ? 532 : 372, legs = pose === "wall" ? [{ hip: 90, knee: 0, ankle: -45 }, { hip: 88, knee: 2, ankle: -40 }] : [{ hip: -5, knee: 3, ankle: -8 }, { hip: -6, knee: 2, ankle: -10 }];
+    var pp = PERSON.side({ x: hx, y: MT - 29 * S, s: S, dir: 1, rot: -90, outfit: PJ, legs: legs, arms: [{ sh: 2, el: 6, hand: "flat" }, { sh: 0, el: 4, hand: "flat" }], head: { tilt: -6 }, face: { eyes: o.eyesClosed ? 0 : 1, mouth: "neutral", brows: o.brows || "raised" }, breath: (Math.sin(t * 1.5) + 1) / 2 });
     out += pp.svg;
   }
   // slippers on the rug

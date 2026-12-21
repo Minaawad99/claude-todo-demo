@@ -639,8 +639,14 @@ function personSide0(o) {
   var fr = [[-4, 27], [10, 28], [30, 25], [56, 27 + br], [80, 31 + br], [98, 30], [110, 23], [120, 13]], bk = [[121, -13], [110, -25], [88, -28], [62, -23], [38, -25], [16, -30], [-2, -29]];
   if (OF.fem) { fr = [[-4, 27], [10, 27], [30, 23], [52, 24 + br], [66, 28 + br], [74, 36 + br], [86, 38 + br], [98, 33], [110, 23], [120, 13]]; bk = [[121, -13], [110, -24], [88, -26], [62, -20], [40, -21], [18, -28], [-2, -31]]; }
   var torso = fr.concat(bk).map(function (q) { return T(q[0], q[1]); });
-  var seat = OF.fem ? '<path d="' + pPath([T(18, -27), T(2, -33), T(-16, -38), T(-36, -36), T(-54, -27), T(-66, -14), T(-60, 6), T(-10, 10), T(14, 2)], true) + '" fill="' + c.pants + '"/>' +   // the seat: filled, outlined only along the back curve
-      '<path d="' + pPath([T(2, -31), T(-16, -38), T(-36, -36), T(-54, -27), T(-66, -14)], false) + '" stroke="' + INK + '" stroke-width="2.3" fill="none" stroke-linecap="round"/>' + pLine([T(-24, -32), T(-46, -26)], c.pantsD, 1.2) : "";
+  // the seat follows the near thigh: when the hip bends (sitting, legs raised, lying with the legs up) the glutes turn with
+  // the thigh and sit behind it, so they never hang below the hip like a bag (the user's fix after «رفع الرجلين», Dec 2026).
+  // Points below the hip turn fully with the thigh, points up at the waist stay with the trunk, and the bulge flattens as the hip bends.
+  var thA = (legs[0].hip || 0) * Math.PI / 180, thK = Math.max(0, Math.min(1, Math.abs(legs[0].hip || 0) / 90));
+  function TS(h, x) { var w = Math.max(0, Math.min(1, (14 - h) / 40)), a = thA * w, xx = x * (1 - .35 * thK * w), p = T(h, xx), hp0 = [0, 2], dx = p[0] - hp0[0], dy = p[1] - hp0[1];
+    return [hp0[0] + dx * Math.cos(a) + dy * Math.sin(a), hp0[1] - dx * Math.sin(a) + dy * Math.cos(a)]; }
+  var seat = OF.fem ? '<path d="' + pPath([TS(18, -27), TS(2, -33), TS(-16, -38), TS(-36, -36), TS(-54, -27), TS(-66, -14), TS(-60, 6), TS(-10, 10), TS(14, 2)], true) + '" fill="' + c.pants + '"/>' +   // the seat: filled, outlined only along the back curve
+      '<path d="' + pPath([TS(2, -31), TS(-16, -38), TS(-36, -36), TS(-54, -27), TS(-66, -14)], false) + '" stroke="' + INK + '" stroke-width="2.3" fill="none" stroke-linecap="round"/>' + pLine([TS(-24, -32), TS(-46, -26)], c.pantsD, 1.2) : "";
   var trunk = '<path d="' + pPath(torso, true) + '" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="2.4"/>';
   trunk += '<path d="' + pPath([T(112, -16), T(86, -20), T(60, -15), T(30, -18), T(8, -22), T(8, -10), T(40, -8), T(80, -10)], true) + '" fill="' + c.shirtD + '" opacity=".45"/>';
   trunk += '<path d="' + pPath([T(2, 27), T(10, 27.5), T(10, -28), T(1, -28)], false) + '" stroke="' + INK + '" stroke-width="1.8" fill="none"/>';
