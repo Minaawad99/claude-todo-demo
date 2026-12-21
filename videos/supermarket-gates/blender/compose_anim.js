@@ -20,8 +20,22 @@ const html = `<html><head><link href="https://fonts.googleapis.com/css2?family=N
 ${LABELS.map(([, , x, y, s, ar, en, , , card], i) => `<div class="l ${s}${card ? ' card' : ''}" id="t${i}" style="left:${x}px;top:${y}px;opacity:0">${ar}<span class="en">${en}</span></div>`).join('')}
 </body></html>`;
 (async () => {
-  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: process.env.PANEL ? { width: 990, height: 1215 } : { width: 1080, height: 1920 } });
   await p.setContent(html, { waitUntil: 'networkidle' });
+  if (process.env.PANEL) await p.evaluate((PT) => { window.__PT = PT;   // PANEL=1: lay the shot into the sketch template's panel (990×1215 at 3×), grid matched to it
+    const w = document.createElement('div'); w.style.cssText = 'position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;transform:' + (window.__PT != null ? `translate(0px,${-window.__PT * 990 / 1080}px) scale(${990 / 1080})` : 'translate(90px,-112.5px) scale(.75)');
+    [...document.body.children].forEach(c => w.appendChild(c));
+    w.querySelectorAll('rect').forEach(r => { if ((r.getAttribute('fill') || '').includes('#g')) r.remove(); });
+    document.body.style.cssText = 'margin:0;width:990px;height:1215px;position:relative;overflow:hidden;background:#eee5d0';
+    document.body.innerHTML = '<svg width="990" height="1215" viewBox="0 0 640 785.45" style="position:absolute;inset:0"><defs><pattern id="pg" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0 H0 V48" stroke="#e1d5ba" stroke-width="1.3" fill="none"/></pattern></defs><rect width="640" height="786" fill="url(#pg)"/></svg>';
+    document.body.appendChild(w);
+    if (window.__PT == null) {   // contain mode: feather the render's left/right edges so the shadow floor melts into the paper
+      const sv = w.querySelector('svg'), d = sv.querySelector('defs');
+      d.insertAdjacentHTML('beforeend', '<linearGradient id="fg"><stop offset="0" stop-color="#000"/><stop offset=".13" stop-color="#fff"/><stop offset=".87" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="fm" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920"><rect width="1080" height="1920" fill="url(#fg)"/></mask>');
+      sv.querySelector('#im').setAttribute('mask', 'url(#fm)');
+    }
+  }, process.env.PANEL_TOP ? +process.env.PANEL_TOP : null);
+
   for (const f of files) {
     const n = parseInt(f), A = an[n];
     const img = 'data:image/png;base64,' + fs.readFileSync(path.join(RD, 'frames', f)).toString('base64');
