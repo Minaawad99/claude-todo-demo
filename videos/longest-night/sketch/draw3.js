@@ -114,4 +114,5 @@ LN.DEFS += '<defs>' +
   '<marker id="spArr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f2b544"/></marker>' +
   '</defs>';
 Object.assign(LN, { space: space, realSun: realSun, sunlight: sunlight, earthSpace: earthSpace, seasonCard: seasonCard, orbitSpace: orbitSpace, periSpace: periSpace, hs: hs });
+window.LNK = LN;
 })();

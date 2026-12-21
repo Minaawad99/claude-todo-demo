@@ -62,7 +62,11 @@ function ease(x) { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2
    frame: x right, y up, z toward us), o.lights (city lights on the night side, default 1), o.hatch (sketch hatching on the
    night side, default 1), o.axis (draw the axis), o.grid (equator + tropics), o.dots [[lat, lon, label, col]], o.px (pixel
    density, default 2). */
-var TEX = null, ECACHE = {};
+var TEX = null, ECACHE = {}, EORDER = [], PEND = [], KEEP = {};
+// a data URL → a short blob: URL, pre-decoded (renderAt waits on PEND, so no frame shows a half-loaded picture)
+function blobURL(du) { var b = atob(du.split(",")[1]), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i);
+  var u = URL.createObjectURL(new Blob([a], { type: du.slice(5, du.indexOf(";")) })), im = new Image(); im.src = u; KEEP[u] = im; PEND.push(im.decode().catch(function () {})); return u; }
+function settle() { var p = PEND.splice(0); return p.length ? Promise.all(p).then(function () { return new Promise(function (r) { requestAnimationFrame(function () { r(); }); }); }) : null; }
 function loadTex(cb) {
   if (TEX) return cb && cb();
   var src = window.LN_TEX, out = {}, left = 2;
@@ -70,7 +74,7 @@ function loadTex(cb) {
     var im = new Image(); im.onload = function () {
       var c = document.createElement("canvas"); c.width = im.width; c.height = im.height; var g = c.getContext("2d"); g.drawImage(im, 0, 0);
       out[k] = { w: im.width, h: im.height, d: g.getImageData(0, 0, im.width, im.height).data };
-      if (--left === 0) { TEX = out; cb && cb(); } };
+      if (--left === 0) { TEX = out; if (window.LN_TEX.sun && !/^blob:/.test(window.LN_TEX.sun)) window.LN_TEX.sun = blobURL(window.LN_TEX.sun); cb && cb(); } };
     im.src = src[k]; });
 }
 function frameOf(o) {
@@ -85,7 +89,7 @@ function onSphere(F, lat, lon) { var p = lat * RAD, l = (lon - F.lc) * RAD, c = 
 function sunVec(o, F) { if (o.sunCam) { var s = o.sunCam, m = Math.hypot(s[0], s[1], s[2]); return [s[0] / m, s[1] / m, s[2] / m]; } return onSphere(F, o.sub[0], o.sub[1]); }
 function earthURL(o) {
   var key = JSON.stringify([o.r, o.tilt, o.pitch, o.lon, o.sub, o.sunCam, o.lights, o.hatch, o.px, o.flat]);
-  if (ECACHE[key]) return ECACHE[key];
+  if (ECACHE[key]) return ECACHE[key]; if (!TEX) return "";
   var px = o.px || 2, R = Math.round(o.r * px), S = 2 * R + 2, F = frameOf(o), L = sunVec(o, F);
   var c = document.createElement("canvas"); c.width = S; c.height = S; var g = c.getContext("2d"), img = g.createImageData(S, S), D = img.data;
   var day = TEX.day, lit = TEX.lights, lightsOn = o.lights == null ? 1 : o.lights, hatchOn = o.hatch == null ? 1 : o.hatch;
@@ -113,7 +117,9 @@ function earthURL(o) {
     var j = (py * S + qx) * 4; D[j] = R2; D[j + 1] = G2; D[j + 2] = B2; D[j + 3] = 255 * edge;
   }
   g.putImageData(img, 0, 0);
-  return (ECACHE[key] = c.toDataURL("image/png"));
+  var u = blobURL(c.toDataURL("image/png")); EORDER.push(key);
+  if (EORDER.length > 40) { var old = EORDER.shift(); URL.revokeObjectURL(ECACHE[old]); delete KEEP[ECACHE[old]]; delete ECACHE[old]; }
+  return (ECACHE[key] = u);
 }
 function earthProj(cx, cy, r, o) { var F = frameOf(o); return function (lat, lon) { var P = onSphere(F, lat, lon); return [cx + r * P[0], cy - r * P[1], P[2]]; }; }
 function latCircle(cx, cy, r, o, lat, col, w, dash) {
@@ -298,7 +304,7 @@ var DEFS_LN = '<defs>' +
   '<linearGradient id="lnDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc3df"/><stop offset="1" stop-color="#f2e2bf"/></linearGradient>' +
   '<linearGradient id="lnDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26335e"/><stop offset=".6" stop-color="#b9708a"/><stop offset="1" stop-color="#f3b26a"/></linearGradient>' +
   '</defs>';
-return { DEFS: DEFS + DEFS_LN, loadTex: loadTex, earth: earth, earthProj: earthProj, sunDisc: sunDisc, moonDisc: moonDisc, stars: stars, cairoTower: cairoTower, palm: palm, canopy: canopy,
+return { DEFS: DEFS + DEFS_LN, loadTex: loadTex, settle: settle, earth: earth, earthProj: earthProj, sunDisc: sunDisc, moonDisc: moonDisc, stars: stars, cairoTower: cairoTower, palm: palm, canopy: canopy,
   nileBoat: nileBoat, reflect: reflect, cairoNight: cairoNight, CR: CR, solid: solid, shape: shape, line: line, vol: vol, G: G, place: place, clipTo: clipTo, clipD: clipD, hatchBand: hatchBand, f: f, rnd: rnd, lerp: lerp, clamp: clamp, ease: ease, now: now,
   C: { INK: INK, ORANGE: ORANGE, BLUE: BLUE, OLIVE: OLIVE, PAPER: PAPER, GOLD: GOLD, NAVY: NAVY } };
 })();
