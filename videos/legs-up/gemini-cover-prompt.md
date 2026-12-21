@@ -35,7 +35,7 @@ The contrast must read at a glance: inside the bubble, celebration and "already 
 
 Lighting: warm bedside-lamp glow from the left, cool night-blue from a window, a soft glow coming from the magnifying bubble. Everything shaded so it looks solid: hair strand by strand with a soft sheen, folds in the pyjamas and sheet, glass reflections on the hourglass, stopwatch and bubble rim.
 
-Composition: keep the top 15% mostly empty cream paper for a title, the bubble between 18% and 50% of the height, her face between 50% and 80%, nothing important at the far right edge below the middle. Tasteful and modest, family-friendly, nothing sexual, no nudity.
+Composition: keep the top 25% mostly empty cream paper for a title, the bubble between 27% and 55% of the height, her face between 55% and 80%, nothing important at the far right edge below the middle. Tasteful and modest, family-friendly, nothing sexual, no nudity.
 
 No text, no letters, no numbers, no watermark, no logo anywhere in the image.
 ```
