@@ -102,7 +102,7 @@ function earthURL(o) {
     var dl = o.flat ? 1 : .34 + .78 * Math.pow(Math.max(mu, 0), .6);
     var dr = cr * dl, dg = cg * dl, db = cb * dl;
     var ocean = cb > cr + 18 && cb > cg;
-    if (ocean && !o.flat) { var sp = Math.pow(Math.max(0, x * H[0] + y * H[1] + z * H[2]), 70) * .28 * k; dr += 255 * sp; dg += 238 * sp; db += 200 * sp; }
+    if (ocean && !o.flat) { var sp = Math.pow(Math.max(0, x * H[0] + y * H[1] + z * H[2]), 120) * .16 * k; dr += 230 * sp; dg += 240 * sp; db += 250 * sp; }
     var li = lightsOn ? lit.d[(Math.min(lit.h - 1, Math.floor(v * lit.h)) * lit.w + Math.floor(u * lit.w)) * 4] / 255 : 0;
     var nr = cr * .1 + 10 + 255 * li * 1.15, ng = cg * .1 + 16 + 205 * li * 1.15, nb = cb * .16 + 40 + 120 * li;
     if (hatchOn && ((qx + py) % Math.max(5, Math.round(3 * px)) === 0)) { nr *= .55; ng *= .55; nb *= .6; }

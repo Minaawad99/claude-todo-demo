@@ -16,4 +16,5 @@
 - flashlight.jpg, flashlight2.jpg — Freepik "Black flashlight isolated on white background", "Flashlight OR Torch" (head, bezel, lens, reflector, knurled grip, switch).
 - top.jpg — Freepik "Closeup shot of a spinning top toy on white surface" (the pear-shaped lacquered نحلة with its stripes, tip and string).
 - top2.jpg — Freepik "Wooden Spinning Top Isolated".
-- sun_ref.jpg — Freepik "Bright orange sun sphere with visible dark sunspots" (limb darkening, granulation, sunspot groups).
+- sun_sdo.jpg — NASA/SDO (AIA 304 Å) "The Sun by the Atmospheric Imaging Assembly of NASA's Solar Dynamics Observatory - 20100819", Wikimedia Commons 960 px thumb (public domain, NASA): used as the Sun in the space cards.
+- sun_ref.jpg — Freepik preview, reference only (sunspot layout for the sketch Sun); not shown.
