@@ -18,3 +18,10 @@
 - Portal system: Gray's Anatomy fig. 591, Wikimedia Commons File:Gray591.png (public domain); rectum from behind Gray1077.
 - Rectum and anal canal coronal section: Freepik/Magnific stock previews 429094045 and 434603748 (shape reference only).
 - Cocoa butter chunks, cut cocoa pod, chocolate bar: Freepik/Magnific stock previews 24355638, 21218359, 424005589, 6098645.
+
+## Panels 13–14 (the body from inside), redrawn from anatomical plates
+- Heart, great vessels, trachea and lungs: Gray's Anatomy fig. 490 (Wikimedia Commons, public domain).
+- Liver, gall bladder, stomach, spleen, pancreas, duodenum, colon frame, small bowel, rectum and the portal tributaries
+  (portal, splenic, superior and inferior mesenteric, superior rectal veins): Gray's fig. 591 (portal system).
+- Torso outline: Gray's fig. 1220.
+- Inferior vena cava, common/internal/external iliac and middle rectal veins placed by the venous drainage listed above.

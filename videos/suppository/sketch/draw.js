@@ -380,64 +380,128 @@ function rectumCut(x, y, s, o) {
   return place(x, y, s, out);
 }
 
-// ════════ THE ROUTES: the trunk from the front with the organs after Gray's fig. 591 (the portal system): heart, lungs
-//  behind it, the liver with the gall bladder, the stomach, spleen, pancreas, the colon frame round the small bowel, the
-//  rectum. Veins: the inferior vena cava up to the heart, the iliac veins, the portal vein into the liver with the splenic
-//  and inferior mesenteric veins, the hepatic veins. o.path "oral" | "rectal" | "upper" (several, comma-separated) sends
-//  medicine specks along it: "oral" through the stomach and liver (half of them broken there), "rectal" from the lower
-//  rectum straight up the cava, "upper" from the upper rectum to the liver. Local units: 0 at the centre, y -80..600 ══
-var P_ORAL = [[6, -60], [8, 20], [24, 104], [70, 140], [96, 186], [60, 228], [8, 246], [-30, 222], [-62, 184], [-50, 150], [-24, 128], [-14, 100], [-2, 60], [12, 36]],
-    P_RECT = [[-10, 548], [-34, 532], [-44, 500], [-30, 470], [-22, 420], [-20, 330], [-18, 240], [-16, 160], [-14, 100], [-2, 60], [12, 36]],
-    P_UP = [[8, 492], [60, 470], [106, 430], [112, 340], [100, 280], [60, 252], [8, 246], [-30, 222], [-62, 184]];
+// ════════ THE ROUTES (panels 13–14): the trunk from the front, every organ traced from real anatomical plates —
+//  heart, great vessels and lungs from Gray's fig. 490; liver, stomach, spleen, pancreas, duodenum, colon frame, small
+//  bowel, rectum and the portal tributaries (splenic, superior and inferior mesenteric veins) from Gray's fig. 591; the
+//  torso outline after fig. 1220; the inferior vena cava and the iliac veins placed by the venous anatomy (SOURCES.md).
+//  It lives: the lungs breathe, the diaphragm moves, the heart beats, the bowel loops creep, blood corpuscles stream in
+//  the veins. o.path "oral" | "rectal" | "upper" sends glowing medicine specks along that route: "oral" down the
+//  gullet, through the stomach and the bowel, up the portal vein into the liver (half of them burst there), on to the
+//  heart; "rectal" from the lower rectum by the middle rectal vein, the internal and common iliac veins, up the cava
+//  straight into the right atrium; "upper" from the upper rectum up the inferior mesenteric vein to the liver.
+//  o.focus fades what is not on the route. Local units: x ±185, y −215 (neck) .. 600 (groin) ══
+function m1(p) { return [(p[0] - 300) * .52, (p[1] - 560) * .52 + 130]; }            // Gray 490 pixels → local
+function m2(p) { return [(p[0] - 245) * .68, (p[1] - 30) * .58 + 100]; }             // Gray 591 pixels → local
+function M1(a) { return a.map(m1); } function M2(a) { return a.map(m2); }
+var P_ORAL = [[2, -205], [3, -150], [8, -90], [16, -20], [28, 60], [40, 100]].concat(M2([[318, 68], [370, 100], [405, 150], [380, 205], [320, 228], [262, 232], [214, 222], [182, 250], [170, 300], [196, 350], [240, 380], [262, 410], [238, 430], [218, 400], [222, 330], [221, 262], [198, 220], [170, 186], [120, 150], [80, 120]])).concat([[-60, 130], [-38, 118], [-38, 92]]).concat(M1([[222, 430], [250, 400], [320, 420], [380, 440]])),
+    P_RECT = [[0, 545], [-6, 528], [-26, 516], [-52, 500], [-68, 474], [-56, 444], [-34, 414], [-24, 398], [-22, 330], [-22, 260], [-26, 200], [-31, 150], [-36, 112], [-38, 92]].concat(M1([[222, 430], [250, 400], [320, 420], [380, 440]])),
+    P_UP = [[4, 530], [18, 500], [34, 478]].concat(M2([[322, 650], [335, 560], [347, 450], [345, 340], [322, 292], [282, 280], [221, 262], [198, 220], [170, 186], [120, 150], [80, 120]]));
 function pathLen(P) { var L = 0, a = [0]; for (var i = 1; i < P.length; i++) { L += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); a.push(L); } return { L: L, a: a }; }
 function atLen(P, d) { var pl = pathLen(P), D = d * pl.L; for (var i = 1; i < P.length; i++) if (pl.a[i] >= D) { var k = (D - pl.a[i - 1]) / (pl.a[i] - pl.a[i - 1] || 1); return [lerp(P[i - 1][0], P[i][0], k), lerp(P[i - 1][1], P[i][1], k)]; } return P[P.length - 1]; }
+function tube(pts, w, fill, ex) { var d = CR(pts, false); return '<path d="' + d + '" stroke="' + INK + '" stroke-width="' + f(w + 3) + '" fill="none" stroke-linecap="round" stroke-linejoin="round"' + (ex || '') + '/><path d="' + d + '" stroke="' + fill + '" stroke-width="' + f(w) + '" fill="none" stroke-linecap="round" stroke-linejoin="round"' + (ex || '') + '/><path d="' + d + '" stroke="#fff" stroke-width="' + f(w * .28) + '" fill="none" stroke-linecap="round" opacity=".35" transform="translate(' + f(-w * .18) + ' ' + f(-w * .18) + ')"' + (ex || '') + '/>'; }
+function vein(pts, w, col, ex) { var d = CR(pts, false); return '<path d="' + d + '" stroke="' + INK + '" stroke-width="' + f(w + 2.6) + '" fill="none" stroke-linecap="round"' + (ex || '') + '/><path d="' + d + '" stroke="' + col + '" stroke-width="' + f(w) + '" fill="none" stroke-linecap="round"' + (ex || '') + '/><path d="' + d + '" stroke="#fff" stroke-width="' + f(Math.max(1, w * .22)) + '" fill="none" stroke-linecap="round" opacity=".4" transform="translate(' + f(-w * .2) + ' ' + f(-w * .15) + ')"' + (ex || '') + '/>'; }
+function cells(P, n, t, sp, col, r, seed) { var o = ""; for (var i = 0; i < n; i++) { var u = (t * sp + rnd(i + seed) ) % 1, p = atLen(P, u); o += '<ellipse cx="' + f(p[0] + (rnd(i * 3 + seed) - .5) * 3) + '" cy="' + f(p[1]) + '" rx="' + f(r) + '" ry="' + f(r * .62) + '" fill="' + col + '" opacity=".85"/>'; } return o; }
 function routes(x, y, s, o) {
-  o = o || {}; var out = "", t = now(), i, paths = (o.path || "").split(",");
-  var body = [[-40, -86], [-34, -40], [-120, -18], [-168, 10], [-176, 80], [-160, 200], [-150, 300], [-168, 420], [-176, 520], [-150, 600], [150, 600], [176, 520], [168, 420], [150, 300], [160, 200], [176, 80], [168, 10], [120, -18], [34, -40], [40, -86]];
-  out += solid(body, "#f2d3c0", 2.4, "khs");
-  var org = "";
-  // lungs behind, the diaphragm
-  [-1, 1].forEach(function (sd) { var lg = [[sd * 20, -10], [sd * 90, -16], [sd * 150, 20], [sd * 158, 100], [sd * 120, 118], [sd * 40, 108], [sd * 26, 40]]; org += solid(lg, "#efbcb8", 1.4, "khs"); for (i = 0; i < 6; i++) org += line([[sd * 40, 20 + i * 14], [sd * (70 + i * 8), 30 + i * 12], [sd * (110 + i * 4), 50 + i * 10]], "#d99894", 1, ' opacity=".7"'); });
-  org += line([[-160, 122], [-80, 104], [0, 112], [80, 104], [160, 122]], "#b8776e", 2.4);
-  // small bowel coils, colon frame with haustra, the rectum
-  var sb = [[-100, 280], [100, 280], [110, 420], [-100, 420]];
-  org += solid(sb, "#f0c3b6", 1.6, "khs");
-  for (i = 0; i < 12; i++) { var cx = -80 + (i % 4) * 54, cy = 300 + Math.floor(i / 4) * 40; org += '<path d="M' + (cx - 22) + ' ' + cy + ' c8 -22 36 -22 44 0 c-8 22 -36 22 -44 0" fill="#f5d0c4" stroke="#b9776a" stroke-width="1.4"/>'; }
-  var colon = [[-130, 440], [-138, 300], [-128, 262], [-60, 250], [60, 254], [130, 262], [138, 300], [130, 430], [90, 470], [30, 480], [12, 500]];
-  org += line(colon, "#e3a98c", 34) + line(colon, "#2a2016", 36, ' opacity=".0"');
-  org += '<path d="' + CR(colon, false) + '" stroke="' + INK + '" stroke-width="38" fill="none" stroke-linecap="round" opacity=".9"/><path d="' + CR(colon, false) + '" stroke="#ecb79c" stroke-width="33" fill="none" stroke-linecap="round"/><path d="' + CR(colon, false) + '" stroke="#f7d2bf" stroke-width="10" fill="none" stroke-linecap="round" opacity=".6" transform="translate(-4 -4)"/>';
-  var cs = sample(colon, 6); for (i = 2; i < cs.length - 2; i += 3) { var a = Math.atan2(cs[i + 1][1] - cs[i - 1][1], cs[i + 1][0] - cs[i - 1][0]) + Math.PI / 2; org += line([[cs[i][0] - Math.cos(a) * 15, cs[i][1] - Math.sin(a) * 15], [cs[i][0] + Math.cos(a) * 15, cs[i][1] + Math.sin(a) * 15]], "#c58467", 1.6); }
-  var rec = [[-22, 494], [22, 494], [26, 540], [16, 566], [-16, 566], [-26, 540]]; org += solid(rec, "#e7a59a", 2) + txt(0, 586, "", 1, INK);
-  // stomach, spleen, pancreas
-  var st = [[18, 100], [44, 96], [96, 112], [140, 150], [150, 196], [128, 236], [80, 252], [30, 250], [-6, 236], [-10, 218], [20, 214], [70, 206], [96, 180], [80, 150], [48, 132], [24, 124]];
-  org += solid(st, "#eab29c", 2, "khv"); for (i = 0; i < 6; i++) org += line([[60 + i * 12, 150 + i * 4], [80 + i * 10, 230 - i * 3]], "#c98a72", 1.1, ' opacity=".7"');
-  org += solid([[140, 146], [168, 150], [172, 196], [150, 214], [140, 190]], "#9a4a5a", 1.8, "khv");
-  org += solid([[-20, 252], [40, 244], [110, 236], [140, 222], [146, 236], [110, 256], [40, 266], [-20, 268]], "#f0cf9a", 1.6, "khs");
-  // the liver: the big right lobe, the left lobe over the stomach, the falciform line, the gall bladder underneath
-  var lv = [[-156, 126], [-120, 108], [-40, 112], [40, 110], [96, 118], [70, 150], [10, 176], [-50, 200], [-110, 222], [-150, 214], [-164, 170]];
-  org += solid(lv, LIV, 2.4, "khv") + line([[10, 112], [-10, 176]], "#5e2219", 1.6) + line([[-140, 140], [-60, 132]], "#d9877a", 3, ' opacity=".55"');
-  org += solid([[-66, 196], [-52, 192], [-40, 214], [-52, 226], [-66, 216]], "#7b8a3a", 1.4, "khv");
-  // the heart: right atrium, ventricles, the arch of the aorta, the superior vena cava, the pulmonary trunk
-  var hr = [[-26, 16], [0, 4], [34, 8], [62, 34], [64, 70], [40, 98], [10, 104], [-16, 84], [-30, 56]];
-  org += '<path d="M2 10 C2 -20 30 -34 48 -14 L48 -2 C40 -14 22 -10 20 12 Z" fill="' + ART + '" stroke="' + INK + '" stroke-width="1.8"/>' + '<path d="M-14 22 V-30 H2 V16 Z" fill="' + VEIN + '" stroke="' + INK + '" stroke-width="1.6"/>';
-  org += solid(hr, "#c8463e", 2.4, "khv") + '<path d="M-26 16 C-40 30 -40 60 -16 84" fill="#b03a34" stroke="' + INK + '" stroke-width="1.6"/>' + line([[4, 20], [20, 60], [16, 100]], "#7a2a24", 1.6) + line([[0, 30], [30, 26], [52, 40]], "#f2d0a0", 2, ' opacity=".8"');
-  org += '<path d="M20 12 C24 -4 38 -2 40 8" fill="#d8655a" stroke="' + INK + '" stroke-width="1.4"/>';
-  // veins: inferior vena cava (behind the liver dashed), iliacs, portal, splenic, inferior mesenteric, hepatic
-  org += '<path d="M-20 470 L-22 330 L-18 220" stroke="' + VEIN + '" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M-18 220 L-14 100" stroke="' + VEIN + '" stroke-width="13" fill="none" stroke-dasharray="10 6" opacity=".75"/><path d="M-14 100 L-8 70" stroke="' + VEIN + '" stroke-width="13" fill="none"/>';
-  [-1, 1].forEach(function (sd) { org += '<path d="M-20 470 Q' + (sd * 30 - 20) + ' 490 ' + (sd * 70 - 10) + ' 590" stroke="' + VEIN + '" stroke-width="9" fill="none"/>'; });
-  org += '<path d="M-44 500 Q-30 534 -10 548" stroke="' + VEIN + '" stroke-width="5" fill="none"/>';
-  org += '<path d="M150 180 C110 220 60 250 8 246 L-30 222 L-62 184" stroke="#2f5a9a" stroke-width="8" fill="none" stroke-linecap="round"/>';
-  org += '<path d="M8 492 C60 470 106 430 112 340 C112 300 100 280 60 252" stroke="#2f5a9a" stroke-width="5" fill="none"/>';
-  org += line([[-60, 150], [-24, 128]], "#2f5a9a", 4) + line([[-110, 160], [-22, 140]], "#2f5a9a", 3);
-  out += clipTo(body, org);
-  // the specks on their way
+  o = o || {}; var out = "", t = now(), i, j, paths = (o.path || "").split(",");
+  var br = Math.sin(t * Math.PI * 2 / 4.2), ph = (t * 1.2) % 1, hb = ph < .12 ? Math.sin(ph / .12 * Math.PI) : ph < .3 ? .45 * Math.sin((ph - .12) / .18 * Math.PI) : 0;
+  var foc = o.focus || paths[0], dim = function (k) { return foc && k.indexOf(foc) < 0 ? ' opacity=".55"' : ''; };
+  // the torso (after Gray 1220): neck, trapezius, shoulders cut round, flanks, waist, hips, groin
+  var body = [[-44, -215], [-40, -168], [-96, -150], [-160, -128], [-186, -96], [-184, -40], [-168, 30], [-160, 120], [-150, 210], [-138, 300], [-146, 380], [-164, 450], [-160, 530], [-130, 600], [130, 600], [160, 530], [164, 450], [146, 380], [138, 300], [150, 210], [160, 120], [168, 30], [184, -40], [186, -96], [160, -128], [96, -150], [40, -168], [44, -215]];
+  out += shadow(0, 610, 170, 14, .25) + solid(body, "#f2d6c4", 2.6, "khs");
+  var org = '<path d="' + CR(body, true) + '" fill="#e9c4b0"/>';                     // the cavity, a shade darker
+  // the ribs and the hip bones behind, faint
+  for (i = 0; i < 9; i++) { var ry = -130 + i * 26, rw = 120 + Math.min(i, 5) * 10; [-1, 1].forEach(function (sd) { org += line([[sd * 12, ry], [sd * rw * .55, ry + 8 + i * 2], [sd * rw, ry + 30 + i * 4], [sd * (rw + 12), ry + 60 + i * 5]], "#d8b9a2", 6, ' opacity=".7"'); }); }
+  [-1, 1].forEach(function (sd) { org += solid([[sd * 30, 470], [sd * 90, 420], [sd * 150, 410], [sd * 156, 450], [sd * 120, 520], [sd * 70, 560], [sd * 36, 540]], "#eadac6", 1.2, "khs").replace(/<path/g, '<path opacity=".6"'); });
+  org += solid([[-24, 440], [24, 440], [30, 500], [0, 540], [-30, 500]], "#e8d6bf", 1.2, "khs");   // the sacrum
+  // the lungs (Gray 490), breathing: lobes, fissures, the mottled surface
+  var lr = M1([[200, 62], [170, 46], [130, 70], [95, 110], [70, 170], [50, 250], [35, 340], [22, 430], [20, 510], [38, 550], [90, 560], [160, 548], [215, 520], [190, 470], [175, 390], [172, 300], [180, 210], [195, 130]]),
+      ll = M1([[380, 55], [400, 45], [440, 50], [490, 90], [530, 150], [555, 230], [570, 330], [580, 430], [585, 520], [565, 560], [520, 565], [480, 545], [470, 520], [440, 500], [420, 470], [410, 420], [420, 370], [440, 330], [420, 260], [400, 180], [385, 110]]);
+  var lung = '';
+  [[lr, [[20, 330], [70, 300], [175, 260]], [[22, 430], [100, 410], [180, 420]]], [ll, [[585, 470], [500, 360], [420, 230]], null]].forEach(function (L, k) {
+    lung += solid(L[0], "#e8a9a6", 2.2, "khv") + clipTo(L[0], (function () { var z = ""; for (j = 0; j < 70; j++) { var c = L[0][Math.floor(rnd(j + k * 99) * L[0].length)], cx = lerp(c[0], k ? 70 : -70, rnd(j * 7 + k)), cy = lerp(c[1], 10, rnd(j * 5 + k)); z += '<path d="M' + f(cx) + ' ' + f(cy) + ' l6 -3 l5 4 l-2 6 l-7 1 z" fill="none" stroke="#c98582" stroke-width=".9" opacity=".8"/>'; } return z + hatchBand(L[0].slice(0, 8), 14, .35); })());
+    lung += line(M1(L[1]), "#9c5654", 1.8); if (L[2]) lung += line(M1(L[2]), "#9c5654", 1.6); });
+  org += G('translate(0 -60) scale(' + f(1 + .012 * br) + ' ' + f(1 + .03 * br) + ') translate(0 60)', lung);
+  // the gullet behind, the trachea with its rings
+  org += tube([[2, -215], [4, -150], [10, -80], [22, 20], [36, 90], [44, 104]], 13, "#d98f80");
+  var tr = M1([[262, 0], [322, 0], [318, 150], [266, 150]]); org += solid(tr, "#eadfcf", 1.6, "khs"); for (i = 0; i < 9; i++) org += line([m1([266, 12 + i * 16]), m1([292, 18 + i * 16]), m1([318, 12 + i * 16])], "#b8a68e", 2);
+  // the diaphragm, rising and falling
+  org += '<path d="M-168 ' + f(140 + 4 * br) + ' C-120 ' + f(92 + 4 * br) + ' -50 ' + f(96 + 4 * br) + ' 0 ' + f(118 + 4 * br) + ' C50 ' + f(98 + 4 * br) + ' 120 ' + f(92 + 4 * br) + ' 168 ' + f(140 + 4 * br) + '" stroke="#a9675c" stroke-width="5" fill="none" opacity=".8"/>';
+  // the colon frame (Gray 591): caecum, ascending, transverse, descending, sigmoid; haustra and the taenia
+  var colon = M2([[112, 650], [86, 570], [78, 460], [84, 360], [110, 305], [180, 318], [260, 336], [340, 320], [410, 300], [436, 340], [442, 430], [440, 520], [432, 585], [455, 630], [452, 675], [410, 690], [360, 668], [310, 660], [288, 680]]);
+  var cl = tube(colon, 34, "#e8b495"), cs = sample(colon, 7);
+  for (i = 1; i < cs.length - 1; i += 2) { var a = Math.atan2(cs[i + 1][1] - cs[i - 1][1], cs[i + 1][0] - cs[i - 1][0]) + Math.PI / 2, w = 16 + Math.sin(t * 2.4 - i * .5) * 1.2; cl += '<path d="M' + f(cs[i][0] - Math.cos(a) * w) + ' ' + f(cs[i][1] - Math.sin(a) * w) + ' Q' + f(cs[i][0] + Math.cos(a - 1.2) * 5) + ' ' + f(cs[i][1] + Math.sin(a - 1.2) * 5) + ' ' + f(cs[i][0] + Math.cos(a) * w) + ' ' + f(cs[i][1] + Math.sin(a) * w) + '" stroke="#b9765c" stroke-width="1.7" fill="none"/>'; }
+  cl += line(colon, "#c98a6c", 3, ' opacity=".6"') + solid(M2([[96, 640], [130, 636], [140, 672], [112, 690], [88, 676]]), "#e8b495", 2, "khs");   // the caecum
+  cl += solid(M2([[118, 676], [124, 674], [140, 716], [134, 720]]), "#e3a98c", 1.4);                                                        // the appendix
+  org += G('', cl, null).replace('<g>', '<g' + dim("oral upper") + '>');
+  // the rectum and the anal canal: the end of the route for the suppository
+  var rec = [[16, 466], [42, 470], [44, 500], [30, 524], [14, 540], [-12, 540], [-16, 520], [-2, 496]];
+  org += solid(rec, "#df9a8e", 2.2, "khv") + line([[30, 480], [22, 510], [4, 534]], "#a8594f", 1.6) + line([[36, 494], [10, 500]], "#b86a5e", 1.2) + line([[28, 512], [0, 516]], "#b86a5e", 1.2);
+  org += solid([[-12, 538], [12, 538], [8, 560], [-8, 560]], "#c97d72", 1.8);
+  // the small bowel: jejunum and ileum coiled in the frame, creeping
+  var sb = "";
+  for (i = 0; i < 16; i++) { var cx = -78 + (i % 4) * 52 + (Math.floor(i / 4) % 2) * 22, cy = 300 + Math.floor(i / 4) * 44, wob = Math.sin(t * 2.2 + i * 1.3) * 2.2, rot = rnd(i * 3) * 70 - 35;
+    sb += G('translate(' + f(cx) + ' ' + f(cy + wob) + ') rotate(' + f(rot + wob * 2) + ')', '<path d="M-30 -4 C-26 -24 4 -26 10 -10 C16 6 34 4 32 -10" stroke="' + INK + '" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M-30 -4 C-26 -24 4 -26 10 -10 C16 6 34 4 32 -10" stroke="#f0bfae" stroke-width="13.5" fill="none" stroke-linecap="round"/><path d="M-28 -8 C-22 -20 2 -22 7 -12" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/>' + line([[-14, -20], [-12, -14]], "#c47f6d", 1) + line([[16, -4], [18, 2]], "#c47f6d", 1)); }
+  org += G('', sb).replace('<g>', '<g' + (foc === "rectal" ? ' opacity=".5"' : '') + '>');
+  // the pancreas with its lobules, the duodenum in a C round its head, the spleen
+  var pan = M2([[190, 265], [230, 255], [290, 262], [360, 268], [420, 270], [440, 285], [420, 300], [360, 300], [290, 298], [240, 305], [210, 320], [190, 300]]);
+  org += solid(pan, "#f0cc96", 1.8, "khs") + clipTo(pan, (function () { var z = ""; for (j = 0; j < 30; j++) { var p = m2([195 + rnd(j) * 240, 262 + rnd(j * 3) * 40]); z += circ(p[0], p[1], 3 + rnd(j * 5) * 2, "none", 0, ' stroke="#c99f5e" stroke-width=".9"'); } return z; })());
+  org += tube(M2([[214, 222], [182, 250], [168, 300], [180, 335], [222, 342], [256, 330]]), 15, "#eeb9a2");
+  org += solid(M2([[425, 225], [455, 220], [470, 260], [462, 310], [440, 328], [418, 300], [415, 260]]), "#8e4352", 2, "khv") + line(M2([[430, 250], [440, 290]]), "#5e2232", 1.4);
+  // the stomach (Gray 591): fundus, body, the pylorus, rugae and the vessels along the curvatures
+  var st = M2([[300, 72], [320, 48], [370, 40], [420, 55], [448, 95], [455, 150], [445, 200], [420, 230], [370, 248], [310, 252], [260, 250], [225, 240], [205, 222], [210, 205], [245, 210], [300, 200], [330, 175], [340, 130], [325, 95]]);
+  var sg = solid(st, "#e9ab95", 2.2, "khv") + clipTo(st, (function () { var z = ""; for (j = 0; j < 9; j++) z += line(M2([[350 + j * 9, 80 + j * 4], [372 + j * 6, 150 + j * 3], [330 + j * 4, 230]]), "#c07c68", 1.3, ' opacity=".75"'); return z; })());
+  sg += line(M2([[440, 140], [430, 200], [380, 236], [300, 244], [230, 232]]), "#3f63a8", 2.2) + line(M2([[330, 110], [320, 170], [280, 202], [220, 212]]), "#3f63a8", 1.8);
+  for (i = 0; i < 6; i++) { var q = m2([300 + i * 25, 242 - (i > 3 ? (i - 3) * 6 : 0)]); sg += line([q, [q[0] + 4, q[1] - 14]], "#3f63a8", 1.2); }
+  sg += line(M2([[212, 205], [210, 226]]), INK, 2.4);                                          // the pyloric ring
+  org += G('', sg).replace('<g>', '<g' + dim("oral") + '>');
+  // the liver (Gray 591): right and left lobes, the falciform ligament, the gall bladder under the edge; hatched
+  var lv = M2([[22, 88], [45, 70], [90, 55], [130, 45], [160, 20], [200, 10], [250, 15], [285, 35], [320, 60], [336, 96], [300, 140], [270, 160], [240, 185], [215, 205], [190, 230], [160, 250], [110, 272], [60, 268], [35, 240], [22, 190], [15, 130]]);
+  var lg = solid(lv, LIV, 2.6, "khv") + clipTo(lv, hatchBand(M2([[20, 140], [40, 230], [100, 270], [170, 248]]), 22, .5) + line(M2([[60, 90], [140, 60], [200, 40]]), LIVL, 5, ' opacity=".45"'));
+  lg += line(M2([[232, 18], [226, 90], [214, 160], [212, 205]]), "#5e2219", 1.8) + solid(M2([[150, 248], [168, 244], [180, 270], [168, 286], [150, 278]]), "#7b8a3a", 1.6, "khv");
+  org += lg;
+  // the heart (Gray 490), beating: ventricles with the coronary vessels, the right auricle, the aorta and its arch, the
+  //  pulmonary trunk, the superior vena cava and the left brachiocephalic vein
+  var hc = m1([330, 420]), hs = 1 + .045 * hb, hrt = "";
+  hrt += vein(M1([[300, 180], [255, 60]]), 9, ART) + vein(M1([[322, 178], [338, 20]]), 8, ART) + vein(M1([[346, 182], [372, 60]]), 8, ART);
+  hrt += solid(M1([[198, 108], [234, 108], [236, 330], [200, 336]]), VEIN, 2) + solid(M1([[232, 172], [330, 118], [350, 110], [356, 140], [246, 202]]), VEIN, 1.8) + '<ellipse cx="' + f(m1([216, 108])[0]) + '" cy="' + f(m1([216, 108])[1]) + '" rx="9.4" ry="3" fill="' + VEIND + '" stroke="' + INK + '" stroke-width="1.4"/>';
+  hrt += solid(M1([[210, 318], [205, 250], [220, 210], [260, 190], [320, 178], [362, 180], [382, 196], [370, 216], [330, 216], [292, 226], [272, 252], [266, 318]]), "#c8505a", 2, "khv");
+  hrt += solid(M1([[270, 322], [275, 260], [300, 235], [332, 228], [356, 246], [356, 292], [336, 318]]), "#6d8fbf", 2, "khv");
+  var hv = M1([[215, 330], [200, 380], [205, 440], [230, 485], [300, 505], [380, 512], [440, 500], [456, 450], [446, 390], [420, 345], [380, 322], [330, 318], [280, 316], [250, 320]]);
+  hrt += solid(hv, "#c9564c", 2.6, "khv") + line(M1([[360, 330], [372, 400], [400, 460], [430, 500]]), "#f1d6a2", 4, ' opacity=".9"') + line(M1([[360, 330], [372, 400], [400, 460], [430, 500]]), ART, 1.4) + line(M1([[280, 340], [300, 400], [290, 460]]), ART, 1.2) + line(M1([[330, 360], [350, 420], [380, 470]]), VEIN, 1.2);
+  hrt += solid(M1([[200, 322], [258, 312], [262, 334], [232, 362], [206, 372]]), "#b54a44", 1.8, "khv") + line(M1([[212, 340], [240, 336]]), "#7a2a24", 1);
+  out += clipTo(body, org + G('translate(' + f(hc[0]) + ' ' + f(hc[1]) + ') scale(' + f(hs) + ') translate(' + f(-hc[0]) + ' ' + f(-hc[1]) + ')', hrt));
+  // the veins on top, so the routes read: the inferior vena cava (dashed where it runs behind the liver) into the right
+  //  atrium, the common, internal and external iliac veins, the middle rectal veins; the aorta beside it; the portal
+  //  vein with the splenic, superior and inferior mesenteric veins, the superior rectal vein; the hepatic veins
+  var V = "", ivc = [[-24, 398], [-22, 330], [-22, 260], [-26, 206]], ivcB = [[-26, 206], [-31, 150], [-36, 112], [-38, 92]], hep = [[-60, 130], [-38, 118]], hep2 = [[-6, 120], [-34, 112]];
+  var vdim = foc === "oral" || foc === "upper" ? ' opacity=".55"' : '', pdim = foc === "rectal" ? ' opacity=".45"' : '';
+  V += vein([[0, 100], [2, 200], [4, 300], [6, 390]], 9, ART, ' opacity=".7"') + vein([[6, 390], [40, 450], [76, 600]], 6, ART, ' opacity=".7"') + vein([[6, 390], [-40, 450], [-96, 600]], 6, ART, ' opacity=".7"');
+  V += '<g' + vdim + '>' + vein(ivc, 14, VEIN) + '<path d="' + CR(ivcB, false) + '" stroke="' + VEIN + '" stroke-width="13" fill="none" stroke-dasharray="9 5" opacity=".85"/>' +
+    vein([[-24, 398], [-60, 444], [-70, 470], [-114, 600]], 10, VEIN) + vein([[-24, 398], [20, 440], [44, 470], [90, 600]], 10, VEIN) +
+    vein([[-68, 474], [-56, 500], [-28, 516], [-8, 528]], 6, VEIN) + vein([[44, 472], [40, 500], [22, 522]], 6, VEIN) + vein([[-58, 500], [-32, 540], [-10, 552]], 4, VEIN) + '</g>';
+  V += '<g' + pdim + '>' + '<path d="' + CR(hep, false) + '" stroke="' + VEIN + '" stroke-width="7" fill="none" stroke-dasharray="7 4"/><path d="' + CR(hep2, false) + '" stroke="' + VEIN + '" stroke-width="6" fill="none" stroke-dasharray="7 4"/>' +
+    vein(M2([[440, 270], [380, 285], [300, 284], [250, 268], [221, 262]]), 7, "#3768b4") + vein(M2([[196, 620], [200, 520], [215, 420], [222, 330], [221, 262]]), 8, "#3768b4") +
+    vein(M2([[322, 650], [335, 560], [347, 450], [345, 340], [322, 292], [282, 280]]), 6, "#3768b4") + vein([[34, 478], [18, 500], [6, 526]], 4.5, "#3768b4") +
+    vein(M2([[221, 262], [198, 220], [170, 186]]), 11, "#3768b4") + '<path d="' + CR(M2([[170, 186], [120, 150], [80, 120]]), false) + '" stroke="#3768b4" stroke-width="7" fill="none" stroke-dasharray="7 4"/><path d="' + CR(M2([[170, 186], [200, 140], [230, 110]]), false) + '" stroke="#3768b4" stroke-width="6" fill="none" stroke-dasharray="7 4"/>';
+  for (i = 0; i < 7; i++) { var b = m2([215 - i * 2, 420 + i * 30]); V += line([b, [b[0] + 18 + rnd(i) * 10, b[1] + 8], [b[0] + 34, b[1] + 22]], "#3768b4", 1.8); b = m2([344 - i, 360 + i * 40]); V += line([b, [b[0] + 14, b[1] + 6], [b[0] + 24, b[1] + 18]], "#3768b4", 1.6); }
+  V += '</g>';
+  // blood corpuscles streaming in the veins all the time
+  V += cells([[-24, 398], [-22, 300], [-26, 206], [-38, 92]], 14, t, .22, "#9fb8e6", 2.6, 1) + cells(M2([[196, 620], [215, 420], [221, 262], [170, 186]]), 10, t, .2, "#9fb8e6", 2.2, 40) + cells([[-114, 600], [-70, 470], [-24, 398]], 6, t, .3, "#9fb8e6", 2.2, 70) + cells([[90, 600], [44, 470], [-24, 398]], 6, t, .3, "#9fb8e6", 2.2, 90);
+  out += clipTo(body, V);
+  // the medicine on its way: a glowing track with marching dashes, then bright specks; in the liver half of the oral
+  //  and upper specks burst into fragments with a flash
+  var liv = m2([110, 150]), flash = 0;
   paths.forEach(function (pn) { var P = pn === "oral" ? P_ORAL : pn === "rectal" ? P_RECT : pn === "upper" ? P_UP : null; if (!P) return;
-    var col = pn === "rectal" ? "#2f6fd0" : ORANGE, n = 16;
-    out += '<path d="' + CR(P, false) + '" stroke="' + col + '" stroke-width="16" fill="none" opacity=".22" stroke-linecap="round" filter="url(#spSm2)"/>';
-    for (i = 0; i < n; i++) { var u = (t * (o.speed || .18) + i / n) % 1, p = atLen(P, u), broken = pn === "oral" && u > .62 && i % 2 === 0;
-      if (broken) { if (u < .72) out += circ(p[0] - 5, p[1] - 3, 2, col, 0, ' opacity=".6"') + circ(p[0] + 4, p[1] + 3, 1.6, col, 0, ' opacity=".6"'); continue; }
-      if (pn === "upper" && u > .9 && i % 2 === 0) continue;
-      out += circ(p[0], p[1], 4.6, col, 1.3) + circ(p[0] - 1.4, p[1] - 1.4, 1.4, "#fff", 0, ' opacity=".8"'); } });
+    var col = pn === "rectal" ? "#2f6fd0" : "#e2702e", n = 18, d = CR(P, false), sp = o.speed || .11, pl = pathLen(P).L;
+    var lu = 0; for (j = 0; j <= 60; j++) { var q = atLen(P, j / 60); if (Math.hypot(q[0] - liv[0], q[1] - liv[1]) < 24) { lu = j / 60; break; } }
+    out += '<path d="' + d + '" stroke="' + col + '" stroke-width="22" fill="none" opacity=".25" stroke-linecap="round" stroke-linejoin="round" filter="url(#spSm6)"/>';
+    out += '<path d="' + d + '" stroke="#fff" stroke-width="7" fill="none" opacity=".85" stroke-linecap="round" stroke-linejoin="round"/><path d="' + d + '" stroke="' + col + '" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 10" stroke-dashoffset="' + f(-t * 60) + '"/>';
+    for (i = 0; i < n; i++) { var u = (t * sp + i / n) % 1, p = atLen(P, u), dead = lu && u > lu && i % 2 === 0;
+      if (dead) { var k = (u - lu) / .08; if (k < 1) { flash = Math.max(flash, 1 - k); for (j = 0; j < 6; j++) { var aa = j / 6 * Math.PI * 2 + i; out += circ(p[0] + Math.cos(aa) * k * 14, p[1] + Math.sin(aa) * k * 14, 2.2 * (1 - k * .6), col, 0, ' opacity="' + f(1 - k) + '"'); } out += '<path d="M' + f(p[0] - 9) + ' ' + f(p[1]) + ' L' + f(p[0] + 9) + ' ' + f(p[1]) + ' M' + f(p[0]) + ' ' + f(p[1] - 9) + ' L' + f(p[0]) + ' ' + f(p[1] + 9) + '" stroke="#fff3c4" stroke-width="2.4" opacity="' + f(1 - k) + '"/>'; } continue; }
+      var fade = u > .94 ? (1 - u) / .06 : 1;
+      out += '<g opacity="' + f(fade) + '">' + circ(p[0], p[1], 9, col, 0, ' opacity=".35" filter="url(#spSm2)"') + circ(p[0], p[1], 5, col, 1.4) + circ(p[0] - 1.6, p[1] - 1.6, 1.6, "#fff", 0, ' opacity=".9"') + '</g>'; }
+    if (pn !== "upper") { var hp = m1([330, 420]); out += circ(hp[0], hp[1], 30 + 10 * hb, col, 0, ' opacity="' + f(.18 + .25 * hb) + '" filter="url(#spSm6)"'); } });
+  if (flash > 0) out += circ(liv[0], liv[1], 40, "#ffb060", 0, ' opacity="' + f(.35 * flash) + '" filter="url(#spSm6)"');
   return place(x, y, s, out);
 }
 
