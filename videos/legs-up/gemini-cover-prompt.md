@@ -39,3 +39,42 @@ Composition: keep the top 25% mostly empty cream paper for a title, the bubble b
 
 No text, no letters, no numbers, no watermark, no logo anywhere in the image.
 ```
+
+## Our proven cover tricks (from the birth, naps, laser and nails covers)
+
+### A. Split down the middle, the same inside on both halves (birth + nails)
+```
+A vertical 9:16 image (1536×2752), split exactly down the middle by a thin glowing white vertical line, semi-realistic hand-drawn illustration with soft realistic shading on a cream graph-paper background.
+
+Left half: a young Egyptian woman in modest long-sleeved dusty-pink pyjamas lies on her back on a bed, legs raised straight up against the wall, tense face, eyes fixed on the ceiling, warm orange light.
+Right half: the very same woman, same pyjamas, sitting up relaxed on the edge of the same bed, feet on the floor, holding a cup of tea and smiling, cool blue light.
+
+In both halves her lower belly is drawn see-through with a soft glow, showing a pink anatomical uterus with its two fallopian tubes, and the same tiny sperm cells with wavy tails already at the end of the tube: exactly the same picture inside on both sides. A soft green check mark floats on each side.
+
+The joke the viewer must get in one second: different position outside, same result inside.
+
+Keep the top 25% mostly empty for a title; both faces and both glowing bellies between 25% and 80% of the height. Tasteful, modest, family-friendly, nothing sexual, no nudity. Strictly no text, letters or numbers anywhere in the image.
+```
+
+### B. See-through body plus an orange-ringed zoom circle (birth + laser + naps)
+```
+A vertical 9:16 image (1536×2752), semi-realistic hand-drawn illustration with soft realistic shading on a cream graph-paper background with faint grid lines.
+
+A young Egyptian woman in modest long-sleeved dusty-pink pyjamas and cream socks lies on her back on a bed, legs raised straight up against the wall, seen from the side. Her lower belly is see-through with a soft inner glow, showing a glossy pink anatomical uterus, cervix and fallopian tubes in the right place, like a medical illustration, with a thin stream of tiny sperm cells already climbing up through the uterus into one tube.
+
+A big magnified circle ringed in thick orange, floating above her, connected to the cervix by a thin orange line: inside it the cervix canal in close-up, clear stretchy mucus drawn as long shining threads like egg white, and tiny sperm swimming along the threads and hiding in small folds.
+
+Her face is turned toward the viewer, eyebrows up, eyes wide, lips pressed: surprised, as if she just found out what is really happening inside her.
+
+Warm bedside-lamp glow from the left, a light behind the circle. Keep the top 25% mostly empty for a title; the circle between 25% and 55% of the height and her face between 55% and 80%; nothing important at the far right edge below the middle. Tasteful, modest, family-friendly, nothing sexual, no nudity. Strictly no text, letters or numbers anywhere in the image.
+```
+
+### C. Real photo, split (nails)
+```
+A vertical 9:16 photorealistic photo (1536×2752), soft natural morning light, shallow depth of field, split exactly down the middle by a thin white vertical line.
+
+Left half: a woman's legs in loose dusty-pink pyjama trousers and cream socks raised straight up against a light bedroom wall, seen from the bed, the rest of her out of frame.
+Right half: the same legs in the same pyjamas and socks, feet resting flat on a soft rug beside the bed, a cup of tea next to them.
+
+Same wall, same light, same bedding on both sides, so the only difference is the position. Clean, calm, modest, family-friendly, nothing sexual. Keep the top 25% mostly plain wall for a title. Strictly no text, letters or numbers anywhere in the image.
+```
