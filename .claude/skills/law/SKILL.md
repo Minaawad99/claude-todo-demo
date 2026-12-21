@@ -255,8 +255,8 @@ restart). Send the mp4 with SendUserFile; keep mixes and mp4s in the scratchpad,
   grey 24 px second line. Keep all text inside y 120–840 and `left: 24px; right: 64px`.
   `node videos/tools/cover.js $PWD/<html> $PWD/brand/eh-elhekaya/tiktok-cover-<slug>-1080x1920.png`, look, fix, send.
 - **Titles** in `videos/<slug>/titles.md` and in the reply, each in its own code block: TikTok 3 hook titles + a short
-  description with hashtags (#إيه_الحكاية first); Instagram (shared to Facebook) one title + a longer description with 3–4
-  emoji bullets and the closing question; YouTube Shorts one title ending in #shorts + a two-line description.
+  description with hashtags (#إيه_الحكاية first); Instagram (shared to Facebook) one caption of 200–400 characters in all,
+  counted (Facebook's «Quality checklist»), plus closed captions from `python3 videos/tools/srt.py videos/<slug>`; YouTube Shorts one title ending in #shorts + a two-line description.
 
 ## 11. Git
 

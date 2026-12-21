@@ -358,17 +358,20 @@ and check that the inset doesn't hide a face or a hand. Then commit and send it.
 **Titles** (Egyptian Arabic, run through the `humanizer` skill, each in its own code block):
 - **TikTok:** 3 hook titles to choose from, then a description with the steps or the key fact and hashtags, `#إيه_الحكاية`
   first.
-- **Instagram Reel, shared to the Facebook page:**
-  - a caption with a short hook, the key steps on their own lines, «احفظ الفيديو وابعته لحد…» and 4–5 hashtags;
-  - a longer Facebook description: 3–4 emoji points of what the video covers, the odd fact and the closing question. The
-    user pastes it into the Facebook reel with Edit after it is published;
-  - a short comment to pin.
+- **Instagram Reel, shared to the Facebook page (one caption for both, the user's rule after Facebook's «Quality
+  checklist»):** a short hook, the key fact in two or three lines, «احفظ الفيديو وابعته لحد…» and 4 hashtags, **200–400
+  characters in all** (count them with `len()` and write the count in titles.md). Facebook marks a caption outside 10–400
+  characters as low quality, and 200–400 gets the most views, so there is no separate long Facebook description;
+  plus a short comment to pin.
+- **Closed captions, every video:** `python3 videos/tools/srt.py videos/<slug>` writes `captions-ar.srt` and
+  `captions-en.srt` from the script, timing.js and en.txt; send them with the video. Facebook counts only uploaded captions
+  (Edit → Captions → Upload), not the text burned into the picture; YouTube takes them under Subtitles.
 - **YouTube Shorts:** one title ending in `#shorts` and a two-line description.
 
 **Posting steps.** Remind the user briefly how to post:
 - **TikTok:** title, then description and hashtags in the caption; cover from the image; no ads disclosure; turn on the AI
   label and high-quality upload.
-- **Instagram:** Reel; cover from the camera roll (the 3:4 crop is safe); Share to Facebook, choosing the channel's page;
+- **Instagram:** Reel; the 200–400 character caption; cover from the camera roll (the 3:4 crop is safe); Share to Facebook, choosing the channel's page;
   AI label; highest quality.
 - **Facebook:** don't upload it to the page again.
 

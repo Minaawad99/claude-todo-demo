@@ -264,6 +264,7 @@ code. Keep mix.wav and the mp4 in the scratchpad, not in the repo.
   Shoot it with `node videos/tools/cover.js $PWD/<html> $PWD/brand/eh-elhekaya/tiktok-cover-<slug>-1080x1920.png`, look at
   it, fix, commit, send.
 - **Titles** (run them through the `humanizer` skill too, each in its own code block): TikTok gets 3 hook titles to choose
-  from, plus a short description with hashtags (#إيه_الحكاية first). Facebook gets one title, plus a longer description
-  with 3–4 emoji bullet points of what the video covers and the closing question. YouTube Shorts gets one title ending in
+  from, plus a short description with hashtags (#إيه_الحكاية first). Instagram (shared to Facebook) gets one caption of
+  200–400 characters in all, counted (Facebook's «Quality checklist» marks anything over 400), and every video gets
+  closed captions from `python3 videos/tools/srt.py videos/<slug>` (upload on Facebook: Edit → Captions). YouTube Shorts gets one title ending in
   #shorts and a two-line description.

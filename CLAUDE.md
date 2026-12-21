@@ -52,6 +52,10 @@
   punch line. Headline and subject stay inside y 120–805 of 960 so both the Instagram grid and TikTok's cover picker show them.
   The reference episode is «المد والجزر» (`videos/tides/`), the shared template `videos/_templates/sketch/`
   (its README lists the drawing helpers), the sound kit `videos/_templates/sketch/sfx/`.
+- **Facebook quality, in every video and every skill, without being asked** (the user's rule after Facebook's «Quality
+  checklist»): the Instagram caption that is shared to Facebook is **200–400 characters** (count it; no separate long Facebook
+  description), and every video ships with closed-caption files from `videos/tools/srt.py videos/<slug>`
+  (`captions-ar.srt`, `captions-en.srt`) for Facebook (Edit → Captions → Upload) and YouTube Subtitles.
 - **English subtitles under the Arabic, in every video and every skill, without being asked** (the user's rule, look «A»
   chosen from the samples): each episode has `videos/<slug>/en.txt`, one English line per script line with *key words*
   starred; every build (sketch template, `monorail/cartoon`, `solar-building/law`, `titanic/film`) shows it under the
