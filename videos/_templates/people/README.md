@@ -106,6 +106,10 @@ PERSON.front({ ..., outfit: { top: "shirt", tie: true, over: "labcoat", hat: nul
   same joints; `hair: "long"` (wavy hair over the shoulders, a side parting, a fringe) and `fem: true` (lashes, tinted lips,
   blush, softer shoulders, a waist, the bust, wider hips and seat, front and side), which work with any outfit, e.g.
   `{ base: "doctor", hair: "long", fem: true }`. Demo: `videos/person-demo/woman.html`. Keep it modest and clothed.
+- **A woman in a hijab** (added for a nutrition clinic's videos): `hair: "hijab"` with `fem: true` works with any outfit: the
+  scarf frames the face (a band over the forehead and down the cheeks, under the chin, a fold where it turns), covers the ears,
+  and falls over the neck and shoulders to the chest, front and side. Colours `hijab`, `hijabD`, `hijabL`. Presets `doctorHijab`
+  (white lab coat over a shirt, dusty-blue scarf) and `womanHijab` (sweater, beige scarf).
 - **The parts:**
   - `top`: `sweater`, `tshirt` (bare forearms), `shirt` (collar, buttons, pocket, cuffs);
   - `over`: `labcoat`, `vest`, `apron`, `xray` (a lead X-ray apron, teal; colours `xray`, `xrayD`);

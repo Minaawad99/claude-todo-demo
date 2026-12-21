@@ -44,6 +44,9 @@ var OUTFITS = {
   chef:   { top: "shirt", over: "apron", hat: "cap", feet: "shoes", colors: { shirt: "#f4f2ec", shirtD: "#d6d2c6", pants: "#3b3f4a", pantsD: "#2a2d36", hat: "#f4f2ec", hatD: "#d6d2c6" } },
   // a woman: the same joints; long hair over the shoulders, lashes, tinted lips, softer shoulders, a waist, the bust and wider hips and seat (front and side) (hair: "long", fem: true work with any outfit)
   woman:  { top: "sweater", feet: "shoes", hair: "long", fem: true, colors: { shirt: "#d79b8e", shirtD: "#b57a6e", pants: "#4b5a6e", pantsD: "#38445a", hair: "#3b2519", hairL: "#7a5238", lip: "#b8545c" } },
+  // a woman in a hijab (hair: "hijab" works with any outfit: the scarf frames the face, covers the ears, neck and shoulders; colours hijab, hijabD, hijabL)
+  doctorHijab: { top: "shirt", over: "labcoat", feet: "shoes", hair: "hijab", fem: true, colors: { shirt: "#e9eef2", shirtD: "#c3cdd6", pants: "#3d4656", pantsD: "#2b3240", lip: "#b8545c", hijab: "#7c93ab", hijabD: "#5c738c", hijabL: "#a9bccf" } },
+  womanHijab: { top: "sweater", feet: "shoes", hair: "hijab", fem: true, colors: { shirt: "#c98f86", shirtD: "#a87068", pants: "#4b5a6e", pantsD: "#38445a", lip: "#b8545c", hijab: "#d8c3a5", hijabD: "#b39d7f", hijabL: "#efe2cc" } },
   womanCasual: { top: "tshirt", feet: "shoes", hair: "long", fem: true, colors: { shirt: "#e9d6c3", shirtD: "#c9b29c", pants: "#5a6b80", pantsD: "#435266", hair: "#3b2519", hairL: "#7a5238", lip: "#b8545c" } }
 };
 function pOutfit(o, c) {
@@ -157,7 +160,16 @@ function pHead(hc, s, rot, o, c) {
       '<path d="M' + E(1.3, -5) + ' C' + E(4.5, -7.6) + ' ' + E(6.2, -3.2) + ' ' + E(5.2, 1.6) + ' C' + E(4.6, 4.4) + ' ' + E(3.2, 5) + ' ' + E(2.5, 7.4) + '" stroke="' + c.skinD + '" stroke-width="1.1" fill="none" stroke-linecap="round"/>' +
       '<path d="M' + E(1.6, -2.2) + ' C' + E(3.7, -3) + ' ' + E(4, .8) + ' ' + E(2.3, 3.4) + '" stroke="' + c.skinD + '" stroke-width="1.3" fill="none" stroke-linecap="round"/>' +
       '<path d="M' + E(.5, -1.2) + ' C' + E(2.5, -.6) + ' ' + E(2.6, 2.6) + ' ' + E(.7, 3.8) + ' Z" fill="' + c.skinD + '" opacity=".6"/>'; };
-  var LH = o._of && o._of.hair === "long", FEM = o._of && o._of.fem;
+  var LH = o._of && o._of.hair === "long", FEM = o._of && o._of.fem, HJ = o._of && o._of.hair === "hijab";
+  var hjC = c.hijab || "#8a9bb0", hjD = c.hijabD || "#66788f", hjL = c.hijabL || "#b3c1d1";
+  if (HJ) {   // hijab, back layer: the scarf falls from the head over the neck and both shoulders to the chest, in soft folds
+    var dr = [[0, -35.5], [14, -34], [22.4, -25], [24.6, -8], [24.4, 10], [27, 26], [35, 38], [41, 52], [40, 68], [31, 79], [15, 84], [0, 85], [-15, 84], [-31, 79], [-40, 68], [-41, 52], [-35, 38], [-27, 26], [-24.4, 10], [-24.6, -8], [-22.4, -25], [-14, -34]].map(function (p) { return [X(p[0] * (p[0] > 0 ? 1 - tr * .12 : 1 + tr * .05)), p[1]]; });
+    g += '<path d="' + pPath(dr, true) + '" fill="' + hjC + '" stroke="' + INK + '" stroke-width="1.9" stroke-linejoin="round"/>';
+    g += '<path d="' + pPath([[X(4), 33], [X(20), 38], [X(32), 50], [X(36), 66], [X(28), 77], [X(14), 82], [X(4), 76]], true) + '" fill="' + hjD + '" opacity=".55"/>';
+    [[[X(-30), 40], [X(-36), 58], [X(-34), 76]], [[X(-20), 44], [X(-22), 64], [X(-18), 84]], [[X(-6), 46], [X(-6), 66], [X(-4), 86]], [[X(10), 46], [X(14), 64], [X(12), 84]], [[X(26), 44], [X(32), 60], [X(30), 78]]].forEach(function (q) { g += pLine(q, hjD, 1.3, ' opacity=".9"'); });
+    [[[X(-24), 36], [X(-29), 50]], [[X(-12), 40], [X(-14), 58]]].forEach(function (q) { g += pLine(q, hjL, 1.4, ' opacity=".8"'); });
+    g += '<path d="' + pPath([[X(-18), 28], [X(-8), 34], [X(8), 34], [X(18), 28], [X(14), 40], [X(0), 44], [X(-14), 40]], true) + '" fill="' + hjD + '" opacity=".45"/>';
+  }
   if (LH) {   // long hair, back layer: one full mass behind the head that falls past the shoulders in soft waves, spreading out
     // toward the ends, which split into tapered clumps; a gap in the middle lets the neck and the chest show
     [-1, 1].forEach(function (sd) {
@@ -172,12 +184,20 @@ function pHead(hc, s, rot, o, c) {
   var tEar = function (sd) { var ex = sd * (19.4 - tr * sd * 1.4);   // toon: a plain rounded ear with one inner curve
     return '<path d="M' + f(ex - sd * 1) + ' -6 C' + f(ex + sd * 6.5) + ' -9.5 ' + f(ex + sd * 7.5) + ' 6 ' + f(ex - sd * 1) + ' 6.5 Z" fill="' + c.skin + '" stroke="' + INK + '" stroke-width="1.8" stroke-linejoin="round"/>' +
       '<path d="M' + f(ex + sd * 1) + ' -3.2 C' + f(ex + sd * 4.6) + ' -4.4 ' + f(ex + sd * 4.8) + ' 2.6 ' + f(ex + sd * 1.2) + ' 3.4" stroke="' + c.skinD + '" stroke-width="1.3" fill="none" stroke-linecap="round"/>'; };
-  if (!LH) g += TOON ? tEar(-1) + tEar(1) : ear(-1) + ear(1);
+  if (!LH && !HJ) g += TOON ? tEar(-1) + tEar(1) : ear(-1) + ear(1);
   g += '<path d="' + pPath(shape, true) + '" fill="' + c.skin + '" stroke="' + INK + '" stroke-width="2.2"/>';
   // shading: the far cheek and jaw, a soft shadow under the hair line
   g += '<path d="M' + f(X(9)) + ' -12 C' + f(X(17)) + ' -6 ' + f(X(16)) + ' 12 ' + f(X(6)) + ' 23 C' + f(X(13)) + ' 18 17 8 18.4 -2 C18.4 -9 16 -13 ' + f(X(9)) + ' -12 Z" fill="' + c.skinD + '" opacity=".45"/>';
   // hair: a full dark cap with a short fringe, a few lighter strands
-  if (LH) {   // long hair, front: a side parting, a soft fringe swept across the forehead, the sides covering the ears and the cheeks' edge
+  if (HJ) {   // hijab, front: the scarf frames the face (a band over the forehead and down both cheeks, under the chin), with folds
+    var hin = [[0, -22.4], [10, -21], [15.6, -14], [16.8, -3], [15.8, 8], [12, 17.6], [6, 23.6], [0, 25.6], [-6, 23.6], [-12, 17.6], [-15.8, 8], [-16.8, -3], [-15.6, -14], [-10, -21]].map(function (p) { return [X(p[0] - tr * (p[0] > 0 ? 1.2 : -.4)), p[1]]; });
+    var hout = [[0, -35], [13, -33.6], [21.4, -25], [23.4, -8], [23, 10], [19.6, 23], [11.5, 30.4], [0, 32.6], [-11.5, 30.4], [-19.6, 23], [-23, 10], [-23.4, -8], [-21.4, -25], [-13, -33.6]].map(function (p) { return [X(p[0] * (p[0] > 0 ? 1 - tr * .12 : 1 + tr * .05)), p[1]]; });
+    g += '<path d="' + pPath(hout, true) + ' ' + pPath(hin.slice().reverse(), true) + '" fill="' + hjC + '" fill-rule="evenodd" stroke="' + INK + '" stroke-width="1.9" stroke-linejoin="round"/>';
+    g += '<path d="' + pPath(hin, true) + '" fill="none" stroke="' + hjD + '" stroke-width="2.6" opacity=".7"/>';   // the fold where the scarf turns at the face
+    g += '<path d="' + pPath([[X(9), -32], [X(18.6), -25], [X(21.4), -8], [X(20.6), 12], [X(16), 24], [X(14), 20], [X(18.6), 6], [X(19.6), -8], [X(16.4), -20]], true) + '" fill="' + hjD + '" opacity=".5"/>';
+    g += '<path d="' + pPath([[X(-6), -33], [X(-15), -29], [X(-19.6), -19], [X(-16.4), -22.6], [X(-8), -28.6]], true) + '" fill="' + hjL + '" opacity=".7"/>';
+    [[[X(-20.4), -14], [X(-21.4), 4], [X(-19.4), 17]], [[X(-4), -27.6], [X(6), -28.6], [X(13), -25.6]], [[X(-9), 27.6], [X(0), 29.6], [X(9), 27.6]], [[X(19), -15], [X(20.2), 2]]].forEach(function (q) { g += pLine(q, hjD, 1.1, ' opacity=".85"'); });
+  } else if (LH) {   // long hair, front: a side parting, a soft fringe swept across the forehead, the sides covering the ears and the cheeks' edge
     // the crown with a side parting at X(-5); the big fringe sweeps from the parting across the forehead to the far side;
     // strands frame both cheeks down to the jaw
     var hl = [[-21, 22], [-22.5, 2], [-22, -16], [-16, -30], [-5, -35.5], [X(-5), -35], [8, -34], [18.5, -27], [22.5, -14], [22.5, 4], [21.5, 22], [18.8, 14], [18, 0], [17.5, -8],
@@ -665,14 +685,17 @@ function personSide0(o) {
   var shape = [[-23, -4], [-19, -20], [-6, -28], [8, -26], [17, -18], [20.5, -8], [20.5, -4], [22, 0], [27.5, 7.5], [23, 10], [22.5, 12.5], [23, 15], [22, 17.5], [21, 22], [16, 25.5], [8, 25.4], [0, 22.6], [-4.5, 19.4], [-5.6, 15], [-8, 11.6], [-13, 10.6], [-18, 9.6], [-22, 5]];
   h += '<path d="' + pPath(shape, true) + '" fill="' + c.skin + '" stroke="' + INK + '" stroke-width="2.2"/>';
   h += '<path d="M10 8 C14 16 14 21 8 24 C14 24 19 21 20 14 Z" fill="' + c.skinD + '" opacity=".35"/>';   // jaw shade
-  var LHs = OF.hair === "long", FEMs = OF.fem;
+  var LHs = OF.hair === "long", FEMs = OF.fem, HJs = OF.hair === "hijab", hjCs = c.hijab || "#8a9bb0", hjDs = c.hijabD || "#66788f";
+  if (HJs) { h = '<path d="' + pPath([[-10, 30], [-30, 34], [-40, 52], [-38, 78], [-14, 86], [10, 80], [16, 60], [10, 44]], true) + '" fill="' + hjCs + '" stroke="' + INK + '" stroke-width="1.8" stroke-linejoin="round"/>' + pLine([[-30, 46], [-32, 66]], hjDs, 1.2) + pLine([[-14, 52], [-14, 76]], hjDs, 1.2) + h;
+    h += '<path d="' + pPath([[16.5, -19], [11, -31], [-2, -37], [-18, -34], [-29, -21], [-32, 0], [-31, 22], [-26, 38], [-12, 46], [4, 45], [15, 38], [22.5, 28], [20, 23.5], [10, 26.5], [1, 23.6], [-5, 16], [-6.8, 3], [-3.6, -11], [6, -18.6]], true) + '" fill="' + hjCs + '" stroke="' + INK + '" stroke-width="1.8" stroke-linejoin="round"/>' +
+      '<path d="' + pPath([[-20, -26], [-29, -6], [-28, 18], [-20, 34], [-24, 14], [-24, -8]], true) + '" fill="' + hjDs + '" opacity=".5"/>' + pLine([[14.4, -19.6], [5, -18], [-2.8, -10.6], [-5.6, 3], [-3.8, 16], [2, 23.6], [11, 26.4]], hjDs, 2.2, ' opacity=".7"') + pLine([[-12, 30], [0, 36], [12, 33]], hjDs, 1.1); }
   if (LHs) h = '<path d="' + pPath([[-4, -33], [-20, -27], [-28, -10], [-31, 10], [-32, 32], [-30, 52], [-34, 70], [-25, 67], [-21, 80], [-15, 66], [-11, 72], [-9, 54], [-10, 36], [-9, 20], [-5, 8]], true) + '" fill="' + c.hair + '" stroke="' + INK + '" stroke-width="1.8" stroke-linejoin="round"/>' +
                 pLine([[-24, -8], [-26.5, 16], [-25.5, 42], [-27, 62]], c.hairL, 1.3) + pLine([[-17, 12], [-18.5, 36], [-17, 58], [-19, 72]], c.hairL, 1.1) + h;
-  if (!LHs) h += '<path d="M-1.4 -6.4 C-7.6 -9.6 -10.6 1 -6.6 7.6 C-5 10.6 -2.4 11.6 -1 9.6 C-.2 6 -.4 -2 -1.4 -6.4 Z" fill="' + c.skin + '" stroke="' + INK + '" stroke-width="1.7" stroke-linejoin="round"/>' +   // the ear: its rim (helix) at the back and top, the inner fold, the bowl's shadow, the tragus at the front
+  if (!LHs && !HJs) h += '<path d="M-1.4 -6.4 C-7.6 -9.6 -10.6 1 -6.6 7.6 C-5 10.6 -2.4 11.6 -1 9.6 C-.2 6 -.4 -2 -1.4 -6.4 Z" fill="' + c.skin + '" stroke="' + INK + '" stroke-width="1.7" stroke-linejoin="round"/>' +   // the ear: its rim (helix) at the back and top, the inner fold, the bowl's shadow, the tragus at the front
     '<path d="M-2.4 -5 C-7 -7.2 -8.8 .6 -6 6.6 C-5 8.4 -3.6 9 -2.6 8.4" stroke="' + c.skinD + '" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M-3 -3 C-5.6 -3.4 -6.4 1.6 -4.6 4.6" stroke="' + c.skinD + '" stroke-width="1.2" fill="none" stroke-linecap="round"/>' +
     '<path d="M-1.6 -1.4 C-3.8 -1 -4.2 2.6 -2.4 4.2 C-1.6 3 -1.2 .6 -1.6 -1.4 Z" fill="' + c.skinD + '" opacity=".6"/><path d="M-.9 1.2 q-1.4 .8 -.4 2.6" stroke="' + INK + '" stroke-width=".9" fill="none"/>';
   if (LHs) h += '<path d="' + pPath([[-25, 14], [-25.5, -8], [-18, -26], [-4, -32.5], [10, -30.5], [19.5, -21], [20, -12], [14, -16.5], [6, -17], [-1, -14], [-5, -8], [-6, 4], [-9, 14], [-17, 20]], true) + '" fill="' + c.hair + '" stroke="' + INK + '" stroke-width="1.8" stroke-linejoin="round"/>' + pLine([[-18, -20], [-6, -26], [6, -26]], c.hairL, 1.2) + pLine([[-21, -6], [-19, 8]], c.hairL, 1.1) + pLine([[-12, -18], [-9, -6], [-10, 8]], c.hairL, 1);
-  else {   // short hair in profile: fuller on top with the front lifted over the forehead, faded short above and behind the ear, a thin sideburn
+  else if (!HJs) {   // short hair in profile: fuller on top with the front lifted over the forehead, faded short above and behind the ear, a thin sideburn
     h += '<path d="' + pPath([[-1.4, -12.6], [-1.8, -6], [-2.4, 1.2], [-4.8, -.4], [-7.4, -6.6], [-12, -6.6], [-17, -1], [-20.6, 7], [-24.4, 4], [-24.6, -8], [-20, -14]], true) + '" fill="' + c.hair + '" opacity=".62"/>' + pLine([[-20.6, 7], [-23.8, 2], [-24.6, -8]], INK, 1.2);
     h += '<path d="' + pPath([[-24, -8], [-23.4, -19], [-15.4, -29.4], [-3, -34.8], [9.4, -33.6], [17.8, -27.8], [21.4, -20.6], [19.8, -17.6], [15, -18.6], [9, -18.4], [4, -16.6], [.4, -13], [-3, -11.6], [-10, -11.4], [-18, -9.6]], true) + '" fill="' + c.hair + '" stroke="' + INK + '" stroke-width="1.8" stroke-linejoin="round"/>';
     h += '<path d="' + pPath([[-14, -27.4], [-3, -32.4], [8.4, -31.4], [15.6, -26.4], [8, -28.2], [-3, -29.6], [-12, -25.2]], true) + '" fill="' + c.hairL + '" opacity=".55"/>';
