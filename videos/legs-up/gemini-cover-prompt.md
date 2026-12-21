@@ -78,3 +78,46 @@ Right half: the same legs in the same pyjamas and socks, feet resting flat on a 
 
 Same wall, same light, same bedding on both sides, so the only difference is the position. Clean, calm, modest, family-friendly, nothing sexual. Keep the top 25% mostly plain wall for a title. Strictly no text, letters or numbers anywhere in the image.
 ```
+
+## The look of the account's top covers (user's grid screenshots, December 2026)
+Semi-realistic cinematic digital painting, dark moody background, one warm light, a big expressive face looking at the
+camera, a glowing orange-ringed zoom circle with the medical inside, sometimes a split down the middle. Tags are added by us.
+
+### 1. Lying with legs up, looking at the camera + zoom circle (like the 679K and 683K covers)
+```
+Vertical 9:16 (1536×2752), semi-realistic cinematic digital painting, highly detailed, dramatic lighting, dark moody bedroom at night.
+
+A beautiful young Egyptian woman in her late twenties with long wavy dark-brown hair lies on her back on a bed, both legs raised straight up and resting against the wall, wearing modest long-sleeved dusty-pink satin pyjamas and cream socks. She turns her head toward the camera with a shocked, worried face: eyes very wide, eyebrows raised, lips slightly parted, as if she just heard something she didn't expect. Her face is sharp, well lit and big in the frame.
+
+In the lower right, a large glowing magnifying circle with a thick orange ring and a soft orange glow, connected to her lower belly by a thin glowing orange line. Inside the circle: a detailed glossy medical cutaway of the uterus and the two fallopian tubes, warm pink tissue with fine veins, and tiny glowing sperm cells already arrived at the end of one tube.
+
+Warm golden bedside-lamp light from the left on her face, cool blue moonlight from a window behind, deep shadows, soft rim light on her hair, cinematic depth of field.
+
+Composition: the top 22% dark and plain for a title; her face between 25% and 55% of the height; the circle between 55% and 80%. Modest and family-friendly, nothing sexual, no nudity. Strictly no text, letters or numbers anywhere in the image.
+```
+
+### 2. Split down the middle (like the 231K shisha cover)
+```
+Vertical 9:16 (1536×2752), semi-realistic cinematic digital painting, highly detailed, split exactly down the middle by a thin glowing white line, dark moody background.
+
+The same young Egyptian woman with long wavy dark-brown hair, modest long-sleeved dusty-pink satin pyjamas, on both sides of the same bed at night.
+Left half, warm orange light: she lies on her back with her legs raised straight up against the wall, tense and anxious, clutching the sheet, eyes fixed on the ceiling.
+Right half, cool blue light: she sits up relaxed on the edge of the bed, feet on the floor, holding a cup of tea, looking at the camera with a calm knowing smile and one raised eyebrow.
+
+At the bottom of each half, a glowing magnifying circle with a thick orange ring showing a detailed glossy medical cutaway of the uterus and fallopian tubes with tiny glowing sperm cells already at the end of the tube: the two circles show exactly the same picture.
+
+Composition: the top 22% dark and plain for a title; both faces between 25% and 55% of the height; the circles between 58% and 80%. Modest and family-friendly, nothing sexual, no nudity. Strictly no text, letters or numbers anywhere in the image.
+```
+
+### 3. Close face, holding the object (like the 67K, 414K and 983K covers)
+```
+Vertical 9:16 (1536×2752), semi-realistic cinematic digital painting, highly detailed, close-up portrait, dark moody bedroom background softly out of focus.
+
+A beautiful young Egyptian woman in her late twenties with long wavy dark-brown hair, modest long-sleeved dusty-pink satin pyjamas, sitting up in bed, holds a small glass sand hourglass up near her face with both hands, the sand running. She looks straight at the camera, worried and doubtful: eyes wide, eyebrows pulled up, lips pressed, as if asking "do I really have to stay lying down?". Behind her, softly blurred, a pillow pushed against the wall.
+
+On the right, a large glowing magnifying circle with a thick orange ring and a soft orange glow, pointing at her lower belly: inside, a detailed glossy medical cutaway of the uterus and fallopian tubes, warm pink tissue, and tiny glowing sperm cells already at the end of the tube.
+
+Warm golden lamp light on her face from the left, cool blue rim light from behind, deep shadows, cinematic depth of field, sharp face and hands with five natural fingers.
+
+Composition: the top 22% dark and plain for a title; her face between 25% and 55% of the height; the hourglass and the circle between 50% and 80%. Modest and family-friendly, nothing sexual. Strictly no text, letters or numbers anywhere in the image.
+```
