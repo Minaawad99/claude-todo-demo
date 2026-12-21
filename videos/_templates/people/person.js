@@ -31,6 +31,7 @@ function lerp(a, b, k) { return a + (b - a) * k; }
 function G(tr, inner, op) { return '<g' + (tr ? ' transform="' + tr + '"' : "") + (op != null && op < 1 ? ' opacity="' + op.toFixed(3) + '"' : "") + '>' + inner + '</g>'; }
 function R(x, y, w, h, fill, sw, rx, ex) { return '<rect x="' + f(x) + '" y="' + f(y) + '" width="' + f(w) + '" height="' + f(h) + '"' + (rx ? ' rx="' + rx + '"' : "") + ' fill="' + fill + '" stroke="' + INK + '" stroke-width="' + (sw == null ? 2 : sw) + '"' + (ex || "") + '/>'; }
 // outfits: the body never changes, the clothes follow the topic. o.outfit = a preset name or {base, top, over, tie, epaulettes, hat, feet, colors}
+//   egypt preset: over: "kilt" (shendyt) · collar: "wesekh" (beaded broad collar), front view
 //   top: "sweater" (ribbed) | "tshirt" (short sleeves) | "shirt" (collar, buttons, cuffs) · vneck, pocket (scrubs) · over: "labcoat" | "vest" (hi-vis) | "apron" | "xray" (lead X-ray apron)
 //   hat: "hardhat" | "cap" | "pilot" · feet: "socks" | "shoes" | "boots" · tie, epaulettes: true · hair: "long" · fem: true (lashes, lips)
 var OUTFITS = {
@@ -40,6 +41,7 @@ var OUTFITS = {
   doctor: { top: "shirt", tie: true, over: "labcoat", feet: "shoes", colors: { shirt: "#cfe0ee", shirtD: "#a6bfd3", tie: "#4a6f8a", pants: "#3d4656", pantsD: "#2b3240" } },
   worker: { top: "tshirt", over: "vest", hat: "hardhat", feet: "boots", colors: { shirt: "#7f97a6", shirtD: "#61798a", pants: "#4b5a6e", pantsD: "#38445a" } },
   pilot:  { top: "shirt", tie: true, epaulettes: true, hat: "pilot", feet: "shoes", colors: { shirt: "#f4f2ec", shirtD: "#d6d2c6", pants: "#262a36", pantsD: "#191c25", tie: "#262a36" } },
+  egypt: { top: "tshirt", over: "kilt", collar: "wesekh", feet: "socks", colors: { shirt: "#f1ece0", shirtD: "#cdc3ad", pants: "#c98d66", pantsD: "#a06a48", socks: "#8a6440", hair: "#15100c", hairL: "#2c2219", skin: "#c98d66", skinD: "#9f6646", skinL: "#dcaa86" } },   // an ancient Egyptian physician: a short-sleeved linen tunic, the pleated shendyt kilt over it, a beaded broad collar, bare legs, sandals (front view)
   scrubs: { top: "tshirt", vneck: true, pocket: true, feet: "shoes", colors: { shirt: "#6f9bb3", shirtD: "#527d96", pants: "#6f9bb3", pantsD: "#527d96" } },   // a dentist's or nurse's scrubs: V neck, short sleeves, a chest pocket
   chef:   { top: "shirt", over: "apron", hat: "cap", feet: "shoes", colors: { shirt: "#f4f2ec", shirtD: "#d6d2c6", pants: "#3b3f4a", pantsD: "#2a2d36", hat: "#f4f2ec", hatD: "#d6d2c6" } },
   // a woman: the same joints; long hair over the shoulders, lashes, tinted lips, softer shoulders, a waist, the bust and wider hips and seat (front and side) (hair: "long", fem: true work with any outfit)
@@ -518,6 +520,25 @@ function person0(o) {
     svg += '<path d="M' + [T(hNeck + 2, sd * 15), T(92, sd * 26), T(86, sd * 9)].map(function (p) { return f(p[0]) + " " + f(p[1]); }).join(" L") + '" fill="' + c.coatD + '" stroke="' + INK + '" stroke-width="' + f(1.6 * s) + '" stroke-linejoin="round"/>';
     svg += '<path d="M' + [T(-18, sd * 20), T(-18, sd * 40), T(-40, sd * 40), T(-40, sd * 20)].map(function (p) { return f(p[0]) + " " + f(p[1]); }).join(" L") + ' Z" fill="none" stroke="' + c.coatD + '" stroke-width="' + f(1.4 * s) + '"/>' + pLine([T(60, sd * 40), T(-50, sd * 44)], c.coatD, 1.2 * s);
   });
+  if (OF.over === "kilt") {   // an ancient Egyptian shendyt: pleated white linen from the waist to the knee, a belt, the front panel
+    var kl = [T(wy + 12, -41), T(wy + 12, 41), T(-40, 50), T(-96, 54), T(-104, 30), T(-100, 0), T(-104, -30), T(-96, -54), T(-40, -50)];
+    svg += '<path d="' + pPath(kl, true) + '" fill="' + (c.kilt || "#f3efe4") + '" stroke="' + INK + '" stroke-width="' + f(2.1 * s) + '"/>';
+    for (var kp = -46; kp <= 46; kp += 6.5) svg += pLine([T(wy + 2, kp * .86), T(-60, kp * 1.06), T(-98 - Math.abs(kp) * .1, kp * 1.12)], c.kiltD || "#cfc6b0", 1 * s);
+    svg += '<path d="' + pPath([T(wy + 4, -6), T(wy + 4, 16), T(-92, 26), T(-98, 8)], true) + '" fill="' + (c.kilt || "#f3efe4") + '" stroke="' + INK + '" stroke-width="' + f(1.4 * s) + '"/>';
+    for (var kq = 0; kq < 5; kq++) svg += pLine([T(wy + 2, -4 + kq * 4.6), T(-94, 10 + kq * 3.8)], c.kiltD || "#cfc6b0", .9 * s);
+    svg += '<path d="' + pPath([T(wy + 14, -42), T(wy + 14, 42), T(wy + 5, 42), T(wy + 5, -42)], true) + '" fill="' + (c.belt || "#c8a24a") + '" stroke="' + INK + '" stroke-width="' + f(1.6 * s) + '"/>' + pLine([T(wy + 9.5, -40), T(wy + 9.5, 40)], "#8a6a24", 1 * s);
+  }
+  if (OF.collar === "wesekh") {   // the beaded broad collar: rows of faience, gold and carnelian beads round the neck, drop pendants on the outer row
+    var wc = [c.w1 || "#2f8f8a", c.w2 || "#d4a53a", c.w3 || "#2c4f8f", c.w4 || "#b8452e"], wr0 = 14;
+    for (var wi = 3; wi >= 0; wi--) { var ro = wr0 + (wi + 1) * 7.5, ri = wr0 + wi * 7.5, pts = [];
+      for (var wa = -70; wa <= 70; wa += 7) { var ar = wa * Math.PI / 180; pts.push(T(hNeck - 2 - ro * Math.cos(ar), ro * Math.sin(ar) * 1.18)); }
+      for (wa = 70; wa >= -70; wa -= 7) { ar = wa * Math.PI / 180; pts.push(T(hNeck - 2 - ri * Math.cos(ar), ri * Math.sin(ar) * 1.18)); }
+      svg += '<path d="M' + pts.map(function (p) { return f(p[0]) + " " + f(p[1]); }).join(" L") + ' Z" fill="' + wc[wi] + '" stroke="' + INK + '" stroke-width="' + f(1.1 * s) + '" stroke-linejoin="round"/>';
+      for (wa = -68; wa <= 68; wa += 5) { ar = wa * Math.PI / 180; svg += pLine([T(hNeck - 2 - ri * Math.cos(ar), ri * Math.sin(ar) * 1.18), T(hNeck - 2 - ro * Math.cos(ar), ro * Math.sin(ar) * 1.18)], "rgba(30,20,10,.35)", .7 * s); }
+    }
+    for (wa = -60; wa <= 60; wa += 10) { ar = wa * Math.PI / 180; var dp = T(hNeck - 2 - (wr0 + 31) * Math.cos(ar), (wr0 + 31) * Math.sin(ar) * 1.18), dq = T(hNeck - 2 - (wr0 + 38) * Math.cos(ar), (wr0 + 38) * Math.sin(ar) * 1.18);
+      svg += '<path d="M' + f(dp[0]) + ' ' + f(dp[1]) + ' Q' + f(dq[0] - 3 * s) + ' ' + f(dq[1]) + ' ' + f(dq[0]) + ' ' + f(dq[1] + 2 * s) + ' Q' + f(dq[0] + 3 * s) + ' ' + f(dq[1]) + ' ' + f(dp[0]) + ' ' + f(dp[1]) + ' Z" fill="' + wc[1] + '" stroke="' + INK + '" stroke-width="' + f(.9 * s) + '"/>'; }
+  }
   // o.toon: the head grows from the chin, so the figure reads as a cartoon
   var TS = TP.head, ta = tilt * Math.PI / 180, hcD = [hc0[0] + Math.sin(ta) * 24 * s * (TS - 1), hc0[1] - Math.cos(ta) * 24 * s * (TS - 1)];
   J.head = hcD;
