@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@800&display=swap" rel="stylesheet"><style>body{margin:0}svg{display:block}</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="720" height="1280" viewBox="0 0 640 1138"></svg>
+<script src="../../_templates/people/person.js"></script><script src="draw.js"></script><script src="../../_templates/people/mocap/mocap.js"></script><script src="../../_templates/people/mocap/clips.js"></script><script src="draw2.js"></script>
+<script>
+var Z = IN, FX = Z.FX, SC = [[5, "بيهش الدخان"], [4, "بيغطي مناخيره"], [5.8, "بيكح في إيده"], [6.4, "بيشرب سيجارة"], [2.5, "بيفتح الستارة والشباك"]], TOT = 23.7;
+function em(e, m, b) { return { eyes: e, brows: b || "worried", mouth: m || "frown", tired: true }; }
+function plm(x, y, s, d, H) { return Z.burner(x, y, s, { smoke: 0 }) + Z.plume(x, y - 1530 * s, H, { n: 7, w: H * .42, base: 120 * s, drift: d, specks: 60, sr: 4.4, seed: 2 }); }
+function frame(T) {
+  var i = 0, t = T; while (i < 4 && t >= SC[i][0]) t -= SC[i++][0]; window.__t = T; var g = "", s, R, b = (Math.sin(T * 1.7) + 1) / 2, bl = (T % 3.4) < .13 ? .05 : null;
+  if (i < 2) { s = 2; var hx = i ? 330 : 440, y = 960 - 114 * s; g = Z.room(850, { h: 1140 }) + Z.win(60, 180, 190, 260, { night: 1 }) + PERSON.sofaFront(hx, 966, 640, s);
+    R = i ? Z.act("coverNose", t, { x: hx, y: y, s: s, legs: "sit", outfit: "home", breath: b, face: em(bl || .55) }, ["relaxed", "flat"], FX.cover) : Z.act("waveSmoke", t, { x: hx, y: y, s: s, legs: "sit", outfit: "home", breath: b, face: em(bl || .5) }, ["open", "relaxed"], FX.wave);
+    g += R.svg + (i ? "" : Z.table(190, 1010, 180, 70) + plm(190, 1022, .3, 220, 420)); }
+  else if (i === 2) { R = Z.act("coughFist", t, { x: 320, y: 1000, s: 3, legs: "stand", outfit: "home", breath: b, face: em(t > .4 && t < 5.4 ? .1 : .6, t > .4 && Math.sin(t * 9) > -.2 ? "open" : "frown") }, ["fist", "relaxed"], FX.cough); g = Z.room(1000, { h: 1140 }) + R.svg + Z.haze(640, 1138, .4); }
+  else if (i === 3) { R = Z.act("smokeCig", t, { x: 320, y: 1000, s: 3, legs: "stand", outfit: "casual", breath: b, face: em(bl || .8, "neutral", "neutral") }, ["relaxed", "relaxed"], FX.smoke); g = Z.room(1000, { h: 1140 }) + R.svg + Z.inHand(R, 3) + Z.plume(Z.cigTip(R, 3)[0], Z.cigTip(R, 3)[1], 300, { n: 3, w: 80, base: 4, drift: -40 }); }
+  else { s = 2.05; g = Z.room(960, { h: 1140 }) + Z.win(370, 270, 240, 380, { open: Math.max(0, Math.min(1, (t - .8) / 1.1)) }) + PERSON.side(Object.assign({ x: 190, y: 1030 - 210 * s, s: s, dir: 1, outfit: "casual", breath: b, face: { eyes: 1 } }, MOCAP.pose("openCurtain", t, ["open", "open"]))).svg; }
+  document.getElementById("s").innerHTML = Z.DEFS + '<rect width="640" height="1138" fill="#eee5d0"/>' + g + '<rect x="120" y="1056" width="400" height="58" rx="12" fill="#2a2016"/>' + Z.T(320, 1096, SC[i][1], 30, "#fbf8f1");
+}
+frame(+(new URLSearchParams(location.search).get("t") || 1));
+</script></body></html>

@@ -7,3 +7,16 @@
 
 Do not say incense gives "many times the cancer risk of cigarettes": no study shows it. The "times more" is particle mass per gram burned.
 The user's reference video (another channel) was used for the topic only.
+
+## Pictures the drawings were traced from (stock previews, looked at only, not kept in the repo)
+
+Burner: "Ornate Wooden Incense Burner with Gold Metal Accents". Oud: an agarwood piece and a sandalwood chips pile. Charcoal: a charcoal block.
+Attar: "Arabian oud attar perfume or agarwood oil fragrances in crystal bottle". Cigarette and ashtray: a burning cigarette, a cigarette on a
+glass ashtray. Scale: "Stainless Steel and Black Digital Pocket Scale Isolated". Inhaler: "Asthma inhaler isolated on a white background".
+Car: "Side view of gray sedan car isolated on white background". Lungs and alveoli: two respiratory-system diagrams.
+Drawn without a photo: soot clump, hair, molecules, petri dish, cigarette packet, garage, room, window.
+
+## Clips the movements were measured from (measured only, never shown)
+
+"Indian man smelling something bad Green screen" (waveSmoke), "The old man, who smells the bad smell in the house" (coverNose),
+"Sick man coughing." (coughFist), "Smoking man facial expression" (smokeCig), "The man opens the closed curtains in his house." (openCurtain).

@@ -197,6 +197,13 @@ Clips carry arms, trunk and head. Legs come from `walkPose` (walking) and the `l
 |---|---|---|---|
 | `eatSofa` | front | seated, hand from the lap up to the mouth and back | 3.8 s |
 | `reachFridge` | side | walks up and reaches forward at chest height | 1.7 s |
+| `waveSmoke` | front | waves smoke away in front of the face, head turns away (viewer-left arm) | 5.0 s |
+| `coverNose` | front | seated, a hand comes up over the nose and mouth (viewer-right arm) | 4.0 s |
+| `coughFist` | front | coughs into the fist, the trunk bends (viewer-left arm) | 5.9 s |
+| `smokeCig` | front | a cigarette hand between chest and mouth (viewer-left arm; elbows were out of frame, so estimated) | 6.4 s |
+| `openCurtain` | side | reaches out and pushes a curtain or window open | 2.5 s |
+
+Hand-to-mouth contact for these: `Z.act()` and `Z.FX` in `videos/incense/sketch/draw2.js`.
 
 In `front()` an arm takes `elRel: [dx, dy]` (from the shoulder) or `elTo: [x, y]`: the elbow is then given, and the arm may be
 shorter than its full length because it points toward the viewer.
