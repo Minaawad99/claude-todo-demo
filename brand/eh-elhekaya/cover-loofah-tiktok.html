@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>TikTok cover — ليفة الاستحمام</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Noto+Sans+Arabic:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  /* text style: cover-text-template.html; picture: the episode's own drawings (videos/loofah/sketch/draw.js) */
+  body { margin: 0; background: #000; }
+  .cover { position: relative; width: 540px; height: 960px; overflow: hidden; background: #15171d; }
+  .art { position: absolute; left: 0; top: -40px; width: 540px; height: 967px; object-fit: cover; }
+  .fade { position: absolute; left: 0; right: 0; }
+  .t { position: absolute; left: 20px; right: 20px; margin: 0; text-align: center; font-family: 'Lalezar'; color: #fff; text-shadow: 0 3px 0 #0008, 0 4px 14px #000a; }
+  .y { color: #f2c230; }
+  .pill { position: absolute; left: 50%; transform: translateX(-50%); top: 86px; padding: 3px 24px 6px; border-radius: 22px; background: #1e2027e6; border: 1.5px solid #ffffff2e; font: 800 15px 'Noto Sans Arabic'; color: #fff; white-space: nowrap; }
+  .box { position: absolute; left: 38px; right: 38px; top: 890px; padding: 8px 10px 12px; border-radius: 16px; background: #fff; text-align: center; font: 26px 'Lalezar'; color: #1b1b1f; box-shadow: 0 6px 18px #0007; }
+  .tag { position: absolute; font: 800 19px 'Noto Sans Arabic'; color: #fff; padding: 2px 14px 5px; border-radius: 6px; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+</style></head><body>
+<div class="cover">
+  <svg class="art" id="art" viewBox="0 0 540 967" preserveAspectRatio="none"></svg>
+  <div class="fade" style="top:0;height:270px;background:linear-gradient(#15171df7 0%,#15171de6 68%,#15171d99 86%,#15171d00)"></div>
+  <div class="fade" style="top:800px;height:160px;background:linear-gradient(#15171d00,#15171db0 30%,#15171df2 55%,#15171d)"></div>
+  <div class="pill">إيه الحكاية؟</div>
+  <p class="t" style="top:128px;font-size:58px;line-height:1.05">ليفتك <span class="y">فيها إيه؟</span></p>
+  <p class="t y" style="top:196px;font-size:25px">بكتيريا ممكن تدخل من خدش وتوصل لدمك!</p>
+  <div class="tag" style="left:300px;top:752px;background:#5b7d2a">بكتيريا جوه الليفة</div>
+  <p class="t" style="top:828px;font-size:40px">متسيبهاش <span class="y">في الدش!</span></p>
+  <div class="box">اعصرها، وعلّقها في الهوا، وغيّرها</div>
+</div>
+<script src="../../videos/_templates/people/person.js"></script>
+<script src="../../videos/_templates/link-hook/hook.js"></script>
+<script src="../../videos/_templates/people/mocap/mocap.js"></script>
+<script src="../../videos/_templates/people/mocap/clips.js"></script>
+<script src="../../videos/keratin-hair/sketch/draw.js"></script>
+<script src="../../videos/keratin-hair/sketch/draw2.js"></script>
+<script src="../../videos/loofah/sketch/draw.js"></script>
+<script src="../../videos/loofah/sketch/scenes-parts.js"></script>
+<script>
+window.__t = 2.2; var Z = LF;
+document.getElementById("art").innerHTML = KH.DEFS + Z.DEFS + Z.tiles(-64, 190, 704, 1000) + Z.G('translate(16 262) scale(.8)', Z.shower(500, 20, 1.15, { on: 1 })) +
+  Z.hook(200, 338, 1.35) + Z.pouf(200, 515, 1.5, { rope: "up", dirty: 0 }) + Z.hookFront(200, 338, 1.35) + Z.wallDrops(16, 10, 280, 520, 560) +
+  Z.lens(390, 655, 128, Z.G('translate(180 420) scale(.72)', Z.mesh({ flakes: .5, wet: 1, bac: 1 })), 2.4);
+</script></body></html>
