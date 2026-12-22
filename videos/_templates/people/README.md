@@ -106,6 +106,9 @@ PERSON.front({ ..., outfit: { top: "shirt", tie: true, over: "labcoat", hat: nul
   same joints; `hair: "long"` (wavy hair over the shoulders, a side parting, a fringe) and `fem: true` (lashes, tinted lips,
   blush, softer shoulders, a waist, the bust, wider hips and seat, front and side), which work with any outfit, e.g.
   `{ base: "doctor", hair: "long", fem: true }`. Demo: `videos/person-demo/woman.html`. Keep it modest and clothed.
+- **A baby** (added for «جزمة البيبي»): `age: "baby", outfit: "baby"`, front and side: baby proportions (big head, short
+  chubby limbs), its own face with fine hair, bare feet with toes; `face.mouth: "cry"` and `face.tears: true` make it cry. In side view
+  `legs: [{ ..., noFoot: 1 }]` leaves the foot out when a shoe is drawn over it.
 - **A woman in a hijab** (added for a nutrition clinic's videos): `hair: "hijab"` with `fem: true` works with any outfit: the
   scarf frames the face (a band over the forehead and down the cheeks, under the chin, a fold where it turns), covers the ears,
   and falls over the neck and shoulders to the chest, front and side. Colours `hijab`, `hijabD`, `hijabL`. Presets `doctorHijab`
@@ -195,6 +198,8 @@ Clips carry arms, trunk and head. Legs come from `walkPose` (walking) and the `l
 
 | Clip | View | Movement | Length |
 |---|---|---|---|
+| `putShoe` | side | crouched, both hands forward and down, putting a shoe on a child's foot (from «جزمة البيبي») | 3.6 s |
+| `babySteps` | front | a baby's wobbly steps, legs included (made with `--legs`; use with `age: "baby"`) | 2.8 s |
 | `eatSofa` | front | seated, hand from the lap up to the mouth and back | 3.8 s |
 | `reachFridge` | side | walks up and reaches forward at chest height | 1.7 s |
 
