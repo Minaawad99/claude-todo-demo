@@ -15,3 +15,7 @@ her hair (1163-2275), tulip tea glass (141793-1070, 114579-77483), column radiat
 blood vessel layers (1284-68268, 1284-70400), skin receptors (1284-68336, 1284-70481), hand on a forearm (1150-3112), dry skin (23-2149140521).
 Wikimedia Commons, public domain: Gray's Anatomy plates 411 (biceps) and 726 (brain, side view).
 The heat patch, blister, plate, timer, jar, infrared thermometer and house were drawn without a traced picture.
+
+## Movements (measured on real people, never shown)
+Magnific stock previews: 8976133 (man gasps, hands to the head → `scaldShock`), 5945919 (`frightRecoil`), 1433617 (`washHair`),
+3407729 (`rubArmsCold`), 1748315 (`scratchForearm`), 6368136 (hand on a bath mixer: the timing of the reach and the turn, read by eye).

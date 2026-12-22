@@ -11,19 +11,22 @@ function big(x, y, txt, col, sz) { return '<text x="' + x + '" y="' + y + '" tex
 // the woman under the shower: the kit's head, large; wet hair strand by strand, foam on the crown and over the shoulders
 function showerWoman(cx, cy, s, o) { o = o || {}; var u = function (a) { return a.map(function (q) { return [cx + q[0] * s, cy + q[1] * s]; }); }, out = "";
   out += wet(u([[-14, -20], [-29, 4], [-27, 34], [-31, 70]]), 15 * s, 17 * s, 90, 31) + wet(u([[14, -20], [29, 4], [27, 34], [31, 70]]), 15 * s, 17 * s, 90, 32);
-  out += fr({ x: cx, y: cy + 166 * s, s: s, breath: .4, outfit: { base: "woman", hair: "short", colors: { shirt: "#e9b795", shirtD: "#cf9270", skin: "#e9b795", skinD: "#b9775a", skinL: "#fbe0cd", hair: "#2b1a11", hairL: "#4a3020", lip: "#c4505a" } }, face: o.face || { eyes: 0, brows: "raised", mouth: "smile" }, head: { tilt: 0 } });
+  var pose = o.pose, W = Object.assign({ x: cx, y: cy + 166 * s, s: s, breath: .4, split: !!pose, outfit: { base: "woman", hair: "short", top: pose ? "tshirt" : undefined, colors: { shirt: "#e9b795", shirtD: "#cf9270", skin: "#e9b795", skinD: "#b9775a", skinL: "#fbe0cd", hair: "#2b1a11", hairL: "#4a3020", lip: "#c4505a" } }, face: o.face || { eyes: 0, brows: "raised", mouth: "smile" }, head: { tilt: 0 } }, pose ? { arms: pose.arms } : {}), body;
+  if (pose) W.arms = MOCAP.onHead(W, pose, 1, o.nudge);
+  body = PERSON.front(W); out += body.svg;
   // the crown: locks combed back from the forehead, then falling past the ears
   [[[-3, -23], [-13, -21], [-20, -8], [-23, 14], [-25, 44]], [[3, -23], [13, -21], [20, -8], [23, 14], [25, 44]]].forEach(function (p, i) { out += wet(u(p), 9 * s, 11 * s, 80, 40 + i); });
   [[[-2, -33], [-12, -30], [-21, -18], [-25, 2], [-29, 30], [-27, 58]], [[2, -33], [12, -30], [21, -18], [25, 2], [29, 30], [27, 58]]].forEach(function (p, i) { out += wet(u(p), 11 * s, 12 * s, 90, 44 + i); });
   [[[-22, 20], [-19, 38], [-24, 54], [-19, 70]], [[22, 18], [19, 40], [25, 56], [20, 72]], [[-12, -21], [-17, -12], [-18.5, 2], [-17, 16]]].forEach(function (p, i) { out += wet(u(p), 3 * s, 2 * s, 18, 50 + i, { ragged: .3 }); });
   // both hands in the hair, working the foam
-  if (!o.bare) [-1, 1].forEach(function (m) { out += '<g transform="translate(' + (cx + m * 43 * s) + ' ' + (cy + 5 * s) + ') rotate(' + (-m * 33) + ')">' + H.thermalHand(0, 0, s * .8, m < 0 ? -1 : 1, null, { skin: "#e9b795", skinD: "#b9775a" }, 60) + '</g>'; });
+  if (pose) out += body.arms.join(""); else if (!o.bare) [-1, 1].forEach(function (m) { out += '<g transform="translate(' + (cx + m * 43 * s) + ' ' + (cy + 5 * s) + ') rotate(' + (-m * 33) + ')">' + H.thermalHand(0, 0, s * .8, m < 0 ? -1 : 1, null, { skin: "#e9b795", skinD: "#b9775a" }, 60) + '</g>'; });
   // the drops on her skin
   for (var i = 0; i < 26; i++) { var a = Z.rnd(i * 3 + 2), b = Z.rnd(i * 7 + 1), x = cx + (a - .5) * 30 * s, y = cy + (b * 46 - 14) * s; if (Math.abs(y - cy - 0) < 5 * s && Math.abs(x - cx) < 14 * s) continue; out += '<ellipse cx="' + x + '" cy="' + y + '" rx="' + (.55 * s) + '" ry="' + (.8 * s) + '" fill="#fff" fill-opacity=".45" stroke="#9a6247" stroke-width="1"/><circle cx="' + (x - .15 * s) + '" cy="' + (y - .3 * s) + '" r="' + (.2 * s) + '" fill="#fff"/>'; }
   out += H.foam(u([[-19, -26], [-14, -36], [-4, -43], [8, -42], [17, -35], [20, -26], [12, -24], [0, -27], [-10, -24]]), 230, 2.9 * s, 7);
   if (!o.bare) out += H.foam(u([[-62, 48], [-44, 40], [-30, 44], [-14, 40], [0, 43], [14, 39], [30, 44], [44, 40], [62, 48], [70, 120], [-70, 120]]), 520, 4.2 * s, 17);
   return out; }
 
+if (!window.NOPANELS) {
 // 1 hook: the hand turns the mixer all the way to hot, over-the-top detail
 panel("لو ظبطتي الدش على السخونة اللي بتحبيها…", H.wall({ damask: 200, tw: 170, th: 128, beads: 110 }) +
   '<path d="M-4 560 Q320 540 644 566 V790 H-4 Z" fill="url(#hsTub)" stroke="#2a2016" stroke-width="2.6"/><path d="M-4 574 Q320 554 644 580" stroke="#fff" stroke-width="9" fill="none"/><path d="M60 700 Q320 660 600 706 V790 H60 Z" fill="#8fa3b0" opacity=".45"/>' +
@@ -108,3 +111,5 @@ panel("أطراف أبرد، ومخ بيحب الدفا، وجلد محتاج م
 // 22 the odd fact: inside, she is slightly warmer
 panel("والأغرب: الست من جوه أدفى بحاجة بسيطة", (function () { var a = PERSON.front({ x: 170, y: 440, s: 1.75, outfit: { base: "womanCasual" }, breath: .5, face: { eyes: 1, brows: "raised", mouth: "smile" } }), b = PERSON.front({ x: 470, y: 440, s: 1.75, outfit: { base: "casual" }, breath: .5, face: { eyes: 1.1, brows: "raised", mouth: "neutral", look: [-.8, 0] } }), o = a.svg + b.svg; o += H.glow(170, 335, 100, 130, 1, 1.0) + H.glow(170, 335, 70, 90, 1, .9) + H.glow(470, 335, 84, 110, 1, .8); a.joints.wr.forEach(function (w) { o += H.glow(w[0], w[1] + 24, 46, 52, 0, 1); });
   return o + big(170, 74, "36.6°", "#c3203a", 50) + big(470, 74, "36.3°", ORG, 50) + chip(320, 762, "حرارة الجسم من جوه", INKC); })());
+
+}

@@ -198,6 +198,15 @@ Clips carry arms, trunk and head. Legs come from `walkPose` (walking) and the `l
 |---|---|---|---|
 | `eatSofa` | front | seated, hand from the lap up to the mouth and back | 3.8 s |
 | `reachFridge` | side | walks up and reaches forward at chest height | 1.7 s |
+| `scaldShock` | front | gasps, elbows fly up, both hands grip the head (shock, scalded, panic) | 3.7 s |
+| `frightRecoil` | front | standing, jumps with fright, hands to the face | 1.9 s |
+| `washHair` | front | both hands rubbing in the hair (shampoo, scratching the scalp) | 2.4 s |
+| `rubArmsCold` | front | arms crossed, hands rubbing the sleeves to warm up | 7 s |
+| `scratchForearm` | front | one hand scratches the other arm near the elbow | 1.8 s |
+
+Hands on the head: `arms: MOCAP.onHead(o, pose, w, [dx, dy])` puts each wrist where it really was beside the head, so it touches the
+kit's head too (`w` 0..1 blends it in). `split: true` in `front()` gives the arms back apart (`.arms`), to draw hair or foam between
+the body and the hands. Clips placed on scenes: `videos/hot-shower/sketch/motion.js` (test page `motion.html`, frames with `motionshot.js`).
 
 In `front()` an arm takes `elRel: [dx, dy]` (from the shoulder) or `elTo: [x, y]`: the elbow is then given, and the arm may be
 shorter than its full length because it points toward the viewer.

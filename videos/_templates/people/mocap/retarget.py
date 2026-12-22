@@ -12,6 +12,7 @@ def smooth(A, ts, sg=.075):
     return np.tensordot(K, A, 1)
 ts = np.arange(t0, t1 + 1e-6, 1 / 15); w = smooth(W, ts); im = smooth(I, ts); r = lambda v: round(float(v), 2)
 UP, FO = 74, 58; F = []
+EW = float(np.median(np.hypot(*(im[:, 7] - im[:, 8]).T)))      # the head's width in the picture; "h": each wrist from the middle of the head, in kit units
 def deg(v): return math.degrees(math.atan2(v[1], v[0]))
 if view == "side": mir = -1 if np.median(im[:, 0, 0] - im[:, [7, 8], 0].mean(1)) < 0 else 1
 for k in range(len(ts)):
@@ -23,7 +24,7 @@ for k in range(len(ts)):
             el = a[:2] / np.linalg.norm(a) * UP; wr = el + b[:2] / np.linalg.norm(b) * FO
             arms.append([r(el[0]), r(el[1]), r(wr[0]), r(wr[1]), r(deg(c[:2]))])
         ear = q[7] - q[8]; ew = np.hypot(*ear); mid = (q[7] + q[8]) / 2; sh, hp = (q[11] + q[12]) / 2, (q[23] + q[24]) / 2
-        F.append({"a": arms, "tilt": r(deg(ear)), "turn": r(np.clip((q[0][0] - mid[0]) / ew * 1.6, -1, 1)), "nod": r((q[0][1] - mid[1]) / ew), "lean": r(math.degrees(math.atan2(sh[0] - hp[0], hp[1] - sh[1])))})
+        hw = max(ew, .8 * EW); F.append({"a": arms, "h": [[r((q[h][0] - mid[0]) / hw * 36), r((q[h][1] - mid[1]) / hw * 36)] for h in (16, 15)], "tilt": r(deg(ear)), "turn": r(np.clip((q[0][0] - mid[0]) / ew * 1.6, -1, 1)), "nod": r((q[0][1] - mid[1]) / ew), "lean": r(math.degrees(math.atan2(sh[0] - hp[0], hp[1] - sh[1])))})
     else:
         A = lambda v: math.degrees(math.atan2(v[0] * mir, v[1]))    # from straight down, forward positive
         sh, hp = (q[11] + q[12]) / 2, (q[23] + q[24]) / 2; lean = math.degrees(math.atan2((sh[0] - hp[0]) * mir, hp[1] - sh[1])); arms = []

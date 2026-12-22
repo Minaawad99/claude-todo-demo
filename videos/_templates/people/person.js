@@ -614,6 +614,8 @@ function person0(o) {
   });
   // arms reaching up over the head (a stretch, a hand on the forehead) are drawn after the head
   var front = [arms[0] && arms[0].front, arms[1] && arms[1].front];
+  // split: the arms come back apart (arms: [left, right]), for hair, foam or a tool drawn between the body and the hands
+  if (o.split) return { svg: pVol(svg + headSvg, s, o), arms: armSvg.map(function (a) { return pVol(a, s, o); }), joints: J };
   svg += (front[0] ? "" : armSvg[0]) + (front[1] ? "" : armSvg[1]) + headSvg + (front[0] ? armSvg[0] : "") + (front[1] ? armSvg[1] : "");
   return { svg: pVol(svg, s, o), joints: J };
 }

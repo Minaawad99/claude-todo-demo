@@ -106,7 +106,7 @@ function mixer(x, y, s, o) { o = o || {}; var out = "";
   var lv = cp(lev) + clipTo(lev, blob([[301, 165], [318, 160], [340, 157], [360, 159], [364, 167], [346, 171], [328, 173], [310, 170]], "#4d555b", 1) + line([[304, 163], [330, 159], [356, 159]], "#dfe4e7", 1.6) + blob([[336, 175], [343, 174], [343, 192], [336, 190]], "#fff", .95) + blob([[345, 174], [354, 173], [353, 192], [346, 193]], "#15181b", .9) + line([[312, 172], [330, 174], [346, 173], [362, 169]], "#fff", 2.2));
   out += G("rotate(" + ang + " 348 180)", lv) + '<circle cx="346" cy="199" r="5.4" fill="#cfd6da" stroke="' + INK + '" stroke-width="1.3"/><circle cx="344.4" cy="197.4" r="1.8" fill="#fff"/>' +
     '<path d="M336 206 A11 11 0 0 1 346 201" stroke="#2f6fb5" stroke-width="3" fill="none"/><path d="M347 201 A11 11 0 0 1 357 205" stroke="#d6321f" stroke-width="3" fill="none"/>';
-  if (o.hand) out += mixHand();
+  if (o.hand) out += G("translate(" + (o.hx || 0) + " " + (o.hy || 0) + ") rotate(" + (o.hr || 0) + " 300 175)", G("rotate(" + ang + " 348 180)", mixHand()));
   return place(x - 340 * s, y - 200 * s, s, out); }
 function stream() { var o = '<path d="M333 249 Q337 300 334 420 L345 420 Q343 300 346 249 Z" fill="#cfe5f3" opacity=".8" stroke="#5f86a8" stroke-width=".8"/>', t = now(); for (var i = 0; i < 7; i++) o += '<path d="M' + f(335 + i * 1.6) + ' 250 Q' + f(337.4 + i * .9) + ' 310 ' + f(335.4 + i * 1.4) + ' 420" stroke="' + (i % 3 === 1 ? "#6b93b4" : "#fff") + '" stroke-width="' + (i % 3 === 1 ? .8 : 1.3) + '" fill="none" stroke-dasharray="' + (14 + i * 3) + ' ' + (3 + i) + '" stroke-dashoffset="' + f(-t * 130 - i * 9) + '"/>'; return o; }
 function mixHand() { var SK = "#e9b795", SD = "#b9775a", o = "";
