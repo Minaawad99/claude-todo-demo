@@ -473,10 +473,11 @@ function person0(o) {
   // ── trunk: sweater with ribbed hem, crew collar, side folds; the trousers' waist under the hem ──
   var wy = 7 + br * .3;
   if (OF.fem) {   // a woman's hips: wider below a slimmer waist, flowing into the thighs (filled, outlined only on the outer curves)
-    var hipF = [T(12, -35), T(-4, -43), T(-22, -47.5), T(-42, -46), T(-60, -42), T(-84, -33.5), T(-70, -14), T(-40, -2), T(-40, 2), T(-70, 14), T(-84, 33.5), T(-60, 42), T(-42, 46), T(-22, 47.5), T(-4, 43), T(12, 35)];
+    var seated = [0, 1].every(function (i) { return Math.hypot(legs.k[i][0], legs.k[i][1]) < 60; });   // seated: the hips end at the lap, the thighs come forward over them
+    var hipF = seated ? [T(12, -35), T(0, -40), T(-12, -42), T(-22, -34), T(-16, 0), T(-22, 34), T(-12, 42), T(0, 40), T(12, 35)] : [T(12, -35), T(-4, -43), T(-22, -47.5), T(-42, -46), T(-60, -42), T(-84, -33.5), T(-70, -14), T(-40, -2), T(-40, 2), T(-70, 14), T(-84, 33.5), T(-60, 42), T(-42, 46), T(-22, 47.5), T(-4, 43), T(12, 35)];
     svg += '<path d="' + pPath(hipF, true) + '" fill="' + c.pants + '"/>';
-    [-1, 1].forEach(function (sd) { svg += '<path d="' + pPath([T(12, sd * 35), T(-4, sd * 43), T(-22, sd * 47.5), T(-42, sd * 46), T(-60, sd * 42), T(-84, sd * 33.5)], false) + '" stroke="' + INK + '" stroke-width="' + f(2.3 * s) + '" fill="none" stroke-linecap="round"/>'; });
-    svg += pLine([T(-10, 0), T(-40, 0)], INK, 1.8 * s) + pLine([T(-14, -26), T(-30, -34)], c.pantsD, 1.2 * s) + pLine([T(-14, 26), T(-30, 34)], c.pantsD, 1.2 * s);
+    [-1, 1].forEach(function (sd) { svg += '<path d="' + pPath(seated ? [T(12, sd * 35), T(0, sd * 40), T(-11, sd * 42)] : [T(12, sd * 35), T(-4, sd * 43), T(-22, sd * 47.5), T(-42, sd * 46), T(-60, sd * 42), T(-84, sd * 33.5)], false) + '" stroke="' + INK + '" stroke-width="' + f(2.3 * s) + '" fill="none" stroke-linecap="round"/>'; });
+    svg += pLine([T(-10, 0), T(seated ? -15 : -40, 0)], INK, 1.8 * s) + pLine([T(-14, -26), T(-30, -34)], c.pantsD, 1.2 * s) + pLine([T(-14, 26), T(-30, 34)], c.pantsD, 1.2 * s);
   } else
   svg += '<path d="' + pPath([T(-8, -40), T(10, -38), T(10, 38), T(-8, 40), T(-16, 0)], true) + '" fill="' + c.pants + '" stroke="' + INK + '" stroke-width="' + f(2.2 * s) + '"/>';
   var tor = [T(wy, -37), T(30, -33 - br * .3), T(70, -38 - br * .4), T(96, -42), T(hSh - 2, -45 + 2 * sl), T(hSh + 5.5, -28), T(hNeck + 2, -13), T(hNeck + 2, 13), T(hSh + 5.5, 28), T(hSh - 2, 45 - 2 * sl), T(96, 42), T(70, 38 + br * .4), T(30, 33 + br * .3), T(wy, 37)];
@@ -550,13 +551,18 @@ function person0(o) {
     // straight: a reaching arm (a stretch overhead) is one straight line from the shoulder through the elbow to the wrist
     if (A.straight) { var rdx = tg[0] - sp[0], rdy = tg[1] - sp[1], rdl = Math.hypot(rdx, rdy) || 1; tg = [sp[0] + rdx / rdl * 132 * TP.arm * s, sp[1] + rdy / rdl * 132 * TP.arm * s]; }
     var el = A.straight ? [sp[0] + (tg[0] - sp[0]) * 74 / 132, sp[1] + (tg[1] - sp[1]) * 74 / 132] : pIK(sp, tg, 74 * TP.arm * s, 58 * TP.arm * s, A.bend == null ? -sd : A.bend), dx = tg[0] - el[0], dy = tg[1] - el[1], dl = Math.hypot(dx, dy) || 1, wr = [el[0] + dx / dl * Math.min(dl, 58 * TP.arm * s), el[1] + dy / dl * Math.min(dl, 58 * TP.arm * s)];
+    // measured pose (motion capture): the elbow is given too, and both parts of the arm may look shorter, as an arm that comes toward
+    // us or goes away from us really does
+    var eg = A.elTo || (A.elRel ? [sp[0] + A.elRel[0] * s, sp[1] + A.elRel[1] * s] : null);
+    if (eg) { el = eg; dx = tg[0] - el[0]; dy = tg[1] - el[1]; dl = Math.hypot(dx, dy) || 1; wr = [tg[0], tg[1]]; }
     J.sh.push(sp); J.el.push(el); J.wr.push(wr);
-    var cuff = [wr[0] - dx / dl * 8 * s, wr[1] - dy / dl * 8 * s], sp0 = [sp[0] - sd * 3 * s, sp[1] - 4 * s];
+    var cb = Math.min(8 * s, dl * .4), cuff = [wr[0] - dx / dl * cb, wr[1] - dy / dl * cb], sp0 = [sp[0] - sd * 3 * s, sp[1] - 4 * s];
     var ang1 = Math.atan2(el[1] - sp[1], el[0] - sp[0]), ang2 = Math.atan2(dy, dx), bendA = Math.abs(((ang2 - ang1 + 3 * Math.PI) % (2 * Math.PI)) - Math.PI);
     var ux = el[0] - sp[0], uy = el[1] - sp[1], ul = Math.hypot(ux, uy) || 1; ux /= ul; uy /= ul;
     var RZ = Math.max(0, Math.min(1, (.3 - uy) / .8)), Z2 = function (x0, x1) { return x0 + (x1 - x0) * RZ; };   // RZ: how far the arm is raised (0 hanging, 1 up), the shoulder rises with it
     var nx0 = sd > 0 ? uy : -uy, ny0 = sd > 0 ? -ux : ux, N0 = T(hSh + 5.5 + 1.5 * RZ, sd * (28 + 2 * RZ));   // across the arm toward its outer (deltoid) side; N0 on the slope of the shoulder
-    var Q = function (a, b) { return [sp[0] + (nx0 * a + ux * b) * s, sp[1] + (ny0 * a + uy * b) * s]; };
+    var FS = Math.min(1, ul / (62 * s));   // a foreshortened upper arm: the sleeve's cap shortens with it
+    var Q = function (a, b) { b *= FS; return [sp[0] + (nx0 * a + ux * b) * s, sp[1] + (ny0 * a + uy * b) * s]; };
     var ap = [Q(0, 9), L2p(sp, el, .3, 0), L2p(sp, el, .75, 0), el, L2p(el, cuff, .35, 0), cuff], aw = [25.5 * s, 24.5 * s, 21.5 * s, 20.5 * s, 20 * s, 16.5 * s];
     var coat = OF.over === "labcoat", sc = coat ? c.coat : c.shirt, scD = coat ? c.coatD : c.shirtD, sleeve;
     if (OF.top === "tshirt" && !coat) {   // bare arm, the short sleeve over its top
@@ -661,6 +667,14 @@ function personSide0(o) {
   var torso = fr.concat(bk).map(function (q) { return T(q[0], q[1]); });
   var seat = OF.fem ? '<path d="' + pPath([T(18, -27), T(2, -33), T(-16, -38), T(-36, -36), T(-54, -27), T(-66, -14), T(-60, 6), T(-10, 10), T(14, 2)], true) + '" fill="' + c.pants + '"/>' +   // the seat: filled, outlined only along the back curve
       '<path d="' + pPath([T(2, -31), T(-16, -38), T(-36, -36), T(-54, -27), T(-66, -14)], false) + '" stroke="' + INK + '" stroke-width="2.3" fill="none" stroke-linecap="round"/>' + pLine([T(-24, -32), T(-46, -26)], c.pantsD, 1.2) : "";
+  // the seat flows into the near thigh: a trouser-coloured patch hides the thigh's top edge, and its back curve swings with the hip
+  var hipA = legs[0] ? legs[0].hip || 0 : 0, seatOn = OF.fem && Math.abs(hipA) < 50, hipPatch = "";
+  if (seatOn) {
+    var HS = function (h, x) { var q = T(h, x), k2 = Math.max(0, Math.min(1, (-h - 8) / 52)), k1 = Math.min(1, k2 * 2); q = [q[0] + (x - q[0]) * k1, q[1] + (-h - q[1]) * k1]; var a2 = -hipA * k2 * Math.PI / 180, dy = q[1] - 2; return [q[0] * Math.cos(a2) - dy * Math.sin(a2), 2 + q[0] * Math.sin(a2) + dy * Math.cos(a2)]; };
+    var bkC = [HS(4, -30.5), HS(-10, -35), HS(-26, -36.5), HS(-42, -33), HS(-56, -26.5), HS(-70, -20.5), HS(-84, -15.8), HS(-92, -13)];
+    hipPatch = '<path d="' + pPath(bkC.concat([HS(-92, -6), HS(-60, 8), HS(-30, 12), HS(6, 14)]), true) + '" fill="' + c.pants + '"/><path d="' + pPath(bkC, false) + '" stroke="' + INK + '" stroke-width="2.3" fill="none" stroke-linecap="round"/>' +
+      pLine([HS(-6, 14), HS(-20, 22)], c.pantsD, 1.2) + '<path d="' + pPath([HS(-14, -27), HS(-34, -27), HS(-52, -21)], false) + '" stroke="' + c.pantsD + '" stroke-width="5" fill="none" opacity=".4" stroke-linecap="round"/>';
+  }
   var trunk = '<path d="' + pPath(torso, true) + '" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="2.4"/>';
   trunk += '<path d="' + pPath([T(112, -16), T(86, -20), T(60, -15), T(30, -18), T(8, -22), T(8, -10), T(40, -8), T(80, -10)], true) + '" fill="' + c.shirtD + '" opacity=".45"/>';
   trunk += '<path d="' + pPath([T(2, 27), T(10, 27.5), T(10, -28), T(1, -28)], false) + '" stroke="' + INK + '" stroke-width="1.8" fill="none"/>';
@@ -757,7 +771,7 @@ function personSide0(o) {
     part.arm[i] = g; if (!i) { J.wrist = wr; J.elbow = el; }
   });
   var coatSvg = OF.over === "labcoat" ? '<path d="' + pPath([T(121, -14), T(121, 16), T(96, 34), T(30, 32), T(-66, 38), T(-68, -34), T(30, -32), T(96, -30)], true) + '" fill="' + c.coat + '" stroke="' + INK + '" stroke-width="2.2"/>' + pLine([T(112, 18), T(70, 30), T(60, 33)], c.coatD, 2) + pLine([T(-10, 30), T(-60, 34)], c.coatD, 1.3) : "";
-  var body = part.arm[1] + part.leg[1] + seat + trunk + part.leg[0] + coatSvg + neck + head + part.arm[0];
+  var body = part.arm[1] + part.leg[1] + (seatOn ? part.leg[0] + hipPatch + trunk : seat + trunk + part.leg[0]) + coatSvg + neck + head + part.arm[0];
   var s = o.s || 1, dir = o.dir || 1;
   J.toLocal = function (p) { return p; };
   var tr = "translate(" + f(o.x) + " " + f(o.y) + ") rotate(" + f(o.rot || 0) + ") scale(" + f(s * dir) + " " + f(s) + ")";

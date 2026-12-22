@@ -170,3 +170,18 @@ in its cartoon mode, never another way of drawing people:
 - **A new skill:** load `person.js` and follow these rules from the first episode.
 
 When a pose is missing, add it to `person.js` (and to the demo) so every skill gets it. Don't draw a person any other way.
+
+## Real movements (`mocap/`)
+
+Joints look wrong when a pose is guessed, so an acted gesture comes from a real person filmed doing it:
+
+1. Find a clip of the action (stock preview or our own recording). It is only measured, never shown.
+2. `python -I mocap/extract.py NAME` (from a work folder with `v/NAME.mp4` and `models/pose.task`) reads the body's 33 joints in 3D from every frame (MediaPipe Pose, the heavy model).
+3. `python mocap/retarget.py in.json name front|side t0 t1 mocap/clips.js` turns them into the kit's own joints.
+4. In the page load `mocap/mocap.js` and `mocap/clips.js`, then `MOCAP.pose("eatSofa", t, ["relaxed", "relaxed"])` gives
+   `{lean, head, arms}` for `PERSON.front()` (or `PERSON.side()` for a side clip). Correct the contact by hand: finger tips on
+   the mouth, on the handle, in the bag.
+
+Clips so far: `eatSofa` (front, hand from the lap to the mouth and back), `reachFridge` (side, walks up and reaches forward).
+In `front()` an arm takes `elRel: [dx, dy]` (from the shoulder) or `elTo: [x, y]`: the elbow is then given, and the arm may be
+shorter than its full length because it points toward the viewer.
