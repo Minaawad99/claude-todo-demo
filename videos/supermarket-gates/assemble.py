@@ -76,7 +76,7 @@ lines_t = [[TL[i]['start'], TL[i + 1]['start'] if i < 2 else HOOK_END] for i in 
 def cap(i, k):
     im = np.asarray(Image.open(os.path.join(HC, 'L%d_%d.png' % (i, k))).convert('RGBA'), dtype=np.float32)
     return im[..., :3], im[..., 3:] / 255
-CY = 960 - 300   # the caption card sits over the seam of the split screen
+CY = 1330   # captions low on the frame (text ends near y 1760, above the apps' own buttons), clear of the man's face and the gates' lights
 def hook_caps(t, img):
     for i, (s, e) in enumerate(lines_t):
         if not (s - 0.05 <= t < e): continue

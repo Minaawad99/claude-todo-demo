@@ -11,6 +11,7 @@ frames = np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)
 ease = lambda u: 1 - (1 - min(max(u, 0), 1)) ** 3
 def crop(img, cx, cy, w):                      # w wide, 9:8 box (one half of the screen)
     h = w * 8 / 9
+    cx, cy = min(max(cx, w / 2), W - w / 2), min(max(cy, h / 2), H - h / 2)   # stay inside the picture: no black strip at the edge
     return img.crop((cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)).resize((W, H // 2), Image.LANCZOS)
 p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}',
                       '-r', str(FPS), '-i', '-', '-i', src, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264',
