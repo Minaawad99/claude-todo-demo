@@ -197,6 +197,7 @@ Clips carry arms, trunk and head. Legs come from `walkPose` (walking) and the `l
 |---|---|---|---|
 | `eatSofa` | front | seated, hand from the lap up to the mouth and back | 3.8 s |
 | `reachFridge` | side | walks up and reaches forward at chest height | 1.7 s |
+| `coughFist` | front | seated, a cough into the right fist, head turned, trunk leaning. On the front view pin the wrist on the mouth with `front: true` (see `cough()` in `videos/quit-smoking/sketch/panels.js`) | 6.4 s |
 
 In `front()` an arm takes `elRel: [dx, dy]` (from the shoulder) or `elTo: [x, y]`: the elbow is then given, and the arm may be
 shorter than its full length because it points toward the viewer.
