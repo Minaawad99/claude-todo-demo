@@ -17,7 +17,7 @@
              rot: hand angle in deg (default: along the forearm), palm: true to show the palm}
      o.head: {tilt (deg), turn (-1..1, three-quarter turn), nod (0..1, chin to chest)}
      o.face: {eyes (0 closed .. 1 open, 1.25 wide), look [dx, dy] (-1..1), brows: "neutral" | "raised" | "worried" | "angry",
-             mouth: "neutral" | "smile" | "grin" | "open" | "o" | "frown" | "yawn", tired: bool}
+             mouth: "neutral" | "smile" | "grin" | "open" | "o" | "frown" | "yawn" | "scream", tired: bool}
      o.colors: {shirt, shirtD, pants, pantsD, hair, skin, skinD, socks}
    returns {svg, joints}: joints has the shoulder, elbow, wrist, hip, knee, ankle points and the head centre. */
 (function () {
@@ -31,7 +31,7 @@ function lerp(a, b, k) { return a + (b - a) * k; }
 function G(tr, inner, op) { return '<g' + (tr ? ' transform="' + tr + '"' : "") + (op != null && op < 1 ? ' opacity="' + op.toFixed(3) + '"' : "") + '>' + inner + '</g>'; }
 function R(x, y, w, h, fill, sw, rx, ex) { return '<rect x="' + f(x) + '" y="' + f(y) + '" width="' + f(w) + '" height="' + f(h) + '"' + (rx ? ' rx="' + rx + '"' : "") + ' fill="' + fill + '" stroke="' + INK + '" stroke-width="' + (sw == null ? 2 : sw) + '"' + (ex || "") + '/>'; }
 // outfits: the body never changes, the clothes follow the topic. o.outfit = a preset name or {base, top, over, tie, epaulettes, hat, feet, colors}
-//   top: "sweater" (ribbed) | "tshirt" (short sleeves) | "shirt" (collar, buttons, cuffs) · vneck, pocket (scrubs) · over: "labcoat" | "vest" (hi-vis) | "apron" | "xray" (lead X-ray apron)
+//   top: "sweater" (ribbed) | "tshirt" (short sleeves) | "shirt" (collar, buttons, cuffs) · vneck, pocket (scrubs) · over: "labcoat" | "vest" (hi-vis) | "apron" | "xray" (lead X-ray apron) | "robe" (terry bathrobe, with top: "robe")
 //   hat: "hardhat" | "cap" | "pilot" · feet: "socks" | "shoes" | "boots" · tie, epaulettes: true · hair: "long" · fem: true (lashes, lips)
 var OUTFITS = {
   home:   { top: "sweater", feet: "socks" },
@@ -47,6 +47,8 @@ var OUTFITS = {
   // a woman in a hijab (hair: "hijab" works with any outfit: the scarf frames the face, covers the ears, neck and shoulders; colours hijab, hijabD, hijabL)
   doctorHijab: { top: "shirt", over: "labcoat", feet: "shoes", hair: "hijab", fem: true, colors: { shirt: "#e9eef2", shirtD: "#c3cdd6", pants: "#3d4656", pantsD: "#2b3240", lip: "#b8545c", hijab: "#7c93ab", hijabD: "#5c738c", hijabL: "#a9bccf" } },
   womanHijab: { top: "sweater", feet: "shoes", hair: "hijab", fem: true, colors: { shirt: "#c98f86", shirtD: "#a87068", pants: "#4b5a6e", pantsD: "#38445a", lip: "#b8545c", hijab: "#d8c3a5", hijabD: "#b39d7f", hijabL: "#efe2cc" } },
+  robe: { top: "robe", over: "robe", feet: "shoes", colors: { shirt: "#f7f4ec", shirtD: "#cfc8b8", pants: "#e0a98a", pantsD: "#c07f62", shoes: "#4a6f8a" } },   // a bathrobe, bare shins, slippers
+  womanRobe: { top: "robe", over: "robe", feet: "shoes", hair: "long", fem: true, colors: { shirt: "#f4e3e0", shirtD: "#d3aeaa", pants: "#e0a98a", pantsD: "#c07f62", shoes: "#b8545c", hair: "#3b2519", hairL: "#7a5238", lip: "#b8545c" } },
   womanCasual: { top: "tshirt", feet: "shoes", hair: "long", fem: true, colors: { shirt: "#e9d6c3", shirtD: "#c9b29c", pants: "#5a6b80", pantsD: "#435266", hair: "#3b2519", hairL: "#7a5238", lip: "#b8545c" } }
 };
 function pOutfit(o, c) {
@@ -298,6 +300,7 @@ function pHead(hc, s, rot, o, c) {
     open: '<ellipse cx="' + f(mx) + '" cy="' + f(my + 1.5) + '" rx="4.2" ry="3.2" fill="#5a2a22" stroke="' + INK + '" stroke-width="1.6"/><path d="M' + f(mx - 2.6) + ' ' + f(my + 3.5) + ' q2.6 -1.6 5.2 0" fill="' + PSN.lip + '"/>',
     o: '<ellipse cx="' + f(mx) + '" cy="' + f(my + 1.6) + '" rx="2.6" ry="3.4" fill="#5a2a22" stroke="' + INK + '" stroke-width="1.6"/>',
     frown: '<path d="M' + f(mx - 5) + ' ' + f(my + 1.6) + ' Q' + f(mx) + ' ' + f(my - 2) + ' ' + f(mx + 5) + ' ' + f(my + 1.4) + '" stroke="' + INK + '" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+    scream: '<path d="M' + f(mx - 6.6) + ' ' + f(my - 3) + ' Q' + f(mx) + ' ' + f(my - 5.4) + ' ' + f(mx + 6.6) + ' ' + f(my - 3) + ' Q' + f(mx + 7) + ' ' + f(my + 8.4) + ' ' + f(mx) + ' ' + f(my + 9.6) + ' Q' + f(mx - 7) + ' ' + f(my + 8.4) + ' ' + f(mx - 6.6) + ' ' + f(my - 3) + ' Z" fill="#4a1a16" stroke="' + INK + '" stroke-width="1.5"/><path d="M' + f(mx - 5.6) + ' ' + f(my - 2.8) + ' Q' + f(mx) + ' ' + f(my - 4.6) + ' ' + f(mx + 5.6) + ' ' + f(my - 2.8) + ' L' + f(mx + 5) + ' ' + f(my - .4) + ' Q' + f(mx) + ' ' + f(my - 1.6) + ' ' + f(mx - 5) + ' ' + f(my - .4) + ' Z" fill="#fff"/><path d="M' + f(mx - 4.4) + ' ' + f(my + 6.4) + ' Q' + f(mx) + ' ' + f(my + 2.4) + ' ' + f(mx + 4.4) + ' ' + f(my + 6.4) + ' Q' + f(mx) + ' ' + f(my + 10) + ' ' + f(mx - 4.4) + ' ' + f(my + 6.4) + ' Z" fill="#c9605a"/>',
     yawn: '<ellipse cx="' + f(mx) + '" cy="' + f(my + 2.8) + '" rx="5" ry="6.2" fill="#5a2a22" stroke="' + INK + '" stroke-width="1.7"/><path d="M' + f(mx - 3) + ' ' + f(my + 6.6) + ' q3 -2.2 6 0" fill="' + PSN.lip + '"/><path d="M' + f(mx - 3.4) + ' ' + f(my - 2) + ' h6.8" stroke="#fff" stroke-width="1.4"/>'
   };
   g += M[mo] || M.neutral;
@@ -362,6 +365,7 @@ function pToonFace(fc, X, c, tr, FEM, st) {
     grin: openM(7, -2.2, 7.6, true), open: openM(3.8, -1.2, 5.2, false),
     o: '<ellipse cx="' + f(mx) + '" cy="' + f(my + 1.6) + '" rx="2.3" ry="2.9" fill="' + DK + '" stroke="' + EK + '" stroke-width="1.5"/>',
     frown: '<path d="M' + f(mx - 4.4) + ' ' + f(my + 1.8) + ' Q' + f(mx) + ' ' + f(my - 1.6) + ' ' + f(mx + 4.4) + ' ' + f(my + 1.8) + '" stroke="' + EK + '" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+    scream: openM(6.4, -3, 10, true),
     yawn: openM(4.6, -2.4, 9, false)
   };
   g += M[mo] || M.neutral;
@@ -533,6 +537,20 @@ function person0(o) {
     [36, 66].forEach(function (h) { svg += '<path d="M' + [T(h + 4, sd * 5), T(h + 4, sd * 39), T(h - 4, sd * 39), T(h - 4, sd * 5)].map(function (p) { return f(p[0]) + " " + f(p[1]); }).join(" L") + ' Z" fill="' + c.reflect + '" stroke="' + INK + '" stroke-width="' + f(1.1 * s) + '"/>'; });
   });
   if (OF.over === "apron") svg += '<path d="' + pPath([T(104, -20), T(104, 20), T(60, 28), T(-64, 36), T(-64, -36), T(60, -28)], true) + '" fill="' + c.apron + '" stroke="' + INK + '" stroke-width="' + f(2 * s) + '"/>' + pLine([T(104, -18), T(hNeck - 4, -12)], INK, 1.6 * s) + pLine([T(104, 18), T(hNeck - 4, 12)], INK, 1.6 * s) + pLine([T(20, -38), T(20, 38)], c.apronD, 3 * s);
+  if (OF.over === "robe") {   // a terry bathrobe: wrapped front to mid-thigh, a V of bare chest, a wide shawl collar, a tied belt, looped pile
+    var vB = OF.fem ? 92 : 70, rh = -74;
+    svg += '<path d="' + pPath([T(34, -34), T(4, -42), T(-30, -48), T(rh, -52), T(rh - 3, 0), T(rh, 52), T(-30, 48), T(4, 42), T(34, 34)], true) + '" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="' + f(2.3 * s) + '"/>';
+    svg += '<path d="' + pPath([T(30, 20), T(-20, 26), T(rh + 4, 30), T(rh + 4, 48), T(-30, 45), T(30, 32)], true) + '" fill="' + c.shirtD + '" opacity=".5"/>';
+    for (var pi = 0; pi < 260; pi++) { var ph2 = Math.sin(pi * 127.1) * 43758.5453, px2 = (ph2 - Math.floor(ph2)) * 2 - 1, py2 = Math.sin(pi * 311.7) * 23421.631; py2 -= Math.floor(py2); var hh = lerp(rh + 5, 108, py2), q2 = T(hh, px2 * (hh > 30 ? 33 : 44));
+      svg += '<path d="M' + f(q2[0]) + ' ' + f(q2[1]) + ' q' + f(1.2 * s) + ' ' + f(1.6 * s) + ' ' + f(2.4 * s) + ' 0" stroke="' + c.shirtD + '" stroke-width="' + f(.7 * s) + '" fill="none" opacity=".75"/>'; }
+    svg += '<path d="M' + [T(hNeck + 3, -12), T(hNeck + 3, 12), T(vB, 1)].map(function (p) { return f(p[0]) + " " + f(p[1]); }).join(" L") + ' Z" fill="' + c.skin + '"/><path d="' + pPath([T(hNeck - 3, -9), T(hNeck - 7, -2), T(hNeck - 7, 2), T(hNeck - 3, 9)], false) + '" stroke="' + c.skinD + '" stroke-width="' + f(1.4 * s) + '" fill="none"/>';
+    svg += pLine([T(vB, 1), T(34, 9), T(rh, 16)], INK, 1.5 * s);
+    [1, -1].forEach(function (sd) {
+      svg += '<path d="' + pPath([T(hNeck + 8, sd * 11), T(hNeck + 6, sd * 19), T(100, sd * 21), T(vB + 2, sd * 13), T(36, -sd * 1 + 6), T(36, -sd * 6 + 6), T(vB, -sd * 1), T(104, sd * 9)], true) + '" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="' + f(1.9 * s) + '" stroke-linejoin="round"/>' +
+        pLine([T(hNeck + 2, sd * 17), T(100, sd * 18), T(vB, sd * 10)], c.shirtD, 1.3 * s); });
+    svg += '<path d="' + pPath([T(39, -35), T(40, 0), T(39, 35), T(28, 35), T(29, 0), T(28, -35)], true) + '" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="' + f(2 * s) + '"/>' + pLine([T(33, -32), T(34, 0), T(33, 32)], c.shirtD, 1.2 * s);
+    svg += '<path d="' + pPath([T(30, 2), T(4, -8), T(-20, -10), T(-20, -3), T(4, -1), T(30, 9)], true) + '" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="' + f(1.7 * s) + '"/><path d="' + pPath([T(30, 4), T(10, 12), T(-10, 15), T(-10, 22), T(10, 19), T(30, 11)], true) + '" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="' + f(1.7 * s) + '"/><path d="' + pPath([T(41, 0), T(41, 11), T(27, 11), T(27, 0)], true) + '" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="' + f(1.8 * s) + '"/>';
+  }
   if (OF.over === "labcoat") [-1, 1].forEach(function (sd) {   // an open white coat to mid-thigh: panel, lapel, pocket
     var pan = [T(hSh + 4, sd * 44), T(hNeck + 2, sd * 15), T(86, sd * 9), T(-66, sd * 12), T(-68, sd * 48), T(40, sd * 46), T(96, sd * 46)];
     svg += '<path d="' + pPath(pan, true) + '" fill="' + c.coat + '" stroke="' + INK + '" stroke-width="' + f(2.2 * s) + '"/>';
@@ -743,6 +761,7 @@ function personSide0(o) {
   var M = { neutral: '<path d="M18 14.6 L22.6 14.4" stroke="' + FK + '" stroke-width="1.5" stroke-linecap="round"/>', smile: '<path d="M17 13.2 Q19.5 15.6 22.8 14.2" stroke="' + FK + '" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
     grin: '<path d="M16.8 13 Q19.5 17.4 22.9 14 Z" fill="#fff" stroke="' + FK + '" stroke-width="1.4"/>', open: '<path d="M18.5 13.6 Q22.8 13 22.8 14.6 Q22.4 17.6 19 17 Z" fill="#5a2a22" stroke="' + FK + '" stroke-width="1.4"/>',
     o: '<ellipse cx="21.6" cy="15" rx="1.6" ry="2.3" fill="#5a2a22" stroke="' + FK + '" stroke-width="1.3"/>', frown: '<path d="M17.5 15.6 Q20 13.6 22.6 14.6" stroke="' + FK + '" stroke-width="1.5" fill="none" stroke-linecap="round"/>',
+    scream: '<path d="M16.6 10.4 Q23.8 9.4 24.2 12.6 Q23.6 22.4 17.4 21 Z" fill="#4a1a16" stroke="' + FK + '" stroke-width="1.5"/><path d="M17.4 11.2 L23.4 10.8 L23.4 12.8 L17.6 13.2 Z" fill="#fff"/>',
     yawn: '<path d="M18 12.8 Q23.6 12 23.6 14.8 Q23 20.6 18.6 19.4 Z" fill="#5a2a22" stroke="' + FK + '" stroke-width="1.5"/>' };
   h += M[mo] || M.neutral;
   h += pHat(OF.hat, c, true);
@@ -770,7 +789,7 @@ function personSide0(o) {
     g = G("", pHand([wr[0] - Math.cos(ha) * 1, wr[1] - Math.sin(ha) * 1], ha, A.hand || "relaxed", -1, 1, i ? Object.assign({}, c, { skin: c.skinD }) : c, false)) + g;
     part.arm[i] = g; if (!i) { J.wrist = wr; J.elbow = el; }
   });
-  var coatSvg = OF.over === "labcoat" ? '<path d="' + pPath([T(121, -14), T(121, 16), T(96, 34), T(30, 32), T(-66, 38), T(-68, -34), T(30, -32), T(96, -30)], true) + '" fill="' + c.coat + '" stroke="' + INK + '" stroke-width="2.2"/>' + pLine([T(112, 18), T(70, 30), T(60, 33)], c.coatD, 2) + pLine([T(-10, 30), T(-60, 34)], c.coatD, 1.3) : "";
+  var coatSvg = OF.over === "robe" ? '<path d="' + pPath([T(118, -14), T(118, 14), T(96, 32), T(34, 30), T(-20, 36), T(-74, 42), T(-76, -38), T(-20, -40), T(30, -32), T(96, -30)], true) + '" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="2.2"/>' + '<path d="' + pPath([T(39, -33), T(39, 32), T(28, 32), T(28, -34)], true) + '" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="2"/>' + pLine([T(120, 6), T(104, 22), T(74, 31)], c.shirtD, 6) + pLine([T(-10, 28), T(-66, 34)], c.shirtD, 1.3) : OF.over === "labcoat" ? '<path d="' + pPath([T(121, -14), T(121, 16), T(96, 34), T(30, 32), T(-66, 38), T(-68, -34), T(30, -32), T(96, -30)], true) + '" fill="' + c.coat + '" stroke="' + INK + '" stroke-width="2.2"/>' + pLine([T(112, 18), T(70, 30), T(60, 33)], c.coatD, 2) + pLine([T(-10, 30), T(-60, 34)], c.coatD, 1.3) : "";
   var body = part.arm[1] + part.leg[1] + (seatOn ? part.leg[0] + hipPatch + trunk : seat + trunk + part.leg[0]) + coatSvg + neck + head + part.arm[0];
   var s = o.s || 1, dir = o.dir || 1;
   J.toLocal = function (p) { return p; };
@@ -886,7 +905,7 @@ function sFace(fc, c, tr, fem, nod) {
     return t + '</g><path d="' + d + '" fill="none" stroke="' + L + '" stroke-width="2.6" stroke-linejoin="round"/>'; };
   g += ({
     smile: '<path d="M' + f(mx - 12) + ' ' + f(my - 1) + ' Q' + f(mx) + ' ' + f(my + 11) + ' ' + f(mx + 12) + ' ' + f(my - 1) + '" stroke="' + L + '" stroke-width="3.4" fill="none" stroke-linecap="round"/>',
-    grin: D(15, -3, 15, true), open: D(8, -2, 9, false), yawn: D(9, -4, 15, false),
+    grin: D(15, -3, 15, true), open: D(8, -2, 9, false), yawn: D(9, -4, 15, false), scream: D(12, -5, 17, true),
     o: '<ellipse cx="' + f(mx) + '" cy="' + f(my + 3) + '" rx="5" ry="6.4" fill="' + M + '" stroke="' + L + '" stroke-width="2.4"/>',
     neutral: sTube([mx - 8, my + 2], [mx + 8, my + 2], L, 3.2),
     frown: '<path d="M' + f(mx - 10) + ' ' + f(my + 6) + ' Q' + f(mx) + ' ' + f(my - 3) + ' ' + f(mx + 10) + ' ' + f(my + 6) + '" stroke="' + L + '" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
