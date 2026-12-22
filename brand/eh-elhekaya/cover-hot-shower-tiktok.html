@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>TikTok cover — الدش المولع</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Noto+Sans+Arabic:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  /* text style: cover-text-template.html */
+  body { margin: 0; background: #000; }
+  .cover { position: relative; width: 540px; height: 960px; overflow: hidden; background: #15171d; }
+  .art { position: absolute; left: 0; top: 0; width: 540px; height: 960px; }
+  .fade { position: absolute; left: 0; right: 0; }
+  .t { position: absolute; left: 20px; right: 20px; margin: 0; text-align: center; font-family: 'Lalezar'; color: #fff; text-shadow: 0 3px 0 #0008, 0 4px 14px #000a; }
+  .y { color: #f2c230; }
+  .pill { position: absolute; left: 50%; transform: translateX(-50%); top: 86px; padding: 3px 24px 6px; border-radius: 22px; background: #1e2027e6; border: 1.5px solid #ffffff2e; font: 800 15px 'Noto Sans Arabic'; color: #fff; white-space: nowrap; }
+  .box { position: absolute; left: 38px; right: 38px; top: 890px; padding: 8px 10px 12px; border-radius: 16px; background: #fff; text-align: center; font: 26px 'Lalezar'; color: #1b1b1f; box-shadow: 0 6px 18px #0007; }
+  .tag { position: absolute; font: 800 19px 'Noto Sans Arabic'; color: #fff; padding: 2px 14px 5px; border-radius: 6px; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+</style></head><body>
+<div class="cover">
+  <svg class="art" id="art" viewBox="0 0 540 960"></svg>
+  <div class="fade" style="top:0;height:270px;background:linear-gradient(#15171df7 0%,#15171de6 68%,#15171d99 86%,#15171d00)"></div>
+  <div class="fade" style="top:800px;height:160px;background:linear-gradient(#15171d00,#15171db0 30%,#15171df2 55%,#15171d)"></div>
+  <div class="pill">إيه الحكاية؟</div>
+  <p class="t" style="top:128px;font-size:58px;line-height:1.05">بتستحمي بمية <span class="y">نار؟</span></p>
+  <p class="t y" style="top:196px;font-size:25px">نفس المية! إنتي مبسوطة وهو بيصرخ</p>
+  <div class="tag" style="right:22px;top:752px;background:#c3203a">هو: آااه!</div>
+  <div class="tag" style="left:22px;top:752px;background:#5e653a">إنتي: الله!</div>
+  <p class="t" style="top:838px;font-size:40px">إيدك <span class="y">أبرد</span> من إيده</p>
+  <div class="box">بدرجة ونص، وده السر!</div>
+</div>
+<script src="../../videos/_templates/people/person.js"></script><script src="../../videos/_templates/people/mocap/mocap.js"></script><script src="../../videos/_templates/people/mocap/clips.js"></script><script src="../../videos/_templates/link-hook/hook.js"></script>
+<script src="../../videos/hot-shower/sketch/kh1.js"></script><script src="../../videos/hot-shower/sketch/kh2.js"></script><script src="../../videos/hot-shower/sketch/draw.js"></script><script src="../../videos/hot-shower/timing.js"></script><script src="../../videos/hot-shower/sketch/scenes.js"></script>
+<script>
+window.__t = 1.6;
+document.getElementById("art").innerHTML = KH.DEFS + HS.DEFS + '<clipPath id="lft"><path d="M0 200 H284 L256 960 H0 Z"/></clipPath><clipPath id="rgt"><path d="M284 200 H540 V960 H256 Z"/></clipPath>' +
+  '<g clip-path="url(#lft)"><g transform="translate(-102 226) scale(.74)">' + washScene(1.6) + '<rect x="-20" y="786" width="700" height="240" fill="#e9f2f7"/>' + '</g></g>' +
+  '<g clip-path="url(#rgt)"><g transform="translate(236 226) scale(.74)">' + HS.wall({ damask: 0, col: ["#e2a07a", "#dc9670", "#e8aa86", "#d68c66"], tw: 150, th: 120, beads: 60 }) + HS.shower(-60, -30, .8, { hot: 1, L: 900, fan: 60 }) + scaldMan(128, 790, 2.6, 2.6) + KH.smoke([[60, 780], [160, 760], [300, 780]], 700, { n: 7, drift: 10, op: .5 }) + '</g></g>' +
+  '<path d="M283 228 L261 830" stroke="#f2c230" stroke-width="5"/>';
+</script></body></html>
