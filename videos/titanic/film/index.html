@@ -86,4 +86,21 @@
     renderAt(1);
   })();
 </script>
+<script>
+/* channel watermark (videos/_templates/watermark.py) */
+window.WATERMARK = (function () {
+  var o = {"top": 438, "cards": {}, "color": "#fffaf0", "op": 0.85, "shadow": "0 0 2px #1b1710,0 0 2px #1b1710,0 0 4px rgba(27,23,16,.8)", "name": "إيه الحكاية؟", "handle": "@eh.elhekaya99"}, box = document.querySelector(".canvas") || document.body, W = box.clientWidth || 360, u = W / 360;
+  var d = document.createElement("div"); d.id = "channelWm"; d.dir = "rtl";
+  d.style.cssText = "position:absolute;left:50%;top:" + o.top + "px;z-index:9999;pointer-events:none;white-space:nowrap;display:flex;align-items:center;gap:" + 6 * u +
+    "px;font:700 " + 12 * u + "px/1 'Noto Sans Arabic','Noto Sans',sans-serif;color:" + o.color + ";opacity:" + o.op + ";text-shadow:" + o.shadow;
+  d.innerHTML = '<span></span><i style="width:' + 1.1 * u + 'px;height:' + 13 * u + 'px;background:currentColor"></i><span dir="ltr"></span>';
+  d.firstChild.textContent = o.name; d.lastChild.textContent = o.handle; box.appendChild(d);
+  function top() { for (var id in o.cards) { var e = document.getElementById(id); if (!e) continue; var c = getComputedStyle(e);
+      if (c.display !== "none" && c.visibility !== "hidden" && +c.opacity > .5) return o.cards[id]; } return o.top; }
+  function at(t) { d.style.top = top() + "px"; d.style.transform = "translate(calc(-50% + " + (40 * u * Math.sin(2 * Math.PI * t / 38)).toFixed(3) + "px), -50%)"; }
+  at(0);
+  var r = window.renderAt; if (r) window.renderAt = function (t) { var v = r.apply(this, arguments); at(t); return v; };
+  return { at: at, el: d };
+})();
+</script>
 </body></html>

@@ -57,6 +57,13 @@
   starred; every build (sketch template, `monorail/cartoon`, `solar-building/law`, `titanic/film`) shows it under the
   Arabic captions through `videos/_templates/en_subs.py`: slate blue Noto Sans on light cards, a lighter blue on dark ones,
   key words in the Arabic key colour.
+- **The channel's watermark is on every video, in every style, every skill and every session, without being asked** (the
+  user's rule, December 22 2026): «إيه الحكاية؟ | @eh.elhekaya99» (name on the right, a thin upright line, the Instagram handle
+  on the left), small and half-transparent, just above the caption, drifting slowly right and left (one round trip in 38 s),
+  from the first frame to the last. Videos made for clients carry it too, unless the client's file says otherwise. All builds
+  add it through `videos/_templates/watermark.py` (sketch template, `monorail/cartoon`, `solar-building/law`, `titanic/film`);
+  a new kind of build must call `watermark.apply()` as well, and an episode started from an older `build.py` takes the current
+  one. Never over a face, a logo or a caption: move its `top`.
 - **Sound without asking: sound effects only, in every video and every skill.** No background music of any kind
   unless the user asks for it for that video.
   `videos/audio/sfx.py` leaves music out unless run with `--music`; never pass it on your own.

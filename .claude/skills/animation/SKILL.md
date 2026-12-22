@@ -72,6 +72,10 @@ question whether to run it in quick mode or with the full checks. Quick mode is 
   word for word. Give the script in one copy-ready code block.
 - Commit the script, then give the user the voice settings below (the Style text in its own code block).
 
+**The channel watermark (fixed for every video, the user's rule):** «إيه الحكاية؟ | @eh.elhekaya99», small, just above the caption,
+drifting slowly right and left. `build.py` adds it through `videos/_templates/watermark.py`; check in the test frames that it is
+there, readable, and never over a face, a logo or a caption (move `top` in `watermark.apply()` if it is).
+
 **English subtitles under the Arabic → `videos/<slug>/en.txt` (fixed for every video, the user's rule, look «A»).**
 Right after the script, write one English line for each script line, in the same order: natural, simple English that
 says what the line says (not word for word), *stars* round the key words (they take the colour of the Arabic key words),
