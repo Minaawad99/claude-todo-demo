@@ -79,7 +79,7 @@ shot([14, 2], S0(), function (u, d, t) { return pp() + coals() + cos(1 - .8 * at
 // 15 · does it really
 shot(15, S0(), function (u, d, t) { return pp() + Z.lungs(320, 410, .56, { soot: 1 }) + q(320, 600, at(u, .2, .4), 230); }, { tr: "fade" });
 // 16 · Singapore, 60,000 people, for years
-shot(16, fly(W, [320, 393, 1.5], 1.4), function (u, d, t) { return pp() + globe(320, 393, 250, 103.8 + 4 * (1 - at(u, 0, 1.2)), 6, { dot: [103.8, 1.35] }) + label(320, 414, 440, 280, "سنغافورة", RED, at(u, .4, .4), 24); }, { tr: "fade" });
+shot(16, fly(W, [320, 393, 1.5], 1.4), function (u, d, t) { return pp() + globe(320, 393, 250, 103.8 + 4 * (1 - at(u, 0, 1.2)), 6, { dot: [103.8, 1.35] }) + label(320, 414, 405, 290, "سنغافورة", RED, at(u, .4, .4), 21); }, { tr: "fade" });
 shot([16, 1], S0(), function (u, d, t) { return pp() + crowd(at(u, 0, 1.2) + .02) + chip("\u2066+" + count(60000, clamp(u / 1.1)) + "\u2069 شخص", 320, 62, NAVY, 1, 36); }, { tr: "fade" });
 shot([16, 2], S0(), function (u, d, t) { return pp() + crowd(1) + chip("\u2066+60,000\u2069 شخص", 320, 62, NAVY, 1, 36) + chip("متابعة لسنين", 320, 135, ORANGE, at(u, .1, .3), 28); });
 // 17 · one type of respiratory cancer, about 80 % higher
