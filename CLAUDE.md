@@ -12,6 +12,11 @@
   and side view (walking, lying flat). No other way of drawing people. **The clothes change with every topic** (doctor's lab
   coat, worker's vest and hard hat, pilot's uniform, period clothes in a story): pick an `outfit` preset or build one, and add
   any missing outfit to the kit; the body, face and hands stay the same.
+- **People move from real videos, in every video, every skill and every session, without being asked** (the user's rule,
+  December 22 2026): every acted gesture is measured from a real person filmed doing it and played on the person kit, never
+  guessed. Use a clip already in `videos/_templates/people/mocap/clips.js`, or find a real video of the movement, measure it
+  with the tools there and add it. Steps: «Real movements» in `videos/_templates/people/README.md`. The real video is only
+  measured, never shown. Show the user a short motion test before the full render.
 - **Every drawing, in every style and every skill, is as close to the real thing as possible, without being asked**
   (the user's fixed rule after «الولادة», `videos/birth-sample/`): find real images, trace the outline
   (`videos/_templates/sketch/tools/trace.py`), draw every real inner detail, shade every part so it looks solid

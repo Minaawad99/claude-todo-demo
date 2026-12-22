@@ -5,7 +5,8 @@
    Built from «تعمل قبو سري إزاي؟» (videos/secret-basement/law/scene.js). Check every pose with poses.html before rendering. */
 // The user's rule: every person in every skill is drawn with the shared person kit. Load it from next to this kit
 // (videos/_templates/people/person.js) when the page has not, so man() and act() below always draw that person.
-if (!window.PERSON && document.currentScript) document.write('<script src="' + document.currentScript.src.replace(/law\/kit\.js(\?.*)?$/, "people/person.js") + '"><\/script>');
+if (document.currentScript) (window.PERSON ? [] : ["person.js"]).concat(window.MOCAP ? [] : ["mocap/mocap.js", "mocap/clips.js"]).forEach(function (n) {   // mocap: movements measured from real videos
+  document.write('<script src="' + document.currentScript.src.replace(/law\/kit\.js(\?.*)?$/, "people/" + n) + '"><\/script>'); });
 (function () {
   var LN = window.TIMING.lines;
   function L(i) { return i >= LN.length ? window.TIMING.duration + 1.5 : LN[i].start; }

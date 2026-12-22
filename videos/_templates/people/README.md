@@ -171,17 +171,32 @@ in its cartoon mode, never another way of drawing people:
 
 When a pose is missing, add it to `person.js` (and to the demo) so every skill gets it. Don't draw a person any other way.
 
-## Real movements (`mocap/`)
+## Real movements (`mocap/`): the user's fixed rule for every video, every skill (December 22 2026)
 
-Joints look wrong when a pose is guessed, so an acted gesture comes from a real person filmed doing it:
+Every gesture a person acts (reach, pick up, eat, drink, sit down, stand up, open, push, carry, fall, point…) is taken from a
+real person filmed doing it, never guessed. Before drawing the scene:
 
-1. Find a clip of the action (stock preview or our own recording). It is only measured, never shown.
-2. `python -I mocap/extract.py NAME` (from a work folder with `v/NAME.mp4` and `models/pose.task`) reads the body's 33 joints in 3D from every frame (MediaPipe Pose, the heavy model).
-3. `python mocap/retarget.py in.json name front|side t0 t1 mocap/clips.js` turns them into the kit's own joints.
-4. In the page load `mocap/mocap.js` and `mocap/clips.js`, then `MOCAP.pose("eatSofa", t, ["relaxed", "relaxed"])` gives
-   `{lean, head, arms}` for `PERSON.front()` (or `PERSON.side()` for a side clip). Correct the contact by hand: finger tips on
-   the mouth, on the handle, in the bag.
+1. **Look in `mocap/clips.js`** for a clip that already has the movement (list below). If it is there, use it.
+2. **If not, find a real video of it**: stock video previews (`stock_search`, video, footage, one person, whole body, still
+   camera, front view or side view), the user's reference videos, or a recording the user makes. The video is only measured:
+   it is never shown and never saved in the repo.
+3. `bash mocap/setup.sh ENVDIR` once per machine (seconds), then
+   `ENVDIR/bin/python -I mocap/extract.py clip.mp4 OUTDIR t0 t1` reads the 33 joints in 3D. **Look at `OUTDIR/clip_check.png`**:
+   the skeleton must sit on the body, or take another clip.
+4. `ENVDIR/bin/python mocap/retarget.py OUTDIR/clip.json name front|side t0 t1 mocap/clips.js` adds it to the shared clips (commit
+   it, so every later episode has it).
+5. In the scene: `MOCAP.pose("eatSofa", t, ["relaxed", "relaxed"])` gives `{lean, head, arms}` for `PERSON.front()`, and
+   `{lean, arms}` for `PERSON.side()` with a side clip. The sketch, animation, law and story-2d builds load it already; any other page adds
+   `mocap/mocap.js` and `mocap/clips.js` after `person.js`.
+6. Correct the contact by hand (finger tips on the mouth, on the handle, in the bag), blend in and out over about .4 s, and
+   show the user a short motion test before the full render.
 
-Clips so far: `eatSofa` (front, hand from the lap to the mouth and back), `reachFridge` (side, walks up and reaches forward).
+Clips carry arms, trunk and head. Legs come from `walkPose` (walking) and the `legs` presets. Lying down has no clip yet.
+
+| Clip | View | Movement | Length |
+|---|---|---|---|
+| `eatSofa` | front | seated, hand from the lap up to the mouth and back | 3.8 s |
+| `reachFridge` | side | walks up and reaches forward at chest height | 1.7 s |
+
 In `front()` an arm takes `elRel: [dx, dy]` (from the shoulder) or `elTo: [x, y]`: the elbow is then given, and the arm may be
 shorter than its full length because it points toward the viewer.

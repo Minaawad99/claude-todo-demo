@@ -16,6 +16,8 @@ clear as there (real traced shapes, every part shaded so it looks solid: gradien
 the drawings with a halo so they read, and the Arabic caption with the English line from `en.txt` under it. See the list
 «Locked after الولادة» in `.claude/skills/sketch/SKILL.md` and `videos/birth/stills/sheet1–3.png`; draw it in this skill's own style.
 
+**People move from real videos, always (the user's rule, December 22 2026):** every acted gesture (reach, eat, sit, open, carry…) comes from a real person filmed doing it, measured and played on the person kit with `MOCAP.pose()`, never guessed. Take a clip from `videos/_templates/people/mocap/clips.js`, or find a real video, measure it and add it: the steps are in «Real movements», `videos/_templates/people/README.md`. Send a short motion test before the full render.
+
 **The locked drawing look (the user's rule, December 17 2026):** the «البروتين» drawings, `videos/keratin-hair/review-drawings.jpg`, are the level every drawing in this skill must reach. Open that sheet and read «The «البروتين» look» in `videos/_templates/DRAWING.md` before drawing: the hook rebuilt from a real photo with over-the-top detail, hair strand by strand with a soft sheen (`lock()` in `videos/keratin-hair/sketch/draw2.js`), real tools traced with every part, real objects for comparisons, everything shaded, people from the person kit. Start the review sheet from `videos/keratin-hair/sketch/` (`review.html`, `panels.js`, `shot.js`), in this skill's own style.
 
 **Fixed for every video (the user's rule after «مكبس الرموش», `videos/lash-curler/`), read `videos/_templates/DRAWING.md` before drawing anything:**
