@@ -20,3 +20,11 @@ Drawn without a photo: soot clump, hair, molecules, petri dish, cigarette packet
 
 "Indian man smelling something bad Green screen" (waveSmoke), "The old man, who smells the bad smell in the house" (coverNose),
 "Sick man coughing." (coughFist), "Smoking man facial expression" (smokeCig), "The man opens the closed curtains in his house." (openCurtain).
+
+## Sounds
+
+Real recordings from the Epidemic Sound catalog through the user's Higgsfield account, licensed for this video only, kept out of the repo (`sfx/` is gitignored):
+"Fire, Crackle, Crackling Charcoal" (coals), "Man Coughing" (cough), "Nissan Qashqai I 1.6 Engine, Idle, Loop" (engine), "Curtains, Net, Open Or Close 02" (curtain),
+"Inhale, Exhale, Smoking Cigarette" (smoke), "Gemstones, Jewels, Handfull, Into Glass Jar" (beads), "Match, Strike 02" (match), "Male, Inhale, Deep Breath" (inhale),
+"Asthma Inhaler Pressing" (inhaler), "Huge Hall, Interior, Several Thousand People Talking Quietly" (crowd), "Male, Sleeping, Snoring 03" (snore), "Cinematic Hit, Low Boom" (boom).
+Heartbeat: "Heartbeat Sound" (Dragon Studio 372448, Pixabay). The rest is the shared kit and `audio/sfx.py`.
