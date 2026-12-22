@@ -1,6 +1,7 @@
 """Turns a real movement (extract.py's landmarks) into a clip for the person kit: python3 retarget.py in.json name view t0 t1 out.js
 view "front": both arms with elbow and wrist, foreshortened as in life, hand angle, head tilt / turn / nod, sway of the trunk.
 view "side":  the angles PERSON.side() takes (sh, el, lean, head tilt), for a person who faces right (left is mirrored).
+view "side3d": the same angles for a person filmed from the FRONT, read from the 3D depth (toward the camera = forward); saved as a side clip.
 Data: 15 poses a second, smoothed; mocap.js plays it back at any time with smooth in-betweens."""
 import sys, json, math
 import numpy as np
@@ -24,6 +25,11 @@ for k in range(len(ts)):
             arms.append([r(el[0]), r(el[1]), r(wr[0]), r(wr[1]), r(deg(c[:2]))])
         ear = q[7] - q[8]; ew = np.hypot(*ear); mid = (q[7] + q[8]) / 2; sh, hp = (q[11] + q[12]) / 2, (q[23] + q[24]) / 2
         F.append({"a": arms, "tilt": r(deg(ear)), "turn": r(np.clip((q[0][0] - mid[0]) / ew * 1.6, -1, 1)), "nod": r((q[0][1] - mid[1]) / ew), "lean": r(math.degrees(math.atan2(sh[0] - hp[0], hp[1] - sh[1])))})
+    elif view == "side3d":
+        A3 = lambda v: math.degrees(math.atan2(-v[2], v[1])); arms = []
+        for s, e, h in ((12, 14, 16), (11, 13, 15)):
+            u, f = A3(p[e] - p[s]), A3(p[h] - p[e]); arms.append([r(u), r((f - u + 540) % 360 - 180)])
+        F.append({"a": arms, "lean": 0.0})
     else:
         A = lambda v: math.degrees(math.atan2(v[0] * mir, v[1]))    # from straight down, forward positive
         sh, hp = (q[11] + q[12]) / 2, (q[23] + q[24]) / 2; lean = math.degrees(math.atan2((sh[0] - hp[0]) * mir, hp[1] - sh[1])); arms = []
@@ -36,5 +42,5 @@ if view == "front":      # angles that wrap, and the head's rest position
         for q, v in zip(F, g): q["a"][i][4] = r(math.degrees(v))
     n0 = float(np.median([q["nod"] for q in F])); l0 = float(np.median([q["lean"] for q in F]))
     for q in F: q["nod"] = r(np.clip((q["nod"] - n0) * 1.2, -.3, .6)); q["lean"] = r(q["lean"] - l0)
-open(out, "a").write("MOCAP.add(%s);\n" % json.dumps({"name": name, "view": view, "fps": 15, "dur": r(ts[-1] - ts[0]), "f": F}, separators=(",", ":")))
+open(out, "a").write("MOCAP.add(%s);\n" % json.dumps({"name": name, "view": "side" if view == "side3d" else view, "fps": 15, "dur": r(ts[-1] - ts[0]), "f": F}, separators=(",", ":")))
 print(name, view, len(F), "poses", r(ts[-1] - ts[0]), "s")

@@ -17,3 +17,7 @@ Topic from a video the user sent (another creator's; used for the subject only, 
 - Cough: 1187-1888 · car in profile: 114579-5041
 ## Measured movement (never shown)
 - `coughFist`: Freepik stock video 2506729, seconds 0.6 to 7
+- `smokeSide`: Freepik stock video 2348653, seconds 7.6 to 14.4 · `foreheadHand` and `complain`: Freepik stock video 3254196 · `coughChest`: the standing man's cough, seconds 0 to 3.4
+## Recorded sound
+- px-cough: «Cold and Coughing» (fnx_sound 287345, Pixabay), from `videos/choking/sfx/`
+- px-heartbeat: «Heartbeat Sound» (Dragon Studio 372448, Pixabay), from the same folder

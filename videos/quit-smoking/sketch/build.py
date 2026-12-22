@@ -3,7 +3,8 @@ run `python3 build.py`. It writes scenes.js (shared helpers + this episode's sho
 with this episode's title, category, summary card and caption data). The page loads ../timing.js and the shared engine.
 
 episode.py sets:
-  CFG = {"title": …, "category": …, "outro": <summary-card HTML>, "watermark": "" or "إيه الحكاية؟ | @handle"}
+  CFG = {"title": …, "category": …, "outro": <summary-card HTML>, …}
+        the channel watermark «إيه الحكاية؟ | @eh.elhekaya99» is always added (../../_templates/watermark.py); "watermark": False only when the user asks
         optional: "libs": extra scripts loaded before scenes.js (default ["../../lib/geo.min.js"], which globe() needs).
         The shared person kit ../../_templates/people/person.js is always loaded first (the user's rule: every person is drawn with it)
         optional: "intro_lines" (how many hook lines before the promise), "promise", "summary", "cta" (line indexes)
@@ -21,7 +22,7 @@ episode.py sets:
 import os, re, json, html, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 TPL = os.path.join(HERE, "../../_templates/sketch")
-sys.path.insert(0, os.path.join(TPL, "..")); import en_subs   # English under the Arabic, in every video (../en.txt)
+sys.path.insert(0, os.path.join(TPL, "..")); import en_subs, watermark   # English under the Arabic (../en.txt) and the channel watermark, in every video
 CFG, K, CAPTEXT, SPLIT = {}, {}, {}, {}
 exec(open(os.path.join(HERE, "episode.py"), encoding="utf-8").read())
 lines = [l.strip() for l in open(os.path.join(HERE, "../script.txt"), encoding="utf-8") if l.strip()]
@@ -85,7 +86,7 @@ for i in range(intro_lines):
         row.append({"w": html.escape(w), "c": c, "f": round(pos / max(1, total), 4)}); pos += len(w) + 1
     hook.append(row)
 hookEn = [en_subs.html_line(EN[i], next(iter(K.get(i, {}).values()), None)) if EN else "" for i in range(intro_lines)]
-data = {"caps": caps, "hook": hook, "hookEn": hookEn, "introLines": intro_lines, "promise": promise, "summary": summary, "cta": cta, "watermark": CFG.get("watermark", "")}
+data = {"caps": caps, "hook": hook, "hookEn": hookEn, "introLines": intro_lines, "promise": promise, "summary": summary, "cta": cta, "watermark": ""}   # the page's old #wm slot stays off
 chunks = [[c["f"] for c in cs] for cs in caps]
 
 open(os.path.join(HERE, "scenes.js"), "w", encoding="utf-8").write(
@@ -93,9 +94,10 @@ open(os.path.join(HERE, "scenes.js"), "w", encoding="utf-8").write(
     open(os.path.join(HERE, "shots.js"), encoding="utf-8").read())
 page = open(os.path.join(TPL, "template.html"), encoding="utf-8").read()
 for k, v in [("/*TITLE*/", CFG.get("title", "")), ("/*CATEGORY*/", CFG.get("category", "")), ("/*OUTRO*/", CFG.get("outro", "")),
-             ("/*WATERMARK*/", html.escape(CFG.get("watermark", ""))), ("<!--PROMISE_EN-->", en_subs.html_line(EN[promise], "o") if EN and promise >= 0 else ""),
-             ("/*LIBS*/", "".join('<script src="%s"></script>' % src for src in ["../../_templates/people/person.js", "../../_templates/link-hook/hook.js"] + [l for l in CFG.get("libs", ["../../lib/geo.min.js"]) if "people/person.js" not in l and "link-hook" not in l])), ("/*DATA*/", "window.DATA = " + json.dumps(data, ensure_ascii=False) + ";")]:
+             ("/*WATERMARK*/", ""), ("<!--PROMISE_EN-->", en_subs.html_line(EN[promise], "o") if EN and promise >= 0 else ""),
+             ("/*LIBS*/", "".join('<script src="%s"></script>' % src for src in ["../../_templates/people/person.js", "../../_templates/people/mocap/mocap.js", "../../_templates/people/mocap/clips.js", "../../_templates/link-hook/hook.js"] + [l for l in CFG.get("libs", ["../../lib/geo.min.js"]) if "people/person.js" not in l and "link-hook" not in l])), ("/*DATA*/", "window.DATA = " + json.dumps(data, ensure_ascii=False) + ";")]:
     page = page.replace(k, v)
+if CFG.get("watermark") is not False: page = watermark.apply(page, top=445, theme="light", cards={"intro": 596, "outro": 612})   # between the rule and the caption
 open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(page)
 print("built: %d lines, %d caption chunks · hook lines 0-%d · promise %d · summary %d · ask %d"
       % (n, sum(len(c) for c in caps), intro_lines - 1, promise, summary, cta))

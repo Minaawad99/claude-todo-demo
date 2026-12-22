@@ -183,7 +183,7 @@ real person filmed doing it, never guessed. Before drawing the scene:
 3. `bash mocap/setup.sh ENVDIR` once per machine (seconds), then
    `ENVDIR/bin/python -I mocap/extract.py clip.mp4 OUTDIR t0 t1` reads the 33 joints in 3D. **Look at `OUTDIR/clip_check.png`**:
    the skeleton must sit on the body, or take another clip.
-4. `ENVDIR/bin/python mocap/retarget.py OUTDIR/clip.json name front|side t0 t1 mocap/clips.js` adds it to the shared clips (commit
+4. `ENVDIR/bin/python mocap/retarget.py OUTDIR/clip.json name front|side|side3d t0 t1 mocap/clips.js` adds it to the shared clips (commit
    it, so every later episode has it).
 5. In the scene: `MOCAP.pose("eatSofa", t, ["relaxed", "relaxed"])` gives `{lean, head, arms}` for `PERSON.front()`, and
    `{lean, arms}` for `PERSON.side()` with a side clip. The sketch, animation, law and story-2d builds load it already; any other page adds
@@ -198,6 +198,10 @@ Clips carry arms, trunk and head. Legs come from `walkPose` (walking) and the `l
 | `eatSofa` | front | seated, hand from the lap up to the mouth and back | 3.8 s |
 | `reachFridge` | side | walks up and reaches forward at chest height | 1.7 s |
 | `coughFist` | front | seated, a cough into the right fist, head turned, trunk leaning. On the front view pin the wrist on the mouth with `front: true` (see `cough()` in `videos/quit-smoking/sketch/panels.js`) | 6.4 s |
+| `smokeSide` | side | a cigarette held at the lips, lowered, then up again. Filmed from the front, the side angles come from its depth (`side3d`); only the first arm is measured well. Pin the cigarette on the lips (`smoker()` in `videos/quit-smoking/sketch/shots.js`) | 6.8 s |
+| `foreheadHand` | front | standing, the hand rises to the forehead and rests there, head tilting (headache, worry). Pin the fingertips (`forehead()`, same file) | 5.5 s |
+| `complain` | front | standing, an open hand raised in protest, then dropped | 2 s |
+| `coughChest` | front | standing, a cough into the fist, then the hand rests on the chest | 3.4 s |
 
 In `front()` an arm takes `elRel: [dx, dy]` (from the shoulder) or `elTo: [x, y]`: the elbow is then given, and the arm may be
 shorter than its full length because it points toward the viewer.
