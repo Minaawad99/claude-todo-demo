@@ -74,7 +74,7 @@
     var out = DEFS.replace('stdDeviation="9"', 'stdDeviation="' + f(blurSd) + '"');
     out += b < .02 ? sharp : b > .98 ? soft : '<g opacity="' + f(1 - b) + '">' + sharp + '</g><g opacity="' + f(b) + '">' + soft + '</g>';
     out += '<rect x="0" y="0" width="' + w + '" height="' + h + '" fill="#000" opacity="' + f((o.dark ? .25 : .12) * b) + '"/>';
-    if (up > .001) out += '<g transform="translate(' + f(w / 2) + ' ' + f(h / 2) + ') scale(' + f(s) + ') translate(-320 -393)">' + hand(up, fing, tap, press, sleeve) + '</g>';
+    if (up > .001) out += '<g style="direction:ltr" transform="translate(' + f(w / 2) + ' ' + f(h / 2) + ') scale(' + f(s) + ') translate(-320 -393)">' + hand(up, fing, tap, press, sleeve) + '</g>';
     return out;
   }
   window.LINKHOOK = { frame: frame, phone: phone, DEFS: DEFS, TEXT_M: "ولو عايز تعمل فيديوهات زي دي… دوس على اللينك اللي في البايو.", TEXT_F: "ولو عايزة تعملي فيديوهات زي دي… دوسي على اللينك اللي في البايو.",

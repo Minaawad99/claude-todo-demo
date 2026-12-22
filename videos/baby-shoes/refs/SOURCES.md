@@ -16,4 +16,10 @@ Movement (MediaPipe, `videos/_templates/people/mocap/`):
 
 Facts: NHS (soft toe bones cramped by tight shoes or socks), Oxford Health NHS (bones complete at about 18),
 Rao & Joseph 1992, J Bone Joint Surg Br (2300 children, flat foot 8.6 % shod, 2.8 % unshod; an association).
-Still to source before the voice: ingrown nails from tight shoes, the arch showing at about age 6.
+Bare walking strengthens the foot muscles and soft bones are easily squeezed: NHS and Oxford Health leaflets above.
+Ingrown nails from tight, narrow shoes: NHS (nhs.uk/conditions/ingrown-toenail), Cambridge University Hospitals
+(cuh.nhs.uk/patient-information/ingrown-toenails-in-children), Seattle Children's (toenail - ingrown).
+The arch hidden by the fat pad and showing by about 6: AAP HealthyChildren («Flat Feet & Fallen Arches»), RCH Melbourne
+flat-feet fact sheet (most by about six; some children never form one), AAOS OrthoInfo («Flexible Flatfoot in Children»).
+
+Voice: Gemini TTS, Puck. Sound effects: the shared kit, `videos/_templates/sketch/sfx/`.
