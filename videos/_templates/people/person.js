@@ -481,20 +481,20 @@ function pVol(svg, u, o) {
 // and feet keep their size, so the body reads chunkier and the hands and shoes bigger, like a cartoon. o.y is still the
 // hip point: stand a front figure on a floor with PERSON.frontHipY(o, floorY) (sideHipY for the side view).
 // window.PERSON_TOON = true before drawing turns every figure on the page into a cartoon (o.toon: false keeps one real).
-function pToonP(o) { var t = o.toon != null ? o.toon : window.PERSON_TOON, d = { head: 1, leg: 1, trunk: 1, arm: 1 }; if (!t) return o.age === "baby" ? { head: 1.62, leg: .5, trunk: .74, arm: .58, baby: true } : d; d = { head: 1.6, leg: .78, trunk: .9, arm: .86, on: true, style: "line" };
+function pToonP(o) { var t = o.toon != null ? o.toon : window.PERSON_TOON, d = { head: 1, leg: 1, trunk: 1, arm: 1 }; if (!t) return o.age === "baby" ? { head: 1.3, leg: .52, trunk: .74, arm: .6, baby: true } : d; d = { head: 1.6, leg: .78, trunk: .9, arm: .86, on: true, style: "line" };
   if (typeof t === "number") d.head = t; else if (typeof t === "object") for (var k in t) d[k] = t[k]; return d; }
 function person0(o) {
   var s = o.s || 1, c = {}, k, TP = pToonP(o); for (k in PSN) c[k] = PSN[k];
   var OF = pOutfit(o, c); o = Object.assign({}, o, { _of: OF });
   var lean = (o.lean || 0) * Math.PI / 180, sl = o.slump || 0, br = (o.breath || 0) * 1.6;
   var up = [Math.sin(lean), -Math.cos(lean)], rt = [Math.cos(lean), Math.sin(lean)], H = [o.x, o.y];
-  function T(h, x) { h *= TP.trunk; if (TP.baby) x *= .86; return [H[0] + (up[0] * h + rt[0] * x) * s, H[1] + (up[1] * h + rt[1] * x) * s]; }   // trunk frame: h up from the hips, x to the viewer's right
+  function T(h, x) { h *= TP.trunk; if (TP.baby) x *= .75; return [H[0] + (up[0] * h + rt[0] * x) * s, H[1] + (up[1] * h + rt[1] * x) * s]; }   // trunk frame: h up from the hips, x to the viewer's right
   var hSh = 114 - 10 * sl + br, hNeck = 120 - 10 * sl + br, hd = o.head || {}, nod = hd.nod || 0;
   var legs = typeof o.legs === "object" ? o.legs : PLEGS[o.legs || "stand"], svg = "", J = { hip: [], knee: [], ankle: [], sh: [], el: [], wr: [] };
   // ── legs: trousers to the ankle, socks and feet ──
   var legSvg = "", feet = "";
   [-1, 1].forEach(function (sd, i) {
-    var hp = [H[0] + sd * (TP.baby ? 17 : 20) * s, H[1] + 2 * s], kn = [hp[0] + legs.k[i][0] * s * TP.leg, H[1] + legs.k[i][1] * s * TP.leg], an = [hp[0] + legs.a[i][0] * s * TP.leg, H[1] + legs.a[i][1] * s * TP.leg];
+    var hp = [H[0] + sd * (TP.baby ? 15.5 : 20) * s, H[1] + 2 * s], kn = [hp[0] + legs.k[i][0] * s * TP.leg, H[1] + legs.k[i][1] * s * TP.leg], an = [hp[0] + legs.a[i][0] * s * TP.leg, H[1] + legs.a[i][1] * s * TP.leg];
     J.hip.push(hp); J.knee.push(kn); J.ankle.push(an);
     var top = [hp[0] - sd * 2 * s, hp[1] - 10 * s], hem = [an[0], an[1] - 5 * s], sitK = Math.hypot(kn[0] - hp[0], kn[1] - hp[1]) < 60 * s * TP.leg, g = "";
     if (sitK) {   // seated, the thigh comes toward us: the shin hangs behind, the thigh ends in a rounded knee in front
