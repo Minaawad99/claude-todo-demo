@@ -385,7 +385,7 @@ function hookScene(t) {
   if (t < HB + .4) return xf(t, HB, .4, function () { return swollen(t - H1 + .1); }, function () { return healed(0); });
   if (t < H2 + .3) return xf(t, H2 - .05, .3, function () { return healed(ease((t - HB) / 1)); }, function () { return HOOK.flat(0); });
   if (t < HF) return HOOK.flat(0) + G("", AK.calendar(520, 160, .95, { top: "بعد 3 شهور", days: Math.floor(28 * clamp((t - H2 - .2) / Math.max(.3, HF - H2 - .4))) }), ease((t - H2) / .25));
-  return xf(t, HF + 1.5, .35, function () { return HOOK.flat(t - HF) + G("", AK.calendar(520, 160, .95, { top: "بعد 3 شهور", days: 28 }), 1 - ease((t - HF) / .25)); }, function () { return gripped(t - HF - 1.5, 1); });
+  return xf(t, HF + 1.5, .35, function () { return HOOK.flat(t - HF) + G("", AK.calendar(520, 160, .95, { top: "بعد 3 شهور", days: 28 }), 1 - ease((t - HF) / .25)); }, function () { return SC.hurt(); });
 }
 SCENE.intro = function (svg, t, li) { window.__t = t;
   return AK.DEFS + '<clipPath id="inC"><rect width="608" height="660" rx="6"/></clipPath><g clip-path="url(#inC)"><rect width="608" height="660" fill="#eee5d0"/>' + G('translate(0 -44) scale(.95)', hookScene(t)) + '</g>'; };
