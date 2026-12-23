@@ -122,3 +122,11 @@ cp videos/tides/sketch/{episode.py,shots.js} videos/<الحلقة>/sketch/   # �
 «solid» edge filter (`template.html`): a soft shade inside its lower-right edge and a light inside its upper-left one. `vol()` and
 `solid()` add the same filter themselves. Wrap a flat chart or diagram in `<g data-flat="1">` to keep it flat. Leader-line `label()`s
 have a paper halo; `holdFly()` / `camPath()` give the «طب إزاي؟» hold-then-fly camera.
+
+## Three things «غشاء البكارة» (`videos/hymen/`) taught us
+- **Captions off the voice:** when the reader pauses in other places than the script's commas, put the measured times in
+  `episode.py` as `AT = {line: {chunk: seconds}}` (see the top of `build.py`); check every chunk against the voice.
+- **An episode's own `<mask>` and `<pattern>`** need `visibility="visible"`: the hook card hides the panel, and a hidden
+  pattern or mask paints nothing in the hook.
+- **An end-card picture drawn straight on the paper** needs `#outro .art, #outro .art svg { background: none; overflow: visible; }`
+  in the `outro` style, or two tan strips show beside it.
