@@ -71,10 +71,10 @@ a(L(13) + .2, 'pop', .22); a(L(13) + .95, 'thud', .22);                         
 a(L(14) + .2, 'pop', .3); ding(at(14, 2) + .1);
 // 15-16 the link in the bio: whoosh in, the phone lands, taps, whoosh out; she cannot tell
 a(L(15), 'whoosh', .3); rec(L(15) + .6, 'paper', .25, 0, .5, 1, 'paper', .25); for (let k = 0; L(15) + 2.2 + k * 1.1 < L(16); k++) a(L(15) + 2.2 + k * 1.1, 'pop', .35);
-a(L(16), 'whoosh', .3); a(L(16) + 1.2, 'pop', .4);
+a(L(16), 'whoosh', .3); a(at(16, 1) + .8, 'pop', .4);
 // 17 the days pass and the tear closes; the cheek; 18 the two rings
 [.1, .55, 1.05, 1.5].forEach(d => a(L(17) + d, 'tick', .24)); scribble(at(17, 1) + .1); a(at(17, 2) + .05, 'whoosh', .13); a(at(17, 2) + .12, 'snip', .22); a(at(17, 2) + 1.15, 'pop', .28);
-a(L(18) + .75, 'pop', .24); a(at(18, 2) - .1, 'pop', .26); a(at(18, 2) + .15, 'tick', .2);
+a(L(18) + 1.15, 'pop', .24); a(at(18, 2) - .1, 'pop', .26); a(at(18, 2) + .15, 'tick', .2);
 // 19-20 two papers: the words are written, the stamp comes down
 paper(L(19) + .1); write(at(19, 2)); write(at(19, 3)); a(at(19, 3) + .7, 'thud', .5); a(at(19, 3) + .72, 'clank', .1, .25);
 paper(L(20) + .1); write(at(20, 1)); write(at(20, 2)); write(at(20, 3)); scribble(at(20, 3) + .5); ding(at(20, 3) + .75);

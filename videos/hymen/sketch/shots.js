@@ -116,8 +116,8 @@ function docGlass(t, u) { var m = MOCAP.pose("fingerNo", .4, ["fist", "relaxed"]
 S(14, function (u) { return holdFly(W, [296, 402, 1.28], ct(14, 1) - .1, 1.8)(u); }, function (u, d, t) { return docGlass(t, u - .15); });
 function docShrug(t, u) { var k = .35 + u * 1.12, sh = ss(.5, 1.1, k); return act("shrugDoc", Math.min(3.1, k), t, 286, 800, 2.4, DOC, { brows: sh > .4 ? "raised" : "neutral", mouth: sh > .5 ? "frown" : "neutral", eyes: blink(t, .4) }, ["open", "open"]); }
 // lines 15 and 16 are one shot, so the phone that goes down is the phone that came up; behind the blur the question turns into her shrug
-S(15, still(W[0], W[1], W[2]), function (u, d, t) { var o = t - LN[16].start, k = ss(-.6, -.1, o), sc = (k < 1 ? G("", docGlass(t, 9), 1 - k) : "") + (k > 0 ? G("", docShrug(t, Math.max(0, o)), k) : "");
-  return o < 0 ? LINKHOOK.frame(sc, u, { phase: "in" }) : LINKHOOK.frame(sc, o, { phase: "out" }) + chip(320, 138, "ماتقدرش", C2.RED, 48, o - 1.2); });
+S(15, still(W[0], W[1], W[2]), function (u, d, t) { var o = t - LN[16].start, k = ss(-.6, -.1, o), sc = (k < 1 ? G("", docGlass(t, 9), 1 - k) : "") + (k > 0 ? G("", docShrug(t, Math.max(0, o - .45)), k) : "");
+  return o < 0 ? LINKHOOK.frame(sc, u, { phase: "in" }) : LINKHOOK.frame(sc, o, { phase: "out" }) + chip(320, 138, "ماتقدرش", C2.RED, 48, o - ct(16, 1) - .8); });
 
 // 17 · a small tear closes fast, mostly without a trace — like a bite inside the cheek
 var R17 = [320, 330, 1.38];
@@ -127,7 +127,7 @@ S([17, 2], still(W[0], W[1], W[2]), function (u, d, t) { var h = .93 * ss(.45, 1
 
 // 18 · born with a notch: beside a real tear they look alike
 S(18, holdFly([400, 254, 1.55], W, .35, 1.1), function (u, d, t) { var c = ct(18, 2), q = [400 + 88 * .92, 184 + 25 * .92];
-  return ring(400, 184, .92, { kind: "cleft" }) + glow(q[0] + 4, q[1], 32, C2.GREEN, t) + chip(120, 170, "مولودة بيه", C2.GREEN, 28, u - .75) + G("", ring(400, 554, .92, { kind: "tear" }), at(u, c - .5, .3)) + chip(120, 566, "شرخ", C2.RED, 30, u - c + .1) + (u > c + .1 ? G("", Z.arrow([84, 372], [84, 222], 0, C2.ORANGE, 7) + Z.arrow([84, 372], [84, 520], 0, C2.ORANGE, 7), at(u, c + .1, .25)) : "") + chip(124, 372, "شبه بعض!", C2.ORANGE, 27, u - c - .15); });
+  return ring(400, 184, .92, { kind: "cleft" }) + glow(q[0] + 4, q[1], 32, C2.GREEN, t) + chip(120, 170, "مولودة بيه", C2.GREEN, 28, u - 1.15) + G("", ring(400, 554, .92, { kind: "tear" }), at(u, c - .5, .3)) + chip(120, 566, "شرخ", C2.RED, 30, u - c + .1) + (u > c + .1 ? G("", Z.arrow([84, 372], [84, 222], 0, C2.ORANGE, 7) + Z.arrow([84, 372], [84, 520], 0, C2.ORANGE, 7), at(u, c + .1, .25)) : "") + chip(124, 372, "شبه بعض!", C2.ORANGE, 27, u - c - .15); });
 
 // 19 · the World Health Organization (a summary page, the stamp comes down) · 20 · the Egyptian fatwa house
 function page(u, side, o, big, ks) { var k = 1 - at(u, 0, .55), lines = big.map(function (s, i) { return u > ks[i] ? s : ""; }); return G('translate(' + f(92 + side * 620 * k) + ' ' + f(118 + 60 * k) + ') rotate(' + f(side * 9 * k) + ') scale(1.04)', Z.page(Object.assign({ big: lines }, o))); }
@@ -141,9 +141,9 @@ S(20, camPath(W, [[ct(20, 1) - .1, 1.8, [312, 372, 1.28]]]), function (u, d, t) 
 // 21 · and if it really is shut? a rare condition: no opening at all
 S(21, function (u) { return holdFly(W, [320, 372, 1.22], .5, 1.8)(u); }, function (u, d, t) { return ring(320, 372, 1.42, { kind: "closed", bulge: .35 + .3 * ss(0, 2, u) + .06 * Math.sin(t * 3) }) + quest(320, 460, 300, u - .1) ; }, { tr: "out" });
 S(22, still(320, 372, 1.22), function (u, d, t) { return ring(320, 372, 1.42, { kind: "closed", bulge: .62 + .06 * Math.sin(t * 3) }); });
-H(22, .02, .78, function (u) { return chip(320, 64, "حالة نادرة", C2.VIOLET, 38, u); });
+H(22, .02, ct(22, 1) - .05, function (u) { return chip(320, 64, "حالة نادرة", C2.VIOLET, 38, u); });
 // the blood is held back, and the womb fills
-S([22, null, .72], still(W[0], W[1], W[2]), function (u, d, t) { var h = ss(.05, 1.1, u); return cutAt(CX, CY, CS, { closed: true, held: h * (1 + .02 * Math.sin(t * 5)), blood: 1 }) + cl([468, 345], 104, 226, "الرحم اتملى", C2.PINK, at(u, .3, .4)) + cl([478, 458], 100, 460, "دم متحبس", C2.RED, at(u, .1, .4)) + cl([447, 512], 150, 660, "الحلقة مقفولة", C2.VIOLET, at(u, .45, .4)); }, { tr: "in" });
+S([22, null, ct(22, 1) - .11], still(W[0], W[1], W[2]), function (u, d, t) { var h = ss(.05, 1.1, u); return cutAt(CX, CY, CS, { closed: true, held: h * (1 + .02 * Math.sin(t * 5)), blood: 1 }) + cl([468, 345], 104, 226, "الرحم اتملى", C2.PINK, at(u, .3, .4)) + cl([478, 458], 100, 460, "دم متحبس", C2.RED, at(u, .1, .4)) + cl([447, 512], 150, 660, "الحلقة مقفولة", C2.VIOLET, at(u, .45, .4)); }, { tr: "in" });
 // her belly hurts every month (a measured clip), no period comes; a small operation fixes it, and she is relieved
 S([22, 2], still(W[0], W[1], W[2]), function (u, d, t) { var c2 = ct(22, 3) - ct(22, 2), c3 = ct(22, 4) - ct(22, 2), X = 200, Y = 786, s = 2.35, ck = Math.min(3.95, .75 + u * .8), ok = u > c3 + .45, pl = .5 + .5 * Math.sin(t * 7);
   return act("bellyHand", ck, t, X, Y, s, GIRL, ok ? { brows: "neutral", mouth: "smile", eyes: blink(t, 1) } : { brows: "worried", mouth: "frown", eyes: .35 + .35 * (1 - ss(.3, .9, u)) + .15 * pl }, ["relaxed", "relaxed"]) + (ok ? "" : G("", Z.pain(X + 8, Y - 26 * s, .96 + .12 * pl), at(u, .5, .25))) +

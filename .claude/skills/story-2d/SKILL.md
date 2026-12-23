@@ -144,7 +144,8 @@ description.
   - back in: «نرجع للسفينة…» / «نرجع لـ<place/person>…», and the next line pays off the cliffhanger.
   On screen during the bio line: the scene keeps moving behind it (the frozen cliffhanger frame with the camera still
   creeping), and a yellow pill «اللينك في البايو ↑» near the top; one soft `pop` on the pill. In the voice style text
-  add: "say the bio line warmly and quickly, like a friendly aside, then drop back into the story's tension".
+  add: "say the bio line warmly, like a friendly aside, at exactly the same speed as the rest, then drop back into the
+  story's tension". Never "quickly": in «غشاء البكارة» the reader then stayed fast for half a minute, and the user heard it.
 - Sentences short; one moment per line; real numbers and times; no hype words, no MSA.
 - Last line exactly «قولولنا، عايزين تعرفوا حكاية إيه المرة الجاية؟».
 

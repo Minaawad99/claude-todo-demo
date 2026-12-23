@@ -139,16 +139,23 @@ the speed you feel comes from the tiny pauses and the short caption cards, not f
 the topic, the person spoken to and the key words filled in (`style.txt`):
 
 ```
-Speak in casual Egyptian Arabic (Cairo dialect), like a young, upbeat science creator explaining to a friend <topic>. Energetic and clear, friendly peer more than lecturer, with a quick, punchy rhythm of about 160 words per minute. Keep pauses between sentences very short, just a quick breath, so each sentence flows into the next; never stop at commas. Every question that starts with "طب" gets a quick upward lift, then the answer follows right away. Stress key words like <word>, <word>, <word>. Make the opening line intriguing and the question "إيه الحكاية؟" playful. Never use Modern Standard Arabic pronunciation; pronounce ق as a glottal stop like Cairenes.
+Speak in casual Egyptian Arabic (Cairo dialect), like a young, upbeat science creator explaining to a friend <topic>. Energetic and clear, friendly peer more than lecturer, with a quick, punchy rhythm of about 160 words per minute, and exactly that one speed from the first word to the last: no sentence is read faster or slower than the one before it, the line about the link in the bio included. Keep pauses between sentences very short, just a quick breath, so each sentence flows into the next; never stop at commas. Every question that starts with "طب" gets a quick upward lift, then the answer follows right away. Stress key words like <word>, <word>, <word>. Make the opening line intriguing and the question "إيه الحكاية؟" playful. Never use Modern Standard Arabic pronunciation; pronounce ق as a glottal stop like Cairenes.
 ```
 
 - **Who is spoken to:** when the topic's audience is mostly women (laser, beauty, pregnancy…), write the script in the
   feminine (عملتي، إنتي، محتاجة، بتستني، بشرتك) and add to the style «explaining to a female friend (he addresses her in
   the feminine: …)». The narrator stays the male Puck voice (the user's choice). Draw the person as the kit's woman
   (`outfit: "woman"` / `"womanCasual"`).
+- **One speed from the first line to the last** (after «غشاء البكارة»: the user heard the narrator speed up in the middle).
+  The style text had asked for the link line as «a quick friendly aside, a little lower and faster»; the reader sped up by
+  30 % two lines before it and stayed fast for 34 seconds. Never ask for a faster or slower line anywhere in the style
+  text; ask for a warmer tone instead. `map_timing.py` ends with the speed check (`videos/audio/pace.py`, about 1 s). On
+  `PACE: FAIL` make another take and put in only the bad lines from it, cut in the pauses, with the level and the tone of
+  the neighbouring lines compared, before anything is drawn on the voice.
 - **Tightening:** `tighten.py --max 0.2` (not 0.3), then `map_timing.py … --max 0.2`. Never speed the voice up.
 - **Check the take** by transcribing it (Gemini `gemini-3.5-flash` with the audio inline works when the whisper models
-  are missing) and compare it with the script line by line.
+  are missing) and compare it with the script line by line. A take can open with a minute of invented talk made from the
+  style text and only then read the script: cut that part off, or make another take.
 
 **When the free quota is gone** (HTTP 429, it resets about 10:00 Cairo time): don't retry. Give the user the script and
 the style above in two code blocks for Google AI Studio. Settings: Single-speaker, Puck, Temperature 1, WAV.
