@@ -44,31 +44,31 @@ paper(L(ASK) + 0.1); a(L(ASK) + 0.3, 'pop', 0.4);                               
 
 // ── this episode: one or two sounds per line, matched to what moves ──
 const jets = (t, dur, g) => a(t, 'spray', g || 0.16, dur);                    // the shower's jets
-a(L(0) + 0.45, 'creak', 0.18, 0.9); a(L(0) + 0.75, 'fill', 0.22, 0.8); jets(L(0) + 1.4, 1.5, 0.2);   // the lever turns, water runs, she's under it
-jets(L(1), 2.6, 0.22); a(L(1) + 1.1, 'bump', 0.4); a(L(1) + 1.15, 'sizzle', 0.28, 1.0);               // it hits him: the jump
+a(L(0) + 0.41, 'creak', 0.18, 0.9); a(L(0) + 0.68, 'fill', 0.22, 0.8); jets(L(0) + 1.26, 1.5, 0.2);   // the lever turns, water runs, she's under it
+jets(L(1), 2.6, 0.22); a(L(1) + 1.08, 'bump', 0.4); a(L(1) + 1.13, 'sizzle', 0.28, 1.0);               // it hits him: the jump
 jets(L(2), 1.0, 0.18); a(L(2) + 0.2, 'pop', 0.3);
-a(L(4) + 0.2, 'sizzle', 0.14, 1.2); a(L(4) + 1.5, 'pop', 0.3);
+a(L(4) + 0.17, 'sizzle', 0.14, 1.2); a(L(4) + 1.24, 'pop', 0.3);
 scribble(L(5) + 0.1); lab(5, 0.5); a(L(5) + 1.5, 'chime', 0.18);             // no… she's colder
 lab(6, 0.3); a(L(6) + 2.2, 'beep', 0.22); ding(L(6) + 2.9);                   // the infrared gun reads; 1.5 degrees
 a(L(7) + 0.1, 'pop', 0.3);
 a(L(8) + 0.2, 'hum', 0.14, 1.4); a(L(8) + 1.9, 'pop', 0.25); a(L(8) + 2.4, 'steam', 0.14, 0.9);
-a(L(9) + 1.0, 'squeeze', 0.28, 0.9); lab(9, 2.4); a(L(9) + 3.3, 'hum', 0.16, 0.9);                   // the vessel narrows; warm inside
-a(L(10) + 0.2, 'clank', 0.2); a(L(10) + 1.5, 'tick', 0.3); a(L(10) + 1.75, 'tick', 0.3); a(L(10) + 2.8, 'pop', 0.28);   // radiators off, off; the living room
-a(L(11) + 0.1, 'whoosh', 0.25); a(L(11) + 0.7, 'paper', 0.25); a(L(11) + 1.5, 'pop', 0.35); a(L(11) + 2.6, 'pop', 0.3);   // link hook
+a(L(9) + 0.96, 'squeeze', 0.28, 0.9); lab(9, 2.3); a(L(9) + 3.17, 'hum', 0.16, 0.9);                   // the vessel narrows; warm inside
+a(L(10) + 0.16, 'clank', 0.2); a(L(10) + 1.19, 'tick', 0.3); a(L(10) + 1.38, 'tick', 0.3); a(L(10) + 2.21, 'pop', 0.28);   // radiators off, off; the living room
+a(L(11) + 0.08, 'whoosh', 0.25); a(L(11) + 0.53, 'paper', 0.25); a(L(11) + 1.14, 'pop', 0.35); a(L(11) + 1.98, 'pop', 0.3);   // link hook
 a(L(12) + 0.1, 'whoosh', 0.2); jets(L(12) + 0.9, 2.0, 0.2);
-lab(13, 0.3); lab(13, 0.6); a(L(13) + 1.2, 'zap', 0.16, 0.6); a(L(13) + 2.3, 'pop', 0.28);           // the nerve signal
-jets(L(14), 1.2, 0.2); a(L(14) + 1.7, 'chime', 0.28); a(L(14) + 4.0, 'pop', 0.2); a(L(14) + 5.2, 'pop', 0.26);
-a(L(15) + 0.2, 'clink', 0.28); a(L(15) + 1.2, 'steam', 0.15, 0.9); a(L(15) + 2.5, 'sizzle', 0.18, 0.8);
-lab(16, 0.3); a(L(16) + 0.6, 'squeeze', 0.2, 0.7); a(L(16) + 1.5, 'hum', 0.14, 2.0); scribble(L(16) + 4.8);
-ding(L(17) + 1.2); paper(L(17) + 2.1); a(L(17) + 3.9, 'pop', 0.3);
+lab(13, 0.25); lab(13, 0.49); a(L(13) + 0.98, 'zap', 0.16, 0.6); a(L(13) + 1.89, 'pop', 0.28);           // the nerve signal
+jets(L(14), 1.2, 0.2); a(L(14) + 1.44, 'chime', 0.28); a(L(14) + 3.4, 'pop', 0.2); a(L(14) + 4.42, 'pop', 0.26);
+a(L(15) + 0.17, 'clink', 0.28); a(L(15) + 1.0, 'steam', 0.15, 0.9); a(L(15) + 2.07, 'sizzle', 0.18, 0.8);
+lab(16, 0.26); a(L(16) + 0.52, 'squeeze', 0.2, 0.7); a(L(16) + 1.29, 'hum', 0.14, 2.0); scribble(L(16) + 4.13);
+ding(L(17) + 1.09); paper(L(17) + 1.91); a(L(17) + 3.55, 'pop', 0.3);
 a(L(18) + 0.1, 'pop', 0.3); a(L(18) + 0.2, 'wipe', 0.2, 0.6);
-lab(19, 0.3); lab(19, 0.6); a(L(19) + 1.7, 'drip', 0.28); a(L(19) + 2.4, 'drip', 0.24);
-jets(L(20), 3.2, 0.22); a(L(20) + 0.3, 'sizzle', 0.22, 1.2); a(L(20) + 1.6, 'clink', 0.24);
-lab(21, 0.2); lab(21, 0.4); a(L(21) + 1.3, 'wipe', 0.24, 0.8);                 // cracks; scratching
-lab(22, 0.3); a(L(22) + 2.0, 'pop', 0.25); rec(L(22) + 2.8, 'clock-ticking', 0.3, 0, 1.4, 1.0, 'tick', 0.25); a(L(22) + 4.6, 'plunk', 0.16);
-jets(L(23), 1.8, 0.18); scribble(L(23) + 1.75); a(L(23) + 2.4, 'hum', 0.14, 1.4);
+lab(19, 0.19); lab(19, 0.38); a(L(19) + 1.07, 'drip', 0.28); a(L(19) + 1.51, 'drip', 0.24);
+jets(L(20), 3.2, 0.22); a(L(20) + 0.25, 'sizzle', 0.22, 1.2); a(L(20) + 1.31, 'clink', 0.24);
+lab(21, 0.15); lab(21, 0.3); a(L(21) + 0.99, 'wipe', 0.24, 0.8);                 // cracks; scratching
+lab(22, 0.29); a(L(22) + 1.92, 'pop', 0.25); rec(L(22) + 2.69, 'clock-ticking', 0.3, 0, 1.4, 1.0, 'tick', 0.25); a(L(22) + 4.42, 'plunk', 0.16);
+jets(L(23), 1.8, 0.18); scribble(L(23) + 1.5); a(L(23) + 2.06, 'hum', 0.14, 1.4);
 jets(L(24), 0.9, 0.16); paper(L(24) + 1.0); paper(L(24) + 2.0); paper(L(24) + 3.4);
-a(L(25) + 0.6, 'hum', 0.14, 1.4); ding(L(25) + 1.2); lab(25, 2.6); a(L(25) + 4.4, 'chime', 0.22);
+a(L(25) + 0.51, 'hum', 0.14, 1.4); ding(L(25) + 1.02); lab(25, 2.21); a(L(25) + 3.74, 'chime', 0.22);
 
 // music plays only when sfx.py is run with --music, and that only when the user asked for music in this video
 const MUSIC = has('music-soft') ? 'music-soft' : null;

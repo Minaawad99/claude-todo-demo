@@ -1,4 +1,4 @@
-window.CHUNKS = [[0.0, 0.4186], [0.0, 0.4848], [0.0], [0.0, 0.4194], [0.0, 0.7353], [0.0, 0.1053, 0.6053], [0.0, 0.4531, 0.75], [0.0], [0.0, 0.4528], [0.0, 0.1944, 0.375, 0.7083], [0.0, 0.3387, 0.629], [0.0, 0.5079], [0.0, 0.2391], [0.0, 0.375, 0.675], [0.0, 0.2667, 0.6, 0.84], [0.0, 0.3469, 0.6939], [0.0, 0.2152, 0.5316, 0.7595], [0.0, 0.3553, 0.6316], [0.0], [0.0, 0.5405], [0.0, 0.4364, 0.7636], [0.0, 0.4545], [0.0, 0.3882, 0.5176, 0.7294], [0.0, 0.4909, 0.5636], [0.0, 0.2206, 0.3971, 0.6324], [0.0, 0.2949, 0.6538, 0.8205], [0.0], [0.0, 0.6304]];
+window.CHUNKS = [[0.0, 0.4186], [0.0, 0.4848], [0.0], [0.0, 0.4194], [0.0, 0.7353], [0.0, 0.6053], [0.0, 0.4531, 0.75], [0.0], [0.0, 0.4528], [0.0, 0.1944, 0.375, 0.7083], [0.0, 0.3387, 0.629], [0.0, 0.5079], [0.0, 0.2391], [0.0, 0.375, 0.675], [0.0, 0.2667, 0.6, 0.84], [0.0, 0.3469, 0.6939], [0.0, 0.2152, 0.5316, 0.7595], [0.0, 0.3553, 0.6316], [0.0], [0.0, 0.5405], [0.0, 0.4364, 0.7636], [0.0, 0.4545], [0.0, 0.3882, 0.5176, 0.7294], [0.0, 0.4909], [0.0, 0.2206, 0.3971, 0.6324], [0.0, 0.2949, 0.6538, 0.8205], [0.0], [0.0, 0.6304]];
 /* «إيه الحكاية؟» — «الرسم الهندسي» drawing helpers. build.py puts this file in front of the episode's shots.js, so every
    name here is in scope for the shots. The panel world is 640×786 (portrait, the panel's own aspect); a shot's camera
    [cx, cy, zoom] picks what is in view. Everything is redrawn every frame from t, so the render is deterministic.
@@ -286,9 +286,8 @@ var S0 = still(W[0], W[1], W[2]);
 shot(4, S0, function (u) { return pp() + H.skinCut(24, 300, .98) + H.waves(90, 250, 6, 150, 88) + label(200, 420, 130, 130, "جلدك", PNK, at(u, .2, .5), 26); }, { tr: "in" });
 shot([4, 1], fly(W, [320, 400, 1.3], 1.4), function (u) { return pp() + H.skinCut(24, 300, .98) + H.waves(90, 250, 6, 150, 88) + qm(320, 260, at(u, 0, .4), 190); });
 // 5 · no: you step into the shower colder than him
-shot(5, still(320, 400, 1.3), function (u) { return pp() + H.skinCut(24, 300, .98) + H.waves(90, 250, 6, 150, 88) + cross(320, 380, 3, at(u, 0, .4)); });
-shot([5, 1], S0, function (u, d, t) { return pp() + pair(t, 0) + chip("إنتي", 170, 742, PNK, at(u, .1, .3)) + chip("هو", 470, 742, SLT, at(u, .25, .3)); });
-shot([5, 2], fly(W, [250, 430, 1.35], 1.4), function (u, d, t) { return pp() + pair(t, at(u, 0, .6)) + G("", H.flake(60, 380, 22) + H.flake(316, 330, 17) + H.flake(80, 620, 18) + H.flake(262, 640, 14), at(u, .1, .5)) + chip("أطراف أبرد", 200, 690, SLT, at(u, .4, .3)); });
+shot(5, S0, function (u, d, t) { var k = at(u, .5, .25); return pp() + (k < 1 ? G("", H.skinCut(24, 300, .98) + H.waves(90, 250, 6, 150, 88) + cross(320, 380, 3.4, at(u, 0, .25)), 1 - k) : "") + G("", pair(t, 0) + chip("إنتي", 170, 742, PNK, at(u, .6, .3)) + chip("هو", 470, 742, SLT, at(u, .7, .3)), k); });
+shot([5, 1], fly(W, [250, 430, 1.35], 1.4), function (u, d, t) { return pp() + pair(t, at(u, 0, .6)) + G("", H.flake(60, 380, 22) + H.flake(316, 330, 17) + H.flake(80, 620, 18) + H.flake(262, 640, 14), at(u, .1, .5)) + chip("أطراف أبرد", 200, 690, SLT, at(u, .4, .3)); });
 // 6 · the measurement
 shot(6, S0, function (u) { return pp() + hands() + chip("ست", 165, 56, PNK, at(u, .2, .3)) + chip("راجل", 478, 56, SLT, at(u, .35, .3)); });
 shot([6, 1], fly(W, [250, 440, 1.25], 1.5), function (u, d, t) { return pp() + hands() + G('translate(' + f(440 + 300 * (1 - at(u, 0, .5))) + ' 700) rotate(40)', H.irGun(0, 0, .72, "30.7", 520)) + big(120, 610, "30.7°", "#2f6fb5", 58, at(u, .5, .3)); });
@@ -356,8 +355,7 @@ shot([22, 2], S0, function (u) { return pp() + H.timer(320, 380, 1.9, 5, 10) + c
 shot([22, 3], fly(W, [320, 400, 1.2], 1.6), function (u, d, t) { return pp() + H.jar(320, 390, 2.3) + [[110, 220], [540, 200], [90, 560], [560, 580], [500, 120]].map(function (q, i) { return H.drop(q[0], q[1] + 5 * Math.sin(t * 2 + i), 15); }).join("") + chip("وجلدك لسه مندّي", 320, 640, PNK, at(u, .5, .3)); });
 // 23 · pampering? no: a cold body warming itself
 shot(23, S0, function (u, d, t) { return pp() + washScene(t) + chip("دلع؟", 540, 640, "#8a8272", at(u, .5, .3), 40); });
-shot([23, 1], S0, function (u, d, t) { return pp() + washScene(t) + chip("دلع؟", 540, 640, "#8a8272", 1, 40) + cross(320, 400, 4, at(u, 0, .35)); });
-shot([23, 2], fly(W, [320, 360, 1.2], 1.6), function (u, d, t) { return pp() + H.glow(320, 400, 330, 400, 1, .3 + .5 * at(u, .3, 1.2)) + coldWoman(320, 640, 2.7, t); });
+shot([23, 1], holdFly(W, [320, 360, 1.2], .8, 1.4), function (u, d, t) { var k = at(u, .5, .25); return pp() + (k < 1 ? G("", washScene(t) + chip("دلع؟", 540, 640, "#8a8272", 1, 40) + cross(320, 400, 4, at(u, 0, .25)), 1 - k) : "") + G("", H.glow(320, 400, 330, 400, 1, .3 + .5 * at(u, .6, 1.2)) + coldWoman(320, 640, 2.7, t), k); });
 // 24 · the recap: three circles
 function recap(n, u) { var k = function (i) { return i < n - 1 ? 1 : i === n - 1 ? at(u, 0, .4) : 0; };
   return circ(180, 180, 142, H.thermalHand(180, 250, 4.6, 1, [[0, "#ffd36a"], [.5, "#7fd0b0"], [1, "#2a55b8"]]) + H.flake(80, 150, 16) + H.flake(280, 140, 16), k(0)) + chip("أطراف أبرد", 180, 344, SLT, k(0)) +
