@@ -27,6 +27,7 @@ for k in range(len(ts)):
             arms.append([r(el[0]), r(el[1]), r(wr[0]), r(wr[1]), r(deg(c[:2]))])
         ear = q[7] - q[8]; ew = np.hypot(*ear); mid = (q[7] + q[8]) / 2; sh, hp = (q[11] + q[12]) / 2, (q[23] + q[24]) / 2
         F.append({"a": arms, "tilt": r(deg(ear)), "turn": r(np.clip((q[0][0] - mid[0]) / ew * 1.6, -1, 1)), "nod": r((q[0][1] - mid[1]) / ew), "lean": r(math.degrees(math.atan2(sh[0] - hp[0], hp[1] - sh[1])))})
+        if "lean" in OP: F[-1]["tilt"] = r(F[-1]["tilt"] - F[-1]["lean"])      # the kit adds the head's tilt to the trunk's
         if "legs" in OP:      # knee and ankle of each leg from its hip joint, viewer's left leg first, foreshortened as in life
             F[-1]["l"] = []
             for h, n, x in ((24, 26, 28), (23, 25, 27)):

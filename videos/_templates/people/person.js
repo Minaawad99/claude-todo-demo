@@ -162,7 +162,7 @@ function pHand(w, ang, kind, side, s, colors, palm) {
   return out;
 }
 // ── the head: centre hc, local units (head 52 tall, 37 wide); turn shifts the features for a three-quarter view ──
-function pHead(hc, s, rot, o, c) {
+function pHead(hc, s, rot, o, c, drape) {
   var fc = o.face || {}, hd = o.head || {}, tr = hd.turn || 0, eo = fc.eyes == null ? 1 : fc.eyes, look = fc.look || [0, 0], mo = fc.mouth || "neutral", br = fc.brows || "neutral";
   var g = "", X = function (u) { return u + tr * 4.5; }, TOON = !!pToonP(o).on;
   var shape = (TOON ? [[0, -27.5], [13, -25.8], [19.6, -15], [20.2, 0], [18.4, 11], [13.6, 19.6], [6.4, 24.8], [0, 26.3], [-6.4, 24.8], [-13.6, 19.6], [-18.4, 11], [-20.2, 0], [-19.6, -15], [-13, -25.8]] : o._of && o._of.fem ? [[0, -27.5], [12, -26], [18.4, -15], [18.8, -2], [17, 9], [12.5, 18.5], [6, 24.5], [0, 26.2], [-6, 24.5], [-12.5, 18.5], [-17, 9], [-18.8, -2], [-18.4, -15], [-12, -26]]
@@ -173,19 +173,20 @@ function pHead(hc, s, rot, o, c) {
       '<path d="M' + E(1.6, -2.2) + ' C' + E(3.7, -3) + ' ' + E(4, .8) + ' ' + E(2.3, 3.4) + '" stroke="' + c.skinD + '" stroke-width="1.3" fill="none" stroke-linecap="round"/>' +
       '<path d="M' + E(.5, -1.2) + ' C' + E(2.5, -.6) + ' ' + E(2.6, 2.6) + ' ' + E(.7, 3.8) + ' Z" fill="' + c.skinD + '" opacity=".6"/>'; };
   var LH = o._of && o._of.hair === "long", FEM = o._of && o._of.fem, HJ = o._of && o._of.hair === "hijab";
+  var DR = drape || function (p) { return p; };
   var hjC = c.hijab || "#8a9bb0", hjD = c.hijabD || "#66788f", hjL = c.hijabL || "#b3c1d1";
   if (HJ) {   // hijab, back layer: the scarf falls from the head over the neck and both shoulders to the chest, in soft folds
-    var dr = [[0, -35.5], [14, -34], [22.4, -25], [24.6, -8], [24.4, 10], [27, 26], [35, 38], [41, 52], [40, 68], [31, 79], [15, 84], [0, 85], [-15, 84], [-31, 79], [-40, 68], [-41, 52], [-35, 38], [-27, 26], [-24.4, 10], [-24.6, -8], [-22.4, -25], [-14, -34]].map(function (p) { return [X(p[0] * (p[0] > 0 ? 1 - tr * .12 : 1 + tr * .05)), p[1]]; });
+    var dr = [[0, -35.5], [14, -34], [22.4, -25], [24.6, -8], [24.4, 10], [27, 26], [35, 38], [41, 52], [40, 68], [31, 79], [15, 84], [0, 85], [-15, 84], [-31, 79], [-40, 68], [-41, 52], [-35, 38], [-27, 26], [-24.4, 10], [-24.6, -8], [-22.4, -25], [-14, -34]].map(function (p) { return DR([X(p[0] * (p[0] > 0 ? 1 - tr * .12 : 1 + tr * .05)), p[1]]); });
     g += '<path d="' + pPath(dr, true) + '" fill="' + hjC + '" stroke="' + INK + '" stroke-width="1.9" stroke-linejoin="round"/>';
-    g += '<path d="' + pPath([[X(4), 33], [X(20), 38], [X(32), 50], [X(36), 66], [X(28), 77], [X(14), 82], [X(4), 76]], true) + '" fill="' + hjD + '" opacity=".55"/>';
-    [[[X(-30), 40], [X(-36), 58], [X(-34), 76]], [[X(-20), 44], [X(-22), 64], [X(-18), 84]], [[X(-6), 46], [X(-6), 66], [X(-4), 86]], [[X(10), 46], [X(14), 64], [X(12), 84]], [[X(26), 44], [X(32), 60], [X(30), 78]]].forEach(function (q) { g += pLine(q, hjD, 1.3, ' opacity=".9"'); });
-    [[[X(-24), 36], [X(-29), 50]], [[X(-12), 40], [X(-14), 58]]].forEach(function (q) { g += pLine(q, hjL, 1.4, ' opacity=".8"'); });
-    g += '<path d="' + pPath([[X(-18), 28], [X(-8), 34], [X(8), 34], [X(18), 28], [X(14), 40], [X(0), 44], [X(-14), 40]], true) + '" fill="' + hjD + '" opacity=".45"/>';
+    g += '<path d="' + pPath([[X(4), 33], [X(20), 38], [X(32), 50], [X(36), 66], [X(28), 77], [X(14), 82], [X(4), 76]].map(DR), true) + '" fill="' + hjD + '" opacity=".55"/>';
+    [[[X(-30), 40], [X(-36), 58], [X(-34), 76]], [[X(-20), 44], [X(-22), 64], [X(-18), 84]], [[X(-6), 46], [X(-6), 66], [X(-4), 86]], [[X(10), 46], [X(14), 64], [X(12), 84]], [[X(26), 44], [X(32), 60], [X(30), 78]]].forEach(function (q) { g += pLine(q.map(DR), hjD, 1.3, ' opacity=".9"'); });
+    [[[X(-24), 36], [X(-29), 50]], [[X(-12), 40], [X(-14), 58]]].forEach(function (q) { g += pLine(q.map(DR), hjL, 1.4, ' opacity=".8"'); });
+    g += '<path d="' + pPath([[X(-18), 28], [X(-8), 34], [X(8), 34], [X(18), 28], [X(14), 40], [X(0), 44], [X(-14), 40]].map(DR), true) + '" fill="' + hjD + '" opacity=".45"/>';
   }
   if (LH) {   // long hair, back layer: one full mass behind the head that falls past the shoulders in soft waves, spreading out
     // toward the ends, which split into tapered clumps; a gap in the middle lets the neck and the chest show
     [-1, 1].forEach(function (sd) {
-      var k = sd > 0 ? 1 - tr * .3 : 1 + tr * .15, P2 = function (x, y) { return [sd * x * k, y]; };
+      var k = sd > 0 ? 1 - tr * .3 : 1 + tr * .15, P2 = function (x, y) { return DR([sd * x * k, y]); };
       var m = [P2(0, -36), P2(14, -35), P2(25, -26), P2(29.5, -10), P2(31, 8), P2(33.5, 26), P2(36.5, 44), P2(37, 60), P2(40, 74), P2(33, 72), P2(31, 84), P2(25, 76), P2(20, 86), P2(17, 72),
                P2(16.5, 56), P2(15.5, 40), P2(14.5, 26), P2(0, 22)];
       g += '<path d="' + pPath(m, true) + '" fill="' + c.hair + '" stroke="' + INK + '" stroke-width="1.9" stroke-linejoin="round"/>';
@@ -546,11 +547,13 @@ function person0(o) {
   }
   // collar (crew neck, ribbed) and neck with the shadow under the chin
   var nb = [T(hNeck - 2, -14), T(hNeck + 4, -12), T(hNeck + 4, 12), T(hNeck - 2, 14)];
-  var hc0 = T(166 - 10 * sl - 26 * nod + br, 0), tilt = (hd.tilt || 0) + (o.lean || 0);
-  svg += '<path d="M' + f(T(hNeck - 4, -13.5)[0]) + ' ' + f(T(hNeck - 4, -13.5)[1]) + ' L' + f(hc0[0] - 12.5 * s) + ' ' + f(hc0[1] + 18 * s) + ' L' + f(hc0[0] + 12.5 * s) + ' ' + f(hc0[1] + 18 * s) + ' L' + f(T(hNeck - 4, 13.5)[0]) + ' ' + f(T(hNeck - 4, 13.5)[1]) + ' Z" fill="' + c.skin + '" stroke="' + INK + '" stroke-width="' + f(2 * s) + '"/>';
-  [-1, 1].forEach(function (sd) { svg += '<path d="' + pPath([[hc0[0] + sd * 10 * s, hc0[1] + 19 * s], [lerp(hc0[0] + sd * 8 * s, T(hNeck, sd * 3)[0], .5), lerp(hc0[1] + 19 * s, T(hNeck, sd * 3)[1], .5)], T(hNeck + 1, sd * 3.5)], false) + '" stroke="' + c.skinD + '" stroke-width="' + f(1.1 * s) + '" fill="none" opacity=".45"/>'; });
-  if (!OF.fem) svg += '<path d="M' + f(lerp(hc0[0], T(hNeck, 0)[0], .45) - 2 * s) + ' ' + f(lerp(hc0[1] + 26 * s, T(hNeck, 0)[1], .45)) + ' q' + f(2 * s) + ' ' + f(-1.6 * s) + ' ' + f(4 * s) + ' 0" stroke="' + c.skinD + '" stroke-width="' + f(1 * s) + '" fill="none" opacity=".6"/>';
-  svg += '<ellipse cx="' + f(hc0[0] + 1 * s) + '" cy="' + f(hc0[1] + 26 * s) + '" rx="' + f(11 * s) + '" ry="' + f(3.4 * s) + '" fill="' + c.skinD + '" opacity=".45"/>';
+  // the head tilts on the neck: its middle swings over the neck's base (it never spins about its own middle)
+  var hT = (hd.tilt || 0) * Math.PI / 180, hB = 126 - 10 * sl + br, hL = 40 - 26 * nod, hc0 = T(hB + hL * Math.cos(hT * .7), hL * Math.sin(hT * .7)), hcU = T(hB + hL, 0), tilt = (hd.tilt || 0) + (o.lean || 0), tR = tilt * Math.PI / 180;
+  function HF(x, y) { return [hc0[0] + (x * Math.cos(tR) - y * Math.sin(tR)) * s, hc0[1] + (x * Math.sin(tR) + y * Math.cos(tR)) * s]; }   // a point of the head's own frame
+  svg += '<path d="M' + f(T(hNeck - 4, -13.5)[0]) + ' ' + f(T(hNeck - 4, -13.5)[1]) + ' L' + f(HF(-12.5, 18)[0]) + ' ' + f(HF(-12.5, 18)[1]) + ' L' + f(HF(12.5, 18)[0]) + ' ' + f(HF(12.5, 18)[1]) + ' L' + f(T(hNeck - 4, 13.5)[0]) + ' ' + f(T(hNeck - 4, 13.5)[1]) + ' Z" fill="' + c.skin + '" stroke="' + INK + '" stroke-width="' + f(2 * s) + '"/>';
+  [-1, 1].forEach(function (sd) { svg += '<path d="' + pPath([HF(sd * 10, 19), [lerp(HF(sd * 8, 19)[0], T(hNeck, sd * 3)[0], .5), lerp(HF(sd * 8, 19)[1], T(hNeck, sd * 3)[1], .5)], T(hNeck + 1, sd * 3.5)], false) + '" stroke="' + c.skinD + '" stroke-width="' + f(1.1 * s) + '" fill="none" opacity=".45"/>'; });
+  if (!OF.fem) svg += '<path d="M' + f(lerp(HF(0, 26)[0], T(hNeck, 0)[0], .45) - 2 * s) + ' ' + f(lerp(HF(0, 26)[1], T(hNeck, 0)[1], .45)) + ' q' + f(2 * s) + ' ' + f(-1.6 * s) + ' ' + f(4 * s) + ' 0" stroke="' + c.skinD + '" stroke-width="' + f(1 * s) + '" fill="none" opacity=".6"/>';
+  svg += '<ellipse cx="' + f(HF(1, 26)[0]) + '" cy="' + f(HF(1, 26)[1]) + '" rx="' + f(11 * s) + '" ry="' + f(3.4 * s) + '" fill="' + c.skinD + '" opacity=".45"/>';
   svg += '<path d="M' + f(T(hNeck - 1, -11)[0]) + ' ' + f(T(hNeck - 1, -11)[1]) + ' Q' + f(T(hNeck + 6, 0)[0]) + ' ' + f(T(hNeck + 6, 0)[1]) + ' ' + f(T(hNeck - 1, 11)[0]) + ' ' + f(T(hNeck - 1, 11)[1]) + '" stroke="' + c.skinD + '" stroke-width="' + f(4 * s) + '" fill="none" opacity=".6"/>';
   svg += '<path d="' + pPath([T(hNeck - 4, -17), T(hNeck + 2, -15), T(hNeck - 5, 0), T(hNeck + 2, 15), T(hNeck - 4, 17), T(hNeck - 9, 0)], true) + '" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="' + f(2 * s) + '"/>';
   if (OF.top === "sweater") svg += pLine([T(hNeck - 4.5, -13), T(hNeck - 8, 0), T(hNeck - 4.5, 13)], c.shirtD, 1.1 * s);
@@ -610,7 +613,11 @@ function person0(o) {
   // o.toon: the head grows from the chin, so the figure reads as a cartoon
   var TS = TP.head, ta = tilt * Math.PI / 180, hcD = [hc0[0] + Math.sin(ta) * 24 * s * (TS - 1), hc0[1] - Math.cos(ta) * 24 * s * (TS - 1)];
   J.head = hcD;
-  var headSvg = pHead(hcD, s * TS, tilt, o, c);
+  // what falls from the head onto the shoulders (a scarf, long hair) stays lying on them when the head tilts: below the chin its points move over
+  // from the head's frame to the trunk's
+  var hcV = [hcU[0] + Math.sin(lean) * 24 * s * (TS - 1), hcU[1] - Math.cos(lean) * 24 * s * (TS - 1)], drape = !hT ? null : function (p) { var w = Math.max(0, Math.min(1, (p[1] - 14) / 34)), k = s * TS; w = w * w * (3 - 2 * w); if (!w) return p;
+    var wx = hcV[0] + (p[0] * Math.cos(lean) - p[1] * Math.sin(lean)) * k - hcD[0], wy = hcV[1] + (p[0] * Math.sin(lean) + p[1] * Math.cos(lean)) * k - hcD[1]; return [lerp(p[0], (wx * Math.cos(ta) + wy * Math.sin(ta)) / k, w), lerp(p[1], (wy * Math.cos(ta) - wx * Math.sin(ta)) / k, w)]; };
+  var headSvg = pHead(hcD, s * TS, tilt, o, c, drape);
   // ── arms: sleeve to the wrist with a ribbed cuff, the hand ──
   var arms = o.arms || [{}, {}], armSvg = ["", ""];
   [-1, 1].forEach(function (sd, i) {

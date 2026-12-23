@@ -20,7 +20,10 @@ var MOCAP = (function () {
       c.f.forEach(function (q, n) { var s = 0, w = 0; for (var j = Math.max(0, n - 5); j <= Math.min(R.length - 1, n + 5); j++) { var k = K[j] * Math.exp(-(j - n) * (j - n) / 6.5); s += R[j] * k; w += k; } q.a[i][4] = s / w; });
     });
     return c; }
-  return { add: function (c) { C[c.name] = c.view === "side" ? c : wrists(c); }, clip: function (n) { return C[n]; },
+  // The head. It tilts toward a shoulder by 12 degrees at most (on a drawn head more reads as a broken neck), and a clip's "head" (0 … 1) calms its
+  // tilt and turn further: the doctor of «غشاء البكارة» turned hers too much.
+  function neck(c) { var k = c.head == null ? 1 : c.head; c.f.forEach(function (q) { q.tilt = 12 * Math.tanh(q.tilt / 12) * k; q.turn *= k; }); return c; }
+  return { add: function (c) { C[c.name] = c.view === "side" ? c : neck(wrists(c)); }, clip: function (n) { return C[n]; },
     sway: function (name, t) { var d = C[name].dur, r = Math.min(.3, d / 4), s = 0; for (var i = -4; i <= 4; i++) { var u = (((t + r * i / 4) % (2 * d)) + 2 * d) % (2 * d); s += u < d ? u : 2 * d - u; } return s / 9; },
     pose: function (name, t, hands) { var c = C[name], p = mix(c.f, Math.max(0, Math.min(c.dur, t)) * c.fps); hands = hands || [];
       if (c.view === "side") return { lean: p.lean, crank: p.crank, arms: p.a.map(function (a, i) { return { sh: a[0], el: a[1], hand: hands[i] || "relaxed" }; }) };

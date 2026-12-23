@@ -216,6 +216,10 @@ view a lifted leg takes the hips' cloth with it and its foot points along the sh
 
 `mocap.js` keeps every wrist inside what a real wrist does (the landmarks of a hand that points at the camera give any angle), lets
 a hanging hand follow its arm, and smooths the series, so a hand never snaps round.
+The head tilts on the neck, not about its own middle, and a scarf or long hair stays on the shoulders. A measured tilt is kept to 12
+degrees at most, because more reads as a broken neck on a drawn head. A clip whose head still moves too much takes `"head": 0…1` in its
+line of `clips.js`: it calms the tilt and the turn together (`shrugDoc` has .45, after the user said the doctor turned her head wrongly
+and too much).
 An arm that must cover the face or a scarf (`crossNo` in a hijab) takes `front: true` in its `arms` entry, while it is raised.
 
 In `front()` an arm takes `elRel: [dx, dy]` (from the shoulder) or `elTo: [x, y]`: the elbow is then given, and the arm may be
