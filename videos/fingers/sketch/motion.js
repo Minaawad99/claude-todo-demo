@@ -1,0 +1,3 @@
+// node motion.js OUTDIR from to   (frames at 30 fps; run a few ranges side by side)
+const { chromium } = require('playwright'); (async () => { const [,, o, a, z] = process.argv; const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1300, height: 860 } }); p.on('pageerror', e => console.log('ERR', e.message)); await p.goto('file://' + __dirname + '/motion.html'); await p.waitForTimeout(800);
+  for (let i = +a; i < +z; i++) { await p.evaluate(t => window.render(t), i / 30); await p.screenshot({ path: o + '/' + String(i).padStart(4, '0') + '.jpg', type: 'jpeg', quality: 94 }); } await b.close(); })();

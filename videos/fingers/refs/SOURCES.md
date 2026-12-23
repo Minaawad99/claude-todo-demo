@@ -11,3 +11,28 @@ Topic from a reel the user sent (finger-split challenge). Script written from sc
 | The brain quiets the neighbouring muscles while one finger moves (surround inhibition) | https://pmc.ncbi.nlm.nih.gov/articles/PMC4158822 |
 | Trained pianists move single fingers more independently | https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6704118/ |
 | Middle finger folded, ring finger won't lift (most people); bands between the extensor tendons | https://en.wikipedia.org/wiki/Juncturae_tendinum , https://scienceinsights.org/why-cant-i-lift-my-ring-finger-without-my-pinky/ |
+
+## Pictures the drawings were traced or drawn from
+
+Reference only: never shown in the video. Free photos on Magnific / Freepik (`https://img.magnific.com/free-photo/<name>.jpg`).
+
+| Drawing | Photo |
+|---|---|
+| Hook hand (palm, fingers in a ٧) | `woman-hand-with-funny-fingers_628469-495` |
+| Back of the hand | `young-hand-reaching-out-white-background_191095-100157` |
+| Pointing hand (switch) | `hand-pointing-upwards-with-index-finger_191095-100162` |
+| Hand on the piano, keys | `hands-man-playing-musical-keys-colored-background-flat-lay_169016-26284` |
+| Hand holding the mug | `hand-holding-mug_23-2148775802` |
+| Brake lever | `close-up-bike-brake-handle_23-2148232066` |
+| Brake caliper | `close-up-bike-part-with-blurry-background_23-2148932606` |
+| Wall switches | `light-switch-block-white-wall-modern-apartment-light-control_169016-69630` |
+| Bones, muscles, tendons, nerve, brain | Gray's Anatomy (1918) plates 219, 220, 414, 415, 417, 418, 424, 428, 429, 726, 817, public domain, Wikimedia Commons |
+
+## Real movements that were measured
+
+Stock previews on Magnific, only measured (the clips are not in the repo).
+
+| Movement | Clip id | Used as |
+|---|---|---|
+| A real hand opening its fingers (index, ring and little against the middle finger) | `5e0a13b1-c277-4864-92ee-baa263249c7f` | `sketch/hand_motion.js` |
+| A man takes hold of his forearm and looks at it | `4aba7030-2f65-5337-afe8-df65f8a11514` | clip `holdElbow` in the person kit |
