@@ -364,11 +364,12 @@ and check that the inset doesn't hide a face or a hand. Then commit and send it.
 **Titles** (Egyptian Arabic, run through the `humanizer` skill, each in its own code block):
 - **TikTok:** 3 hook titles to choose from, then a description with the steps or the key fact and hashtags, `#إيه_الحكاية`
   first.
-- **Instagram Reel, shared to the Facebook page:**
-  - a caption with a short hook, the key steps on their own lines, «احفظ الفيديو وابعته لحد…» and 4–5 hashtags;
-  - a longer Facebook description: 3–4 emoji points of what the video covers, the odd fact and the closing question. The
-    user pastes it into the Facebook reel with Edit after it is published;
-  - a short comment to pin.
+- **Instagram Reel, shared to the Facebook page: one caption for both** (the user's rule, see `CLAUDE.md`):
+  - 200–400 characters in all, hashtags and credit lines included (count them): a short hook, the key steps or facts on
+    their own lines, a real question about the topic at the end and 5 hashtags at most;
+  - never a separate Facebook description, and nothing for the user to Edit there after publishing;
+  - a short question to pin as a comment, different from the caption's;
+  - in both: no emojis, and never a request for a like, a share, a save, a tag or a vote.
 - **YouTube Shorts:** one title ending in `#shorts` and a two-line description.
 
 **Posting steps.** Remind the user briefly how to post:
