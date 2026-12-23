@@ -26,6 +26,12 @@
   skill and every session** (the user's rule, December 17 2026): open that sheet before drawing, rebuild the hook from a real
   photo with over-the-top detail, hair strand by strand with a soft sheen, real tools traced with every part, everything
   shaded. The details are in `videos/_templates/DRAWING.md` («The «البروتين» look»).
+- **The way «هوا سام» was drawn is locked too, for every video, every skill and every session, without being asked** (the
+  user's rule, December 23 2026; sheet `videos/cairo-smog/review-drawings.jpg`): what things look like comes from real photos
+  (two of each thing, the exact model, year and place), how things move comes from real videos (people, and also smoke, water,
+  animals, machines). Follow «From real photos and videos, step by step» in `videos/_templates/DRAWING.md`. What cannot be
+  found from the session is asked for in a numbered list, never drawn from memory; the photos and videos are only measured,
+  never shown; the review sheet and a motion test go to the user before the render.
 - **Drawing method and the link-in-bio line, fixed for every video in every skill (the user's rule after «مكبس الرموش»,
   `videos/lash-curler/`), without being asked:**
   - Read `videos/_templates/DRAWING.md` before drawing.

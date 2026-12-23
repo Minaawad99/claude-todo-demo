@@ -14,14 +14,21 @@ Each skill keeps its own style (cream sketch paper, cel-shaded film, 2.5D vector
 **The locked reference (the user's rule after «البروتين», December 17 2026: «ثبتلي طريقة واسلوب الرسومات دي… اشتغل بيها على
 اي سيشن»):** `videos/keratin-hair/review-drawings.jpg`, drawn by `videos/keratin-hair/sketch/draw.js` + `draw2.js` +
 `panels.js`. Open that sheet before drawing anything, in every skill and every session, and reach the same level; the
-section «The «البروتين» look» below says what makes it. Earlier examples of the same method are «مكبس الرموش»
+section «The «البروتين» look» below says what makes it.
+
+**The second locked reference (the user's rule after «هوا سام», December 23 2026: «عايز اثبت طريقة الرسم وطريقة الرسم من صور
+وفيدوهات حقيقية لكل السيشنات»):** `videos/cairo-smog/review-drawings.jpg`: a whole city, vehicles, smoke, the inside of the
+body and people. Its shapes come from real photos and its people move from real videos; from now on things move from real
+videos too. Follow «From real photos and videos, step by step» below in every skill and every session.
+
+Earlier examples of the same method are «مكبس الرموش»
 (`videos/lash-curler/sketch/draw.js`, `review-drawings.png`), «الولادة» (`videos/birth-sample/sketch/draw.js`) and «الليزر»
 (`videos/laser-hair/sketch/draw.js`).
 
 ## The method (every object, body part, machine, animal, place and person)
 
 1. **Real pictures first, for every thing in the script.**
-   - Get one or two real photos of each thing (Wikimedia Commons direct file URLs, Magnific `stock_search`, Pexels), plus a
+   - Get two real photos of each thing (Wikimedia Commons direct file URLs, Magnific `stock_search`, Pexels), plus a
      labelled diagram or cross-section when the video shows the inside (a hair shaft, an eyelid, an engine).
    - Look at the matching reference video too (`videos/_reference/README.md`).
    - Save the pictures in `<slug>/img/`, which is gitignored, and list every source in `<slug>/refs/SOURCES.md`.
@@ -55,7 +62,9 @@ section «The «البروتين» look» below says what makes it. Earlier exam
    - Labels with a paper halo.
    - Close-ups that fill the frame. A close-up hand is drawn with the kit's `PERSON.handTap` / `PERSON.handHold` (knuckles,
      creases, tendons, nails), never a mitten.
-6. **Alive.** Anything living moves a little: lashes sway, the eye blinks, a body breathes, steam rises, drops fall.
+6. **Alive, and moving as it really moves.** Anything living moves a little: lashes sway, the eye blinks, a body breathes,
+   steam rises, drops fall. Every movement that matters is measured from a real video, for people and for things alike (see
+   «From real photos and videos, step by step»).
 7. **One drawing module per episode** (`<slug>/sketch/draw.js`, `film/…`, `law/scene.js`).
    - One function per thing, with options for its states, e.g. `eyeSide({curl, wet, tear, clamp, coat})`,
      `cuticle({damage})`, `keratin({bend, broken, water, reform})`.
@@ -89,6 +98,43 @@ What the user approved and wants in every video:
 - Leader-line labels and coloured chips in Arabic, one caption line under a rule, the cream graph-paper card.
 - Make the sheet with `review.html` + `panels.js` + `shot.js` (copy them from `videos/keratin-hair/sketch/`) and send it
   before any shot or render.
+
+## From real photos and videos, step by step (locked, «هوا سام» `videos/cairo-smog/`)
+
+**A. Photos, for what things look like**
+1. Go through the script and list everything that will be drawn, one row each: the thing, the angle the shot needs, the
+   parts that must show.
+2. Find **two real photos of each** (one for the outline at the right angle, one for the details), of the exact thing:
+   the Toyota HiAce that Cairo drives and not any van, the London bus of 1952 and not a later model. Check the model, the
+   year and the place before using a photo. For the inside of the body, a labelled diagram and a microscope picture.
+3. **What cannot be found or opened from the session, ask the user for:** a numbered list, two photos per number, each with
+   the angle and what must be visible, in one message they can pass on. They bring the photos; never fill the gap from memory.
+4. A photo shot at an angle is straightened first (a car: from its two wheels), then traced.
+5. Write the drawing in the photo's own pixels, then place and scale it (`videos/cairo-smog/sketch/traced.js`): the
+   proportions stay true. Sample the colours from the photo too (the haze, the plaster, the paint).
+6. Shapes too many to draw by hand are **grown inside the real outline** by a small script, e.g. the airway tree and the
+   capillary nets in `videos/cairo-smog/sketch/anatomy.py`.
+7. A crowd of things keeps its real order: which one stands in front, how they overlap, what sits on the roofs, how the far
+   ones fade in the haze (`city.js`).
+8. **Smoke, dust, steam and fog:** `sketch/tools/smoke.py`, made after photos of real plumes, in layers (`cu`, `billow`,
+   `bank` in `videos/cairo-smog/sketch/things.js`). Never circles or ellipses.
+
+**B. Videos, for how things move**
+1. **People:** the clips in `people/mocap/clips.js`, or a real video measured with the tools there («Real movements» in
+   `people/README.md`).
+2. **Things, animals, water, cloth, machines:** find a real video of that movement, look at it as a strip
+   (`ffmpeg -ss T0 -t LEN -i clip.mp4 -vf "fps=8,scale=240:-1,tile=8x3" -frames:v 1 strip.png`) and read off the path, the
+   order of the parts, the seconds one cycle takes, and where it speeds up and slows down. Write those numbers beside the
+   function that moves the drawing.
+3. Put the contact right by hand: fingers on the handle, feet on the ground, wheels on the road.
+
+**C. Sources.** Photos and videos are only looked at and measured: never shown, never saved in the repo (real footage in a
+story, and the small «الصورة الحقيقية» box when the user asks for one, follow their own rules). Write each one in
+`<slug>/refs/SOURCES.md`, one table for drawings and one for movements. When the licence asks for a credit (CC BY), it goes
+in the captions.
+
+**D. Approval.** Send the user the review sheet (one panel for each key line of the script) and the short motion test
+(`videos/cairo-smog/sketch/motion.js`), fix what they name, and start the render only after they say the drawings are fine.
 
 **Pitfalls already met:**
 - `o.x || default` treats 0 as missing: an opacity or size option of 0 needs `o.x == null ? default : o.x` (an overlay

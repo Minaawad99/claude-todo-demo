@@ -21,6 +21,8 @@ the drawings with a halo so they read, and the Arabic caption with the English l
 
 **The locked drawing look (the user's rule, December 17 2026):** the «البروتين» drawings, `videos/keratin-hair/review-drawings.jpg`, are the level every drawing in this skill must reach. Open that sheet and read «The «البروتين» look» in `videos/_templates/DRAWING.md` before drawing: the hook rebuilt from a real photo with over-the-top detail, hair strand by strand with a soft sheen (`lock()` in `videos/keratin-hair/sketch/draw2.js`), real tools traced with every part, real objects for comparisons, everything shaded, people from the person kit. Start the review sheet from `videos/keratin-hair/sketch/` (`review.html`, `panels.js`, `shot.js`), in this skill's own style.
 
+**Drawn from real photos, moving from real videos (the user's rule, December 23 2026):** «هوا سام», `videos/cairo-smog/review-drawings.jpg`, is the second locked reference (a city, vehicles, smoke, the inside of the body, people). Follow «From real photos and videos, step by step» in `videos/_templates/DRAWING.md`: two real photos of each exact thing, movements of people and things measured from real videos, a numbered list to the user for what cannot be found, sources in `refs/SOURCES.md`, then the review sheet and a motion test before the render.
+
 **Fixed for every video (the user's rule after «مكبس الرموش», `videos/lash-curler/`), read `videos/_templates/DRAWING.md` before drawing anything:**
 1. **Drawing method:**
    - Draw every thing (object, body part, machine, place, person) from real pictures you find first.
