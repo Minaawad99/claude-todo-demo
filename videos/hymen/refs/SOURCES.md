@@ -28,3 +28,23 @@ Topic from a reel the user sent (@her_phase_fit). Only the subject was taken; th
 ## On screen, not in the voice
 - Next to the blood line: heavy bleeding that doesn't stop needs a doctor.
 - Drawings: anatomy side cut and the ring on its own, as in an atlas; no nudity.
+
+## Pictures the drawings were traced from (looked at and measured, never shown)
+- **Side cut of the pelvis, the ring's place:** OpenStax, Anatomy and Physiology, Fig. 28.2 (Commons, «Figure 28 02 01.JPG», CC BY);
+  Commons «Scheme female reproductive system-en.svg».
+- **The hook, an old wooden door with a ring, a chain and a padlock:** Freepik «secure-wooden-doors» (4_1385-638) and
+  «old-wooden-door-abandoned-house-is-locked-chain» (90380-5860); the carved door: «door-locked-with-chain-old-building» (789096-6853).
+- **Satin scrunchie:** Freepik 1364603-26207; hands that stretch it: 1598733-386, 457363-1893, 23-2149894126.
+- **Newborn in a pink wrap:** Freepik 156881-6564. **Mountain bike:** 1357114-132. **Museum case:** 103577-8782, 670147-14848.
+
+## Real people measured for the movements (Freepik video previews; only measured, never shown or saved here)
+| Clip | Video |
+|---|---|
+| `shrugDoc` | 4324249 |
+| `fingerNo` | 6291046 |
+| `crossNo` | 295d5ded-9d17-5582-902d-9db60a6a6635 |
+| `shockChest` | 5468808 |
+| `bellyBend` | 6948472 |
+| `bellyHand` | 4285230 |
+| `rideBike` | 3068236 (hands and trunk; the feet follow the pedals) |
+| `balanceBeam` | 2449876, 12.0 to 16.8 s (arms smoothed) |

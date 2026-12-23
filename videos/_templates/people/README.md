@@ -77,7 +77,8 @@ its own `person()`, so in `story-2d` always call `PERSON.front` / `PERSON.side`.
      sticks up above the shoulder. In front view the top line slopes down from the neck to the shoulder point and the sleeve
      cap sits under it, so a T-shirt never looks padded; the shoulder rises with the arm when the arm is raised.
 
-   The face shows every reaction: shock, relief, dizziness, sleepiness.
+   The face shows every reaction: shock, relief, dizziness, sleepiness. `face.nose: {w, l}` widens or lengthens the nose, so two
+   people don't share one face.
 6. **The right view for the action**:
    - front or three-quarter for sitting, standing, reaching and reacting;
    - side view for walking, bending and lying down. Lying on a bed or sofa is flat on the back
@@ -110,11 +111,14 @@ PERSON.front({ ..., outfit: { top: "shirt", tie: true, over: "labcoat", hat: nul
   scarf frames the face (a band over the forehead and down the cheeks, under the chin, a fold where it turns), covers the ears,
   and falls over the neck and shoulders to the chest, front and side. Colours `hijab`, `hijabD`, `hijabL`. Presets `doctorHijab`
   (white lab coat over a shirt, dusty-blue scarf) and `womanHijab` (sweater, beige scarf).
+- **A bride and a groom** (added for «غشاء البكارة», `videos/hymen/`): `groom` (buttoned dark suit, notched lapels, bow tie, a flower and a
+  pocket square) and `bride` (long-sleeved lace dress with a full skirt, white hijab, a crown and a sheer veil), front and side.
 - **The parts:**
   - `top`: `sweater`, `tshirt` (bare forearms), `shirt` (collar, buttons, pocket, cuffs);
-  - `over`: `labcoat`, `vest`, `apron`, `xray` (a lead X-ray apron, teal; colours `xray`, `xrayD`);
+  - `over`: `labcoat`, `suit` (a buttoned jacket), `vest`, `apron`, `xray` (a lead X-ray apron, teal; colours `xray`, `xrayD`);
+  - `bow` (bow tie), `steth: true` (a stethoscope round the neck), `gown` (full skirt), `lace`, `veil`;
   - `tie`, `epaulettes`, `vneck` and `pocket` (scrubs);
-  - `hat`: `hardhat`, `cap`, `pilot`;
+  - `hat`: `hardhat`, `cap`, `pilot`, `helmet` (a cyclist's), `crown`;
   - `feet`: `socks`, `shoes`, `boots`;
   - `colors` for any of them (shirt, pants, tie, vest, coat, hat, shoes…).
 - **The time and place:** clothes match the setting too. Period clothes in a story, the right uniform for the job, the
@@ -197,6 +201,18 @@ Clips carry arms, trunk and head. Legs come from `walkPose` (walking) and the `l
 |---|---|---|---|
 | `eatSofa` | front | seated, hand from the lap up to the mouth and back | 3.8 s |
 | `reachFridge` | side | walks up and reaches forward at chest height | 1.7 s |
+| `shrugDoc` | front | a shrug with both palms open to the sides: "I can't tell" | 5.1 s |
+| `crossNo` | front | both forearms raised and crossed in an X: "no, not allowed" | 4.9 s |
+| `fingerNo` | front | one raised finger wagging "no" | 5.4 s |
+| `shockChest` | front | hears a surprise and puts the hand on his chest (from about 5.4 s) | 9.5 s |
+| `bellyHand` | front | both hands press the belly in pain (1 to 4 s; later one hand moves to the waist) | 6.2 s |
+| `bellyBend` | front | holds the belly and bends forward with the cramp | 7.8 s |
+| `balanceBeam` | front | arms spread, balancing on a beam | 4.8 s |
+| `rideBike` | side | riding a bicycle: hands on the bars, the trunk leaning forward | 9.0 s |
+
+`mocap.js` keeps every wrist inside what a real wrist does (the landmarks of a hand that points at the camera give any angle), lets
+a hanging hand follow its arm, and smooths the series, so a hand never snaps round.
+An arm that must cover the face or a scarf (`crossNo` in a hijab) takes `front: true` in its `arms` entry, while it is raised.
 
 In `front()` an arm takes `elRel: [dx, dy]` (from the shoulder) or `elTo: [x, y]`: the elbow is then given, and the arm may be
 shorter than its full length because it points toward the viewer.

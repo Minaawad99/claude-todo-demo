@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@600;700;800&family=Lalezar&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#eee5d0}svg{display:block}</style></head><body><svg id="s" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../_templates/people/person.js"></script><script src="../../_templates/people/mocap/mocap.js"></script><script src="../../_templates/people/mocap/clips.js"></script>
+<script src="../../_templates/link-hook/hook.js"></script><script src="draw.js"></script><script src="draw2.js"></script><script src="draw3.js"></script>
+<script>
+// the acted gestures of the episode, two at a time, each played from its measured clip at real speed
+window.__t = 0; var Z = HY, f = Z.f;
+var DOC = { base: "doctorHijab", steth: true }, GIRL = { base: "womanHijab", colors: { shirt: "#7f9f8f", shirtD: "#5f7f70", hijab: "#e8d5c0", hijabD: "#c2a88c", hijabL: "#fbf0e2" } }, MUM = { base: "womanHijab", colors: { shirt: "#8a5a6d", shirtD: "#6a4052", hijab: "#6d5f7f", hijabD: "#50445f", hijabL: "#9a8db0", pants: "#4a4048", pantsD: "#352d34" } },
+    RIDER = { base: "womanHijab", hat: "helmet", colors: { shirt: "#d98a5a", shirtD: "#b3683c", hijab: "#5f8a96", hijabD: "#466c77", hijabL: "#93b8c2" } }, GYM = { base: "womanHijab", colors: { shirt: "#7a4f96", shirtD: "#5c3874", pants: "#7a4f96", pantsD: "#5c3874", hijab: "#7a4f96", hijabD: "#5c3874", hijabL: "#a582bd", shoes: "#f2eadb" } };
+function ss(a, b, x) { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
+function blink(t, k) { var u = (t + k) % 3.1; return u < .16 ? Math.abs(u - .08) / .08 : 1; }
+function act(clip, t, x, y, s, outfit, face, hands, more, fr) { var m = MOCAP.pose(clip, t, hands); if (fr) m.arms.forEach(function (a, i) { if (fr[i]) a.front = true; }); return PERSON.front(Object.assign({ x: x, y: y, s: s, outfit: outfit, breath: .5 + .5 * Math.sin(t * 1.7), lean: m.lean, head: m.head, arms: m.arms, face: face }, more || {})).svg; }
+function cell(x, y, w, h, cap, inner) { var id = "c" + x + "_" + y, g = ""; for (var i = 0; i <= w; i += 36) g += '<path d="M' + i + ' 0 V' + h + '" stroke="#ddd1b6"/>'; for (i = 0; i <= h; i += 36) g += '<path d="M0 ' + i + ' H' + w + '" stroke="#ddd1b6"/>';
+  return '<g transform="translate(' + x + ' ' + y + ')"><clipPath id="' + id + '"><rect width="' + w + '" height="' + (h - 62) + '"/></clipPath><rect width="' + w + '" height="' + h + '" fill="#eee5d0" stroke="#2a2016" stroke-width="3"/><g clip-path="url(#' + id + ')">' + g + inner + '</g><path d="M30 ' + (h - 62) + ' H' + (w - 30) + '" stroke="#2a2016" stroke-width="2"/><text x="' + w / 2 + '" y="' + (h - 20) + '" text-anchor="middle" style="font:800 28px \'Noto Sans Arabic\';fill:#2a2016">\u2067' + cap + '\u2069</text></g>'; }
+window.frame = function (t) {
+  window.__t = t; var W = 522, H = 612, X = [12, 546], Y = [24, 654, 1284], o = "";
+  var u1 = Math.min(5, t * .95), sh = ss(.5, 1.1, u1) * (1 - ss(3.2, 3.9, u1));
+  o += cell(X[1], Y[0], W, H, "الدكتورة: «ماتقدرش»", act("shrugDoc", u1, 226, 420, 1.82, DOC, { brows: sh > .4 ? "raised" : "neutral", mouth: sh > .4 ? "frown" : "neutral", eyes: blink(t, .4) }, ["open", "open"]));
+  var g0 = 4.6 + t * .84, sk = ss(5.4, 6.3, g0); o += cell(X[0], Y[0], W, H, "العريس: اتفاجئ", act("shockChest", g0, 262, 452, 2.0, "groom", { brows: sk > .4 ? "raised" : "neutral", mouth: sk > .5 ? "o" : "neutral", eyes: (1 + .25 * sk) * blink(t, 1.6) }, ["relaxed", g0 > 5.6 ? "open" : "relaxed"]));
+  var b = Math.min(3.95, .55 + t * .82); o += cell(X[1], Y[1], W, H, "بطنها بتوجعها", act("bellyHand", b, 261, 452, 2.0, GIRL, { brows: "worried", mouth: "frown", eyes: .35 + .4 * (1 - ss(1, 2, b)) }, ["relaxed", "relaxed"]));
+  var c = Math.min(4.8, .2 + t * .78), cr = ss(1.6, 2.4, c); o += cell(X[0], Y[1], W, H, "الأم: لأ!", act("crossNo", c, 261, 452, 2.0, MUM, { brows: cr > .5 ? "angry" : "neutral", mouth: cr > .5 ? "frown" : "neutral", eyes: blink(t, 2.3) }, [cr > .3 ? "open" : "relaxed", cr > .3 ? "open" : "relaxed"], null, [cr > .35 ? 1 : 0, cr > .35 ? 1 : 0]));
+  o += cell(X[1], Y[2], W, H, "ركوب العجلة", '<g transform="translate(' + f(-6 + 4 * Math.sin(t)) + ' 66) scale(.83)">' + Z.rider({ ang: t * 3.6, outfit: RIDER, face: { mouth: "smile" }, breath: .5 + .5 * Math.sin(t * 2) }) + '</g>');
+  var m = MOCAP.pose("balanceBeam", Math.min(4.8, t * .8), ["flat", "flat"]), k = ss(.8, 2.6, t) * (1 - .06 * Math.sin(t * 5)), L = { k: [[-1, 97], [1.5 + 26 * k, 98 - 5 * k]], a: [[-3, 194], [2 + 56 * k, 194 - 11 * k]] }, F = 420, p = { x: 262, s: .93, outfit: GYM, breath: .5, lean: m.lean * .35 + 1.2 * Math.sin(t * 2.2), head: { tilt: m.head.tilt * .3 }, arms: m.arms, face: { mouth: "smile", eyes: blink(t, 1) }, legs: L }; p.y = F - 210 * .93;
+  o += cell(X[0], Y[2], W, H, "التوازن على العارضة", '<g transform="translate(24 ' + F + ') scale(.74)">' + Z.beam({}) + '</g>' + PERSON.front(p).svg);
+  document.getElementById("s").innerHTML = Z.DEFS + o; };
+</script></body></html>
