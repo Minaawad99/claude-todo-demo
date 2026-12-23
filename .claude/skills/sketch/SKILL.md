@@ -136,10 +136,11 @@ python3 ../tools/tts.py script.txt style.txt voice-raw.wav --voice Puck --model 
 upbeat creator talking to a friend, quick and punchy, very short breaths between sentences, a lift on every «طب…؟».
 Measured on the user's reference (the gastric-bypass «طب إزاي؟» video): about 157 words a minute, median pause 0.17 s;
 the speed you feel comes from the tiny pauses and the short caption cards, not from talking faster. The style text, with
-the topic, the person spoken to and the key words filled in (`style.txt`):
+the topic and the person spoken to filled in (`style.txt`). No Arabic words in it: in «الصوابع» two takes read its list of key words
+aloud in the middle of the script:
 
 ```
-Speak in casual Egyptian Arabic (Cairo dialect), like a young, upbeat science creator explaining to a friend <topic>. Energetic and clear, friendly peer more than lecturer, with a quick, punchy rhythm of about 160 words per minute. Keep pauses between sentences very short, just a quick breath, so each sentence flows into the next; never stop at commas. Every question that starts with "طب" gets a quick upward lift, then the answer follows right away. Stress key words like <word>, <word>, <word>. Make the opening line intriguing and the question "إيه الحكاية؟" playful. Never use Modern Standard Arabic pronunciation; pronounce ق as a glottal stop like Cairenes.
+Speak in casual Egyptian Arabic (Cairo dialect), like a young, upbeat science creator explaining to a friend <topic>. Energetic and clear, friendly peer more than lecturer, with a quick, punchy rhythm of about 160 words per minute. Keep pauses between sentences very short, just a quick breath, so each sentence flows into the next; never stop at commas. Keep exactly the same voice, pitch, energy, pace and Cairo accent from the first word to the very last one: the last sentence sounds as bright and playful as the first, and the voice never drops, calms down or turns formal in the middle. Every question gets a quick upward lift, then the answer follows right away. Stress the key word of each sentence. Make the opening line intriguing and the short question after the hook playful. Never use Modern Standard Arabic pronunciation; the letter qaf in everyday words is a glottal stop, the way Cairenes say it. Read only the script below, word for word, and add nothing.
 ```
 
 - **Who is spoken to:** when the topic's audience is mostly women (laser, beauty, pregnancy…), write the script in the
@@ -147,6 +148,9 @@ Speak in casual Egyptian Arabic (Cairo dialect), like a young, upbeat science cr
   the feminine: …)». The narrator stays the male Puck voice (the user's choice). Draw the person as the kit's woman
   (`outfit: "woman"` / `"womanCasual"`).
 - **Tightening:** `tighten.py --max 0.2` (not 0.3), then `map_timing.py … --max 0.2`. Never speed the voice up.
+- **One voice from start to end, checked before anything is built on it** (the user heard it in «الصوابع»: the pitch fell from
+  170 to about 120 Hz at second 24): `python3 ../tools/voice_check.py voice-raw.wav`. On DRIFT record two more takes and keep the
+  steadiest; never render on a drifting voice.
 - **Check the take** by transcribing it (Gemini `gemini-3.5-flash` with the audio inline works when the whisper models
   are missing) and compare it with the script line by line.
 
