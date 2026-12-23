@@ -11,13 +11,14 @@
 
    person(o) — o.x, o.y: the point between the hip joints; o.s: scale.
      o.lean (deg, + leans to the viewer's right) · o.slump (0..1: shoulders drop, head sinks) · o.breath (0..1)
-     o.legs: "stand" | "sit" | {k: [[dx,dy],[dx,dy]], a: [[dx,dy],[dx,dy]]} knee and ankle offsets from each hip joint (units)
+     o.legs: "stand" | "sit" | {k: [[dx,dy],[dx,dy]], a: [[dx,dy],[dx,dy]]} knee and ankle offsets from each hip joint (units); a knee above the hip,
+             or legs.over: 0 | 1 (that leg laid across the other), is drawn in front of the trunk
      o.arms: [viewer-left arm, viewer-right arm], each {to: [x, y] wrist target in world coords | rel: [dx, dy] from the
              shoulder in units, bend: ±1 (elbow side), hand: "open" | "relaxed" | "flat" | "fist" | "point" | "thumb",
              rot: hand angle in deg (default: along the forearm), palm: true to show the palm}
      o.head: {tilt (deg), turn (-1..1, three-quarter turn), nod (0..1, chin to chest)}
      o.face: {eyes (0 closed .. 1 open, 1.25 wide), look [dx, dy] (-1..1), brows: "neutral" | "raised" | "worried" | "angry",
-             mouth: "neutral" | "smile" | "grin" | "open" | "o" | "frown" | "yawn", tired: bool}
+             mouth: "neutral" | "smile" | "grin" | "open" | "o" | "frown" | "yawn" | "pain" (clenched teeth; use with eyes: 0, brows: "worried"), tired: bool}
      o.colors: {shirt, shirtD, pants, pantsD, hair, skin, skinD, socks}
    returns {svg, joints}: joints has the shoulder, elbow, wrist, hip, knee, ankle points and the head centre. */
 (function () {
@@ -295,6 +296,13 @@ function pHead(hc, s, rot, o, c) {
       '<path d="M' + f(mx - 7) + ' ' + f(my - 1.8) + ' Q' + f(mx) + ' ' + f(my - 1) + ' ' + f(mx + 7) + ' ' + f(my - 2) + ' Q' + f(mx) + ' ' + f(my + 7.6) + ' ' + f(mx - 7) + ' ' + f(my - 1.8) + ' Z" fill="none" stroke="' + INK + '" stroke-width="1.5" stroke-linejoin="round"/>' +
       '<path d="M' + f(mx - 6.6) + ' ' + f(my - .8) + ' Q' + f(mx) + ' ' + f(my + 8.4) + ' ' + f(mx + 6.6) + ' ' + f(my - 1) + ' Q' + f(mx + 3) + ' ' + f(my + 10.2) + ' ' + f(mx) + ' ' + f(my + 10.2) + ' Q' + f(mx - 3) + ' ' + f(my + 10.2) + ' ' + f(mx - 6.6) + ' ' + f(my - .8) + ' Z" fill="' + LC + '" opacity=".92"/>' +
       '<ellipse cx="' + f(mx + .4) + '" cy="' + f(my + 9) + '" rx="1.8" ry=".55" fill="#fff" opacity=".3"/><path d="M' + f(mx - 2.6) + ' ' + f(my + 11.5) + ' Q' + f(mx) + ' ' + f(my + 12.3) + ' ' + f(mx + 2.6) + ' ' + f(my + 11.5) + '" stroke="' + c.skinD + '" stroke-width="1.1" fill="none" opacity=".8"/>',
+    // clenched teeth, the corners dragged down and out: real pain (with eyes 0 the lids squeeze and the brow knots)
+    pain: '<path d="M' + f(mx - 7) + ' ' + f(my + 3.6) + ' Q' + f(mx - 6.6) + ' ' + f(my - 1.4) + ' ' + f(mx - 2) + ' ' + f(my - 2.4) + ' Q' + f(mx) + ' ' + f(my - 1.6) + ' ' + f(mx + 2) + ' ' + f(my - 2.4) + ' Q' + f(mx + 6.6) + ' ' + f(my - 1.4) + ' ' + f(mx + 7) + ' ' + f(my + 3.6) + ' Q' + f(mx + 4) + ' ' + f(my + 5.6) + ' ' + f(mx) + ' ' + f(my + 5.2) + ' Q' + f(mx - 4) + ' ' + f(my + 5.6) + ' ' + f(mx - 7) + ' ' + f(my + 3.6) + ' Z" fill="#4e2019" stroke="' + LC + '" stroke-width="2.6" stroke-linejoin="round"/>' +
+      teeth(my - .3, my + 2.2, 5.6) + '<path d="M' + f(mx - 5.4) + ' ' + f(my + 2.1) + ' Q' + f(mx) + ' ' + f(my + 2.9) + ' ' + f(mx + 5.4) + ' ' + f(my + 2.1) + ' L' + f(mx + 5) + ' ' + f(my + 3.8) + ' Q' + f(mx) + ' ' + f(my + 4.8) + ' ' + f(mx - 5) + ' ' + f(my + 3.8) + ' Z" fill="#f1ece0"/>' + [-3.4, -1.7, 0, 1.7, 3.4].map(function (u) { return '<path d="M' + f(mx + u) + ' ' + f(my + 2.4) + ' v1.8" stroke="#bdb3a4" stroke-width=".45"/>'; }).join("") +
+      '<path d="M' + f(mx - 5.6) + ' ' + f(my + 2) + ' Q' + f(mx) + ' ' + f(my + 2.8) + ' ' + f(mx + 5.6) + ' ' + f(my + 2) + '" stroke="#5a2a22" stroke-width=".9" fill="none"/><path d="M' + f(mx - 7.8) + ' ' + f(my + 3.8) + ' Q' + f(mx - 7.4) + ' ' + f(my - 2.2) + ' ' + f(mx - 2) + ' ' + f(my - 3.6) + ' Q' + f(mx) + ' ' + f(my - 2.8) + ' ' + f(mx + 2) + ' ' + f(my - 3.6) + ' Q' + f(mx + 7.4) + ' ' + f(my - 2.2) + ' ' + f(mx + 7.8) + ' ' + f(my + 3.8) + ' Q' + f(mx) + ' ' + f(my + 8.4) + ' ' + f(mx - 7.8) + ' ' + f(my + 3.8) + ' Z" fill="none" stroke="' + INK + '" stroke-width="1"/>' +
+      [-1, 1].map(function (sd) { return '<path d="M' + f(nx + sd * 4.6) + ' 6.8 Q' + f(mx + sd * 9.6) + ' ' + f(my - 4) + ' ' + f(mx + sd * 9.4) + ' ' + f(my + 4) + '" stroke="' + c.skinD + '" stroke-width="1.5" fill="none" stroke-linecap="round"/>'; }).join("") +
+      '<path d="M' + f(nx - 1.5) + ' -9.6 q.6 1.6 .2 3 M' + f(nx + 1.5) + ' -9.6 q-.6 1.6 -.2 3 M' + f(nx - 4) + ' -14.4 q4 -1.6 8 0" stroke="' + c.skinD + '" stroke-width="1.1" fill="none" stroke-linecap="round"/>' +
+      [-1, 1].map(function (sd) { var ex = X(sd * 7.6) + sd * 4.6; return pLine([[ex, -1.8], [ex + sd * 3, -3.4]], c.skinD, .9) + pLine([[ex + sd * .2, -.9], [ex + sd * 3.2, -.9]], c.skinD, .9) + pLine([[ex, 0], [ex + sd * 2.8, 1.5]], c.skinD, .9) + pLine([[ex - sd * 7.6, 1.9], [ex - sd * 3.4, 3], [ex - sd * .4, 2]], c.skinD, .9); }).join(""),
     open: '<ellipse cx="' + f(mx) + '" cy="' + f(my + 1.5) + '" rx="4.2" ry="3.2" fill="#5a2a22" stroke="' + INK + '" stroke-width="1.6"/><path d="M' + f(mx - 2.6) + ' ' + f(my + 3.5) + ' q2.6 -1.6 5.2 0" fill="' + PSN.lip + '"/>',
     o: '<ellipse cx="' + f(mx) + '" cy="' + f(my + 1.6) + '" rx="2.6" ry="3.4" fill="#5a2a22" stroke="' + INK + '" stroke-width="1.6"/>',
     frown: '<path d="M' + f(mx - 5) + ' ' + f(my + 1.6) + ' Q' + f(mx) + ' ' + f(my - 2) + ' ' + f(mx + 5) + ' ' + f(my + 1.4) + '" stroke="' + INK + '" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
@@ -445,7 +453,7 @@ function person0(o) {
   var hSh = 114 - 10 * sl + br, hNeck = 120 - 10 * sl + br, hd = o.head || {}, nod = hd.nod || 0;
   var legs = typeof o.legs === "object" ? o.legs : PLEGS[o.legs || "stand"], svg = "", J = { hip: [], knee: [], ankle: [], sh: [], el: [], wr: [] };
   // ── legs: trousers to the ankle, socks and feet ──
-  var legSvg = "", feet = "";
+  var legSvg = "", feet = "", raised = "";   // raised: a knee lifted above the hip, or legs.over = the index of a leg laid across the other: drawn over the trunk, under the arms
   [-1, 1].forEach(function (sd, i) {
     var hp = [H[0] + sd * 20 * s, H[1] + 2 * s], kn = [hp[0] + legs.k[i][0] * s * TP.leg, H[1] + legs.k[i][1] * s * TP.leg], an = [hp[0] + legs.a[i][0] * s * TP.leg, H[1] + legs.a[i][1] * s * TP.leg];
     J.hip.push(hp); J.knee.push(kn); J.ankle.push(an);
@@ -463,11 +471,13 @@ function person0(o) {
       g += '<path d="' + pPath([[kn[0] - 8 * s, kn[1] - 4 * s], [kn[0], kn[1] - 1 * s], [kn[0] + 7 * s, kn[1] - 3 * s]], false) + '" stroke="' + c.pantsD + '" stroke-width="' + f(1.2 * s) + '" fill="none"/>' +
            '<path d="' + pPath([[hem[0] - 9 * s, hem[1] - 10 * s], [hem[0] - 2 * s, hem[1] - 7 * s], [hem[0] + 8 * s, hem[1] - 9 * s]], false) + '" stroke="' + c.pantsD + '" stroke-width="' + f(1.1 * s) + '" fill="none"/>';
     }
-    legSvg += g;
+    var up = legs.over === i || (sitK && legs.k[i][1] < -20), nf = feet.length;
+    if (!up) legSvg += g;
     var fx = an[0] + sd * 3 * s, fy = an[1] + 14 * s;
     feet += '<path d="M' + f(an[0] - 10 * s) + ' ' + f(an[1] - 6 * s) + ' L' + f(an[0] + 10 * s) + ' ' + f(an[1] - 6 * s) + ' L' + f(fx + 13 * s + sd * 3 * s) + ' ' + f(fy - 3 * s) + ' Q' + f(fx + 14 * s + sd * 4 * s) + ' ' + f(fy + 2 * s) + ' ' + f(fx + 6 * s) + ' ' + f(fy + 2 * s) + ' L' + f(fx - 8 * s) + ' ' + f(fy + 2 * s) + ' Q' + f(fx - 15 * s + sd * 2 * s) + ' ' + f(fy + 1 * s) + ' ' + f(fx - 13 * s + sd * 2 * s) + ' ' + f(fy - 4 * s) + ' Z" fill="' + (OF.feet === "socks" ? c.socks : c.shoes) + '" stroke="' + INK + '" stroke-width="' + f(2 * s) + '" stroke-linejoin="round"/>' +
              pLine([[fx - 9 * s, fy - 2 * s], [fx + 8 * s, fy - 2 * s]], OF.feet === "socks" ? "#6e6e75" : "#5a534c", 1.2 * s) +
              (OF.feet === "boots" ? '<path d="M' + f(an[0] - 12 * s) + ' ' + f(an[1] - 6 * s) + ' L' + f(an[0] - 12 * s) + ' ' + f(an[1] - 24 * s) + ' L' + f(an[0] + 12 * s) + ' ' + f(an[1] - 24 * s) + ' L' + f(an[0] + 12 * s) + ' ' + f(an[1] - 6 * s) + ' Z" fill="' + c.shoes + '" stroke="' + INK + '" stroke-width="' + f(2 * s) + '"/>' + pLine([[an[0] - 12 * s, an[1] - 20 * s], [an[0] + 12 * s, an[1] - 20 * s]], "#5a534c", 1.2 * s) : "");
+    if (up) { raised += feet.slice(nf) + g; feet = feet.slice(0, nf); }
   });
   svg += OF.feet === "boots" ? legSvg + feet : feet + legSvg;
   // ── trunk: sweater with ribbed hem, crew collar, side folds; the trousers' waist under the hem ──
@@ -543,6 +553,7 @@ function person0(o) {
   var TS = TP.head, ta = tilt * Math.PI / 180, hcD = [hc0[0] + Math.sin(ta) * 24 * s * (TS - 1), hc0[1] - Math.cos(ta) * 24 * s * (TS - 1)];
   J.head = hcD;
   var headSvg = pHead(hcD, s * TS, tilt, o, c);
+  svg += raised;
   // ── arms: sleeve to the wrist with a ribbed cuff, the hand ──
   var arms = o.arms || [{}, {}], armSvg = ["", ""];
   [-1, 1].forEach(function (sd, i) {

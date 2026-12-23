@@ -1,5 +1,5 @@
 """Turns a real movement (extract.py's landmarks) into a clip for the person kit: python3 retarget.py in.json name view t0 t1 out.js
-view "front": both arms with elbow and wrist, foreshortened as in life, hand angle, head tilt / turn / nod, sway of the trunk.
+view "front": both arms with elbow and wrist, foreshortened as in life, hand angle, head tilt / turn / nod, sway of the trunk; both legs too (knee and ankle from the hip).
 view "side":  the angles PERSON.side() takes (sh, el, lean, head tilt), for a person who faces right (left is mirrored).
 Data: 15 poses a second, smoothed; mocap.js plays it back at any time with smooth in-betweens."""
 import sys, json, math
@@ -24,6 +24,9 @@ for k in range(len(ts)):
             arms.append([r(el[0]), r(el[1]), r(wr[0]), r(wr[1]), r(deg(c[:2]))])
         ear = q[7] - q[8]; ew = np.hypot(*ear); mid = (q[7] + q[8]) / 2; sh, hp = (q[11] + q[12]) / 2, (q[23] + q[24]) / 2
         F.append({"a": arms, "tilt": r(deg(ear)), "turn": r(np.clip((q[0][0] - mid[0]) / ew * 1.6, -1, 1)), "nod": r((q[0][1] - mid[1]) / ew), "lean": r(math.degrees(math.atan2(sh[0] - hp[0], hp[1] - sh[1])))})
+        leg = lambda q: [np.hypot(*(q[b] - q[a])) for a, b in ((24, 28), (23, 27))]
+        if k == 0: U = 196 / max(max(leg(q)) for q in im)          # the longest leg seen in the clip is a straight one: 196 units
+        F[-1]["l"] = [[r(v) for v in np.r_[(q[n] - q[h]) * U, (q[a] - q[h]) * U]] for h, n, a in ((24, 26, 28), (23, 25, 27))]   # knee and ankle from the hip, viewer's left leg first
     else:
         A = lambda v: math.degrees(math.atan2(v[0] * mir, v[1]))    # from straight down, forward positive
         sh, hp = (q[11] + q[12]) / 2, (q[23] + q[24]) / 2; lean = math.degrees(math.atan2((sh[0] - hp[0]) * mir, hp[1] - sh[1])); arms = []

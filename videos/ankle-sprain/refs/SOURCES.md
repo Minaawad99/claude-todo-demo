@@ -21,3 +21,16 @@ The topic video the user sent (a 25 s ankle-sprain animation) was watched for th
   https://pmc.ncbi.nlm.nih.gov/articles/PMC164386
 - Balance training lowers repeat sprains in people who had one: RR 0.64 (2015), https://pubmed.ncbi.nlm.nih.gov/24831756/
 - The outer malleolus reaches lower than the inner one and blocks eversion: https://learnmuscles.com/?p=4476
+
+## Pictures the drawings were traced from (looked at only, not in the repo)
+- Outer side of the ankle, bones and ligaments: Gray's Anatomy plate 355 (public domain),
+  https://commons.wikimedia.org/wiki/File:Gray355.png; plate 354 for the inner side.
+- Magnific / Freepik stock: foot bones from the front (2352510), X-rays of an ankle from the front (43293961) and the side
+  (68169842), canvas shoe from the front (6791941), a man on a kerb holding a swollen, bruised ankle (432931066), feet
+  stepping off a painted kerb (430821209), ankle ligaments (429038049), brain model from the side (405493411), breaking
+  ropes (18750598, 45046054), an old 16 kg kettlebell (36872288).
+- The eye is our own drawing from `videos/lash-curler/`.
+
+## Real movements (videos measured, never shown)
+- Standing on one leg, front view: Magnific footage 7156145 («Young Man Stretching Knee to Chest in Studio») → `oneLeg` in
+  `videos/_templates/people/mocap/clips.js`.

@@ -158,7 +158,7 @@ function skinPts(inv, swell) { var sw = swell || 0; return SKL.concat([[-84, 262
 function fscale(o) { return { swell: o.swell || 0 }; }
 // all the bones, ligaments, vessels and tendons, in the foot's frame; the shank turned by inv about the joint's centre
 function ankleInside(o) {
-  o = o || {}; var inv = o.inv || 0, tal = inv * .52, tear = o.tear || 0, bl = o.blood || 0, t = now(), S = "", sc = [4, 6], st = [2, 34];
+  o = o || {}; var lg = o.bare ? function () { return ""; } : ligament, inv = o.inv || 0, tal = inv * .52, tear = o.tear || 0, bl = o.blood || 0, t = now(), S = "", sc = [4, 6], st = [2, 34];
   var sh = function (p) { return rot(p, inv, sc); }, ta = function (p) { return rot(p, tal, st); };
   var shank = function (inner) { return '<g transform="rotate(' + f(inv) + ' ' + sc[0] + ' ' + sc[1] + ')">' + inner + '</g>'; }, talus = function (inner) { return '<g transform="rotate(' + f(tal) + ' ' + st[0] + ' ' + st[1] + ')">' + inner + '</g>'; };
   // calcaneus behind, then the talus, the mortise, the midfoot and the rays
@@ -169,7 +169,7 @@ function ankleInside(o) {
   S += shank(mem + bone(F.fibula, { seed: 7, pits: 34, pitY: [-34, 32], stria: 70, g: 'akcyl', inner: hatchBand([[-32, -40], [-30, 0], [-38, 22]], 7, .9), shine: [[-52, -330], [-51, -90], [-54, -20]], shineW: 4 }) +
     bone(F.tibia, { seed: 8, pits: 70, pitY: [-62, 12], stria: 130, g: 'akcyl', inner: line(XR([[58, 185], [64, 179], [68, 174.5], [76, 172.8], [86, 172], [91, 170.5]]), CART, 8, ' opacity=".95"') + line(XR([[69, 172.5], [78, 170.5], [88, 169.5]]), "#fff", 1.8, ' opacity=".8"') + line([[-10, -80], [2, -52], [14, -30]], BONED, 2, ' opacity=".7"') + hatchBand([[14, -320], [15, -120], [26, -60], [44, -20]], 12, .8), shine: [[4, -340], [4, -120], [10, -50]], shineW: 8 }) +
     // the front tibiofibular ligament ties the two bones
-    ligament([-12, -40], [-6, -14], [-44, -20], [-40, 6], { n: 16, seed: 41 }));
+    lg([-12, -40], [-6, -14], [-44, -20], [-40, 6], { n: 16, seed: 41 }));
   // midfoot, metatarsals, toes: far to near
   ["cun1", "cun2", "cun3", "navic", "cuboid"].forEach(function (k, j) { S += bone(F[k], { seed: 20 + j, pits: 14 }); });
   [[[428, 342], [434, 338], [448, 392], [436, 398]], [[441, 334], [446, 338], [466, 390], [452, 392]], [[455, 332], [460, 334], [483, 390], [472, 388]], [[470, 344], [476, 350], [507, 394], [489, 388]]].forEach(function (q, j) { var p = LF(q), inn = ""; for (var z = 0; z < 26; z++) { var v = z / 26, a = [lerp(p[0][0], p[3][0], v), lerp(p[0][1], p[3][1], v)], b = [lerp(p[1][0], p[2][0], v), lerp(p[1][1], p[2][1], v)], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 13]; inn += line([a, m], z % 2 ? MUSD : MUSL, 1.3, ' opacity=".7"') + line([b, m], z % 2 ? MUSL : MUSD, 1.3, ' opacity=".7"'); }
@@ -177,24 +177,24 @@ function ankleInside(o) {
   ["m1", "m2", "m3", "m4", "m5"].forEach(function (k, j) { S += bone(F[k], { seed: 30 + j, pits: 8, stria: 22, slope: .3 - .08 * j, sw: 1.4 }); });
   ["p1b", "p1", "p2", "p3", "p4", "p5"].forEach(function (k, j) { S += bone(F[k], { seed: 50 + j, pits: j < 2 ? 8 : 3, sw: 1.3 }); if (j < 2) return; var q = F[k], m = q.length >> 1; [.36, .68].forEach(function (u) { var a = q[Math.round(u * m)], b = q[(q.length - Math.round(u * m)) % q.length]; S += line([a, b], INK, 1.2) + line([[a[0], a[1] + 2], [b[0], b[1] + 2]], CART, 2, ' opacity=".9"'); }); });
   // small straps between the midfoot bones
-  [[[416, 300], [436, 304], [422, 306], [437, 310]], [[448, 312], [456, 311], [448, 319], [455, 319]], [[424, 334], [436, 330], [425, 340], [436, 337]], [[464, 300], [474, 316], [468, 298], [480, 314]], [[450, 322], [462, 316], [452, 328], [464, 323]]].forEach(function (q, j) { var p = LF(q); S += ligament(p[0], p[2], p[1], p[3], { n: 9, seed: 60 + j, waist: .1 }); });
+  [[[416, 300], [436, 304], [422, 306], [437, 310]], [[448, 312], [456, 311], [448, 319], [455, 319]], [[424, 334], [436, 330], [425, 340], [436, 337]], [[464, 300], [474, 316], [468, 298], [480, 314]], [[450, 322], [462, 316], [452, 328], [464, 323]]].forEach(function (q, j) { var p = LF(q); S += lg(p[0], p[2], p[1], p[3], { n: 9, seed: 60 + j, waist: .1 }); });
   // the deltoid on the inner side: a fan, slack when the foot rolls in
   var d0 = sh([42, 12]), d1 = sh([56, 6]), slack = clamp(inv / 45);
-  S += ligament(d0, d1, ta([50, 38]), ta([58, 26]), { n: 14, seed: 71, slack: slack * .6, sag: slack * 7 }) + ligament(sh([48, 14]), sh([60, 4]), [62, 62], [78, 52], { n: 16, seed: 72, slack: slack * .6, sag: slack * 8 });
+  S += lg(d0, d1, ta([50, 38]), ta([58, 26]), { n: 14, seed: 71, slack: slack * .6, sag: slack * 7 }) + lg(sh([48, 14]), sh([60, 4]), [62, 62], [78, 52], { n: 16, seed: 72, slack: slack * .6, sag: slack * 8 });
   // tendons to the toes, over the front of the joint
-  if (o.tendons !== 0) { var te = "", al = o.tendons == null ? 1 : o.tendons; [[[34, -860], [30, -330], [27, -80], [32, 10], [58, 66], [74, 118]], [[22, -860], [20, -330], [17, -90], [20, 12], [44, 110], [66, 200], [84, 258]], [[12, -860], [12, -330], [9, -90], [12, 14], [24, 110], [36, 246]], [[4, -860], [4, -330], [2, -90], [6, 16], [6, 110], [0, 250]]].forEach(function (p, j) {
+  if (o.tendons !== 0 && !o.bare) { var te = "", al = o.tendons == null ? 1 : o.tendons; [[[34, -860], [30, -330], [27, -80], [32, 10], [58, 66], [74, 118]], [[22, -860], [20, -330], [17, -90], [20, 12], [44, 110], [66, 200], [84, 258]], [[12, -860], [12, -330], [9, -90], [12, 14], [24, 110], [36, 246]], [[4, -860], [4, -330], [2, -90], [6, 16], [6, 110], [0, 250]]].forEach(function (p, j) {
       var P = p.map(function (q) { return bend(q, inv); }), wd = [6, 4.6, 3.4, 3.2][j]; te += line(P, INK, wd + 2) + line(P, "#c9c4b6", wd) + line(P.map(function (q) { return [q[0] - wd * .14, q[1]]; }), "#f3f0e7", wd * .6) + line(P.map(function (q) { return [q[0] - wd * .22, q[1]]; }), "#fff", wd * .22); }); S += G("", te, al); }
   // the outer side: the heel strap (CFL) under, then the front one (ATFL), the weakest
   var hot = o.hot == null ? clamp((inv - 14) / 26) * (1 - tear * .4) : o.hot, tE = clamp((tear - .45) / .55) * (o.cfl == null ? .55 : o.cfl);
-  S += ligament(sh([-62, 26]), sh([-46, 33]), [-68, 92], [-44, 98], { n: 20, seed: 81, hot: hot * .7, tear: tE, slack: inv < 4 ? .3 : 0, at: .45, order: -1 });
+  S += lg(sh([-62, 26]), sh([-46, 33]), [-68, 92], [-44, 98], { n: 20, seed: 81, hot: hot * .7, tear: tE, slack: inv < 4 ? .3 : 0, at: .45, order: -1 });
   // vessels round the outer ankle: artery red, veins blue, branching; they snap with the ligament
   var br = clamp((tear - .35) / .3), ves = [[[[-86, -860], [-80, -330], [-72, -90], [-74, -20], [-70, 24], [-54, 52], [-34, 80]], "#c22f34", 3], [[[-94, -860], [-88, -330], [-77, -80], [-76, 0], [-75, 40], [-78, 90], [-82, 150], [-78, 220]], "#41618f", 3.6], [[[-70, 24], [-52, 26], [-30, 30], [-14, 42]], "#c22f34", 2], [[[-78, 40], [-60, 50], [-40, 54], [-20, 62]], "#41618f", 2.2], [[[-54, 52], [-58, 74], [-50, 100]], "#c22f34", 2.2], [[[-74, -20], [-58, -6], [-44, -2]], "#c22f34", 2]];
-  ves.forEach(function (v, j) { var P = v[0].map(function (q) { return bend(q, inv); }), cut = br > 0 && (j === 2 || j === 3 || j === 4);
+  if (!o.bare) ves.forEach(function (v, j) { var P = v[0].map(function (q) { return bend(q, inv); }), cut = br > 0 && (j === 2 || j === 3 || j === 4);
     var draw = function (Q) { return line(Q, "#2a0d0d", v[2] + 1.4) + line(Q, v[1], v[2]) + line(Q.map(function (q) { return [q[0] - .7, q[1] - .7]; }), "#ffffff", v[2] * .25, ' opacity=".6"'); };
     if (!cut) S += draw(P); else { var h = Math.floor(P.length / 2); S += draw(P.slice(0, h + 1)) + (P.length - h > 2 ? draw(P.slice(h + 1)) : ''); } });
   var af = [sh([-56, -6]), sh([-46, 26]), ta([-12, 12]), ta([-8, 42])];
   if (bl > 0) S += blood(-42, 46, 29, { seed: 12, k: bl, n: 34, drips: 4 });
-  S += ligament(af[0], af[1], af[2], af[3], { n: 30, seed: 91, tear: tear, hot: hot, waist: .2 + inv * .003, slack: inv < 4 ? .25 : 0, at: .5 });
+  S += lg(af[0], af[1], af[2], af[3], { n: 30, seed: 91, tear: tear, hot: hot, waist: .2 + inv * .003, slack: inv < 4 ? .25 : 0, at: .5 });
   if (bl > 0) S += blood((af[0][0] + af[3][0]) / 2 - 2, (af[0][1] + af[3][1]) / 2 + 14, 15, { seed: 9, k: bl * 1.1, n: 18, drips: 2, drops: 6 }) + blood(-60, 84, 15, { seed: 8, k: bl * 1.5 - .5, n: 14, drips: 2 });
   return S;
 }
@@ -458,6 +458,6 @@ function sideFlesh(o) { o = o || {}; var S = "", i, webs = "", d = CR(DSK, true)
   S += '<path d="' + d + '" fill="' + SKIN + '" stroke="' + INK + '" stroke-width="3.4"/><path d="' + d + '" fill="url(#akflesh)"/>' + clipD(d, webs + '<path d="' + d + '" fill="none" stroke="' + FAT + '" stroke-width="25"/><path d="' + d + '" fill="none" stroke="#b9792b" stroke-width="24" stroke-dasharray="1.3 5" opacity=".5"/>' + '<path d="' + CR(GP([[70, 440], [120, 474], [330, 466], [560, 478], [800, 486]]), false) + '" stroke="' + FAT + '" stroke-width="22" fill="none"/>' + (function () { var g = ""; for (var i = 0; i < 90; i++) { var x = 70 + rnd(i) * 740, p = GP([[x, 462 + rnd(i * 3) * 18]])[0]; g += '<circle cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" r="' + f(3 + rnd(i * 5) * 3) + '" fill="#f7dfa0" stroke="#b9792b" stroke-width=".8"/>'; } return g; })() + '<path d="' + d + '" fill="none" stroke="#c98a5e" stroke-width="13"/><path d="' + d + '" fill="none" stroke="' + SKIN + '" stroke-width="10.5"/>') + '<path d="' + d + '" fill="#000" filter="url(#aksol)" opacity=".7"/>'; return S; }
 function footSide(o) { return sideFlesh(o) + sideInside(o); }
 return { DEFS: DEFS, f: f, clamp: clamp, lerp: lerp, ease: ease, rnd: rnd, CR: CR, shape: shape, line: line, poly: poly, clipTo: clipTo, clipD: clipD, hatchBand: hatchBand, vol: vol, solid: solid, G: G, rot: rot, bbox: bbox, mixc: mixc,
-  bone: bone, ligament: ligament, blood: blood, blob: blob, LF: LF, XR: XR, F: F, TOES: TOES, skinPts: skinPts, bend: bend, ankleInside: ankleInside, fleshBack: fleshBack, footFront: footFront, shoeFront: shoeFront, sockFront: sockFront, jeansFront: jeansFront, street: street, gp: gp, footSide: footSide, sideInside: sideInside, sideFlesh: sideFlesh, peroneal: peroneal, nerve: nerve, phal: phal, GP: GP, D: D, SL: SL, bruised: bruised, bruisedScene: bruisedScene, shoeSide: shoeSide, asphalt: asphalt, kerbFront: kerbFront, BR: BR, band: band,
+  bone: bone, ligament: ligament, blood: blood, blob: blob, LF: LF, XR: XR, F: F, TOES: TOES, skinPts: skinPts, bend: bend, ankleInside: ankleInside, fleshBack: fleshBack, footFront: footFront, shoeFront: shoeFront, sockFront: sockFront, jeansFront: jeansFront, street: street, gp: gp, footSide: footSide, sideInside: sideInside, sideFlesh: sideFlesh, peroneal: peroneal, nerve: nerve, phal: phal, GP: GP, D: D, DT: DT, DSK: DSK, SL: SL, bruised: bruised, bruisedScene: bruisedScene, shoeSide: shoeSide, asphalt: asphalt, kerbFront: kerbFront, BR: BR, band: band,
   C: { INK: INK, ORANGE: ORANGE, BLUE: BLUE, OLIVE: OLIVE, PAPER: PAPER, RED: RED, SKIN: SKIN, SKIND: SKIND, SKINL: SKINL, BONE: BONE, BONED: BONED, BONEL: BONEL, LIG: LIG, JEAN: JEAN, JEAND: JEAND, JEANL: JEANL, CUFF: CUFF, SOCK: SOCK, SOCKD: SOCKD, SHOE: SHOE, SHOED: SHOED, RUB: RUB, FAT: FAT, MUS: MUS, MUSD: MUSD, MUSL: MUSL, CART: CART } };
 })();

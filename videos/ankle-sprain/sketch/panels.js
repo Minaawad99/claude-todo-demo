@@ -1,0 +1,28 @@
+// the drawings for review, one panel per key moment of the script (caption = the line it goes with)
+var T = window.__t, R = "#c0392b";
+panel("نازل من على الرصيف", function () { return SC.roll({ inv: 0 }); });
+panel("رجلك اتلوت", function () { return SC.roll({ tilt: 24, inv: 30 }); });
+panel("زووم جوه: الرباط بيتقطع", function () { return SC.inside({ inv: 30, tear: .34, blood: .16, hot: .8 }); });
+panel("اتقطع، والدم بيتجمع", function () { return SC.inside({ inv: 38, tear: .8, blood: .9 }); });
+panel("نخرج بره: وارمة ولونها متغير", function () { return AK.bruisedScene({ pain: 1 }); });
+panel("صاحبها بيتوجع", function () { return SC.hurt(); });
+panel("وبعدين خفّت", function () { return AK.bruisedScene({ swell: .25, bruise: .55, old: 1 }); });
+panel("تتلوي تاني على أرض عدلة", function () { return SC.flat({ tilt: 20, inv: 26 }); });
+panel("إيه اللي ماسك رجلك في ساقك؟", function () { return SC.side(120, 480, 1, { per: 0 }) + SC.lab(96, 200, 300, 150, "عضمة الساق الكبيرة", C.INK) + SC.lab(80, 400, 420, 250, "العضمة البارزة", C.ORANGE) + SC.lab(62, 590, 190, 700, "الكعب", C.INK) + SC.lab(330, 520, 430, 380, "عضم المشط", C.INK); });
+panel("أضعف واحد على الناحية اللي بره", function () { return SC.side(260, 380, 3, { hot: .5, per: 0 }) + SC.lab(262, 386, 440, 640, "الرباط الأمامي", C.ORANGE, 30) + SC.lab(200, 270, 150, 90, "العضمة البارزة", C.INK, 26); });
+panel("بطن رجلك بتلف لجوه ووزنك ينزل", function () { return AK.G('translate(318 700) rotate(-18) translate(-318 -700)', AK.G('translate(322 330) scale(1.25)', AK.footFront({ inv: 26, cut: 1, hot: 1, tear: .05, ghost: 0 }))) + SC.arrow([[470, 30], [452, 90], [430, 150]], 22, C.ORANGE) + SC.txt(530, 60, "وزنك", C.ORANGE, 34) + SC.arrow([[430, 690], [520, 660], [560, 580]], 14, C.BLUE); });
+panel("زي حبل شايل فوق طاقته", function () { return AK.ropeWeight({ k: .62 }); });
+panel("50 مللي ثانية: أسرع من رمشة عينك", function () { return LC.eyeFront(320, 300, 1.4, { curl: .1, blink: .45, look: [0, .1] }) + SC.tag(320, 640, "اللوية: 50 مللي ثانية", C.ORANGE, 30) + SC.tag(320, 720, "الرمشة: 100 وأكتر", C.BLUE, 26); });
+panel("العضلة بتوصل متأخر", function () { return SC.side(150, 560, 1.15, { pull: 1 }) + SC.lab(100, 130, 380, 110, "العضلة اللي بتلحقك", R, 28) + SC.tag(440, 220, "60 مللي ثانية على الأقل", C.BLUE, 24) + SC.lab(108, 505, 420, 330, "الوتر بتاعها", C.INK, 24); });
+panel("دوس على اللينك اللي في البايو", function () { return LINKHOOK.frame(SC.side(260, 380, 3, { tear: .5, per: 0 }), 1.6, { phase: "in" }); });
+panel("الدم والسوايل بيتجمعوا تحت الجلد", function () { return AK.skinBlock({ bleed: .92, swell: .9 }) + SC.lab(238, 556, 120, 690, "عرق دم اتقطع", R, 26) + SC.lab(330, 170, 480, 70, "الورم", "#5a2560", 30); });
+panel("العضمة نفسها بتوجعك؟ اعمل أشعة", function () { var p = 3 * Math.max(0, Math.sin(T * 3)); return AK.bruisedScene({ bruise: .8 }) + PERSON.handTap([196 + p, 352 - p], 2.55, 1.15, { sleeve: "#8fa06a" }) + SC.tag(400, 740, "بتوجعك هنا؟ اعمل أشعة", R, 28); });
+panel("ممكن تحرّكها والأنكل مكسور", function () { return AK.xray(320, 360, 2.05, { frac: 1, toes: 7 * Math.sin(T * 5) }) + '<circle cx="142" cy="330" r="54" fill="none" stroke="' + C.ORANGE + '" stroke-width="6"/>' + SC.tag(200, 700, "كسر", R, 34) + SC.tag(470, 700, "الصوابع بتتحرك", C.OLIVE, 26); });
+panel("الأسبوع الأول", function () { return SC.side(260, 400, 3, { tear: .5, blood: .35, per: 0 }) + AK.calendar(520, 150, .95, { top: "الأسبوع الأول", days: 6 }); });
+panel("6 أسابيع: ندبة طرية", function () { return SC.side(260, 400, 3, { tear: .42, scar: .5, per: 0 }) + AK.calendar(520, 150, .95, { top: "6 أسابيع", days: 21 }); });
+panel("3 شهور: خيوط جديدة", function () { return SC.side(260, 400, 3, { tear: 0, scar: 1, per: 0 }) + AK.calendar(520, 150, .95, { top: "3 شهور", days: 28 }); });
+panel("الرباط جواه حساسات", function () { return AK.sensors({}) + SC.lab(196, 318, 150, 110, "حساس", C.ORANGE, 30) + SC.lab(474, 150, 380, 70, "عصب", "#8a6a10", 28); });
+panel("بتقول لمخك رجلك مايلة إزاي", function () { return SC.nervePath(1); });
+panel("بعد الإصابة الإحساس بيضعف", function () { return AK.sensors({ dull: 1, on: .4, stretch: .3 }); });
+panel("اقف على رجل واحدة كل يوم", function () { return SC.balance(2 + T, 330, 735, 1.72) + SC.tag(500, 90, "30 ثانية", C.OLIVE, 28); });
+panel("اللي بره أوطى… فبتقفل السكة", function () { return SC.malleoli(); });

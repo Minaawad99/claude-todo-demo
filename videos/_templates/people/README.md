@@ -66,7 +66,7 @@ its own `person()`, so in `story-2d` always call `PERSON.front` / `PERSON.side`.
    - brows: a tapered mass (thick inside, an arch, a thin tail), `neutral`, `raised`, `worried`, `angry`;
    - nose: the bridge's shade, a lit tip, both wings and nostrils in a dark skin tone (never heavy ink);
    - mouth: philtrum, lips with a cupid's bow and a fuller lower lip, smile folds; `neutral`, `smile`, `grin` (upper teeth one
-     by one), `open`, `o`, `frown`, `yawn`; `face.braces: true` or a colour puts brackets and a wire on a grin;
+     by one), `open`, `o`, `frown`, `yawn`, `pain` (clenched teeth; with `eyes: 0, brows: "worried"`); `face.braces: true` or a colour puts brackets and a wire on a grin;
      `face.stubble: true` darkens the beard area;
    - ears with rim, inner fold and bowl; a man's short hair is fuller on top, swept from a side parting, faded at the sides,
      with thin sideburns; a man's jaw is wider and squarer;
@@ -191,12 +191,16 @@ real person filmed doing it, never guessed. Before drawing the scene:
 6. Correct the contact by hand (finger tips on the mouth, on the handle, in the bag), blend in and out over about .4 s, and
    show the user a short motion test before the full render.
 
-Clips carry arms, trunk and head. Legs come from `walkPose` (walking) and the `legs` presets. Lying down has no clip yet.
+Clips carry arms, trunk and head; front clips made since December 23 2026 carry both legs as well (`legs` in the pose; keep the
+planted foot still by moving the hips: see `balance()` in `videos/ankle-sprain/sketch/scenes.js`). Older clips and side clips take
+their legs from `walkPose` and the `legs` presets. A knee lifted above the hip, or `legs.over: 0 | 1`, is drawn in front of the trunk.
+Lying down has no clip yet.
 
 | Clip | View | Movement | Length |
 |---|---|---|---|
 | `eatSofa` | front | seated, hand from the lap up to the mouth and back | 3.8 s |
 | `reachFridge` | side | walks up and reaches forward at chest height | 1.7 s |
+| `oneLeg` | front | lifts a knee, holds it with both hands and balances on the other leg (with legs) | 6.4 s |
 
 In `front()` an arm takes `elRel: [dx, dy]` (from the shoulder) or `elTo: [x, y]`: the elbow is then given, and the arm may be
 shorter than its full length because it points toward the viewer.
