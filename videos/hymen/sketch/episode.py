@@ -5,7 +5,7 @@ CFG = {
     "libs": ["draw.js", "draw2.js", "draw3.js"],
     "chunk": 3.5,
     "intro_lines": 3,
-    "outro": '<style>#outro .pts > .en { margin-bottom: 2px; }</style><div class="q">غشاء البكارة: باب مقفول ولا برواز باب؟<span class="en">The hymen: a locked door, or a door frame?</span></div><div class="art"><svg id="outroArt" viewBox="0 0 600 280"></svg></div>'
+    "outro": '<style>#outro .art, #outro .art svg { background: none; overflow: visible; } #outro .pts > .en { margin-bottom: 2px; }</style><div class="q">غشاء البكارة: باب مقفول ولا برواز باب؟<span class="en">The hymen: a locked door, or a door frame?</span></div><div class="art"><svg id="outroArt" viewBox="0 0 600 280"></svg></div>'
              '<div class="leg"><span><b>1</b>حلقة مرنة</span><span><b>2</b>فتحة من يوم الولادة</span><span><b>3</b>أشكالها الطبيعية</span><span><b>4</b>برواز، مش باب</span></div>'
              '<div class="stat"><div class="n" dir="ltr">50%</div><div class="t">تقريبًا من الستات بس<br>بينزل منهم دم أول مرة<span class="en">only about half of women bleed the first time</span></div></div>'
              '<div class="pts">1. حلقة طرية على مدخل المهبل، بتتمط، ومفتوحة من الأول.<span class="en">A soft, stretchy ring at the entrance, open from the start.</span>'

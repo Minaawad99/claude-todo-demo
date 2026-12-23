@@ -187,6 +187,6 @@ SCENE.intro = function (svg, t, li) { window.__t = t; var a = LN[1].start, b = L
 SCENE.bumper = function (u, t) { window.__t = t; var k = .5 - .5 * Math.cos(t * 3); return Z.DEFS + ring(90, 112, .36, { kind: "round", pull: [1 + .1 * k, 1 - .03 * k], foot: false }); };
 SCENE.outro = function (svg, u, t) { window.__t = t;
   var o = { x: 208, y: 0, s: 1.02, outfit: GIRL, breath: br(t), face: { mouth: "smile", eyes: blink(t, .5) }, legs: { k: [[-3, 96], [4, 92]], a: [[-5, 194], [6, 182]] }, arms: [{ rel: [-26, 124], hand: "relaxed" }, { rel: [24, 122], hand: "relaxed" }] }; o.y = 566 - 194 * 1.02 - 16;
-  return Z.DEFS + '<rect width="600" height="280" fill="#eee5d0"/>' + ring(478, 128, .66, { kind: "round", foot: false, pull: [1 + .08 * (.5 - .5 * Math.cos(t * 2.6)), 1] }) + ring(262, 78, .34, { kind: "crescent", foot: false }) + ring(262, 196, .34, { kind: "scallop", foot: false }) + Z.place(16, 8, .42, Z.carvedDoor({}) + PERSON.front(o).svg) +
+  return Z.DEFS + ring(478, 128, .66, { kind: "round", foot: false, pull: [1 + .08 * (.5 - .5 * Math.cos(t * 2.6)), 1] }) + ring(262, 78, .34, { kind: "crescent", foot: false }) + ring(262, 196, .34, { kind: "scallop", foot: false }) + Z.place(16, 8, .42, Z.carvedDoor({}) + PERSON.front(o).svg) +
     callout("1", 572, 40, ease(u / .3)) + callout("2", 478, 130, ease(u / .3 - .5)) + callout("3", 332, 136, ease(u / .3 - 1)) + callout("4", 208, 34, ease(u / .3 - 1.5)); };
 })();
