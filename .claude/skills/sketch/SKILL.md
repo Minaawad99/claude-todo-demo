@@ -365,10 +365,11 @@ and check that the inset doesn't hide a face or a hand. Then commit and send it.
 - **TikTok:** 3 hook titles to choose from, then a description with the steps or the key fact and hashtags, `#إيه_الحكاية`
   first.
 - **Instagram Reel, shared to the Facebook page:**
-  - a caption with a short hook, the key steps on their own lines, «احفظ الفيديو وابعته لحد…» and 4–5 hashtags;
-  - a longer Facebook description: 3–4 emoji points of what the video covers, the odd fact and the closing question. The
-    user pastes it into the Facebook reel with Edit after it is published;
-  - a short comment to pin.
+  - a caption with a short hook, the key steps on their own lines, a real question about the topic and 5 hashtags at most;
+  - a Facebook description of 200–400 characters in all (count them): the hook, what the video explains, the odd fact and
+    the closing question. The user pastes it into the Facebook reel with Edit after it is published;
+  - a short question to pin as a comment;
+  - in all three: no emojis, and never a request for a like, a share, a tag or a vote (the user's rule, see `CLAUDE.md`).
 - **YouTube Shorts:** one title ending in `#shorts` and a two-line description.
 
 **Posting steps.** Remind the user briefly how to post:

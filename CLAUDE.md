@@ -57,6 +57,12 @@
   punch line. Headline and subject stay inside y 120–805 of 960 so both the Instagram grid and TikTok's cover picker show them.
   The reference episode is «المد والجزر» (`videos/tides/`), the shared template `videos/_templates/sketch/`
   (its README lists the drawing helpers), the sound kit `videos/_templates/sketch/sfx/`.
+- **Facebook and Instagram captions, for every video in every skill, without being asked** (the user's rule, December 23
+  2026, after «هوا سام»; example `videos/cairo-smog/titles.md`): no emojis; never ask for a like, a share, a tag or a vote,
+  in the caption or in the pinned comment (Meta calls that engagement bait and shows the post to fewer people); end with
+  one real question about the topic; 5 hashtags at most; the Facebook description is 200–400 characters, hashtags and
+  credit lines included (count them before sending). The pinned comment is that same kind of question. This wins over any
+  older caption advice in a skill.
 - **English subtitles under the Arabic, in every video and every skill, without being asked** (the user's rule, look «A»
   chosen from the samples): each episode has `videos/<slug>/en.txt`, one English line per script line with *key words*
   starred; every build (sketch template, `monorail/cartoon`, `solar-building/law`, `titanic/film`) shows it under the
