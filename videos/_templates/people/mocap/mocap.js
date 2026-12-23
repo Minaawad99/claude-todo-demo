@@ -1,5 +1,7 @@
 /* Real movements for the person kit (retarget.py). MOCAP.pose(name, t) gives {arms, lean, head, ...} to merge into PERSON.front() or
-   PERSON.side(); t in seconds, held at both ends. hands: ["relaxed", "open" …] for each arm. */
+   PERSON.side(); t in seconds, held at both ends. hands: ["relaxed", "open" …] for each arm. A clip measured with "legs" gives legs too,
+   one measured with "pedal" gives crank (degrees, 0 = the near thigh at its highest). MOCAP.pose(name, MOCAP.sway(name, t)) goes there and
+   back along the clip for as long as the scene lasts, slowing into each turn: for a balance or a sway, not for a gesture that ends. */
 var MOCAP = (function () {
   var C = {};
   function cr(a, b, c, d, k) { return .5 * (2 * b + (c - a) * k + (2 * a - 5 * b + 4 * c - d) * k * k + (3 * b - a - 3 * c + d) * k * k * k); }
@@ -19,8 +21,9 @@ var MOCAP = (function () {
     });
     return c; }
   return { add: function (c) { C[c.name] = c.view === "side" ? c : wrists(c); }, clip: function (n) { return C[n]; },
+    sway: function (name, t) { var d = C[name].dur, r = Math.min(.3, d / 4), s = 0; for (var i = -4; i <= 4; i++) { var u = (((t + r * i / 4) % (2 * d)) + 2 * d) % (2 * d); s += u < d ? u : 2 * d - u; } return s / 9; },
     pose: function (name, t, hands) { var c = C[name], p = mix(c.f, Math.max(0, Math.min(c.dur, t)) * c.fps); hands = hands || [];
-      if (c.view === "side") return { lean: p.lean, arms: p.a.map(function (a, i) { return { sh: a[0], el: a[1], hand: hands[i] || "relaxed" }; }) };
-      return { lean: p.lean, head: { tilt: p.tilt, turn: p.turn, nod: p.nod }, arms: p.a.map(function (a, i) { return { elRel: [a[0], a[1]], rel: [a[2], a[3]], rot: a[4], hand: hands[i] || "relaxed" }; }) }; } };
+      if (c.view === "side") return { lean: p.lean, crank: p.crank, arms: p.a.map(function (a, i) { return { sh: a[0], el: a[1], hand: hands[i] || "relaxed" }; }) };
+      return Object.assign(p.l ? { legs: { k: p.l.map(function (q) { return [q[0], q[1]]; }), a: p.l.map(function (q) { return [q[2], q[3]]; }) } } : {}, { lean: p.lean, head: { tilt: p.tilt, turn: p.turn, nod: p.nod }, arms: p.a.map(function (a, i) { return { elRel: [a[0], a[1]], rel: [a[2], a[3]], rot: a[4], hand: hands[i] || "relaxed" }; }) }); } };
 })();
 if (typeof module !== "undefined") module.exports = MOCAP;

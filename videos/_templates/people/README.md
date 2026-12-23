@@ -188,14 +188,18 @@ real person filmed doing it, never guessed. Before drawing the scene:
    `ENVDIR/bin/python -I mocap/extract.py clip.mp4 OUTDIR t0 t1` reads the 33 joints in 3D. **Look at `OUTDIR/clip_check.png`**:
    the skeleton must sit on the body, or take another clip.
 4. `ENVDIR/bin/python mocap/retarget.py OUTDIR/clip.json name front|side t0 t1 mocap/clips.js` adds it to the shared clips (commit
-   it, so every later episode has it).
+   it, so every later episode has it). Options after the file name: `legs lean` (front view: both legs and the trunk's real tilt, when
+   the feet are in the picture), `pedal` (side view, on a bicycle: the crank's angle from the two thighs), `sg=0.2` (more smoothing for a slow
+   movement). A clip that is measured again replaces its old line in `clips.js`.
 5. In the scene: `MOCAP.pose("eatSofa", t, ["relaxed", "relaxed"])` gives `{lean, head, arms}` for `PERSON.front()`, and
-   `{lean, arms}` for `PERSON.side()` with a side clip. The sketch, animation, law and story-2d builds load it already; any other page adds
+   `{lean, arms}` for `PERSON.side()` with a side clip (plus `legs` or `crank` when the clip has them). For a balance or a sway that must
+   last longer than its clip, `MOCAP.pose(name, MOCAP.sway(name, t))` goes there and back and slows into each turn. The sketch, animation, law and story-2d builds load it already; any other page adds
    `mocap/mocap.js` and `mocap/clips.js` after `person.js`.
 6. Correct the contact by hand (finger tips on the mouth, on the handle, in the bag), blend in and out over about .4 s, and
    show the user a short motion test before the full render.
 
-Clips carry arms, trunk and head. Legs come from `walkPose` (walking) and the `legs` presets. Lying down has no clip yet.
+Clips carry arms, trunk and head; `balanceBeam` has the legs too. Other legs come from `walkPose` (walking) and the `legs` presets. In front
+view a lifted leg takes the hips' cloth with it and its foot points along the shin. Lying down has no clip yet.
 
 | Clip | View | Movement | Length |
 |---|---|---|---|
@@ -207,8 +211,8 @@ Clips carry arms, trunk and head. Legs come from `walkPose` (walking) and the `l
 | `shockChest` | front | hears a surprise and puts the hand on his chest (from about 5.4 s) | 9.5 s |
 | `bellyHand` | front | both hands press the belly in pain (1 to 4 s; later one hand moves to the waist) | 6.2 s |
 | `bellyBend` | front | holds the belly and bends forward with the cramp | 7.8 s |
-| `balanceBeam` | front | arms spread, balancing on a beam | 4.8 s |
-| `rideBike` | side | riding a bicycle: hands on the bars, the trunk leaning forward | 9.0 s |
+| `balanceBeam` | front | balancing on one leg on a beam, the other leg lifted to the side: trunk, arms and both legs (`legs`) | 2.3 s |
+| `rideBike` | side | pedalling steadily with the hands on the bars: the trunk, and the crank's angle (`crank`, 0 = near thigh at its highest) that the feet follow (`Z.rider` in `videos/hymen/sketch/draw3.js`) | 12.0 s |
 
 `mocap.js` keeps every wrist inside what a real wrist does (the landmarks of a hand that points at the camera give any angle), lets
 a hanging hand follow its arm, and smooths the series, so a hand never snaps round.

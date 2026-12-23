@@ -71,6 +71,14 @@ var PSN = { skin: "#e0a98a", skinD: "#c07f62", skinL: "#efc3a8", lip: "#b56b5c",
   coat: "#f6f4ee", coatD: "#d8d4c8", vest: "#f08a24", vestD: "#c96a14", reflect: "#e9eef0", tie: "#7a2e2e", hat: "#f2c230", hatD: "#c99a20",
   shoes: "#2e2a26", apron: "#f4f2ec", apronD: "#d6d2c6", button: "#f4f2ec" };
 function pPath(pts, close) { var d = "M" + f(pts[0][0]) + " " + f(pts[0][1]); for (var i = 1; i < pts.length; i++) { var m = [(pts[i - 1][0] + pts[i][0]) / 2, (pts[i - 1][1] + pts[i][1]) / 2]; d += " Q" + f(pts[i - 1][0]) + " " + f(pts[i - 1][1]) + " " + f(m[0]) + " " + f(m[1]); } var L = pts[pts.length - 1]; return d + (close ? " Q" + f(L[0]) + " " + f(L[1]) + " " + f(pts[0][0]) + " " + f(pts[0][1]) + " Z" : " L" + f(L[0]) + " " + f(L[1])); }
+// the same curve as pPath as a list of points, and a test for being inside such a closed curve: used to end an outline exactly where it meets another
+function pSamp(pts, close) { var o = [pts[0]], c = pts[0], n = pts.length; function q(k, e) { for (var j = 1; j <= 8; j++) { var u = j / 8, v = 1 - u; o.push([v * v * c[0] + 2 * u * v * k[0] + u * u * e[0], v * v * c[1] + 2 * u * v * k[1] + u * u * e[1]]); } c = e; }
+  for (var i = 1; i < n; i++) q(pts[i - 1], [(pts[i - 1][0] + pts[i][0]) / 2, (pts[i - 1][1] + pts[i][1]) / 2]); if (close) q(pts[n - 1], pts[0]); else o.push(pts[n - 1]); return o; }
+function pInside(P, x, y) { for (var r = false, i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > y) !== (P[j][1] > y) && x < (P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) r = !r; return r; }
+// the pieces of a line that lie outside every one of the closed curves PS, cut exactly at the crossings; and the first len units of a line
+function pOutside(Q, PS) { var R = [], run = null, was = null; function ins(q) { return PS.some(function (P) { return P && pInside(P, q[0], q[1]); }); } function cut(a, b) { for (var i = 0; i < 8; i++) { var m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; if (ins(m)) b = m; else a = m; } return a; }
+  Q.forEach(function (q) { if (!ins(q)) { if (!run) { run = was ? [cut(q, was)] : []; R.push(run); } run.push(q); } else if (run) { run.push(cut(was, q)); run = null; } was = q; }); return R; }
+function pHead1(Q, len) { var o = [Q[0]], d = 0; for (var i = 1; i < Q.length && d < len; i++) { d += Math.hypot(Q[i][0] - Q[i - 1][0], Q[i][1] - Q[i - 1][1]); o.push(Q[i]); } return o; }
 function pLine(pts, col, w, ex) { return '<path d="M' + pts.map(function (p) { return f(p[0]) + " " + f(p[1]); }).join(" L") + '" stroke="' + col + '" stroke-width="' + f(w) + '" fill="none" stroke-linecap="round" stroke-linejoin="round"' + (ex || "") + '/>'; }
 function L2p(a, b, k, off) { var dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1; return [a[0] + dx * k - dy / d * (off || 0), a[1] + dy * k + dx / d * (off || 0)]; }
 function pIK(sh, tg, l1, l2, bend) { var dx = tg[0] - sh[0], dy = tg[1] - sh[1], d = Math.min(Math.hypot(dx, dy), l1 + l2 - .01), a = Math.atan2(dy, dx), c = Math.acos(clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * Math.max(d, .01)))); return [sh[0] + Math.cos(a + bend * c) * l1, sh[1] + Math.sin(a + bend * c) * l1]; }
@@ -96,7 +104,7 @@ function pLimb(pts, ws, cap) {
   var e = pts[n - 1], q = pts[n - 2], ex = e[0] - q[0], ey = e[1] - q[1], el = Math.hypot(ex, ey) || 1; ex /= el; ey /= el;
   var we = ws[n - 1] / 2, tip = cap ? [[e[0] + (-ey * .72 + ex * .62) * we, e[1] + (ex * .72 + ey * .62) * we], [e[0] + ex * we, e[1] + ey * we], [e[0] + (ey * .72 + ex * .62) * we, e[1] + (-ex * .72 + ey * .62) * we]] : [];
   var ring = L.concat(tip, Rr.slice().reverse());
-  return { fill: pPath(ring, true), line: pPath(ring, false), mid: pts };
+  return { fill: pPath(ring, true), line: pPath(ring, false), mid: pts, ring: ring };
 }
 function pLimbDraw(lb, col, s, colD, sw) {
   return '<path d="' + lb.fill + '" fill="' + col + '"/>' + (colD ? colD : "") + '<path d="' + lb.line + '" fill="none" stroke="' + INK + '" stroke-width="' + f((sw || 2.3) * s) + '" stroke-linejoin="round" stroke-linecap="round"/>';
@@ -457,11 +465,16 @@ function person0(o) {
   var hSh = 114 - 10 * sl + br, hNeck = 120 - 10 * sl + br, hd = o.head || {}, nod = hd.nod || 0;
   var legs = typeof o.legs === "object" ? o.legs : PLEGS[o.legs || "stand"], svg = "", J = { hip: [], knee: [], ankle: [], sh: [], el: [], wr: [] };
   // ── legs: trousers to the ankle, socks and feet ──
-  var legSvg = "", feet = "";
+  var legSvg = "", feet = "", femShade = "", LB = [];
+  var seated = OF.fem && [0, 1].every(function (i) { return Math.hypot(legs.k[i][0], legs.k[i][1]) < 60; });   // seated: the hips end at the lap, the thighs come forward over them
+  // each thigh's own angle, and how far the legs are spread (0 standing straight … 1): a woman's hips follow the thighs
+  var hTh = [-1, 1].map(function (sd, i) { return Math.atan2(legs.k[i][0], legs.k[i][1]) - Math.atan2(sd * 1.5, 98); }), SPR = OF.fem && !seated ? Math.max(0, Math.min(1, (Math.abs(hTh[1] - hTh[0]) - .07) / .2)) : 0; SPR = SPR * SPR * (3 - 2 * SPR);
+  function RA(p, a, x, y) { return [p[0] + (x * Math.cos(a) + y * Math.sin(a)) * s, p[1] + (y * Math.cos(a) - x * Math.sin(a)) * s]; }   // a point beside p in a limb's own frame: y down the limb, x across it
   [-1, 1].forEach(function (sd, i) {
     var hp = [H[0] + sd * 20 * s, H[1] + 2 * s], kn = [hp[0] + legs.k[i][0] * s * TP.leg, H[1] + legs.k[i][1] * s * TP.leg], an = [hp[0] + legs.a[i][0] * s * TP.leg, H[1] + legs.a[i][1] * s * TP.leg];
     J.hip.push(hp); J.knee.push(kn); J.ankle.push(an);
-    var top = [hp[0] - sd * 2 * s, hp[1] - 10 * s], hem = [an[0], an[1] - 5 * s], sitK = Math.hypot(kn[0] - hp[0], kn[1] - hp[1]) < 60 * s, g = "";
+    var sx = legs.a[i][0] - legs.k[i][0], sy = legs.a[i][1] - legs.k[i][1], shA = Math.atan2(sx, sy) * Math.min(1, Math.hypot(sx, sy) / 40), thA = Math.atan2(legs.k[i][0], legs.k[i][1]);   // the shin's and the thigh's angles from straight down
+    var top = RA(hp, hTh[i] * SPR, -sd * 2, -10), hem = RA(an, shA, 0, -5), sitK = Math.hypot(kn[0] - hp[0], kn[1] - hp[1]) < 60 * s, g = "";
     if (sitK) {   // seated, the thigh comes toward us: the shin hangs behind, the thigh ends in a rounded knee in front
       var sh = [[kn[0], kn[1] - 4 * s], L2p(kn, hem, .35, sd * 1.5 * s), hem], sw = [29 * s, 27 * s, 22 * s];
       g += pLimbDraw(pLimb(sh, sw, false), c.pants, s, pShade(sh, sw, c.pantsD, s), 2.3);
@@ -471,27 +484,37 @@ function person0(o) {
            '<path d="' + pPath([[top[0] + sd * 6 * s, top[1] + 16 * s], [kn[0] + sd * 10 * s, kn[1] - 18 * s]], false) + '" stroke="' + c.pantsD + '" stroke-width="' + f(1.2 * s) + '" fill="none" opacity=".8"/>';
     } else {      // standing: hip, thigh, knee, calf, ankle in one outline
       var pts = [top, L2p(top, kn, .45, sd * 1 * s), kn, L2p(kn, hem, .3, sd * 1.2 * s), hem], ws = [40 * s, 35 * s, 27 * s, 27 * s, 22 * s];
-      g += pLimbDraw(pLimb(pts, ws, false), c.pants, s, pShade(pts, ws, c.pantsD, s), 2.3);
-      g += '<path d="' + pPath([[kn[0] - 8 * s, kn[1] - 4 * s], [kn[0], kn[1] - 1 * s], [kn[0] + 7 * s, kn[1] - 3 * s]], false) + '" stroke="' + c.pantsD + '" stroke-width="' + f(1.2 * s) + '" fill="none"/>' +
-           '<path d="' + pPath([[hem[0] - 9 * s, hem[1] - 10 * s], [hem[0] - 2 * s, hem[1] - 7 * s], [hem[0] + 8 * s, hem[1] - 9 * s]], false) + '" stroke="' + c.pantsD + '" stroke-width="' + f(1.1 * s) + '" fill="none"/>';
+      var lb = LB[i] = pLimb(pts, ws, false), str = pShade(pts, ws, c.pantsD, s), ka = (thA + shA) / 2; if (OF.fem) { femShade += str; str = ""; }   // a woman's: over the hips' cloth, so the shadow runs on up the thigh
+      g += pLimbDraw(lb, c.pants, s, str, 2.3);
+      g += '<path d="' + pPath([RA(kn, ka, -8, -4), RA(kn, ka, 0, -1), RA(kn, ka, 7, -3)], false) + '" stroke="' + c.pantsD + '" stroke-width="' + f(1.2 * s) + '" fill="none"/>' +
+           '<path d="' + pPath([RA(hem, shA, -9, -10), RA(hem, shA, -2, -7), RA(hem, shA, 8, -9)], false) + '" stroke="' + c.pantsD + '" stroke-width="' + f(1.1 * s) + '" fill="none"/>';
     }
     legSvg += g;
     var fx = an[0] + sd * 3 * s, fy = an[1] + 14 * s;
-    feet += '<path d="M' + f(an[0] - 10 * s) + ' ' + f(an[1] - 6 * s) + ' L' + f(an[0] + 10 * s) + ' ' + f(an[1] - 6 * s) + ' L' + f(fx + 13 * s + sd * 3 * s) + ' ' + f(fy - 3 * s) + ' Q' + f(fx + 14 * s + sd * 4 * s) + ' ' + f(fy + 2 * s) + ' ' + f(fx + 6 * s) + ' ' + f(fy + 2 * s) + ' L' + f(fx - 8 * s) + ' ' + f(fy + 2 * s) + ' Q' + f(fx - 15 * s + sd * 2 * s) + ' ' + f(fy + 1 * s) + ' ' + f(fx - 13 * s + sd * 2 * s) + ' ' + f(fy - 4 * s) + ' Z" fill="' + (OF.feet === "socks" ? c.socks : c.shoes) + '" stroke="' + INK + '" stroke-width="' + f(2 * s) + '" stroke-linejoin="round"/>' +
+    // a lifted foot points along its shin (the one on the floor stays flat)
+    var lift = Math.max(0, Math.min(1, (Math.max(legs.a[0][1], legs.a[1][1]) - legs.a[i][1] - 6) / 34)), turn = sitK ? 0 : -shA * lift * lift * (3 - 2 * lift) * 180 / Math.PI, foot = '<path d="M' + f(an[0] - 10 * s) + ' ' + f(an[1] - 6 * s) + ' L' + f(an[0] + 10 * s) + ' ' + f(an[1] - 6 * s) + ' L' + f(fx + 13 * s + sd * 3 * s) + ' ' + f(fy - 3 * s) + ' Q' + f(fx + 14 * s + sd * 4 * s) + ' ' + f(fy + 2 * s) + ' ' + f(fx + 6 * s) + ' ' + f(fy + 2 * s) + ' L' + f(fx - 8 * s) + ' ' + f(fy + 2 * s) + ' Q' + f(fx - 15 * s + sd * 2 * s) + ' ' + f(fy + 1 * s) + ' ' + f(fx - 13 * s + sd * 2 * s) + ' ' + f(fy - 4 * s) + ' Z" fill="' + (OF.feet === "socks" ? c.socks : c.shoes) + '" stroke="' + INK + '" stroke-width="' + f(2 * s) + '" stroke-linejoin="round"/>' +
              pLine([[fx - 9 * s, fy - 2 * s], [fx + 8 * s, fy - 2 * s]], OF.feet === "socks" ? "#6e6e75" : "#5a534c", 1.2 * s) +
              (OF.feet === "boots" ? '<path d="M' + f(an[0] - 12 * s) + ' ' + f(an[1] - 6 * s) + ' L' + f(an[0] - 12 * s) + ' ' + f(an[1] - 24 * s) + ' L' + f(an[0] + 12 * s) + ' ' + f(an[1] - 24 * s) + ' L' + f(an[0] + 12 * s) + ' ' + f(an[1] - 6 * s) + ' Z" fill="' + c.shoes + '" stroke="' + INK + '" stroke-width="' + f(2 * s) + '"/>' + pLine([[an[0] - 12 * s, an[1] - 20 * s], [an[0] + 12 * s, an[1] - 20 * s]], "#5a534c", 1.2 * s) : "");
+    feet += Math.abs(turn) > .3 ? '<g transform="rotate(' + f(turn) + ' ' + f(an[0]) + ' ' + f(an[1]) + ')">' + foot + '</g>' : foot;
   });
   svg += OF.feet === "boots" ? legSvg + feet : feet + legSvg;
   // ── trunk: sweater with ribbed hem, crew collar, side folds; the trousers' waist under the hem ──
   var wy = 7 + br * .3;
   if (OF.fem) {   // a woman's hips: wider below a slimmer waist, flowing into the thighs (filled, outlined only on the outer curves)
-    var seated = [0, 1].every(function (i) { return Math.hypot(legs.k[i][0], legs.k[i][1]) < 60; });   // seated: the hips end at the lap, the thighs come forward over them
-    // the hip's cloth goes with the thigh when a leg swings out to the side (standing straight it changes nothing)
-    var hm = [-1, 1].map(function (sd, i) { var k = legs.k[i]; return Math.max(-.9, Math.min(.9, (k[0] - sd * 1.5) / Math.max(40, k[1]))); }), HP = function (u, v) { return T(u, v + hm[v < 0 ? 0 : 1] * Math.max(0, -u - 14)); };
-    var hipF = seated ? [T(12, -35), T(0, -40), T(-12, -42), T(-22, -34), T(-16, 0), T(-22, 34), T(-12, 42), T(0, 40), T(12, 35)] : [T(12, -35), T(-4, -43), HP(-22, -47.5), HP(-42, -46), HP(-60, -42), HP(-84, -33.5), HP(-70, -14), T(-40, -2), T(-40, 2), HP(-70, 14), HP(-84, 33.5), HP(-60, 42), HP(-42, 46), HP(-22, 47.5), T(-4, 43), T(12, 35)];
+    // the hip's cloth goes with the thigh: below the joint each side is drawn in its own thigh's frame, so a leg lifted to the side (or a trunk
+    // that leans over a straight leg) keeps one flowing outline
+    var LF = function (u, v) { var i = v < 0 ? 0 : 1, sd = i ? 1 : -1, a = hTh[i], al = (-u - 2) * TP.leg, la = v - sd * 20; return [H[0] + (sd * 20 + Math.sin(a) * al + Math.cos(a) * la) * s, H[1] + (2 + Math.cos(a) * al - Math.sin(a) * la) * s]; };
+    var MP = function (a, b, k) { return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; }, HP = function (u, v) { var k = Math.max(0, Math.min(1, (-u - 6) / 34)); return MP(T(u, v), LF(u, v), k * k * (3 - 2 * k)); };
+    var inL = MP(T(-40, -2), LF(-48, -2.8), SPR), inR = MP(T(-40, 2), LF(-48, 2.8), SPR), crot = MP(T(-40, 0), MP(T(-22, 0), MP(inL, inR, .5), .45), SPR);   // the web of cloth between spread legs
+    var hipF = seated ? [T(12, -35), T(0, -40), T(-12, -42), T(-22, -34), T(-16, 0), T(-22, 34), T(-12, 42), T(0, 40), T(12, 35)] : [T(12, -35), T(-4, -43), HP(-22, -47.5), HP(-42, -46), HP(-60, -42), HP(-79, -36.6), HP(-99, -33.7), HP(-70, -14)].concat(SPR > .02 ? [inL, crot, inR] : [T(-40, -2), T(-40, 2)], [HP(-70, 14), HP(-99, 33.7), HP(-79, 36.6), HP(-60, 42), HP(-42, 46), HP(-22, 47.5), T(-4, 43), T(12, 35)]);
     svg += '<path d="' + pPath(hipF, true) + '" fill="' + c.pants + '"/>';
-    [-1, 1].forEach(function (sd) { svg += '<path d="' + pPath(seated ? [T(12, sd * 35), T(0, sd * 40), T(-11, sd * 42)] : [T(12, sd * 35), T(-4, sd * 43), HP(-22, sd * 47.5), HP(-42, sd * 46), HP(-60, sd * 42), HP(-84, sd * 33.5)], false) + '" stroke="' + INK + '" stroke-width="' + f(2.3 * s) + '" fill="none" stroke-linecap="round"/>'; });
-    svg += pLine([T(-10, 0), T(seated ? -15 : -40, 0)], INK, 1.8 * s) + pLine([T(-14, -26), T(-30, -34)], c.pantsD, 1.2 * s) + pLine([T(-14, 26), T(-30, 34)], c.pantsD, 1.2 * s);
+    // one outline for hips and legs: the hips' line is drawn only outside the thighs, and each thigh's line runs on from the point where the two meet
+    var LP = LB.map(function (l) { return l && pSamp(l.ring, true); }), stroke = function (q, w) { return '<path d="M' + q.map(function (v) { return f(v[0]) + " " + f(v[1]); }).join(" L") + '" stroke="' + INK + '" stroke-width="' + f(w * s) + '" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'; };
+    svg += femShade;
+    [-1, 1].forEach(function (sd) { var q = pSamp(seated ? [T(12, sd * 35), T(0, sd * 40), T(-11, sd * 42)] : [T(12, sd * 35), T(-4, sd * 43), HP(-22, sd * 47.5), HP(-42, sd * 46), HP(-60, sd * 42), HP(-79, sd * 36.6), HP(-99, sd * 33.7), HP(-108, sd * 32)], false), r = seated ? [q] : pOutside(q, LP); if (r.length) svg += stroke(r[r.length - 1].length > 12 ? r[r.length - 1] : q, 2.3); });
+    if (!seated) { var hq = [pSamp(hipF, true)]; LB.forEach(function (l) { if (l) pOutside(pSamp(l.ring, false), hq).forEach(function (r) { svg += stroke(pHead1(r, 16 * s), 2.3) + stroke(pHead1(r.slice().reverse(), 16 * s), 2.3); }); }); }
+    svg += pLine([T(-10, 0), seated ? T(-15, 0) : crot], INK, 1.8 * s) + pLine([HP(-14, -26), HP(-30, -34)], c.pantsD, 1.2 * s) + pLine([HP(-14, 26), HP(-30, 34)], c.pantsD, 1.2 * s);
+    if (!seated && SPR > .02) pOutside(pSamp([HP(-99, -33.7), HP(-70, -14), inL, crot, inR, HP(-70, 14), HP(-99, 33.7)], false), LP).forEach(function (r) { svg += stroke(r, 2.3 * Math.min(1, SPR * 1.6)); });
   } else
   svg += '<path d="' + pPath([T(-8, -40), T(10, -38), T(10, 38), T(-8, 40), T(-16, 0)], true) + '" fill="' + c.pants + '" stroke="' + INK + '" stroke-width="' + f(2.2 * s) + '"/>';
   if (OF.gown) {   // a floor-length gown: from the waist over the hips to the floor, deep soft folds, a lace hem

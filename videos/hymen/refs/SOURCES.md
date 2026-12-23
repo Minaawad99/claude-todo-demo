@@ -46,5 +46,5 @@ Topic from a reel the user sent (@her_phase_fit). Only the subject was taken; th
 | `shockChest` | 5468808 |
 | `bellyBend` | 6948472 |
 | `bellyHand` | 4285230 |
-| `rideBike` | 3068236 (hands and trunk; the feet follow the pedals) |
-| `balanceBeam` | 2449876, 12.0 to 16.8 s (arms smoothed) |
+| `rideBike` | 2018802, 0.9 to 12.9 s (trunk and pedalling rhythm; hands and feet stay on the grips and pedals) |
+| `balanceBeam` | 2449876, 14.6 to 16.9 s (trunk, arms and both legs, smoothed) |

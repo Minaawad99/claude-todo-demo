@@ -155,8 +155,9 @@ function legTo(hip, ank, s) {   // {hip, knee} of the kit's side view that put t
   var dx = (ank[0] - hip[0]) / s, dy = (ank[1] - hip[1] - 2 * s) / s, d = Math.min(195, Math.hypot(dx, dy)), al = Math.atan2(dx, dy), k = Math.acos(clamp((98 * 98 * 2 - d * d) / (2 * 98 * 98) * .5 + .5) * 2 - 1), h = Math.acos(d / 2 / 98); k = Math.PI - 2 * Math.asin(d / 2 / 98);
   return { hip: (al + h) * 180 / Math.PI, knee: k * 180 / Math.PI, ankle: 0 };
 }
-function rider(o) {   // the girl on the bicycle: feet stay on the pedals, hands on the grips
-  o = o || {}; var b = bike(o), s = 1.2, H = [b.hip[0], b.hip[1]], lean = 34, L = b.pedals.map(function (p, i) { var q = legTo(H, [p[0] - 14, p[1] - 21], s); q.ankle = q.hip - q.knee > 0 ? 0 : 0; var sole = q.hip - q.knee; q.ankle = sole - 6; return q; });
+function rider(o) {   // the girl on the bicycle: feet stay on the pedals, hands on the grips. o.t: seconds into the measured ride (crank and trunk from a real rider)
+  o = Object.assign({}, o || {}); var m = o.t != null ? MOCAP.pose("rideBike", o.t) : null; if (m) o.ang = m.crank * Math.PI / 180 - 1.12;
+  var b = bike(o), s = 1.2, H = [b.hip[0], b.hip[1]], lean = 34 + (m ? (m.lean - 27.8) * .9 : 0), L = b.pedals.map(function (p, i) { var q = legTo(H, [p[0] - 14, p[1] - 21], s); q.ankle = q.hip - q.knee > 0 ? 0 : 0; var sole = q.hip - q.knee; q.ankle = sole - 6; return q; });
   var sh = [H[0] + Math.sin(lean * Math.PI / 180) * 104 * s, H[1] - Math.cos(lean * Math.PI / 180) * 104 * s], T = [b.grip[0] - 6, b.grip[1] - 8], dx = (T[0] - sh[0]) / s, dy = (T[1] - sh[1]) / s, d = Math.min(131, Math.hypot(dx, dy)), al = Math.atan2(dx, dy), h = Math.acos((74.4 * 74.4 + d * d - 58.4 * 58.4) / (2 * 74.4 * d)), e = Math.PI - Math.acos((74.4 * 74.4 + 58.4 * 58.4 - d * d) / (2 * 74.4 * 58.4));
   var A = { sh: (al - h) * 180 / Math.PI - lean, el: e * 180 / Math.PI, hand: "fist" };
   var pass = function (legs) { return PERSON.side({ x: H[0], y: H[1], s: s, lean: lean, outfit: o.outfit || { base: "womanHijab", hat: "helmet", colors: o.colors || {} }, legs: legs, arms: [A, Object.assign({}, A, { sh: A.sh - 3 })], head: { tilt: -lean * .8 }, face: o.face || { mouth: "smile" }, breath: o.breath || .4 }).svg; };

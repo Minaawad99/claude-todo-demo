@@ -3,7 +3,7 @@
 <script src="../../_templates/people/person.js"></script><script src="../../_templates/people/mocap/mocap.js"></script><script src="../../_templates/people/mocap/clips.js"></script>
 <script src="../../_templates/link-hook/hook.js"></script><script src="draw.js"></script><script src="draw2.js"></script><script src="draw3.js"></script>
 <script>
-// the acted gestures of the episode, two at a time, each played from its measured clip at real speed
+// the acted gestures of the episode, two at a time, each played from its measured clip (the front ones a little slower than life, so the eye can follow)
 window.__t = 0; var Z = HY, f = Z.f;
 var DOC = { base: "doctorHijab", steth: true }, GIRL = { base: "womanHijab", colors: { shirt: "#7f9f8f", shirtD: "#5f7f70", hijab: "#e8d5c0", hijabD: "#c2a88c", hijabL: "#fbf0e2" } }, MUM = { base: "womanHijab", colors: { shirt: "#8a5a6d", shirtD: "#6a4052", hijab: "#6d5f7f", hijabD: "#50445f", hijabL: "#9a8db0", pants: "#4a4048", pantsD: "#352d34" } },
     RIDER = { base: "womanHijab", hat: "helmet", colors: { shirt: "#d98a5a", shirtD: "#b3683c", hijab: "#5f8a96", hijabD: "#466c77", hijabL: "#93b8c2" } }, GYM = { base: "womanHijab", colors: { shirt: "#7a4f96", shirtD: "#5c3874", pants: "#7a4f96", pantsD: "#5c3874", hijab: "#7a4f96", hijabD: "#5c3874", hijabL: "#a582bd", shoes: "#f2eadb" } };
@@ -19,8 +19,12 @@ window.frame = function (t) {
   var g0 = 4.6 + t * .84, sk = ss(5.4, 6.3, g0); o += cell(X[0], Y[0], W, H, "العريس: اتفاجئ", act("shockChest", g0, 262, 452, 2.0, "groom", { brows: sk > .4 ? "raised" : "neutral", mouth: sk > .5 ? "o" : "neutral", eyes: (1 + .25 * sk) * blink(t, 1.6) }, ["relaxed", g0 > 5.6 ? "open" : "relaxed"]));
   var b = Math.min(3.95, .55 + t * .82); o += cell(X[1], Y[1], W, H, "بطنها بتوجعها", act("bellyHand", b, 261, 452, 2.0, GIRL, { brows: "worried", mouth: "frown", eyes: .35 + .4 * (1 - ss(1, 2, b)) }, ["relaxed", "relaxed"]));
   var c = Math.min(4.8, .2 + t * .78), cr = ss(1.6, 2.4, c); o += cell(X[0], Y[1], W, H, "الأم: لأ!", act("crossNo", c, 261, 452, 2.0, MUM, { brows: cr > .5 ? "angry" : "neutral", mouth: cr > .5 ? "frown" : "neutral", eyes: blink(t, 2.3) }, [cr > .3 ? "open" : "relaxed", cr > .3 ? "open" : "relaxed"], null, [cr > .35 ? 1 : 0, cr > .35 ? 1 : 0]));
-  o += cell(X[1], Y[2], W, H, "ركوب العجلة", '<g transform="translate(' + f(-6 + 4 * Math.sin(t)) + ' 66) scale(.83)">' + Z.rider({ ang: t * 3.6, outfit: RIDER, face: { mouth: "smile" }, breath: .5 + .5 * Math.sin(t * 2) }) + '</g>');
-  var m = MOCAP.pose("balanceBeam", Math.min(4.8, t * .8), ["flat", "flat"]), k = ss(.8, 2.6, t) * (1 - .06 * Math.sin(t * 5)), L = { k: [[-1, 97], [1.5 + 26 * k, 98 - 5 * k]], a: [[-3, 194], [2 + 56 * k, 194 - 11 * k]] }, F = 420, p = { x: 262, s: .93, outfit: GYM, breath: .5, lean: m.lean * .35 + 1.2 * Math.sin(t * 2.2), head: { tilt: m.head.tilt * .3 }, arms: m.arms, face: { mouth: "smile", eyes: blink(t, 1) }, legs: L }; p.y = F - 210 * .93;
+  o += cell(X[1], Y[2], W, H, "ركوب العجلة", '<g transform="translate(' + f(-6 + 4 * Math.sin(t)) + ' 66) scale(.83)">' + Z.rider({ t: t + .4, outfit: RIDER, face: { mouth: "smile" }, breath: .5 + .5 * Math.sin(t * 2) }) + '</g>');
+  // from standing on both feet into the measured pose (trunk, arms and both legs), then the measured balance, there and back
+  var m = MOCAP.pose("balanceBeam", MOCAP.sway("balanceBeam", Math.max(0, t - 1.1)), ["flat", "flat"]), k = ss(.5, 1.7, t), F = 420, s0 = .93,
+    A = { lean: 0, head: { tilt: 0 }, arms: [{ rel: [-92, 78], elRel: [-52, 50], rot: 140, hand: "flat" }, { rel: [92, 78], elRel: [52, 50], rot: 40, hand: "flat" }], legs: { k: [[-1, 98], [1, 98]], a: [[-1, 196], [1, 196]] } },
+    B = { lean: m.lean, head: { tilt: m.head.tilt * .6 }, arms: m.arms.map(function (a) { return { rel: a.rel, elRel: a.elRel, rot: a.rot, hand: "flat" }; }), legs: m.legs }; B.arms[0].rot = B.arms[0].rot < 0 ? B.arms[0].rot + 360 : B.arms[0].rot;
+  var p = PERSON.mix(A, B, k); Object.assign(p, { x: 250 + 26 * k, s: s0, outfit: GYM, breath: .5, face: { mouth: "smile", eyes: blink(t, 1) } }); p.y = F - (p.legs.a[0][1] + 14.6) * s0;
   o += cell(X[0], Y[2], W, H, "التوازن على العارضة", '<g transform="translate(24 ' + F + ') scale(.74)">' + Z.beam({}) + '</g>' + PERSON.front(p).svg);
   document.getElementById("s").innerHTML = Z.DEFS + o; };
 </script></body></html>
