@@ -55,13 +55,13 @@ lab(L(15) + .3); a(P(15, 1) + .3, 'fiber', 2.2); a(P(15, 1) + .45, 'fiber', 1.8)
 paper(P(16, 1)); a(P(16, 1) + .3, 'pop', 0.25);                                                           // the film
 [.6, 1.8, 2.6, 3.8].forEach(q => { const t = L(17) + q * (P(17, 2) - L(17)) / 4.35; a(t, 'thud', 0.5); a(t + .04, 'tick', 0.22); });   // his four limping steps, counted
 a(P(17, 2) + .7, 'bump', 0.25); rec(P(17, 3) + .3, 'pain-grunt', 0.55, 0, 0.3, 0.5); paper(P(17, 4)); a(P(17, 4) + .25, 'pop', 0.4);
-a(P(18, 1), 'whoosh', 0.22, 0.8); scribble(P(18, 2) + .35); scribble(P(18, 3)); lab(P(18, 4) + .1); a(P(18, 5) + .4, 'fiber', 2.6); a(P(18, 5) + .9, 'pop', 0.35);
+a(L(18) + .2, 'whoosh', 0.22, 0.8); lab(P(18, 2) + .05); scribble(P(18, 3)); a(P(18, 5) + .15, 'fiber', 2.6); a(P(18, 5) + .3, 'pop', 0.35);
 a(L(19) + .3, 'pop', 0.3); scribble(L(20) + .2); paper(P(20, 2)); for (let k = 0; k < 4; k++) a(P(20, 2) + .15 + k * .13, 'tick', 0.16);
 paper(P(20, 3)); for (let k = 0; k < 5; k++) a(P(20, 3) + .15 + k * .15, 'tick', 0.16); paper(P(20, 4)); ding(P(20, 4) + .7); a(P(20, 5) + .1, 'pop', 0.3); a(P(20, 5) + .5, 'pop', 0.35);
 a(L(21) + .25, 'thud', 0.7); a(L(21) + .3, 'scrape', 0.6); a(L(21) + .55, 'pop', 0.3);
 lab(L(22) + .3); lab(L(22) + .7); a(P(22, 1) + .1, 'zap', 0.25); a(P(22, 1) + .5, 'zap', 0.2); a(P(22, 2) + .1, 'pop', 0.3);
 a(P(23, 1), 'whoosh', 0.2, 0.8); a(P(23, 1) + .3, 'beep', 0.25); a(P(23, 2) + .2, 'charge', 0.2, 1.4); a(P(23, 3) + .1, 'bump', 0.4);
-scribble(L(24) + .7); a(P(24, 1), 'whoosh', 0.18, 0.6); a(P(24, 2), 'pop', 0.3); paper(P(24, 4)); scribble(P(24, 5) + .1); ding(P(24, 5) + .35);
+scribble(L(24) + .7); a(P(24, 1), 'whoosh', 0.18, 0.6); a(P(24, 2), 'pop', 0.3); lab(P(24, 3) + .05); paper(P(24, 4)); scribble(P(24, 5) + .1); ding(P(24, 5) + .35);
 a(L(25) + .25, 'thud', 0.5); [1, 2, 3].forEach(j => paper(P(25, j)));
 a(L(26) + .1, 'pop', 0.3); a(P(26, 1) + .6, 'bump', 0.2); lab(P(26, 2) + .3); lab(P(26, 3) + .1); scribble(P(26, 4) + .4); a(P(26, 5) + .2, 'creak', 0.35, 0.9); a(P(26, 5) + .8, 'thud', 0.5);
 
