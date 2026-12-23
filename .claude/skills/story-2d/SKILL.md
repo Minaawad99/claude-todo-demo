@@ -100,12 +100,13 @@ bottom quarters left empty for the titles, and "Strictly no text anywhere in the
 picture with the text of `brand/eh-elhekaya/cover-text-template.html` (the user's fixed cover-text rule: dark pill, one-line
 Lalezar headline in white and yellow, yellow line, big bottom line, white punch-line box; headline and subject inside y 120–805); until it arrives, a frame from the film stands in.
 
-**The captions (TikTok and Instagram).** Two lines at most, because the platform shows only those: line 1 makes them
+**The captions.** On TikTok two lines at most, because the platform shows only those: line 1 makes them
 watch to a moment (Salam 98: «الصندوق الأسود سجّل آخر دقايق في العبّارة… اسمع اللي اتقال عند 2:14»), line 2 is a
 question that asks for a comment («كنت فين لما سمعت الخبر؟»), then 4 hashtags. Never retell the story or repeat the
-words already on screen: the first Salam 98 caption did both and got 6 comments for 81 saves. On Instagram and Facebook: no
-emojis and no request for a like or a share; the separate Facebook description is 200–400 characters in all, 5 hashtags at
-most, and ends with a real question (the user's rule, see `CLAUDE.md`).
+words already on screen: the first Salam 98 caption did both and got 6 comments for 81 saves. Instagram and
+Facebook share one caption (the user's rule, see `CLAUDE.md`): it opens with that same line 1, ends with the question, and
+is 200–400 characters in all, with no emojis, no request for a like or a share, 5 hashtags at most and no separate Facebook
+description.
 
 ## 0. The Titanic recipe — why it works (keep all of it)
 
