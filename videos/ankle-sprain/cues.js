@@ -53,7 +53,7 @@ a(L(13) + .1, 'whoosh', 0.25); a(L(13) + .9, 'pop', 0.3); for (let k = 2.2; L(13
 a(L(14) + .1, 'whoosh', 0.2); a(P(14, 1) + .1, 'heart', 0.8); a(P(14, 1) + .9, 'heart', 0.75);
 lab(L(15) + .3); a(P(15, 1) + .3, 'fiber', 2.2); a(P(15, 1) + .45, 'fiber', 1.8); a(P(15, 1) + .7, 'drip', 0.35); a(P(15, 2) + .1, 'drip', 0.35); a(P(15, 2) + .6, 'drip', 0.3); lab(P(15, 3) + .2);
 paper(P(16, 1)); a(P(16, 1) + .3, 'pop', 0.25);                                                           // the film
-for (let k = 1; k < 5; k++) { a(L(17) + k * (P(17, 2) - L(17)) / 4.35, 'thud', 0.5); a(L(17) + k * (P(17, 2) - L(17)) / 4.35 + .04, 'tick', 0.22); }   // his four steps, counted
+[.6, 1.8, 2.6, 3.8].forEach(q => { const t = L(17) + q * (P(17, 2) - L(17)) / 4.35; a(t, 'thud', 0.5); a(t + .04, 'tick', 0.22); });   // his four limping steps, counted
 a(P(17, 2) + .7, 'bump', 0.25); rec(P(17, 3) + .3, 'pain-grunt', 0.55, 0, 0.3, 0.5); paper(P(17, 4)); a(P(17, 4) + .25, 'pop', 0.4);
 a(P(18, 1), 'whoosh', 0.22, 0.8); scribble(P(18, 2) + .35); scribble(P(18, 3)); lab(P(18, 4) + .1); a(P(18, 5) + .4, 'fiber', 2.6); a(P(18, 5) + .9, 'pop', 0.35);
 a(L(19) + .3, 'pop', 0.3); scribble(L(20) + .2); paper(P(20, 2)); for (let k = 0; k < 4; k++) a(P(20, 2) + .15 + k * .13, 'tick', 0.16);

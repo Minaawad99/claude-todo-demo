@@ -193,7 +193,9 @@ real person filmed doing it, never guessed. Before drawing the scene:
 
 Clips carry arms, trunk and head; front clips made since December 23 2026 carry both legs as well (`legs` in the pose; keep the
 planted foot still by moving the hips: see `balance()` in `videos/ankle-sprain/sketch/scenes.js`). Older clips and side clips take
-their legs from `walkPose` and the `legs` presets. A knee lifted above the hip, or `legs.over: 0 | 1`, is drawn in front of the trunk.
+their legs from `walkPose` and the `legs` presets. **Walking is measured too:** `MOCAP.walk("walk", strides, {amp, hands})` gives legs, arms and lean for
+`PERSON.side()`, and `MOCAP.travel("walk", strides, {amp})` × scale is how far he has moved, so the planted foot never slides (a limp, with the
+sore side hurrying: `limp()` in `videos/ankle-sprain/sketch/shots.js`). `mocap/walkcycle.py` makes such a cycle from a clip of someone walking in profile. A knee lifted above the hip, or `legs.over: 0 | 1`, is drawn in front of the trunk.
 Lying down has no clip yet.
 
 | Clip | View | Movement | Length |
@@ -201,6 +203,7 @@ Lying down has no clip yet.
 | `eatSofa` | front | seated, hand from the lap up to the mouth and back | 3.8 s |
 | `reachFridge` | side | walks up and reaches forward at chest height | 1.7 s |
 | `oneLeg` | front | lifts a knee, holds it with both hands and balances on the other leg (with legs) | 6.4 s |
+| `walk` | side | one real stride, averaged over six (Magnific footage 4288128), both legs, arms and trunk, looping | 1.4 s |
 
 In `front()` an arm takes `elRel: [dx, dy]` (from the shoulder) or `elTo: [x, y]`: the elbow is then given, and the arm may be
 shorter than its full length because it points toward the viewer.

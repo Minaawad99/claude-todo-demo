@@ -43,7 +43,8 @@ The topic video the user sent (a 25 s ankle-sprain animation) was watched for th
 - The man gripping his ankle on the kerb (`SC.hurt`): Magnific footage 6434375 («The Man Sits on a Bench, Gripping His Foot Near the
   Ankle With a Tense Expression»): the turn of the foot and the hands tracked by optical flow, the head and the shoulders by the
   pose tool, with the camera's drift taken out → `AKMOVE.HOLD`. The pose itself also follows the photo 432931066.
-- The limp in «4 خطوات» is the person kit's own walking cycle.
+- The limp in «4 خطوات»: Magnific footage 4288128 («Serious male surgeon with a beard walking on a Green Screen»), legs, arms and trunk measured
+  over six strides and averaged (`MOCAP` clip `walk`); the limp itself is timing on top of it (off the sore foot sooner, shorter steps).
 
 ## Sounds
 - Pain sounds, sent by the user from Pixabay (Pixabay Content License), trimmed: `sfx/px-pain-cry.mp3` from «Man Pain Scream»
