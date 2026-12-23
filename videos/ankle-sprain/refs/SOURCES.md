@@ -40,4 +40,15 @@ The topic video the user sent (a 25 s ankle-sprain animation) was watched for th
   The last two points are ours (the foot set down again; in the film it rolls a second time).
 - The foot coming down on the kerb: Magnific footage 6585487 (a man going down concrete stairs, front view), the shoe and the
   shank tracked frame by frame with the camera's own movement taken out. Both sets are in `sketch/motion-data.js`.
-- Not measured yet: the man holding his ankle on the kerb (`SC.hurt`); his pose follows the photo 432931066.
+- The man gripping his ankle on the kerb (`SC.hurt`): Magnific footage 6434375 («The Man Sits on a Bench, Gripping His Foot Near the
+  Ankle With a Tense Expression»): the turn of the foot and the hands tracked by optical flow, the head and the shoulders by the
+  pose tool, with the camera's drift taken out → `AKMOVE.HOLD`. The pose itself also follows the photo 432931066.
+- The limp in «4 خطوات» is the person kit's own walking cycle.
+
+## Sounds
+- Pain sounds, sent by the user from Pixabay (Pixabay Content License), trimmed: `sfx/px-pain-cry.mp3` from «Man Pain Scream»
+  (Universfield, 567203), the steady middle shortened; `sfx/px-pain-groan.mp3` from «Man Pain Scream 02» (Universfield, 567205), its
+  falling end, lowered a little; `sfx/px-pain-grunt.mp3` from «Male Hurt Sound» (freesound_community, 95206). The fourth,
+  «Ouchie» (freesound_community, 103395), was left out: it clips.
+- Page flip, paper, pencil and ding: the shared kit `videos/_templates/sketch/sfx/`. Everything else (the landing, the scrape, the
+  snapping fibres, the heartbeat…) is synthesized in `videos/audio/sfx.py`. No music.
