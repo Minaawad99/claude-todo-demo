@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>TikTok cover — صوابعك مش بتسمع كلامك</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Noto+Sans+Arabic:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  /* text style: cover-text-template.html (fixed); the picture is the episode's own hook hand (videos/fingers/sketch) */
+  body { margin: 0; background: #000; }
+  .cover { position: relative; width: 540px; height: 960px; overflow: hidden; background: #15171d; }
+  .art { position: absolute; left: 0; top: -40px; width: 540px; height: 967px; object-fit: cover; }
+  .fade { position: absolute; left: 0; right: 0; }
+  .t { position: absolute; left: 20px; right: 20px; margin: 0; text-align: center; font-family: 'Lalezar'; color: #fff; text-shadow: 0 3px 0 #0008, 0 4px 14px #000a; }
+  .y { color: #f2c230; }
+  .pill { position: absolute; left: 50%; transform: translateX(-50%); top: 86px; padding: 3px 24px 6px; border-radius: 22px; background: #1e2027e6; border: 1.5px solid #ffffff2e; font: 800 15px 'Noto Sans Arabic'; color: #fff; white-space: nowrap; }
+  .box { position: absolute; left: 38px; right: 38px; top: 890px; padding: 8px 10px 12px; border-radius: 16px; background: #fff; text-align: center; font: 26px 'Lalezar'; color: #1b1b1f; box-shadow: 0 6px 18px #0007; }
+  .tag { position: absolute; font: 800 19px 'Noto Sans Arabic'; color: #fff; padding: 2px 14px 5px; border-radius: 6px; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+</style></head><body>
+<div class="cover">
+  <svg class="art" id="art" viewBox="0 0 540 960" style="top:0;height:960px"></svg>
+  <div class="fade" style="top:0;height:270px;background:linear-gradient(#15171df7 0%,#15171de6 68%,#15171d99 86%,#15171d00)"></div>
+  <div class="fade" style="top:780px;height:180px;background:linear-gradient(#15171d00,#15171dd0 30%,#15171df6 55%,#15171d)"></div>
+  <div class="pill">إيه الحكاية؟</div>
+  <p class="t" style="top:128px;font-size:58px;line-height:1.05">صوابعك <span class="y">مش بتسمعك!</span></p>
+  <p class="t y" style="top:196px;font-size:25px">ابعد السبابة لوحدها لو تعرف</p>
+  <div class="tag" style="left:400px;top:376px;background:#3f7d4e">السبابة</div>
+  <div class="tag" style="left:30px;top:268px;background:#c4202f">اتفكوا غصب عنك!</div>
+  <p class="t" style="top:838px;font-size:40px">جرّبها <span class="y">بإيدك</span> دلوقتي</p>
+  <div class="box">العضلة أصلاً مش في صوابعك!</div>
+</div>
+<script src="../../videos/_templates/people/person.js"></script>
+<script src="../../videos/fingers/sketch/hand_data.js"></script>
+<script src="../../videos/fingers/sketch/hand.js"></script>
+<script src="../../videos/fingers/sketch/hand_motion.js"></script>
+<script src="../../videos/fingers/sketch/trace_data.js"></script>
+<script src="../../videos/fingers/sketch/trace.js"></script>
+<script src="../../videos/fingers/sketch/anatomy.js"></script>
+<script src="../../videos/fingers/sketch/things.js"></script>
+<script src="../../videos/fingers/sketch/props.js"></script>
+<script>
+function lab() { return ""; }
+var a = { index: 15, ring: -2, little: -13 }, r = "", i, cx = 262, cy = 470;
+for (i = 0; i < 26; i++) { var q = i * Math.PI / 13; r += '<path d="M' + cx + ' ' + cy + ' L' + (cx + 900 * Math.cos(q - .06)) + ' ' + (cy + 900 * Math.sin(q - .06)) + ' L' + (cx + 900 * Math.cos(q + .06)) + ' ' + (cy + 900 * Math.sin(q + .06)) + 'Z" fill="#f2c230" opacity=".09"/>'; }
+document.getElementById("art").innerHTML = HAND.DEFS + ANAT.DEFS + '<rect width="540" height="960" fill="#1b1d22"/>' + r + '<circle cx="262" cy="470" r="330" fill="url(#fglow)" opacity=".75"/><circle cx="100" cy="440" r="170" fill="#e2402c" opacity=".3" filter="url(#fblur8)"/>' +
+  PL(32, 250, .65, hookHand(a, { tint: { ring: ["#e2402c", .26], little: ["#e2402c", .26] } })) + TH.zap([[76, 372], [94, 410], [80, 434], [104, 474], [94, 498], [113, 536]], 9) + TH.arrow([368, 306], [470, 336], 24, 24, "#3fae62");
+</script>
+</body></html>

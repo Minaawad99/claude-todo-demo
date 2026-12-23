@@ -4,8 +4,7 @@ var TRACE = (function () {
   var N = 0, INK = "#2a2016", cr = HAND.cr;
   var PAL = { skin: ["#fce1c9", "#f8d6ba", "#f5ccab", "#f0c19d", "#eab58f", "#e3a981", "#d99c74", "#cc8c66", "#ba7957", "#a06347", "#84503a"],
     mug: ["#ffd98a", "#fbc75c", "#f5b63e", "#efa72c", "#e89a1f", "#df8d17", "#d58012", "#c6720f", "#b2620d", "#96500c", "#74400c"], shirt: ["#ffffff", "#f8f6f3", "#f0eeeb", "#e6e4e2", "#dbd9d8", "#cfcdcd", "#c1bfc1", "#b0aeb2", "#9d9ba1", "#87858c", "#6d6b73"] };
-  function P(cs) { return cs.map(function (c) { return cr(c, true); }).join(""); }
-  function draw(name, o) { o = o || {}; var D = TRACE_DATA[name], s = "", sh = "";
+  function draw(name, o) { o = o || {}; var D = TRACE_DATA[name], s = "", sh = "", wp = o.warp, cr = wp ? function (c, z) { return HAND.cr(c.map(wp), z); } : HAND.cr, P = function (cs) { return cs.map(function (c) { return cr(c, true); }).join(""); };   // o.warp(point) moves a finger of the traced hand
     D.mats.forEach(function (m) { sh += P(m.out); });
     if (o.shadow !== 0) s += '<path d="' + sh + '" fill="#2a2016" opacity=".26" transform="translate(' + (o.sx || 14) + ' ' + (o.sy || 18) + ')" filter="url(#hdSh)"/>';
     D.mats.forEach(function (m) { if (o.only && o.only.indexOf(m.k) < 0) return; var id = "tr" + (++N), T = (o.pal && o.pal[m.k]) || PAL[m.k], d = P(m.out);

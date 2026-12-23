@@ -36,3 +36,8 @@ Stock previews on Magnific, only measured (the clips are not in the repo).
 |---|---|---|
 | A real hand opening its fingers (index, ring and little against the middle finger) | `5e0a13b1-c277-4864-92ee-baa263249c7f` | `sketch/hand_motion.js` |
 | A man takes hold of his forearm and looks at it | `4aba7030-2f65-5337-afe8-df65f8a11514` | clip `holdElbow` in the person kit |
+| A man raises one hand beside his shoulder, the fist opens | `82d647f2-b214-4082-9c6d-60da78c99fc7` | clip `raiseHand` in the person kit (hook, line 2) |
+| A man taps one finger after the other on a wooden table | `03d8ae32-1f97-4b5c-a3b7-3827e2814a79` | `MO.tap` (piano key, the ring finger trying to lift) |
+| One slow finger lift and tap | `00da9f94-5524-5488-b93c-5a2808269e1d` | `MO.lift` (the finger on the light switch) |
+| Fingers squeeze a bicycle's brake lever and let go | `0b81e791-12b4-5176-ada5-def10fc6182f` | `MO.squeeze` (lever, caliper, the forearm muscles) |
+| A finger presses a wall switch | `d682d4d6-bc8a-59c0-805b-a63dfc9b1e2e`, `d485c696-7169-51de-8806-7f34308b14c3` | the length of the press only |

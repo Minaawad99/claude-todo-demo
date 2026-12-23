@@ -49,7 +49,7 @@
       '<text x="8" y="5" text-anchor="middle" style="font:800 17px \'Noto Sans Arabic\';fill:#fff">اللينك في البايو</text><path d="M-74 -6 a6 6 0 0 1 8 -8 l6 6 a6 6 0 0 1 -8 8 M-62 6 a6 6 0 0 1 -8 8 l-6 -6 a6 6 0 0 1 8 -8" stroke="#fff" stroke-width="2.4" fill="none"/>';
     var th = ["#d9c9a8", "#c9b48d", "#e0cfae"]; for (var i = 0; i < 6; i++) { var tx = -106 + (i % 3) * 72, ty = 40 + Math.floor(i / 3) * 98; out += '<rect x="' + tx + '" y="' + ty + '" width="68" height="94" fill="' + th[i % 3] + '" stroke="' + INK + '" stroke-width="1"/><path d="M' + (tx + 28) + ' ' + (ty + 38) + ' l14 9 l-14 9 z" fill="#fff" opacity=".8"/>'; }
     if (k > 0) out += '<circle cx="0" cy="-2" r="' + f(14 + k * 50) + '" fill="none" stroke="' + BLUE + '" stroke-width="4" opacity="' + f(1 - k) + '"/><circle cx="0" cy="-2" r="14" fill="' + BLUE + '" opacity=".35"/>';
-    return '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(s) + ')">' + out + '</g>';
+    return '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(s) + ')" style="direction:ltr">' + out + '</g>';   // ltr: on a dir="rtl" page text-anchor flips and the name ran off the phone
   }
 
   // the phone in the hand with the tapping finger, in the 640×786 design box. up 0..1 slides it in from below,
