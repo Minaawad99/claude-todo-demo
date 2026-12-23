@@ -14,6 +14,8 @@ episode.py sets:
         u underline · gr grey (a line that carries on in the next shot). Words must match the caption text exactly.
   CAPTEXT = {line: "text"}    what the caption shows when it differs from the spoken line (digits: «100,000 فولت»)
   SPLIT   = {line: "part one | part two"}   where to break a line into caption chunks (default: at ، … . ؟ and every ~6 words)
+  AT      = {line: {chunk: seconds}}        optional: when a chunk is really said (measured on voice.wav: the end of the pause before
+        it). Without it a chunk starts at its share of the line's letters, which can be .3-.5 s off when the narrator pauses.
 
 ../en.txt (required, the user's fixed rule): the English subtitle of each script line, one per line, *key words* starred,
   `|` between chunks to match SPLIT. It shows under every caption chunk, the hook and the promise (../../_templates/en_subs.py).
@@ -23,10 +25,13 @@ import os, re, json, html, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 TPL = os.path.join(HERE, "../../_templates/sketch")
 sys.path.insert(0, os.path.join(TPL, "..")); import en_subs, watermark   # English under the Arabic (../en.txt) and the channel watermark, in every video
-CFG, K, CAPTEXT, SPLIT = {}, {}, {}, {}
+CFG, K, CAPTEXT, SPLIT, AT = {}, {}, {}, {}, {}
 exec(open(os.path.join(HERE, "episode.py"), encoding="utf-8").read())
 lines = [l.strip() for l in open(os.path.join(HERE, "../script.txt"), encoding="utf-8") if l.strip()]
 n = len(lines)
+TL = []
+if AT:   # the line times, to turn AT's seconds into shares of the line
+    _t = open(os.path.join(HERE, "../timing.js"), encoding="utf-8").read(); TL = json.loads(_t[_t.index("{"):_t.rindex("}") + 1])["lines"]
 EN = en_subs.load(os.path.join(HERE, "../en.txt"), n)
 
 def find(pred, default):
@@ -66,6 +71,7 @@ def chunks_of(i):
     for p in parts:
         res.append({"f": round(pos / max(1, total), 4), "h": words_html(p, K.get(i, {}))})
         pos += len(" ".join(p)) + 1
+    for c, sec in AT.get(i, {}).items(): res[c]["f"] = round((sec - TL[i]["start"]) / (TL[i]["end"] - TL[i]["start"]), 4)
     if EN:   # the English for each chunk, under it; its *key words* take the colour of the chunk's first Arabic key word
         kc = [next((K.get(i, {})[w] for w in p if w in K.get(i, {})), None) for p in parts]
         for r, h in zip(res, en_subs.chunks(EN[i], [r["f"] for r in res], kc)): r["h"] += h

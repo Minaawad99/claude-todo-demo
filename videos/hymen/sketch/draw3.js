@@ -10,7 +10,7 @@ var TL = 38, gir = (function () {
   return d + "M" + f(c - 3.4) + " " + f(c) + " a3.4 3.4 0 1 0 6.8 0 a3.4 3.4 0 1 0 -6.8 0";
 })();
 Z.DEFS = Z.DEFS.replace('</defs>',
-  '<pattern id="hygir" width="' + TL + '" height="' + TL + '" patternUnits="userSpaceOnUse"><path d="' + gir + '" stroke="#f6d79c" stroke-width="1.5" fill="none" transform="translate(1 1.2)" opacity=".85"/><path d="' + gir + '" stroke="#5a3513" stroke-width="1.7" fill="none"/></pattern>' +
+  '<pattern id="hygir" visibility="visible" width="' + TL + '" height="' + TL + '" patternUnits="userSpaceOnUse"><path d="' + gir + '" stroke="#f6d79c" stroke-width="1.5" fill="none" transform="translate(1 1.2)" opacity=".85"/><path d="' + gir + '" stroke="#5a3513" stroke-width="1.7" fill="none"/></pattern>' +
   '<linearGradient id="hysat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eaa7b4"/><stop offset=".45" stop-color="#cf7288"/><stop offset="1" stop-color="#8e3c52"/></linearGradient>' +
   '<radialGradient id="hywrap" cx=".42" cy=".3" r=".85"><stop offset="0" stop-color="#f9c0c6"/><stop offset=".5" stop-color="#ee98a4"/><stop offset="1" stop-color="#c9606f"/></radialGradient>' +
   '<radialGradient id="hybaby" cx=".42" cy=".4" r=".68"><stop offset="0" stop-color="#fbdcc9"/><stop offset=".55" stop-color="#f2c0a6"/><stop offset="1" stop-color="#d4917a"/></radialGradient>' +
@@ -198,7 +198,7 @@ function page(o) {   // 440 × 560; o.head, o.sub, o.big: [lines], o.foot, o.col
   g += '<text x="406" y="534" text-anchor="end" style="font:700 17px \'Noto Sans Arabic\';fill:#7a705c">' + (o.foot || "") + '</text>';
   // paper clip
   g += '<path d="M30 -22 V40 a13 13 0 0 0 26 0 V-10 a9 9 0 0 0 -18 0 V34" stroke="' + INK + '" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M30 -22 V40 a13 13 0 0 0 26 0 V-10 a9 9 0 0 0 -18 0 V34" stroke="#c3cad0" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M29 -20 V38" stroke="#fff" stroke-width="1.2"/>';
-  if (o.stamp) { var k = o.k == null ? 1 : o.k; g += G("translate(" + (o.sx || 150) + " " + (o.sy || 448) + ") rotate(-13) scale(" + f(1 + (1 - k) * .9) + ")", '<rect x="-122" y="-42" width="244" height="84" rx="12" fill="none" stroke="' + (o.scol || "#b3222e") + '" stroke-width="6.5"/><rect x="-113" y="-33" width="226" height="66" rx="8" fill="none" stroke="' + (o.scol || "#b3222e") + '" stroke-width="2"/><text x="0" y="13" text-anchor="middle" style="font:800 ' + (o.spx || 34) + 'px \'Noto Sans Arabic\';fill:' + (o.scol || "#b3222e") + '">' + o.stamp + '</text>' + rep(46, function (i) { return circ(-120 + rnd(i * 3) * 240, -40 + rnd(i * 5) * 80, 1 + rnd(i) * 1.6, "#fffdf6", 0, ' opacity=".8"'); }), k); }
+  if (o.stamp) { var k = o.k == null ? 1 : o.k; g += G("translate(" + (o.sx || 150) + " " + (o.sy || 448) + ") rotate(-13) scale(" + f(1 + (1 - k) * .9) + ")", '<rect x="-122" y="-42" width="244" height="84" rx="12" fill="none" stroke="' + (o.scol || "#b3222e") + '" stroke-width="6.5"/><rect x="-113" y="-33" width="226" height="66" rx="8" fill="none" stroke="' + (o.scol || "#b3222e") + '" stroke-width="2"/><text x="0" y="' + f((o.spx || 34) * .36) + '" text-anchor="middle" style="font:800 ' + (o.spx || 34) + 'px \'Noto Sans Arabic\';fill:' + (o.scol || "#b3222e") + '">' + o.stamp + '</text>' + rep(46, function (i) { return circ(-120 + rnd(i * 3) * 240, -40 + rnd(i * 5) * 80, 1 + rnd(i) * 1.6, "#fffdf6", 0, ' opacity=".8"'); }), k); }
   return g;
 }
 function magnifier(x, y, r, inner, ang) {
