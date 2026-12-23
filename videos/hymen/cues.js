@@ -45,14 +45,18 @@ paper(L(ASK) + 0.1); a(L(ASK) + 0.3, 'pop', 0.4);                               
 // ── this episode: one or two sounds per line, matched to what moves (see videos/tides/cues.js) ──
 // at(i, c) = when chunk c of line i is said: the same measured times as AT in sketch/episode.py
 const AT = JSON.parse(fs.readFileSync(__dirname + '/sketch/scenes.js', 'utf8').match(/window\.CHUNKS = (\[.*?\]);\n/s)[1]);
+const MY = c.length;   // everything from here on is this episode's own
 const at = (i, c) => T[i].start + (T[i].end - T[i].start) * (AT[i][c] || 0);
-const lock = (t, g) => rec(t, 'lock', g, 0, 0.95, 0.9, 'clank', g * 0.7);                                // a padlock pulled hard on its chain (our own sound, sfx/px-lock.mp3)
+const lock = (t, g) => rec(t, 'lock', g, 0, 0.95, 0.6, 'clank', g * 0.7);                                // a padlock pulled hard on its chain (our own sound, sfx/px-lock.mp3)
 // hook: somebody pulls at the padlock three times; the held blood drips; the calendar's days; the open ring
-[[.18, .7], [1.15, .6], [2.05, .55]].forEach(q => lock(q[0], q[1]));
+[[.18, .95], [1.15, .75], [2.05, .7]].forEach(q => lock(q[0], q[1]));
 a(.2, 'creak', .16, 1.4); a(L(1) - .05, 'whoosh', .2); for (let k = 0; k < 5; k++) a(L(1) + .3 + k * .13, 'drip', .2); a(L(1) + .8, 'pop', .34);
 a(L(2) - .05, 'whoosh', .2); ding(L(2) + .3); a(L(2) + .85, 'pop', .24);
+rec(L(PROMISE) + .1, 'clock-ticking', .3, 0, 1.75, 1.0, 'tick', .2);                                       // the stopwatch on the bumper
 // 4 the door: the camera goes to the lock, ✗, the leaves open on the light, ✓
-lock(L(4) + 1.5, .5); scribble(at(4, 3) + .15); a(at(4, 4) - .15, 'creak', .3, 1.0); ding(at(4, 4) + .35);
+lock(L(4) + 1.5, .6);
+const write = t => rec(t, 'pencil-scribble', 0.32, 0.75, 0.45, 1.0, 'snip', 0.2);                         // a line written on the paper
+ scribble(at(4, 3) + .15); a(at(4, 4) - .15, 'creak', .3, 1.0); ding(at(4, 4) + .35);
 a(L(5) + .15, 'pop', .34); lab(6, .1); lab(6, .55);
 a(at(6, 1), 'whoosh', .18); for (let k = 0; k < 3; k++) a(at(6, 1) + .12 + k * .12, 'tick', .16);
 a(at(6, 2) + .15, 'squeeze', .1, .7); a(at(6, 3) - .35, 'whoosh', .14); a(at(6, 3) + .3, 'squeeze', .1, .7);
@@ -72,15 +76,17 @@ a(L(16), 'whoosh', .3); a(L(16) + 1.2, 'pop', .4);
 [.1, .55, 1.05, 1.5].forEach(d => a(L(17) + d, 'tick', .24)); scribble(at(17, 1) + .1); a(at(17, 2) + .05, 'whoosh', .13); a(at(17, 2) + .12, 'snip', .22); a(at(17, 2) + 1.15, 'pop', .28);
 a(L(18) + .75, 'pop', .24); a(at(18, 2) - .1, 'pop', .26); a(at(18, 2) + .15, 'tick', .2);
 // 19-20 two papers: the words are written, the stamp comes down
-paper(L(19) + .1); a(at(19, 2), 'tick', .2); a(at(19, 3), 'tick', .2); a(at(19, 3) + .3, 'snip', .14); a(at(19, 3) + .7, 'thud', .5); a(at(19, 3) + .72, 'clank', .1, .25);
-paper(L(20) + .1); a(at(20, 1), 'tick', .2); a(at(20, 2), 'tick', .2); a(at(20, 3), 'tick', .2); scribble(at(20, 3) + .4); ding(at(20, 3) + .75);
+paper(L(19) + .1); write(at(19, 2)); write(at(19, 3)); a(at(19, 3) + .7, 'thud', .5); a(at(19, 3) + .72, 'clank', .1, .25);
+paper(L(20) + .1); write(at(20, 1)); write(at(20, 2)); write(at(20, 3)); scribble(at(20, 3) + .5); ding(at(20, 3) + .75);
 // 21-22 the closed one: held blood, her pain, the months crossed out, the small operation
-a(L(21) + .1, 'pop', .34); a(L(22) + .05, 'pop', .24); a(at(22, 1) - .1, 'fill', .14, 1.0); a(at(22, 1) + .1, 'tick', .18); a(at(22, 1) + .45, 'tick', .18);
+a(L(21) + .1, 'pop', .34); a(L(22) + .05, 'pop', .24); a(at(22, 1) - .1, 'fill', .26, 1.1); a(at(22, 1) + .1, 'tick', .18); a(at(22, 1) + .45, 'tick', .18);
 a(at(22, 2) + .5, 'thud', .16); a(at(22, 2) + .8, 'pop', .24); a(at(22, 2) + 1.1, 'pop', .22); scribble(at(22, 3) + .05); scribble(at(22, 3) + .45); a(at(22, 4) - .02, 'clink', .2, .5); ding(at(22, 4) + .45);
 // 23 the bicycle rolls by; «no!»; the beam; 24 the four cards; 25 the glass case
 rec(L(23), 'clock-ticking', .1, 0, at(23, 3) - L(23), 1.0, 'gear', .08); a(L(23) + .85, 'pop', .34); a(at(23, 3) - .05, 'whoosh', .2); scribble(at(23, 3) + .55); a(at(23, 3) + 1.0, 'pop', .26);
 for (let k = 0; k < 4; k++) rec(L(24) + .05 + k * .12, 'paper', .16, 0, .3, 1, 'paper', .14); [1, 2, 3, 4].forEach(k => a(at(24, k) - .12, 'pop', .32)); scribble(at(24, 4) + .4);
-a(L(25) + .1, 'clink', .14, .6); a(L(25) + .7, 'whoosh', .1); a(at(25, 2) + .15, 'whoosh', .1); a(at(25, 3) + .2, 'pop', .38);
+a(L(25) + .1, 'clink', .3, .7); a(L(25) + .75, 'whoosh', .2); a(at(25, 1) + .9, 'ping', .14); a(at(25, 2) + .15, 'whoosh', .2); a(at(25, 3) + .2, 'pop', .38);
+
+for (let i = MY; i < c.length; i++) if (c[i].fx) c[i].gain = +(c[i].gain * 1.4).toFixed(3);              // small sounds, but heard under the voice
 
 // music plays only when sfx.py is run with --music, and that only when the user asked for music in this video
 const MUSIC = has('music-soft') ? 'music-soft' : null;

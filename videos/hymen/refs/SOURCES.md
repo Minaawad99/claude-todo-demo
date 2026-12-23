@@ -48,3 +48,7 @@ Topic from a reel the user sent (@her_phase_fit). Only the subject was taken; th
 | `bellyHand` | 4285230 |
 | `rideBike` | 2018802, 0.9 to 12.9 s (trunk and pedalling rhythm; hands and feet stay on the grips and pedals) |
 | `balanceBeam` | 2449876, 14.6 to 16.9 s (trunk, arms and both legs, smoothed) |
+
+## Sounds
+- The padlock pulled on its chain (`sfx/px-lock.mp3`): our own, made in code. Everything else is the shared kit
+  (`videos/_templates/sketch/sfx/SOURCES.md`) and the effects of `videos/audio/sfx.py`. No music.
