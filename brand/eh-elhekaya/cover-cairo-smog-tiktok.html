@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>TikTok cover — هوا سام</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Noto+Sans+Arabic:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  /* «إيه الحكاية؟» — THE COVER TEXT STYLE, fixed by the user for every reel cover, on any picture, in every skill
+     (first used on the birth cover, cover-birth-gemini-tiktok.html, after the user's warm-shower sample). Copy this file to
+     cover-<slug>-tiktok.html, put the picture in .art (an <img> of the Gemini art, a frame, or the episode's own SVG),
+     and change only the words. Keep:
+       - the dark pill «إيه الحكاية؟» (Noto Sans Arabic 800 15px, top 86);
+       - the headline on ONE line in Lalezar 58px, white with the key words in yellow #f2c230 (top 128); only if it
+         cannot fit in one line, two lines at 50px, never more;
+       - one yellow Lalezar 25px line under it (top 196): the shocking number or the promise;
+       - the picture right under that, its subject (face, the key part) inside y 230–800;
+       - near the bottom a big Lalezar 40px line, white with one yellow word (top 838), and under it a white rounded box
+         with dark Lalezar 26px text (top 890): the punch line;
+       - dark bands top and bottom (#15171d) so the white text reads on any picture; small coloured Noto tags on the art.
+     Safe areas: TikTok's cover picker shows about y 45–805, Instagram's profile grid the 3:4 middle (y 120–840), so the
+     headline, the yellow line and the subject stay inside y 120–805; the bottom line and box are for the full cover.
+     Keep away from the right-hand buttons (nothing important right of x 470 below y 450).
+     Check: shoot at 1080×1920, then crop (0,240,1080,1680) for Instagram and (0,90,1080,1610) for TikTok and look at both. */
+  body { margin: 0; background: #000; }
+  .cover { position: relative; width: 540px; height: 960px; overflow: hidden; background: #15171d; }
+  .art { position: absolute; left: 0; top: -40px; width: 540px; height: 967px; object-fit: cover; }
+  .fade { position: absolute; left: 0; right: 0; }
+  .t { position: absolute; left: 20px; right: 20px; margin: 0; text-align: center; font-family: 'Lalezar'; color: #fff; text-shadow: 0 3px 0 #0008, 0 4px 14px #000a; }
+  .y { color: #f2c230; }
+  .pill { position: absolute; left: 50%; transform: translateX(-50%); top: 86px; padding: 3px 24px 6px; border-radius: 22px; background: #1e2027e6; border: 1.5px solid #ffffff2e; font: 800 15px 'Noto Sans Arabic'; color: #fff; white-space: nowrap; }
+  .box { position: absolute; left: 38px; right: 38px; top: 890px; padding: 8px 10px 12px; border-radius: 16px; background: #fff; text-align: center; font: 26px 'Lalezar'; color: #1b1b1f; box-shadow: 0 6px 18px #0007; }
+  .tag { position: absolute; font: 800 19px 'Noto Sans Arabic'; color: #fff; padding: 2px 14px 5px; border-radius: 6px; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+</style></head><body>
+<div class="cover">
+  <svg id="art" viewBox="0 0 540 960" style="position:absolute;left:0;top:0;width:540px;height:960px"></svg>
+  <div class="fade" style="top:0;height:270px;background:linear-gradient(#15171df7 0%,#15171de6 68%,#15171d99 86%,#15171d00)"></div>
+  <div class="fade" style="top:800px;height:160px;background:linear-gradient(#15171d00,#15171db0 30%,#15171df2 55%,#15171d)"></div>
+  <div class="pill">إيه الحكاية؟</div>
+  <p class="t" style="top:128px;font-size:58px;line-height:1.05">ده <span class="y">مش</span> شبورة!</p>
+  <p class="t y" style="top:196px;font-size:25px">ده هوا سام محبوس فوق القاهرة</p>
+  <p class="t" style="top:838px;font-size:40px">القاهرة تحت <span class="y">غطا حلة</span></p>
+  <div class="box">إمتى تفتح الشباك، وإمتى لأ؟</div>
+</div>
+<script src="../../videos/_templates/people/person.js"></script>
+<script src="../../videos/_templates/people/mocap/mocap.js"></script>
+<script src="../../videos/_templates/people/mocap/clips.js"></script>
+<script src="../../videos/keratin-hair/sketch/draw.js"></script>
+<script src="../../videos/keratin-hair/sketch/draw2.js"></script>
+<script src="../../videos/cairo-smog/sketch/city.js"></script>
+<script src="../../videos/cairo-smog/sketch/things.js"></script>
+<script src="../../videos/cairo-smog/sketch/anatomy.js"></script>
+<script src="../../videos/cairo-smog/sketch/traced.js"></script>
+<script>
+  window.__t = 3.2; window.SMOKE = "../../videos/cairo-smog/sketch/smoke/"; var G = KH.G, MAN = { base: "casual", colors: { shirt: "#5a7f9a", shirtD: "#41627a", hair: "#2f2620" } };
+  var p = MOCAP.pose("coughFist", 1.5, ["fist", "relaxed"]), o = Object.assign({ x: 262, y: 1060, s: 2.75, outfit: MAN, breath: .5, face: { eyes: .55, brows: "worried", mouth: "o", look: [0, .2], tired: true, stubble: true } }, p);
+  (function () { var h = PERSON.front(o).joints.head, s = o.s, a = o.arms[0], w = PERSON.front(o).joints.wr[0], b = (a.rot || 0) * Math.PI / 180; a.front = true; a.rel = [a.rel[0] + (h[0] - Math.cos(b) * 15 * s - w[0]) / s, a.rel[1] + (h[1] + 19 * s - Math.sin(b) * 15 * s - w[1]) / s]; })();
+  var P = PERSON.front(o), h = P.joints.head;
+  document.getElementById("art").innerHTML = (KH.DEFS + SM.DEFS + G("translate(-44 262) scale(.96)", SM.cairo({ time: "noon", smog: 1.15, cars: false })) + SM.R(0, 0, 540, 260, "#e8c88f", 0) +
+    G("translate(0 0)", SM.G0("translate(270 372) scale(.84 .8)")) + SM.puffs(77, 7, 0, 540, 640, 940, 80, 150, "B", .75, .7) + P.svg +
+    SM.billow(3, [[-70, 560], [40, 600], [130, 650], [h[0] - 70, h[1] + 70]], 80, 12, 18, "N", { spread: .45 }) + SM.billow(4, [[620, 540], [500, 590], [410, 640], [h[0] + 76, h[1] + 70]], 80, 12, 18, "N", { spread: .45 }) +
+    [["CO", 66, 552, 20], ["SO2", 470, 560, -14], ["NO2", 76, 716, 24], ["CO", 462, 716, 50]].map(function (q) { return SM.mol(q[0], q[1], q[2], 1.15, q[3]); }).join("") + SM.bank(9, 0, 540, 800, 60, 60, 96, 16, "N", .95));
+</script>
+</body></html>

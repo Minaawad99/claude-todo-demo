@@ -39,10 +39,10 @@
     out += '<rect x="-131" y="-150" width="5" height="40" rx="2" fill="#3a3f4a"/><rect x="126" y="-170" width="5" height="70" rx="2" fill="#3a3f4a"/>';
     out += '<rect x="-114" y="-236" width="228" height="472" rx="26" fill="#fbf8f1"/>';
     out += '<rect x="-34" y="-226" width="68" height="18" rx="9" fill="#151820"/>';
-    out += '<text x="96" y="-180" text-anchor="end" style="font:700 12px \'Noto Sans\';fill:#2a2016">9:41</text>';
+    out += '<text x="96" y="-180" text-anchor="end" style="direction:ltr;font:700 12px \'Noto Sans\';fill:#2a2016">9:41</text>';
     out += '<circle cx="62" cy="-130" r="36" fill="#f6efe0" stroke="' + ORANGE + '" stroke-width="3"/><text x="62" y="-128" text-anchor="middle" style="font:800 16px \'Noto Sans Arabic\';fill:#2a2016">إيه</text><text x="62" y="-110" text-anchor="middle" style="font:800 12px \'Noto Sans Arabic\';fill:#bd552f">الحكاية؟</text>';
     [["٢٤٠", "فيديو"], ["١٢٠ك", "متابع"]].forEach(function (q, i) { out += '<text x="' + (-20 - i * 60) + '" y="-134" text-anchor="middle" style="font:800 18px \'Noto Sans Arabic\';fill:#2a2016">' + q[0] + '</text><text x="' + (-20 - i * 60) + '" y="-114" text-anchor="middle" style="font:600 12px \'Noto Sans Arabic\';fill:#6d6a64">' + q[1] + '</text>'; });
-    out += '<text x="96" y="-70" text-anchor="end" style="font:800 18px \'Noto Sans Arabic\';fill:#2a2016">' + name + '</text>';
+    out += '<text x="96" y="-70" text-anchor="start" style="direction:rtl;font:800 18px \'Noto Sans Arabic\';fill:#2a2016">' + name + '</text>';
     out += '<rect x="-60" y="-56" width="156" height="7" rx="3" fill="#d8d1c2"/><rect x="-20" y="-42" width="116" height="7" rx="3" fill="#d8d1c2"/>';
     var glow = .5 + .5 * Math.sin(t * 5);
     out += '<rect x="-98" y="-24" width="196" height="44" rx="22" fill="' + BLUE + '" stroke="' + INK + '" stroke-width="2"/><rect x="-98" y="-24" width="196" height="44" rx="22" fill="none" stroke="#8fc0e0" stroke-width="' + f(4 + glow * 5) + '" opacity="' + f(.3 + .4 * glow) + '"/>' +
