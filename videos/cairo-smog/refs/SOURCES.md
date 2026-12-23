@@ -34,7 +34,19 @@ Looked at and measured only; none of these files is in the repo or in the video.
 | Inhaler | 23-2148730092, 23-2147948395 |
 | Big Ben | 1160-795 |
 
-Drawn from knowledge, with no photo at hand (Wikimedia refused the downloads): the Cairo microbus and taxi, the 1952 RT bus, the air sacs and airways, the N95 fibres.
+Photos collected for this episode on 23 December 2026, two for each drawing. Used the same way: looked at, measured, not kept here.
+
+| Drawing (panels) | Real picture |
+|---|---|
+| Microbus, a Toyota HiAce with a roof rack (1, 2, 17) | pickuplimousine.com `IMG_20241201_155351`, yallabook.com `offer_main_1774448937` |
+| White Cairo taxi (1, 2, 5, 17); shot at an angle, so it was straightened to a side view from its two wheels first | https://www.egyptetop10.nl/wp-content/uploads/sites/23/2024/08/cairo-vervoer-1100x734.jpg , https://egypttourmagic.com/wp-content/uploads/2025/02/Taxi-in-Egypt.jpg |
+| 1952 London bus, AEC Regent RT (24) | museumexplorer.co.za `James_Hall_Museum-62` (RT 2634). The zmaga.com photo shows a 1960s Routemaster, so it was left out |
+| Airways and lungs (6) | Wikimedia `Lungs_diagram_detailed.svg` by Patrick J. Lynch, CC BY 2.5 (outline and lobes read off it: credit him in the description), https://images.fineartamerica.com/images-medium-large-5/12-bronchial-tree-asklepios-medical-atlas.jpg (look only) |
+| Air sacs (8) | Wikimedia `Alveolus_diagram.svg`, https://images.fineartamerica.com/images-medium-large-5/10-alveoli-and-capillaries-pixologicstudioscience-photo-library.jpg (look only) |
+| N95 fibres under the electron microscope (20) | https://ipatec.conicet.gov.ar/wp-content/uploads/sites/72/2022/12/pic-2-1024x757.jpg , https://www.smithsonianmag.com/smithsonian-institution/using-store-bought-microscopes-and-eye-detail-heres-what-smithsonian-scientists-have-learned-about-mask-effectiveness-180977216/ |
+| London in the smog, the policeman and his flare (24) | https://blogs.uwe.ac.uk/research-external-engagement/wp-content/uploads/sites/3/2022/06/image.png , https://brewminate.com/wp-content/uploads/2024/12/120724-21-Climate-History.jpg |
+| Soot under the electron microscope (4, 7, 8, 19, 20) | https://www.mtu.edu/news/images/2013/image95254-fshoriz.jpg , https://mappingair.meteo.uwr.edu.pl/wp-content/uploads/2020/04/Mixing-and-classification-of-soot-particlesField-emission-scanning-electron-microscope.png |
+| Cairo in the haze: how the pyramids overlap, the far houses, the haze colours (1, 2) | https://www.greenprophet.com/wp-content/uploads/smog-cairo-1.png , https://grist.org/wp-content/uploads/2022/10/Smog-Cairo-GettyImages-861587120.jpg |
 
 | Movement in `clips.js` | Real video (Magnific clip id) |
 |---|---|
