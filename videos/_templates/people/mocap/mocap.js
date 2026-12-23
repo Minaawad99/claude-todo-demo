@@ -8,7 +8,7 @@ var MOCAP = (function () {
       var o = {}; for (var q in b) o[q] = go(a[q], b[q], c[q], d[q]); return o; })(g(i - 1), g(i), g(i + 1), g(i + 2)); }
   return { add: function (c) { C[c.name] = c; }, clip: function (n) { return C[n]; },
     pose: function (name, t, hands) { var c = C[name], p = mix(c.f, Math.max(0, Math.min(c.dur, t)) * c.fps); hands = hands || [];
-      if (c.view === "side") return { lean: p.lean, arms: p.a.map(function (a, i) { return { sh: a[0], el: a[1], hand: hands[i] || "relaxed" }; }) };
+      if (c.view === "side") { var q = { lean: p.lean, arms: p.a.map(function (a, i) { return { sh: a[0], el: a[1], hand: hands[i] || "relaxed" }; }) }; if (p.l) q.legs = p.l.map(function (l) { return { hip: l[0], knee: Math.max(0, l[1]), ankle: l[2] }; }); return q; }
       return { lean: p.lean, head: { tilt: p.tilt, turn: p.turn, nod: p.nod }, arms: p.a.map(function (a, i) { return { elRel: [a[0], a[1]], rel: [a[2], a[3]], rot: a[4], hand: hands[i] || "relaxed" }; }) }; } };
 })();
 if (typeof module !== "undefined") module.exports = MOCAP;

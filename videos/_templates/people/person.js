@@ -32,7 +32,7 @@ function G(tr, inner, op) { return '<g' + (tr ? ' transform="' + tr + '"' : "") 
 function R(x, y, w, h, fill, sw, rx, ex) { return '<rect x="' + f(x) + '" y="' + f(y) + '" width="' + f(w) + '" height="' + f(h) + '"' + (rx ? ' rx="' + rx + '"' : "") + ' fill="' + fill + '" stroke="' + INK + '" stroke-width="' + (sw == null ? 2 : sw) + '"' + (ex || "") + '/>'; }
 // outfits: the body never changes, the clothes follow the topic. o.outfit = a preset name or {base, top, over, tie, epaulettes, hat, feet, colors}
 //   top: "sweater" (ribbed) | "tshirt" (short sleeves) | "shirt" (collar, buttons, cuffs) · vneck, pocket (scrubs) · over: "labcoat" | "vest" (hi-vis) | "apron" | "xray" (lead X-ray apron)
-//   hat: "hardhat" | "cap" | "pilot" · feet: "socks" | "shoes" | "boots" · tie, epaulettes: true · hair: "long" · fem: true (lashes, lips)
+//   hat: "hardhat" | "cap" | "pilot" | "bowler" | "bobby" (a London policeman) · feet: "socks" | "shoes" | "boots" · tie, epaulettes: true · hair: "long" · fem: true (lashes, lips)
 var OUTFITS = {
   home:   { top: "sweater", feet: "socks" },
   casual: { top: "tshirt", feet: "shoes", colors: { shirt: "#c9a77c", shirtD: "#a5845c", pants: "#4b5a6e", pantsD: "#38445a" } },
@@ -41,6 +41,9 @@ var OUTFITS = {
   worker: { top: "tshirt", over: "vest", hat: "hardhat", feet: "boots", colors: { shirt: "#7f97a6", shirtD: "#61798a", pants: "#4b5a6e", pantsD: "#38445a" } },
   pilot:  { top: "shirt", tie: true, epaulettes: true, hat: "pilot", feet: "shoes", colors: { shirt: "#f4f2ec", shirtD: "#d6d2c6", pants: "#262a36", pantsD: "#191c25", tie: "#262a36" } },
   scrubs: { top: "tshirt", vneck: true, pocket: true, feet: "shoes", colors: { shirt: "#6f9bb3", shirtD: "#527d96", pants: "#6f9bb3", pantsD: "#527d96" } },   // a dentist's or nurse's scrubs: V neck, short sleeves, a chest pocket
+  // London, 1952: the man in an overcoat and bowler; the policeman in a dark coat and helmet (the coat is the lab coat in wool colours)
+  londoner: { top: "shirt", tie: true, over: "labcoat", hat: "bowler", feet: "shoes", colors: { coat: "#4a463f", coatD: "#2f2c27", shirt: "#e8e4d8", shirtD: "#c3bda8", tie: "#5a2e2e", pants: "#35332f", pantsD: "#22201d", hat: "#2b2926", hatD: "#171614" } },
+  bobby:  { top: "shirt", tie: true, over: "labcoat", hat: "bobby", feet: "boots", colors: { coat: "#262d3c", coatD: "#171c28", shirt: "#dfe3e6", shirtD: "#b9c0c6", tie: "#1c2230", pants: "#222836", pantsD: "#151a25", hat: "#222a3a", hatD: "#141925" } },
   chef:   { top: "shirt", over: "apron", hat: "cap", feet: "shoes", colors: { shirt: "#f4f2ec", shirtD: "#d6d2c6", pants: "#3b3f4a", pantsD: "#2a2d36", hat: "#f4f2ec", hatD: "#d6d2c6" } },
   // a woman: the same joints; long hair over the shoulders, lashes, tinted lips, softer shoulders, a waist, the bust and wider hips and seat (front and side) (hair: "long", fem: true work with any outfit)
   woman:  { top: "sweater", feet: "shoes", hair: "long", fem: true, colors: { shirt: "#d79b8e", shirtD: "#b57a6e", pants: "#4b5a6e", pantsD: "#38445a", hair: "#3b2519", hairL: "#7a5238", lip: "#b8545c" } },
@@ -307,6 +310,7 @@ function pHead(hc, s, rot, o, c) {
   g += '<ellipse cx="' + f(X(-10)) + '" cy="3.5" rx="3.6" ry="2.4" fill="' + c.skinL + '" opacity=".35"/><ellipse cx="' + f(X(0)) + '" cy="22.4" rx="3.4" ry="1.3" fill="' + c.skinL + '" opacity=".35"/>';
   if (fc.stubble) g += '<path d="' + pPath([[-17.4, 3], [X(-9), 6.5], [X(-5.5), 11.8], [X(0), 11], [X(5.5), 11.8], [X(9), 6.5], [17.4, 3], [16.2, 11], [12.3, 18.6], [6, 24.3], [0, 26.1], [-6, 24.3], [-12.3, 18.6], [-16.2, 11]], true) + '" fill="#3c2c22" opacity=".14"/>';
   g += '<path d="M' + f(X(-3)) + ' 22.8 Q' + f(X(0)) + ' 24 ' + f(X(3)) + ' 22.8" stroke="' + c.skinD + '" stroke-width="1" fill="none"/>';
+  if (fc.mask) g += pMask(fc.mask, X);
   g += pHat(o._of && o._of.hat, c, false);
   return G("translate(" + f(hc[0]) + " " + f(hc[1]) + ") rotate(" + f(rot) + ") scale(" + f(s) + ")", g);
 }
@@ -380,7 +384,28 @@ function pHat(kind, c, side) {
   if (kind === "pilot") return side
     ? '<path d="M-20 -18 L-24 -34 Q2 -42 24 -33 L20 -18 Z" fill="' + c.pants + '"' + st + '/><path d="M-20 -18 L20 -18 L20 -13 L-20 -13 Z" fill="#14161c"' + st + '/><path d="M14 -14 Q26 -14 31 -9 Q24 -8 14 -10 Z" fill="#14161c"' + st + '/><circle cx="12" cy="-27" r="2.6" fill="#d9a72e" stroke="' + INK + '" stroke-width="1"/>'
     : '<path d="M-19 -18 L-26 -35 Q0 -43 26 -35 L19 -18 Z" fill="' + c.pants + '"' + st + '/><path d="M-19 -18 L19 -18 L19 -12.5 L-19 -12.5 Z" fill="#14161c"' + st + '/><path d="M-17 -12.5 Q0 -6 17 -12.5 Z" fill="#14161c"' + st + '/><path d="M-4 -30 L0 -34 L4 -30 L0 -25 Z" fill="#d9a72e" stroke="' + INK + '" stroke-width="1"/><path d="M-12 -30 Q-6 -33 -4 -30 M12 -30 Q6 -33 4 -30" stroke="#d9a72e" stroke-width="1.6" fill="none"/>';
+  if (kind === "bowler") return side
+    ? '<path d="M-22 -15 C-24 -34 -11 -42 1 -42 C14 -42 23 -33 21 -15 Z" fill="' + c.hat + '"' + st + '/><path d="M-22.4 -20 Q0 -15 21.4 -20 L21 -14 Q0 -9 -22 -14 Z" fill="' + c.hatD + '"/><path d="M-30 -17 Q-26 -11 0 -11 Q26 -11 32 -16 Q30 -9 0 -8 Q-28 -8 -30 -17 Z" fill="' + c.hat + '"' + st + '/><path d="M-12 -37 C-16 -33 -18 -28 -18 -23" stroke="#fff" stroke-width="2" fill="none" opacity=".25" stroke-linecap="round"/>'
+    : '<path d="M-21 -15 C-23 -35 -11 -43 0 -43 C11 -43 23 -35 21 -15 Z" fill="' + c.hat + '"' + st + '/><path d="M-21.6 -21 Q0 -14 21.6 -21 L21 -14 Q0 -8 -21 -14 Z" fill="' + c.hatD + '"/><path d="M-30 -18 Q-22 -11 0 -10 Q22 -11 30 -18 Q28 -8 0 -6 Q-28 -8 -30 -18 Z" fill="' + c.hat + '"' + st + '/><path d="M-12 -38 C-16 -33 -17 -28 -17 -23" stroke="#fff" stroke-width="2.2" fill="none" opacity=".25" stroke-linecap="round"/>';
+  if (kind === "bobby") return side
+    ? '<path d="M-22 -14 C-24 -34 -10 -50 1 -51 C13 -50 23 -34 21 -14 Z" fill="' + c.hat + '"' + st + '/><path d="M-25 -13 Q0 -8 30 -10 L30 -7 Q0 -4 -25 -10 Z" fill="' + c.hatD + '"' + st + '/><circle cx="1" cy="-52" r="2.6" fill="#cfd4d8" stroke="' + INK + '" stroke-width="1.2"/>'
+    : '<path d="M-21 -14 C-23 -34 -11 -50 0 -51 C11 -50 23 -34 21 -14 Z" fill="' + c.hat + '"' + st + '/><path d="M-24 -14 Q0 -6 24 -14 L23 -9 Q0 -2 -23 -9 Z" fill="' + c.hatD + '"' + st + '/><path d="M0 -40 L2.4 -34 L8 -36 L5 -30.6 L9 -26 L2.8 -26 L0 -20 L-2.8 -26 L-9 -26 L-5 -30.6 L-8 -36 L-2.4 -34 Z" fill="#cfd4d8" stroke="' + INK + '" stroke-width="1"/><circle cx="0" cy="-52" r="2.8" fill="#cfd4d8" stroke="' + INK + '" stroke-width="1.2"/>';
   return "";
+}
+// a mask on the face, front view (face.mask): "n95" a moulded cup with its nose clip, seam, texture and two straps; "surgical" three pleats and ear loops
+function pMask(kind, X) {
+  var st = ' stroke="' + INK + '" stroke-width="1.5" stroke-linejoin="round"', g = "";
+  if (kind === "surgical") { var q = [[X(-14.5), 2.5], [X(0), -1.5], [X(14.5), 2.5], [X(15), 14], [X(9), 24.6], [X(0), 27.4], [X(-9), 24.6], [X(-15), 14]];
+    g += '<path d="M' + f(X(-14)) + ' 4 Q-19 0 -18.6 -3 M' + f(X(14)) + ' 4 Q19 0 18.6 -3 M' + f(X(-14)) + ' 16 Q-19 10 -18.6 3 M' + f(X(14)) + ' 16 Q19 10 18.6 3" stroke="#f4f6f7" stroke-width="1.6" fill="none"/>';
+    g += '<path d="' + pPath(q, true) + '" fill="#8fc0d6"' + st + '/>'; [6.5, 12, 17.5].forEach(function (y) { g += '<path d="M' + f(X(-14.4)) + ' ' + y + ' Q' + f(X(0)) + ' ' + (y + 2.4) + ' ' + f(X(14.4)) + ' ' + y + '" stroke="#5a90aa" stroke-width="1.1" fill="none"/><path d="M' + f(X(-14)) + ' ' + (y + 1.2) + ' Q' + f(X(0)) + ' ' + (y + 3.6) + ' ' + f(X(14)) + ' ' + (y + 1.2) + '" stroke="#fff" stroke-width=".8" fill="none" opacity=".6"/>'; });
+    return g + '<path d="M' + f(X(-7)) + ' 2.4 Q' + f(X(0)) + ' -.6 ' + f(X(7)) + ' 2.4" stroke="#dfe9ee" stroke-width="1.6" fill="none"/>'; }
+  var p = [[X(-14.6), 5], [X(-8), -.5], [X(-3), -4.5], [X(0), -5.6], [X(3), -4.5], [X(8), -.5], [X(14.6), 5], [X(16), 13], [X(11.6), 23], [X(0), 28.6], [X(-11.6), 23], [X(-16), 13]];
+  g += '<path d="M' + f(X(-15)) + ' 6 Q-18.6 -2 -17.6 -16 M' + f(X(15)) + ' 6 Q18.6 -2 17.6 -16 M' + f(X(-15)) + ' 17 Q-18 17 -17.6 13 M' + f(X(15)) + ' 17 Q18 17 17.6 13" stroke="#e0b23c" stroke-width="2" fill="none"/>';
+  g += '<path d="' + pPath(p, true) + '" fill="#f3f1ea"' + st + '/><path d="' + pPath([[X(4), 27.4], [X(11.6), 23], [X(16), 13], [X(14.6), 5], [X(11), 3], [X(11), 14]], true) + '" fill="#2a2016" opacity=".16"/>';
+  for (var i = 0; i < 34; i++) { var a = i * 2.4, r = 12 * Math.sqrt(i / 34); g += '<circle cx="' + f(X(Math.cos(a) * r)) + '" cy="' + f(12 + Math.sin(a) * r * .95) + '" r=".5" fill="#b9b4a6"/>'; }
+  g += '<path d="M' + f(X(-12)) + ' 9 Q' + f(X(0)) + ' 2 ' + f(X(12)) + ' 9 M' + f(X(-12)) + ' 17 Q' + f(X(0)) + ' 25 ' + f(X(12)) + ' 17" stroke="#b9b4a6" stroke-width="1" fill="none"/>';
+  g += '<path d="M' + f(X(-7.4)) + ' .6 Q' + f(X(-3)) + ' -3.6 ' + f(X(0)) + ' -4 Q' + f(X(3)) + ' -3.6 ' + f(X(7.4)) + ' .6" stroke="' + INK + '" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M' + f(X(-7.4)) + ' .6 Q' + f(X(-3)) + ' -3.6 ' + f(X(0)) + ' -4 Q' + f(X(3)) + ' -3.6 ' + f(X(7.4)) + ' .6" stroke="#b9c0c5" stroke-width="1.7" fill="none" stroke-linecap="round"/>';
+  return g + '<ellipse cx="' + f(X(-5)) + '" cy="7" rx="4" ry="2.4" fill="#fff" opacity=".7"/>';
 }
 var PLEGS = { stand: { k: [[-1.5, 98], [1.5, 98]], a: [[-1, 196], [1, 196]] }, sit: { k: [[-10, 18], [10, 18]], a: [[-11, 102], [11, 102]] } };
 // ── volume (the user's rule: every drawing is shaded so it looks solid): one filter over the whole figure. Light from the
@@ -1033,7 +1058,7 @@ function person(o) { var tp = pToonP(o); return tp.on && tp.style === "simple" ?
 function personSide(o) { var tp = pToonP(o); return tp.on && tp.style === "simple" ? pSimpleSide(o) : withInk(o, personSide0); }
 // the hip point that stands a front-view figure (o.legs "stand" or a pose) with its soles on floorY, toon or not
 function frontHipY(o, floorY) { var p = person(Object.assign({}, o, { y: 0 })), lo = -1e9; p.joints.ankle.forEach(function (q) { lo = Math.max(lo, q[1]); }); return floorY - lo - 16 * (o.s || 1); }
-var API = { frontHipY: frontHipY, handTap: handTap, handHold: handHold, outfits: OUTFITS, front: person, side: personSide, walkPose: walkPose, sideHipY: sideHipY, mix: personMix, sofaFront: sofaFront, hand: pHand, head: pHead, colors: PSN,
+var API = { mask: function (kind) { return pMask(kind, function (x) { return x; }); }, frontHipY: frontHipY, handTap: handTap, handHold: handHold, outfits: OUTFITS, front: person, side: personSide, walkPose: walkPose, sideHipY: sideHipY, mix: personMix, sofaFront: sofaFront, hand: pHand, head: pHead, colors: PSN,
   setInk: function (c) { INK = c; } };
 window.PERSON = API;
 [["person", person], ["personSide", personSide], ["walkPose", walkPose], ["sideHipY", sideHipY], ["personMix", personMix], ["sofaFront", sofaFront], ["pHand", pHand], ["pHead", pHead], ["PSN", PSN]].forEach(function (q) { if (!(q[0] in window)) window[q[0]] = q[1]; });

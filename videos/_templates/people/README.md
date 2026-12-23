@@ -110,11 +110,13 @@ PERSON.front({ ..., outfit: { top: "shirt", tie: true, over: "labcoat", hat: nul
   scarf frames the face (a band over the forehead and down the cheeks, under the chin, a fold where it turns), covers the ears,
   and falls over the neck and shoulders to the chest, front and side. Colours `hijab`, `hijabD`, `hijabL`. Presets `doctorHijab`
   (white lab coat over a shirt, dusty-blue scarf) and `womanHijab` (sweater, beige scarf).
+- **London, 1952** (added for «هوا سام»): `londoner` (overcoat, tie, bowler) and `bobby` (policeman's dark coat and helmet).
+- **A mask** (front view): `face: { mask: "n95" }` (a moulded cup, nose clip, two straps) or `"surgical"` (pleats, ear loops); it turns with the head. `PERSON.mask(kind)` draws it alone (head units, face centre 0,0), for a mask still in the hands.
 - **The parts:**
   - `top`: `sweater`, `tshirt` (bare forearms), `shirt` (collar, buttons, pocket, cuffs);
   - `over`: `labcoat`, `vest`, `apron`, `xray` (a lead X-ray apron, teal; colours `xray`, `xrayD`);
   - `tie`, `epaulettes`, `vneck` and `pocket` (scrubs);
-  - `hat`: `hardhat`, `cap`, `pilot`;
+  - `hat`: `hardhat`, `cap`, `pilot`, `bowler`, `bobby` (a London policeman's helmet);
   - `feet`: `socks`, `shoes`, `boots`;
   - `colors` for any of them (shirt, pants, tie, vest, coat, hat, shoes…).
 - **The time and place:** clothes match the setting too. Period clothes in a story, the right uniform for the job, the
@@ -191,12 +193,17 @@ real person filmed doing it, never guessed. Before drawing the scene:
 6. Correct the contact by hand (finger tips on the mouth, on the handle, in the bag), blend in and out over about .4 s, and
    show the user a short motion test before the full render.
 
-Clips carry arms, trunk and head. Legs come from `walkPose` (walking) and the `legs` presets. Lying down has no clip yet.
+Clips carry arms, trunk and head; a side clip measured from now on carries both legs too (`run`). Otherwise the legs come from `walkPose` (walking) and the `legs` presets. Lying down has no clip yet.
 
 | Clip | View | Movement | Length |
 |---|---|---|---|
 | `eatSofa` | front | seated, hand from the lap up to the mouth and back | 3.8 s |
 | `reachFridge` | side | walks up and reaches forward at chest height | 1.7 s |
+| `cough` | front | stands, a hand to the chest, the other to the mouth, bends into the cough | 4.2 s |
+| `maskOn` | front | lifts a mask to the face and hooks both loops behind the ears | 5.6 s |
+| `openCurtain` | front (filmed from behind, mirrored) | both arms high and wide, parts the curtains, arms come down | 3.6 s |
+| `run` | side | a full run, arms and legs both measured (put the hip with `sideHipY`) | 3.0 s |
+| `coughFist` | front | one fist up to the mouth, coughs into it, arm comes down | 2.6 s |
 
 In `front()` an arm takes `elRel: [dx, dy]` (from the shoulder) or `elTo: [x, y]`: the elbow is then given, and the arm may be
 shorter than its full length because it points toward the viewer.

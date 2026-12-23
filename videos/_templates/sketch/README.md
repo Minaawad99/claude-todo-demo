@@ -57,6 +57,8 @@ cp videos/tides/sketch/{episode.py,shots.js} videos/<الحلقة>/sketch/   # �
 
 ## الرسم الحقيقي (`_helpers.js` و`tools/trace.py`)
 
+**Smoke:** `tools/smoke.py OUTDIR [KINDS]` makes billowing smoke pictures (black, brown, night, pale, steam, yellow) after real plumes, in a few seconds; draw them in layers with `<image>` (see `cu`, `billow` and `bank` in `videos/cairo-smog/sketch/things.js`). Never circles or ellipses for smoke.
+
 القاعدة: كل رسمة أقرب حاجة للصورة الحقيقية، متظللة ومجسّمة، والحاجة الحية بتتحرك حركة خفيفة.
 
 | الأداة | بتعمل إيه |

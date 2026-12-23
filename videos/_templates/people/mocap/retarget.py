@@ -1,6 +1,6 @@
 """Turns a real movement (extract.py's landmarks) into a clip for the person kit: python3 retarget.py in.json name view t0 t1 out.js
 view "front": both arms with elbow and wrist, foreshortened as in life, hand angle, head tilt / turn / nod, sway of the trunk.
-view "side":  the angles PERSON.side() takes (sh, el, lean, head tilt), for a person who faces right (left is mirrored).
+view "side":  the angles PERSON.side() takes (sh, el, lean, and hip, knee, ankle of both legs), for a person who faces right (left is mirrored).
 Data: 15 poses a second, smoothed; mocap.js plays it back at any time with smooth in-betweens."""
 import sys, json, math
 import numpy as np
@@ -29,7 +29,11 @@ for k in range(len(ts)):
         sh, hp = (q[11] + q[12]) / 2, (q[23] + q[24]) / 2; lean = math.degrees(math.atan2((sh[0] - hp[0]) * mir, hp[1] - sh[1])); arms = []
         for s, e, h in (((12, 14, 16), (11, 13, 15)) if mir > 0 else ((11, 13, 15), (12, 14, 16))):   # near arm first
             u, f = A(q[e] - q[s]), A(q[h] - q[e]); arms.append([r(u - lean), r((f - u + 540) % 360 - 180)])
-        F.append({"a": arms, "lean": r(lean)})
+        legs = []
+        for hh, kn, an, he, to in (((24, 26, 28, 30, 32), (23, 25, 27, 29, 31)) if mir > 0 else ((23, 25, 27, 29, 31), (24, 26, 28, 30, 32))):   # near leg first: hip, knee, ankle as in PERSON.side()
+            u, f = A(q[kn] - q[hh]), A(q[an] - q[kn]); d = q[to] - q[he]; toe = math.degrees(math.atan2(-d[1], d[0] * mir))
+            legs.append([r(u), r(max(0, (u - f + 540) % 360 - 180)), r(max(-28, min(28, ((f - toe + 540) % 360 - 180))))])
+        F.append({"a": arms, "l": legs, "lean": r(lean)})
 if view == "front":      # angles that wrap, and the head's rest position
     for i in (0, 1):
         g = np.unwrap(np.radians([q["a"][i][4] for q in F]));
