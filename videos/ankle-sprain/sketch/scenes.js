@@ -10,7 +10,7 @@ function arrow(P, w, col) { var n = P.length, a = P[n - 2], b = P[n - 1], an = M
 function cross(x, y, r) { return line([[x - r, y - r], [x + r, y + r]], INK, r * .42) + line([[x + r, y - r], [x - r, y + r]], INK, r * .42) + line([[x - r, y - r], [x + r, y + r]], "#c0392b", r * .28) + line([[x + r, y - r], [x - r, y + r]], "#c0392b", r * .28); }
 // the foot on the kerb: tilt = the whole foot over the edge, inv = the ankle joint itself (both in degrees, from the measured curve)
 function roll(o) { return AK.street(o.st || {}) + G('translate(318 640) rotate(' + f(-(o.tilt || 0)) + ') translate(-318 -640)', G('translate(338 345) scale(.95)', AK.footFront(o))); }
-function flat(o) { return AK.pavement({ sx: 330 - (o.tilt || 0) * 1.6, sr: 130 - (o.tilt || 0) * .8 }) + G('translate(252 642) rotate(' + f(-(o.tilt || 0)) + ') translate(-252 -642)', G('translate(330 345) scale(.95)', AK.footFront(o))); }
+function flat(o) { return AK.pavement({ sx: 330 - (o.tilt || 0) * 1.6, sr: 130 - (o.tilt || 0) * .8 }) + G('translate(252 655) rotate(' + f(-(o.tilt || 0)) + ') translate(-252 -642)', G('translate(330 345) scale(.95)', AK.footFront(o))); }
 function inside(o) { return G('translate(330 300) scale(3.4) translate(38 -28)', AK.footFront(Object.assign({ cut: 1, ghost: 0 }, o))); }
 function side(x, y, s, o) { return G('translate(' + x + ' ' + y + ') scale(' + s + ')', AK.footSide(o || {}) + (o && o.scar ? AK.scar(o.scar) : "")); }
 var MAN = { base: "casual", colors: { shirt: "#8fa06a", shirtD: "#6f7f4e", pants: "#5b7ea6", pantsD: "#3d5f86", shoes: "#efece2" } };

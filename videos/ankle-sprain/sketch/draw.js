@@ -193,9 +193,10 @@ function ankleInside(o) {
     var draw = function (Q) { return line(Q, "#2a0d0d", v[2] + 1.4) + line(Q, v[1], v[2]) + line(Q.map(function (q) { return [q[0] - .7, q[1] - .7]; }), "#ffffff", v[2] * .25, ' opacity=".6"'); };
     if (!cut) S += draw(P); else { var h = Math.floor(P.length / 2); S += draw(P.slice(0, h + 1)) + (P.length - h > 2 ? draw(P.slice(h + 1)) : ''); } });
   var af = [sh([-56, -6]), sh([-46, 26]), ta([-12, 12]), ta([-8, 42])];
-  if (bl > 0) S += blood(-42, 46, 29, { seed: 12, k: bl, n: 34, drips: 4 });
+  var mid = [(af[0][0] + af[3][0]) / 2 - 3, (af[0][1] + af[3][1]) / 2]; // blood starts in the gap and runs down from it
+  if (bl > 0) S += blood(mid[0] - 5, mid[1] + 34, 27, { seed: 12, k: bl * 1.25 - .25, n: 34, drips: 4 });
   S += lg(af[0], af[1], af[2], af[3], { n: 30, seed: 91, tear: tear, hot: hot, waist: .2 + inv * .003, slack: inv < 4 ? .25 : 0, at: .5 });
-  if (bl > 0) S += blood((af[0][0] + af[3][0]) / 2 - 2, (af[0][1] + af[3][1]) / 2 + 14, 15, { seed: 9, k: bl * 1.1, n: 18, drips: 2, drops: 6 }) + blood(-60, 84, 15, { seed: 8, k: bl * 1.5 - .5, n: 14, drips: 2 });
+  if (bl > 0) S += blood(mid[0], mid[1] + 8, 15, { seed: 9, k: Math.min(1, bl * 1.5), n: 18, drips: 2, drops: 6 }) + blood(-60, 84, 15, { seed: 8, k: bl * 1.5 - .5, n: 14, drips: 2 });
   return S;
 }
 // the body of flesh round the bones: skin rim, a thin yellow fat layer, muscle fibres in the shank, deep red inside
@@ -282,7 +283,7 @@ function jeansFront(inv) {
 function footFront(o) {
   o = o || {}; var cut = o.cut || 0, inv = o.inv || 0, S = "";
   if (cut > 0) S += fleshBack(o) + ankleInside(o);
-  if (cut < 1) S += G("", sockFront(inv) + jeansFront(inv) + shoeFront(o), 1 - cut);
+  if (cut < 1) S += G("", sockFront(inv) + jeansFront(inv) + (o.yaw ? G('translate(0 40) skewX(' + f(o.yaw * .3) + ') translate(0 -40)', shoeFront(o)) : shoeFront(o)), 1 - cut); // o.yaw: the toes turning in, degrees
   if (cut > 0 && o.ghost !== 0) S += G("", '<path d="' + CR(SH.upper, true) + '" fill="#fff" fill-opacity=".05" stroke="#fdf6e6" stroke-width="2.4" stroke-dasharray="9 6"/><path d="' + CR(SH.rubber, true) + '" fill="#fff" fill-opacity=".1" stroke="#fdf6e6" stroke-width="2.4" stroke-dasharray="9 6"/>', cut * (o.ghost == null ? .8 : o.ghost));
   return S;
 }

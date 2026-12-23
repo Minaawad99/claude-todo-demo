@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#eee5d0}svg{display:block}</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="640" height="786" viewBox="0 0 640 786"></svg>
+<script src="../../_templates/people/person.js"></script><script src="../../_templates/people/mocap/mocap.js"></script><script src="../../_templates/people/mocap/clips.js"></script>
+<script src="draw.js"></script><script src="brain.js"></script><script src="draw2.js"></script><script src="scenes.js"></script><script src="motion-data.js"></script><script src="hook.js"></script>
+<script>
+var grid = ""; for (var gx = 0; gx <= 640; gx += 32) grid += '<path d="M' + gx + ' 0 V786" stroke="#ddd1b6" stroke-width="1"/>'; for (var gy = 0; gy <= 786; gy += 32) grid += '<path d="M0 ' + gy + ' H640" stroke="#ddd1b6" stroke-width="1"/>';
+var CUT = [[0, 8.2, function (t) { return HOOK.frame(t); }], [8.2, 10, function () { return SC.hurt(); }], [10, 11.8, function (t) { return HOOK.flat(t); }], [11.8, 15, function (t) { return SC.balance(1.2 + t, 330, 735, 1.72); }]];
+window.DUR = 15;
+window.draw = function (t) { window.__t = t; var c = CUT.filter(function (q) { return t >= q[0] && t < q[1]; })[0] || CUT[3]; document.getElementById("s").innerHTML = AK.DEFS + '<rect width="640" height="786" fill="#eee5d0"/>' + grid + c[2](t - c[0]); };
+</script></body></html>

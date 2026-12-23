@@ -34,3 +34,10 @@ The topic video the user sent (a 25 s ankle-sprain animation) was watched for th
 ## Real movements (videos measured, never shown)
 - Standing on one leg, front view: Magnific footage 7156145 («Young Man Stretching Knee to Chest in Studio») → `oneLeg` in
   `videos/_templates/people/mocap/clips.js`.
+- The ankle rolling over: the joint-angle curves of a real sprain filmed in a televised tennis match (Fong et al. 2012, Am J
+  Sports Med, case 2, figure 2, 50 frames a second), read off the figure point by point: 47° of inversion 0.08 s after the
+  foot lands. https://www.klokeavskade.no/globalassets/publications/fong_2012_ajsm_kinematics-analysis-of-ankle-inversion-ligamentous-sprain-injuries-in-sports_5-cases-from-tennis.pdf
+  The last two points are ours (the foot set down again; in the film it rolls a second time).
+- The foot coming down on the kerb: Magnific footage 6585487 (a man going down concrete stairs, front view), the shoe and the
+  shank tracked frame by frame with the camera's own movement taken out. Both sets are in `sketch/motion-data.js`.
+- Not measured yet: the man holding his ankle on the kerb (`SC.hurt`); his pose follows the photo 432931066.
