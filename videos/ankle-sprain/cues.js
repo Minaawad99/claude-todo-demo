@@ -26,9 +26,9 @@ const HH = L(1) - 1.25, hk = h => h < 2 ? h : 2 + (h - 2) / 2.25 * Math.max(.6, 
 a(0.80, 'thud', 1.5); a(0.86, 'scrape', 1.1); a(1.02, 'snip', 0.25); a(1.2, 'snip', 0.18);              // the sole lands and scrapes off the kerb, crumbs fall
 rec(0.92, 'pain-cry', 1.05, 0, 0.92, 0.35);                                                              // his cry as the ankle goes over
 a(1.2, 'whoosh', 0.8, 0.9);                                                                              // the camera goes in
-tear(hk(2.0), hk(3.8), 22, 1.0); a(hk(3.55), 'fiber', 2.2); a(hk(3.6), 'thud', 0.8); a(hk(2.9), 'drip', 0.5); a(hk(3.3), 'drip', 0.45);   // the ligament tears, blood
+tear(hk(2.0), hk(3.5), 24, 3.0); a(hk(3.55), 'fiber', 6); a(hk(3.57), 'snip', 1.2); a(hk(3.6), 'thud', 2.4); a(hk(2.9), 'drip', 1.1); a(hk(3.3), 'drip', 1);   // the ligament tears, blood
 a(HH - 0.05, 'whoosh', 0.5, 0.6); rec(HH + 0.12, 'pain-groan', 0.95, 0, 1.1, 0.25);                       // back out: he grips his ankle and groans
-a(L(1), 'heart', 1.0); a(L(1) + 0.8, 'heart', 0.9);                                                       // it throbs and swells
+a(L(1), 'heart', 1.6); a(L(1) + 0.8, 'heart', 1.5);                                                       // it throbs and swells
 lab(L(2) + 0.1); for (let k = 0; k < 5; k++) a(L(2) + 0.25 + k * (HF - L(2) - 0.35) / 5, 'tick', 0.16);   // the calendar crosses the days
 a(HF + 0.25, 'thud', 0.8); a(HF + 0.3, 'scrape', 0.7); rec(HF + 0.42, 'pain-grunt', 0.8, 0, 0.3, 0.35);   // it twists again
 
@@ -45,17 +45,17 @@ a(L(5), 'whoosh', 0.25, 0.8); lab(P(5, 1)); lab(P(5, 2) + .1); lab(P(5, 2) + .4)
 a(L(6), 'whoosh', 0.25, 0.8); lab(P(6, 1) + .15); lab(P(6, 2) + .1);
 a(L(7) + .5, 'thud', 0.7); a(L(7) + .55, 'scrape', 0.6); a(L(7) + .85, 'whoosh', 0.35, 0.8);              // it rolls again, the camera goes in
 a(L(8) + .1, 'creak', 0.3, 0.9); a(P(8, 1), 'thud', 0.8); a(P(8, 2), 'creak', 0.45, 1.2);                 // turning in, the weight lands, strain
-a(L(9) + .1, 'creak', 0.5, 1.2); tear(P(9, 1), P(9, 2), 7, 1.1); tear(P(9, 2) + .05, L(10) - .1, 11, 1.0); // the rope, then the ligament
+a(L(9) + .1, 'creak', 0.5, 1.2); tear(P(9, 1), P(9, 2), 7, 2.4); tear(P(9, 2) + .05, L(10) - .1, 11, 2.4); // the rope, then the ligament
 for (let v = 0; L(10) + v + .43 < P(11, 2); v += 1.7) { a(L(10) + v + .43, 'thud', 0.8); a(L(10) + v + .47, 'scrape', 0.6); }   // real speed
 ding(P(11, 1) + .45); a(P(11, 2) + .35, 'snip', 0.25); a(P(11, 2) + .1, 'pop', 0.3); a(P(11, 2) + .45, 'pop', 0.25);
 lab(L(12) + .15); a(L(12) + .1, 'creak', 0.2, 0.8); a(P(12, 1) + .3, 'charge', 0.22, 1.2); a(P(12, 1) + 1.0, 'pop', 0.3); a(P(12, 2) + .3, 'bump', 0.4);
 a(L(13) + .1, 'whoosh', 0.25); a(L(13) + .9, 'pop', 0.3); for (let k = 2.2; L(13) + k < L(14) - .1; k += 1.1) a(L(13) + k, 'pop', 0.35);   // link hook: blur, phone, taps
 a(L(14) + .1, 'whoosh', 0.2); a(P(14, 1) + .1, 'heart', 0.8); a(P(14, 1) + .9, 'heart', 0.75);
-lab(L(15) + .3); a(P(15, 1) + .3, 'fiber', 1.2); a(P(15, 1) + .45, 'fiber', 0.9); a(P(15, 1) + .7, 'drip', 0.35); a(P(15, 2) + .1, 'drip', 0.35); a(P(15, 2) + .6, 'drip', 0.3); lab(P(15, 3) + .2);
+lab(L(15) + .3); a(P(15, 1) + .3, 'fiber', 2.2); a(P(15, 1) + .45, 'fiber', 1.8); a(P(15, 1) + .7, 'drip', 0.35); a(P(15, 2) + .1, 'drip', 0.35); a(P(15, 2) + .6, 'drip', 0.3); lab(P(15, 3) + .2);
 paper(P(16, 1)); a(P(16, 1) + .3, 'pop', 0.25);                                                           // the film
-for (let k = 0; k < 4; k++) a(L(17) + .15 + k * .55, 'thud', 0.45); for (let k = 0; k < 3; k++) a(P(17, 1) + .05 + k * .28, 'tick', 0.22);
+for (let k = 1; k < 5; k++) { a(L(17) + k * (P(17, 2) - L(17)) / 4.35, 'thud', 0.5); a(L(17) + k * (P(17, 2) - L(17)) / 4.35 + .04, 'tick', 0.22); }   // his four steps, counted
 a(P(17, 2) + .7, 'bump', 0.25); rec(P(17, 3) + .3, 'pain-grunt', 0.55, 0, 0.3, 0.5); paper(P(17, 4)); a(P(17, 4) + .25, 'pop', 0.4);
-a(P(18, 1), 'whoosh', 0.22, 0.8); scribble(P(18, 2) + .35); scribble(P(18, 3)); lab(P(18, 4) + .1); a(P(18, 5) + .4, 'fiber', 1.4); a(P(18, 5) + .9, 'pop', 0.35);
+a(P(18, 1), 'whoosh', 0.22, 0.8); scribble(P(18, 2) + .35); scribble(P(18, 3)); lab(P(18, 4) + .1); a(P(18, 5) + .4, 'fiber', 2.6); a(P(18, 5) + .9, 'pop', 0.35);
 a(L(19) + .3, 'pop', 0.3); scribble(L(20) + .2); paper(P(20, 2)); for (let k = 0; k < 4; k++) a(P(20, 2) + .15 + k * .13, 'tick', 0.16);
 paper(P(20, 3)); for (let k = 0; k < 5; k++) a(P(20, 3) + .15 + k * .15, 'tick', 0.16); paper(P(20, 4)); ding(P(20, 4) + .7); a(P(20, 5) + .1, 'pop', 0.3); a(P(20, 5) + .5, 'pop', 0.35);
 a(L(21) + .25, 'thud', 0.7); a(L(21) + .3, 'scrape', 0.6); a(L(21) + .55, 'pop', 0.3);

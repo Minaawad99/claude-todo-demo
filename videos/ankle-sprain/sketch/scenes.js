@@ -291,12 +291,12 @@ sh([16, 1], HOLD, function (u, d, t) { return G('translate(0 ' + f(-60 * (1 - at
 // 17 · can't walk 4 steps, or the bone itself hurts when you press it: get an X-ray
 function road() { return AK.pavement({ shadow: 0 }); }
 function limp(u, n) { // he limps across from right to left: the sore side gets the shorter, quicker step
-  var T = 1.0, q = u / T, ph = (Math.floor(q) + Math.pow(q % 1, .8)) * Math.PI, x = 560 - u * 118, W1 = PERSON.walkPose(ph, .72), bob = 7 * Math.abs(Math.sin(ph)), o = Object.assign({}, W1, { x: x, s: 1.62, dir: -1, outfit: SC.MAN, lean: 7, face: { eyes: .35, brows: "worried", mouth: "pain" }, head: { tilt: 6 } });
+  var q = u / T17, ph = (Math.floor(q) + Math.pow(q % 1, .8)) * Math.PI, x = X17(u), W1 = PERSON.walkPose(ph, .72), bob = 7 * Math.abs(Math.sin(ph)), o = Object.assign({}, W1, { x: x, s: 1.62, dir: -1, outfit: SC.MAN, lean: 7, face: { eyes: .35, brows: "worried", mouth: "pain" }, head: { tilt: 6 } });
   o.y = PERSON.sideHipY(o, 690) + bob * .4; return PERSON.side(o).svg; }
-function prints(n) { var s = "", i; for (i = 0; i < Math.min(4, Math.floor(n)); i++) { var x = 520 - i * 132; s += G('translate(' + x + ' 700) scale(1 1.9)', AK.print(0, 0, 1.35, i % 2, -90)) + tagP(x, 752, String(i + 1), OR, 30, 1); } return s; }
-var U17 = startOf([17, 1]) - startOf(17);
-sh(17, HOLD, function (u) { return road() + '<ellipse cx="' + f(560 - u * 118) + '" cy="698" rx="90" ry="12" fill="#1a120c" opacity=".4"/>' + prints(0) + limp(u); });
-sh([17, 1], HOLD, function (u) { var v = u + U17; return road() + '<ellipse cx="' + f(560 - v * 118) + '" cy="698" rx="90" ry="12" fill="#1a120c" opacity=".4"/>' + prints(1 + u / .28) + limp(v); });
+function prints(n) { var s = "", i; for (i = 0; i < Math.min(4, Math.floor(n)); i++) { var x = 482 - i * 118; s += G('translate(' + x + ' 700) scale(1 1.9)', AK.print(0, 0, 1.35, i % 2, -90)) + tagP(x, 752, String(i + 1), OR, 30, 1); } return s; }
+var U17 = startOf([17, 1]) - startOf(17), T17 = (startOf([17, 2]) - startOf(17)) / 4.35; function X17(u) { return 600 - u / T17 * 118; } // four steps, one count each, the 4 on «خطوات»
+sh(17, HOLD, function (u) { return road() + '<ellipse cx="' + f(X17(u)) + '" cy="698" rx="90" ry="12" fill="#1a120c" opacity=".4"/>' + prints(u / T17) + limp(u); });
+sh([17, 1], HOLD, function (u) { var v = u + U17; return road() + '<ellipse cx="' + f(X17(v)) + '" cy="698" rx="90" ry="12" fill="#1a120c" opacity=".4"/>' + prints(v / T17) + limp(v); });
 sh([17, 2], HOLD, function (u, d, t) { var k = at(u, .1, .7); return AK.bruisedScene({ swell: 1.2, bruise: .8 }) + G('translate(' + f(240 * (1 - k)) + ' ' + f(-160 * (1 - k)) + ')', PERSON.handTap([196, 352], 2.55, 1.15, { sleeve: "#8fa06a" })); });
 sh([17, 3], fly(W, [230, 350, 1.55], 1.4), function (u, d, t) { var p = 6 * Math.max(0, Math.sin(u * 5)); return AK.bruisedScene({ swell: 1.2, bruise: .8, pain: 1 }) + PERSON.handTap([196 + p, 352 - p], 2.55, 1.15, { sleeve: "#8fa06a" }); });
 sh([17, 4], HOLD, function (u) { return G('translate(0 ' + f(-90 * (1 - at(u, 0, .45))) + ')', AK.xray(320, 360, 2.05, { toes: 0 })) + tagP(320, 710, "اعمل أشعة", RD, 40, at(u, .25, .4)); });
