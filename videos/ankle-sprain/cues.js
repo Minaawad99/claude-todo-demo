@@ -24,13 +24,13 @@ const tear = (t0, t1, n, g) => { for (let i = 0; i < n; i++) a(t0 + (t1 - t0) * 
 // ── the hook: the same clock as shots.js ──
 const HH = L(1) - 1.25, hk = h => h < 2 ? h : 2 + (h - 2) / 2.25 * Math.max(.6, HH + .3 - 2), HF = T[2].start + (T[2].end - T[2].start) * .3;
 a(0.80, 'thud', 1.5); a(0.86, 'scrape', 1.1); a(1.02, 'snip', 0.25); a(1.2, 'snip', 0.18);              // the sole lands and scrapes off the kerb, crumbs fall
-rec(0.92, 'pain-cry', 1.05, 0, 0.92, 0.35);                                                              // his cry as the ankle goes over
+rec(1.5, 'pain-cry', 1.5, 0, 0.92, false);                                                              // his cry at the bottom of the twist, in the tail of the line so the narrator doesn't cover it
 a(1.2, 'whoosh', 0.8, 0.9);                                                                              // the camera goes in
 tear(hk(2.0), hk(3.5), 24, 3.0); a(hk(3.55), 'fiber', 6); a(hk(3.57), 'snip', 1.2); a(hk(3.6), 'thud', 2.4); a(hk(2.9), 'drip', 1.1); a(hk(3.3), 'drip', 1);   // the ligament tears, blood
 a(HH - 0.05, 'whoosh', 0.5, 0.6); rec(HH + 0.12, 'pain-groan', 0.95, 0, 1.1, 0.25);                       // back out: he grips his ankle and groans
 a(L(1), 'heart', 1.6); a(L(1) + 0.8, 'heart', 1.5);                                                       // it throbs and swells
 lab(L(2) + 0.1); for (let k = 0; k < 5; k++) a(L(2) + 0.25 + k * (HF - L(2) - 0.35) / 5, 'tick', 0.16);   // the calendar crosses the days
-a(HF + 0.25, 'thud', 0.8); a(HF + 0.3, 'scrape', 0.7); rec(HF + 0.42, 'pain-grunt', 0.8, 0, 0.3, 0.35);   // it twists again
+a(HF + 0.25, 'thud', 0.8); a(HF + 0.3, 'scrape', 0.7); rec(HF + 0.42, 'pain-grunt', 1.0, 0, 0.3, 0.2);   // it twists again
 
 // ── fixed parts ──
 const PROMISE = 3, SUMMARY = 27, ASK = 28;

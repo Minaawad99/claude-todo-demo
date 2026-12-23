@@ -22,12 +22,12 @@
    "gain": 0.18
   },
   {
-   "t": 0.92,
+   "t": 1.5,
    "file": "sfx/px-pain-cry.mp3",
-   "gain": 1.05,
+   "gain": 1.5,
    "from": 0,
    "dur": 0.92,
-   "duck": 0.35
+   "duck": false
   },
   {
    "t": 1.2,
@@ -247,10 +247,10 @@
   {
    "t": 7.97,
    "file": "sfx/px-pain-grunt.mp3",
-   "gain": 0.8,
+   "gain": 1,
    "from": 0,
    "dur": 0.3,
-   "duck": 0.35
+   "duck": 0.2
   },
   {
    "t": 9.64,
