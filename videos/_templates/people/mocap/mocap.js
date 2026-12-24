@@ -21,6 +21,7 @@ var MOCAP = (function () {
   return { add: function (c) { C[c.name] = c; }, clip: function (n) { return C[n]; }, walk: walk, travel: travel,
     pose: function (name, t, hands) { var c = C[name], p = mix(c.f, Math.max(0, Math.min(c.dur, t)) * c.fps); hands = hands || [];
       if (c.view === "side") return { lean: p.lean, arms: p.a.map(function (a, i) { return { sh: a[0], el: a[1], hand: hands[i] || "relaxed" }; }) };
-      return { lean: p.lean, head: { tilt: p.tilt, turn: p.turn, nod: p.nod }, legs: p.l ? { k: p.l.map(function (l) { return [l[0], l[1]]; }), a: p.l.map(function (l) { return [l[2], l[3]]; }) } : undefined, arms: p.a.map(function (a, i) { return { elRel: [a[0], a[1]], rel: [a[2], a[3]], rot: a[4], hand: hands[i] || "relaxed" }; }) }; } };
+      return { lean: p.lean, head: { tilt: p.tilt, turn: p.turn, nod: p.nod, drop: p.hd == null ? 0 : 1 - p.hd }, legs: p.l ? { k: p.l.map(function (l) { return [l[0], l[1]]; }), a: p.l.map(function (l) { return [l[2], l[3]]; }) } : undefined, trunk: p.tr,
+        arms: p.a.map(function (a, i) { var A = { elRel: [a[0], a[1]], rel: [a[2], a[3]], rot: a[4], hand: hands[i] || "relaxed" }; if (p.h) { A.elHip = [p.h[i][0], p.h[i][1]]; A.hip = [p.h[i][2], p.h[i][3]]; } return A; }) }; } };
 })();
 if (typeof module !== "undefined") module.exports = MOCAP;

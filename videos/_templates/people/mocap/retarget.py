@@ -5,6 +5,7 @@ Data: 15 poses a second, smoothed; mocap.js plays it back at any time with smoot
 import sys, json, math
 import numpy as np
 src, name, view, t0, t1, out = sys.argv[1:7]; t0, t1 = float(t0), float(t1)
+BEND = sys.argv[7] if len(sys.argv) > 7 else ""      # front view, a body that bends toward us: "img" (whole body in frame) or "world" (the person comes nearer, or the feet leave the frame)
 D = [q for q in json.load(open(src))["f"] if t0 - .4 <= q["t"] <= t1 + .4]
 T = np.array([q["t"] for q in D]); W = np.array([q["w"] for q in D]); I = np.array([q["p"] for q in D])[:, :, :2]
 def smooth(A, ts, sg=.075):
@@ -27,6 +28,12 @@ for k in range(len(ts)):
         leg = lambda q: [np.hypot(*(q[b] - q[a])) for a, b in ((24, 28), (23, 27))]
         if k == 0: U = 196 / max(max(leg(q)) for q in im)          # the longest leg seen in the clip is a straight one: 196 units
         F[-1]["l"] = [[r(v) for v in np.r_[(q[n] - q[h]) * U, (q[a] - q[h]) * U]] for h, n, a in ((24, 26, 28), (23, 25, 27))]   # knee and ankle from the hip, viewer's left leg first
+        if BEND:   # the trunk looks shorter as it bends toward us (tr), the head comes down with it (hd: 1 upright .. 0 level with the shoulders), elbows and wrists from the hips (h)
+            tl = lambda q: np.hypot(*((q[11] + q[12]) / 2 - (q[23] + q[24]) / 2)); eh = lambda q: ((q[11] + q[12]) / 2 - (q[7] + q[8]) / 2)[1]
+            if k == 0: TM = np.percentile([tl(q) for q in I], 95); EM = np.percentile([eh(q) for q in I], 95)
+            ws, wh = (p[11] + p[12]) / 2, (p[23] + p[24]) / 2; near = 1.0 if BEND == "img" else tl(q) / TM / min(1, (wh - ws)[1] / np.linalg.norm(wh - ws) / .96)
+            tr = min(1, tl(q) / TM / near); V = lambda v: [r(v[0] * U / near), r(v[1] * U / near * (119 / (TM * U) if v[1] < 0 else 1))]
+            F[-1].update(tr=r(tr), hd=r(np.clip(eh(q) / EM / near, 0, 1)), h=[V(q[e] - hp) + V(q[h] - hp) for e, h in ((14, 16), (13, 15))])
     else:
         A = lambda v: math.degrees(math.atan2(v[0] * mir, v[1]))    # from straight down, forward positive
         sh, hp = (q[11] + q[12]) / 2, (q[23] + q[24]) / 2; lean = math.degrees(math.atan2((sh[0] - hp[0]) * mir, hp[1] - sh[1])); arms = []
