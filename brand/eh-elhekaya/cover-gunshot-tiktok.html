@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>TikTok cover — الرصاصة اللي بتفضل جواك</title>
+<!-- the text style is cover-text-template.html's; the picture is the episode's own hook drawing: the man at the wedding in pain,
+     and a magnified circle of what is inside his thigh (videos/gunshot/sketch/draw*.js, hook.js) -->
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Noto+Sans+Arabic:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #000; }
+  .cover { position: relative; width: 540px; height: 960px; overflow: hidden; background: #15171d; }
+  .art { position: absolute; left: 0; top: 0; width: 540px; height: 960px; }
+  .fade { position: absolute; left: 0; right: 0; }
+  .t { position: absolute; left: 20px; right: 20px; margin: 0; text-align: center; font-family: 'Lalezar'; color: #fff; text-shadow: 0 3px 0 #0008, 0 4px 14px #000a; }
+  .y { color: #f2c230; }
+  .pill { position: absolute; left: 50%; transform: translateX(-50%); top: 86px; padding: 3px 24px 6px; border-radius: 22px; background: #1e2027e6; border: 1.5px solid #ffffff2e; font: 800 15px 'Noto Sans Arabic'; color: #fff; white-space: nowrap; }
+  .box { position: absolute; left: 38px; right: 38px; top: 890px; padding: 8px 10px 12px; border-radius: 16px; background: #fff; text-align: center; font: 26px 'Lalezar'; color: #1b1b1f; box-shadow: 0 6px 18px #0007; }
+</style></head><body>
+<div class="cover">
+  <svg class="art" id="art" viewBox="0 0 540 960"></svg>
+  <div class="fade" style="top:0;height:270px;background:linear-gradient(#15171df7 0%,#15171de6 68%,#15171d99 86%,#15171d00)"></div>
+  <div class="fade" style="top:790px;height:170px;background:linear-gradient(#15171d00,#15171db0 26%,#15171df2 50%,#15171d)"></div>
+  <div class="pill">إيه الحكاية؟</div>
+  <p class="t" style="top:128px;font-size:58px;line-height:1.05">الرصاصة <span class="y">جوه رجله!</span></p>
+  <p class="t y" style="top:196px;font-size:25px">والدكتور قاله: روّح بيها!</p>
+  <p class="t" style="top:838px;font-size:40px">طب ليه <span class="y">مايطلّعهاش؟</span></p>
+  <div class="box">التدوير عليها ممكن يأذيه أكتر منها</div>
+</div>
+<script src="../../videos/_templates/people/person.js"></script>
+<script src="../../videos/_templates/people/mocap/mocap.js"></script>
+<script src="../../videos/_templates/people/mocap/clips.js"></script>
+<script src="../../videos/ankle-sprain/sketch/draw.js"></script>
+<script src="../../videos/ankle-sprain/sketch/draw2.js"></script>
+<script src="../../videos/ankle-sprain/sketch/sc.js"></script>
+<script src="../../videos/gunshot/sketch/draw.js"></script>
+<script src="../../videos/gunshot/sketch/draw2.js"></script>
+<script src="../../videos/gunshot/sketch/draw3.js"></script>
+<script src="../../videos/gunshot/sketch/draw4.js"></script>
+<script src="../../videos/gunshot/sketch/hook.js"></script>
+<script>
+  window.__t = 2;
+  var man = HOOK.man(HOOK.T.MAN + 1.6), cx = 136, cy = 668, r = 126, X = 352, Y = 588, S = 1.27, wx = X + S * (271 - 320), wy = Y + S * (522 - 480);
+  document.getElementById("art").innerHTML = AK.DEFS + GK.DEFS +
+    '<g transform="translate(' + X + ' ' + Y + ') scale(' + S + ') translate(-320 -480)">' + man + '</g>' +
+    '<clipPath id="ins"><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '"/></clipPath>' +
+    '<path d="M' + (cx + 74) + ' ' + (cy - 104) + ' L' + wx + ' ' + (wy - 14) + ' L' + wx + ' ' + (wy + 14) + ' L' + (cx + 118) + ' ' + (cy + 46) + ' Z" fill="#f2c230" opacity=".45"/><circle cx="' + wx + '" cy="' + wy + '" r="17" fill="none" stroke="#f2c230" stroke-width="5"/>' +
+    '<circle cx="' + (cx + 5) + '" cy="' + (cy + 9) + '" r="' + (r + 8) + '" fill="#000" opacity=".4" filter="url(#gkb8)"/><circle cx="' + cx + '" cy="' + cy + '" r="' + (r + 5) + '" fill="#fff"/>' +
+    '<g clip-path="url(#ins)"><g transform="translate(' + cx + ' ' + cy + ') scale(.84) translate(-188 -292)">' + GK.thighInside({ head: 1, blood: .55 }) + '</g></g>' +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#bd552f" stroke-width="7"/>';
+</script>
+</body></html>

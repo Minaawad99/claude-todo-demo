@@ -37,3 +37,10 @@ scar) was watched for the subject only; no drawing copied.
 - The bullet enters above the knee, cuts the white band and the muscle's fibres and stops in the muscle beside the thigh bone; the
   knee's ligaments stay whole (a bullet in the joint would have to come out, line 15 of the script).
 - The stretch round a pistol bullet is small. No weapon and no shooter is shown.
+
+## Sound (effects only, no music)
+- Pain sounds, the user's own picks from Pixabay (Pixabay Content License), trimmed for the ankle episode and used again here:
+  `sfx/px-pain-cry.mp3` from «Man Pain Scream» (Universfield, 567203), `sfx/px-pain-groan.mp3` from «Man Pain Scream 02»
+  (Universfield, 567205), `sfx/px-pain-grunt.mp3` from «Male Hurt Sound» (freesound_community, 95206).
+- Page flips, paper, pencil, ding and clock ticking: the kit in `videos/_templates/sketch/sfx/` (credits in its `SOURCES.md`).
+- Everything else (the hit, fibres snapping, heartbeat, drips, whooshes) is synthesized by `videos/audio/sfx.py`.
