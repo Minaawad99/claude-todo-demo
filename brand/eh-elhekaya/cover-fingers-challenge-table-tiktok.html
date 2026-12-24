@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>TikTok cover — أتحداك ترفع ده</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Noto+Sans+Arabic:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  /* text style: cover-text-template.html (fixed); the picture is the episode's own hook hand (videos/fingers/sketch) */
+  body { margin: 0; background: #000; }
+  .cover { position: relative; width: 540px; height: 960px; overflow: hidden; background: #15171d; }
+  .art { position: absolute; left: 0; top: -40px; width: 540px; height: 967px; object-fit: cover; }
+  .fade { position: absolute; left: 0; right: 0; }
+  .t { position: absolute; left: 20px; right: 20px; margin: 0; text-align: center; font-family: 'Lalezar'; color: #fff; text-shadow: 0 3px 0 #0008, 0 4px 14px #000a; }
+  .y { color: #f2c230; }
+  .pill { position: absolute; left: 50%; transform: translateX(-50%); top: 86px; padding: 3px 24px 6px; border-radius: 22px; background: #1e2027e6; border: 1.5px solid #ffffff2e; font: 800 15px 'Noto Sans Arabic'; color: #fff; white-space: nowrap; }
+  .box { position: absolute; left: 38px; right: 38px; top: 890px; padding: 8px 10px 12px; border-radius: 16px; background: #fff; text-align: center; font: 26px 'Lalezar'; color: #1b1b1f; box-shadow: 0 6px 18px #0007; }
+  .tag { position: absolute; font: 800 19px 'Noto Sans Arabic'; color: #fff; padding: 2px 14px 5px; border-radius: 6px; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+</style></head><body>
+<div class="cover">
+  <svg class="art" id="art" viewBox="0 0 540 960" style="top:0;height:960px"></svg>
+  <div class="fade" style="top:0;height:262px;background:linear-gradient(#15171df7 0%,#15171de6 70%,#15171d80 88%,#15171d00)"></div>
+  <div class="fade" style="top:780px;height:180px;background:linear-gradient(#15171d00,#15171dd0 30%,#15171df6 55%,#15171d)"></div>
+  <div class="pill">إيه الحكاية؟</div>
+  <p class="t" style="top:128px;font-size:58px;line-height:1.05;left:0;right:0">أتحداك <span class="y">ترفع الصباع ده!</span></p>
+  <p class="t y" style="top:196px;font-size:25px">اتني الوسطاني تحت كفك وارفع اللي جنبه</p>
+  <div class="tag" style="left:408px;top:276px;background:#c4202f">ارفع ده!</div>
+  <div class="tag" style="left:236px;top:640px;background:#466f8f">الوسطاني متني</div>
+  <p class="t" style="top:838px;font-size:40px">جرّبها <span class="y">بإيدك</span> دلوقتي</p>
+  <div class="box">صوابعك مش هتسمع كلامك!</div>
+</div>
+<script src="../../videos/_templates/people/person.js"></script>
+<script src="../../videos/fingers/sketch/hand_data.js"></script>
+<script src="../../videos/fingers/sketch/hand.js"></script>
+<script src="../../videos/fingers/sketch/hand_motion.js"></script>
+<script src="../../videos/fingers/sketch/trace_data.js"></script>
+<script src="../../videos/fingers/sketch/trace.js"></script>
+<script src="../../videos/fingers/sketch/anatomy.js"></script>
+<script src="../../videos/fingers/sketch/things.js"></script>
+<script src="../../videos/fingers/sketch/props.js"></script>
+<script>
+function lab() { return ""; }
+function rays(cx, cy, c, o) { for (var i = 0, r = ""; i < 26; i++) { var q = i * Math.PI / 13; r += '<path d="M' + cx + ' ' + cy + ' L' + (cx + 1100 * Math.cos(q - .06)) + ' ' + (cy + 1100 * Math.sin(q - .06)) + ' L' + (cx + 1100 * Math.cos(q + .06)) + ' ' + (cy + 1100 * Math.sin(q + .06)) + 'Z" fill="' + c + '" opacity="' + o + '"/>'; } return r; }
+var MEMO = {}, CLIPN = 0; function clamp(v) { return Math.max(0, Math.min(1, v)); } function memo(k, fn) { return MEMO[k] || (MEMO[k] = fn()); }
+var RK = [458, 460], RT = [580, 226];   // the ring finger's knuckle and tip on the traced back of the hand
+function lineW(p, a, b, w) { var dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), s = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L / L, v = ((p[0] - a[0]) * -dy + (p[1] - a[1]) * dx) / L; return [Math.exp(-Math.pow(v / w, 4)) * clamp(s * 1.4), s, dx, dy]; }
+function backHand(o) { o = o || {}; return TRACE.draw("back", { shadow: 0, warp: function (p) { var q = lineW(p, RK, RT, 40), k = (o.lift || 0) * q[0]; if (k > .002) p = [p[0] - q[2] * q[1] * .13 * k, p[1] - q[3] * q[1] * .13 * k];
+  if (o.fold) { var m0 = lineW(p, [390, 450], [464, 76], 47), m = lineW(p, [390, 450], [464, 76], 46 + 42 * clamp(m0[1])), g = o.fold * m[0]; if (g > .002) p = [p[0] - m[2] * m[1] * .74 * g, p[1] - m[3] * m[1] * .74 * g]; } return p; } }); }
+function folded(lift) { var id = "nomid" + (++CLIPN), cut = '<path d="M-60 -60 H760 V1500 H-60Z M352 -60 L352 398 Q392 440 440 396 L464 352 L498 254 L528 160 L556 90 L560 -60Z" clip-rule="evenodd"/>', h = '<clipPath id="' + id + '">' + cut + '</clipPath><g clip-path="url(#' + id + ')">' + backHand({ lift: lift }) + '</g>', st = HAND.cr([[346, 404], [352, 352], [384, 326], [424, 334], [444, 366], [440, 404], [430, 440], [360, 444]], true);
+  return h + memo("stub", function () { return ANAT.solid(st, "#eab58f", { ink: 0 }) + TH.clip(st, '<ellipse cx="392" cy="352" rx="34" ry="22" fill="#fce1c9" filter="url(#fblur8)"/><path d="M340 430 Q392 398 446 428 L446 450 L340 450Z" fill="#c07a56" opacity=".55" filter="url(#fblur8)"/><path d="M436 330 L450 440" stroke="#8a4a30" stroke-width="16" opacity=".5" filter="url(#fblur8)"/>') + ANAT.ln([[346, 408], [350, 352], [384, 326], [426, 334], [446, 368], [440, 402]], BLK, 3.8) + ANAT.ln([[362, 356], [394, 344], [426, 354]], "#7a4430", 2.6, .8) + ANAT.ln([[360, 370], [394, 358], [430, 370]], "#7a4430", 2.2, .7) + ANAT.ln([[372, 340], [396, 334], [414, 340]], "#fff", 6, .6); }); }
+document.getElementById("art").innerHTML = HAND.DEFS + ANAT.DEFS + TH.wood(-60, -40, 700, 1100) + '<rect width="540" height="960" fill="#120c08" opacity=".22"/><circle cx="330" cy="470" r="330" fill="url(#fglow)" opacity=".7"/><ellipse cx="418" cy="505" rx="70" ry="150" transform="rotate(28 418 505)" fill="#ff3b22" opacity=".62" style="filter:blur(20px)"/>' +
+  '<g filter="url(#fdrop)">' + PL(-14, 282, .78, folded(.25)) + '</g>' + TH.arrow([478, 500], [500, 330], 14, 28, "#e2402c");
+</script>
+</body></html>
