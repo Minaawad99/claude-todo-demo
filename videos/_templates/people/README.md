@@ -67,7 +67,9 @@ its own `person()`, so in `story-2d` always call `PERSON.front` / `PERSON.side`.
    - nose: the bridge's shade, a lit tip, both wings and nostrils in a dark skin tone (never heavy ink);
    - mouth: philtrum, lips with a cupid's bow and a fuller lower lip, smile folds; `neutral`, `smile`, `grin` (upper teeth one
      by one), `open`, `o`, `frown`, `yawn`; `face.braces: true` or a colour puts brackets and a wire on a grin;
-     `face.stubble: true` darkens the beard area;
+     `face.stubble: true` darkens the beard area; `laugh` (eyes squeezed shut, the mouth wide open with teeth and tongue; pass
+     `eyes: 0`) and `talk` with `face.jaw: 0…1` (a speaking mouth, driven by the voice);
+   - `face.beard`, `face.moustache` and `face.glasses` (`true` or a frame colour) work on any man or woman;
    - ears with rim, inner fold and bowl; a man's short hair is fuller on top, swept from a side parting, faded at the sides,
      with thin sideburns; a man's jaw is wider and squarer;
    - the neck is 0.065H wide, with its muscles, an Adam's apple on a man and the chin's shadow; in profile it leans forward
@@ -113,12 +115,22 @@ PERSON.front({ ..., outfit: { top: "shirt", tie: true, over: "labcoat", hat: nul
   (white lab coat over a shirt, dusty-blue scarf) and `womanHijab` (sweater, beige scarf).
 - **A bride and a groom** (added for «غشاء البكارة», `videos/hymen/`): `groom` (buttoned dark suit, notched lapels, bow tie, a flower and a
   pocket square) and `bride` (long-sleeved lace dress with a full skirt, white hijab, a crown and a sheer veil), front and side.
+- **Ages** (added for «منورين يا رجالة», `videos/hymen-reply/`), with any outfit, front view: `age: "old"` (grey receding hair,
+  forehead lines, crow's feet, folds; lighter on a woman) and `age: "child"` (a bigger head, big eyes, a small nose, a narrow body;
+  draw it at .62 to .9 of the adult's `s`). Pass the same `age` to `frontHipY`.
+- **A family** (same episode): `father` (navy suit, burgundy tie, a flower), `friendSuit` (grey suit, bow tie), `friendShirt` (white
+  shirt, bow tie, braces), `grandpa` (knitted waistcoat over a shirt), `grandma` (hijab, long cardigan), `girl` (tulle party dress, a
+  sash, a hair bow).
+- **Two people who touch:** draw the one behind first, then the other, then a small clipped window of the first one's hand on top, so
+  a hand really lies on an arm. An arm round a shoulder goes down behind the back, and only the fingers come round the far arm
+  (scenes 5 and 7 in `videos/hymen-reply/sketch/shots.js`: `win`, `disc`, `grip`).
 - **The parts:**
   - `top`: `sweater`, `tshirt` (bare forearms), `shirt` (collar, buttons, pocket, cuffs);
-  - `over`: `labcoat`, `suit` (a buttoned jacket), `vest`, `apron`, `xray` (a lead X-ray apron, teal; colours `xray`, `xrayD`);
-  - `bow` (bow tie), `steth: true` (a stethoscope round the neck), `gown` (full skirt), `lace`, `veil`;
+  - `over`: `labcoat`, `suit` (a buttoned jacket), `vest`, `apron`, `xray` (a lead X-ray apron, teal; colours `xray`, `xrayD`),
+    `knit` (a waistcoat), `cardigan`, `suspenders`;
+  - `bow` (bow tie), `steth: true` (a stethoscope round the neck), `gown` (full skirt), `lace`, `veil`, `dress` (a child's tulle dress, its length);
   - `tie`, `epaulettes`, `vneck` and `pocket` (scrubs);
-  - `hat`: `hardhat`, `cap`, `pilot`, `helmet` (a cyclist's), `crown`;
+  - `hat`: `hardhat`, `cap`, `pilot`, `helmet` (a cyclist's), `crown`, `bow` (a hair bow);
   - `feet`: `socks`, `shoes`, `boots`;
   - `colors` for any of them (shirt, pants, tie, vest, coat, hat, shoes…).
 - **The time and place:** clothes match the setting too. Period clothes in a story, the right uniform for the job, the
@@ -213,6 +225,10 @@ view a lifted leg takes the hips' cloth with it and its foot points along the sh
 | `bellyBend` | front | holds the belly and bends forward with the cramp | 7.8 s |
 | `balanceBeam` | front | balancing on one leg on a beam, the other leg lifted to the side: trunk, arms and both legs (`legs`) | 2.3 s |
 | `rideBike` | side | pedalling steadily with the hands on the bars: the trunk, and the crank's angle (`crank`, 0 = near thigh at its highest) that the feet follow (`Z.rider` in `videos/hymen/sketch/draw3.js`) | 12.0 s |
+| `handHeart` | front | the hand rises and rests on the heart (from about .8 s, then holds) | 3.2 s |
+| `worryHands` | front | both hands rub each other at the waist, nervous | 7.6 s |
+| `laughClasp` | front | hands clasped low, the head goes back laughing (1.4 to 1.9 s) | 2.8 s |
+| `comfortHer` | front | a seated husband: one arm round his wife, the other hand on her arm | 5.4 s |
 
 `mocap.js` keeps every wrist inside what a real wrist does (the landmarks of a hand that points at the camera give any angle), lets
 a hanging hand follow its arm, and smooths the series, so a hand never snaps round.

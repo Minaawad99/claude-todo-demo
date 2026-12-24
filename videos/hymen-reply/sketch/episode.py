@@ -3,7 +3,7 @@
 CFG = {
     "title": "منورين يا رجالة… ليلة فرحك، هتعمل إيه؟",
     "category": "صحة",
-    "libs": ["../../hymen/sketch/draw.js", "../../hymen/sketch/draw3.js", "draw-reply.js"],
+    "libs": ["../../hymen/sketch/draw.js", "../../hymen/sketch/draw3.js", "draw-reply.js", "comment-box.js"],
     "chunk": 3.5,
     "intro_lines": 0, "summary": 99, "cta": 99,
     "outro": "",
