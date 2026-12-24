@@ -1,8 +1,8 @@
 """The hook needs a silent beat after line 0 (the bullet goes in, blood collects, he groans) before «والدكتور نضّف الجرح».
 Opens it in voice.wav and moves every later line in timing.js by the same amount. Run once, after map_timing.py:
-  python3 gap.py [seconds of silence wanted between line 0 and line 1 = 4.1]"""
+  python3 gap.py [seconds of silence wanted between line 0 and line 1 = 4.8]"""
 import json, re, sys, wave
-want = float(sys.argv[1]) if len(sys.argv) > 1 else 4.1
+want = float(sys.argv[1]) if len(sys.argv) > 1 else 4.8
 T = json.loads(re.search(r"= (\{.*\});", open("timing.js").read(), re.S).group(1)); L = T["lines"]
 add = round(want - (L[1]["start"] - L[0]["end"]), 2)
 if add <= 0.02: sys.exit("the gap is already there")

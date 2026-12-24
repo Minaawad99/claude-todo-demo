@@ -19,7 +19,7 @@ function len(a, b) { return startOf(b) - startOf(a); }
 
 // ════ the hook, one continuous take, on the voice's clock ════
 var HT = HOOK.T, E0 = LN[0].end, S1 = LN[1].start, S2 = LN[2].start, S3 = LN[3].start;
-var VH = E0 * .47, VC = E0 - .3, VM = S1 - 1.55;                                               // the hit («ورصاصة طايشة»), the hit seen close («رجلك»), back on the man
+var VH = E0 * .47, VC = E0 + .3, VM = S1 - 1.55;                                               // the hit («ورصاصة طايشة»), the hit seen close («رجلك»), back on the man
 function hookClock(t) { return t < VH ? HT.H + (t - VH) : t < VC ? lerp(HT.H, HT.HIT2, (t - VH) / (VC - VH)) : lerp(HT.HIT2, HT.OUT, clamp((t - VC) / (VM - VC))); }
 function tHook(h) { return h < HT.H ? VH + h - HT.H : h < HT.HIT2 ? lerp(VH, VC, (h - HT.H) / (HT.HIT2 - HT.H)) : lerp(VC, VM, (h - HT.HIT2) / (HT.OUT - HT.HIT2)); }
 var F1 = LN[1].start + (LN[1].end - LN[1].start) * .39, F2 = LN[1].start + (LN[1].end - LN[1].start) * .74;   // «وساب الرصاصة», «وقالك روّح»
@@ -71,7 +71,7 @@ function clock5(k, t) { var S = "", i, x = 320, y = 400, r = 215, a = k * Math.P
   S += '<path d="M320 400 V' + (y - r + 6) + ' A' + (r - 6) + ' ' + (r - 6) + ' 0 0 1 ' + f(x + Math.sin(a) * (r - 6)) + ' ' + f(y - Math.cos(a) * (r - 6)) + ' Z" fill="#b5162a" opacity=".85"/>';
   for (i = 0; i < 60; i++) { var b = i * Math.PI / 30, l = i % 5 ? 10 : 24; S += '<path d="M' + f(x + Math.sin(b) * (r - 10)) + ' ' + f(y - Math.cos(b) * (r - 10)) + ' L' + f(x + Math.sin(b) * (r - 10 - l)) + ' ' + f(y - Math.cos(b) * (r - 10 - l)) + '" stroke="' + INKC + '" stroke-width="' + (i % 5 ? 2 : 5) + '"/>'; }
   S += AK.line([[x - Math.sin(a) * 34, y + Math.cos(a) * 34], [x + Math.sin(a) * (r - 40), y - Math.cos(a) * (r - 40)]], INKC, 9) + AK.line([[x, y], [x + Math.sin(t * 3) * (r - 60), y - Math.cos(t * 3) * (r - 60)]], RD, 3.4) + '<circle cx="320" cy="400" r="13" fill="' + INKC + '"/><path d="M140 250 A230 230 0 0 1 250 184" stroke="#fff" stroke-width="7" fill="none" opacity=".5" stroke-linecap="round"/>'; return S; }
-sh([8, 3], HOLD, function (u, d, t) { return clock5(at(u, .05, .9), t) + tagP(320, 716, Math.round(5 * at(u, .05, .9)) + " دقايق", RD, 54, at(u, 0, .35)); });
+sh([8, 3], HOLD, function (u, d, t) { return clock5(at(u, .05, .55), t) + tagP(320, 716, Math.round(5 * at(u, .05, .5)) + " دقايق", RD, 54, at(u, 0, .35)); });
 // 9 · press with a clean cloth, both hands, all your strength, and don't let go until the ambulance comes
 sh(9, HOLD, function (u, d, t) { return GK.press({ c: 0, h: 0, b: 1 }) + G('translate(0 ' + f(10 * Math.sin(t * 6)) + ')', up(at(u, .1, .3), SC.arrow([[276, 40], [276, 210]], 26, OR))) + tagP(500, 700, "\u00a0اضغط\u00a0", OR, 46, at(u, .1, .35)); });
 sh([9, 1], HOLD, function (u) { return GK.press({ c: at(u, 0, .55), h: 0, b: 1, stain: .5 * at(u, .5, .6) }); });
@@ -159,7 +159,7 @@ sh(22, HOLD, function (u, d, t) { return GK.fall({ k: .02 }) + qm(320, 330, at(u
 sh([22, 1], HOLD, function (u, d, t) { return GK.fall({ k: sky(t) }); });
 sh([22, 2], HOLD, function (u, d, t) { return GK.fall({ k: sky(t) }); });
 sh([22, 3], HOLD, function (u, d, t) { var k = at(u, .1, 1.1); return GK.fall({ k: sky(t) }) + popR(126, 150, at(u, 0, .35), GK.dial(126, 150, 92, .06 + .7 * k)) + tagP(136, 292, (k < 1 ? "" : "+") + Math.round(200 * k) + " كم/س", RD, 30, at(u, .1, .35)); });
-sh([22, 4], HOLD, function (u, d) { return GK.skull({ k: clamp(u / 1.3) }) + up(at(u, 1.1, .3), SC.lab(470, 392, 500, 230, "عضم الجمجمة", INKC, 36)); });
+sh([22, 4], HOLD, function (u, d) { return GK.skull({ k: clamp(u / 1.1) }) + up(at(u, .8, .25), SC.lab(470, 392, 500, 230, "عضم الجمجمة", INKC, 36)); });
 
 // ════ the summary card's four pictures ════
 SCENE.outro = function (svg, u, t) { window.__t = t;

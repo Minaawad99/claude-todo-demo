@@ -22,13 +22,13 @@ const tear = (t0, t1, n, g) => { for (let i = 0; i < n; i++) a(t0 + (t1 - t0) * 
 
 
 // ── the hook: the same clock as shots.js (HOOK.T: H 1.15, HIT2 3.0, OUT 8.1) ──
-const E0 = T[0].end, S1 = L(1), VH = E0 * .47, VC = E0 - .3, VM = S1 - 1.55, hk = h => VC + (h - 3) / 5.1 * (VM - VC);   // h = the hook's own second inside the leg
+const E0 = T[0].end, S1 = L(1), VH = E0 * .47, VC = E0 + .3, VM = S1 - 1.55, hk = h => VC + (h - 3) / 5.1 * (VM - VC);   // h = the hook's own second inside the leg
 const F1 = S1 + (T[1].end - S1) * .39, F2 = S1 + (T[1].end - S1) * .74;
 a(VH - .2, 'whoosh', 0.7, 0.3); a(VH, 'thud', 2.0); a(VH + .02, 'snip', 0.6); rec(VH + .1, 'pain-grunt', 1.1, 0, 0.3, false);   // the hit
 a(VH + .55, 'whoosh', 0.5, 0.7);                                                                          // the camera goes in on the leg
 a(VC, 'thud', 2.4); a(VC + .02, 'snip', 1.0); rec(VC + .06, 'pain-cry', 1.4, 0, 0.92, false);             // it goes through the cloth, he cries out
-tear(hk(3.6), hk(5.6), 26, 2.6); a(hk(4.0), 'thud', 1.6); a(hk(5.7), 'bump', 0.7);                        // fibres snap, the muscle is blown open, it stops by the bone
-[6.0, 6.5, 7.0, 7.6].forEach(h => a(hk(h), 'drip', 0.9)); a(hk(6.1), 'heart', 1.6); a(hk(7.4), 'heart', 1.6);   // blood collects round it
+tear(hk(3.6), hk(5.6), 30, 7); a(hk(3.6), 'creak', 1.6, 1.0); a(hk(4.0), 'thud', 5); a(hk(4.05), 'squeeze', 0.9, 0.7); a(hk(5.0), 'slosh', 1.0, 0.7); a(hk(5.7), 'bump', 2.5);                        // fibres snap, the muscle is blown open, it stops by the bone
+[6.0, 6.5, 7.0, 7.6].forEach(h => a(hk(h), 'drip', 2.4)); a(hk(6.1), 'heart', 5); a(hk(7.4), 'heart', 5); a(hk(6.3), 'slosh', 0.9, 1.1);   // blood collects round it
 a(VM - .05, 'whoosh', 0.5, 0.6); rec(VM + .12, 'pain-groan', 1.1, 0, 1.1, false);                          // back out: he grips his thigh and groans
 paper(S1 - .1); a(S1 + .35, 'wipe', 0.35); a(S1 + .95, 'wipe', 0.3);                                       // the wound is wiped
 a(F1, 'whoosh', 0.3, 0.6); a(F1 + .45, 'ping', 0.35); a(F2, 'whoosh', 0.25, 0.6); a(F2 + .2, 'pop', 0.35);   // the film, «روّح!»
@@ -48,7 +48,7 @@ lab(P(5, 1) + .15); lab(P(5, 2) + .15); lab(P(5, 2) + .5); lab(P(5, 2) + .9);   
 lab(L(6) + .15); a(P(6, 1), 'squeeze', 0.35, 0.7); a(P(6, 1) + .05, 'thud', 1.2); a(P(6, 2) + .1, 'thud', 1.4); a(P(6, 2) + .12, 'whoosh', 0.35, 0.4); a(P(6, 3) + .35, 'plunk', 1.0);   // pushed out, back, the brick
 a(L(7) + .15, 'pop', 0.3); a(P(7, 1), 'whoosh', 0.25, 0.8); a(P(7, 1) + .3, 'heart', 1.0);
 a(L(8) + .1, 'drip', 0.9); a(L(8) + .45, 'drip', 0.8); a(P(8, 1) + .5, 'whoosh', 0.25, 0.9); a(P(8, 1) + .5, 'snip', 0.9); a(P(8, 1) + .75, 'heart', 1.4); a(P(8, 1) + 1.5, 'heart', 1.4); a(P(8, 2) + .4, 'heart', 1.2);   // the artery
-rec(P(8, 3), 'clock-ticking', 0.55, 0, Math.min(1.6, L(9) - P(8, 3) - .05), 0.8, 'tick', 0.3); ding(P(8, 3) + .75);
+rec(P(8, 3), 'clock-ticking', 0.55, 0, Math.min(1.6, L(9) - P(8, 3) - .05), 0.8, 'tick', 0.3); ding(P(8, 3) + .5);
 a(L(9) + .15, 'pop', 0.35); paper(P(9, 1) + .3); a(P(9, 2) + .4, 'bump', 0.7); a(P(9, 3) + .1, 'squeeze', 0.3, 0.8); a(P(9, 3) + .3, 'creak', 0.3, 0.8); a(P(9, 4) + .08, 'pop', 0.35);
 a(P(9, 5) + .1, 'bell', 0.3); a(P(9, 5) + .45, 'bell', 0.3); a(P(9, 5) + .1, 'idle', 0.3, 1.2);            // 123 rings, the ambulance pulls in
 a(L(10) + .1, 'whoosh', 0.25); a(L(10) + .9, 'pop', 0.3); for (let k = 2.2; L(10) + k < L(11) - .1; k += 1.1) a(L(10) + k, 'pop', 0.35);   // link hook
@@ -64,7 +64,7 @@ a(L(19) + .7, 'drop', 0.4); lab(P(19, 1) + .15); lab(P(19, 1) + .6); a(P(19, 2) 
 paper(L(20) + .1); for (let k = 0; k < 6; k++) a(L(20) + .35 + k * .14, 'tick', 0.16); a(P(20, 1) + .1, 'fill', 0.2, 1.0); ding(P(20, 1) + 1.0); a(P(20, 3) + .08, 'pop', 0.3); scribble(P(20, 3) + .42);
 [1, 2, 3].forEach(j => paper(P(21, j)));
 a(L(22) + .15, 'pop', 0.3); a(P(22, 1), 'whoosh', 0.45, 0.9); a(P(22, 2) + .3, 'whoosh', 0.3, 1.0); a(P(22, 3) + .1, 'ping', 0.25); a(P(22, 3) + .3, 'whoosh', 0.45, 1.1); ding(P(22, 3) + 1.15);
-a(P(22, 4) + .3, 'whoosh', 0.5, 0.5); a(P(22, 4) + .68, 'thud', 2.0); a(P(22, 4) + .7, 'snip', 0.8); lab(P(22, 4) + 1.15);   // through the bone
+a(P(22, 4) + .15, 'whoosh', 0.5, 0.5); a(P(22, 4) + .57, 'thud', 2.0); a(P(22, 4) + .59, 'snip', 0.8); lab(P(22, 4) + .85);   // through the bone
 
 fs.writeFileSync(__dirname + '/cues.json', JSON.stringify({ bed: false, cues: c }, null, 1));
 console.log(c.length + ' cues; recorded: ' + ['pain-cry', 'pain-groan', 'pain-grunt', 'swipe', 'paper', 'pencil-scribble', 'ding', 'clock-ticking'].filter(where).join(', '));

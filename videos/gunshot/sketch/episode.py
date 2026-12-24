@@ -4,6 +4,7 @@ CFG = {
     "category": "جسمك",
     "libs": ["../../_templates/link-hook/hook.js", "../../lash-curler/sketch/draw.js", "../../ankle-sprain/sketch/draw.js", "../../ankle-sprain/sketch/draw2.js", "../../ankle-sprain/sketch/sc.js", "draw.js", "draw2.js", "draw3.js", "draw4.js", "hook.js"],
     "chunk": 3.5,
+    "snap": True,
     "intro_lines": 3,
     "outro": '<div class="q">ليه الدكتور بيسيب الرصاصة؟<span class="en">Why does the doctor leave the bullet in?</span></div><div class="art"><svg id="outroArt" viewBox="0 0 600 280"></svg></div>'
              '<div class="leg"><span><b>1</b>النفق</span><span><b>2</b>الضغط</span><span><b>3</b>الكيس</span><span><b>4</b>الندبة</span></div>'

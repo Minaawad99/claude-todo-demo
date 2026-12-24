@@ -1,4 +1,4 @@
-window.CHUNKS = [[0.0, 0.4894], [0.0, 0.4118, 0.7843], [0.0, 0.6], [0.0, 0.4194], [0.0, 0.6364], [0.0, 0.3167, 0.5833], [0.0, 0.2532, 0.3924, 0.6456], [0.0, 0.5667], [0.0, 0.1404, 0.5088, 0.807], [0.0, 0.1685, 0.3258, 0.4944, 0.618, 0.7753], [0.0, 0.5], [0.0, 0.35, 0.725], [0.0, 0.2222, 0.358, 0.642, 0.7901], [0.0, 0.1961, 0.5686], [0.0, 0.3226, 0.6129, 0.8387], [0.0, 0.1778, 0.3556, 0.5222, 0.5667, 0.8444], [0.0, 0.2308, 0.4308, 0.8], [0.0, 0.52], [0.0, 0.2286, 0.4143, 0.6286, 0.8], [0.0, 0.2235, 0.5294, 0.6824, 0.8588], [0.0, 0.2466, 0.5205, 0.7123], [0.0, 0.2273, 0.4697, 0.6818], [0.0, 0.0833, 0.3519, 0.537, 0.8148], [0.0, 0.5897], [0.0, 0.6304]];
+window.CHUNKS = [[0.0, 0.4894], [0.0, 0.4028, 0.8056], [0.0, 0.6067], [0.0, 0.5443], [0.0, 0.6364], [0.0, 0.3294, 0.5911], [0.0, 0.2618, 0.4057, 0.7349], [0.0, 0.5667], [0.0, 0.2892, 0.52, 0.8114], [0.0, 0.1195, 0.2781, 0.4138, 0.6278, 0.7811], [0.0, 0.6011], [0.0, 0.4976, 0.7874], [0.0, 0.2207, 0.3556, 0.7022, 0.8254], [0.0, 0.2857, 0.6167], [0.0, 0.3641, 0.6412, 0.8865], [0.0, 0.1495, 0.299, 0.4804, 0.6022, 0.8571], [0.0, 0.2273, 0.5273, 0.8339], [0.0, 0.52], [0.0, 0.2347, 0.4701, 0.664, 0.8191], [0.0, 0.2046, 0.5363, 0.687, 0.8609], [0.0, 0.2331, 0.492, 0.7351], [0.0, 0.2328, 0.4779, 0.6867], [0.0, 0.1209, 0.3595, 0.5239, 0.7953], [0.0, 0.5897], [0.0, 0.6304]];
 /* «إيه الحكاية؟» — «الرسم الهندسي» drawing helpers. build.py puts this file in front of the episode's shots.js, so every
    name here is in scope for the shots. The panel world is 640×786 (portrait, the panel's own aspect); a shot's camera
    [cx, cy, zoom] picks what is in view. Everything is redrawn every frame from t, so the render is deterministic.
@@ -236,7 +236,7 @@ function len(a, b) { return startOf(b) - startOf(a); }
 
 // ════ the hook, one continuous take, on the voice's clock ════
 var HT = HOOK.T, E0 = LN[0].end, S1 = LN[1].start, S2 = LN[2].start, S3 = LN[3].start;
-var VH = E0 * .47, VC = E0 - .3, VM = S1 - 1.55;                                               // the hit («ورصاصة طايشة»), the hit seen close («رجلك»), back on the man
+var VH = E0 * .47, VC = E0 + .3, VM = S1 - 1.55;                                               // the hit («ورصاصة طايشة»), the hit seen close («رجلك»), back on the man
 function hookClock(t) { return t < VH ? HT.H + (t - VH) : t < VC ? lerp(HT.H, HT.HIT2, (t - VH) / (VC - VH)) : lerp(HT.HIT2, HT.OUT, clamp((t - VC) / (VM - VC))); }
 function tHook(h) { return h < HT.H ? VH + h - HT.H : h < HT.HIT2 ? lerp(VH, VC, (h - HT.H) / (HT.HIT2 - HT.H)) : lerp(VC, VM, (h - HT.HIT2) / (HT.OUT - HT.HIT2)); }
 var F1 = LN[1].start + (LN[1].end - LN[1].start) * .39, F2 = LN[1].start + (LN[1].end - LN[1].start) * .74;   // «وساب الرصاصة», «وقالك روّح»
@@ -288,7 +288,7 @@ function clock5(k, t) { var S = "", i, x = 320, y = 400, r = 215, a = k * Math.P
   S += '<path d="M320 400 V' + (y - r + 6) + ' A' + (r - 6) + ' ' + (r - 6) + ' 0 0 1 ' + f(x + Math.sin(a) * (r - 6)) + ' ' + f(y - Math.cos(a) * (r - 6)) + ' Z" fill="#b5162a" opacity=".85"/>';
   for (i = 0; i < 60; i++) { var b = i * Math.PI / 30, l = i % 5 ? 10 : 24; S += '<path d="M' + f(x + Math.sin(b) * (r - 10)) + ' ' + f(y - Math.cos(b) * (r - 10)) + ' L' + f(x + Math.sin(b) * (r - 10 - l)) + ' ' + f(y - Math.cos(b) * (r - 10 - l)) + '" stroke="' + INKC + '" stroke-width="' + (i % 5 ? 2 : 5) + '"/>'; }
   S += AK.line([[x - Math.sin(a) * 34, y + Math.cos(a) * 34], [x + Math.sin(a) * (r - 40), y - Math.cos(a) * (r - 40)]], INKC, 9) + AK.line([[x, y], [x + Math.sin(t * 3) * (r - 60), y - Math.cos(t * 3) * (r - 60)]], RD, 3.4) + '<circle cx="320" cy="400" r="13" fill="' + INKC + '"/><path d="M140 250 A230 230 0 0 1 250 184" stroke="#fff" stroke-width="7" fill="none" opacity=".5" stroke-linecap="round"/>'; return S; }
-sh([8, 3], HOLD, function (u, d, t) { return clock5(at(u, .05, .9), t) + tagP(320, 716, Math.round(5 * at(u, .05, .9)) + " دقايق", RD, 54, at(u, 0, .35)); });
+sh([8, 3], HOLD, function (u, d, t) { return clock5(at(u, .05, .55), t) + tagP(320, 716, Math.round(5 * at(u, .05, .5)) + " دقايق", RD, 54, at(u, 0, .35)); });
 // 9 · press with a clean cloth, both hands, all your strength, and don't let go until the ambulance comes
 sh(9, HOLD, function (u, d, t) { return GK.press({ c: 0, h: 0, b: 1 }) + G('translate(0 ' + f(10 * Math.sin(t * 6)) + ')', up(at(u, .1, .3), SC.arrow([[276, 40], [276, 210]], 26, OR))) + tagP(500, 700, "\u00a0اضغط\u00a0", OR, 46, at(u, .1, .35)); });
 sh([9, 1], HOLD, function (u) { return GK.press({ c: at(u, 0, .55), h: 0, b: 1, stain: .5 * at(u, .5, .6) }); });
@@ -376,7 +376,7 @@ sh(22, HOLD, function (u, d, t) { return GK.fall({ k: .02 }) + qm(320, 330, at(u
 sh([22, 1], HOLD, function (u, d, t) { return GK.fall({ k: sky(t) }); });
 sh([22, 2], HOLD, function (u, d, t) { return GK.fall({ k: sky(t) }); });
 sh([22, 3], HOLD, function (u, d, t) { var k = at(u, .1, 1.1); return GK.fall({ k: sky(t) }) + popR(126, 150, at(u, 0, .35), GK.dial(126, 150, 92, .06 + .7 * k)) + tagP(136, 292, (k < 1 ? "" : "+") + Math.round(200 * k) + " كم/س", RD, 30, at(u, .1, .35)); });
-sh([22, 4], HOLD, function (u, d) { return GK.skull({ k: clamp(u / 1.3) }) + up(at(u, 1.1, .3), SC.lab(470, 392, 500, 230, "عضم الجمجمة", INKC, 36)); });
+sh([22, 4], HOLD, function (u, d) { return GK.skull({ k: clamp(u / 1.1) }) + up(at(u, .8, .25), SC.lab(470, 392, 500, 230, "عضم الجمجمة", INKC, 36)); });
 
 // ════ the summary card's four pictures ════
 SCENE.outro = function (svg, u, t) { window.__t = t;
