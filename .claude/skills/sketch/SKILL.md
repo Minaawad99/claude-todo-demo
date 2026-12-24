@@ -91,7 +91,7 @@ and fix them.
 ## 1. Script → `videos/<slug>/script.txt`
 
 **Length:** about 25–27 lines and 230–260 words (the faster «الليزر» pace: 238 words came out 1:25 after tightening).
-Captions in short chunks: `"chunk": 3.5` in `CFG`, and `SPLIT` for any chunk over 4 words.
+Captions in short chunks: `"chunk": 3.5` in `CFG`, and `SPLIT` for any chunk over 4 words. Add `"snap": True` so a chunk after a comma or a full stop starts exactly where the narrator starts again (reads `voice.wav`; first used in `videos/gunshot/`).
 
 **The fixed spine:**
 1. **Hook:** a fact from the viewer's own life, then its contradiction, spoken to «you», over 2–3 lines. These lines are
