@@ -224,5 +224,5 @@ function lockDoor(o) {   // the whole hook, in the photo's units (419 × 626); o
   return g;
 }
 return { DEFS: DEFS, C: { INK: INK, ORANGE: ORANGE, BLUE: BLUE, OLIVE: OLIVE, PAPER: PAPER, BLOOD: BLOOD, BLOODD: BLOODD, BLOODL: BLOODL }, f: f, clamp: clamp, lerp: lerp, ss: ss, rnd: rnd, now: now, CR: CR, polyD: polyD, shape: shape, line: line, clipTo: clipTo, clipD: clipD, hatchBand: hatchBand, vol: vol, volD: volD, solid: solid, solidD: solidD, G: G, place: place, rect: rect, circ: circ, ell: ell, rep: rep, sample: sample, limb: limb, arcPts: arcPts,
-  lockDoor: lockDoor, padlock: padlock, planks: planks, stud: stud, chainRun: chainRun };
+  lockDoor: lockDoor, padlock: padlock, planks: planks, stud: stud, chainRun: chainRun, linkFace: linkFace, linkEdge: linkEdge };
 })();
