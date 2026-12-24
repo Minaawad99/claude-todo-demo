@@ -23,3 +23,17 @@ scar) was watched for the subject only; no drawing copied.
   70–80 % after 3 months: https://www.amboss.com/us/knowledge/Wound_healing
 - Bullets shot into the air fall at more than 200 ft/s (about 220 km/h), enough to go through the skull (CDC, MMWR 2004):
   https://www.cdc.gov/mmwr/preview/mmwrhtml/mm5350a2.htm
+
+## Pictures the drawings were made from (looked at and traced, never shown)
+- Knee, front cut (bones, cartilage, menisci, cruciate and side ligaments) and the white band on the outer thigh: licensed stock
+  previews (Magnific / Freepik library). Thigh muscles and the femoral artery: Gray's Anatomy (1918) plates 430 and 550, public domain.
+- Pistol bullet, bruises, a swollen thigh, a street wedding with khayamiya hangings, an ambulance van from the side, X-ray films
+  of the leg: licensed stock previews (same library).
+
+## Movement (measured from real footage with videos/_templates/people/mocap, never shown)
+- `legHit`: Magnific footage 1681746, seconds 5.0–8.6. `holdThigh`: Magnific footage 4581372, seconds 6.2–12.2.
+
+## Kept true in the drawings
+- The bullet enters above the knee, cuts the white band and the muscle's fibres and stops in the muscle beside the thigh bone; the
+  knee's ligaments stay whole (a bullet in the joint would have to come out, line 15 of the script).
+- The stretch round a pistol bullet is small. No weapon and no shooter is shown.

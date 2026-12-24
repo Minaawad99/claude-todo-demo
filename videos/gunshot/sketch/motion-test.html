@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#eee5d0}svg{display:block}</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="640" height="786" viewBox="0 0 640 786"></svg>
+<script src="../../_templates/people/person.js"></script><script src="../../_templates/people/mocap/mocap.js"></script><script src="../../_templates/people/mocap/clips.js"></script>
+<script src="../../ankle-sprain/sketch/draw.js"></script><script src="../../ankle-sprain/sketch/draw2.js"></script><script src="../../ankle-sprain/sketch/sc.js"></script>
+<script src="draw.js"></script><script src="draw2.js"></script><script src="draw3.js"></script><script src="draw4.js"></script><script src="hook.js"></script>
+<script>
+window.DUR = HOOK.T.END;
+window.draw = function (t) { window.__t = t; document.getElementById("s").innerHTML = AK.DEFS + GK.DEFS + '<rect width="640" height="786" fill="#eee5d0"/>' + HOOK.frame(t); };
+</script></body></html>

@@ -101,7 +101,8 @@ PERSON.front({ ..., outfit: { top: "shirt", tie: true, over: "labcoat", hat: nul
 - **Presets** (`PERSON.outfits`): `home` (sweater, socks; the default), `casual` (T-shirt, shoes), `office` (shirt and tie),
   `doctor` (shirt, tie, lab coat), `worker` (T-shirt, hi-vis vest, hard hat, boots), `pilot` (white shirt, tie, epaulettes,
   pilot's cap), `chef` (shirt, apron, cap), `scrubs` (a dentist's or nurse's scrubs: V neck, short sleeves, chest
-  pocket, scrub trousers; added for a dental clinic ad). See them all, front and side: `videos/person-demo/outfits.html`.
+  pocket, scrub trousers; added for a dental clinic ad), `suit` (a two-button jacket with notched lapels, a pocket square and a
+  tie, or `bow: true` for a bow tie; weddings, offices; added for «الرصاصة اللي بتفضل جواك»). See them all, front and side: `videos/person-demo/outfits.html`.
 - **A woman** (added for «الليزر», approved by the user): `woman` (rose sweater, jeans) and `womanCasual` (T-shirt). The
   same joints; `hair: "long"` (wavy hair over the shoulders, a side parting, a fringe) and `fem: true` (lashes, tinted lips,
   blush, softer shoulders, a waist, the bust, wider hips and seat, front and side), which work with any outfit, e.g.
@@ -112,7 +113,7 @@ PERSON.front({ ..., outfit: { top: "shirt", tie: true, over: "labcoat", hat: nul
   (white lab coat over a shirt, dusty-blue scarf) and `womanHijab` (sweater, beige scarf).
 - **The parts:**
   - `top`: `sweater`, `tshirt` (bare forearms), `shirt` (collar, buttons, pocket, cuffs);
-  - `over`: `labcoat`, `vest`, `apron`, `xray` (a lead X-ray apron, teal; colours `xray`, `xrayD`);
+  - `over`: `suit`, `labcoat`, `vest`, `apron`, `xray` (a lead X-ray apron, teal; colours `xray`, `xrayD`);
   - `tie`, `epaulettes`, `vneck` and `pocket` (scrubs);
   - `hat`: `hardhat`, `cap`, `pilot`;
   - `feet`: `socks`, `shoes`, `boots`;
@@ -184,7 +185,9 @@ real person filmed doing it, never guessed. Before drawing the scene:
    `ENVDIR/bin/python -I mocap/extract.py clip.mp4 OUTDIR t0 t1` reads the 33 joints in 3D. **Look at `OUTDIR/clip_check.png`**:
    the skeleton must sit on the body, or take another clip.
 4. `ENVDIR/bin/python mocap/retarget.py OUTDIR/clip.json name front|side t0 t1 mocap/clips.js` adds it to the shared clips (commit
-   it, so every later episode has it).
+   it, so every later episode has it). For someone who **bends or drops the head**, add a seventh argument: `world` (from the 3D joints)
+   or `img` (from the picture; better when the trunk folds toward the camera). The clip then also carries the bend (`trunk`), the
+   head's drop (`head.drop`) and the hands measured from the hips, and `pose()` returns them.
 5. In the scene: `MOCAP.pose("eatSofa", t, ["relaxed", "relaxed"])` gives `{lean, head, arms}` for `PERSON.front()`, and
    `{lean, arms}` for `PERSON.side()` with a side clip. The sketch, animation, law and story-2d builds load it already; any other page adds
    `mocap/mocap.js` and `mocap/clips.js` after `person.js`.
@@ -204,6 +207,10 @@ Lying down has no clip yet.
 | `reachFridge` | side | walks up and reaches forward at chest height | 1.7 s |
 | `oneLeg` | front | lifts a knee, holds it with both hands and balances on the other leg (with legs) | 6.4 s |
 | `walk` | side | one real stride, averaged over six (Magnific footage 4288128), both legs, arms and trunk, looping | 1.4 s |
+| `legHit` | front | struck in the leg: the hands fly down, the trunk folds, the knee gives (Magnific footage 1681746; the feet are cropped, so take the legs from elsewhere) | 3.6 s |
+| `holdThigh` | front | bent over, both hands round the right thigh, then slowly straightening (with legs; Magnific footage 4581372). Played backwards he bends and grabs it: `GK.man()` in `videos/gunshot/sketch/draw2.js` | 6.0 s |
 
 In `front()` an arm takes `elRel: [dx, dy]` (from the shoulder) or `elTo: [x, y]`: the elbow is then given, and the arm may be
-shorter than its full length because it points toward the viewer.
+shorter than its full length because it points toward the viewer. For a person bent toward us: `trunk` (below 1, the trunk looks
+shorter), `head.drop` (0..1), and arms given from the hips with `hip: [dx, dy]` / `elHip: [dx, dy]`. `overLegs: function (joints)` returns SVG laid
+on the trousers but under the jacket and the hands (a stain, a bandage).

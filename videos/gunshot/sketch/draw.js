@@ -61,7 +61,7 @@ function muscle(reg, o) {
     } else S += strand(Q.map(function (p, j) { p = push(p, cav, hd); if (tn && o.cut) { var d = Math.hypot(p[0] - T1[0], p[1] - T1[1]); } return p; }), w, c, i, false);
   }
   S += ends; if (o.ends) o.ends.push(tips); else S += tips;
-  return clipTo(PP(reg).map(function (p) { return push(p, cav, hd); }), '<rect x="-40" y="-60" width="760" height="920" fill="#6d211d"/>' + S + '<path d="' + CR(PP(reg), true) + '" fill="none" stroke="#3a0d0b" stroke-width="16" opacity=".45" filter="url(#gkb8)"/>') + '<path d="' + CR(PP(reg).map(function (p) { return push(p, cav, hd); }), true) + '" fill="none" stroke="#f0d8cf" stroke-width="3" opacity=".75"/><path d="' + CR(PP(reg).map(function (p) { return push(p, cav, hd); }), true) + '" fill="none" stroke="' + INK + '" stroke-width="1.5"/>';
+  return clipTo(PP(reg).map(function (p) { return push(p, cav, hd); }), '<rect x="-140" y="-460" width="960" height="1500" fill="#6d211d"/>' + S + '<path d="' + CR(PP(reg), true) + '" fill="none" stroke="#3a0d0b" stroke-width="16" opacity=".45" filter="url(#gkb8)"/>') + '<path d="' + CR(PP(reg).map(function (p) { return push(p, cav, hd); }), true) + '" fill="none" stroke="#f0d8cf" stroke-width="3" opacity=".75"/><path d="' + CR(PP(reg).map(function (p) { return push(p, cav, hd); }), true) + '" fill="none" stroke="' + INK + '" stroke-width="1.5"/>';
 }
 function along(p) { return ((p[0] - T0[0]) * Math.cos(TA) + (p[1] - T0[1]) * Math.sin(TA)) / Math.hypot(T1[0] - T0[0], T1[1] - T0[1]); }
 function side(p) { return -(p[0] - T0[0]) * Math.sin(TA) + (p[1] - T0[1]) * Math.cos(TA); }
@@ -99,7 +99,7 @@ function thighInside(o) {
   o = o || {}; var S = "", h = o.head || 0, cav = o.cav || 0, bl = o.blood || 0, i, t = now(), id = "gkti" + (++N), pu = function (p) { return push(p, cav, h); };
   var skin = PP(SKO).concat(PP(SKI).reverse()).map(pu), torn = cl(h * 4);
   // the leg's own body: skin, then fat
-  S += '<rect x="-40" y="-40" width="760" height="880" fill="#1c2436"/>' + (o.behind || "");
+  S += '<rect x="-500" y="-400" width="1700" height="1700" fill="#1c2436"/>' + (o.behind || "");
   S += '<path d="' + CR(skin, true, .9) + '" fill="#b8854a" stroke="' + INK + '" stroke-width="2"/>';
   var ci = '<rect x="-40" y="-40" width="760" height="880" fill="#d8a653"/>';
   var EN = [], skip = h > .02 ? function (q) { return Math.abs(side(q)) < 12 + 5 * R(q[0]) && along(q) < h + .02 && along(q) > -.2; } : null;
@@ -160,5 +160,5 @@ function cloth(h, pu) { var S = "", yh = 88.5, z; function seg(a, b) { var X = [
   (h > 0 ? [[-30, yh - 4], [yh + 4.2, 262]] : [[-30, 262]]).forEach(function (r, k) { var q = seg(r[0], r[1]); S += '<path d="' + CR(q, true, .85) + '" fill="' + WOOL + '" stroke="' + INK + '" stroke-width="2"/><path d="' + CR(q, true, .85) + '" fill="url(#gkwool)"/><path d="' + CR(q.slice(0, 15).map(function (p) { return [p[0] + 3, p[1]]; }), false) + '" stroke="' + WOOLL + '" stroke-width="2.4" fill="none" opacity=".7"/>'; });
   if (h > 0) { var c = P([at(SKO, yh), yh]), t = now(); for (z = 0; z < 26; z++) { var sg = z % 2 ? 1 : -1, y0 = c[1] + sg * (12 + 3 * R(z)), x0 = c[0] - 22 + R(z * 3) * 22 + 12, ln = 10 + 16 * R(z * 5); S += line([[x0, y0], [x0 + ln * .6, y0 - sg * (4 + 4 * R(z * 7))], [x0 + ln * (1 + .5 * R(z)), y0 - sg * (4 + 9 * R(z * 11)) + Math.sin(t * 2 + z)]], z % 3 ? "#3d5078" : "#8ea2c8", 1.5); } }
   return S; }
-return { DEFS: DEFS, P: P, PP: PP, track: track, TA: TA, T0: T0, T1: T1, thighInside: thighInside, bullet: bullet, sheet: sheet, muscle: muscle, fatCells: fatCells, vessel: vessel, at: at, push: push, along: along, side: side, SKO: SKO, SKI: SKI, ITB: ITB, WOOL: WOOL, WOOLD: WOOLD, WOOLL: WOOLL, now: now };
+return { DEFS: DEFS, P: P, PP: PP, track: track, TA: TA, T0: T0, T1: T1, thighInside: thighInside, bullet: bullet, sheet: sheet, muscle: muscle, fatCells: fatCells, vessel: vessel, at: at, push: push, along: along, side: side, SKO: SKO, SKI: SKI, ITB: ITB, WOOL: WOOL, WOOLD: WOOLD, WOOLL: WOOLL, now: now, SHAPES: { FEM: FEM, TIB: TIB, FIB: FIB, VL: VL, VM: VM } };
 })();
