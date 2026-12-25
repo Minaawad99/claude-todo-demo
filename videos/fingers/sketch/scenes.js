@@ -262,7 +262,7 @@ var HP = [0, 0, 330, 405], P3 = null;
 function shot3(start, state, labels) { shot(start, still(320, 393, 1), function () { return ""; }); SH.forEach(function (q) { if (q.a === startOf(start) && !q.d3) q.d3 = { state: state, lab: labels }; }); }
 var panel2d = SCENE.panel;
 SCENE.panel = function (A, B, t) { panel2d(A, B, t); var i = 0; while (i < SH.length - 1 && SH[i + 1].a <= t) i++; var c = SH[i], u = t - c.a, q = null, op = 1, lo = 1;
-  if (c.d3) { q = c; op = i && SH[i - 1].d3 ? 1 : ease(u / XF); lo = ease(u / XF); } else if (i && SH[i - 1].d3 && u < XF) { q = SH[i - 1]; lo = 1 - ease(u / XF * 1.6); }
+  if (c.d3) { q = c; op = i && SH[i - 1].d3 ? 1 : ease(u / XF); lo = ease(u / XF); } else if (i && SH[i - 1].d3 && ease(u / XF) < 1) { q = SH[i - 1]; lo = 1 - ease(u / XF * 1.6); }
   if (!P3) { P3 = document.createElementNS("http://www.w3.org/2000/svg", "svg"); P3.setAttribute("viewBox", "0 0 640 786"); P3.setAttribute("preserveAspectRatio", "xMidYMid slice"); A.parentNode.appendChild(P3); }
   if (!q) { P3.innerHTML = ""; if (C3 && C3.parentNode === A.parentNode) C3.style.visibility = "hidden"; return; }
   var v = t - q.a; if (table3d(A.parentNode, HP, q.d3.state(v, t))) { A.parentNode.insertBefore(C3, B); C3.style.visibility = "visible"; C3.style.opacity = op.toFixed(3); }
