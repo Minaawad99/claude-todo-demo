@@ -146,6 +146,8 @@ function pShade(pts, ws, col, s, k) {
 // tapering joints (45 / 30 / 25 %), each finger thinner at the tip with a nail; the thumb grows out of the palm's heel.
 function pHand(w, ang, kind, side, s, colors, palm) {
   var c = colors || PSN, ca = Math.cos(ang), sa = Math.sin(ang);
+  // outfit.colors.gloves: a rubber glove, any colour (doctor, cleaner): the same hand, no nails, a rolled cuff over the wrist
+  if (c.gloves) c = Object.assign({}, c, { skin: c.gloves, skinD: c.glovesD || "#3d7fae", skinL: c.glovesL || "#d5eefc", gloves: null, gloved: true });
   function P(x, y) { y *= side; return [w[0] + (x * ca - y * sa) * s, w[1] + (x * sa + y * ca) * s]; }
   // per finger: [spread angle (deg), curl 0..1]; then the thumb: [angle, curl]
   var F = { open: [[-15, 0], [-5, .02], [5, .04], [15, .06], [-60, 0]], relaxed: [[-7, .32], [-2, .38], [3, .44], [8, .52], [-36, .15]],
@@ -161,7 +163,7 @@ function pHand(w, ang, kind, side, s, colors, palm) {
     var r = pLimbDraw(lb, c.skin, s, "", 2.1);
     // joint creases across the finger, short and curved
     for (var k = 2; k <= 3; k++) { var p0 = pts[k], aa = Math.atan2(pts[k + 1][1] - pts[k - 1][1], pts[k + 1][0] - pts[k - 1][0]), hw = ws[k] * .32; r += '<path d="M' + f(P(p0[0] - Math.sin(aa) * hw, p0[1] + Math.cos(aa) * hw)[0]) + ' ' + f(P(p0[0] - Math.sin(aa) * hw, p0[1] + Math.cos(aa) * hw)[1]) + ' L' + f(P(p0[0] + Math.sin(aa) * hw, p0[1] - Math.cos(aa) * hw)[0]) + ' ' + f(P(p0[0] + Math.sin(aa) * hw, p0[1] - Math.cos(aa) * hw)[1]) + '" stroke="' + c.skinD + '" stroke-width="' + f(.8 * s) + '" opacity=".8"/>'; }
-    if (nail && curl < .6) { var t = pts[4], u = pts[3], na = Math.atan2(t[1] - u[1], t[0] - u[0]), nc = [t[0] - Math.cos(na) * 2.6, t[1] - Math.sin(na) * 2.6], q = P(nc[0], nc[1]);
+    if (nail && curl < .6 && !c.gloved) { var t = pts[4], u = pts[3], na = Math.atan2(t[1] - u[1], t[0] - u[0]), nc = [t[0] - Math.cos(na) * 2.6, t[1] - Math.sin(na) * 2.6], q = P(nc[0], nc[1]);
       r += '<ellipse cx="' + f(q[0]) + '" cy="' + f(q[1]) + '" rx="' + f(2.3 * s) + '" ry="' + f(wd * .3 * s) + '" transform="rotate(' + f((ang + side * na) * 180 / Math.PI) + ' ' + f(q[0]) + ' ' + f(q[1]) + ')" fill="' + c.skinL + '" stroke="' + c.skinD + '" stroke-width="' + f(.7 * s) + '"/>'; }
     return r;
   }
@@ -181,9 +183,11 @@ function pHand(w, ang, kind, side, s, colors, palm) {
   for (var j = 0; j < 2; j++) { aa += T0[1] * .6; cx += Math.cos(aa) * tl[j]; cy += Math.sin(aa) * tl[j]; tp.push([cx, cy]); tw.push([5.6, 4.9][j]); }
   var tlb = pLimb(tp.map(function (p) { return P(p[0], p[1]); }), tw.map(function (v) { return v * s; }), true);
   thumbSvg += thumbFront ? '<path d="' + tlb.fill + '" fill="' + c.skin + '" stroke="' + INK + '" stroke-width="' + f(2.1 * s) + '" stroke-linejoin="round"/>' : pLimbDraw(tlb, c.skin, s, "", 2.1);
-  if (!palm) { var nq = P(cx - Math.cos(aa) * 2.6, cy - Math.sin(aa) * 2.6); thumbSvg += '<ellipse cx="' + f(nq[0]) + '" cy="' + f(nq[1]) + '" rx="' + f(2.4 * s) + '" ry="' + f(1.7 * s) + '" transform="rotate(' + f((ang + side * aa) * 180 / Math.PI) + ' ' + f(nq[0]) + ' ' + f(nq[1]) + ')" fill="' + c.skinL + '" stroke="' + c.skinD + '" stroke-width="' + f(.7 * s) + '"/>'; }
+  if (!palm && !c.gloved) { var nq = P(cx - Math.cos(aa) * 2.6, cy - Math.sin(aa) * 2.6); thumbSvg += '<ellipse cx="' + f(nq[0]) + '" cy="' + f(nq[1]) + '" rx="' + f(2.4 * s) + '" ry="' + f(1.7 * s) + '" transform="rotate(' + f((ang + side * aa) * 180 / Math.PI) + ' ' + f(nq[0]) + ' ' + f(nq[1]) + ')" fill="' + c.skinL + '" stroke="' + c.skinD + '" stroke-width="' + f(.7 * s) + '"/>'; }
   out = thumbFront ? out.replace('{THUMB_BACK}', '') + thumbSvg : out.replace('{THUMB_BACK}', thumbSvg);
   out += '<path d="' + pPath([P(4, -7.5), P(8, -4), P(9, 1)], false) + '" stroke="' + c.skinD + '" stroke-width="' + f(.9 * s) + '" fill="none" opacity=".7"/>';
+  if (c.gloved) out += '<path d="' + pPath([P(3, -8.6), P(-6, -8.2), P(-15, -9.4), P(-17, -8.6), P(-17, 8.6), P(-15, 9.4), P(-6, 8.2), P(3, 8.8)], true) + '" fill="' + c.skin + '"/><path d="' + pPath([P(3, -8.6), P(-6, -8.2), P(-15, -9.4), P(-17, -8.6), P(-17, 8.6), P(-15, 9.4), P(-6, 8.2), P(3, 8.8)], false) + '" fill="none" stroke="' + INK + '" stroke-width="' + f(2 * s) + '" stroke-linejoin="round" stroke-linecap="round"/>' +
+    '<path d="' + pPath([P(-14, -9), P(-13, 0), P(-14, 9)], false) + '" stroke="' + c.skinD + '" stroke-width="' + f(1.3 * s) + '" fill="none"/><path d="' + pPath([P(-9, -6), P(-7, -2)], false) + pPath([P(-9, 5), P(-6, 2)], false) + pPath([P(-3, -6.4), P(-1, -3)], false) + '" stroke="' + c.skinD + '" stroke-width="' + f(1 * s) + '" fill="none" stroke-linecap="round" opacity=".8"/><path d="' + pPath([P(-12, -4.6), P(2, -4.4), P(16, -6)], false) + '" stroke="#fff" stroke-width="' + f(2.2 * s) + '" fill="none" stroke-linecap="round" opacity=".55"/>';
   return out;
 }
 // ── the head: centre hc, local units (head 52 tall, 37 wide); turn shifts the features for a three-quarter view ──
