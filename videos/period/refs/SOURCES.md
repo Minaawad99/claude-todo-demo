@@ -1,4 +1,6 @@
-# Sources for «الدورة الشهرية» (what happens in the body during a period)
+# Sources for «أيام الدورة» (what happens in the body during a period)
+
+An earlier episode covers the four phases and why a period comes late: `videos/period-cycle/` on branch `ccr-b105fc99-vbgn5s` (30 November 2026). This one is only about the bleeding days and the pain, and does not repeat its guest-and-bed comparison.
 
 Topic asked for by a follower. Checked on 25 December 2026 through web search summaries; the pages themselves could not be opened from the session.
 
