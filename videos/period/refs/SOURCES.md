@@ -53,7 +53,23 @@ The pelvis (4) uses the outline measured for `videos/birth/`. The molecules (9, 
 | Hands wringing the towel | 77f0bff5-bfe4-571c-8f6b-09391a3e55bf |
 | Water falling on soil, the falling drop | 60b4ac05-ebf4-5ff1-989e-1b77682aaff9, 88093fd8-7426-5057-bcc8-6601d9c2bf21, 8654df22-d775-414b-90f2-79f76e9cc3c4 |
 
-Wikimedia authors and licences still have to be read off the file pages before the caption is written; those under CC BY are credited there.
+Wikimedia authors and licences, read from the Commons API on 25 December 2026 (credited in `titles.md`):
+
+| File | By | Licence |
+|---|---|---|
+| 1028_Smooth_Muscle_Contraction | OpenStax | CC BY 4.0 |
+| 2904_Preembryonic_Development-02 | OpenStax College | CC BY 3.0 |
+| Blausen_0055_ArteryWallStructure | Blausen.com staff (2014), BruceBlaus | CC BY 3.0 |
+| Nokota_Horses_cropped | François Marchal, cropped by Dana boomer | CC BY-SA 3.0 |
+| Cat_August_2010-4 | Alvesgaspar | CC BY-SA 3.0 |
+| Cow_(Fleckvieh_breed)_Oeschinensee_Slaunger_2009-07-07 | Kim Hansen | CC BY-SA 3.0 |
+| Rhesus_Macaque2 | Shadow Ayush | CC BY-SA 4.0 |
+| Proliferative_phase_endometrium_--_high_mag, Endometrium_ocp_use3 | Nephron | CC BY-SA 3.0 |
+| Human_Ovary_with_Fully_Developed_Corpus_Luteum | Ed Uthman | CC BY-SA 2.0 |
+| 200mg_ibuprofen_tablets | Ragesoss | CC BY-SA 3.0 |
+| Everyday_maxipad | Gsvadds | CC BY-SA 4.0 |
+| Loeffel_03 | Traumrune | CC BY-SA 3.0 |
+| Ovary_Macaca_mulatta, MeasuringSpoons | Tulemo, Arkrishna | CC0, public domain |
 
 ## Sounds
 
