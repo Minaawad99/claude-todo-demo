@@ -6,7 +6,7 @@ Topic asked for by a follower. Checked on 25 December 2026 through web search su
 
 | Line | Fact | Source |
 |---|---|---|
-| 1–2 | The lining is shed and heals without a scar; repair starts from day 1 and the surface is closed by the time bleeding stops | https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9580659/ , https://www.frontiersin.org/journals/reproductive-health/articles/10.3389/frph.2021.779979/full |
+| 2 | The lining is shed and heals without a scar; repair starts from day 1 and the surface is closed by the time bleeding stops | https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9580659/ , https://www.frontiersin.org/journals/reproductive-health/articles/10.3389/frph.2021.779979/full |
 | 5 | A non-pregnant uterus is about 7.5 × 5 × 2.5 cm | https://radiopaedia.org/articles/uterus |
 | 6 | The lining is 1–4 mm during the period and up to 16 mm before the next one (some tables give 6–12, others 18) | https://radiopaedia.org/articles/endometrial-thickness , https://my.clevelandclinic.org/health/body/endometrium |
 | 8, 10–11 | Without a pregnancy progesterone falls; the spiral arteries tighten, the upper layer loses its blood and is shed. The exact order (arteries or enzymes first) is still debated | https://link.springer.com/article/10.1007/s11154-012-9225-5 , https://pubmed.ncbi.nlm.nih.gov/32031903/ |
@@ -54,3 +54,16 @@ The pelvis (4) uses the outline measured for `videos/birth/`. The molecules (9, 
 | Water falling on soil, the falling drop | 60b4ac05-ebf4-5ff1-989e-1b77682aaff9, 88093fd8-7426-5057-bcc8-6601d9c2bf21, 8654df22-d775-414b-90f2-79f76e9cc3c4 |
 
 Wikimedia authors and licences still have to be read off the file pages before the caption is written; those under CC BY are credited there.
+
+## Sounds
+
+Real recordings found for this episode, cut and levelled in `sfx/`. All allow commercial use in a video.
+
+| File | Sound | Source | By | Licence |
+|---|---|---|---|---|
+| px-towel | wet cloth wrung | https://pixabay.com/sound-effects/film-special-effects-wringing-of-a-wet-shirt-water-squeeze-sound-effect-360316/ | arunangshubanerjee | Pixabay |
+| px-pain | a low groan | https://pixabay.com/sound-effects/people-groan-104633/ | freesound_community (Reitanna) | Pixabay |
+| px-pill | a pill out of its blister | https://pixabay.com/sound-effects/household-remove-pill-from-blister-pack-347713/ | spinopel | Pixabay |
+| px-squelch | something soft and wet squeezed | https://pixabay.com/sound-effects/film-special-effects-wet-squelch-impact-352302/ | Universfield | Pixabay |
+| px-soil | water on soil | https://pixabay.com/sound-effects/film-special-effects-watering-with-a-watering-can-39121/ | freesound_community | Pixabay |
+| mk-horse, mk-cat, mk-cow | neigh, meow, moo | https://mixkit.co/free-sound-effects/ (Intense horse stallion neigh, Domestic cat hungry meow, Cow single moo) | Mixkit | Mixkit; the files are not in the repo |

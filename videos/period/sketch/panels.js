@@ -6,9 +6,9 @@ function arrow(a, b, col, w, bend) { var mx = (a[0] + b[0]) / 2 + (bend || 0), m
 var PAIN = { eyes: .12, brows: "worried", mouth: "frown", look: [0, .6] }, SOFT = { eyes: .5, brows: "neutral", mouth: "smile", look: [0, .3] };
 
 // 1 the hook: she folds over, and the lens opens onto the wound inside
-panel("كل شهر، جسمك بيفتح جرح جواه…", (function () { var t = tm("crampFold", 4.1), k = .55 + .45 * Math.sin(T0 * 5), w = PR.woman("crampFold", t, { x: 212, y: 560, s: 2.6, fine: true, face: PAIN }), hp = w.pose; return w.svg + PR.sweat(w.joints.head, 2.6) + PR.throb(212, hp.y - 42, 62) + PR.lens({ x: 438, y: 566, r: 196, fx: 212, fy: hp.y - 42, fr: 20, bg: "#f3d6c4" }, PR.womb({ x: 438, y: 574, s: .84, lin: 20, raw: 1, sq: .5 + .5 * Math.sin(T0 * 1.6), wave: (T0 * .4) % 1.4 - .2 }) + '<circle cx="438" cy="530" r="110" fill="url(#prGlow)" opacity="' + (.45 * k).toFixed(2) + '"/>'); })());
+panel("هي ليه الدورة بتوجع كده كل شهر؟", (function () { var t = tm("crampFold", 4.1), k = .55 + .45 * Math.sin(T0 * 5), w = PR.woman("crampFold", t, { x: 212, y: 560, s: 2.6, fine: true, face: PAIN }), hp = w.pose; return w.svg + PR.sweat(w.joints.head, 2.6) + PR.throb(212, hp.y - 42, 62) + PR.lens({ x: 438, y: 566, r: 196, fx: 212, fy: hp.y - 42, fr: 20, bg: "#f3d6c4" }, PR.womb({ x: 438, y: 574, s: .84, lin: 20, raw: 1, sq: .5 + .5 * Math.sin(T0 * 1.6), wave: (T0 * .4) % 1.4 - .2 }) + '<circle cx="438" cy="530" r="110" fill="url(#prGlow)" opacity="' + (.45 * k).toFixed(2) + '"/>'); })());
 // 2 the wound itself
-panel("وينزف كام يوم…", PR.wound({ x: 320, y: 330 }));
+panel("جسمك بيفتح جرح جواه، وينزف كام يوم…", PR.wound({ x: 320, y: 330 }));
 // 3 closed again, no scar
 panel("وبعدها يقفله من غير ولا ندبة", PR.wound({ x: 320, y: 330, open: ph(0, 1.6), heal: 1 }) + chip(320, 700, "ولا ندبة!", Q.TEAL));
 // 4 where: in the pelvis
