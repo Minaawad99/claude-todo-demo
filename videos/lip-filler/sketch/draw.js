@@ -44,7 +44,7 @@ function injecting(o) {
 // ── the hook: lower face, one gloved hand on the chin, the other pushing the filler in ── face units
 function hook(o) {
   o = o || {}; var P = o.plump == null ? .3 : o.plump, E = { x: 98, y: -58 - 30 * P }, d = o.depth == null ? 6 : o.depth, inn = clamp(d / 1.2), q = o.lw || 1, up = o.bulge == null ? 0 : o.bulge;
-  var fc = C.face({ plump: P, talk: o.talk, t: o.t, lw: q, bump: { x: 40, w: 66, up: up }, prick: inn > .02 ? { x: E.x, y: E.y - up * .45, a: inn } : null, pale: up ? { x: 34, y: E.y + 14 - up * .6, a: clamp(up / 9) } : null, neck: o.neck });
+  var fc = C.face({ plump: P, talk: o.talk, t: o.t, lw: q, bump: { x: 40, w: 66, up: up }, prick: inn > .02 ? { x: E.x, y: E.y - up * .45, a: inn } : null, pale: up ? { x: 34, y: E.y + 14 - up * .6, a: clamp(up / 9) } : null, neck: o.neck, eyes: o.eyes, hair: o.hair });
   // shade of the hand and syringe on the skin
   var a = 27 * Math.PI / 180, sx = Math.cos(a), sy = Math.sin(a), shd = clip(CR([[-452, -620], [-452, -420], [-446, -300], [-432, -190], [-414, -92], [-394, -40], [-352, 34], [-302, 92], [-246, 150], [-190, 206], [-120, 256], [-60, 281], [-6, 288], [52, 282], [112, 258], [186, 210], [250, 152], [304, 92], [350, 30], [388, -44], [410, -96], [428, -190], [442, -300], [448, -420], [448, -620]]) + "Z",
     soft([[E.x + 60, E.y + 70], [E.x + 200, E.y + 150], [E.x + 330, E.y + 220]], T.deep, 74, .6) + soft([[E.x + 10, E.y - 38], [E.x + 170, E.y + 0], [E.x + 380, E.y + 40]], T.deep, 110, .55) + soft([[-420, 60], [-330, 150], [-196, 262]], T.deep, 70, .7));
