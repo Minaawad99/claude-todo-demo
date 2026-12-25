@@ -19,9 +19,11 @@ var CP = (function () {
   function press(t) { var p = Math.max(0, t / PER), n = Math.floor(p), ph = p - n, c = shape(ph), dn = ph < .47 ? c : 1; return { c: c, n: n, ph: ph, up: ph > .47, flow: n + .92 * dn + .08 * ph, back: n + (ph < .47 ? .1 * ph / .47 : .1 + .9 * (1 - c)) }; }
 
   // ── the warp ──
-  var Q = { c: 0 }, DEPTH = 110, YT = -42, YB = 252;
+  var Q = { c: 0, sh: 0 }, DEPTH = 110, YT = -42, YB = 252;
   function bell(x) { var d = Math.max(0, Math.abs(x - 948) - 40) / 190; return Math.exp(-d * d); }
-  function W(p) { if (!Q.c || p[0] < 560) return p; var x = p[0], y = p[1], v = y <= YT ? 1 : y >= YB ? 0 : (YB - y) / (YB - YT); return [x + (x - 948) * .05 * Q.c * v * (1 - v) * 4 * bell(x), y + DEPTH * Q.c * v * bell(x)]; }
+  // Q.sh: how far (units, 1 = 0.5 mm) the soft organs of the chest sit toward the feet; measured on a midline chest CT against the breastbone (refs/SOURCES.md)
+  function slide(x) { var a = Math.max(0, Math.min(1, (x - 640) / 130)), b = Math.max(0, Math.min(1, (1330 - x) / 200)); return a * a * (3 - 2 * a) * b * b * (3 - 2 * b); }
+  function W(p) { if (Q.sh && p[0] > 640) p = [p[0] + Q.sh * slide(p[0]), p[1]]; if (!Q.c || p[0] < 560) return p; var x = p[0], y = p[1], v = y <= YT ? 1 : y >= YB ? 0 : (YB - y) / (YB - YT); return [x + (x - 948) * .05 * Q.c * v * (1 - v) * 4 * bell(x), y + DEPTH * Q.c * v * bell(x)]; }
 
   // ── curves ──
   function cr(p, closed, raw) { if (!raw) p = p.map(W); var n = p.length, g = function (i) { return closed ? p[(i + n) % n] : p[Math.max(0, Math.min(n - 1, i))]; }, d = "M" + f(p[0][0]) + " " + f(p[0][1]);

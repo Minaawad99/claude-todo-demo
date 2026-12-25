@@ -21,12 +21,15 @@ Looked at and measured only; none is shown or saved here. Numbers are Freepik / 
 | Drawing (`sketch/`) | From |
 |---|---|
 | The heart cut open: outline, chambers, valves, chords, muscle fibres (`body.js`, `OUT RA RV LV LA AO`) | 430360128, 428380531 (illustrations of a cut heart) |
-| The chest cut along the middle: breastbone, great vessels, windpipe, spine (`T(...)`) | a stock side-cut illustration, marked AI-generated: **positions still to be checked on a real body section** |
+| The chest cut along the middle: breastbone, great vessels, windpipe, spine (`T(...)`) | drawn first from a stock illustration marked AI-generated, then **checked on a real midline chest CT**: [Fig 1, PLOS ONE 2023, chest compression depth](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0279056). The order and shapes matched; the heart, arch and diaphragm sat about 2.6 cm too high against the breastbone and were moved down (`SLIDE` in `body.js`, `Q.sh` in `draw.js`; the CT is taken on a held breath, so they were moved less than its full difference) |
 | The head cut in half: brain, corpus callosum, cerebellum, stem, spine of the neck (`D(...)`) | 43869049 (illustration) |
 | The lying man's face | a real older man lying down, footage 2295086 |
 | The two locked hands and forearms (`things.js` `hands`) | a real rescuer, footage 2747125 (closest frame), plus a photo of locked hands on a manikin |
 | Ribs, cartilage, breastbone (`ribs`) | 49549165 |
-| The training manikin's face (`manikin`) | 31012719 (a real training head; not the original Resusci Anne) |
+| One rib snapped, knitting, healed (`ribHeal`) | real human ribs, [Fig 15, PLOS ONE 2019](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0216483) |
+| The mask of «L'Inconnue de la Seine» (`mask`) | a real photo of the mask, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:L%27inconnue_de_la_Seine_(masque_mortuaire).jpg) |
+| The original Resusci Anne: face, sewn hairline, blond hair, tracksuit (`anne`) | a real one, [Helsinki University Museum](https://blogs.helsinki.fi/hum-object-of-the-month/?p=216) |
+| A plain training head (`manikin`, not used in the episode) | 31012719 |
 | The sponge in a hand (`sponge`, `spongeHand`) | 13737421 |
 | The green defibrillator and its pads (`aed`, `pad`) | a real one in use beside a manikin |
 | The room: sofa, lamp, tea glass, spilled tea (`scene.js`) | 3963068, 952056, 5138804, 14626716, 32120529 |
