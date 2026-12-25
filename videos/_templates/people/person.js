@@ -638,6 +638,7 @@ function person0(o) {
   });
   // arms reaching up over the head (a stretch, a hand on the forehead) are drawn after the head
   var front = [arms[0] && arms[0].front, arms[1] && arms[1].front];
+  [0, 1].forEach(function (i) { if (arms[i] && arms[i].behind) { svg = armSvg[i] + svg; armSvg[i] = ""; } });   // behind: true = a hand on the lower back, hidden by the trunk
   svg += (front[0] ? "" : armSvg[0]) + (front[1] ? "" : armSvg[1]) + headSvg + (front[0] ? armSvg[0] : "") + (front[1] ? armSvg[1] : "");
   return { svg: pVol(svg, s, o), joints: J };
 }

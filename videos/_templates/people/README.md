@@ -205,6 +205,14 @@ Clips carry arms, trunk and head; a side clip measured from now on carries both 
 | `openCurtain` | front (filmed from behind, mirrored) | both arms high and wide, parts the curtains, arms come down | 3.6 s |
 | `run` | side | a full run, arms and legs both measured (put the hip with `sideHipY`) | 3.0 s |
 | `coughFist` | front | one fist up to the mouth, coughs into it, arm comes down | 2.6 s |
+| `crampFold` | front | both arms close round the belly, she folds forward with the pain and comes back up | 7.4 s |
+| `rubBelly` | front | both hands rub the lower belly in slow circles | 7.4 s |
+| `holdBottle` | front | holds a hot-water bottle on the lower belly, swaying | 5.4 s |
+| `backPain` | front | one hand on the belly, the other goes to the lower back (give that arm `behind: true`) | 6.6 s |
+| `crampSofa` | front | seated, hands on the belly, rocks and bends with the cramp | 7.4 s |
+
+Options for close shots: `fineHair: true` draws long hair strand by strand with a soft sheen; `loose: true` in the outfit gives a roomy top;
+`arms[i].behind: true` puts that arm behind the trunk (a hand on the lower back).
 
 In `front()` an arm takes `elRel: [dx, dy]` (from the shoulder) or `elTo: [x, y]`: the elbow is then given, and the arm may be
 shorter than its full length because it points toward the viewer.
