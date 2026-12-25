@@ -6,8 +6,8 @@ CFG = {
     "chunk": 3.5,
     "intro_lines": 3,
     "outro": '<div class="q">ليه صوابعك مش بتسمع كلامك؟<span class="en">Why won\'t your fingers listen to you?</span></div><div class="art"><svg id="outroArt" viewBox="0 0 600 280"></svg></div>'
-             '<div class="leg"><span><b>1</b>عضلات الدراع والأوتار</span><span><b>2</b>عضلات الكف الصغيرة</span><span><b>3</b>مناطق الصوابع في المخ</span><span><b>4</b>رباط بين وترين</span></div>'
-             '<div class="stat"><div class="n" dir="ltr">7</div><div class="t">عضلات صغيرة في كفك<br>بتفتح صوابعك وتضمها<span class="en">small palm muscles open and close your fingers</span></div></div>'
+             '<div class="leg"><span><b>1</b>عضلات الدراع والأوتار</span><span><b>2</b>رباط بين وترين</span><span><b>3</b>مناطق الصوابع في المخ</span><span><b>4</b>تحدي الترابيزة</span></div>'
+             '<div class="stat"><div class="n" dir="ltr">0</div><div class="t">عضلات جوه صوابعك نفسها<br>كلها بتتشد من بعيد<span class="en">muscles inside your fingers, all pulled from afar</span></div></div>'
              '<div class="pts">1. الصوابع نفسها مفيهاش عضلات، بتتشد بأوتار.<span class="en">Fingers have no muscles, tendons pull them.</span>'
              '2. مناطق الصوابع في المخ داخلة في بعضها.<span class="en">The finger areas in the brain overlap.</span>'
              '3. الموضوع بيفرق من واحد للتاني، وبيتحسن بالتمرين.<span class="en">It differs between people and improves with practice.</span>'

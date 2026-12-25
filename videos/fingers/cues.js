@@ -53,23 +53,27 @@ lab(4, 0.45); lab(5, 0.1); lab(5, 0.35); scribble(L(5) + 0.75);                 
 lab(6, 0.5); a(L(6) + 1.7, 'creak', 0.2, 0.9); lab(6, 2.4); lab(6, 2.8);                                   // the tendons pull
 a(L(7) + 0.25, 'creak', 0.28, 0.5); lab(7, 0.9); a(L(7) + 1.9, 'servo', 0.22, 0.6); a(L(7) + 2.1, 'bump', 0.25);   // lever, cable, pads on the wheel
 paper(L(8) + 0.9); a(L(8) + 1.75, 'pop', 0.3); lab(8, 2.1);                                                 // he takes hold of the arm; the lens
-a(L(9) + 0.2, 'whoosh', 0.2, 0.5);
-for (let k = 0; k < 7; k++) a(L(10) + 0.3 + k * 0.16, 'tick', 0.26);                                       // seven muscles counted in
-a(ch(10, 2) + 0.2, 'whoosh', 0.2, 0.5); a(ch(10, 2) + 0.4, 'pop', 0.25); a(ch(10, 3) + 0.2, 'whoosh', 0.2, 0.5); a(ch(10, 3) + 0.4, 'pop', 0.25);
+a(L(9) + 0.05, 'whoosh', 0.2, 0.5); a(L(9) + 0.3, 'pop', 0.25); a(L(9) + 0.45, 'creak', 0.2, 1.0);          // the table again: the ring finger strains
+lab(10, 0.1); a(L(10) + 0.6, 'pop', 0.3); lab(10, 1.0); a(L(10) + 1.0, 'whoosh', 0.16, 0.8);                // in to the tendons; tied here
+swipeAt(ch(10, 2)); a(ch(10, 2) + 0.3, 'paper', 0.3, 0.7); a(ch(10, 2) + 1.0, 'whoosh', 0.24, 1.0);         // the middle finger folds, the camera swings round
+a(ch(10, 3) + 0.2, 'pop', 0.3); a(ch(10, 3) + 0.3, 'creak', 0.24, 0.9); a(ch(10, 4), 'sizzle', 0.22, 1.1); scribble(ch(10, 4) + 0.3);   // the band pulls; the ring finger is held: ✗
 a(L(11) + 0.1, 'whoosh', 0.25); paper(L(11) + 1.0); a(L(11) + 2.2, 'pop', 0.4);                   // link hook: blur, phone, taps
-a(L(12) + 0.1, 'whoosh', 0.2); a(ch(12, 1) + 0.8, 'charge', 0.22, 0.9); lab(12, ch(12, 1) - L(12) + 2.9);   // back to the hand; the nerve lights
-a(L(13) + 0.6, 'thud', 0.6); a(L(13) + 0.64, 'spark', 0.35); a(L(13) + 0.95, 'zap', 0.28); a(L(13) + 1.3, 'zap', 0.18);   // the elbow hits the table
-a(L(14) + 0.05, 'pop', 0.25); a(L(14) + 0.25, 'pop', 0.2); a(L(14) + 0.45, 'pop', 0.2);
-a(L(15) + 0.5, 'whoosh', 0.18, 0.6); scribble(ch(15, 1) + 0.75); for (let k = 0; k < 4; k++) a(ch(15, 2) + 0.1 + k * 0.14, 'pop', 0.2);   // the strip; no buttons ✗; the zones
-a(L(16) + 0.98, 'tick', 0.6); a(L(16) + 1.0, 'bump', 0.35); a(L(16) + 1.05, 'chime', 0.2); lab(16, 1.2); lab(16, 2.1);                    // the switch, both bulbs
-a(L(17) + 0.2, 'steam', 0.12, 1.0); swipeAt(ch(17, 1)); a(ch(17, 1) + 0.5, 'tick', 0.2); a(ch(17, 2) + 0.2, 'whoosh', 0.18, 0.5);
-a(L(18) + 1.3, 'charge', 0.22, 0.6); a(L(18) + 1.9, 'pop', 0.3); a(L(18) + 2.9, 'clank', 0.25); a(L(18) + 3.1, 'pop', 0.25);   // go, brake
-for (let k = 0; k < 3; k++) a(L(19) + 0.1 + k * 0.7, 'whoosh', 0.16, 0.4);                                  // practice, a little farther each time
-[[0.58, 523], [1.47, 659], [2.40, 784], [3.23, 659], [4.18, 1047]].forEach(q => c.push({ t: +(L(20) + q[0]).toFixed(2), fx: 'bell', gain: 0.4, f: q[1] }));                                                             // a note each time the key goes down
-a(L(21) + 1.9, 'charge', 0.18, 0.7); scribble(ch(21, 3) + 0.05); a(ch(21, 3) + 0.95, 'chime', 0.25);         // a nerve problem? no
-a(L(22) + 0.75, 'pop', 0.25); a(L(22) + 1.5, 'pop', 0.25); a(L(22) + 2.8, 'pop', 0.3); a(L(22) + 3.1, 'charge', 0.2, 0.7);
-a(L(23) + 1.15, 'thud', 0.35); a(ch(23, 2) + 0.2, 'paper', 0.25); a(ch(23, 3) + 0.3, 'creak', 0.22, 0.9);   // the palm on the table, the middle folds, the ring tries
-scribble(L(24) + 0.3); a(L(24) + 0.6, 'bump', 0.3); swipeAt(ch(24, 1)); ding(ch(24, 1) + 1.5);              // it will not lift; tied here
+a(L(12) + 0.1, 'whoosh', 0.2); swipeAt(ch(12, 1)); lab(12, ch(12, 1) - L(12) + 0.25);                       // back to the hand on the table
+a(ch(12, 3) - 0.25, 'whoosh', 0.24, 0.5); a(ch(12, 3) + 0.15, 'chime', 0.28); scribble(ch(12, 3) + 0.1);    // the index lifts easily: ✓
+swipeAt(ch(12, 4)); lab(12, ch(12, 4) - L(12) + 0.35); a(ch(12, 4) + 1.1, 'pop', 0.28);                      // its own extra muscle
+a(L(13) + 0.05, 'pop', 0.25); a(L(13) + 0.25, 'pop', 0.2); a(L(13) + 0.45, 'pop', 0.2);
+swipeAt(ch(13, 1)); a(ch(13, 1) + 0.5, 'whoosh', 0.18, 0.6); a(ch(13, 1) + 0.9, 'charge', 0.14, 0.7);       // up to the brain, in on the strip
+scribble(L(14) + 0.75); for (let k = 0; k < 4; k++) a(ch(14, 1) + 0.1 + k * 0.14, 'pop', 0.2);              // no buttons ✗; the zones
+a(L(15) + 0.98, 'tick', 0.6); a(L(15) + 1.0, 'bump', 0.35); a(L(15) + 1.05, 'chime', 0.2); lab(15, 1.2); lab(15, 2.1);                    // the switch, both bulbs
+a(L(16) + 0.2, 'steam', 0.12, 1.0); swipeAt(ch(16, 1)); a(ch(16, 1) + 0.5, 'tick', 0.2); a(ch(16, 2) + 0.2, 'whoosh', 0.18, 0.5);
+a(L(17) + 1.75, 'charge', 0.22, 0.6); a(L(17) + 2.35, 'pop', 0.3); a(L(17) + 3.5, 'clank', 0.25); a(L(17) + 3.7, 'pop', 0.25);   // go, brake
+a(L(18) + 0.1, 'whoosh', 0.18, 0.5); a(L(18) + 0.4, 'pop', 0.25);                                          // practice: it opens past the old marks
+[[0.58, 523], [1.47, 659], [2.40, 784], [3.23, 659]].forEach(q => c.push({ t: +(L(19) + q[0]).toFixed(2), fx: 'bell', gain: 0.4, f: q[1] }));   // a note each time the key goes down
+a(L(20) + 1.9, 'charge', 0.18, 0.7); scribble(ch(20, 3) + 0.05); a(ch(20, 3) + 0.95, 'chime', 0.25);         // a nerve problem? no
+a(L(21) + 0.75, 'pop', 0.25); a(L(21) + 1.9, 'pop', 0.25); a(L(21) + 2.8, 'pop', 0.3); a(ch(21, 3) + 0.05, 'charge', 0.18, 0.7);
+a(L(22) + 0.1, 'pop', 0.3); a(ch(22, 1) + 0.25, 'whoosh', 0.25, 0.5); a(ch(22, 1) + 0.6, 'pop', 0.35); lab(22, ch(22, 1) - L(22) + 1.2); lab(22, ch(22, 1) - L(22) + 1.5);   // the hand closes into the «٧»
+a(ch(22, 3) + 0.15, 'whoosh', 0.2, 0.5); lab(22, ch(22, 3) - L(22) + 0.25); a(ch(22, 3) + 1.0, 'zap', 0.3); a(ch(22, 3) + 1.35, 'zap', 0.2);   // the index leaves, the ring and little split
+scribble(L(23) + 0.1); a(L(23) + 0.55, 'pop', 0.4); a(L(23) + 1.0, 'tick', 0.22);                           // ✓, the comment
 
 // music plays only when sfx.py is run with --music, and that only when the user asked for music in this video
 const MUSIC = has('music-soft') ? 'music-soft' : null;
