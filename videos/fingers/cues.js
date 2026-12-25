@@ -46,9 +46,9 @@ paper(L(ASK) + 0.1); a(L(ASK) + 0.3, 'pop', 0.4);                               
 
 // ── this episode: one or two sounds per line, matched to what moves (times follow shots.js) ──
 const ch = (i, k) => L(i) + (T[i].end - T[i].start) * (CH[i][k] || 0);                                  // a caption chunk inside a line
-a(L(0) + 1.6, 'whoosh', 0.25, 0.5); a(L(0) + 1.95, 'pop', 0.35); lab(0, 2.6); lab(0, 2.9);                // the hand closes into the «٧»
-a(L(1) + 0.15, 'whoosh', 0.2, 0.5); lab(1, 0.25); a(L(1) + 1.0, 'zap', 0.3); a(L(1) + 1.35, 'zap', 0.2);  // the index leaves, the ring and little split
-a(L(2) + 0.5, 'pop', 0.3); a(L(2) + 1.0, 'bump', 0.35);                                                    // the question marks, «مش بتسمع كلامك!»
+a(L(0) + 0.05, 'whoosh', 0.3, 0.5); a(L(0) + 0.6, 'thud', 0.6); a(L(0) + 1.5, 'paper', 0.3, 0.7); lab(0, 2.0); a(L(0) + 2.5, 'whoosh', 0.28, 1.0);   // the palm lands on the table, the middle finger slides under it, the camera swings round
+a(L(1) + 0.3, 'pop', 0.3); a(L(1) + 0.6, 'creak', 0.2, 0.9); a(L(1) + 1.45, 'charge', 0.3, 0.8); a(L(1) + 1.6, 'spark', 0.35); a(L(1) + 1.75, 'sizzle', 0.3, 1.4); a(L(1) + 2.0, 'spark', 0.25);   // the ring finger tries; on «أتحداك» it glows and the wood cracks
+a(L(2) + 0.25, 'creak', 0.24, 1.2); a(L(2) + 0.2, 'sizzle', 0.2, 1.6); scribble(L(2) + 0.5);               // one more try: ✗
 lab(4, 0.45); lab(5, 0.1); lab(5, 0.35); scribble(L(5) + 0.75);                                            // lens on the bones; no muscle: ✗
 lab(6, 0.5); a(L(6) + 1.7, 'creak', 0.2, 0.9); lab(6, 2.4); lab(6, 2.8);                                   // the tendons pull
 a(L(7) + 0.25, 'creak', 0.28, 0.5); lab(7, 0.9); a(L(7) + 1.9, 'servo', 0.22, 0.6); a(L(7) + 2.1, 'bump', 0.25);   // lever, cable, pads on the wheel

@@ -41,3 +41,10 @@ Stock previews on Magnific, only measured (the clips are not in the repo).
 | One slow finger lift and tap | `00da9f94-5524-5488-b93c-5a2808269e1d` | `MO.lift` (the finger on the light switch) |
 | Fingers squeeze a bicycle's brake lever and let go | `0b81e791-12b4-5176-ada5-def10fc6182f` | `MO.squeeze` (lever, caliper, the forearm muscles) |
 | A finger presses a wall switch | `d682d4d6-bc8a-59c0-805b-a63dfc9b1e2e`, `d485c696-7169-51de-8806-7f34308b14c3` | the length of the press only |
+| A hand comes down onto a wooden table | `dc560e6c-58ae-570b-9a61-6312efee1426` (seconds 2.7–3.3) | `MO.land` (the hook) |
+| A hand closes its fingers on a wooden table, three times | `54adecee-929f-5770-8dac-0d0a635596a2` | `MO.fold`, the middle finger's joints, played 2.7 times slower (the hook) |
+
+## The 3D hand (the hook)
+
+- Shape, bones and skin weights: MakeHuman base mesh and default rig, CC0 1.0 (`makehumancommunity/makehuman`, `makehuman/data`), right hand and forearm cut out and smoothed by `videos/_templates/hand3d/build_hand.py`.
+- Skin, glowing finger, cracks and wood: the user's own Gemini picture (`brand/eh-elhekaya/fingers-gemini-art.jpg`), laid on the mesh by `videos/_templates/hand3d/make_skin.py`.
