@@ -270,6 +270,22 @@ def fx_rotor(d=4.0, rate=6.5):   # main rotor "chop": low thumps per blade pass 
 def fx_windmill(d=3.0):          # rotor coasting without the engine: slower chop, airy
     return fx_rotor(d, 4.2) * 0.6 + lp_fast(noise(int(d * SR)), 1200, 1) * 0.3 * env(int(d * SR), .5, .5)
 
+def fx_breath(d=2.2):           # one slow breath under a blanket: a muffled inhale, a short hold, a softer exhale
+    t = t_(d); nz = noise(len(t)); k = t / d; x = np.zeros(len(t), np.float32)
+    ins, outs = (k < .42), (k > .52)
+    a = np.where(ins, np.sin(np.pi * np.clip(k / .42, 0, 1)) ** 1.2, 0) + np.where(outs, np.sin(np.pi * np.clip((k - .52) / .48, 0, 1)) ** 1.6 * .8, 0)
+    x = hp_fast(lp_fast(nz, 1800, 2), 250) * a
+    return x * 1.4
+
+def fx_scrape(d=0.55):        # a rubber sole scraping off an edge
+    t = t_(d); x = hp_fast(lp_fast(noise(len(t)), 4200, 1), 700) * (1 + .5 * np.sin(2 * np.pi * 46 * t)); return (x * np.minimum(1, t / .05) * np.exp(-t * 6)).astype(np.float32)
+def fx_fiber(d=0.12):         # one strand of a ligament or a rope snapping
+    t = t_(d); x = hp_fast(lp_fast(noise(len(t)), 3600, 1), 900) * np.exp(-t * 80) + .5 * np.sin(2 * np.pi * (260 * np.exp(-t * 20) + 120) * t) * np.exp(-t * 35); return x.astype(np.float32)
+def fx_heart(d=0.4):          # one heartbeat, lub-dub
+    x = np.zeros(int(d * SR), np.float32)
+    for at, g in ((0, 1), (.16, .7)):
+        i = int(at * SR); t = t_(min(.22, d - at)); x[i:i + len(t)] += g * np.sin(2 * np.pi * (58 - 60 * t) * t) * np.exp(-t * 18) + g * .25 * np.sin(2 * np.pi * 116 * t) * np.exp(-t * 26)
+    return x
 FX = {k[3:]: v for k, v in globals().items() if k.startswith("fx_")}
 
 # ── music bed: soft chords + plucks, 84 bpm, voice band carved out ──

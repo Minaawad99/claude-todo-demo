@@ -86,7 +86,7 @@
     show(outro, oOp);
     if (oOp > 0) {
       var u = t - tSum; chrome($("outroChrome"), 1);
-      outro.style.transform = "translate(" + (3 * Math.sin(u * 2.2)).toFixed(2) + "px," + (2.5 * Math.cos(u * 1.8)).toFixed(2) + "px) scale(" + (1 + 0.015 * u).toFixed(4) + ")";   // the camera never parks, even on the end cards
+      outro.style.transform = "translate(" + (3 * Math.sin(u * 2.2)).toFixed(2) + "px," + (2.5 * Math.cos(u * 1.8)).toFixed(2) + "px) scale(" + (1 + 0.005 * u).toFixed(4) + ")";   // the camera never parks, even on the end cards; gentle, so after 6-7 s the frame is still whole and the ask box clear of the watermark
       outroEls.forEach(function (el, k) { if (el) el.style.opacity = ease((u - 0.15 * k) / 0.35).toFixed(3); });
       if (S.outro && $("outroArt")) $("outroArt").innerHTML = S.outro($("outroArt"), u, t) || $("outroArt").innerHTML;
       var aOp = CTA > SUM && t >= tCta ? ease((t - tCta) / 0.35) : 0;
