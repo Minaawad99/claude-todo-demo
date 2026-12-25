@@ -508,10 +508,11 @@ function person0(o) {
   var wy = 7 + br * .3;
   if (OF.fem) {   // a woman's hips: wider below a slimmer waist, flowing into the thighs (filled, outlined only on the outer curves)
     var seated = [0, 1].every(function (i) { return Math.hypot(legs.k[i][0], legs.k[i][1]) < 60; });   // seated: the hips end at the lap, the thighs come forward over them
-    var hipF = seated ? [T(12, -35), T(0, -40), T(-12, -42), T(-22, -34), T(-16, 0), T(-22, 34), T(-12, 42), T(0, 40), T(12, 35)] : [T(12, -35), T(-4, -43), T(-22, -47.5), T(-42, -46), T(-60, -42), T(-84, -33.5), T(-70, -14), T(-40, -2), T(-40, 2), T(-70, 14), T(-84, 33.5), T(-60, 42), T(-42, 46), T(-22, 47.5), T(-4, 43), T(12, 35)];
+    var TL = function (h, x) { var k = Math.max(0, Math.min(1, (8 - h) / 40)), a = T(h, x), b = [H[0] + x * s, H[1] - h * TP.trunk * s]; return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; };   // the waist leans with the trunk, the hips stay on the legs
+    var hipF = (seated ? [[12, -35], [0, -40], [-12, -42], [-22, -34], [-16, 0], [-22, 34], [-12, 42], [0, 40], [12, 35]] : [[12, -35], [-4, -43], [-22, -47.5], [-42, -46], [-60, -42], [-84, -33.5], [-70, -14], [-40, -2], [-40, 2], [-70, 14], [-84, 33.5], [-60, 42], [-42, 46], [-22, 47.5], [-4, 43], [12, 35]]).map(function (q) { return TL(q[0], q[1]); });
     svg += '<path d="' + pPath(hipF, true) + '" fill="' + c.pants + '"/>';
-    [-1, 1].forEach(function (sd) { svg += '<path d="' + pPath(seated ? [T(12, sd * 35), T(0, sd * 40), T(-11, sd * 42)] : [T(12, sd * 35), T(-4, sd * 43), T(-22, sd * 47.5), T(-42, sd * 46), T(-60, sd * 42), T(-84, sd * 33.5)], false) + '" stroke="' + INK + '" stroke-width="' + f(2.3 * s) + '" fill="none" stroke-linecap="round"/>'; });
-    svg += pLine([T(-10, 0), T(seated ? -15 : -40, 0)], INK, 1.8 * s) + pLine([T(-14, -26), T(-30, -34)], c.pantsD, 1.2 * s) + pLine([T(-14, 26), T(-30, 34)], c.pantsD, 1.2 * s);
+    [-1, 1].forEach(function (sd) { svg += '<path d="' + pPath(seated ? [TL(12, sd * 35), TL(0, sd * 40), TL(-11, sd * 42)] : [TL(12, sd * 35), TL(-4, sd * 43), TL(-22, sd * 47.5), TL(-42, sd * 46), TL(-60, sd * 42), TL(-84, sd * 33.5)], false) + '" stroke="' + INK + '" stroke-width="' + f(2.3 * s) + '" fill="none" stroke-linecap="round"/>'; });
+    svg += pLine([TL(-10, 0), TL(seated ? -15 : -40, 0)], INK, 1.8 * s) + pLine([TL(-14, -26), TL(-30, -34)], c.pantsD, 1.2 * s) + pLine([TL(-14, 26), TL(-30, 34)], c.pantsD, 1.2 * s);
   } else
   svg += '<path d="' + pPath([T(-8, -40), T(10, -38), T(10, 38), T(-8, 40), T(-16, 0)], true) + '" fill="' + c.pants + '" stroke="' + INK + '" stroke-width="' + f(2.2 * s) + '"/>';
   var tor = [T(wy, -37), T(30, -33 - br * .3), T(70, -38 - br * .4), T(96, -42), T(hSh - 2, -45 + 2 * sl), T(hSh + 5.5, -28), T(hNeck + 2, -13), T(hNeck + 2, 13), T(hSh + 5.5, 28), T(hSh - 2, 45 - 2 * sl), T(96, 42), T(70, 38 + br * .4), T(30, 33 + br * .3), T(wy, 37)];
@@ -605,7 +606,7 @@ function person0(o) {
     var nx0 = sd > 0 ? uy : -uy, ny0 = sd > 0 ? -ux : ux, N0 = T(hSh + 5.5 + 1.5 * RZ, sd * (28 + 2 * RZ));   // across the arm toward its outer (deltoid) side; N0 on the slope of the shoulder
     var FS = Math.min(1, ul / (62 * s));   // a foreshortened upper arm: the sleeve's cap shortens with it
     var Q = function (a, b) { b *= FS; return [sp[0] + (nx0 * a + ux * b) * s, sp[1] + (ny0 * a + uy * b) * s]; };
-    var ap = [Q(0, 9), L2p(sp, el, .3, 0), L2p(sp, el, .75, 0), el, L2p(el, cuff, .35, 0), cuff], aw = [25.5 * s, 24.5 * s, 21.5 * s, 20.5 * s, 20 * s, 16.5 * s];
+    var ap = [Q(0, 17), L2p(sp, el, .3, 0), L2p(sp, el, .75, 0), el, L2p(el, cuff, .35, 0), cuff], aw = [25.5 * s, 24.5 * s, 21.5 * s, 20.5 * s, 20 * s, 16.5 * s];
     var coat = OF.over === "labcoat", sc = coat ? c.coat : c.shirt, scD = coat ? c.coatD : c.shirtD, sleeve;
     if (OF.top === "tshirt" && !coat) {   // bare arm, the short sleeve over its top
       var bare = [Q(0, 9), L2p(sp, el, .3, 0), L2p(sp, el, .75, 0), el, L2p(el, wr, .35, 0), wr], bw = [21 * s, 20 * s, 18 * s, 16.5 * s, 17 * s, 13 * s];
@@ -617,7 +618,7 @@ function person0(o) {
         '<path d="' + pPath([Q(4.5, 3), Q(0, 7.5), Q(-6, 10.5), Q(-10.6, 12)], false) + '" stroke="' + scD + '" stroke-width="' + f(1.1 * s) + '" fill="none"/>' +   // the sleeve's seam round the armhole
         pLine([Q(-10.4, 17), Q(-3, 27)], scD, 1.2 * s) + pLine([Q(4, 34.4), Q(9, 27.5)], scD, 1.1 * s) + pLine([Q(-11, 34.6), Q(13.6, 34.2)], scD, .9 * s);   // folds, the hem's stitching
     } else {
-      var cap2 = [N0, Q(Z2(4, 8.5), Z2(1.5, -5.5)), Q(Z2(10.5, 13.6), Z2(7.5, 3)), Q(13.4, 17), Q(13.2, 23), Q(12.4, 30), Q(-11.8, 30), Q(-12, 20), Q(-11.4, 11)];
+      var cap2 = [N0, Q(Z2(4, 8.5), Z2(1.5, -5.5)), Q(Z2(10.5, 13.6), Z2(7.5, 3)), Q(13.2, 17), Q(12.7, 23), Q(11.8, 31), Q(-11.8, 30), Q(-12, 20), Q(-11.4, 11)];
       sleeve = pLimbDraw(pLimb(ap, aw, false), sc, s, pShade(ap, aw, scD, s), 2.3) + '<path d="' + pPath(cap2, true) + '" fill="' + sc + '"/>' +
         '<path d="' + pPath(cap2.slice(0, 6), false) + '" fill="none" stroke="' + INK + '" stroke-width="' + f(2.3 * s) + '" stroke-linejoin="round" stroke-linecap="round"/><path d="' + pPath(cap2.slice(6), false) + '" fill="none" stroke="' + INK + '" stroke-width="' + f(2.3 * s) + '" stroke-linecap="round"/>' +
         '<path d="' + pPath([Q(4.5, 3), Q(0, 7.5), Q(-6, 10.5), Q(-10.6, 12)], false) + '" stroke="' + scD + '" stroke-width="' + f(1.1 * s) + '" fill="none"/>';

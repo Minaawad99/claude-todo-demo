@@ -35,7 +35,7 @@ var DEFS = '<defs>' +
   lg("prBlood", 0, 1, [[0, "#d8302b"], [.6, "#a81a1b"], [1, "#6d0c10"]]) +
   '<g id="prbc"><ellipse rx="10" ry="8.6" fill="url(#prRbc)" stroke="#5a0b0e" stroke-width=".8"/><ellipse cx=".8" cy=".7" rx="5.2" ry="4.1" fill="url(#prDim)"/><path d="M-7 -3.4 Q-3.6 -7.2 2.4 -6.9" fill="none" stroke="#ffc9bd" stroke-width="1.5" stroke-linecap="round" opacity=".85"/></g>' +
   '<g id="prbs"><ellipse rx="10" ry="4" fill="url(#prRbc)" stroke="#5a0b0e" stroke-width=".8"/><path d="M-6.5 -1.6 Q0 -3.8 6 -1.6" fill="none" stroke="#ffc9bd" stroke-width="1.1" stroke-linecap="round" opacity=".8"/></g>' +
-  '<filter id="prSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter><filter id="prSh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="12"/></filter>' +
+  '<filter id="prShd" x="-20%" y="-250%" width="140%" height="600%"><feGaussianBlur stdDeviation="6"/></filter><filter id="prSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter><filter id="prSh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="12"/></filter>' +
   '</defs>';
 
 // ── curves ──────────────────────────────────────────────────────────────────────────────────────────────

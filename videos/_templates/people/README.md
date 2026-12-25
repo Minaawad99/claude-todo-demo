@@ -213,6 +213,7 @@ Clips carry arms, trunk and head; a side clip measured from now on carries both 
 
 Options for close shots: `fineHair: true` draws long hair strand by strand with a soft sheen; `loose: true` in the outfit gives a roomy top;
 `arms[i].behind: true` puts that arm behind the trunk (a hand on the lower back).
+When the trunk leans (`lean`), a woman's waist leans with it and her hips stay on the legs.
 
 In `front()` an arm takes `elRel: [dx, dy]` (from the shoulder) or `elTo: [x, y]`: the elbow is then given, and the arm may be
 shorter than its full length because it points toward the viewer.
