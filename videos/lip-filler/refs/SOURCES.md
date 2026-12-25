@@ -1,8 +1,9 @@
 # Facts for «فيلر الشفايف» (lip filler)
 
 Topic taken from an Instagram reel (`DgAZiZCRo1m`, theprettyhacks, 21 November 2026). Only its written caption was read; the
-reel's video did not open from the session. Nothing of its script or pictures is used. Every fact below was checked in the
-original papers, read through PubMed / PMC.
+reel's video did not open from the session. Nothing of its script or pictures is used. The facts were checked in the papers
+below through PubMed / PMC: full text, except Goodman 2020 and Ozturk 2024 (abstract only). The "moustache" name in line 21
+comes from dermatologists quoted in the press, seen in search results.
 
 | Script lines | What we say | Source | Read this before changing the line |
 |---|---|---|---|
