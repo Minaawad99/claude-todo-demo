@@ -274,6 +274,8 @@ drawn in front of the trunk. In front view a lifted leg takes the hips' cloth wi
 | `smokeSide` | side | a cigarette held at the lips, lowered, then up again. Filmed from the front, the side angles come from its depth (`side3d`); only the first arm is measured well. Pin the cigarette on the lips (`smoker()` in `videos/quit-smoking/sketch/shots.js`) | 6.8 s |
 | `foreheadHand` | front | standing, the hand rises to the forehead and rests there, head tilting (headache, worry). Pin the fingertips (`forehead()`, same file) | 5.5 s |
 | `complain` | front | standing, an open hand raised in protest, then dropped | 2 s |
+| `callSpeaker` | front | a phone at the ear, lowered to the chest, the other hand taps the screen (Magnific footage 887149). The hands are pinned to the phone in `caller()`, `videos/cpr/sketch/scene.js` | 4.0 s |
+| `shakeHim` | front | kneeling, both hands on a lying man's shoulder and arm, shaking him (Magnific footage 1440797; the legs were half hidden, take them from elsewhere: `shaker()`, same file). Loop it with `MOCAP.sway` | 1.9 s |
 | `coughChest` | front | standing, a cough into the fist, then the hand rests on the chest | 3.4 s |
 | `deepBreath` | front | standing, both hands rise from the belly to the chest and go down with a deep breath | 6.5 s |
 | `shrug` | front | standing, opens both arms out ("where did it go?"), holds, lowers them | 4.8 s |

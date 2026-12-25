@@ -32,6 +32,10 @@ Looked at and measured only; none is shown or saved here. Numbers are Freepik / 
 | A plain training head (`manikin`, not used in the episode) | 31012719 |
 | The sponge in a hand (`sponge`, `spongeHand`) | 13737421 |
 | The green defibrillator and its pads (`aed`, `pad`) | a real one in use beside a manikin |
+| The Seine by the Pont Neuf at dusk: arches, piers, lamps (`seine.js`) | 425683259 (traced), checked with 31556346 and 31556309 |
+| The stopwatch: chrome case, ring, two side buttons | 434586635, 959031 |
+| The heart monitor | 16974844 |
+| Glasses, slipper | 30212698, 21041534; 411866731, 1189803 |
 | The room: sofa, lamp, tea glass, spilled tea (`scene.js`) | 3963068, 952056, 5138804, 14626716, 32120529 |
 
 Drawn without a picture of its own yet: the slippers, glasses, spoon, rug pattern, stopwatch and heart monitor.
@@ -41,7 +45,9 @@ Drawn without a picture of its own yet: the slippers, glasses, spoon, rug patter
 | Movement | From |
 |---|---|
 | Chest compressions, from the front (`cprFront`): 105 a minute, 0.57 s each; the curve of one push is the mean of 8 (`CP.press`) | Magnific footage 2776605 |
+| Shaking his shoulders and calling him (`shakeHim`): hands on the shoulder and arm, rocking | Magnific footage 1440797 (from 1.4 s; the lying man was masked out before tracking) |
+| Phone at the ear, lowered, the other hand taps the speaker (`callSpeaker`) | Magnific footage 887149 (12.6–16.6 s) |
 | The same from the side (`cprSide`) | Magnific footage 2777652 |
 
 The filmed depth is shallower than it should be, so the drawing goes down 5.5 cm, inside the 5–6 cm of the guidelines.
-Still to be measured: shaking his shoulders and calling him, phoning, giving a breath, opening the defibrillator.
+The breath and the defibrillator are shown from inside and close up (no acted person), so nothing else had to be measured.
