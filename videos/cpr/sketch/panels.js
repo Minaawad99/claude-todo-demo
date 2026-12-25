@@ -59,7 +59,7 @@ panel("لو فيه جهاز صدمات قريب، افتحه", CP.R([[-60, 120],
 // 19 the breath
 panel("الطفل والغريق محتاجين نفَس كمان", view(20, -330, 760, bodyAt(.03, { c: 0, blood: 0, veins: 0, ox: .6 })) + (function () { var s = "", i, p = CP.dense([[292, 30], [292, 150], [290, 250], [300, 306], [380, 326], [470, 338], [560, 360]], 60); s += L(p, "#fff", 13, .6) ; for (i = 0; i < 9; i++) { var u = (i / 9 + T0 * .5) % 1, k = Math.floor(u * 59), q = p[k], n = p[k + 1], a = Math.atan2(n[1] - q[1], n[0] - q[0]) * 57.3; s += '<path d="M-12 -10 L10 0 L-12 10 L-6 0Z" transform="translate(' + q[0].toFixed(1) + " " + q[1].toFixed(1) + ") rotate(" + a.toFixed(1) + ')" fill="#3f9fe0" stroke="#174a70" stroke-width="2"/>'; } return G("translate(8.4 0) scale(1.1317)", s); })() + lab(597, 396, 450, 690, "الهوا داخل للرئة", BLUE));
 // 20 the face everybody kissed
-panel("وش عروسة التدريب، من قناع بنت مجهولة", G("translate(38 56) scale(1.38)", CP.manikin()));
+panel("وش عروسة التدريب، من قناع بنت مجهولة", G("translate(70 24) scale(.6)", CP.mask()));
 
 // 21, only for the motion test: one unbroken shot from the room, through the shirt, into the heart, then up the neck to the brain
 if (ONLY.indexOf(21) >= 0) { N = 20; panel("الحركة من برّه… وتأثيرها من جوّه", (function () { var t = T0, p = press(t), h = CP.handAt(0), S = .1715, e = CP.ease, kz = Math.exp(Math.log(1.25) * e(t / 2.2) + Math.log(6.67 / 1.25) * e((t - 2.2) / 1.5)), up = e((t - 7) / 1.9), k = kz * (1 + .12 * up);
