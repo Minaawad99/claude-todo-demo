@@ -153,6 +153,12 @@ function pHand(w, ang, kind, side, s, colors, palm) {
   return out;
 }
 // ── the head: centre hc, local units (head 52 tall, 37 wide); turn shifts the features for a three-quarter view ──
+// o.fineHair: long hair drawn strand by strand between two edge curves (the «البروتين» look), with a soft sheen across; for close shots
+function pStrands(a, b, n, seed, X, tail) {
+  var cr = function (P, u) { var k = u * (P.length - 1), i = Math.min(P.length - 2, Math.floor(k)), t = k - i, g = function (j) { return P[Math.max(0, Math.min(P.length - 1, j))]; }, h = function (z) { var p = g(i - 1)[z], q = g(i)[z], r = g(i + 1)[z], s = g(i + 2)[z]; return .5 * (2 * q + (r - p) * t + (2 * p - 5 * q + 4 * r - s) * t * t + (3 * q - p - 3 * r + s) * t * t * t); }; return [h(0), h(1)]; };
+  var R = function (i) { var x = Math.sin((i + seed) * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }, L = ["", "", "", ""], sh = "";
+  for (var i = 0; i < n; i++) { var v = (i + R(i * 3.1)) / n, end = 1 - Math.pow(R(i * 5.3), 3) * tail, d = "", M = 14, w = (R(i * 7.7) - .5) * .05; for (var j = 0; j <= M; j++) { var u = end * j / M, p = cr(a, u), q = cr(b, u), k = v + Math.sin(u * 9 + i) * w; d += (j ? "L" : "M") + f(X(p[0] + (q[0] - p[0]) * k)) + " " + f(p[1] + (q[1] - p[1]) * k); if (j === 3 || j === 4) sh += (j === 3 ? "M" : "L") + f(X(p[0] + (q[0] - p[0]) * k)) + " " + f(p[1] + (q[1] - p[1]) * k); } L[Math.floor(R(i * 11.3) * 4)] += d; }
+  return ["#22140c", "#4a2e1c", "#6b442b", "#8a5f3f"].map(function (c, i) { return '<path d="' + L[i] + '" stroke="' + c + '" stroke-width="' + [.75, .6, .5, .38][i] + '" fill="none" stroke-linecap="round"/>'; }).join("") + '<path d="' + sh + '" stroke="#d9b48c" stroke-width=".5" fill="none" stroke-linecap="round" opacity=".34"/>'; }
 function pHead(hc, s, rot, o, c) {
   var fc = o.face || {}, hd = o.head || {}, tr = hd.turn || 0, eo = fc.eyes == null ? 1 : fc.eyes, look = fc.look || [0, 0], mo = fc.mouth || "neutral", br = fc.brows || "neutral";
   var g = "", X = function (u) { return u + tr * 4.5; }, TOON = !!pToonP(o).on;
@@ -182,6 +188,7 @@ function pHead(hc, s, rot, o, c) {
       g += '<path d="' + pPath(m, true) + '" fill="' + c.hair + '" stroke="' + INK + '" stroke-width="1.9" stroke-linejoin="round"/>';
       g += pLine([P2(26, -8), P2(28, 14), P2(31.5, 36), P2(33, 56), P2(35.5, 70)], c.hairL, 1.3) + pLine([P2(21, 24), P2(23.5, 44), P2(24.5, 62), P2(28, 76)], c.hairL, 1.1) + pLine([P2(19, 40), P2(19.5, 58), P2(21, 74)], c.hairL, .9) +
            pLine([P2(29, 30), P2(30.5, 50)], "#000", .8);
+      if (o.fineHair) g += pStrands([[14, -33.6], [24, -25], [28.6, -10], [30, 8], [32.4, 26], [35.4, 44], [36, 60], [37, 72]], [[6, -30], [15, -20], [16, 0], [15.6, 26], [16.4, 40], [17.4, 56], [19, 78]], 92, sd * 40 + 50, function (x) { return sd * x * k; }, .16);
     });
   }
   var tEar = function (sd) { var ex = sd * (19.4 - tr * sd * 1.4);   // toon: a plain rounded ear with one inner curve
@@ -208,6 +215,8 @@ function pHead(hc, s, rot, o, c) {
     g += '<path d="' + pPath(hl, true) + '" fill="' + c.hair + '" stroke="' + INK + '" stroke-width="1.9" stroke-linejoin="round"/>';
     g += pLine([[X(-5), -34], [X(-2), -28], [X(5), -22], [14, -15], [17.5, -6]], c.hairL, 1.3) + pLine([[X(-1), -31], [10, -27], [18, -19], [20.5, -4], [20, 12]], c.hairL, 1.1) +
          pLine([[X(-7), -32], [-14, -26], [-19, -12], [-20, 6], [-19.5, 18]], c.hairL, 1.2);
+    if (o.fineHair) { var I = function (x) { return x; }; g += pStrands([[X(-5), -34.4], [8, -33], [18, -26.4], [21.8, -14], [21.8, 4], [20.8, 19]], [[X(-5.4), -33], [X(-5), -22], [X(1), -17.8], [X(8), -15.2], [14, -12.6], [17.4, -8]], 84, 5, I, .06) + pStrands([[X(-5), -34.4], [-15.4, -29.2], [-21.2, -16], [-21.8, 2], [-20.4, 19]], [[X(-5.6), -33], [X(-9), -22], [-13.6, -17.4], [-16.6, -8], [-17.4, 8]], 60, 9, I, .06) +
+      '<path d="M' + f(X(-5)) + ' -34.6Q' + f(X(-5.8)) + ' -28 ' + f(X(-6.6)) + ' -21.8" stroke="#1a0f09" stroke-width=".8" fill="none" opacity=".7"/>'; }
   } else {   // short hair, a young man's cut: fuller on top and swept from a side parting, faded short at the sides (the skin
   // shows through), a soft hairline whose temple corners sit a little higher, thin sideburns, a sheen, strands along the sweep
   var hair = [[-19.6, -16], [-19.4, -22], [-15.8, -29.8], [-8, -34.4], [1.5, -35.6], [10.5, -34], [17.6, -28.6], [20.2, -21], [20, -15.5], [18.2, -15.4], [X(16), -18], [X(13), -19.6], [X(9), -20.2], [X(4.5), -20.9], [X(0), -20.5], [X(-4.5), -21], [X(-9), -20.4], [X(-13), -19.4], [X(-16), -17.6], [-18.4, -15.6]];
@@ -509,7 +518,7 @@ function person0(o) {
   if (OF.fem) tor = [T(wy, -36), T(28, -31 - br * .3), T(60, -34 - br * .4), T(92, -41), T(hSh, -45 + 2 * sl), T(hSh + 6, -33), T(hNeck + 2, -12), T(hNeck + 2, 12), T(hSh + 6, 33), T(hSh, 45 - 2 * sl), T(92, 41), T(60, 34 + br * .4), T(28, 31 + br * .3), T(wy, 36)];   // the same joints; softer shoulders, a slight waist
   svg += '<path d="' + pPath(tor, true) + '" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="' + f(2.4 * s) + '"/>';
   svg += '<path d="' + pPath([T(hSh, 22), T(90, 36), T(50, 33), T(wy + 6, 34), T(wy + 6, 22), T(50, 24), T(86, 22)], true) + '" fill="' + c.shirtD + '" opacity=".55"/>';   // shaded far side
-  if (OF.fem) {   // the bust under the sweater: a soft shadow and the lower curve of each side, nothing more
+  if (OF.fem && !OF.loose) {   // (loose: true = a roomy top, no curve at all) the bust under the sweater: a soft shadow and the lower curve of each side, nothing more
     [-1, 1].forEach(function (sd) {
       svg += '<path d="' + pPath([T(94, sd * 31), T(82, sd * 29), T(75, sd * 18), T(77, sd * 7), T(84, sd * 3)], false) + '" stroke="' + c.shirtD + '" stroke-width="' + f(5 * s) + '" fill="none" opacity=".45" stroke-linecap="round"/>';
       svg += '<path d="' + pPath([T(88, sd * 30), T(79, sd * 26), T(75, sd * 17), T(77, sd * 9)], false) + '" stroke="' + c.shirtD + '" stroke-width="' + f(1.6 * s) + '" fill="none" stroke-linecap="round"/>';
