@@ -13,3 +13,32 @@ narration. Topic only: no drawing is copied.
 | 8 | brain injury sets in at about 4–6 minutes (sources differ; some say over 5) | [ProTrainings / Healthline](https://www.healthline.com/health/agonal-breathing), same figure as `videos/choking/` |
 | 16 | gasping is a reflex, not breathing: start compressions | [University of Arizona](https://heart.arizona.edu/node/527) |
 | 25 | children and drowning need breaths too; compressions only if you can't give them | [AHA/AAP 2024](https://newsroom.heart.org/news/updated-guidance-reaffirms-cpr-with-breaths-essential-for-cardiac-arrest-following-drowning) |
+
+## Drawings → the real pictures they were traced from
+
+Looked at and measured only; none is shown or saved here. Numbers are Freepik / Magnific stock ids.
+
+| Drawing (`sketch/`) | From |
+|---|---|
+| The heart cut open: outline, chambers, valves, chords, muscle fibres (`body.js`, `OUT RA RV LV LA AO`) | 430360128, 428380531 (illustrations of a cut heart) |
+| The chest cut along the middle: breastbone, great vessels, windpipe, spine (`T(...)`) | a stock side-cut illustration, marked AI-generated: **positions still to be checked on a real body section** |
+| The head cut in half: brain, corpus callosum, cerebellum, stem, spine of the neck (`D(...)`) | 43869049 (illustration) |
+| The lying man's face | a real older man lying down, footage 2295086 |
+| The two locked hands and forearms (`things.js` `hands`) | a real rescuer, footage 2747125 (closest frame), plus a photo of locked hands on a manikin |
+| Ribs, cartilage, breastbone (`ribs`) | 49549165 |
+| The training manikin's face (`manikin`) | 31012719 (a real training head; not the original Resusci Anne) |
+| The sponge in a hand (`sponge`, `spongeHand`) | 13737421 |
+| The green defibrillator and its pads (`aed`, `pad`) | a real one in use beside a manikin |
+| The room: sofa, lamp, tea glass, spilled tea (`scene.js`) | 3963068, 952056, 5138804, 14626716, 32120529 |
+
+Drawn without a picture of its own yet: the slippers, glasses, spoon, rug pattern, stopwatch and heart monitor.
+
+## Movements → the real videos
+
+| Movement | From |
+|---|---|
+| Chest compressions, from the front (`cprFront`): 105 a minute, 0.57 s each; the curve of one push is the mean of 8 (`CP.press`) | Magnific footage 2776605 |
+| The same from the side (`cprSide`) | Magnific footage 2777652 |
+
+The filmed depth is shallower than it should be, so the drawing goes down 5.5 cm, inside the 5–6 cm of the guidelines.
+Still to be measured: shaking his shoulders and calling him, phoning, giving a breath, opening the defibrillator.

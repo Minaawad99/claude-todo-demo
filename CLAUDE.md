@@ -32,6 +32,11 @@
   animals, machines). Follow «From real photos and videos, step by step» in `videos/_templates/DRAWING.md`. What cannot be
   found from the session is asked for in a numbered list, never drawn from memory; the photos and videos are only measured,
   never shown; the review sheet and a motion test go to the user before the render.
+- **After any movement on a body, go inside and show what it does** (the user's rule, December 2026, «إنعاش القلب»
+  `videos/cpr/`), in the hook and anywhere else in the video, without being asked: the camera zooms through the skin and shows
+  the organs under it reacting to that same movement, at the same moment and rhythm, and its effect on everything around them
+  (what is squeezed, what moves, where the blood goes). Hooks are drawn with more detail than needed. Method:
+  «Movement outside, effect inside» in `videos/_templates/DRAWING.md`.
 - **Drawing method and the link-in-bio line, fixed for every video in every skill (the user's rule after «مكبس الرموش»,
   `videos/lash-curler/`), without being asked:**
   - Read `videos/_templates/DRAWING.md` before drawing.

@@ -281,6 +281,8 @@ drawn in front of the trunk. In front view a lifted leg takes the hips' cloth wi
 | `waveSmoke` | front | waves smoke away in front of the face, head turns away (viewer-left arm) | 5.0 s |
 | `coverNose` | front | seated, a hand comes up over the nose and mouth (viewer-right arm) | 4.0 s |
 | `coughFistBend` | front | coughs into the fist, the trunk bends (viewer-left arm) | 5.9 s |
+| `cprFront` | front | kneeling behind someone on the floor, straight arms, chest compressions at 105 a minute (legs and lean; Magnific footage 2776605). Keep the wrists on the chest with `to`; see `CP.rescuer` in `videos/cpr/sketch/scene.js` | 4.0 s |
+| `cprSide` | side | the same in profile, slower (about 68 a minute; legs too; Magnific footage 2777652) | 3.9 s |
 | `smokeCig` | front | a cigarette hand between chest and mouth (viewer-left arm; elbows were out of frame, so estimated) | 6.4 s |
 | `openCurtainSide` | side | reaches out and pushes a curtain or window open | 2.5 s |
 | `washArm` | front | standing, scrubs his chest, neck and arms in the shower (measured from a stock clip) | 3.8 s |

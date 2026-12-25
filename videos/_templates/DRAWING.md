@@ -145,6 +145,18 @@ in the captions.
 - Mirror a bend's sign when a part faces the other way (lashes on the lid cut first bent the wrong way).
 - Check a label runs inside the frame at the zoom the camera uses.
 
+## Movement outside, effect inside (locked, «إنعاش القلب» `videos/cpr/`)
+
+Whenever a movement acts on a body (a push, a stretch, a hit, a bite, a breath), the next picture is inside that body.
+
+1. One clock drives both: measure the movement from a real video, make one function of time from it (`CP.press(t)`: how far
+   down, going or coming back, how much has flowed) and feed the person outside and the organs inside from it.
+2. Move every point inside through one warp (`CP.W`): full at the skin, zero at what cannot move (the spine on the floor).
+   Bones, vessels and organs then squeeze together and nothing separates.
+3. Show the effect as well as the movement: chambers empty and refill, valves open and shut, cells run on, the far organ changes colour.
+4. The camera goes in without a cut: zoom on the spot that is touched, and cross-fade to the cut body at the same scale
+   and in the same place (panel 21 of `videos/cpr/sketch/panels.js`).
+
 ## The link-in-bio hook (every video, every skill)
 
 Also fixed by the user: every video carries the line
