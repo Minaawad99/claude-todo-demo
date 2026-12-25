@@ -4,7 +4,7 @@
 var C = LF.C, f = C.f, CR = C.CR, PL = C.PL, tap = C.tap, part = C.part, path = C.path, clip = C.clip, spot = C.spot, Air = C.Air, rnd = C.rnd, lerp = C.lerp, clamp = C.clamp, ease = C.ease, soft = C.soft, INK = C.INK;
 /* strands({c, m, t, gel}): fills 640 x 786. c 0..1 = how hard the muscle pulls: the fibres get shorter and thicker, the bands on them close up,
    and the gel between them is pressed flat and climbs over the next fibre. m 0..1 = how much of it has already got into the gap above:
-   that part stays up there when the muscle lets go, and the neck between the two pinches off (LF.creep adds the squeezes up) */
+   that part stays up there when the muscle lets go, and the neck between the two pinches off (creep() in panels.js adds the squeezes up) */
 function strands(o) {
   o = o || {}; var c = clamp(o.c || 0), m = o.gel === false ? 0 : clamp(o.m == null ? c : o.m), t = o.t || 0, W = 640, y0 = 424, xc = 286, w = lerp(94, 116, c), H = o.gel === false ? 0 : lerp(150, 70, c) * (1 - .24 * m), L = lerp(196, 268, c), ux = xc + 128, Lu = 40 + 142 * Math.pow(m, .6), Hu = m < .01 ? 0 : 30 * Math.pow(m, .75), gp = lerp(11, 6, c), sp = lerp(6.6, 4.6, c), kx = sp / 6.6, i, k, x, out = "";
   function hh(x) { var a = Math.abs(x - xc) / L; return a >= 1 ? 0 : H / 2 * Math.pow(Math.cos(a * Math.PI / 2), 1.25) * 1.12; }

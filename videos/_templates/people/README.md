@@ -40,6 +40,9 @@ its own `person()`, so in `story-2d` always call `PERSON.front` / `PERSON.side`.
 0. **Shaded and solid** (the user's rule after «الولادة»): `front()` and `side()` put one volume filter over the whole
    figure, light from the top-left and shade on the bottom-right edge of every limb, the head and the trunk, so the
    body reads round. It is on by default; `vol: 0.6` softens it, `vol: false` turns it off (only for tiny figures).
+   A person who is lying or turned (`rot`) is still lit from the top-left of the picture, not from below.
+   `lw: 0.6` thins every outline: use it for a figure drawn big (`s` about 2 and up), where the usual line closes the gaps
+   between the fingers (example: `videos/lip-filler/sketch/panels.js`, the doctor at the bed).
 
 1. **Real proportions** (Drillis & Contini, H = 400 units at s = 1):
    - heights: hip joint 0.52H, shoulder joint 0.818H, chin 0.87H;
@@ -145,7 +148,9 @@ PERSON.front({ ..., outfit: { top: "shirt", tie: true, over: "labcoat", hat: nul
   - `tie`, `epaulettes`, `vneck` and `pocket` (scrubs);
   - `hat`: `hardhat`, `cap`, `pilot`, `bowler`, `bobby` (a London policeman's helmet), `helmet` (a cyclist's), `crown`, `bow` (a hair bow), `beanie` (a light knitted one);
   - `feet`: `socks`, `shoes`, `boots`;
-  - `colors` for any of them (shirt, pants, tie, vest, coat, hat, shoes…).
+  - `colors` for any of them (shirt, pants, tie, vest, coat, hat, shoes…);
+  - `colors.gloves: "#7cc0ea"` (added for «فيلر الشفايف»; `glovesD`, `glovesL` for its dark and light): rubber gloves on both hands, no
+    nails, a rolled cuff over the wrist.
 - **The time and place:** clothes match the setting too. Period clothes in a story, the right uniform for the job, the
   weather, the country.
 - **A missing outfit:** a firefighter, police, a nurse, a galabeya, a woman's dress, a child, a diver. Add it to
@@ -199,6 +204,28 @@ in its cartoon mode, never another way of drawing people:
 - **A new skill:** load `person.js` and follow these rules from the first episode.
 
 When a pose is missing, add it to `person.js` (and to the demo) so every skill gets it. Don't draw a person any other way.
+
+## Very close: the mouth, the face, gloved hands (`closeup.js`)
+
+Added for «فيلر الشفايف» (`videos/lip-filler/`). When the picture is a face or a hand filling the frame, `person.js` is too plain:
+use `closeup.js`, the same person with the lips' creases, wet shine, teeth and tongue, pores and fine hair, brows and lashes, and hair
+strand by strand. Shapes were read off real photos. Demo: `videos/person-demo/closeup.html`.
+
+```html
+<script src="../_templates/people/skin-tile.js"></script>   <!-- the skin's relief, made by a formula, not a photo -->
+<script src="../_templates/people/closeup.js"></script>
+```
+
+- Put `CLOSEUP.DEFS` once in the page's `<svg>`. The mouth is 400 units wide with its middle at 0,0 and y down (8 units are about 1 mm).
+- `CLOSEUP.face(o).svg`: `plump`, `talk` (a measured moment), `jaw`, `bump`, `shelf`, `prick`, `pale`, `gloss`, `eyes`, `hair`, `neck`,
+  `nose`, `lw`. The full list is at the top of the file. `CLOSEUP.lips(o)` draws the lips alone.
+- `handSyringe`, `handChin` and `handSqueeze` come in layers (`under`, `mid`, `over`), so the tool goes between the fingers. `LF.hook` in
+  `videos/lip-filler/sketch/draw.js` puts the face, both hands and the syringe together.
+- **The mouth moves from a real film.** `MOVES.talk[i]` in `videos/lip-filler/sketch/moves.js` (53 points round the lips, 15 a second,
+  `MOVES.fps`) goes straight into `talk`. In `front.js`, `LF.talkAt(seconds)` smooths between its moments and `LF.chewAt(frame)` turns
+  the measured chewing (`MOVES.chew`) into the same form.
+- `LF.half(o)` (`front.js`) is the same face opened up: the ring muscle, the muscles that pull it, artery, vein and fat, moving with
+  the same `talk`. Use it for «zoom in and show what the movement does inside».
 
 ## Real movements (`mocap/`): the user's fixed rule for every video, every skill (December 22 2026)
 

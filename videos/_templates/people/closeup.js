@@ -7,10 +7,14 @@
                                    o.bump {x,a,w,up}: a swelling, a on the lower lip and up on the upper | o.shelf 0..1:
                                    filler sitting above the lip | o.prick {x,y,a}: the needle's dent | o.pale {x,y,a}: skin gone
                                    white over the gel | o.gloss 0..1 | o.lw line weight | o.neck, o.nose false to leave out
+                                   | o.eyes true: closed eyes, brows and lashes, for a wide shot | o.hair true or [dark, base,
+                                   light]: long straight hair, strand by strand (draw eyes and hair only when they are in the picture)
      CLOSEUP.lips(o)               only the lips, same options
      CLOSEUP.handSyringe(o)        {under, mid, over}: draw under, then the barrel, then mid, then the flange and rod, then over.
                                    o.push 0..1 brings the thumb in. Its own axes: the finger flange at 0,0, the needle toward -x
      CLOSEUP.handChin(o)           in the face's own units, holding the jaw from the viewer's left
+     CLOSEUP.handSqueeze(o)        {under, over, bite}: a hand pinching a tube; draw under, the tube, then over. o.squeeze 0..1; bare
+                                   skin, or o.glove
    o.glove (hands): {base, dark, light, line}; nitrile blue when left out. */
 var CLOSEUP = (function () {
 var INK = "#2a2016";

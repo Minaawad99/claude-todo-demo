@@ -10,7 +10,7 @@
    Everything is redrawn from the pose, so a pose can be tweened (PERSON.mix) and the render stays deterministic.
 
    person(o) — o.x, o.y: the point between the hip joints; o.s: scale.
-     o.lean (deg, + leans to the viewer's right) · o.slump (0..1: shoulders drop, head sinks) · o.breath (0..1)
+     o.lean (deg, + leans to the viewer's right) · o.slump (0..1: shoulders drop, head sinks) · o.breath (0..1) · o.lw (outline weight, 1; about .6 for a figure drawn big)
      o.legs: "stand" | "sit" | {k: [[dx,dy],[dx,dy]], a: [[dx,dy],[dx,dy]]} knee and ankle offsets from each hip joint (units); a knee above the hip,
              or legs.over: 0 | 1 (that leg laid across the other), is drawn in front of the trunk; legs.foot: [deg, deg] turns a foot on its ankle;
              legs.art: [svg, svg] draws the episode's own foot there (ankle at 0,0, kit units)
@@ -579,34 +579,38 @@ var PLEGS = { stand: { k: [[-1.5, 98], [1.5, 98]], a: [[-1, 196], [1, 196]] }, s
 // top-left, shade on the bottom-right edge of every limb, the head and the trunk, both fading in from the outline, so an
 // arm, a leg or a cheek reads round. u = drawing units per body unit (s in front view, 1 in side view's local space).
 // o.vol: false turns it off; a number scales its strength (default 1).
-function pVol(svg, u, o) {
+// L: where the light comes from in the figure's own axes; pLight turns it back for a figure that is turned or lying (o.rot), so the
+// light stays at the top-left of the picture and a lying person is not lit from below. An upright figure is shaded as before.
+function pLight(o, dir) { if (!o.rot) return null; var a = (o.rot || 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [-(c + s) * (dir || 1), s - c]; }
+function pVol(svg, u, o, L) {
   if (o.vol === false) return svg;
-  var k = o.vol == null ? 1 : +o.vol, id = "pvol" + Math.round(u * 100) + "_" + Math.round(k * 100), b = 5 * u, d = 4.5 * u;
+  L = L || [-1, -1]; var LX = Math.round(-L[0] * 50) / 50, LY = Math.round(-L[1] * 50) / 50, LID = LX === 1 && LY === 1 ? "" : "_" + Math.round(LX * 50) + "_" + Math.round(LY * 50);
+  var k = o.vol == null ? 1 : +o.vol, id = "pvol" + Math.round(u * 100) + "_" + Math.round(k * 100) + LID, b = 5 * u, d = 4.5 * u;
   var tp = pToonP(o);
-  if (tp.on && tp.style === "flat") { id = "pflat" + Math.round(u * 100) + "_" + Math.round(k * 100);   // flat vector: one hard-edged shadow tone, no light, no outline
+  if (tp.on && tp.style === "flat") { id = "pflat" + Math.round(u * 100) + "_" + Math.round(k * 100) + LID;   // flat vector: one hard-edged shadow tone, no light, no outline
     return '<defs><filter id="' + id + '" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">' +
       '<feColorMatrix in="SourceGraphic" type="saturate" values="1.18" result="sg"/><feGaussianBlur in="SourceAlpha" stdDeviation="' + f(b) + '" result="bl"/>' +
-      '<feOffset in="bl" dx="' + f(-d) + '" dy="' + f(-d) + '" result="up"/><feComposite in="SourceAlpha" in2="up" operator="out"/><feComponentTransfer><feFuncA type="discrete" tableValues="0 0 1 1"/></feComponentTransfer><feComposite in2="SourceAlpha" operator="in" result="sm"/>' +
+      '<feOffset in="bl" dx="' + f(-d * LX) + '" dy="' + f(-d * LY) + '" result="up"/><feComposite in="SourceAlpha" in2="up" operator="out"/><feComponentTransfer><feFuncA type="discrete" tableValues="0 0 1 1"/></feComponentTransfer><feComposite in2="SourceAlpha" operator="in" result="sm"/>' +
       '<feFlood flood-color="#3a1e10" flood-opacity="' + f(.17 * k) + '"/><feComposite in2="sm" operator="in" result="shade"/>' +
       '<feMerge><feMergeNode in="sg"/><feMergeNode in="shade"/></feMerge></filter></defs><g filter="url(#' + id + ')">' + svg + '</g>';
   }
-  if (tp.on && tp.style === "soft") { id = "psoft" + Math.round(u * 100) + "_" + Math.round(k * 100); b = 9 * u; d = 7.5 * u;   // soft, like a 3D cartoon: deep soft shading, a bright rim of light, no outline
+  if (tp.on && tp.style === "soft") { id = "psoft" + Math.round(u * 100) + "_" + Math.round(k * 100) + LID; b = 9 * u; d = 7.5 * u;   // soft, like a 3D cartoon: deep soft shading, a bright rim of light, no outline
     return '<defs><filter id="' + id + '" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">' +
       '<feColorMatrix in="SourceGraphic" type="saturate" values="1.22" result="sg"/><feGaussianBlur in="SourceAlpha" stdDeviation="' + f(b) + '" result="bl"/>' +
-      '<feOffset in="bl" dx="' + f(-d) + '" dy="' + f(-d) + '" result="up"/><feComposite in="SourceAlpha" in2="up" operator="out" result="sm"/>' +
+      '<feOffset in="bl" dx="' + f(-d * LX) + '" dy="' + f(-d * LY) + '" result="up"/><feComposite in="SourceAlpha" in2="up" operator="out" result="sm"/>' +
       '<feFlood flood-color="#3a1e10" flood-opacity="' + f(.8 * k) + '"/><feComposite in2="sm" operator="in" result="shade"/>' +
-      '<feOffset in="bl" dx="' + f(d * .6) + '" dy="' + f(d * .6) + '" result="dn"/><feComposite in="SourceAlpha" in2="dn" operator="out" result="lm"/>' +
+      '<feOffset in="bl" dx="' + f(d * .6 * LX) + '" dy="' + f(d * .6 * LY) + '" result="dn"/><feComposite in="SourceAlpha" in2="dn" operator="out" result="lm"/>' +
       '<feFlood flood-color="#fff6e8" flood-opacity="' + f(.7 * k) + '"/><feComposite in2="lm" operator="in" result="light"/>' +
       '<feMerge><feMergeNode in="sg"/><feMergeNode in="shade"/><feMergeNode in="light"/></feMerge><feComposite in2="SourceAlpha" operator="in"/></filter></defs><g filter="url(#' + id + ')">' + svg + '</g>';
   }
-  if (tp.on) { id = "ptoon" + Math.round(u * 100) + "_" + Math.round(k * 100);
+  if (tp.on) { id = "ptoon" + Math.round(u * 100) + "_" + Math.round(k * 100) + LID;
     var hard = '<feComponentTransfer><feFuncA type="discrete" tableValues="0 0 1 1"/></feComponentTransfer>';
     return '<defs><filter id="' + id + '" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">' +
       '<feColorMatrix in="SourceGraphic" type="saturate" values="1.22" result="sg"/>' +
       '<feGaussianBlur in="SourceAlpha" stdDeviation="' + f(b) + '" result="bl"/>' +
-      '<feOffset in="bl" dx="' + f(-d) + '" dy="' + f(-d) + '" result="up"/><feComposite in="SourceAlpha" in2="up" operator="out"/>' + hard + '<feComposite in2="SourceAlpha" operator="in" result="sm"/>' +
+      '<feOffset in="bl" dx="' + f(-d * LX) + '" dy="' + f(-d * LY) + '" result="up"/><feComposite in="SourceAlpha" in2="up" operator="out"/>' + hard + '<feComposite in2="SourceAlpha" operator="in" result="sm"/>' +
       '<feFlood flood-color="#2a2016" flood-opacity="' + f(.2 * k) + '"/><feComposite in2="sm" operator="in" result="shade"/>' +
-      '<feOffset in="bl" dx="' + f(d) + '" dy="' + f(d) + '" result="dn"/><feComposite in="SourceAlpha" in2="dn" operator="out"/>' + hard + '<feComposite in2="SourceAlpha" operator="in" result="lm"/>' +
+      '<feOffset in="bl" dx="' + f(d * LX) + '" dy="' + f(d * LY) + '" result="dn"/><feComposite in="SourceAlpha" in2="dn" operator="out"/>' + hard + '<feComposite in2="SourceAlpha" operator="in" result="lm"/>' +
       '<feFlood flood-color="#fff" flood-opacity="' + f(.26 * k) + '"/><feComposite in2="lm" operator="in" result="light"/>' +
       '<feMerge result="body"><feMergeNode in="sg"/><feMergeNode in="shade"/><feMergeNode in="light"/></feMerge>' +
       '<feMorphology in="SourceAlpha" operator="dilate" radius="' + f(1.7 * u) + '" result="dil"/><feFlood flood-color="' + INK + '"/><feComposite in2="dil" operator="in" result="outl"/>' +
@@ -614,9 +618,9 @@ function pVol(svg, u, o) {
   }
   return '<defs><filter id="' + id + '" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">' +
     '<feGaussianBlur in="SourceAlpha" stdDeviation="' + f(b) + '" result="bl"/>' +
-    '<feOffset in="bl" dx="' + f(-d) + '" dy="' + f(-d) + '" result="up"/><feComposite in="SourceAlpha" in2="up" operator="out" result="sm"/>' +
+    '<feOffset in="bl" dx="' + f(-d * LX) + '" dy="' + f(-d * LY) + '" result="up"/><feComposite in="SourceAlpha" in2="up" operator="out" result="sm"/>' +
     '<feFlood flood-color="#2a2016" flood-opacity="' + f(.42 * k) + '"/><feComposite in2="sm" operator="in" result="shade"/>' +
-    '<feOffset in="bl" dx="' + f(d) + '" dy="' + f(d) + '" result="dn"/><feComposite in="SourceAlpha" in2="dn" operator="out" result="lm"/>' +
+    '<feOffset in="bl" dx="' + f(d * LX) + '" dy="' + f(d * LY) + '" result="dn"/><feComposite in="SourceAlpha" in2="dn" operator="out" result="lm"/>' +
     '<feFlood flood-color="#fff" flood-opacity="' + f(.34 * k) + '"/><feComposite in2="lm" operator="in" result="light"/>' +
     '<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/><feMergeNode in="light"/></feMerge>' +
     '<feComposite in2="SourceAlpha" operator="in"/></filter></defs><g filter="url(#' + id + ')">' + svg + '</g>';
@@ -1149,7 +1153,7 @@ function personSide0(o) {
   // world positions of the joints, for props and the floor contact
   function W(p) { var a = (o.rot || 0) * Math.PI / 180, x = p[0] * s * dir, y = p[1] * s; return [o.x + x * Math.cos(a) - y * Math.sin(a), o.y + x * Math.sin(a) + y * Math.cos(a)]; }
   var JW = {}; for (k in J) if (Array.isArray(J[k]) && typeof J[k][0] === "number") JW[k] = W(J[k]); JW.foot0 = J.foot0.map(W); JW.foot1 = J.foot1.map(W);
-  return { svg: '<g transform="' + tr + '">' + pVol(body, 1, o) + '</g>', joints: JW };
+  return { svg: '<g transform="' + tr + '">' + pVol(body, 1, o, pLight(o, dir)) + '</g>', joints: JW };
 }
 // how high the hips must be so the lower foot stands on the floor (for walking: no sinking, no floating)
 function sideHipY(o, floorY) { var p = personSide(Object.assign({}, o, { y: 0 })), lo = -1e9; ["foot0", "foot1"].forEach(function (k) { p.joints[k].forEach(function (q) { lo = Math.max(lo, q[1]); }); }); return floorY - lo; }
@@ -1210,7 +1214,10 @@ function handHold(r, s, o) {
   return { back: D.defs + back, front: front };
 }
 // a cartoon style draws the body's lines in its own colour (STYLE_INK), set while the figure is drawn and put back after
-function withInk(o, fn) { var tp = pToonP(o), keep = INK; if (tp.on && STYLE_INK[tp.style]) INK = STYLE_INK[tp.style]; try { return fn(o); } finally { INK = keep; } }
+function withInk(o, fn) { var tp = pToonP(o), keep = INK; if (tp.on && STYLE_INK[tp.style]) INK = STYLE_INK[tp.style]; try { return pFine(fn(o), o.lw); } finally { INK = keep; } }
+// o.lw < 1: finer outlines, for a figure drawn big (s about 2 and up), where the usual weight closes the gaps between the fingers
+function pFine(r, k) { if (!k || k === 1) return r; var q = new RegExp('stroke="' + INK.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '" stroke-width="([\\d.]+)"', "g"), t = function (v) { return v.replace(q, function (m, w) { return 'stroke="' + INK + '" stroke-width="' + (w * k).toFixed(2) + '"'; }); };
+  return Object.assign({}, r, { svg: t(r.svg) }, r.arms ? { arms: r.arms.map(t) } : {}); }
 // ── style "simple": the plain flat cartoon a client asked for from a sample (a round head under a bowl of hair, happy arc
 // eyes, pink cheeks, a rounded sweater, straight legs, round hands, no lines on the body). The same pose API as front() and
 // side(): limbs are thick round strokes, so a pose, a walk or a seat works as with the real figure; clothes come from the
@@ -1469,7 +1476,7 @@ function pBaby(o) {
     g += '<circle cx="0" cy="-112" r="8" fill="' + c.hatC + '" stroke="' + INK + '" stroke-width="2"/>'; }
   var tr = "translate(" + f(o.x || 0) + " " + f(o.y || 0) + ") rotate(" + f(o.rot || 0) + ") scale(" + f(s) + ")";
   var a = (o.rot || 0) * Math.PI / 180, W = function (p) { return [(o.x || 0) + (p[0] * Math.cos(a) - p[1] * Math.sin(a)) * s, (o.y || 0) + (p[0] * Math.sin(a) + p[1] * Math.cos(a)) * s]; };
-  return { svg: '<g transform="' + tr + '">' + pVol(g, 1, o) + '</g>', joints: { head: W([0, hy]), mouth: W([0, -48]), chest: W([0, -10]), hips: W([0, 56]), feet: [W([-37, 113]), W([37, 113])] } };
+  return { svg: '<g transform="' + tr + '">' + pVol(g, 1, o, pLight(o)) + '</g>', joints: { head: W([0, hy]), mouth: W([0, -48]), chest: W([0, -10]), hips: W([0, 56]), feet: [W([-37, 113]), W([37, 113])] } };
 }
 var API = { baby: pBaby, mask: function (kind) { return pMask(kind, function (x) { return x; }); }, frontHipY: frontHipY, handTap: handTap, handHold: handHold, outfits: OUTFITS, front: person, side: personSide, walkPose: walkPose, sideHipY: sideHipY, mix: personMix, sofaFront: sofaFront, hand: pHand, head: pHead, colors: PSN,
   setInk: function (c) { INK = c; } };

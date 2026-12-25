@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#eee5d0}svg{display:block}</style></head><body>
+<svg id="s" width="1800" height="1500" viewBox="0 0 1800 1500"></svg>
+<script src="../_templates/people/skin-tile.js"></script>
+<script src="../_templates/people/closeup.js"></script>
+<script src="../lip-filler/sketch/moves.js"></script>
+<script>
+// closeup.js: the face with eyes and hair, four measured moments of a real mouth talking, and the three gloved or bare hands
+var C = CLOSEUP, n = 0, out = "";
+function box(x, y, w, h, ox, oy, s, inner) { var id = "k" + n++; out += '<g transform="translate(' + x + " " + y + ')"><clipPath id="' + id + '"><rect width="' + w + '" height="' + h + '"/></clipPath><g clip-path="url(#' + id + ')"><rect width="' + w + '" height="' + h + '" fill="#f6efdf"/><g transform="translate(' + ox + " " + oy + ") scale(" + s + ')">' + inner + '</g></g><rect width="' + w + '" height="' + h + '" fill="none" stroke="#2a2016" stroke-width="2"/></g>'; }
+box(20, 20, 560, 720, 280, 440, .5, C.face({ plump: .3, eyes: true, hair: true }).svg + C.handChin({}));
+// from the most closed moment of the film to the widest
+var open = MOVES.talk.map(function (m, i) { var g = C.geom({ plump: .3, talk: m }); return [g.li[11][1] - g.ui[11][1], i]; }).sort(function (a, b) { return a[0] - b[0]; });
+[0, .4, .72, 1].forEach(function (k, i) { box(600 + (i % 2) * 590, 20 + Math.floor(i / 2) * 370, 570, 350, 285, 150, .7, C.face({ plump: .3, talk: MOVES.talk[open[Math.round(k * (open.length - 1))][1]], neck: false }).svg); });
+var svg = document.getElementById("s"); svg.innerHTML = C.DEFS + '<g id="m"></g>';
+function fit(x, y, w, h, inner) { var m = document.getElementById("m"); m.innerHTML = inner; var r = m.getBBox(), s = Math.min((w - 40) / r.width, (h - 40) / r.height); m.innerHTML = ""; box(x, y, w, h, w / 2 - (r.x + r.width / 2) * s, h / 2 - (r.y + r.height / 2) * s, s, inner); }
+var h = C.handSyringe({ push: .4 }), q = C.handSqueeze({ squeeze: .5, glove: C.NITRILE }), b = C.handSqueeze({ squeeze: .5 });
+fit(20, 760, 860, 720, h.under + h.mid + h.over);
+fit(900, 760, 430, 720, q.under + q.over);
+fit(1350, 760, 430, 720, b.under + b.over);
+svg.innerHTML = C.DEFS + out;
+</script></body></html>
