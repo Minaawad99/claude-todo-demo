@@ -200,6 +200,8 @@ Clips carry arms, trunk and head. Legs come from `walkPose` (walking) and the `l
 | `deepBreath` | front | standing, both hands rise from the belly to the chest and go down with a deep breath | 6.5 s |
 | `shrug` | front | standing, opens both arms out ("where did it go?"), holds, lowers them | 4.8 s |
 | `dizzyHead` | front | raises one hand to the forehead, head tilts, sways (set the fingertips on the forehead by hand) | 7.2 s |
+| `pressUp` | front | standing, presses two dumbbells from the shoulders to overhead and back (draw the dumbbells at the hands) | 3.0 s |
+| `tapeWaist` | front | brings a measuring tape round the waist and closes it at the front (start from clip time 2.4) | 6.0 s |
 
 In `front()` an arm takes `elRel: [dx, dy]` (from the shoulder) or `elTo: [x, y]`: the elbow is then given, and the arm may be
 shorter than its full length because it points toward the viewer.
