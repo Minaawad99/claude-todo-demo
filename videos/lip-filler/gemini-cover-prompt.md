@@ -4,7 +4,8 @@ The user makes the picture on Gemini and sends it back; the words go on top with
 Headline «فيلر الشفايف بيروح فين؟», yellow line «كشفوا بالسونار، لقوه اتحرّك عند نصهم!».
 Same painted look as the channel's covers: dark background, one warm light, a big face, the inside glowing like an X-ray.
 Accuracy: the gel glows *under* the skin, because in the study the move was seen on ultrasound, not from outside
-(`refs/SOURCES.md`, lines 20 and 21). Not tried on Gemini before it was sent.
+(`refs/SOURCES.md`, lines 20 and 21). Prompt 1 gave the picture on the final cover, unchanged, on December 26 2026
+(`brand/eh-elhekaya/lip-filler-gemini-art.jpg`); it came out closer to a photo than to a painting. Prompt 2 has not been tried.
 
 ## 1. The glowing moustache (recommended)
 Tag to add by us: «الفيلر طلع لفوق» on the blue band.
