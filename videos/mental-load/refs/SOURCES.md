@@ -31,3 +31,9 @@ could not be opened from the session). Our script is our own; nothing is copied 
 | `liftBag` | 6b7344aa-ac39-4e04-8f26-3e8cb983de81 |
 | `phoneFile` | 17891d36-4396-574b-84e0-9ce68abce250 |
 | `foreheadHand`, `shrug`, `complain`, `walk` | already in the kit |
+
+## Sound
+
+Sound effects only, no music. Recorded clips: the shared «اسكتش» kit (`videos/_templates/sketch/sfx/SOURCES.md`, Pixabay
+Content License): Paper Flipping, Paper Slide Short, Pencil on Paper Scribble 2, Minimal Ding, Clock Ticking Down, Above
+Rushing Water. Everything else is synthesized by `videos/audio/sfx.py`.
