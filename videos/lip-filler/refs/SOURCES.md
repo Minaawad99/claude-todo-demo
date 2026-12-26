@@ -56,3 +56,8 @@ No photo was used for the calendars (5) or the cube of skin (9: the layers are t
 | Squeezing the toothpaste (23) | 1467826, 3480937, 6573056 |
 | Ants (14) | 256342, 2928967, 3717294, 924754 |
 | The probe sliding on the skin (24), the doctor at the bed (33) | 3544460, 7753845; also 5016180, 5015537 |
+
+## Sound
+
+The narrator plus sound effects only, no music. The effects are made by `../../audio/sfx.py`; the page flip, paper, pencil, ding
+and clock are the shared clips in `../../_templates/sketch/sfx/` (credits in its `SOURCES.md`). Nothing was recorded for this video.

@@ -382,7 +382,7 @@ sc(CS(23) - .15, cam([190, 250, 1.35], [[CS(23) + .55, 1.0, W]]), function (t) {
 
 // ══ line 24: so before adding more, let the doctor look ══
 sc(CS(24) - .15, cam([340, 420, 1.3], [[CS(24, 1) - .3, 1.1, W]]), function (t) { var b = CS(24, 1), k = K(b + .55, 1.7);
-  return sec(330, 640, .92, { gel: mixG(G0, G1, k), t: t }, op(K(b + .5, .3), dash(WAS, Q.RED, 5.5))) + pages(520, 34, .74, 4, clamp((t - b) / 2.1) * 4.999, function (n) { return "سنة " + ar(n + 1); }) + arw([[438, 446], [424, 366], [372, 290]], Q.RED, 11, K(b + .8, 1.2)) + lab(452, 430, 566, 560, "كان هنا", Q.RED, K(b + .7)) + lab(318, 172, 150, 82, "بقى هنا", Q.TEAL, K(b + 1.9)); });
+  return sec(330, 640, .92, { gel: mixG(G0, G1, k), t: t }, op(K(b + .5, .3), dash(WAS, Q.RED, 5.5))) + pages(520, 34, .74, 4, clamp((t - b) / 2.1) * 4.999, function (n) { return "سنة " + ar(n + 1); }) + arw([[438, 446], [424, 366], [372, 290]], Q.RED, 11, K(b + .8, 1.2)) + lab(452, 430, 566, 560, "كان هنا", Q.RED, K(b + .7)) + lab(300, 152, 150, 82, "بقى هنا", Q.TEAL, K(b + 1.9)); });
 sc(CS(24, 2) - .15, W, function (t) { var a = CS(24, 2), x = K(a + .4, .25), far = 15 - 9 * K(a - .15, .55) + 16 * K(a + .6, .5);
   return g(250, 330, .78, LF.hook({ plump: .55, depth: 0, away: far * 8, push: .1, t: t })) + xmark(392, 250, 2.6, x); });
 var DOC = function (t) { var s = 2.15, bed = 640, P = womanFlat({ x: 112, y: bed - 31 * s, s: s, lw: .62, eyes: .9, colors: { shirt: "#e6b7ae", shirtD: "#c38e85", pants: "#5a6b80", pantsD: "#435266", socks: "#f1efe8" } }), H = P.joints.head, pr = LF.probeAt(t - CS(24, 3) + .4), tip = [H[0] - 14 * s + pr[0] * .10, H[1] - 26.5 * s + pr[1] * .03];
@@ -399,7 +399,7 @@ sc(CS(24, 3) - .15, cam(W, [[CS(24, 4) - .5, .95, [420, 200, 1.9]]]), function (
 // ══ line 25: where it was first found ══
 sc(CS(25) - .15, cam([320, 393, 1], [[CS(25) + 1.0, .75, [330, 400, 1.5]]]), function (t) { return LF.cowEye({ x: -135, y: -650, s: 3.4, t: t, x0: 38, x1: 232, y0: 188, y1: 425 }); });
 sc(CS(25) + 1.5, W, function (t) { var a = CS(25) + 1.5; return LF.eyeCut({ x: 254, y: 372, s: 1.56, t: t }) + lab(330, 300, 400, 58, "الجيل: هيالورونيك أسيد", Q.TEAL, K(a + .3)) + lab(164, 372, 120, 676, "العدسة", Q.GOLD, K(a + .5)); }, "in");
-sc(CS(25, 1) - .15, cam(W, [[CS(25, 2) - .55, .95, [262, 190, 1.55]]]), function (t) { var b = CS(25, 2), R = 100 * pop((t - b + .15) * .9); return LF.rooster({ x: 196, y: 196, s: 1.04, t: t, glow: .3 + .3 * Math.sin(t * 3) }) + (R > 4 ? LF.lens(140, 122, R, LF.combJelly(140, 122, 100, t), { from: [288, 260, 26] }) : "") + lab(369, 172, 440, 56, "العُرف", Q.RED, K(CS(25, 1) + .3), 16); });
+sc(CS(25, 1) - .15, cam(W, [[CS(25, 2) - .55, .95, [262, 190, 1.55]]]), function (t) { var b = CS(25, 2), R = 100 * pop((t - b + .15) * .9), a = 1.4 * Math.sin(t * 1.3) * Math.PI / 180; return LF.rooster({ x: 196, y: 196, s: 1.04, t: t, glow: .3 + .3 * Math.sin(t * 3) }) + (R > 4 ? LF.lens(140, 122, R, LF.combJelly(140, 122, 100, t), { from: [288, 260, 26] }) : "") + lab(258.4 + 107.1 * Math.cos(a) + 460.8 * Math.sin(a), 632.8 + 107.1 * Math.sin(a) - 460.8 * Math.cos(a), 420, 56, "العُرف", Q.RED, K(CS(25, 1) + .3), 16); });
 
 // ══ the summary card's picture: the cut lip, numbered like the list under it ══
 function num(n, x, y, k) { k = pop(k); return k <= 0 ? "" : g(x, y, k.toFixed(3), '<circle r="17" fill="#fbf8f1" stroke="#2a2016" stroke-width="2.4"/><text y="7" text-anchor="middle" style="font:800 21px \'Noto Sans Arabic\';fill:#bd552f">' + ar(n) + "</text>"); }

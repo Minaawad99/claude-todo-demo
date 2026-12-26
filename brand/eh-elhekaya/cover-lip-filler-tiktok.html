@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>TikTok cover — lip filler (sketch)</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Noto+Sans+Arabic:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  /* «إيه الحكاية؟» — THE COVER TEXT STYLE, fixed by the user for every reel cover, on any picture, in every skill
+     (first used on the birth cover, cover-birth-gemini-tiktok.html, after the user's warm-shower sample). Copy this file to
+     cover-<slug>-tiktok.html, put the picture in .art (an <img> of the Gemini art, a frame, or the episode's own SVG),
+     and change only the words. Keep:
+       - the dark pill «إيه الحكاية؟» (Noto Sans Arabic 800 15px, top 86);
+       - the headline on ONE line in Lalezar 58px, white with the key words in yellow #f2c230 (top 128); only if it
+         cannot fit in one line, two lines at 50px, never more;
+       - one yellow Lalezar 25px line under it (top 196): the shocking number or the promise;
+       - the picture right under that, its subject (face, the key part) inside y 230–800;
+       - near the bottom a big Lalezar 40px line, white with one yellow word (top 838), and under it a white rounded box
+         with dark Lalezar 26px text (top 890): the punch line;
+       - dark bands top and bottom (#15171d) so the white text reads on any picture; small coloured Noto tags on the art.
+     Safe areas: TikTok's cover picker shows about y 45–805, Instagram's profile grid the 3:4 middle (y 120–840), so the
+     headline, the yellow line and the subject stay inside y 120–805; the bottom line and box are for the full cover.
+     Keep away from the right-hand buttons (nothing important right of x 470 below y 450).
+     Check: shoot at 1080×1920, then crop (0,240,1080,1680) for Instagram and (0,90,1080,1610) for TikTok and look at both. */
+  body { margin: 0; background: #000; }
+  .cover { position: relative; width: 540px; height: 960px; overflow: hidden; background: #15171d; }
+  .art { position: absolute; left: 0; top: -40px; width: 540px; height: 967px; object-fit: cover; }
+  .fade { position: absolute; left: 0; right: 0; }
+  .t { position: absolute; left: 20px; right: 20px; margin: 0; text-align: center; font-family: 'Lalezar'; color: #fff; text-shadow: 0 3px 0 #0008, 0 4px 14px #000a; }
+  .y { color: #f2c230; }
+  .pill { position: absolute; left: 50%; transform: translateX(-50%); top: 86px; padding: 3px 24px 6px; border-radius: 22px; background: #1e2027e6; border: 1.5px solid #ffffff2e; font: 800 15px 'Noto Sans Arabic'; color: #fff; white-space: nowrap; }
+  .box { position: absolute; left: 38px; right: 38px; top: 890px; padding: 8px 10px 12px; border-radius: 16px; background: #fff; text-align: center; font: 26px 'Lalezar'; color: #1b1b1f; box-shadow: 0 6px 18px #0007; }
+  .tag { position: absolute; font: 800 19px 'Noto Sans Arabic'; color: #fff; padding: 2px 14px 5px; border-radius: 6px; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+</style></head><body>
+<div class="cover">
+  <svg id="art" viewBox="0 0 540 960" style="position:absolute;left:0;top:0;width:540px;height:960px"></svg>
+  <div class="fade" style="top:0;height:270px;background:linear-gradient(#15171df7 0%,#15171dee 72%,#15171dc4 86%,#15171d00)"></div>
+  <div class="fade" style="top:800px;height:160px;background:linear-gradient(#15171d00,#15171db0 30%,#15171df2 55%,#15171d)"></div>
+  <div class="pill">إيه الحكاية؟</div>
+  <p class="t" style="top:128px;font-size:50px;line-height:1.05;white-space:nowrap">فيلر الشفايف <span class="y">بيروح فين؟</span></p>
+  <p class="t y" style="top:196px;font-size:25px">كشفوا بالسونار، لقوه اتحرّك عند نصهم!</p>
+  <p class="t" style="top:838px;font-size:40px">ممكن يقعد <span class="y">سنين</span> ويتحرّك</p>
+  <div class="box">قالولك مؤقت؟ شوفي بيحصله إيه جوه!</div>
+</div>
+<script src="../../videos/_templates/people/skin-tile.js"></script>
+<script src="../../videos/_templates/people/closeup.js"></script>
+<script src="../../videos/lip-filler/sketch/moves.js"></script>
+<script src="../../videos/lip-filler/sketch/draw.js"></script>
+<script src="../../videos/lip-filler/sketch/section.js"></script>
+<script src="../../videos/lip-filler/sketch/front.js"></script>
+<script>
+  // the approved face of the episode, eyes shut, the filler going in on one side; on the other the skin is lifted off: the ring muscle, and the gel that has climbed out of the lip
+  (function () { var CU = CLOSEUP, S = .585, X = 226, Y = 604;
+    var H = LF.half({ plump: .75, eyes: true, hair: true, t: 1.2, c: .12, prick: { x: -104, y: -80, a: 1 }, gel: [{ up: 1, u: .60, j: .17, l: .10, w: 34 }, { up: 1, u: .78, j: .20, l: .09, w: 27 }, { up: 0, u: .62, j: .18, l: .10, w: 34 }, { up: 0, u: .80, j: .2, l: .08, w: 24 }, { up: 1, u: .575, j: .60, l: .065, w: 38 }, { up: 1, u: .70, j: .64, l: .07, w: 38 }, { up: 1, u: .80, j: .84, l: .05, w: 32 }] });
+    var at = function (u, j, up) { var p = LF.ringPt(H.g, up !== false, u, j); return [X + S * p[0], Y + S * p[1]]; }, y = LF.syringe({ push: .45, hide: 46 });
+    function pill(x, y, s, col, w) { return '<rect x="' + (x - w / 2) + '" y="' + (y - 17) + '" width="' + w + '" height="34" rx="7" fill="' + col + '"/><text x="' + x + '" y="' + (y + 6.5) + '" text-anchor="middle" style="font:800 19px \'Noto Sans Arabic\';fill:#fff">' + s + "</text>"; }
+    function lab(p, x, y, s, col, w) { var ax = Math.abs(p[0] - x) < w / 2 - 8 ? p[0] : x < p[0] ? x + w / 2 - 8 : x - w / 2 + 8, d = "M" + p[0] + " " + p[1] + "L" + ax + " " + y; return '<path d="' + d + '" stroke="#fff" stroke-width="5" opacity=".8"/><path d="' + d + '" stroke="#2a2016" stroke-width="1.8"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="4.6" fill="#2a2016" stroke="#fff" stroke-width="1.6"/>' + pill(x, y, s, col, w); }
+    document.getElementById("art").innerHTML = CU.DEFS + LF.DEFS + '<rect width="540" height="960" fill="#e9dcc6"/><g transform="translate(' + X + " " + Y + ") scale(" + S + ')">' + H.svg + '</g><g transform="translate(' + (X - 104 * S) + " " + (Y - 80 * S) + ') rotate(147) scale(' + S + ') translate(660 0)">' + y.needle + y.barrel + y.tail + "</g>" +
+      lab(at(.80, .84), 420, 386, "الفيلر طلع لفوق", "#2f7f8f", 156) + lab(at(.64, .62, false), 372, 776, "عضلة البق", "#c3203a", 112);
+  })();
+</script>
+</body></html>
