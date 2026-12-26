@@ -286,6 +286,27 @@ def fx_heart(d=0.4):          # one heartbeat, lub-dub
     for at, g in ((0, 1), (.16, .7)):
         i = int(at * SR); t = t_(min(.22, d - at)); x[i:i + len(t)] += g * np.sin(2 * np.pi * (58 - 60 * t) * t) * np.exp(-t * 18) + g * .25 * np.sin(2 * np.pi * 116 * t) * np.exp(-t * 26)
     return x
+def _res(x, f, q):            # one resonance (a formant): a two-pole filter at f Hz, q wide
+    from math import cos, pi, exp
+    r = exp(-pi * f / q / SR); b1, b2 = 2 * r * cos(2 * pi * f / SR), -r * r; g = 1 - r
+    try:
+        from scipy.signal import lfilter
+        return lfilter([g], [1, -b1, -b2], x).astype(np.float32)
+    except ImportError:
+        y = np.zeros(len(x), np.float32); a = b = 0.0
+        for i, v in enumerate(x): a, b = g * float(v) + b1 * a + b2 * b, a; y[i] = a
+        return y
+def fx_cough(d=0.42, f=1.0):  # one cough into a hand: the burst as the throat opens, the rush of air, a short rough voice at the end (f: pitch, 1.25 for a woman)
+    t = t_(d); nz = noise(len(t)); k = np.clip(t / .006, 0, 1) * np.exp(-t * 16) + .55 * np.exp(-((t - .15) / .055) ** 2)
+    air = _res(nz, 620 * f, 2.2) * 1.2 + _res(nz, 1350 * f, 3) * .9 + _res(nz, 2500 * f, 4) * .35
+    p0 = (235 * f) * (1 - .35 * t / d) * (1 + .03 * np.sin(2 * np.pi * 31 * t)); vz = np.sign(np.sin(2 * np.pi * np.cumsum(p0) / SR)) * np.exp(-((t - .17) / .07) ** 2)
+    vz = _res(vz, 560 * f, 5) * .5 + _res(vz, 1180 * f, 6) * .25
+    return lp_fast((air / (np.max(np.abs(air)) + 1e-9) * k + .5 * vz / (np.max(np.abs(vz)) + 1e-9)), 3000, 1).astype(np.float32) * env(len(t), .001, .08)
+def fx_siren(d=3.0):          # an ambulance some way off: the tone climbs and falls, softened by distance
+    t = t_(d); f = 780 + 420 * (.5 - .5 * np.cos(2 * np.pi * t / 1.7)); ph = 2 * np.pi * np.cumsum(f) / SR
+    x = (np.sin(ph) + .35 * np.sin(2 * ph) + .18 * np.sin(3 * ph)) * env(len(t), min(.35, d / 4), min(.6, d / 3)); e = int(.19 * SR); y = x.copy()
+    if len(x) > e: y[e:] += .3 * x[:-e]                 # one echo off a wall
+    return lp_fast(y.astype(np.float32), 2200, 2) * env(len(t), .01, .05)
 FX = {k[3:]: v for k, v in globals().items() if k.startswith("fx_")}
 
 # ── music bed: soft chords + plucks, 84 bpm, voice band carved out ──

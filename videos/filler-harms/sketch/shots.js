@@ -156,7 +156,8 @@ if (!A) { sc(CS(13), W, function (t) { return LINKHOOK.frame(paper() + shadow(t)
 // ══ line 14: the third harm: hard lumps ══
 function lumpK(t) { return K(CS(14, C3 + 1) - .15, .8); }
 function lumpy(t, k0, o) { var k = k0 == null ? lumpK(t) : k0; return faceOn(262, 500, .94, Object.assign({ plump: .62 + .2 * k, t: t, bump: [{ x: 150, a: 14 * k, w: 90, up: 16 }][0] }, o), function () { return LF.lump(152, -114, 54, 40, k) + LF.lump(270, -216, 78, 60, clamp(k * 1.3 - .3)) + LF.lump(62, 152, 46, 32, clamp(k * 1.5 - .5)); }); }
-sc(CS(14, C3) - (A ? .15 : 0), cam(W, [[CS(14, C3 + 1) + .1, .95, [420, 340, 1.42]]]), function (t) { var b = CS(14, C3 + 1); return lumpy(t) + lab(516, 296, 470, 190, "كتلة ناشفة", Q.RED, K(b + .45), 20); });
+// in A it opens on the very lips line 12 ended on (same place, same size), then pulls back
+sc(CS(14, C3) - (A ? .15 : 0), cam(A ? [246.9, 431.2, 1.93] : W, (A ? [[CS(14, 0) - .05, .8, W]] : []).concat([[CS(14, C3 + 1) + .1, .95, [420, 340, 1.42]]])), function (t) { var b = CS(14, C3 + 1); return lumpy(t) + lab(516, 296, 470, 190, "كتلة ناشفة", Q.RED, K(b + .45), 20); });
 badge(3, CS(14, C3) + (A ? .1 : .25), CS(15) - .15);
 
 // ══ line 15: inside: the body's guards gather on the filler and wrap it, and outside it swells ══
@@ -190,11 +191,13 @@ function rings(k, t) { var s = '<rect x="-150" y="-150" width="300" height="300"
   if (k < .02) return s; var d = 15 * k * (1 + .25 * Math.sin(t * 2.6)), e = 7 * k * Math.sin(t * 1.9); return '<rect x="-170" y="-170" width="340" height="340" fill="#fffdf6"/><g filter="url(#cu_b1)"><g opacity=".62" transform="translate(' + f(-d) + " " + f(-e) + ')">' + s + '</g><g opacity=".5" transform="translate(' + f(d) + " " + f(e) + ')">' + s + "</g></g>"; }
 function painW(x, y, s, t) { var p = MOCAP.pose("coverNose", 1.7 + .25 * Math.sin(t * 1.3), ["relaxed", "relaxed"]), o = Object.assign({ x: x, y: y, s: s, lw: .62, outfit: WO, fineHair: true, breath: .5 + .5 * Math.sin(t * 3), face: { eyes: 0, brows: "worried", mouth: "pain" } }, p), h = PERSON.front(o).joints.head; touch(o, 1, [h[0] + 17 * s, h[1] + 18 * s], 1, 15); o.split = true; var P = PERSON.front(o), u = (t * 1.6) % 1, c = [h[0] + 13 * s, h[1] + 3 * s];   // the sore cheek glows under her hand, and the pain comes in waves
   return { svg: P.svg + CU.spot(c[0], c[1], 15 * s, 13 * s, "wine", .5 + .3 * Math.sin(t * 10)) + [0, .5].map(function (d) { var q = (u + d) % 1; return '<circle cx="' + f(c[0]) + '" cy="' + f(c[1]) + '" r="' + f((5 + 19 * q) * s) + '" fill="none" stroke="#c3203a" stroke-width="' + f((2.6 * (1 - q) + .5) * s) + '" opacity="' + f(.9 * (1 - q)) + '"/>'; }).join("") + (typeof P.arms === "string" ? P.arms : P.arms.join("")), h: h }; }
-sc(CS(20) - .12, W, function (t) { var a = CS(20), q = [CS(20, 1), CS(20, 2), CS(20, 3)], Y = [138, 393, 648], R = Y.map(function (y, i) { return 112 * pop((t - q[i] + (i ? .12 : .35)) * .9); }), s = "", w = K(q[0] + .1, .5) + K(q[0] + .75, .8);
-  if (R[0] > 4) s += LF.lens(486, Y[0], R[0], faceOn(486 - 156, Y[0] + 96, .92, { plump: .6, t: t }, function (F) { return LF.patch(w, { uo: F.g.uo }); }));
+// the first sign fills the picture, then steps back to its place in the row when the second one comes
+sc(CS(20) - .12, W, function (t) { var a = CS(20), q = [CS(20, 1), CS(20, 2), CS(20, 3)], Y = [138, 393, 648], k = K(q[1] - .42, .6), s = "", w = K(q[0] + .15, .5) + K(q[0] + .85, .8),
+    R = [lerp(268, 112, k) * pop((t - a + .02) * .8), 112 * pop((t - q[1] + .12) * .9), 112 * pop((t - q[2] + .12) * .9)], X0 = lerp(320, 486, k), Y0 = lerp(330, Y[0], k), z = lerp(1.86, .92, k);
   if (R[1] > 4) { var P = painW(0, 0, 2.35, t); s += LF.lens(486, Y[1], R[1], '<rect x="340" y="260" width="300" height="290" fill="#e9dcc2"/>' + g(486 - P.h[0] - 8, Y[1] - P.h[1] - 20, 1, P.svg)); }
   if (R[2] > 4) s += LF.lens(486, Y[2], R[2], g(486, Y[2] - 8, .78, rings(K(q[2] + .15, .5), t)));
-  return s + [["جلد ابيضّ أو ازرقّ", Q.INK], ["وجع شديد", Q.RED], ["زغللة", Q.BLUE]].map(function (n, i) { return chip(196, Y[i], n[0], n[1], K(q[i] + (i ? .02 : .1)), i ? 40 : 30); }).join(""); });
+  if (R[0] > 4) s += LF.lens(X0, Y0, R[0], faceOn(X0 - 170 * z, Y0 + 104 * z, z, { plump: .6, t: t }, function (F) { return LF.patch(w, { uo: F.g.uo }); }));
+  return s + g(lerp(320, 196, k), lerp(690, Y[0], k), lerp(1, .72, k).toFixed(3), chip(0, 0, "جلد ابيضّ أو ازرقّ", Q.INK, K(q[0] + .02), 42)) + [["وجع شديد", Q.RED], ["زغللة", Q.BLUE]].map(function (n, i) { return chip(196, Y[i + 1], n[0], n[1], K(q[i + 1] + .1), 40); }).join(""); });
 sc(CS(20, 4) - .15, cam(W, [[CS(20, 4) + .45, 1.3, [320, 556, 1.9]]]), function (t) { var a = CS(20, 4); return LF.hospital({ t: t, open: K(a + .15, .9), txt: function (x, y, s, z, c) { return '<text x="' + x + '" y="' + f(y + z * .35) + '" text-anchor="middle" style="font:800 ' + z + "px 'Noto Sans Arabic';fill:" + c + '">' + s + "</text>"; } }); });
 
 // ══ line 21: the enzyme that breaks it, the artery opens, and the clock ══
@@ -215,7 +218,7 @@ var DOC = function (t) { var s = 2.15, bed = 640, P = womanFlat({ x: 112, y: bed
     + CU.part(LF.poly([[-20, bed, 14], [660, bed, 14], [660, bed + 48, 14], [-20, bed + 48, 14]]), { fill: "#8fbfcb", dark: "#2f5f6d", light: "#e6f7fb", rim: 13, sw: 2, over: CU.path("M-20 " + (bed + 40) + "H660", null, "#3f7382", 1.6, .8) + CU.path("M-20 " + (bed + 42) + "H660", null, "#dff4f9", 1.4, .8) })
     + [40, 556].map(function (x) { return CU.part("M" + x + " " + (bed + 48) + "H" + (x + 26) + "V" + (bed + 170) + "H" + x + "Z", { fill: "#cfd8df", dark: "#4d5b67", light: "#fff", rim: 7, sw: 2 }); }).join("") + P.svg
     + CU.part("M-20 " + (bed + 3) + "C50 " + (bed + 8) + " 92 " + (bed + 7) + " 122 " + (bed - 1) + "C150 " + (bed - 9) + " 200 " + (bed - 13) + " 260 " + (bed - 12) + "C330 " + (bed - 11) + " 400 " + (bed - 6) + " 470 " + (bed - 3) + "S570 " + (bed + 2) + " 606 " + (bed + 1) + "L608 " + (bed + 30) + "C560 " + (bed + 36) + " 520 " + (bed + 27) + " 470 " + (bed + 32) + "S380 " + (bed + 35) + " 320 " + (bed + 29) + "S200 " + (bed + 36) + " 140 " + (bed + 31) + "S40 " + (bed + 34) + " -20 " + (bed + 30) + "Z", { fill: "#f6f8f9", dark: "#93a5b2", light: "#fff", rim: 7, sw: 1.8, line: "#93a5b2", fo: fold.map(function (q) { return [[[q[0], bed + q[1]], [q[0] + 7, bed + q[1] + 10], [q[0] + 4, bed + 32]], 3.4, .55]; }) }); };
-sc(CS(22, 4) - .15, W, function (t) { var b = CS(22, 5), k = pop((t - b + .1) * .8); return DOC(t) + (k > .02 ? LF.vial({ x: 98, y: 172, s: (.98 * k).toFixed(3) }) + chip(274, 62, "الإنزيم جاهز عنده", Q.BLUE, K(b + .25), 25) : ""); });
+sc(CS(22, 4) - .15, cam(W, [[CS(22, 4) + .3, 2.6, [304, 384, 1.09]]]), function (t) { var b = CS(22, 5), k = pop((t - b + .1) * .8); return DOC(t) + (k > .02 ? LF.vial({ x: 98, y: 172, s: (.98 * k).toFixed(3) }) + chip(262, 60, "الإنزيم جاهز عنده", Q.BLUE, K(b + .25), 22) : ""); });
 
 // ══ line 23: the strangest: a cold ══
 sc(CS(23) - .15, cam(W, [[CS(23, 1) - .7, .9, [322, 330, 1.6]]]), function (t) { var a = CS(23); return coughW(322, 830, 3.1, .45 + (t - a + .15)).svg; });
