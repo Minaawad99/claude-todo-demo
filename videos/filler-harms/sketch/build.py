@@ -38,6 +38,7 @@ if VER == "A":   # the English without the lines that are out, and the measured 
     EN[13] = ""; EN[14] = EN[14].split("|", 1)[1].strip()
     CUT = json.load(open(os.path.join(HERE, "../cuts-a.json"))) if AT else []
     AT = {i: {c: round(x - sum(q - p for p, q in CUT if q <= x + .02), 3) for c, x in (at if isinstance(at, dict) else dict(enumerate(at, 1))).items()} for i, at in AT.items()}
+    if 14 in AT: AT[14] = {c - 1: x for c, x in AT[14].items() if c > 1}   # its first chunk («نرجع للفيلر.») is out, so the others count from one lower
 
 def find(pred, default):
     for i, l in enumerate(lines):
