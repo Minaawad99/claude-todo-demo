@@ -149,6 +149,10 @@ Speak in casual Egyptian Arabic (Cairo dialect), like a young, upbeat science cr
   feminine (عملتي، إنتي، محتاجة، بتستني، بشرتك) and add to the style «explaining to a female friend (he addresses her in
   the feminine: …)». The narrator stays the male Puck voice (the user's choice). Draw the person as the kit's woman
   (`outfit: "woman"` / `"womanCasual"`).
+- **A warning topic (harms, danger signs):** the user recorded «أضرار الفيلر» with this variant and liked it better than the plain
+  text («ألطف وأحسن والسرعة حلوة», December 26 2026, `videos/filler-harms/style.txt`): «explaining to a friend <topic>» becomes
+  «warning a friend about <topic>», and after «friendly peer more than lecturer,» comes «caring and alert but never gloomy or
+  scary,». Every other word stays. For all other topics use the text above as it is, and tell the user before changing any word of it.
 - **One speed from the first line to the last** (after «غشاء البكارة»: the user heard the narrator speed up in the middle).
   The style text had asked for the link line as «a quick friendly aside, a little lower and faster»; the reader sped up by
   30 % two lines before it and stayed fast for 34 seconds. Never ask for a faster or slower line anywhere in the style
