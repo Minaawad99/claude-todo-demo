@@ -36,10 +36,10 @@ function syringe(o) {
   s += part([[-12, -108], [-7, -115], [5, -115], [11, -108], [13, -40], [15, 0], [13, 40], [11, 108], [5, 115], [-7, 115], [-12, 108], [-13, 34], [-13, -34]], { fill: "#eef3f5", dark: "#5d6d78", light: "#fff", rim: 8, sw: W }); for (i = -4; i <= 4; i++) if (i) s += path("M-7 " + i * 24 + "H7", null, "#93a2ac", 1.8 * q, .65);
   return { needle: A, barrel: B, tail: s };
 }
-// the hand holding the syringe, its needle going in at x,y (face units), turned by rot degrees; depth in mm
+// the hand holding the syringe, its needle going in at x,y (face units), turned by rot degrees; depth in mm; away: pulled back along the needle, in syringe units (8 to a mm)
 function injecting(o) {
   o = o || {}; var rot = o.rot == null ? 27 : o.rot, hide = Math.max(0, (o.depth || 0) * 8), y = syringe({ push: o.push, hide: hide, lw: o.lw }), h = C.handSyringe({ push: o.push, lw: o.lw, glove: o.glove }), k = o.k || 1;
-  return '<g transform="translate(' + f(o.x) + " " + f(o.y) + ") rotate(" + f(rot) + ") scale(" + k + ") translate(" + f(706 - hide) + ' 0)">' + h.under + y.needle + y.barrel + h.mid + y.tail + h.over + "</g>";
+  return '<g transform="translate(' + f(o.x) + " " + f(o.y) + ") rotate(" + f(rot) + ") scale(" + k + ") translate(" + f(706 - hide + (o.away || 0)) + ' 0)">' + h.under + y.needle + y.barrel + h.mid + y.tail + h.over + "</g>";
 }
 // ── the hook: lower face, one gloved hand on the chin, the other pushing the filler in ── face units
 function hook(o) {
@@ -48,7 +48,7 @@ function hook(o) {
   // shade of the hand and syringe on the skin
   var a = 27 * Math.PI / 180, sx = Math.cos(a), sy = Math.sin(a), shd = clip(CR([[-452, -620], [-452, -420], [-446, -300], [-432, -190], [-414, -92], [-394, -40], [-352, 34], [-302, 92], [-246, 150], [-190, 206], [-120, 256], [-60, 281], [-6, 288], [52, 282], [112, 258], [186, 210], [250, 152], [304, 92], [350, 30], [388, -44], [410, -96], [428, -190], [442, -300], [448, -420], [448, -620]]) + "Z",
     soft([[E.x + 60, E.y + 70], [E.x + 200, E.y + 150], [E.x + 330, E.y + 220]], T.deep, 74, .6) + soft([[E.x + 10, E.y - 38], [E.x + 170, E.y + 0], [E.x + 380, E.y + 40]], T.deep, 110, .55) + soft([[-420, 60], [-330, 150], [-196, 262]], T.deep, 70, .7));
-  return fc.svg + shd + C.handChin({ lw: q }) + injecting({ x: E.x, y: E.y - up * .45, rot: 27, depth: d, push: o.push, lw: q });
+  return fc.svg + shd + C.handChin({ lw: q }) + injecting({ x: E.x, y: E.y - up * .45, rot: 27, depth: d, push: o.push, lw: q, away: o.away });
 }
 return { DEFS: DEFS, syringe: syringe, injecting: injecting, hook: hook, C: C };
 })();
