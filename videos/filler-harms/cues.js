@@ -72,38 +72,38 @@ each([S(5) + 0.56, S(5) + 1.58, S(5) + 2.6].filter(t => t < S(5, 2) - 0.25), 'sn
 a(L(7) + 0.25, 'servo', 0.16, Math.max(0.8, Math.min(2.2, S(7, 1) - L(7) - 0.3))); a(L(7) + 0.3, 'hum', 0.13, Math.max(0.8, S(7, 1) - L(7) - 0.2)); a(S(7, 1) - 0.15, 'whoosh', 0.16); run(S(7, 2) + 0.05, 7, 0.14, 'tick', 0.16); ding(S(7, 2) + 0.85);
 a(L(8) - 0.05, 'charge', 0.12, 0.7); ding(L(8) + 0.5); a(S(8, 1) + 0.1, 'tick', 0.2); a(S(8, 1) + 0.2, 'slosh', 0.24, 1.0); a(S(8, 1) + 0.62, 'pop', 0.22);
 // 2: it moves
-badge(L(9) + 0.1); a(S(9, 1) - 0.05, 'slosh', 0.28, 1.3); a(S(9, 1), 'whoosh', 0.12, 1.0); a(S(9, 1) + 1.0, 'pop', 0.26);
+badge(L(9) + 0.1); a(S(9, 1) - 0.05, 'slosh', 0.28, 1.3); a(S(9, 1), 'whoosh', 0.12, 1.0); a(S(9, 1) + 0.55, 'pop', 0.26);
 // the skin lifts, the ring muscle; every bite squeezes it (when the measured jaw closes); inside the muscle; the toothpaste
 a(L(10) - 0.05, 'whoosh', 0.2); a(L(10), 'slosh', 0.16, 0.8); a(L(10) + 0.65, 'tick', 0.22); a(S(10, 1) - 0.2, 'whoosh', 0.12, 0.8);
 [[S(10, 1) + 0.84, S(10, 2) - 0.3], [S(10, 1) + 1.62, S(10, 2) - 0.3], [S(10, 2) + 0.02, S(10, 3) - 0.2], [S(10, 2) + 0.8, S(10, 3) - 0.2]].forEach(q => { if (q[0] < q[1]) { a(q[0], 'slosh', 0.28, 0.5); a(q[0] + 0.03, 'squeeze', 0.1, 0.45); } });
-a(S(10, 2) - 0.25, 'whoosh', 0.16); a(S(10, 2) + 0.45, 'tick', 0.2); a(S(10, 3) - 0.2, 'whoosh', 0.14); a(S(10, 3) + 0.1, 'squeeze', 0.16, 1.4); a(S(10, 3) + 0.3, 'slosh', 0.18, 1.2); a(S(10, 3) + 1.0, 'pop', 0.22);
+a(S(10, 2) - 0.25, 'whoosh', 0.16); a(S(10, 2) + 0.12, 'tick', 0.2); a(S(10, 3) - 0.1, 'whoosh', 0.14); a(S(10, 3) + 0.1, 'squeeze', 0.16, 1.4); a(S(10, 3) + 0.3, 'slosh', 0.18, 1.2); a(S(10, 3) + 0.56, 'pop', 0.22);
 // the ultrasound: three pings, 52 people, 27 of them turn
 a(S(11, 1) - 0.1, 'whoosh', 0.16); each([0.08, 0.5, 0.92].map(k => S(11, 1) + k), 'ping', 0.24); run(S(11, 1) + 1.2, 7, 0.09, 'tick', 0.12); run(S(11, 2) - 0.05, 9, 0.1, 'tick', 0.16); ding(S(11, 2) + 0.86);
 a(L(12) + 0.02, 'pop', 0.22); a(L(12) + 0.2, 'slosh', 0.2, 0.9); a(S(12, 1) - 0.35, 'whoosh', 0.14, 0.8); a(S(12, 1) + 0.2, 'tick', 0.22);
 // the link in the bio, and back to the filler (version B)
 if (!A) { a(L(13) + 0.1, 'whoosh', 0.22); a(L(13) + 1.4, 'pop', 0.3); a(L(13) + 2.5, 'pop', 0.26); a(L(14) + 0.1, 'whoosh', 0.18); }
 // 3: lumps come up under the skin; inside, the guards gather and wrap it; outside it swells; months later
-{ const k = S(14, C3 + 1), c1 = S(15, 1), c3 = S(15, 3), c4 = S(15, 4); badge(S(14, C3) + (A ? 0.1 : 0.25)); [[-0.08, 0.34], [0.14, 0.3], [0.34, 0.26]].forEach(q => a(k + q[0], 'bump', q[1])); a(k, 'slosh', 0.14, 0.7); a(k + 0.6, 'tick', 0.22);
+{ const k = S(14, C3 + 1), c1 = S(15, 1), c3 = S(15, 3), c4 = S(15, 4); badge(S(14, C3) + (A ? 0.1 : 0.25)); [[-0.08, 0.34], [0.14, 0.3], [0.34, 0.26]].forEach(q => a(k + q[0], 'bump', q[1])); a(k, 'slosh', 0.14, 0.7); a(k + 0.2, 'tick', 0.22);
   a(L(15) - 0.15, 'whoosh', 0.22); a(L(15) + 0.3, 'tick', 0.2); { const n = Math.max(6, Math.round((c3 - c1) / 0.2)); for (let i = 0; i < n; i++) a(c1 + i * (c3 - c1) / n, i % 2 ? 'drip' : 'tick', 0.1 + 0.05 * i / n); } a(S(15, 2) - 0.15, 'slosh', 0.16, 0.8); a(S(15, 2) + 0.3, 'pop', 0.22);
-  run(c3 + 0.05, 6, 0.14, 'fiber', 0.22); a(c3 + 0.5, 'pop', 0.22); a(c4 - 0.15, 'whoosh', 0.18); a(c4, 'slosh', 0.22, 0.8); a(c4 + 0.12, 'pop', 0.24); a(c4 + 0.3, 'squeeze', 0.1, 0.6);
+  run(c3 + 0.05, 6, 0.14, 'fiber', 0.22); a(c3 + 0.14, 'pop', 0.22); a(c4 - 0.15, 'whoosh', 0.18); a(c4, 'slosh', 0.22, 0.8); a(c4 + 0.12, 'pop', 0.24); a(c4 + 0.3, 'squeeze', 0.1, 0.6);
   [0.66, 1.66, 2.66].forEach(v => page(L(16) + 1.15 * v / 3.62)); a(L(16) + 0.85, 'bump', 0.28); a(L(16) + 1.1, 'bump', 0.24); }
 // 4: six thousand marks, one of them red; the fall into it
-badge(L(17) + 0.1); run(L(17) + 0.05, 9, 0.07, 'tick', 0.1); a(L(17) + 0.42, 'ping', 0.26); a(S(17, 1) - 0.15, 'whoosh', 0.26, 1.0); beat(S(17, 1) + 0.4, 0.5); beat(S(17, 1) + 1.1, 0.5);
+badge(L(17) + 0.1); run(L(17) + 0.05, 9, 0.07, 'tick', 0.1); a(L(17) + 0.16, 'ping', 0.26); a(S(17, 1) - 0.15, 'whoosh', 0.26, 1.0); beat(S(17, 1) + 0.4, 0.5); beat(S(17, 1) + 1.1, 0.5);
 // the artery: it beats, the filler rides in and jams, the beat stops; the skin goes white, blue, then dies
-{ const T1 = S(18, 1) - 0.12; a(L(18) - 0.15, 'whoosh', 0.2); beats(L(18), T1 - 0.1, 0.6); a(T1 - 0.9, 'slosh', 0.22, 0.8); jammed(T1, 0.42); each([0.12, 0.52, 0.98].map(k => S(18, 1) + k), 'tick', 0.2);
+{ const T1 = S(18, 1) - 0.12; a(L(18) - 0.15, 'whoosh', 0.2); beats(L(18), T1 - 0.1, 0.6); a(T1 - 0.9, 'slosh', 0.22, 0.8); jammed(T1, 0.42); each([0.12, 0.38, 0.68].map(k => S(18, 1) + k), 'tick', 0.2);
   a(S(18, 2) + 0.04, 'pop', 0.26); a(S(18, 3) - 0.05, 'fizz', 0.1, 0.8); a(S(18, 3) + 0.04, 'pop', 0.26); a(S(18, 4) + 0.05, 'fizz', 0.12, 1.0); a(S(18, 4) + 0.34, 'bump', 0.34); }
 // up to the eye; it jams there; the sight goes
-{ const b = S(19, 1), c = S(19, 2), tj = b - 0.1 + Math.max(0.9, c - b - 0.35); beats(L(19), b - 0.1, 0.5); a(L(19) + 0.05, 'slosh', 0.18, Math.max(0.8, b - L(19) - 0.1)); a(b - 0.05, 'whoosh', 0.22); a(b + 0.3, 'tick', 0.22); jammed(Math.min(tj, c), 0.4); a(c - 0.05, 'whoosh', 0.14); beat(c + 0.35, 0.42); a(c + 0.05, 'hum', 0.12, Math.max(0.6, L(20) - c - 0.05)); }
+{ const b = S(19, 1), c = S(19, 2), tj = b - 0.1 + Math.max(0.9, c - b - 0.35); beats(L(19), b - 0.1, 0.5); a(L(19) + 0.05, 'slosh', 0.18, Math.max(0.8, b - L(19) - 0.1)); a(b - 0.05, 'whoosh', 0.22); a(b + 0.14, 'tick', 0.22); jammed(Math.min(tj, c), 0.4); a(c - 0.05, 'whoosh', 0.14); beat(c + 0.35, 0.42); a(c + 0.05, 'hum', 0.12, Math.max(0.6, L(20) - c - 0.05)); }
 // the three signs, then the emergency door
 a(S(20, 1) + 0.35, 'pop', 0.3); a(S(20, 2), 'pop', 0.3); beat(S(20, 2) + 0.25, 0.5); beat(S(20, 2) + 0.68, 0.45); a(S(20, 3), 'pop', 0.3); a(S(20, 3) + 0.15, 'whoosh', 0.14, 0.6);
-a(S(20, 4) - 0.1, 'siren', 0.2, Math.max(1.4, L(21) - S(20, 4) + 0.2)); a(S(20, 4) + 0.15, 'servo', 0.12, 0.9);
+a(S(20, 4) - 0.04, 'siren', 0.2, Math.max(1.4, L(21) - S(20, 4) + 0.2)); a(S(20, 4) + 0.18, 'servo', 0.12, 0.9);
 // the enzyme eats the net; the plug melts and the beat comes back; the clock
 a(L(21) - 0.05, 'clink', 0.26); each([0.45, 0.7, 0.95, 1.2].map(k => L(21) + k), 'snip', 0.14); a(L(21) + 0.35, 'fizz', 0.2, Math.max(0.8, S(21, 1) - L(21) - 0.4)); each([0.55, 0.8, 1.05].map(k => L(21) + k), 'fiber', 0.16);
-a(S(21, 1) - 0.2, 'whoosh', 0.16); a(S(21, 1) - 0.1, 'fizz', 0.18, 0.9); a(S(21, 1) + 0.45, 'slosh', 0.22, 0.8); beats(S(21, 1) + 0.5, S(21, 2) - 0.1, 0.6); ding(S(21, 1) + 0.74); clockT(S(21, 2), Math.max(0.8, L(22) - S(21, 2) - 0.05)); a(S(21, 2) + 0.3, 'pop', 0.28);
+a(S(21, 1) - 0.36, 'whoosh', 0.16); a(S(21, 1) - 0.3, 'fizz', 0.18, 0.8); a(S(21, 1) + 0.05, 'slosh', 0.22, 0.7); beats(S(21, 1) + 0.12, S(21, 2) - 0.05, 0.6); ding(S(21, 1) + 0.24); clockT(S(21, 2), Math.max(0.8, L(22) - S(21, 2) - 0.05)); a(S(21, 2) + 0.3, 'pop', 0.28);
 // all four again, then the doctor with the enzyme at hand
 [0, 0.1, 0.2, 0.3].forEach(k => a(L(22) + 0.08 + k, 'pop', 0.18)); each([S(22, 1) + 0.04, S(22, 1) + 0.59, S(22, 2) + 0.09, S(22, 3) + 0.14], 'tick', 0.26); each([S(22, 4) + 0.35, S(22, 4) + 0.95].filter(t => t < S(22, 5) - 0.2), 'ping', 0.16); a(S(22, 5) - 0.05, 'clink', 0.26); a(S(22, 5) + 0.3, 'pop', 0.22);
 // a cold: three coughs (when her head drops, coughW() in shots.js); the guards wake; it swells; the months
-each([0.46, 0.94, 1.43].map(k => L(23) + k).filter(t => t < S(23, 1) - 0.2), 'cough', 0.34); a(S(23, 1) - 0.15, 'whoosh', 0.18); a(S(23, 1), 'fizz', 0.14, 0.9); run(S(23, 1) + 0.1, 8, 0.1, 'tick', 0.12); a(S(23, 1) + 0.42, 'pop', 0.24); a(S(23, 1) + 1.2, 'slosh', 0.24, 1.0); a(S(23, 1) + 1.25, 'squeeze', 0.1, 0.8); a(S(23, 1) + 1.7, 'tick', 0.22); [0.66, 1.66, 2.66, 3.66].forEach(v => page(S(23, 2) - 0.1 + 1.2 * v / 4.62, 0.22));
+each([0.46, 0.94, 1.43].map(k => L(23) + k).filter(t => t < S(23, 1) - 0.2), 'cough', 0.34); a(S(23, 1) - 0.15, 'whoosh', 0.18); a(S(23, 1), 'fizz', 0.14, 0.9); run(S(23, 1) + 0.1, 8, 0.1, 'tick', 0.12); a(S(23, 1) + 0.22, 'pop', 0.24); a(S(23, 1) + 1.2, 'slosh', 0.24, 1.0); a(S(23, 1) + 1.25, 'squeeze', 0.1, 0.8); a(S(23, 1) + 1.7, 'tick', 0.22); [0.66, 1.66, 2.66, 3.66].forEach(v => page(S(23, 2) - 0.1 + 1.2 * v / 4.62, 0.22));
 
 // music plays only when sfx.py is run with --music, and that only when the user asked for music in this video
 const MUSIC = has('music-soft') ? 'music-soft' : null;
