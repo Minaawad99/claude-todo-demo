@@ -276,6 +276,10 @@ drawn in front of the trunk. In front view a lifted leg takes the hips' cloth wi
 | `complain` | front | standing, an open hand raised in protest, then dropped | 2 s |
 | `coughChest` | front | standing, a cough into the fist, then the hand rests on the chest | 3.4 s |
 | `deepBreath` | front | standing, both hands rise from the belly to the chest and go down with a deep breath | 6.5 s |
+| `washDish` | side | at the sink, one hand holds the plate, the other scrubs it in circles; trunk bent a little | 9.8 s |
+| `washSink` | side | at the sink, both hands working low in the water | 6.4 s |
+| `liftBag` | side | bends hips and knees, both hands close on a rubbish bag on the floor and lift it. Keep the bag on the floor until 1.25 s (`lifting()` in `videos/mental-load/sketch/panels.js`) | 2.1 s |
+| `phoneFile` | front | talking on the phone, a folder in the other arm. Pin the hand and the phone on the ear (`booking()`, same file) | 9.8 s |
 | `shrug` | front | standing, opens both arms out ("where did it go?"), holds, lowers them | 4.8 s |
 | `dizzyHead` | front | raises one hand to the forehead, head tilts, sways (set the fingertips on the forehead by hand) | 7.2 s |
 | `waveSmoke` | front | waves smoke away in front of the face, head turns away (viewer-left arm) | 5.0 s |

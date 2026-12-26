@@ -17,6 +17,11 @@
   guessed. Use a clip already in `videos/_templates/people/mocap/clips.js`, or find a real video of the movement, measure it
   with the tools there and add it. Steps: «Real movements» in `videos/_templates/people/README.md`. The real video is only
   measured, never shown. Show the user a short motion test before the full render.
+- **After every body movement, zoom inside, in every video, every skill and every session, without being asked** (the user's
+  rule, December 26 2026): when a body moves (in the hook or anywhere else), the next shot flies into the place that moved and
+  shows what the movement does in there: the muscles, tendons, bones, nerves, blood or brain, and the effect on each. Steps:
+  «After every body movement: zoom inside» in `videos/_templates/DRAWING.md`; example `videos/mental-load/sketch/`. The hook's
+  drawings carry more detail than anything else in the video.
 - **Every drawing, in every style and every skill, is as close to the real thing as possible, without being asked**
   (the user's fixed rule after «الولادة», `videos/birth-sample/`): find real images, trace the outline
   (`videos/_templates/sketch/tools/trace.py`), draw every real inner detail, shade every part so it looks solid

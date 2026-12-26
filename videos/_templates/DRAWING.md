@@ -128,6 +128,21 @@ What the user approved and wants in every video:
    function that moves the drawing.
 3. Put the contact right by hand: fingers on the handle, feet on the ground, wheels on the road.
 
+**B2. After every body movement: zoom inside (the user's rule, December 26 2026).**
+
+Whenever a body moves on screen (in the hook, or anywhere in the video), the very next shot goes **inside** and shows what that
+movement does there, without being asked. In every video, every style, every skill.
+1. The movement plays first, from a real video. Then the camera flies into the exact place that moved and the inside opens
+   from that point, with no cut (`dive()` at the end of `videos/mental-load/sketch/panels.js`).
+2. Show the parts that really do that movement: the muscle that shortens and swells, the tendon it pulls, the joint and bone
+   that turn, the nerve signal arriving, the vessel, the lung, the heart, the brain area. Trace them from an anatomy atlas
+   (Gray's plates are public domain), never from a stock picture alone: many have invented tendons.
+3. Show the **effect** on each part, moving in step with the body: tension in warm red, load on the discs, blood, signal.
+   Keep a small window of the person doing the movement in the corner, so the link is clear.
+4. Two to four labels, the dot on the part itself, and one short line of narration that says what happens.
+5. Only what is true: say which muscles work and how; no invented damage or disease.
+The set to copy: `ML.arm`, `ML.back`, `ML.headIn`, `ML.brain` in `videos/mental-load/sketch/body.js`.
+
 **C. Sources.** Photos and videos are only looked at and measured: never shown, never saved in the repo (real footage in a
 story, and the small «الصورة الحقيقية» box when the user asks for one, follow their own rules). Write each one in
 `<slug>/refs/SOURCES.md`, one table for drawings and one for movements. When the licence asks for a credit (CC BY), it goes
