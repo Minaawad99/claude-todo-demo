@@ -128,6 +128,8 @@ have a paper halo; `holdFly()` / `camPath()` give the «طب إزاي؟» hold-t
 ## Three things «غشاء البكارة» (`videos/hymen/`) taught us
 - **Captions off the voice:** when the reader pauses in other places than the script's commas, put the measured times in
   `episode.py` as `AT = {line: {chunk: seconds}}` (see the top of `build.py`); check every chunk against the voice.
+  `videos/tools/chunk_starts.py` finds the starts by listening and prints the whole `AT` line (made for «أضرار الفيلر», where the
+  narrator joined many chunks); read its printed pairs and settle a doubtful one with `--try`.
 - **An episode's own `<mask>` and `<pattern>`** need `visibility="visible"`: the hook card hides the panel, and a hidden
   pattern or mask paints nothing in the hook.
 - **An end-card picture drawn straight on the paper** needs `#outro .art, #outro .art svg { background: none; overflow: visible; }`

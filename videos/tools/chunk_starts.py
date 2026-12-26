@@ -8,12 +8,13 @@ without a pause). Fills AT in sketch/episode.py: build the page once, run this, 
 A border next to one clear pause starts at the end of that pause. For the others the quiet dips near the guess are tried: the piece before and
 the piece after each are heard by themselves, and the cut whose two pieces read closest to the two texts wins. About 90 s for 50 borders on 4 cores.
 Read the printed pairs: where a word is cut in the middle or sits on the wrong side, settle that border with --try."""
-import difflib, json, re, subprocess, sys
+import difflib, json, os, re, subprocess, sys
 from multiprocessing import Pool
 import numpy as np
 
 d, m = sys.argv[1].rstrip("/"), sys.argv[2]; TRY = sys.argv[4:6] if len(sys.argv) > 4 and sys.argv[3] == "--try" else None
 only = [int(v) for v in sys.argv[3].split(",")] if len(sys.argv) == 4 else None
+if not os.path.exists(m + "/small-encoder.int8.onnx"): sys.exit(f"no whisper model in {m}: it needs small-encoder.int8.onnx, small-decoder.int8.onnx and small-tokens.txt")
 SR, H = 16000, 80
 read = lambda p: open(d + p, encoding="utf-8").read()
 T = json.loads(re.search(r"\{.*\}", read("/timing.js"), re.S).group(0))["lines"]
