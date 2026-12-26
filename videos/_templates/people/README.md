@@ -213,6 +213,8 @@ Clips carry arms, trunk and head; a side clip measured from now on carries both 
 | `stretchUp` | front | wakes up and stretches, both arms high over the head (up at 2.6 s) | 6.2 s |
 | `throatGasp` | front | both hands go to the throat, fighting for air (there from 4 s to 9 s) | 10 s |
 | `shiverSeat` | front | seated, wrapped up, a cup held in both hands (`CI.shiver` in `videos/cold-injection/sketch/people.js` adds the blanket, the mug and the shaking) | 8.8 s |
+| `pointSide` | front | a doctor turns the arm out and shows something beside them, on the viewer's right (there from 2.0 s); the resting arm can be let down with `fix` | 2.5 s |
+| `pharmacistTalk` | front | talking over a counter: hands open, cross, then the hand on the viewer's right comes up (2.0–2.9 s) | 3.5 s |
 
 Options for close shots: `fineHair: true` draws long hair strand by strand with a soft sheen; `loose: true` in the outfit gives a roomy top;
 `arms[i].behind: true` puts that arm behind the trunk (a hand on the lower back).

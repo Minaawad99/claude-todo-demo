@@ -254,6 +254,23 @@ def fx_chime(d=1.0):          # docked / charging: rising three-note chime
     for k, f in enumerate([784, 988, 1319]):
         t0 = k * 0.13; m = t >= t0; x[m] += (np.sin(2 * np.pi * f * (t[m] - t0)) * np.exp(-(t[m] - t0) * 6)).astype(np.float32)
     return x
+def fx_alarm(d=1.2):          # an electric fire bell: a hammer striking a steel gong about 22 times a second
+    n = int(d * SR); x = np.zeros(n, np.float32); rng = np.random.default_rng(5); g = t_(0.5)
+    ring = sum(a * np.sin(2 * np.pi * f * g + p) * np.exp(-g * k) for f, a, k, p in ((1180, .5, 9, 0), (1960, .8, 12, .7), (2890, .6, 16, 1.9), (4130, .4, 22, .4), (5720, .22, 30, 2.2)))
+    for i in range(int(d * 22)):
+        s = int((i / 22 + rng.uniform(-.002, .002)) * SR); s = max(0, s); m = min(len(ring), n - s)
+        if m > 0: x[s:s + m] += ring[:m] * (1 if i % 2 else .82)
+    return (x / (np.abs(x).max() + 1e-6) * env(n, .01, .12)).astype(np.float32)
+def fx_fire(d=3.0):           # a burning house: a low roar and dry crackles
+    n = int(d * SR); rng = np.random.default_rng(9); r = lp_fast(noise(n), 420); r = r / (np.abs(r).max() + 1e-6) * .5 * (1 + .25 * np.sin(2 * np.pi * 1.3 * t_(d)))[:n]
+    c = np.zeros(n, np.float32)
+    for _ in range(int(d * 16)):
+        s = int(rng.uniform(0, max(.01, d - .05)) * SR); m = min(int(rng.uniform(.002, .014) * SR), n - s); c[s:s + m] += rng.normal(0, 1, m) * np.exp(-np.arange(m) / (m * .28)) * rng.uniform(.15, 1) ** 2
+    c = hp_fast(c, 900); return ((r[:n] + .8 * c / (np.abs(c).max() + 1e-6)) * env(n, .25, .4)).astype(np.float32)
+def fx_flatline(d=1.4):       # a heart monitor that has lost the beat: one steady tone
+    t = t_(d); return ((np.sin(2 * np.pi * 960 * t) + .12 * np.sin(2 * np.pi * 1920 * t)) * .6 * env(len(t), .01, .25)).astype(np.float32)
+def fx_monitor(d=0.12):       # one beat on a heart monitor
+    t = t_(d); return (np.sin(2 * np.pi * 960 * t) * .6 * env(len(t), .004, .03)).astype(np.float32)
 def fx_bell(d=0.9, f=880):    # a soft bell note at pitch f (a scale: pass "f" in the cue)
     t = t_(d); return (np.sin(2 * np.pi * f * t) + 0.3 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t * 4)) * np.exp(-t * 5) * env(len(t), .004, .05)
 def fx_notify(d=0.6):         # phone notification: two soft bubbles

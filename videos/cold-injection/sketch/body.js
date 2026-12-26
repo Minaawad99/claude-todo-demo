@@ -88,7 +88,7 @@ function kidney(o) { o = o || {}; var dd = o.dead || 0, t = now(), d = CR(KO, tr
   IN += '<g filter="url(#ciB14)">' + pth("M70 220Q150 100 300 116", "#ffe1d8", 22, ' opacity=".6"') + pth("M640 560Q680 800 560 1120", "#4b0c0e", 34, ' opacity=".5"') + '</g>' + (dd ? '<rect x="0" y="60" width="760" height="1220" fill="#6b655e" opacity="' + f(.62 * dd) + '" style="mix-blend-mode:color"/><rect x="0" y="60" width="760" height="1220" fill="#1c1614" opacity="' + f(.34 * dd) + '"/>' : "");
   s += clip(d, IN) + pth(d, INK, 5) + ves("M-60 556Q120 560 300 572", "#d2261d", "#ff9d86", 20) + ves("M-60 606Q120 606 230 548Q300 520 334 470", "#4a4fc0", "#b9bdf6", 24);
   if (dd < .9) for (i = 0; i < 3; i++) { var v2 = (t * .5 + i / 3) % 1; s += '<path d="M64 ' + f(1006 + v2 * 190) + 'q15 20 15 31a15 15 0 0 1 -30 0q0 -11 15 -31z" fill="#ecc04a" stroke="' + INK + '" stroke-width="3"/>' + el(59, 1036 + v2 * 190, 3.4, 5, "#fff", 0); }
-  if (dd > .3) s += g("translate(380 660) scale(" + f(1 + (1 - dd)) + ")", pth("M-230 -230L230 230M230 -230L-230 230", INK, 62) + pth("M-230 -230L230 230M230 -230L-230 230", "#d2322a", 46) + pth("M-236 -240L-20 -24M224 -240L20 -36", "#ff9d86", 9, ' opacity=".8"'));
+  if (dd > .3 && o.x0 !== false) s += g("translate(380 660) scale(" + f(1 + (1 - dd)) + ")", pth("M-230 -230L230 230M230 -230L-230 230", INK, 62) + pth("M-230 -230L230 230M230 -230L-230 230", "#d2322a", 46) + pth("M-236 -240L-20 -24M224 -240L20 -36", "#ff9d86", 9, ' opacity=".8"'));
   return at(o.x || 0, o.y || 0, (o.s || .4), '<g transform="translate(360 660) scale(' + be.toFixed(4) + ') translate(-360 -660)">' + s + '</g>'); }
 
 // ── the stomach with a window cut in it (900 x 990). ul 0..1 = the sore ─────────────────────────────────────

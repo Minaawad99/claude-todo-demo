@@ -57,3 +57,14 @@ names are on Wikimedia Commons.
 | The drop on the needle (1): it grows for one second, stretches and lets go | 3c5fe8f0-bb8f-57c3-b1d2-e773079cc358 |
 | The tremor of the hand on the syringe (1), at a third of its size | bf24e072-87a8-5503-94f9-cc1be9eb1447 |
 | The vulture lifting and turning its head (26) | 4bf7cdfa-e90e-5d25-a9d1-25a6807d14fe |
+| `pointSide` (25): the doctor showing the prescription | stock clip «Man, doctor and pointing on mockup space», id 2905016 |
+| `pharmacistTalk` (15): the pharmacist talking over the counter | stock clip «Pharmacist assisting a customer at a pharmacy counter», id 6851887 |
+| The zebu's tail (23), 27 frames at 8 a second | stock clip «An Indian zebu cow feeding on fresh grass», id 8977353 |
+| The zebu's ear (23) | stock clip «Cow is a domesticated animal In Hinduism», id 1768297 |
+| The thumb pushing the plunger: slow, even, in small steps | e9f68a5d-aafe-5811-8419-a10ad7004ea1 |
+
+## Sounds
+
+The kit (`_templates/sketch/sfx/`), the clips of «لو حد شرق قدامك» (`choking/sfx/`: choke, cough, siren, dial, heartbeat, exhale, pour) and of «أيام الدورة» (`period/sfx/`: horse, cow, pill, squelch). The fire bell, the burning house and the heart monitor are made in `audio/sfx.py` (`fx_alarm`, `fx_fire`, `fx_flatline`, `fx_monitor`); a real `sfx/px-alarm.mp3` or `sfx/px-fire.mp3` replaces them by itself.
+
+The health ministry's warnings (lines 0–2): youm7 7660912 (20 December 2026), elwatannews 8421189 and 8180876, cairo24 2324435, gate.ahram 5345604.
