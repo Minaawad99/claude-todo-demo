@@ -138,7 +138,7 @@ for k, v in [("/*TITLE*/", CFG.get("title", "")), ("/*CATEGORY*/", CFG.get("cate
              ("/*WATERMARK*/", ""), ("<!--PROMISE_EN-->", en_subs.html_line(EN[promise], "o") if EN and promise >= 0 else ""),
              ("/*LIBS*/", "".join('<script src="%s"></script>' % src for src in ["../../_templates/people/person.js", "../../_templates/people/mocap/mocap.js", "../../_templates/people/mocap/clips.js", "../../_templates/link-hook/hook.js"] + [l for l in CFG.get("libs", ["../../lib/geo.min.js"]) if "people/person.js" not in l and "link-hook" not in l])), ("/*DATA*/", "window.DATA = " + json.dumps(data, ensure_ascii=False) + ";")]:
     page = page.replace(k, v)
-if CFG.get("watermark") is not False: page = watermark.apply(page, top=445, theme="light", cards={"intro": 596, "outro": 612}, under={"ask": 11})   # between the rule and the caption
+if CFG.get("watermark") is not False: page = watermark.apply(page, top=445, theme="light", cards={"bumper": 445, "intro": 596, "outro": 612}, under={"ask": 11})   # between the rule and the caption
 open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(page)
 print("built: %d lines, %d caption chunks · hook lines 0-%d · promise %d · summary %d · ask %d"
       % (n, sum(len(c) for c in caps), intro_lines - 1, promise, summary, cta))

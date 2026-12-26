@@ -97,7 +97,7 @@
 <script>
 /* channel watermark (videos/_templates/watermark.py) */
 window.WATERMARK = (function () {
-  var o = {"top": 445, "cards": {"intro": 596, "outro": 612}, "under": {"ask": 11}, "color": "#2a2016", "op": 0.48, "shadow": "none", "name": "إيه الحكاية؟", "handle": "@eh.elhekaya99"}, box = document.querySelector(".canvas") || document.body, W = box.clientWidth || 360, u = W / 360;
+  var o = {"top": 445, "cards": {"bumper": 445, "intro": 596, "outro": 612}, "under": {"ask": 11}, "color": "#2a2016", "op": 0.48, "shadow": "none", "name": "إيه الحكاية؟", "handle": "@eh.elhekaya99"}, box = document.querySelector(".canvas") || document.body, W = box.clientWidth || 360, u = W / 360;
   var d = document.createElement("div"); d.id = "channelWm"; d.dir = "rtl";
   d.style.cssText = "position:absolute;left:50%;top:" + o.top + "px;z-index:9999;pointer-events:none;white-space:nowrap;display:flex;align-items:center;gap:" + 6 * u +
     "px;font:700 " + 12 * u + "px/1 'Noto Sans Arabic','Noto Sans',sans-serif;color:" + o.color + ";opacity:" + o.op + ";text-shadow:" + o.shadow;
