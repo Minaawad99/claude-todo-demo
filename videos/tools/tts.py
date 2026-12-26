@@ -16,7 +16,7 @@ body = {"contents": [{"parts": [{"text": style + "\n" + "\n".join(lines)}]}],
 req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{a.model}:generateContent",
                              data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
 try: r = json.load(urllib.request.urlopen(req, timeout=600))
-except urllib.error.HTTPError as e: raise SystemExit(f"HTTP {e.code}: {e.read()[:400].decode(errors='replace')}")
+except urllib.error.HTTPError as e: raise SystemExit(f"HTTP {e.code}: {e.read()[:1600].decode(errors='replace')}")
 p = r["candidates"][0]["content"]["parts"][0]["inlineData"]; raw = base64.b64decode(p["data"])
 if raw[:4] == b"RIFF": open(a.out, "wb").write(raw)
 else:
