@@ -21,14 +21,14 @@ from the session; the script is our own. Earlier washer episode, on how it washe
 
 | Panel | Drawing | Real pictures |
 |---|---|---|
-| 1, 14, 20–22 | front loader, door, drum, seal | Magnific stock 29608928, 430821486; Wikimedia Commons `Washing_Machine_Beko.jpg`, `Drum_of_a_washing_machine_(Bosch_Maxx_WFO_2440).jpg` |
+| 1, 14, 20–22 | front loader, door, drum, seal | Magnific stock 29608928, 430821486; Wikimedia Commons `Washing_Machine_Beko.jpg` (zzpza, CC BY 2.0), `Drum_of_a_washing_machine_(Bosch_Maxx_WFO_2440).jpg` (Petar Milošević, CC BY-SA 4.0) |
 | 2 | fingers pulling the dirty seal open | Magnific stock 422991373, 422991225, 430853283, 430539000 |
 | 4, 25 | incubator, newborn, knitted hat and socks | Magnific stock 33952955, 434279206, 1617083 |
 | 8 | piano accordion | Wikimedia Commons `Accordion_(AM_1998.60.312-1).jpg`, Auckland Museum, CC BY 4.0 |
-| 11 | lunch box, moldy bread, school bag | Magnific stock 1160094, 32590092, 434677865, 17938733, 4904985, 4924282; Commons `A_school_Bag.jpg` |
-| 12 | mold under the microscope | Wikimedia Commons `Ojmold1000xa.jpg` (1000×) |
-| 14 | culture plates | Magnific stock 39213607, 7696009, 25469212; Commons `Manual_CFU_counting.jpg` |
-| 17 | inhaler | Wikimedia Commons `AsthmaInhaler.jpg` |
+| 11 | lunch box, moldy bread, school bag | Magnific stock 1160094, 32590092, 434677865, 17938733, 4904985, 4924282; Commons `A_school_Bag.jpg` (Manhyia, CC BY-SA 4.0) |
+| 12 | mold under the microscope | Wikimedia Commons `Ojmold1000xa.jpg` (John Alan Elson, CC BY-SA 3.0) (1000×) |
+| 14 | culture plates | Magnific stock 39213607, 7696009, 25469212; Commons `Manual_CFU_counting.jpg` (Quentin Geissmann, CC BY-SA 3.0) |
+| 17 | inhaler | Wikimedia Commons `AsthmaInhaler.jpg` (public domain) |
 | 18, 19 | detergent, softener, bleach, vinegar | Magnific stock 37393560, 424755651, 416471211, 416194362, 21062795, 14095427 |
 | 23 | toddler at a washer | Magnific stock 25742112, 65277175, 26856414 |
 
@@ -45,3 +45,13 @@ The cut-away machine (6–10, 24) follows the parts of a real front loader (spri
 | 20 | the wiping hand's path | Magnific stock video 6271490 |
 
 Panels 3 and 23 (standing people) and the machine's own shaking are set by hand.
+
+## Sounds
+
+Sound effects only, no music. Recorded clips come from the shared kits: `_templates/sketch/sfx/` (page flip, pencil, paper, ding, wind),
+`choking/sfx/` (cough, exhale, water pour) and `period/sfx/` (wet squelch); their pages are listed in those folders' source tables.
+The door's knock and latch, the drum, the drips, the wiping cloth and the pops are synthesized by `audio/sfx.py`.
+
+## Voice
+
+Gemini TTS, voice Puck. A stray syllable after «تنزل على الأرض» (0.6 s with its pauses) and a repeated «وإنت مش حاسس» were cut from the take.
