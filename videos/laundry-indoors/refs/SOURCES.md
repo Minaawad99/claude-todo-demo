@@ -39,3 +39,7 @@ Looked at and measured only; none of these files is in the repo or in the video.
 | Sniffing the towel (15) | Magnific footage 7087524, clip `sniffCloth` |
 | Cloth on the airer: a very slow, small sway | Magnific footage 5689917 |
 | Shrug, cough, deep breath (2, 13, 14) | clips `shrug`, `coughFist`, `deepBreath` already in the person kit |
+
+## Sounds
+
+The «اسكتش» kit (`videos/_templates/sketch/sfx/SOURCES.md`) and effects made by `videos/audio/sfx.py`. The child's cough is «Cold and Coughing» (fnx_sound 287345, Pixabay) from `videos/choking/`, pitched up. No music.

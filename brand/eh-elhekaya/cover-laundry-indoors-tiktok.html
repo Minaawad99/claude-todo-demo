@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>TikTok cover — الغسيل جوه البيت</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Noto+Sans+Arabic:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  /* «إيه الحكاية؟» — THE COVER TEXT STYLE, fixed by the user for every reel cover, on any picture, in every skill
+     (first used on the birth cover, cover-birth-gemini-tiktok.html, after the user's warm-shower sample). Copy this file to
+     cover-<slug>-tiktok.html, put the picture in .art (an <img> of the Gemini art, a frame, or the episode's own SVG),
+     and change only the words. Keep:
+       - the dark pill «إيه الحكاية؟» (Noto Sans Arabic 800 15px, top 86);
+       - the headline on ONE line in Lalezar 58px, white with the key words in yellow #f2c230 (top 128); only if it
+         cannot fit in one line, two lines at 50px, never more;
+       - one yellow Lalezar 25px line under it (top 196): the shocking number or the promise;
+       - the picture right under that, its subject (face, the key part) inside y 230–800;
+       - near the bottom a big Lalezar 40px line, white with one yellow word (top 838), and under it a white rounded box
+         with dark Lalezar 26px text (top 890): the punch line;
+       - dark bands top and bottom (#15171d) so the white text reads on any picture; small coloured Noto tags on the art.
+     Safe areas: TikTok's cover picker shows about y 45–805, Instagram's profile grid the 3:4 middle (y 120–840), so the
+     headline, the yellow line and the subject stay inside y 120–805; the bottom line and box are for the full cover.
+     Keep away from the right-hand buttons (nothing important right of x 470 below y 450).
+     Check: shoot at 1080×1920, then crop (0,240,1080,1680) for Instagram and (0,90,1080,1610) for TikTok and look at both. */
+  body { margin: 0; background: #000; }
+  .cover { position: relative; width: 540px; height: 960px; overflow: hidden; background: #15171d; }
+  .art { position: absolute; left: 0; top: -40px; width: 540px; height: 967px; object-fit: cover; }
+  .fade { position: absolute; left: 0; right: 0; }
+  .t { position: absolute; left: 20px; right: 20px; margin: 0; text-align: center; font-family: 'Lalezar'; color: #fff; text-shadow: 0 3px 0 #0008, 0 4px 14px #000a; }
+  .y { color: #f2c230; }
+  .pill { position: absolute; left: 50%; transform: translateX(-50%); top: 86px; padding: 3px 24px 6px; border-radius: 22px; background: #1e2027e6; border: 1.5px solid #ffffff2e; font: 800 15px 'Noto Sans Arabic'; color: #fff; white-space: nowrap; }
+  .box { position: absolute; left: 38px; right: 38px; top: 890px; padding: 8px 10px 12px; border-radius: 16px; background: #fff; text-align: center; font: 26px 'Lalezar'; color: #1b1b1f; box-shadow: 0 6px 18px #0007; }
+  .tag { position: absolute; font: 800 19px 'Noto Sans Arabic'; color: #fff; padding: 2px 14px 5px; border-radius: 6px; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+</style></head><body>
+<div class="cover">
+  <svg id="art" viewBox="0 0 540 960" style="position:absolute;left:0;top:0;width:540px;height:960px"></svg>
+  <div class="fade" style="top:0;height:270px;background:linear-gradient(#15171df7 0%,#15171de6 68%,#15171d99 86%,#15171d00)"></div>
+  <div class="fade" style="top:800px;height:160px;background:linear-gradient(#15171d00,#15171db0 30%,#15171df2 55%,#15171d)"></div>
+  <div class="pill">إيه الحكاية؟</div>
+  <p class="t" style="top:128px;font-size:58px;line-height:1.05">غسيلك بيعمل <span class="y">عفن!</span></p>
+  <p class="t y" style="top:196px;font-size:25px">لترين مية من غسلة واحدة بيطيروا في هوا بيتك</p>
+  <p class="t" style="top:838px;font-size:40px">الهدوم نشفت، <span class="y">والمية فين؟</span></p>
+  <div class="box">إزاي تنشر جوه البيت من غير عفن</div>
+</div>
+<script src="../../videos/_templates/people/person.js"></script>
+<script src="../../videos/_templates/people/mocap/mocap.js"></script>
+<script src="../../videos/_templates/people/mocap/clips.js"></script>
+<script src="../../videos/keratin-hair/sketch/draw.js"></script>
+<script src="../../videos/keratin-hair/sketch/draw2.js"></script>
+<script src="../../videos/cairo-smog/sketch/city.js"></script>
+<script src="../../videos/cairo-smog/sketch/things.js"></script>
+<script src="../../videos/cairo-smog/sketch/anatomy.js"></script>
+<script src="../../videos/laundry-indoors/sketch/draw.js"></script>
+<script src="../../videos/laundry-indoors/sketch/draw2.js"></script>
+<script>
+  window.__t = 3.2; window.SMOKE = "../../videos/cairo-smog/sketch/smoke/"; var D = LD, G = KH.G;
+  // the child coughs into the fist, in front of the airer; the mould spreads over the wall behind
+  var p = MOCAP.pose("coughFist", 1.4, ["fist", "relaxed"]), o = Object.assign({ x: 150, y: 1000, s: 2.3, age: "child", outfit: { base: "home", colors: { shirt: "#e2a02c", shirtD: "#b87a18", pants: "#5f7f9e", pantsD: "#466179", hair: "#3a2a1e" } }, breath: .5, face: { eyes: .45, brows: "worried", mouth: "o", look: [0, .3], tired: true } }, p);
+  (function () { var J = PERSON.front(o).joints, h = J.head, s = o.s, a = o.arms[0], w = J.wr[0], b = (a.rot || 0) * Math.PI / 180, ex = (h[0] - Math.cos(b) * 15 * s - w[0]) / s, ey = (h[1] + 27 * s - Math.sin(b) * 15 * s - w[1]) / s; a.front = true; a.rel = [a.rel[0] + ex, a.rel[1] + ey]; if (a.elRel) a.elRel = [a.elRel[0] + ex * .3, a.elRel[1] + ey * .3]; })();
+  var pj = D.camera({ F: 560, D: 3.1, cx: 352, hy: 420, H: 1.7 }), P = PERSON.front(o);
+  document.getElementById("art").innerHTML = (KH.DEFS + SM.DEFS + D.DEFS + D.room(pj, { back: -1.2, right: 9 }) +
+    D.mould(0, 220, 330, 470, 1, 8, function (u, v) { return Math.max(0, Math.min(1, 1.45 * Math.pow(1 - u, .75) * (1.1 - v * .4) - .06)); }, { n: 24000, z: 1.3, key: "cv" }) +
+    D.win(292, 246, 250, 236, { cond: .8 }) +
+    D.airer(pj, { load: D.LOAD, x: .06, z: .1 }).svg + D.vapour(300, 250, 230, 260, 7, 12, 4) + P.svg);
+</script>
+</body></html>
