@@ -5,7 +5,7 @@ from the session; the script is our own. Earlier washer episode, on how it washe
 
 | Line | Fact | Source |
 |---|---|---|
-| 2, 24 | Germany, April 2012 to May 2013: 13 newborns and one child colonized (not infected) with ESBL-producing Klebsiella oxytoca; the same strain sat in the washer's detergent drawer and on its rubber door seal; it stopped when the machine was removed | Schmithausen 2019, PMC6821978 |
+| 2, 3, 24 | Germany, April 2012 to May 2013: 13 newborns and one child colonized (not infected) with ESBL-producing Klebsiella oxytoca; the same strain sat in the washer's detergent drawer and on its rubber door seal; it stopped when the machine was removed. The machine was one «designed for household use» | Schmithausen 2019, PMC6821978 |
 | 23 | The machine washed at 65 °C; the authors think the rubber seal stayed much cooler | same paper |
 | 8, 14, 15 | 10 home machines: 111 CFU/cm² on the top of the seal, 31,000 on the bottom, where water stays | Jacksch 2021, PMC8146927 |
 | 9–11 | Leave the machine open when not in use, so it dries | PMC8146927; lg.com and whirlpool.com help pages |
