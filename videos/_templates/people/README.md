@@ -110,6 +110,10 @@ PERSON.front({ ..., outfit: { top: "shirt", tie: true, over: "labcoat", hat: nul
   scarf frames the face (a band over the forehead and down the cheeks, under the chin, a fold where it turns), covers the ears,
   and falls over the neck and shoulders to the chest, front and side. Colours `hijab`, `hijabD`, `hijabL`. Presets `doctorHijab`
   (white lab coat over a shirt, dusty-blue scarf) and `womanHijab` (sweater, beige scarf).
+- **A child** (added for «جلدة الغسالة»): `age: "child"` (about 6 years, 5 heads tall) or `age: "toddler"` (about 2, 4 heads tall), front and side,
+  with any outfit: the same hands and shading, a child's face (round cheeks, wide eyes, a small nose and mouth), a bigger head, shorter legs and arms.
+  A girl is `outfit: {base: "casual", hair: "long"}`: `fem` is always off for a child. Height comes from `s`: beside a grown man at
+  `s: 1.6`, a child of 6 is about `s: 1.1` and a toddler about `s: .9`.
 - **London, 1952** (added for «هوا سام»): `londoner` (overcoat, tie, bowler) and `bobby` (policeman's dark coat and helmet).
 - **A mask** (front view): `face: { mask: "n95" }` (a moulded cup, nose clip, two straps) or `"surgical"` (pleats, ear loops); it turns with the head. `PERSON.mask(kind)` draws it alone (head units, face centre 0,0), for a mask still in the hands.
 - **The parts:**
@@ -215,6 +219,9 @@ Clips carry arms, trunk and head; a side clip measured from now on carries both 
 | `shiverSeat` | front | seated, wrapped up, a cup held in both hands (`CI.shiver` in `videos/cold-injection/sketch/people.js` adds the blanket, the mug and the shaking) | 8.8 s |
 | `pointSide` | front | a doctor turns the arm out and shows something beside them, on the viewer's right (there from 2.0 s); the resting arm can be let down with `fix` | 2.5 s |
 | `pharmacistTalk` | front | talking over a counter: hands open, cross, then the hand on the viewer's right comes up (2.0–2.9 s) | 3.5 s |
+
+| `closeWasher` | side | squats at a front loader, reaches out, pulls the door round and presses it shut (the feet stay planted; put the wrist on the door with `WM.reach` in `videos/washer-mold/sketch/people.js`) | 3.2 s |
+| `smellCloth` | side | brings a hanging towel to the nose, sniffs (0.9 and 3 s), then draws back with an open hand (waist up: the legs were out of the frame) | 6.3 s |
 
 Options for close shots: `fineHair: true` draws long hair strand by strand with a soft sheen; `loose: true` in the outfit gives a roomy top;
 `arms[i].behind: true` puts that arm behind the trunk (a hand on the lower back).

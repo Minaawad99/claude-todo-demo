@@ -16,3 +16,32 @@ from the session; the script is our own. Earlier washer episode, on how it washe
 | 20 | Bleach with vinegar gives chlorine gas | nj.gov Hazard Alert: Mixing Cleaners; recalls-rappels.canada.ca |
 | 21 | Wipe and dry the seal, door ajar, a cleaning cycle once a month | lg.com, whirlpool.com, consumerreports.org |
 | 22 | With small children at home keep the door closed; children have died inside front loaders | consumerreports.org (child safety, a4204947580); today.com tdna160383 |
+
+## Drawings: what each one was traced or copied from (looked at only; no photo is kept in the repo or shown)
+
+| Panel | Drawing | Real pictures |
+|---|---|---|
+| 1, 14, 20–22 | front loader, door, drum, seal | Magnific stock 29608928, 430821486; Wikimedia Commons `Washing_Machine_Beko.jpg`, `Drum_of_a_washing_machine_(Bosch_Maxx_WFO_2440).jpg` |
+| 2 | fingers pulling the dirty seal open | Magnific stock 422991373, 422991225, 430853283, 430539000 |
+| 4, 25 | incubator, newborn, knitted hat and socks | Magnific stock 33952955, 434279206, 1617083 |
+| 8 | piano accordion | Wikimedia Commons `Accordion_(AM_1998.60.312-1).jpg`, Auckland Museum, CC BY 4.0 |
+| 11 | lunch box, moldy bread, school bag | Magnific stock 1160094, 32590092, 434677865, 17938733, 4904985, 4924282; Commons `A_school_Bag.jpg` |
+| 12 | mold under the microscope | Wikimedia Commons `Ojmold1000xa.jpg` (1000×) |
+| 14 | culture plates | Magnific stock 39213607, 7696009, 25469212; Commons `Manual_CFU_counting.jpg` |
+| 17 | inhaler | Wikimedia Commons `AsthmaInhaler.jpg` |
+| 18, 19 | detergent, softener, bleach, vinegar | Magnific stock 37393560, 424755651, 416471211, 416194362, 21062795, 14095427 |
+| 23 | toddler at a washer | Magnific stock 25742112, 65277175, 26856414 |
+
+The cut-away machine (6–10, 24) follows the parts of a real front loader (springs, concrete weight, tub, drum, belt, motor, pump) in simplified form.
+
+## Movements: measured from real videos
+
+| Panel | Movement | Real clip |
+|---|---|---|
+| 1 | the door swings shut (1.3 s) and the thumb presses it | Magnific stock video 8667896 |
+| 5 | squats, reaches out, closes the door (`closeWasher`) | Magnific stock video 6098846, 12.3–15.5 s; the arm is then put on the drawn door |
+| 16 | smells a hanging towel and pulls back (`smellCloth`) | Magnific stock video 7087524 |
+| 17 | coughs into the fist (`coughFist`) | already in the clip library |
+| 20 | the wiping hand's path | Magnific stock video 6271490 |
+
+Panels 3 and 23 (standing people) and the machine's own shaking are set by hand.
