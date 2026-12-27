@@ -12,4 +12,4 @@ Topic idea: Instagram reel DgdEQ_JxoXK (caption and comments read; the video its
 | 18 | the damp smell is from bacteria (Moraxella osloensis) | Kubota 2012, https://pmc.ncbi.nlm.nih.gov/articles/PMC3346475 |
 | 20 | not in bedrooms, ventilated room | NHS and Manchester (above) |
 | 22-23 | cold outside air dries once warmed, rain included | our calculation: 10 C at 90 % RH becomes 47 % at 20 C (100 % becomes 53 %). True only while outside is colder than inside |
-| 25 | up to a third of home moisture from laundry | Glasgow School of Art (MEARU), https://gsamediacentre.co.uk/research-highlights-health-and-economic/ |
+| 25 | laundry can be up to a third of home moisture, in badly ventilated rooms (page also gives 2 litres a load) | Glasgow School of Art (MEARU), https://gsamediacentre.co.uk/research-highlights-health-and-economic/ |
