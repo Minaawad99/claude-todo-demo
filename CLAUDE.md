@@ -41,6 +41,14 @@
   - Every script has, in its middle, «ولو عايز تعمل فيديوهات زي دي… دوس على اللينك اللي في البايو.» (feminine when it
     speaks to a woman). It is staged with the shared `videos/_templates/link-hook/hook.js`: blur, a phone in a hand, a
     finger taps the link, then back to the explanation.
+  - **Test, the next 3 «إيه الحكاية؟» episodes only (the user's decision, December 28 2026): the link-in-bio line comes after
+    second 60, not in the middle.** For these three it wins over the line above and over «in the middle» in every `SKILL.md`;
+    the words, the `hook.js` staging and the «نرجع لـ…» line after it stay the same. Client videos are not part of the test.
+    - Place: the last gap before «يعني من الآخر…», usually right after «وناس كتير فاكرة… لأ.».
+    - Once the voice is timed, check in `timing.js` that the line starts at 60.0 s or later; if not, move it one gap later.
+    - Tell the user which of the three the episode is, and add its folder name here. **Done so far (0 of 3):** none.
+    - After the third, the old place applies again unless the user makes the new one the rule: ask, after comparing how many
+      viewers are still watching at 30 and 60 seconds with the earlier episodes.
 - **The reference videos are the model for how anything is drawn, in every style and every skill:** before drawing any
   object or scene, look it up in `videos/_reference/README.md` (subject index of the 20 «طب إزاي؟» videos, the 14 «لو»
   videos and our own episodes; the big media sits in the private repo `Minaawad99/claude-media`), look at how it was
