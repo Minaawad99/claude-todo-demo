@@ -163,6 +163,8 @@ in its cartoon mode, never another way of drawing people:
 - The face is a cartoon face: big oval eyes with a dark iris and two catchlights, thick rounded brows, a button nose, a
   plain mouth line or an open grin with a band of teeth (with `braces`), pink cheeks. The outline round the whole figure is
   thick, and the shading has hard edges (cel shading). Front and side view both have it.
+- **A cartoon child:** `age: "child"` with `toon` gives a round face, bigger and lower eyes and thin short brows. Set the body with
+  `toon: { style: "line", head: 2.1, leg: .46, trunk: .6, arm: .58 }` for about six years old.
 - Three looks, picked with `style`: `toon: {style: "line"}` (the default: a thick ink outline round the figure,
   hard-edged shading), `{style: "flat"}` (flat vector: faint body lines, one hard shadow tone, solid dark dot eyes, a
   half-circle nose) and `{style: "soft"}` (a soft 3D cartoon: no outline, deep soft shading with a rim of light, the big

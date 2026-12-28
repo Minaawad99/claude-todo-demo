@@ -197,7 +197,8 @@ function pHead(hc, s, rot, o, c, drape) {
   var fc = o.face || {}, hd = o.head || {}, tr = hd.turn || 0, eo = fc.eyes == null ? 1 : fc.eyes, look = fc.look || [0, 0], mo = fc.mouth || "neutral", br = fc.brows || "neutral";
   if (pToonP(o).baby) return G("translate(" + f(hc[0]) + " " + f(hc[1]) + ") rotate(" + f(rot) + ") scale(" + f(s) + ")", pBabyFront(o.face || {}, c, (o.head || {}).turn || 0));
   var g = "", X = function (u) { return u + tr * 4.5; }, TOON = !!pToonP(o).on;
-  var shape = (TOON ? [[0, -27.5], [13, -25.8], [19.6, -15], [20.2, 0], [18.4, 11], [13.6, 19.6], [6.4, 24.8], [0, 26.3], [-6.4, 24.8], [-13.6, 19.6], [-18.4, 11], [-20.2, 0], [-19.6, -15], [-13, -25.8]] : o._of && o._of.fem ? [[0, -27.5], [12, -26], [18.4, -15], [18.8, -2], [17, 9], [12.5, 18.5], [6, 24.5], [0, 26.2], [-6, 24.5], [-12.5, 18.5], [-17, 9], [-18.8, -2], [-18.4, -15], [-12, -26]]
+  var TKID = TOON && o.age === "child";
+  var shape = (TKID ? [[0, -27.5], [13.6, -25.6], [21, -14.5], [22.6, 0], [21.6, 10.6], [16.6, 18.6], [8.4, 22.8], [0, 23.8], [-8.4, 22.8], [-16.6, 18.6], [-21.6, 10.6], [-22.6, 0], [-21, -14.5], [-13.6, -25.6]] : TOON ? [[0, -27.5], [13, -25.8], [19.6, -15], [20.2, 0], [18.4, 11], [13.6, 19.6], [6.4, 24.8], [0, 26.3], [-6.4, 24.8], [-13.6, 19.6], [-18.4, 11], [-20.2, 0], [-19.6, -15], [-13, -25.8]] : o._of && o._of.fem ? [[0, -27.5], [12, -26], [18.4, -15], [18.8, -2], [17, 9], [12.5, 18.5], [6, 24.5], [0, 26.2], [-6, 24.5], [-12.5, 18.5], [-17, 9], [-18.8, -2], [-18.4, -15], [-12, -26]]
     : [[0, -27.5], [12, -26], [18.4, -15], [18.8, -2], [17.7, 8], [15.2, 16.4], [10, 22.8], [4, 25.9], [0, 26.3], [-4, 25.9], [-10, 22.8], [-15.2, 16.4], [-17.7, 8], [-18.8, -2], [-18.4, -15], [-12, -26]]).map(function (p) { return [p[0] - tr * (p[0] > 0 ? 1.5 : -.5), p[1]]; });
   var ear = function (sd) { var ex = sd * (18.6 - tr * sd * 1.4), E = function (x, y) { return f(ex + sd * x * .8) + ' ' + f(y); };   // the ear: rim (helix), the inner fold (antihelix), the bowl's shadow, the lobe
     return '<path d="M' + E(0, -6.5) + ' C' + E(4.6, -10.4) + ' ' + E(7.6, -5.2) + ' ' + E(6.8, 1) + ' C' + E(6.2, 5.4) + ' ' + E(3.8, 6.8) + ' ' + E(2.8, 9.4) + ' C' + E(2, 11.6) + ' ' + E(.2, 10.8) + ' ' + E(0, 8) + ' Z" fill="' + c.skin + '" stroke="' + INK + '" stroke-width="1.6" stroke-linejoin="round"/>' +
@@ -276,7 +277,7 @@ function pHead(hc, s, rot, o, c, drape) {
   [[[X(-4), -31.6], [X(4), -29.2], [X(10), -25.6]], [[-13, -28.6], [-17.4, -22.6]], [[X(2), -26.2], [X(8), -23.8], [X(13), -20.2]]].forEach(function (p) { g += pLine(p, "#120d0a", .6, ' opacity=".45"'); });
   }
   }
-  if (TOON) return G("translate(" + f(hc[0]) + " " + f(hc[1]) + ") rotate(" + f(rot) + ") scale(" + f(s) + ")", g + pToonFace(fc, X, c, tr, FEM, pToonP(o).style) + pHat(o._of && o._of.hat, c, false));
+  if (TOON) return G("translate(" + f(hc[0]) + " " + f(hc[1]) + ") rotate(" + f(rot) + ") scale(" + f(s) + ")", g + (TKID ? '<g transform="translate(0 2.6)">' : "") + pToonFace(fc, X, c, tr, FEM, pToonP(o).style, TKID) + (TKID ? "</g>" : "") + pHat(o._of && o._of.hat, c, false));
   // brows: a tapered mass of hair (thick at the inner end, an arch two thirds out, a thin tail) with a few hairs drawn on it
   var bv = { neutral: [0, 0], raised: [-3, 0], worried: [-1.5, -2.6], angry: [1, 2.4] }[br] || [0, 0];
   [-1, 1].forEach(function (sd) { var cx = X(sd * 7.6), y0 = (KID ? -6.9 : -7.7) + bv[0], ti = bv[1] + (br === "worried" ? -1 : 0), th = KID ? .3 : FEM ? .6 : 1;
@@ -460,16 +461,16 @@ function pBabySide(fc, c) {
 // ── o.toon: the cartoon face (asked for as «كارتوني أكتر»): big oval eyes with a dark iris and two catchlights,
 // thick rounded brows, a button nose, a plain mouth line or an open D-shaped grin with a band of teeth, pink cheeks. Same
 // head units as pHead (head 52 tall, eyes on y 0, mouth on y 15.5); X() shifts a feature for a three-quarter turn.
-function pToonFace(fc, X, c, tr, FEM, st) {
+function pToonFace(fc, X, c, tr, FEM, st, kid) {   // kid: a child's face, bigger eyes, thin short brows
   var EK = st === "line" || !st ? INK : FACE_INK, FL = st === "flat", g = "", eo = fc.eyes == null ? 1 : fc.eyes, look = fc.look || [0, 0], mo = fc.mouth || "neutral", br = fc.brows || "neutral";
   var sm = mo === "grin" ? 1 : mo === "smile" ? .55 : 0, IR = "#4a2e1e";
   var bv = { neutral: [0, 0], raised: [-2.8, 0], worried: [-1.2, -2.4], angry: [1.2, 2.6] }[br] || [0, 0];
   [-1, 1].forEach(function (sd) {   // brows: one thick rounded stroke each; worried lifts the inner end, angry drops it
-    var cx = X(sd * 8), y = -9.6 + bv[0];
-    g += '<path d="M' + f(cx - sd * 4.3) + ' ' + f(y + .9 + bv[1] * .7) + ' Q' + f(cx - sd * .4) + ' ' + f(y - 2.1) + ' ' + f(cx + sd * 4.4) + ' ' + f(y + .7 - bv[1] * .25) + '" stroke="' + c.hair + '" stroke-width="' + (FL ? (FEM ? 1.5 : 1.9) : FEM ? 2 : 2.7) + '" fill="none" stroke-linecap="round"/>';
+    var cx = X(sd * (kid ? 8.4 : 8)), y = (kid ? -11 : -9.6) + bv[0];
+    g += '<path d="M' + f(cx - sd * 4.3) + ' ' + f(y + .9 + bv[1] * .7) + ' Q' + f(cx - sd * .4) + ' ' + f(y - 2.1) + ' ' + f(cx + sd * 4.4) + ' ' + f(y + .7 - bv[1] * .25) + '" stroke="' + c.hair + '" stroke-width="' + (kid ? 1.6 : FL ? (FEM ? 1.5 : 1.9) : FEM ? 2 : 2.7) + '" fill="none" stroke-linecap="round"/>';
   });
   [-1, 1].forEach(function (sd) {   // eyes
-    var cx = X(sd * 7.8), cy = -.4, rx = sd * tr > 0 ? 3.1 : 3.6, ry = 4.4 * Math.min(eo, 1.2), bot = ry * (1 - sm * .38);
+    var EZ = kid ? 1.3 : 1, cx = X(sd * (kid ? 8.8 : 7.8)), cy = -.4, rx = (sd * tr > 0 ? 3.1 : 3.6) * EZ, ry = 4.4 * EZ * Math.min(eo, 1.2), bot = ry * (1 - sm * .38);
     if (eo < .15) { g += sm ? '<path d="M' + f(cx - rx) + ' ' + f(cy + 1) + ' Q' + f(cx) + ' ' + f(cy - 3.2) + ' ' + f(cx + rx) + ' ' + f(cy + 1) + '" stroke="' + EK + '" stroke-width="1.9" fill="none" stroke-linecap="round"/>'
                                 : '<path d="M' + f(cx - rx) + ' ' + f(cy) + ' Q' + f(cx) + ' ' + f(cy + 2.6) + ' ' + f(cx + rx) + ' ' + f(cy) + '" stroke="' + EK + '" stroke-width="1.9" fill="none" stroke-linecap="round"/>'; return; }
     if (FL) {   // flat vector: a solid dark oval with one catchlight, the lid closing from the top
@@ -480,7 +481,7 @@ function pToonFace(fc, X, c, tr, FEM, st) {
     var d = 'M' + f(cx - rx) + ' ' + f(cy) + ' C' + f(cx - rx) + ' ' + f(cy - ry * 1.33) + ' ' + f(cx + rx) + ' ' + f(cy - ry * 1.33) + ' ' + f(cx + rx) + ' ' + f(cy) + ' C' + f(cx + rx) + ' ' + f(cy + bot * 1.33) + ' ' + f(cx - rx) + ' ' + f(cy + bot * 1.33) + ' ' + f(cx - rx) + ' ' + f(cy) + ' Z', id = "te" + (++CLIPN);
     var ix = cx + look[0] * 1.3 + tr * .8, iy = cy + .5 + look[1] * 1.2;
     g += '<clipPath id="' + id + '"><path d="' + d + '"/></clipPath><path d="' + d + '" fill="#fff"/><g clip-path="url(#' + id + ')">' +
-      '<circle cx="' + f(ix) + '" cy="' + f(iy) + '" r="3.2" fill="' + IR + '"/><circle cx="' + f(ix + .3) + '" cy="' + f(iy + .9) + '" r="2.1" fill="#7a5236" opacity=".6"/><circle cx="' + f(ix) + '" cy="' + f(iy) + '" r="1.7" fill="#120a06"/>' +
+      '<circle cx="' + f(ix) + '" cy="' + f(iy) + '" r="' + f(3.2 * EZ) + '" fill="' + IR + '"/><circle cx="' + f(ix + .3) + '" cy="' + f(iy + .9) + '" r="' + f(2.1 * EZ) + '" fill="#7a5236" opacity=".6"/><circle cx="' + f(ix) + '" cy="' + f(iy) + '" r="' + f(1.7 * EZ) + '" fill="#120a06"/>' +
       '<circle cx="' + f(ix - 1.1) + '" cy="' + f(iy - 1.3) + '" r="1.25" fill="#fff"/><circle cx="' + f(ix + 1.2) + '" cy="' + f(iy + 1.1) + '" r=".5" fill="#fff"/>' +
       '<path d="M' + f(cx - rx - 1) + ' ' + f(cy - ry * 1.4) + ' H' + f(cx + rx + 1) + ' V' + f(cy - ry * .55) + ' Q' + f(cx) + ' ' + f(cy - ry * .75) + ' ' + f(cx - rx - 1) + ' ' + f(cy - ry * .5) + ' Z" fill="' + c.skinD + '" opacity=".18"/>' +
       (eo < .75 ? '<rect x="' + f(cx - rx - 1) + '" y="' + f(cy - ry * 1.5) + '" width="' + f(2 * rx + 2) + '" height="' + f(ry * 1.5 * (1 - eo / .75) + .3) + '" fill="' + c.skin + '"/>' : "") + '</g>' +
