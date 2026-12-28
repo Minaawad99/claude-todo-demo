@@ -13,6 +13,7 @@ const [, , html, dir, segS, nW] = process.argv; const FPS = +(process.env.FPS ||
   console.log(N, 'frames,', n, 'segments,', todo.length, 'to render');
   async function work() {
     const pg = await b.newPage({ viewport: { width: 360, height: 640 }, deviceScaleFactor: SCALE }); await pg.goto('file://' + html); await pg.waitForTimeout(3000);
+    await pg.waitForFunction('!window.NEEDS_3D || window.READY_3D', null, { timeout: 120000 });   // a page with the 3D hand says when it is loaded
     for (;;) { const k = todo.shift(); if (k == null) break;
       const out = path.join(dir, 'seg-' + String(k).padStart(3, '0') + '.mp4'), tmp = out + '.part.mp4', a = k * per, z = Math.min(N, a + per);
       const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-profile:v', 'high', '-level', '4.2', '-preset', 'medium', '-crf', '15', '-pix_fmt', 'yuv420p', '-r', String(FPS), '-g', String(FPS * 2), tmp], { stdio: ['pipe', 'inherit', 'inherit'] });

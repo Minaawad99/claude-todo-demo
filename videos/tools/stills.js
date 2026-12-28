@@ -5,7 +5,7 @@ const { execFileSync } = require('child_process');
 (async () => {
   const [html, a, b] = [process.argv[2], +process.argv[3], +process.argv[4]], MAX = +(process.argv[5] || 0.5);
   const br = await pw.chromium.launch(); const p = await br.newPage({ viewport: { width: 360, height: 640 } });
-  await p.goto('file://' + html); await p.waitForTimeout(800);
+  await p.goto('file://' + html); await p.waitForTimeout(800); await p.waitForFunction('!window.NEEDS_3D || window.READY_3D', null, { timeout: 120000 });
   let prev = null, run = 0, n = 0;
   for (let t = a; t <= b; t += 1 / 30) {
     await p.evaluate(t => window.renderAt(t), t);
