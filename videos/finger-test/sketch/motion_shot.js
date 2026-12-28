@@ -1,0 +1,6 @@
+// node motion_shot.js OUTDIR fps from to workers [only every nth]   -> OUTDIR/%05d.jpg , or  node motion_shot.js OUTDIR at 1.2 6.1 ...  for stills
+const { chromium } = require('playwright'), fs = require('fs'); const A = process.argv.slice(2), dir = A[0]; fs.mkdirSync(dir, { recursive: true });
+(async () => { const still = A[1] === 'at', T = still ? A.slice(2).map(Number) : [], fps = +A[1], W = still ? Math.min(3, T.length) : +A[4] || 3; if (!still) for (let i = Math.round(A[2] * fps); i < Math.round(A[3] * fps); i++) T.push(i / fps);
+  const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'] }); let n = 0, t0 = Date.now();
+  await Promise.all([...Array(W)].map(async () => { const p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); p.on('pageerror', e => console.log('ERR', e.message)); await p.goto('file://' + __dirname + '/motion.html'); await p.waitForFunction(() => window.__ready, null, { timeout: 60000 });
+    while (n < T.length) { const k = n++; await p.evaluate(t => window.render(t), T[k]); await p.screenshot({ path: dir + '/' + String(k).padStart(5, '0') + '.jpg', type: 'jpeg', quality: 92 }); } })); console.log(T.length, 'frames', ((Date.now() - t0) / 1000).toFixed(1) + 's'); await b.close(); })();
