@@ -1,6 +1,6 @@
 # المس صوابعك: العناوين
 
-الغلاف: `brand/eh-elhekaya/tiktok-cover-finger-test-1080x1920.png`
+الغلاف: `brand/eh-elhekaya/tiktok-cover-finger-test-gemini-1080x1920.png`
 
 ## TikTok
 عناوين للهوك (اختار واحد):
