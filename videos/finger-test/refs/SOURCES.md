@@ -44,6 +44,8 @@ Only measured, never shown; the clips are not in the repo.
 | Thumb touching the index, middle, ring and little finger (39 clips: signs NINE, EIGHT, SEVEN, SIX) | Hugging Face `simplyyousef/American-Sign-Language-Dataset` (MIT) | the joint angles and the closing time (0.10 to 0.25 s): `tools/touch_measure.py`, `tools/touch_fit.js` → `sketch/touch_poses.js`, `sketch/tap_motion.js` (`TAPS`) |
 | Thumb and index opening and closing | Magnific clip `8122a778-24c1-5c84-a9e9-2ce5482e575b` | how far the fingers part |
 | A drummer on a tabla | Magnific clip `928e77f9-7390-40ed-ad8e-48d9972b8900` (slowed down) | the strike: a slow lift, a quick fall, about 46° (`tools/drum_measure.py`, `tools/drum_cycle.py` → `DRUM`). The speed is ours, because the clip is in slow motion |
-| Raising a hand, rubbing the arms from cold | clips `raiseHand`, `rubArmsCold` of the person kit | panels 16 and 21 |
+| A doctor presenting to his side | Magnific footage 4320825 | `docShow` in the person kit: «الدكاترة بيختبروا بيها مخك», «الدكتور بيبص على إيه» |
+| One hand taking hold of the other, hanging arm | clip `holdElbow` of the person kit | «إيد ضعفت فجأة» |
+| A hand on its way up to the face, both hands rubbing (worry), raising a hand, rubbing the arms from cold | clips `foreheadHand` (first second), `worryHands`, `raiseHand`, `rubArmsCold` of the person kit | «تعبان», «الرقم القليل», «رقمك كام», «سقعان» |
 
 The pace of the touches (3 a second) is the measured pace of the study above. The reel's own hand is an animation, so it was not measured.

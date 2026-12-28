@@ -286,6 +286,8 @@ drawn in front of the trunk. In front view a lifted leg takes the hips' cloth wi
 | `washArm` | front | standing, scrubs his chest, neck and arms in the shower (measured from a stock clip) | 3.8 s |
 | `holdElbow` | front | arms down, then one hand takes hold of the other forearm and he looks at it | 3.6 s |
 | `raiseHand` | front | one hand comes up beside the shoulder, the fist opens into a flat palm, the head tilts toward it | 3.5 s |
+| `docShow` | front | a doctor, arms down, then both arms sweep to one side and present something there; the head follows (Magnific footage 4320825). Mirror the person to present to the other side | 5.0 s |
+| `docTalk` | front | a doctor talking to the camera with both hands: open palms, one hand counting off, then both again (Magnific footage 1427871) | 6.0 s |
 
 Some examples named in this file live in an episode that is still on its own branch, not on `main`: `quit-smoking`
 (`claude/inspiring-hypatia-fkgpq9`), `gunshot` (`claude/youthful-hawking-h9z9d9`), `hymen` and `hymen-reply` (`claude/eloquent-gates-9mhve9`),
