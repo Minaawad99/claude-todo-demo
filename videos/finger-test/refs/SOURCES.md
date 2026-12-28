@@ -49,3 +49,7 @@ Only measured, never shown; the clips are not in the repo.
 | A hand on its way up to the face, both hands rubbing (worry), raising a hand, rubbing the arms from cold | clips `foreheadHand` (first second), `worryHands`, `raiseHand`, `rubArmsCold` of the person kit | «تعبان», «الرقم القليل», «رقمك كام», «سقعان» |
 
 The pace of the touches (3 a second) is the measured pace of the study above. The reel's own hand is an animation, so it was not measured.
+
+## Sounds
+
+The shared kit `videos/_templates/sketch/sfx/` (Pixabay; credits in its `SOURCES.md`): page flips, paper, pencil, ding. Everything else (the taps, the drum, the siren, the heartbeat) is synthesized by `videos/audio/sfx.py`. No music.
