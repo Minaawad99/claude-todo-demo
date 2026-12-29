@@ -254,7 +254,7 @@ sc(5, flies([330, 420, 1.0], [[5, 0, .35, .85, [420, 520, 1.42]], [5, 2, -.1, .8
 sc(6, flies([320, 390, 1.0], [[6, 0, .3, .8, [320, 430, 1.3]]]), function (u, t) { return FD.mirror({ k: sm(.3, 1.05, u) }); });
 sc([6, 1], flies([330, 400, 1.0], [[6, 2, -.05, .8, [330, 376, 1.5]]]), function (u, t) { return FD.hang(); });
 // ── 7 · and the high beam? ──
-sc(7, flies([320, 440, 1.05], []), function (u, t) { return stalkOn(FD.push(u - .42)); });
+sc(7, flies([320, 372, 1.03], []), function (u, t) { return stalkOn(FD.push(u - .42)); });
 // ── 8 · it hits the drops, each sends a bit back, a white wall ──
 sc(8, flies([400, 420, 1.12], [[8, 0, .2, .85, [190, 370, 1.5]]]), function (u, t) { return FD.beams({ k: 1 }); });
 sc([8, 1], flies([320, 370, 1.0], [[8, 1, .9, .8, [300, 380, 1.22]]]), function (u, t) { return FD.optics({ u: sm(.1, 1.35, u) }); }, "in");
@@ -292,7 +292,7 @@ sc([20, 1], flies([320, 470, 1.0], [[20, 2, .1, .9, [330, 520, 1.25]], [20, 3, -
 // ── 21 · the danger may be on your own glass ──
 sc(21, flies([320, 420, 1.0], [[21, 1, -.15, .95, [330, 240, 1.45]]]), function (u, t) { return cab({ k: 0, v: 0, speed: 0, id: 7, glass: FD.mist(0) }); });
 // ── 22 · the simulator: the picture fades, and they speed up without feeling it ──
-sc(22, flies([300, 400, 1.0], [[22, 1, -.15, .9, [440, 300, 1.45]], [22, 3, -.1, .9, [470, 560, 1.7]], [22, 5, -.1, .8, [210, 340, 1.45]]]), function (u, t) { var a = sm(-.1, 1.4, t - CS(22, 1)), v = sm(-.35, 1.25, t - CS(22, 4)); return FD.sim({ v: lerp(85, 101, v), fade: a, t: 1.7 - 1.4 * Math.cos(u * .8) }) + op(1 - LK(22, 5, -.15, .25), chip(424, 742, "85 ← 101", Q.RED, LK(22, 4, .8, .35), 26)); });
+sc(22, flies([300, 400, 1.0], [[22, 1, -.15, .9, [440, 300, 1.45]], [22, 3, -.1, .9, [470, 560, 1.7]], [22, 5, -.1, .8, [210, 340, 1.45]]]), function (u, t) { var a = sm(-.1, 1.4, t - CS(22, 1)), v = sm(-.35, 1.25, t - CS(22, 4)); return FD.sim({ v: lerp(85, 101, v), fade: a, t: .6 + .36 * Math.sin(u * 1.1) }) + op(1 - LK(22, 5, -.15, .25), chip(424, 742, "85 ← 101", Q.RED, LK(22, 4, .8, .35), 26)); });
 // ── 23 · clear the glass before you move ──
 sc(23, flies([250, 560, 1.3], [[23, 1, .28, .8, [320, 330, 1.02]]]), function (u, t) { var on = t > CS(23, 1) + .16, p = ease((u - .05) / .75), m = sm(.35, 1.75, t - CS(23, 1)), px = Math.max(0, 1 - Math.abs(t - CS(23, 1) - .18) / .14) * 7;
   return CI.R(-300, -300, 1240, 1400, "#23282d", 0, 0) + at_(-100, 330, .74, FD.climate({ on: on ? 1 : 0 })) + G("translate(" + f((1 - p) * -330 + (1 - p) * 0 + px * .6) + " " + f((1 - p) * 260 - px * .4) + ")", WM.pressHand(310, 530, 1, 0)) + FD.bl(4, CI.R(26, 28, 600, 300, "#1b1712", 10, 0, ' opacity=".45"')) + '<svg x="20" y="18" width="600" height="300" viewBox="0 110 1280 640" preserveAspectRatio="none">' + FD.cabin({ k: 0, v: 0, speed: 0, id: 8, glass: FD.mist(m) }) + '</svg><rect x="20" y="18" width="600" height="300" rx="8" fill="none" stroke="#f6f1e4" stroke-width="9"/><rect x="20" y="18" width="600" height="300" rx="8" fill="none" stroke="#2a2016" stroke-width="3"/>'; });
@@ -304,7 +304,7 @@ SCENE.intro = function (svg, t, li) { window.__t = t; var L1 = CS(1), L2 = CS(2)
   var b = kk(TB), c = kk(TC), d = kk(L1 - .06), e = kk(TE), g = kk(L2 - .06, .34);
   function drive(k, z) { return FD.cabin({ k: k, v: 100, speed: 60, id: 9, over: op(lerp(.95, .15, k), FD.truck(lerp(300, 236, clamp(t / 2.9)), lerp(800, 850, clamp(t / 2.9)), z, { lit: 1 })) }); }
   if (b < 1) { var z0 = ease(t / 1.2); s += C3([320, lerp(392, 372, z0)], lerp(.96, 1.06, z0), at_(0, 0, .5, drive(0, lerp(.36, .44, t / 1.2)))); }
-  if (b > 0 && c < 1) s += op(b, C3([320, 420], 1.0, stalkOn(FD.push(t - TB - .36))));
+  if (b > 0 && c < 1) s += op(b, C3([320, 348], 1.0, stalkOn(FD.push(t - TB - .36))));
   if (c > 0 && d < 1) { var q = t - TC; s += op(c, C3([lerp(320, 300, ease(q / .9)), lerp(372, 300, ease(q / .9))], lerp(1.06, 1.3, ease(q / .9)), at_(0, 0, .5, drive(sm(.02, .34, q), lerp(.46, .58, q))))); }
   if (d > 0 && e < 1) { var w = t - L1; s += op(d, C3([320, lerp(400, 370, ease(w / .9))], lerp(1.0, 1.16, ease(w / .9)), FD.eyes({ sq: sm(.1, .45, w) - .3 * sm(.75, .95, w) + .3 * sm(1.0, 1.15, w) }))); }
   if (e > 0 && g < 1) { var v = t - TE; s += op(e, C3([lerp(320, 340, ease(v / 1.1)), lerp(392, 330, ease(v / 1.1))], lerp(1.0, 1.22, ease(v / 1.1)), FD.blinded({ t: .1 + v, k: sm(0, .35, v) }))); }
