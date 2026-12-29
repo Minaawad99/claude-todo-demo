@@ -1,6 +1,6 @@
 """One-frame glitches: a tile of the picture that is wrong for a single frame (the browser sometimes drops part of a heavy
 drawing while it paints) and right again in the next. For each frame, a cell counts when it is far from BOTH neighbours while
-the neighbours agree with each other.
+the neighbours agree with each other. Fast real movement (a hand, a camera fly) can be listed too: look at the frames before judging.
 Usage: python tools/flash.py video.mp4 [threshold=9]   (exit code 1 and the list of frames when any is found)"""
 import sys, subprocess, numpy as np
 p = sys.argv[1]; th = float(sys.argv[2]) if len(sys.argv) > 2 else 9.0; W, H, C = 180, 320, 20
