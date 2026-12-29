@@ -222,6 +222,10 @@ Clips carry arms, trunk and head; a side clip measured from now on carries both 
 
 | `closeWasher` | side | squats at a front loader, reaches out, pulls the door round and presses it shut (the feet stay planted; put the wrist on the door with `WM.reach` in `videos/washer-mold/sketch/people.js`) | 3.2 s |
 | `smellCloth` | side | brings a hanging towel to the nose, sniffs (0.9 and 3 s), then draws back with an open hand (waist up: the legs were out of the frame) | 6.3 s |
+| `shieldEyes` | front | covers the eyes against a light; the kit's hand is shorter than a real one, so for a close shot use `FD.shield` in `videos/fog-driving/sketch/hook.js`, which sets the knuckles on the face | 5.8 s |
+| `raiseTorch` | front | raises a torch in the dark (the arm on the viewer's left) and holds it | 3.0 s |
+| `driveSide` | side | drives, seen in profile; the far arm holds the wheel, copy it to the near arm (`FD.sim` in `videos/fog-driving/sketch/places.js`) | 6.0 s |
+| `driveFront` | front | drives, peers through the windshield, leans and looks aside at about 3 s | 18 s |
 
 Options for close shots: `fineHair: true` draws long hair strand by strand with a soft sheen; `loose: true` in the outfit gives a roomy top;
 `arms[i].behind: true` puts that arm behind the trunk (a hand on the lower back).
