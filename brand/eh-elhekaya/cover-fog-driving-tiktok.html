@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>TikTok cover — الشبورة على الطريق</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Noto+Sans+Arabic:wght@700;800&family=Noto+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* «إيه الحكاية؟» — THE COVER TEXT STYLE, fixed by the user for every reel cover, on any picture, in every skill
+     (first used on the birth cover, cover-birth-gemini-tiktok.html, after the user's warm-shower sample). Copy this file to
+     cover-<slug>-tiktok.html, put the picture in .art (an <img> of the Gemini art, a frame, or the episode's own SVG),
+     and change only the words. Keep:
+       - the dark pill «إيه الحكاية؟» (Noto Sans Arabic 800 15px, top 86);
+       - the headline on ONE line in Lalezar 58px, white with the key words in yellow #f2c230 (top 128); only if it
+         cannot fit in one line, two lines at 50px, never more;
+       - one yellow Lalezar 25px line under it (top 196): the shocking number or the promise;
+       - the picture right under that, its subject (face, the key part) inside y 230–800;
+       - near the bottom a big Lalezar 40px line, white with one yellow word (top 838), and under it a white rounded box
+         with dark Lalezar 26px text (top 890): the punch line;
+       - dark bands top and bottom (#15171d) so the white text reads on any picture; small coloured Noto tags on the art.
+     Safe areas: TikTok's cover picker shows about y 45–805, Instagram's profile grid the 3:4 middle (y 120–840), so the
+     headline, the yellow line and the subject stay inside y 120–805; the bottom line and box are for the full cover.
+     Keep away from the right-hand buttons (nothing important right of x 470 below y 450).
+     Check: shoot at 1080×1920, then crop (0,240,1080,1680) for Instagram and (0,90,1080,1610) for TikTok and look at both. */
+  body { margin: 0; background: #000; }
+  .cover { position: relative; width: 540px; height: 960px; overflow: hidden; background: #15171d; }
+  .art { position: absolute; left: 0; top: -40px; width: 540px; height: 967px; object-fit: cover; }
+  .fade { position: absolute; left: 0; right: 0; }
+  .t { position: absolute; left: 20px; right: 20px; margin: 0; text-align: center; font-family: 'Lalezar'; color: #fff; text-shadow: 0 3px 0 #0008, 0 4px 14px #000a; }
+  .y { color: #f2c230; }
+  .pill { position: absolute; left: 50%; transform: translateX(-50%); top: 86px; padding: 3px 24px 6px; border-radius: 22px; background: #1e2027e6; border: 1.5px solid #ffffff2e; font: 800 15px 'Noto Sans Arabic'; color: #fff; white-space: nowrap; }
+  .box { position: absolute; left: 38px; right: 38px; top: 890px; padding: 8px 10px 12px; border-radius: 16px; background: #fff; text-align: center; font: 26px 'Lalezar'; color: #1b1b1f; box-shadow: 0 6px 18px #0007; }
+  .tag { position: absolute; font: 800 19px 'Noto Sans Arabic'; color: #fff; padding: 2px 14px 5px; border-radius: 6px; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+</style></head><body>
+<div class="cover">
+  <svg id="art" viewBox="0 0 540 960" direction="ltr" style="position:absolute;left:0;top:0;width:540px;height:960px"></svg>
+  <div class="fade" style="top:0;height:270px;background:linear-gradient(#15171df7 0%,#15171de6 68%,#15171d99 86%,#15171d00)"></div>
+  <div class="fade" style="top:800px;height:160px;background:linear-gradient(#15171d00,#15171db0 30%,#15171df2 55%,#15171d)"></div>
+  <div class="pill">إيه الحكاية؟</div>
+  <p class="t" style="top:128px;font-size:58px;line-height:1.05;white-space:nowrap">النور العالي <span class="y">بيعميك!</span></p>
+  <p class="t y" style="top:196px;font-size:25px;white-space:nowrap;left:8px;right:8px">بتفتحه في الشبورة عشان تشوف، فتشوف حيطة بيضا</p>
+  <p class="t" style="top:838px;font-size:40px;white-space:nowrap">سايق في الشبورة؟ <span class="y">اعمل كده</span></p>
+  <div class="box">نور واطي، وسرعة 30، وعينك على الخطوط</div>
+</div>
+<script src="../../videos/_templates/people/person.js"></script>
+<script src="../../videos/_templates/people/mocap/mocap.js"></script>
+<script src="../../videos/_templates/people/mocap/clips.js"></script>
+<script src="../../videos/keratin-hair/sketch/draw.js"></script>
+<script src="../../videos/keratin-hair/sketch/draw2.js"></script>
+<script src="../../videos/birth/sketch/draw.js"></script>
+<script src="../../videos/period/sketch/uterus.js"></script>
+<script src="../../videos/period/sketch/things.js"></script>
+<script src="../../videos/period/sketch/women.js"></script>
+<script src="../../videos/period/sketch/animals.js"></script>
+<script src="../../videos/period/sketch/scenes2.js"></script>
+<script src="../../videos/cairo-smog/sketch/city.js"></script>
+<script src="../../videos/cairo-smog/sketch/things.js"></script>
+<script src="../../videos/cold-injection/sketch/creases.js"></script>
+<script src="../../videos/cold-injection/sketch/flames.js"></script>
+<script src="../../videos/cold-injection/sketch/hook.js"></script>
+<script src="../../videos/cold-injection/sketch/real.js"></script>
+<script src="../../videos/cold-injection/sketch/body.js"></script>
+<script src="../../videos/cold-injection/sketch/things.js"></script>
+<script src="../../videos/cold-injection/sketch/animals.js"></script>
+<script src="../../videos/cold-injection/sketch/people.js"></script>
+<script src="../../videos/cold-injection/sketch/ambulance.js"></script>
+<script src="../../videos/washer-mold/sketch/washer.js"></script>
+<script src="../../videos/washer-mold/sketch/seal.js"></script>
+<script src="../../videos/washer-mold/sketch/things.js"></script>
+<script src="../../videos/fog-driving/sketch/base.js"></script>
+<script src="../../videos/fog-driving/sketch/cabin.js"></script>
+<script src="../../videos/fog-driving/sketch/cars.js"></script>
+<script src="../../videos/fog-driving/sketch/side.js"></script>
+<script src="../../videos/fog-driving/sketch/close.js"></script>
+<script src="../../videos/fog-driving/sketch/places.js"></script>
+<script src="../../videos/fog-driving/sketch/hook.js"></script>
+<script src="../../videos/fog-driving/sketch/cards.js"></script>
+<script src="../../videos/fog-driving/sketch/more.js"></script>
+<script>
+  window.__t = .62; window.SMOKE = "../../videos/cairo-smog/sketch/smoke/"; window.__CI = "../../videos/cold-injection/sketch/"; var G = KH.G;
+  // the driver's seat, full beam on: the fog has turned into a white wall and a lorry comes out of it, lamps on
+  var X = 480, Y = 806, z = .62, L = [X - 275 * z, X + 275 * z], ly = Y - 192 * z, i;
+  function flare(x, y, r) { var q = CI.el(x, y, r * 2.1, r * 2.1, "url(#fdWhite)", 0, ' opacity=".95"') + CI.el(x, y, r * 1.2, r * 1.2, "url(#fdWhite)", 0) + FD.bl(6, CI.el(x, y, r * .34, r * .3, "#ffffff", 0)); for (i = 0; i < 8; i++) { var a = i * Math.PI / 4 + .2, d = r * (i % 2 ? 1.5 : 2.5); q += FD.bl(3, PR.pth("M" + x + " " + y + "L" + (x + d * Math.cos(a)) + " " + (y + d * Math.sin(a) * .8), "#ffffff", i % 2 ? 5 : 8, ' opacity=".6"')); } return q; }
+  var lorry = CI.el(X, 560, 620, 420, "url(#fdWhite)", 0, ' opacity=".9"') + '<g opacity=".96">' + FD.truck(X, Y, z, { lit: 1 }) + '</g>' + FD.bl(40, CI.el(X, 850, 560, 90, "#ffffff", 0, ' opacity=".75"')) + CI.el(X, 600, 520, 380, "url(#fdWhite)", 0, ' opacity=".12"') + flare(L[0], ly, 108) + flare(L[1], ly, 108);
+  document.getElementById("art").innerHTML = KH.DEFS + (PR.DEFS || "") + '<rect width="540" height="960" fill="#1d2225"/>' + G("translate(-112 166) scale(.62)", FD.cabin({ k: .51, v: 100, speed: 60, id: 9, over: lorry }));
+</script>
+</body></html>

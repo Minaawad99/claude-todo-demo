@@ -48,3 +48,11 @@ Magnific stock numbers unless another source is named.
 | 18 | tail lights fading into fog | clip `away`, a car driving off into fog | the red area falls from 2177 to 12 pixels in 3.5 s |
 
 The speed of the road lines is worked out from the car's speed in km/h; the clips did not show it clearly enough to measure.
+
+## Voice
+
+The user's own recording from Google AI Studio (Gemini voice Puck, December 29 2026) of `script-tashkeel.txt` with `style.txt`: `voice-raw.wav`. Pauses cut to 0.2 s at most and the quiet opening levelled (within ±2.6 dB) in `voice.wav`; the speed is untouched. Word times come from `videos/tools/align_words.py`.
+
+## Sounds
+
+No music. The recorded clips are the shared kit's and earlier episodes' (`_templates/sketch/sfx/SOURCES.md`, `choking/refs/SOURCES.md`): heartbeat, siren, exhale, wind gust, rushing water, ding, paper, swipe, pencil, clock. The lorry's horn, the tyre screech, the crash and the road noise are synthesized (`horn`, `screech`, `crash`, `road` in `videos/audio/sfx.py`).
