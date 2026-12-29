@@ -287,6 +287,29 @@ def fx_rotor(d=4.0, rate=6.5):   # main rotor "chop": low thumps per blade pass 
 def fx_windmill(d=3.0):          # rotor coasting without the engine: slower chop, airy
     return fx_rotor(d, 4.2) * 0.6 + lp_fast(noise(int(d * SR)), 1200, 1) * 0.3 * env(int(d * SR), .5, .5)
 
+def fx_horn(d=0.9, f=1.0):    # a lorry's air horn: two trumpets a third apart, rich in overtones, a short breath of air at each end (f=1.5: a car)
+    t = t_(d); ph = np.cumsum(1 - .05 * np.exp(-t * 26)) / SR; x = np.zeros(len(t))
+    for b, a in ((233 * f, 1), (294 * f, .9), (349 * f, .55)):
+        for h in range(1, 13): x += a * np.sin(2 * np.pi * b * h * ph + h * h * .7) / h ** (.75 if h < 5 else 1.15)
+    x = lp_fast(x.astype(np.float32), 3800, 1) * (1 + .05 * np.sin(2 * np.pi * 27 * t)); x = np.tanh(x * .5) + .05 * hp_fast(noise(len(t)), 2500)
+    return (x / (np.abs(x).max() + 1e-6) * env(len(t), .035, min(.16, d / 3))).astype(np.float32)
+def fx_screech(d=1.0):        # tyres locked on asphalt: a wavering squeal over a gritty scrape
+    t = t_(d); r = np.random.default_rng(11); w = np.interp(t, np.linspace(0, d, 14), r.uniform(-1, 1, 14)); f = 1180 - 260 * (t / d) + 55 * w; ph = 2 * np.pi * np.cumsum(f) / SR
+    q = np.sin(ph + 1.6 * np.sin(2 * np.pi * 71 * t)) + .55 * np.sin(2.02 * ph + 1.1) + .3 * np.sin(3.05 * ph); g = hp_fast(lp_fast(noise(len(t)), 5200, 1), 900) * 1.5
+    x = q * (.62 + .38 * np.interp(t, np.linspace(0, d, 30), r.uniform(0, 1, 30))) + g
+    return (x / (np.abs(x).max() + 1e-6) * env(len(t), .05, min(.22, d / 3))).astype(np.float32)
+def fx_crash(d=1.3):          # two cars meeting: the dull blow, sheet metal folding, then glass falling
+    t = t_(d); r = np.random.default_rng(23); x = 1.5 * np.sin(2 * np.pi * (120 * np.exp(-t * 18) + 42) * t) * np.exp(-t * 9) + lp_fast(noise(len(t)), 1500, 2) * 6 * np.exp(-t * 13)
+    for i in range(16):       # the bodywork gives way in many small cracks
+        s = int(r.uniform(0, .2) * SR); m = len(t) - s; u = t[:m]; b = r.uniform(180, 900); x[s:] += r.uniform(.15, .45) * (np.sin(2 * np.pi * b * u) + .6 * np.sin(2 * np.pi * b * 2.76 * u)) * np.exp(-u * r.uniform(16, 40))
+    for i in range(34):       # glass
+        s = int((.06 + r.exponential(.2)) * SR)
+        if s >= len(t) - 400: continue
+        m = len(t) - s; u = t[:m]; b = r.uniform(2600, 7400); x[s:] += r.uniform(.05, .2) * np.sin(2 * np.pi * b * u) * np.exp(-u * r.uniform(28, 80))
+    return (x / (np.abs(x).max() + 1e-6) * env(len(t), .001, .2)).astype(np.float32)
+def fx_road(d=2.0):           # inside a moving car: tyre roar and a little wind
+    t = t_(d); x = lp_fast(noise(len(t)), 260, 2) * 5 + hp_fast(lp_fast(noise(len(t)), 1500, 2), 500) * .5
+    return (x * (1 + .15 * np.sin(2 * np.pi * .9 * t)) * env(len(t), min(.3, d / 3), min(.4, d / 3))).astype(np.float32)
 FX = {k[3:]: v for k, v in globals().items() if k.startswith("fx_")}
 
 # ── music bed: soft chords + plucks, 84 bpm, voice band carved out ──
