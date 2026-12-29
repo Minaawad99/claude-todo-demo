@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>إيه الحكاية؟ للفيديوهات المرسومة</title>
+<meta name="claude:search" content="موقع خدمات قناة «إيه الحكاية؟»: فيديوهات شرح وإعلان مرسومة، فيديوهات للعيادات، مونتاج، إدارة صفحات وإعلانات ممولة، وحزم لتعليم عمل الفيديوهات. وفيه أرقام القناة على تيك توك وإنستجرام وفيسبوك للمعلنين، ورسالة طلب بتتكتب لوحدها وتتبعت على واتساب. الشكل ورق بيج بخطوط حبر ومجسّم لفيديو متفكك، والخاتمة القاهرة بالليل. Portfolio, services and media kit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="فيديوهات شرح وإعلان مرسومة، إدارة صفحات وإعلانات ممولة، أبلكيشن على مقاس شغلك، وإعلان على القناة. كل خدمات «إيه الحكاية؟» في مكان واحد.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='8 -1 200 200'%3E%3Cpath fill='%23ebe3cd' d='M8-1h200v200H8z'/%3E%3Cpath fill='%231e1712' d='M84 4H116V14H106V28H94V14H84ZM38 48H190V158H104L68 194V158H38Z'/%3E%3Cpath fill='%23f2e9d6' stroke='%231e1712' stroke-width='7' stroke-linejoin='round' d='M30 40H182V150H96L60 186V150H30Z'/%3E%3Cpath fill='%23c15636' d='M100.7 109.8V106.8Q100.7 104.8 99.8 103.4Q99 102 97 100.4Q95 98.8 91.4 96.6Q86.5 93.3 83.4 90Q80.3 86.7 78.9 82.9Q77.5 79 77.5 74.5Q77.5 64.9 84.8 59Q92.1 53.1 105.5 53.1Q114.3 53.1 121.8 55.3Q129.3 57.6 135.9 61.4L127.8 77.4Q121.9 74.2 116.7 72.7Q111.6 71.1 107.1 71.1Q103.5 71.1 101.3 72.6Q99.1 74 99.1 76.4Q99.1 78 99.6 79.5Q100.2 81.1 102.1 82.9Q104 84.8 108 87.3Q112.2 90 114.5 92.6Q116.9 95.2 117.8 98.2Q118.7 101.1 118.7 104.7V109.8ZM108.8 141.4Q103.9 141.4 100.3 138.8Q96.7 136.2 96.7 130.3Q96.7 124 100.3 121.5Q103.9 119 108.8 119Q114 119 117.6 121.5Q121.2 124 121.2 130.3Q121.2 136.2 117.6 138.8Q114 141.4 108.8 141.4Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Noto+Serif:wght@700&display=swap">
+<style>
+/* ألوان «إيه الحكاية؟»: ورق وحبر، والأحمر للمهم، والأزرق للترابيزة. النسخة الغامقة هي مكتب بالليل. */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#ebe3cd, #1b1915);
+  --raised: light-dark(#f2e9d6, #25221c);
+  --grid: light-dark(#d7ceb7, #2f2b24);
+  --panel: light-dark(#dbcdb1, #2b271f);
+  --sketch: light-dark(#a2967e, #5a5243);
+  --ink: light-dark(#1e1712, #ece3cc);
+  --muted: light-dark(#5f554a, #b3a894);
+  --line: light-dark(#7e7266, #6f6657);
+  --accent: light-dark(#9e4129, #ec8d6f);
+  --logo: light-dark(#c15636, #e0795a);
+  --btn: light-dark(#9e4129, #e0795a);
+  --on-btn: light-dark(#fbf4e4, #1b1915);
+  --bar: light-dark(#3c6484, #7fa6c6);
+  --track: light-dark(#dfd4bb, #37322a);
+  --field-ink: light-dark(#1e1712, #100e0b);
+  --field-water: light-dark(#3c6484, #24404f);
+  --field-heat: light-dark(#9e4129, #6b2c1b);
+  /* ألوان الرسم نفسه: ثابتة في الوضعين */
+  --a-paper: #f2e9d6; --a-ink: #1e1712; --a-water: #3c6484; --a-water-deep: #2b4a63; --a-heat: #c15636; --a-soft: #ddad92;
+  --night: #161d3b;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --sans: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --num: "Noto Serif", Georgia, serif;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+main > section { scroll-margin-top: -13px; } /* القسم يبدأ من حرف الهيدر بالظبط */
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.75 var(--sans); overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img, video { display: block; max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
+a { color: inherit; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+h1 { font-size: clamp(34px, 4.3vw, 60px); line-height: 1.24; font-weight: 800; text-wrap: balance; }
+h2 { font-size: clamp(30px, 3.5vw, 46px); line-height: 1.3; font-weight: 800; text-wrap: balance; }
+h3 { font-size: clamp(21px, 1.9vw, 25px); line-height: 1.45; font-weight: 700; }
+p { text-wrap: pretty; }
+bdi { unicode-bidi: isolate; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.dark-field :focus-visible, .night :focus-visible { outline-color: #f2e9d6; }
+.wrap { width: min(1240px, 100% - 2 * max(16px, 4vw)); margin-inline: auto; }
+.lead { max-width: 58ch; margin-top: 10px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.band { padding-block: clamp(56px, 7vw, 104px); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 8px 22px; border: 1.5px solid var(--btn); background: var(--btn); color: var(--on-btn); font: 700 17px/1.4 var(--sans); text-decoration: none; cursor: pointer; }
+.btn:hover { filter: brightness(1.1); }
+.btn.quiet { background: transparent; color: inherit; border-color: currentColor; }
+.btn svg { width: 14px; height: 14px; flex: none; }
+.ask { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--accent); }
+.dark-field .ask { color: inherit; }
+
+/* ── الأبلكيشن ── */
+.apps .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 36px clamp(32px, 6vw, 88px); align-items: center; }
+.apps legend { font-size: 19px; font-weight: 700; }
+.apps fieldset { margin-top: 26px; }
+.apps .pick label { border-color: var(--ink); font-size: 17px; }
+.apps .pick label:has(:checked) { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.apps .pick label:has(:focus-visible) { outline-color: var(--accent); }
+.apps .want label { gap: 10px; }
+.apps .want label::before { content: ""; width: 16px; height: 16px; flex: none; border: 1.5px solid currentColor; }
+.apps .want label:has(:checked)::before { background: linear-gradient(currentColor, currentColor) center / 8px 8px no-repeat; }
+.apps .btn { margin-top: 28px; }
+.apps figure { justify-self: center; width: min(330px, 100%); }
+.apps figcaption { margin-top: 14px; font-size: 15px; line-height: 1.6; color: var(--muted); text-align: center; }
+.phone-app { display: flex; flex-direction: column; min-height: 556px; padding: 12px; border: 1.5px solid var(--line); border-radius: 38px; background: #1e1712; color: var(--a-ink); font-size: 14.5px; line-height: 1.5; }
+.phone-app > div { flex: 1; display: flex; flex-direction: column; gap: 10px; border-radius: 27px; background: var(--a-paper); overflow: hidden; }
+.phone-app header { padding: 20px 16px 14px; background: var(--c); color: #fbf4e4; transition: background .3s var(--ease); }
+.phone-app header b { display: block; font-size: 21px; line-height: 1.4; }
+.phone-app section { margin-inline: 12px; padding: 10px 12px 12px; border: 1.5px solid #1e171240; background: #fbf6ea; }
+.phone-app h4 { margin: 0 0 7px; font-size: 14.5px; font-weight: 700; }
+.phone-app .slots { display: flex; gap: 6px; }
+.phone-app .slots span { flex: 1; padding: 5px 2px; border: 1.5px solid #1e171266; text-align: center; font-weight: 600; font-size: 13.5px; white-space: nowrap; }
+.phone-app .slots .on, .phone-app .go { background: var(--c); border-color: var(--c); color: #fbf4e4; }
+.phone-app .go { display: block; padding: 7px; text-align: center; font-weight: 700; }
+.phone-app .rows2 li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-block: 5px; }
+.phone-app .rows2 li + li { border-top: 1.5px solid #1e171226; }
+.phone-app .rows2 i { font-style: normal; font-weight: 700; color: var(--c); }
+.phone-app .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.phone-app .tiles span { padding: 30px 8px 6px; background: linear-gradient(#ddad92, #ddad92) top / 100% 25px no-repeat, #f2e9d6; font-weight: 600; font-size: 13.5px; }
+.phone-app .track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; font-size: 13.5px; font-weight: 600; }
+.phone-app .track span { padding-top: 7px; border-top: 6px solid #1e171233; }
+.phone-app .track .on { border-color: var(--c); }
+.phone-app .says { border-color: var(--c); border-inline-start-width: 7px; }
+.phone-app .says h4 { margin: 0; }
+.phone-app .bar2 { height: 10px; margin-top: 4px; background: linear-gradient(var(--c), var(--c)) right / 58% 100% no-repeat #1e171226; }
+.phone-app footer { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: auto; padding: 9px 12px 13px; border: 0; border-top: 1.5px solid #1e171226; background: none; color: #5f554a; font-size: 13px; font-weight: 600; text-align: center; }
+.phone-app footer :first-child { color: var(--c); }
+.phone-app .none { margin: auto 24px; text-align: center; font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) {
+  .phone-app section.new { animation: snap .42s var(--ease); }
+  @keyframes snap { from { opacity: 0; transform: translateX(-46px); } }
+}
+@media (max-width: 860px) {
+  .apps .wrap { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .apps .wrap > div { display: contents; }
+  .apps .text { display: block; }
+  .apps fieldset { margin: 0; }
+  .apps .btn { order: 2; margin: 0; }
+}
+
+/* ── الشريط اللي فوق ── */
+.top { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1.5px solid var(--ink); }
+.top .wrap { display: flex; align-items: center; gap: 26px; min-height: 62px; }
+.brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 20px; text-decoration: none; margin-inline-end: auto; min-height: 44px; }
+.brand svg { width: 37px; height: 42px; flex: none; }
+.brand .k { fill: var(--ink); } .brand .q { fill: var(--logo); }
+.brand .f { fill: var(--raised); stroke: var(--ink); stroke-width: 7; stroke-linejoin: round; }
+.brand span { white-space: nowrap; }
+.brand b { font-weight: inherit; color: var(--logo); }
+.top nav { display: flex; gap: 22px; font-size: 16px; font-weight: 600; }
+.top nav a { text-decoration: none; padding-block: 9px; }
+.top nav a:hover { text-decoration: underline; }
+.top .btn { min-height: 44px; padding: 5px 18px; font-size: 16px; }
+@media (max-width: 1010px) { .top nav { display: none; } }
+@media (max-width: 340px) { .top .wrap { gap: 10px; } .top .btn { padding-inline: 12px; } }
+
+/* ── أول الموقع: فيديو متفكك لطبقاته، وراه القاهرة بالخطوط ── */
+.hero { position: relative; overflow: clip; }
+.hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; padding-block: 26px 30px; }
+.hero-text { padding-top: clamp(18px, 5vh, 58px); max-width: 580px; }
+.hero-text .lead { font-size: 18.5px; margin-top: 18px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.skyline { position: absolute; inset: auto 0 0 0; height: 27.1vw; opacity: .3; background: url(media/cairo-line.webp) 100% 100% / 125vw auto no-repeat; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .skyline { filter: invert(1) sepia(.35); } }
+:root[data-theme=dark] .skyline { filter: invert(1) sepia(.35); }
+
+.stage { --w: clamp(120px, min(13.6vw, 23vh), 214px); --d: calc(var(--w) * .45); --m: calc(var(--w) * .19); --t: 34px; --pad: 10px;
+  --h: calc(var(--w) * 1.7778); --D: calc(var(--d) * 5);
+  --xo: calc(.866 * (var(--D) + 2 * var(--m))); --yo: calc(var(--h) + var(--pad));
+  --tw: calc(.866 * (var(--w) + var(--D) + 4 * var(--m))); --th: calc(var(--yo) + .5 * (var(--w) + var(--D)) + var(--m) + var(--t));
+  position: relative; direction: ltr; width: var(--tw); height: var(--th); }
+.mat, .mat-l, .mat-r { position: absolute; left: 0; top: 0; transform-origin: 0 0; border: 1.5px solid var(--a-ink); transition: opacity .5s; }
+.mat { width: calc(var(--w) + 2 * var(--m)); height: calc(var(--D) + 2 * var(--m)); transform: translate(var(--xo), calc(var(--yo) - var(--m))) matrix(.866, .5, -.866, .5, 0, 0);
+  background: linear-gradient(#f2e9d64d 1px, transparent 1px) 0 0 / 100% calc(var(--w) / 8), linear-gradient(90deg, #f2e9d64d 1px, transparent 1px) 0 0 / calc(var(--w) / 8) 100%, var(--a-water);
+  box-shadow: inset 0 0 0 7px var(--a-water), inset 0 0 0 8.5px #f2e9d699; }
+.mat-l { width: calc(var(--w) + 2 * var(--m)); height: var(--t); background: var(--a-water-deep); transform: translate(0, calc(var(--yo) + .5 * var(--D))) matrix(.866, .5, 0, 1, 0, 0); }
+.mat-r { width: calc(var(--D) + 2 * var(--m)); height: var(--t); background: light-dark(#1e1712, #3d342b); color: var(--a-paper);
+  transform: translate(calc(var(--xo) + .866 * (var(--w) - var(--D))), calc(var(--yo) + .5 * (var(--w) + var(--D)) + var(--m))) matrix(.866, -.5, 0, 1, 0, 0); }
+.mat-r span { position: absolute; top: 0; left: calc(var(--D) + var(--m) - var(--k) * var(--d)); translate: -50% 0; font: 700 clamp(12px, calc(var(--w) * .082), 17px)/calc(var(--t) - 3px) var(--sans); white-space: nowrap; }
+.sheet { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); transform-origin: 0 0; direction: rtl; overflow: hidden;
+  background: var(--a-paper); color: var(--a-ink); border: 1.5px solid var(--a-ink); box-shadow: 1px -1px 0 var(--a-ink), 2px -2px 0 var(--a-ink), 3px -3px 0 var(--a-ink);
+  transform: translate(calc(var(--xo) - .866 * var(--d) * var(--k)), calc(var(--pad) + .5 * var(--d) * var(--k))) matrix(.866, .5, 0, 1, 0, 0);
+  transition: transform .8s var(--ease) calc(var(--k) * 60ms), opacity .3s linear .55s; }
+.sheet img, .sheet video { width: 100%; height: 100%; object-fit: cover; }
+.sheet video { position: absolute; inset: 0; display: none; }
+.stage.on .sheet video { display: block; }
+.sheet.glass { background: #f2e9d68c; }
+.sheet.phone { border-width: 5px; background: #0c0a08; box-shadow: 1px -1px #3a3029, 2px -2px #3a3029, 3px -3px #3a3029, 4px -4px #3a3029, 5px -5px #3a3029, 6px -6px #3a3029, 7px -7px #3a3029, 8px -8px #3a3029, 9px -9px #1e1712; }
+.script { padding: calc(var(--w) * .07) calc(var(--w) * .08); font: 500 calc(var(--w) * .066)/1.65 var(--sans); }
+.script p { width: 41%; margin-bottom: .7em; }
+.script p:first-child { width: auto; font-size: 1.36em; line-height: 1.6; margin-bottom: .5em; }
+.script mark { background: linear-gradient(transparent 55%, var(--a-soft) 55%); color: inherit; font-weight: 700; }
+.wave { display: flex; align-items: center; gap: 1px; height: 24%; margin: 5% 6%; direction: ltr; }
+.wave i { flex: 1; background: var(--a-water); min-height: 2px; }
+.cap { padding: 7% 5%; text-align: center; font: 800 calc(var(--w) * .105)/1.5 var(--sans); }
+.cap b { color: #55633a; }
+.cap span { display: block; direction: ltr; font: 600 calc(var(--w) * .066)/1.5 "Noto Sans", var(--sans); color: var(--a-water); }
+.stage.on .sheet { opacity: 0; transform: translate(calc((var(--tw) - 1.8 * var(--w)) / 2), calc((var(--th) - 1.8 * var(--h)) / 2)) matrix(1.8, 0, 0, 1.8, 0, 0); }
+.stage.on .sheet.phone { opacity: 1; }
+.stage.on .mat, .stage.on .mat-l, .stage.on .mat-r { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .sheet { animation: spread 1.1s var(--ease) calc(.25s + (5 - var(--k)) * 70ms) backwards; }
+  @keyframes spread { from { transform: translate(calc(var(--xo) - .866 * var(--D)), calc(var(--pad) + .5 * var(--D))) matrix(.866, .5, 0, 1, 0, 0); } }
+}
+@media (prefers-reduced-motion: reduce) { .sheet, .mat, .mat-l, .mat-r { transition: none; } }
+.stage-note { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 30px; padding: 14px 16px; background: var(--raised); border: 1.5px solid var(--ink); font-size: 15px; line-height: 1.65; max-width: min(330px, 29vw); }
+.stage-note p { flex: 1 1 100%; }
+.stage-note .btn { min-height: 46px; font-size: 16px; padding: 6px 16px; }
+#assemble[aria-pressed=true] svg { display: none; }
+@media (max-width: 899px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 20px 34px; }
+  .hero-text { padding-top: 6px; max-width: 640px; display: contents; }
+  .hero-text > .intro { order: 1; }
+  .stage { order: 2; --w: clamp(92px, 25.8vw, 176px); --d: calc(var(--w) * .42); --m: calc(var(--w) * .22); --t: 28px; margin-inline: auto; }
+  .stage-note { order: 3; margin: 0; max-width: none; }
+  .skyline { height: 330px; background-position: 64% 100%; background-size: auto 100%; background-repeat: repeat-x; }
+  .mat-r span { translate: -56% 0; }
+}
+
+/* ── فهرس الخدمات ── */
+.index { position: relative; background: var(--raised); border-block: 1.5px solid var(--ink); }
+.index .wrap { display: grid; grid-template-columns: 1.4fr .95fr .8fr 1.05fr 1.2fr; }
+.index div > div { padding: 24px 22px 28px; border-inline-start: 1.5px solid var(--ink); }
+.index div > div:first-child { border: 0; padding-inline-start: 0; }
+.index h2 { font-size: 19px; margin-bottom: 6px; }
+.index a { text-decoration: none; }
+.index a:hover { text-decoration: underline; }
+.index li a { display: block; padding-block: 5px; font-size: 16px; }
+.index .two { columns: 2; column-gap: 18px; }
+.index .two li { break-inside: avoid; }
+@media (max-width: 960px) {
+  .index .wrap { grid-template-columns: 1fr 1fr; }
+  .index div > div { padding: 18px 0 20px; border: 0; }
+  .index div > div:first-child { grid-column: 1 / -1; border-bottom: 1.5px solid var(--ink); }
+  .index div > div:nth-child(2) { padding-inline-end: 14px; border-bottom: 1.5px solid var(--ink); }
+  .index div > div:nth-child(3) { padding-inline-start: 14px; border-inline-start: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+  .index div > div:nth-child(4) { padding-inline-end: 14px; }
+  .index div > div:nth-child(5) { padding-inline-start: 14px; border-inline-start: 1.5px solid var(--ink); }
+  .index div > div:nth-child(5) .two { columns: 1; }
+  .index li a { padding-block: 10px; line-height: 1.5; }
+  .index h2 a { display: block; padding-block: 10px; }
+}
+
+/* ── الستايلات ── */
+.dark-field { color: #f7f0df; }
+.reel { padding-block: clamp(40px, 5vw, 76px); }
+.reel .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(24px, 5vw, 72px); align-items: center; }
+.reel-box { position: relative; width: min(400px, 82vw); aspect-ratio: 9 / 16; max-height: 88svh; border: 1.5px solid var(--ink); background: #ddad92; overflow: hidden; }
+.reel-box video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.reel-box button { position: absolute; inset: auto 0 0; width: 100%; min-height: 54px; border: 0; background: #1e1712; color: #f2e9d6; font: 700 17px/1.4 var(--sans); cursor: pointer; }
+.reel-box button:focus-visible { outline: 3px solid #f2e9d6; outline-offset: -6px; }
+@media (max-width: 760px) { .reel .wrap { grid-template-columns: 1fr; justify-items: center; } .reel .reel-text { justify-self: stretch; } .reel .actions { display: none; } }
+.styles { background: var(--field-ink); }
+.head { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+.arrows { display: flex; flex: none; gap: 8px; }
+.arrows button { width: 48px; height: 48px; border: 1.5px solid currentColor; background: none; color: inherit; cursor: pointer; display: grid; place-items: center; }
+.arrows svg { width: 18px; height: 18px; }
+.strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 18px; margin-top: 34px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.strip::-webkit-scrollbar { display: none; }
+.strip li { scroll-snap-align: start; }
+.clip { position: relative; display: block; width: 100%; padding: 0; border: 1.5px solid #f7f0df80; background: #000; cursor: pointer; }
+.clip img, .clip video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
+.clip video { position: absolute; inset: 0; height: 100%; }
+.clip svg { position: absolute; inset: auto auto 10px 10px; width: 34px; height: 34px; padding: 9px; background: #f2e9d6; color: #1e1712; opacity: 0; }
+.clip.paused svg { opacity: 1; }
+.strip h3 { margin-top: 12px; }
+.strip p { font-size: 15px; line-height: 1.65; color: #d8cfba; }
+@media (max-width: 960px) {
+  .strip { grid-auto-columns: min(60vw, 250px); margin-inline: calc(-1 * max(16px, 4vw)); padding-inline: max(16px, 4vw); scroll-padding-inline: max(16px, 4vw); }
+}
+
+/* ── خدمات الفيديو ── */
+@media (max-width: 680px) { .numbers .head { display: grid; grid-template-columns: 100%; } .numbers .arrows { justify-self: end; } }
+.pic { border: 1.5px solid var(--ink); background: #ece4cf; }
+.pic img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.svcs { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(40px, 5vw, 64px) 28px; margin-top: 40px; }
+.svc { grid-column: span 4; }
+.svc h3 { margin-top: 16px; }
+.svc .has { margin-top: 10px; font-size: 16px; line-height: 1.7; color: var(--muted); }
+.svc.big { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 36px; align-items: center; }
+.svc.big h3 { font-size: clamp(25px, 2.6vw, 34px); margin-top: 0; }
+.svc.big .pic { order: 2; }
+.checks { columns: 2; column-gap: 26px; margin-top: 16px; }
+.checks li { break-inside: avoid; padding: 7px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.6; }
+.levels { margin-top: 14px; font-size: 16px; color: var(--muted); }
+@media (max-width: 960px) {
+  .svcs { gap: 40px 20px; }
+  .svc.big { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .svc.big .pic { order: -1; }
+}
+@media (max-width: 680px) { .svc { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .checks { columns: 1; } }
+
+.pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 28px; margin-top: clamp(40px, 5vw, 64px); }
+.pair > article { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+.pair h3 { margin-top: 16px; }
+.pair .has { margin-top: 10px; font-size: 16px; line-height: 1.7; color: var(--muted); }
+.pair .pic { position: relative; min-height: 280px; }
+.pair .pic img { position: absolute; inset: 0; height: 100%; }
+.month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 1.5px solid var(--ink); background: var(--ink); gap: 1px; }
+.month b { background: var(--panel); text-align: center; font-size: 14px; line-height: 30px; font-weight: 600; }
+.month i { aspect-ratio: 1; background: var(--raised); }
+.month i.v { background: url(media/covers.webp) var(--x) var(--y) / 731.3% auto; }
+.month.four i.v.extra { background: var(--raised); }
+.per { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; margin-top: 16px; }
+.per h3 { margin: 0; }
+.per div { display: flex; }
+.per button { min-height: 44px; padding: 5px 16px; border: 1.5px solid var(--ink); background: none; color: var(--ink); font: 600 16px/1.5 var(--sans); cursor: pointer; }
+.per button + button { border-inline-start: 0; }
+.per button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+.extras { display: grid; grid-template-columns: auto repeat(4, auto); justify-content: space-between; gap: 8px 24px; margin-top: clamp(36px, 4vw, 56px); padding-block: 18px; border-block: 1.5px solid var(--ink); font-size: 16px; }
+.extras strong { font-weight: 700; }
+@media (max-width: 960px) {
+  .pair { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .pair > article { display: block; }
+  .pair .pic { aspect-ratio: 4 / 3; min-height: 0; }
+  .extras { grid-template-columns: 1fr 1fr; }
+  .extras li:first-child { grid-column: 1 / -1; }
+}
+
+/* ── الصفحات والإعلانات ── */
+.pages { background: var(--field-water); padding-bottom: 0; }
+.pages .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px; align-items: end; }
+.pages .text { padding-bottom: clamp(56px, 7vw, 104px); align-self: start; }
+.rows > li { padding-block: 20px; border-top: 1.5px solid #f7f0df80; }
+.rows { margin-top: 26px; }
+.rows .has { font-size: 16.5px; }
+.tag { font-size: 15px; font-weight: 500; color: #e4ddcb; }
+.profile { position: relative; max-width: 660px; margin-inline: auto; width: 100%; }
+.co { position: absolute; display: flex; align-items: center; direction: ltr; translate: 0 -50%; }
+.co.l { left: 0; } .co.r { right: 0; flex-direction: row-reverse; }
+.co b { flex: none; direction: rtl; padding: 3px 10px; background: var(--a-paper); color: var(--a-ink); border: 1.5px solid var(--a-ink); font: 700 clamp(13px, 1.15vw, 15.5px)/1.6 var(--sans); }
+.co i { flex: 1; height: 1.5px; background: var(--a-ink); }
+.co::after { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--a-heat); border: 1.5px solid var(--a-ink); }
+.weeks { margin-top: 14px; display: grid; gap: 8px; max-width: 420px; }
+.weeks li { display: grid; grid-template-columns: 6.2em repeat(7, minmax(0, 1fr)); gap: 4px; align-items: center; font-size: 15px; font-weight: 600; }
+.weeks i { height: 26px; border: 1.5px solid #f7f0df99; }
+.weeks i.p { background: #f2e9d6; border-color: #f2e9d6; }
+@media (max-width: 960px) {
+  .pages .wrap { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .pages .text { padding-bottom: 20px; }
+}
+
+/* ── إعلان على القناة ── */
+.channel { position: relative; background: var(--field-heat); overflow: clip; }
+.channel .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 48px; }
+.wall { position: absolute; z-index: 0; inset-block: 0; left: 0; width: 47vw; overflow: clip; }
+.wall img { position: absolute; left: 0; top: -2%; width: max(1500px, 98vw); max-width: none; transform: matrix(.866, -.5, 0, 1, 0, 0); transform-origin: 0 100%; }
+.total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; margin-top: 20px; font-size: clamp(20px, 2vw, 26px); font-weight: 700; line-height: 1.5; }
+.total b { font: 700 clamp(88px, 10vw, 148px)/1.05 var(--num); }
+.parts { display: grid; grid-template-columns: 59.8fr 57.2fr 28fr; gap: 3px; max-width: 560px; margin-top: 12px; font-size: 16px; }
+.parts b { display: block; margin-bottom: 4px; padding-inline: 8px; background: #fbf4e4; color: #1e1712; font-size: 15px; line-height: 34px; white-space: nowrap; }
+.fine { margin-top: 14px; font-size: 14.5px; line-height: 1.7; color: #f3dfd0; max-width: 560px; }
+.deal { margin-top: 26px; padding-top: 18px; border-top: 1.5px solid #fbf4e480; }
+.deal ul { columns: 2; column-gap: 26px; margin: 8px 0 18px; }
+.deal li { padding: 5px 0; break-inside: avoid; }
+@media (max-width: 960px) {
+  .channel { padding-top: 0; }
+  .channel .wrap { grid-template-columns: minmax(0, 1fr); }
+  .wall { position: relative; width: 100%; height: 330px; margin-bottom: 34px; }
+  .wall img { width: max(900px, 130vw); left: -4%; top: -30%; }
+}
+@media (max-width: 480px) { .deal ul { columns: 1; } .parts b { padding-inline: 6px; font-size: 14px; } }
+
+/* ── أرقام القناة ── */
+.numbers { background: var(--raised); border-bottom: 1.5px solid var(--ink); }
+.plats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 56px; margin-top: 36px; border-block: 1.5px solid var(--ink); }
+.plat { position: relative; display: grid; grid-row: span 6; grid-template-rows: subgrid; align-content: start; padding: 24px 0 30px; }
+.plat + .plat::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: -29px; border-inline-start: 1.5px solid var(--ink); }
+.plat-h { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+.plat-h a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 700; color: var(--accent); }
+.plat-h .when { grid-column: 1 / -1; }
+.plat h3 { font-size: 24px; font-weight: 800; }
+.plat .when { font-size: 15px; color: var(--muted); }
+.views { display: flex; align-items: center; gap: 14px; margin: 12px 0 16px; font-weight: 700; }
+.views span { display: grid; justify-items: start; gap: 3px; line-height: 1.5; }
+.views b { flex: none; font: 700 clamp(54px, 5.4vw, 76px)/1.15 var(--num); }
+.up { padding: 0 8px; border: 1.5px solid currentColor; font-size: 15px; font-weight: 700; line-height: 1.7; }
+.facts div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 12px; padding-block: 8px; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.6; }
+.facts dd { font-weight: 700; }
+.facts .up { display: inline-block; margin-right: 6px; padding: 0 6px; font-size: 14px; line-height: 1.6; }
+.facts .sub { grid-column: 1 / -1; font-size: 15px; font-weight: 400; color: var(--muted); }
+.who { margin-top: 22px; }
+.who h4 { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.meter li { display: grid; grid-template-columns: 5em minmax(0, 1fr) 3.3em; gap: 10px; align-items: center; font-size: 15px; line-height: 29px; }
+.meter i { height: 11px; background: linear-gradient(var(--bar), var(--bar)) 100% 0 / var(--v) 100% no-repeat var(--track); }
+.meter b, .top5 b { font-variant-numeric: tabular-nums; text-align: left; }
+.top5 b { text-align: right; }
+.best { display: grid; grid-template: auto 1fr / minmax(0, 4fr) minmax(0, 8fr); gap: 6px 36px; margin-top: clamp(36px, 4vw, 56px); }
+.best .ask { grid-area: 2 / 1; place-self: start; }
+.top5 { grid-area: 1 / 2 / 3; }
+.top5 li { display: grid; grid-template-columns: 15em minmax(0, 1fr) 4.8em; gap: 14px; align-items: center; padding-block: 9px; border-top: 1px solid var(--line); font-size: 17px; font-weight: 600; line-height: 1.6; }
+.top5 li:first-child { border: 0; padding-top: 4px; }
+.top5 i { height: 14px; width: var(--v); background: var(--bar); }
+@media (max-width: 979px) {
+  .plats { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(84vw, 350px); gap: 14px; border: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * max(16px, 4vw)); padding-inline: max(16px, 4vw); scroll-padding-inline: max(16px, 4vw); }
+  .plats::-webkit-scrollbar { display: none; }
+  .plat { display: block; grid-row: auto; padding: 18px 18px 22px; border: 1.5px solid var(--ink); scroll-snap-align: start; }
+  .plat + .plat::before { content: none; }
+  .best { grid-template: none / minmax(0, 1fr); gap: 16px; }
+  .best .ask, .top5 { grid-area: auto; }
+}
+@media (max-width: 620px) {
+  .top5 li { grid-template-columns: minmax(0, 1fr) 4.8em; gap: 4px 14px; }
+  .top5 span { grid-column: 1 / -1; }
+}
+
+/* ── اتعلّم ── */
+.kits { margin-top: 30px; border-bottom: 1.5px solid var(--ink); }
+.kit { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); gap: 14px 36px; padding-block: 28px; border-top: 1.5px solid var(--ink); align-items: start; }
+.kit p { font-size: 16px; }
+.kit .muted { color: var(--muted); }
+.does { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; font-size: 15px; font-weight: 600; text-align: center; line-height: 1.5; }
+.does li { padding: 9px 4px; border: 1.5px solid var(--ink); background: var(--ink); color: var(--paper); }
+.does li.you { background: repeating-linear-gradient(-45deg, transparent 0 6px, var(--grid) 6px 7.5px); color: var(--muted); border-color: var(--line); }
+.does + p { margin-top: 8px; font-size: 15px; color: var(--muted); }
+.price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 14px; }
+.price b { font: 700 36px/1.2 var(--num); }
+.kit .btn { margin-top: 12px; }
+@media (max-width: 960px) { .kit { grid-template-columns: minmax(0, 1fr); } }
+.course { margin-top: clamp(40px, 5vw, 60px); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 36px; align-items: start; background: var(--raised); border: 1.5px solid var(--ink); padding: clamp(18px, 3vw, 38px); }
+.course h3 { font-size: clamp(25px, 2.6vw, 34px); }
+.course table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.6; }
+.course th { white-space: nowrap; text-align: start; font-size: 15px; font-weight: 600; color: var(--muted); padding: 0 0 8px 12px; }
+.course td { border-top: 1.5px solid var(--ink); padding: 13px 0 13px 12px; vertical-align: baseline; }
+.course td:first-child { font-weight: 700; }
+.course td.n { white-space: nowrap; font-weight: 600; }
+.course td.n b { color: var(--accent); }
+@media (max-width: 960px) { .course { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+@media (max-width: 620px) {
+  .course thead { display: none; }
+  .course tr { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px 10px; padding-block: 14px; border-top: 1.5px solid var(--ink); }
+  .course td { border: 0; padding: 0; }
+  .course td:nth-child(-n+2) { grid-column: 1 / -1; }
+  .course td.n::before { content: attr(data-l); display: block; font-size: 13.5px; font-weight: 500; color: var(--muted); }
+}
+
+/* ── بنشتغل إزاي ── */
+.how { background: var(--panel); }
+.how .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; }
+.steps { margin-top: 22px; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 14px; padding-block: 13px; border-top: 1.5px solid var(--ink); }
+.steps li::before { content: counter(s); grid-row: span 2; font: 700 34px/1.2 var(--num); color: var(--accent); }
+.steps h3 { font-size: 20px; }
+.steps p { font-size: 16px; color: var(--muted); }
+.sheet-pic { margin-inline-end: calc(-1 * max(0px, (100vw - 1240px) / 2)); }
+.sheet-pic img { width: 100%; border: 1.5px solid var(--ink); }
+.sheet-pic figcaption { margin-top: 10px; font-size: 15px; color: var(--muted); }
+@media (max-width: 960px) {
+  .how .wrap { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .how .wrap > div { display: contents; }
+  .how h2 { order: -2; }
+  .sheet-pic { order: -1; margin: 0; }
+  .steps { margin: 0; }
+  .sheet-pic img { aspect-ratio: 1.12; object-fit: cover; object-position: 100% 0; }
+}
+
+/* ── الطلب، والقاهرة بالليل ── */
+.night { position: relative; background: var(--night); color: #f7f0df; padding-top: clamp(56px, 7vw, 104px); }
+.night .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 30px 44px; align-items: start; }
+.night .intro { grid-column: 1 / -1; }
+.paid { max-width: 58ch; margin-top: 18px; padding: 14px 18px; background: #f2e9d6; color: #1e1712; font-size: 18.5px; line-height: 1.7; }
+.paid strong { color: #9e4129; }
+.paid + .lead { margin-top: 16px; }
+.city { display: block; width: 100%; height: clamp(250px, 32.1vw, 640px); object-fit: cover; object-position: 28% 100%; margin-top: 28px; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+form .full, fieldset { grid-column: 1 / -1; }
+fieldset { border: 0; margin: 0; padding: 0; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+label, legend { font-size: 16px; font-weight: 600; padding: 0; }
+.fields label, form > label { display: grid; gap: 5px; align-content: end; }
+select, textarea, input[type=text] { width: 100%; min-height: 50px; padding: 9px 13px; border: 1.5px solid #f7f0df; border-radius: 0; background: var(--a-paper); color: var(--a-ink); font: 500 17px/1.6 var(--sans); }
+select { appearance: none; padding-inline-end: 38px; background: var(--a-paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231e1712' stroke-width='2'/%3E%3C/svg%3E") left 14px center / 13px no-repeat; }
+textarea { min-height: 104px; resize: vertical; }
+.pick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 7px; }
+.pick label { position: relative; display: inline-flex; align-items: center; min-height: 46px; padding: 6px 16px; border: 1.5px solid #f7f0df99; cursor: pointer; }
+.pick input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; width: 100%; height: 100%; }
+.pick label:has(:checked) { background: var(--a-paper); color: var(--a-ink); border-color: var(--a-paper); }
+.pick label:has(:focus-visible) { outline: 3px solid #f2e9d6; outline-offset: 3px; }
+.msg { position: sticky; top: 84px; }
+.bubble { position: relative; background: var(--a-paper); color: var(--a-ink); border: 1.5px solid var(--a-ink); padding: 20px 20px 22px; }
+.bubble::before { content: ""; position: absolute; top: 100%; right: 34px; width: 34px; height: 26px; background: var(--a-paper); clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.bubble output { display: block; white-space: pre-line; font-size: 16.5px; line-height: 1.85; overflow-wrap: anywhere; user-select: all; }
+.send { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 42px; }
+.send .btn { background: var(--a-paper); color: var(--a-ink); border-color: var(--a-paper); }
+.send .btn.quiet { background: transparent; color: #f7f0df; border-color: #f7f0df; }
+.note { min-height: 1.7em; margin-top: 12px; font-size: 15.5px; line-height: 1.7; }
+@media (max-width: 960px) {
+  .night .wrap { grid-template-columns: minmax(0, 1fr); }
+  .msg { position: static; }
+  .city { height: 300px; object-position: 24% 100%; margin-top: 10px; }
+}
+@media (max-width: 480px) { form { grid-template-columns: minmax(0, 1fr); } .fields { gap: 16px 12px; } }
+
+footer { background: #100e0b; color: #ece3cc; border-top: 1.5px solid #1e1712; }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 30px; padding-block: 24px; font-size: 16px; }
+footer .brand { --ink: #ece3cc; --raised: #1b1915; --logo: #e0795a; }
+footer a:not(.brand) { display: inline-flex; align-items: center; min-height: 44px; }
+footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; }
+@media (max-width: 480px) { footer nav span { flex-basis: 100%; } }
+footer p { flex-basis: 100%; font-size: 14.5px; color: #b3a894; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="22 2 172 194" aria-hidden="true"><path class="k" d="M84 4H116V14H106V28H94V14H84ZM38 48H190V158H104L68 194V158H38Z"/><path class="f" d="M30 40H182V150H96L60 186V150H30Z"/><path class="q" d="M100.7 109.8V106.8Q100.7 104.8 99.8 103.4Q99 102 97 100.4Q95 98.8 91.4 96.6Q86.5 93.3 83.4 90Q80.3 86.7 78.9 82.9Q77.5 79 77.5 74.5Q77.5 64.9 84.8 59Q92.1 53.1 105.5 53.1Q114.3 53.1 121.8 55.3Q129.3 57.6 135.9 61.4L127.8 77.4Q121.9 74.2 116.7 72.7Q111.6 71.1 107.1 71.1Q103.5 71.1 101.3 72.6Q99.1 74 99.1 76.4Q99.1 78 99.6 79.5Q100.2 81.1 102.1 82.9Q104 84.8 108 87.3Q112.2 90 114.5 92.6Q116.9 95.2 117.8 98.2Q118.7 101.1 118.7 104.7V109.8ZM108.8 141.4Q103.9 141.4 100.3 138.8Q96.7 136.2 96.7 130.3Q96.7 124 100.3 121.5Q103.9 119 108.8 119Q114 119 117.6 121.5Q121.2 124 121.2 130.3Q121.2 136.2 117.6 138.8Q114 141.4 108.8 141.4Z"/></svg>
+      <span>إيه الحكاية<b>؟</b></span>
+    </a>
+    <nav aria-label="أقسام الموقع">
+      <a href="#videos">الفيديوهات</a>
+      <a href="#pages">الصفحات والإعلانات</a>
+      <a href="#apps">أبلكيشن</a>
+      <a href="#channel">إعلان على القناة</a>
+      <a href="#learn">اتعلّم</a>
+      <a href="#how">بنشتغل إزاي</a>
+    </nav>
+    <a class="btn" href="#brief">ابعتلي فكرتك</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="skyline" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-text">
+      <div class="intro">
+        <h1>بحوّل شغلك لفيديو مرسوم يتفهم في دقيقة</h1>
+        <p class="lead">أنا صانع قناة «إيه الحكاية؟». بعمل فيديوهات شرح وإعلانات، وبدير الصفحات والإعلانات الممولة، وبعمل أبلكيشن على مقاس شغلك، وعندي <a href="#learn">حزم جاهزة</a> لو عايز تعمل فيديوهاتك بنفسك.</p>
+        <div class="actions">
+          <a class="btn" href="#brief">ابعتلي فكرتك</a>
+          <a class="btn quiet" href="#reel-box" id="welcome">شوفنا في نص دقيقة</a>
+          <a class="btn quiet" href="#services">كل الخدمات</a>
+        </div>
+      </div>
+      <div class="stage-note">
+        <p>ده مشهد حقيقي من حلقة عن الدخان اللي بيتحبس فوق القاهرة، متفكك للطبقات اللي اتعمل منها.</p>
+        <button class="btn" type="button" id="assemble" aria-pressed="false"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 0L12 7L1 14Z" fill="currentColor"/></svg><span>ركّبه وشغّله بالصوت</span></button>
+        <button class="btn quiet" type="button" id="sound" hidden>اقفل الصوت</button>
+      </div>
+    </div>
+
+    <div class="stage" id="stage" role="group" aria-label="فيديو متفكك لست طبقات واقفين ورا بعض: السكريبت، الرسم، الألوان، الصوت، الكابشن، والفيديو النهائي">
+      <div class="mat"></div><div class="mat-l"></div>
+      <div class="mat-r" aria-hidden="true"><span style="--k:0">سكريبت</span><span style="--k:1">رسم</span><span style="--k:2">ألوان</span><span style="--k:3">صوت</span><span style="--k:4">كابشن</span><span style="--k:5">الفيديو</span></div>
+      <div class="sheet script" style="--k:0" aria-hidden="true">
+        <p><mark>زي ما يكون فوق المدينة شفاط مطبخ كبير.</mark></p>
+        <p>طب وبالليل؟ الشفاط بيطفي.</p>
+        <p>الأرض بتبرد، والهوا اللي لازق فيها يبرد ويتقل ويفضل مكانه.</p>
+        <p>وفوقه طبقة هوا أدفى، قاعدة عليه زي غطا الحلة.</p>
+        <p>المفروض كل ما تطلع لفوق الجو يبرد… هنا العكس.</p>
+      </div>
+      <div class="sheet" style="--k:1"><img src="media/hero-line.webp" alt="" width="540" height="960"></div>
+      <div class="sheet" style="--k:2"><img src="media/hero-color.webp" alt="" width="540" height="960"></div>
+      <div class="sheet glass" style="--k:3" aria-hidden="true"><div class="wave" id="wave"></div></div>
+      <div class="sheet glass" style="--k:4" aria-hidden="true"><div class="cap"><b>شفاط</b> مطبخ كبير.<span>a giant kitchen hood.</span></div></div>
+      <div class="sheet phone" style="--k:5"><picture><source srcset="media/hero.webp" media="(prefers-reduced-motion: reduce)"><img src="media/hero-loop.webp" alt="المشهد النهائي: شفاط مطبخ كبير فوق مباني القاهرة بيسحب الدخان، وبالليل بيطفي" width="300" height="534"></picture><video id="hero-video" src="media/hero.mp4" width="540" height="960" loop playsinline preload="none" aria-label="نفس المشهد بالصوت"></video></div>
+    </div>
+  </div>
+</section>
+
+<section class="band reel" id="reel" aria-labelledby="reel-h">
+  <div class="wrap">
+    <div class="reel-text">
+      <h2 id="reel-h">أهلًا بيك، دي حكايتنا في نص دقيقة</h2>
+      <p class="lead">عيادة أو مدرسة أو منتج أو تطبيق أو مطعم أو عقارات. كل مكان في الفيديو ده مثال لحاجة ممكن نعملها لشغلك.</p>
+      <div class="actions"><a class="btn" href="#brief">احكيلنا حكايتك</a></div>
+    </div>
+    <div class="reel-box" id="reel-box">
+      <video id="reel-video" poster="media/reel.webp" width="720" height="1280" muted loop playsinline preload="none" data-src="media/reel.mp4"></video>
+      <button type="button" id="reel-sound">شغّله بالصوت من الأول</button>
+    </div>
+  </div>
+</section>
+
+<section class="index" id="services" aria-label="كل الخدمات">
+  <div class="wrap">
+    <div>
+      <h2><a href="#videos">فيديوهات</a></h2>
+      <ul class="two">
+        <li><a href="#explain">شرح مرسوم</a></li>
+        <li><a href="#product-ad">إعلان لمنتج أو خدمة</a></li>
+        <li><a href="#clinics">للدكاترة والعيادات</a></li>
+        <li><a href="#app-demo">شرح موقع أو تطبيق</a></li>
+        <li><a href="#edit">مونتاج من تصويرك</a></li>
+        <li><a href="#monthly">باقة شهرية</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2><a href="#pages">صفحات وإعلانات</a></h2>
+      <ul>
+        <li><a href="#page-setup">تجهيز الصفحات</a></li>
+        <li><a href="#page-care">إدارة الصفحات</a></li>
+        <li><a href="#ads">الإعلانات الممولة</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2><a href="#apps">أبلكيشن</a></h2>
+      <ul>
+        <li><a href="#apps">على مقاس شغلك</a></li>
+        <li><a href="#brief" data-service="app">اطلب أبلكيشن</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2><a href="#channel">على القناة</a></h2>
+      <ul>
+        <li><a href="#channel">إعلان لجمهور «إيه الحكاية؟»</a></li>
+        <li><a href="#numbers">أرقام القناة</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2><a href="#learn">اتعلّم</a></h2>
+      <ul class="two">
+        <li><a href="#kit-plan">حزمة الأنيميشن والاسكتش</a></li>
+        <li><a href="#kit-build">ابنيها بنفسك</a></li>
+        <li><a href="#kit-both">باقة الحزمتين</a></li>
+        <li><a href="#course">الكورس المسجّل</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band styles dark-field" id="styles" aria-labelledby="styles-h">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 id="styles-h">الستايلات</h2>
+        <p class="lead">ست لقطات من حلقات القناة، كل واحدة بستايل. تقدر تطلب أي واحد منهم لشغلك، أو أرشّحلك الأنسب.</p>
+      </div>
+      <div class="arrows" id="arrows" hidden>
+        <button type="button" aria-label="اللي قبله"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 2l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <button type="button" aria-label="اللي بعده"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12 2L5 9l7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      </div>
+    </div>
+    <ul class="strip" id="strip" aria-label="لقطات الستايلات">
+      <li>
+        <button class="clip paused" type="button" aria-label="شغّل أو وقّف لقطة الاسكتش"><img src="media/clip-sketch.webp" alt="" width="540" height="960" loading="lazy"><video data-src="media/clip-sketch.mp4" muted loop playsinline hidden></video><svg viewBox="0 0 12 14"><path d="M1 0L12 7L1 14Z" fill="currentColor"/></svg></button>
+        <h3>اسكتش</h3><p>رسم بالحبر والألوان على ورق. للتجميل والمنتجات.</p>
+      </li>
+      <li>
+        <button class="clip paused" type="button" aria-label="شغّل أو وقّف اللقطة الطبية"><img src="media/clip-medical.webp" alt="" width="540" height="960" loading="lazy"><video data-src="media/clip-medical.mp4" muted loop playsinline hidden></video><svg viewBox="0 0 12 14"><path d="M1 0L12 7L1 14Z" fill="currentColor"/></svg></button>
+        <h3>طبي</h3><p>قطاع جوه الجسم بيبيّن اللي بيحصل. للعيادات.</p>
+      </li>
+      <li>
+        <button class="clip paused" type="button" aria-label="شغّل أو وقّف لقطة المقطع"><img src="media/clip-cutaway.webp" alt="" width="540" height="960" loading="lazy"><video data-src="media/clip-cutaway.mp4" muted loop playsinline hidden></video><svg viewBox="0 0 12 14"><path d="M1 0L12 7L1 14Z" fill="currentColor"/></svg></button>
+        <h3>مقطع</h3><p>المبنى مفتوح والكاميرا ماشية جواه. للعقارات والهندسة.</p>
+      </li>
+      <li>
+        <button class="clip paused" type="button" aria-label="شغّل أو وقّف لقطة المجسّم"><img src="media/clip-3d.webp" alt="" width="540" height="960" loading="lazy"><video data-src="media/clip-3d.mp4" muted loop playsinline hidden></video><svg viewBox="0 0 12 14"><path d="M1 0L12 7L1 14Z" fill="currentColor"/></svg></button>
+        <h3>مجسّم <bdi>3D</bdi></h3><p>الجهاز بيلف وبيتفتح قدامك. للأجهزة والمكن.</p>
+      </li>
+      <li>
+        <button class="clip paused" type="button" aria-label="شغّل أو وقّف لقطة الكارتون"><img src="media/clip-cartoon.webp" alt="" width="540" height="960" loading="lazy"><video data-src="media/clip-cartoon.mp4" muted loop playsinline hidden></video><svg viewBox="0 0 12 14"><path d="M1 0L12 7L1 14Z" fill="currentColor"/></svg></button>
+        <h3>كارتون</h3><p>ألوان مفرودة وحركة خفيفة. للسوشيال اليومي.</p>
+      </li>
+      <li>
+        <button class="clip paused" type="button" aria-label="شغّل أو وقّف لقطة القصة"><img src="media/clip-story.webp" alt="" width="540" height="960" loading="lazy"><video data-src="media/clip-story.mp4" muted loop playsinline hidden></video><svg viewBox="0 0 12 14"><path d="M1 0L12 7L1 14Z" fill="currentColor"/></svg></button>
+        <h3>قصة</h3><p>حكاية كاملة بمشاهدها وتوقيتها. للبراندات.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="videos" aria-labelledby="videos-h">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 id="videos-h">الفيديوهات</h2>
+        <p class="lead">كلها طولية للموبايل، ومعاها جولتين تعديل.</p>
+      </div>
+    </div>
+
+    <div class="svcs">
+      <article class="svc big" id="explain">
+        <div>
+          <h3>فيديو شرح مرسوم</h3>
+          <p>فكرة أو خدمة أو معلومة محتاجة تتفهم بسرعة. من دقيقة لدقيقتين، وكل جملة ليها رسمة مخصوصة.</p>
+          <ul class="checks">
+            <li>سكريبت بالعامية المصرية</li>
+            <li>رسم متاخد من مراجع حقيقية</li>
+            <li>حركة ماشية مع الصوت</li>
+            <li>تعليق صوتي بصوتك أو من عندي</li>
+            <li>مؤثرات ومونتاج</li>
+            <li>كابشن كلمة بكلمة</li>
+            <li>غلاف للفيديو</li>
+            <li>كابشن جاهز للنشر</li>
+          </ul>
+          <p class="levels">تلات مستويات: <bdi>2D</bdi> بسيط، <bdi>2D</bdi> بحركة أكتر، و<bdi>3D</bdi>.</p>
+          <a class="ask" href="#brief" data-service="explain">اطلب فيديو شرح</a>
+        </div>
+        <div class="pic"><img src="media/svc-explain.webp" width="960" height="720" loading="lazy" alt="رسمة حلة مطبخ مقفولة وجواها مباني القاهرة والدخان محبوس تحت الغطا"></div>
+      </article>
+
+      <article class="svc" id="product-ad">
+        <div class="pic"><img src="media/svc-ad.webp" width="800" height="599" loading="lazy" alt="رسمة إيزومتري لمكنسة روبوت بتلف حوالين علبة في الأوضة"></div>
+        <h3>إعلان لمنتج أو خدمة</h3>
+        <p>من 15 لـ60 ثانية: معلومة تشدّ الأول، وبعدها العرض.</p>
+        <p class="has">بتستلم النسخة الكاملة، ونسخة 15 ثانية، ونسخة للإعلان الممول، ونسخة للمحل. وينفع ندمج تصوير حقيقي زي فتح العلبة.</p>
+        <a class="ask" href="#brief" data-service="product-ad">اطلب إعلان</a>
+      </article>
+
+      <article class="svc" id="clinics">
+        <div class="pic"><img src="media/svc-doctor.webp" width="800" height="600" loading="lazy" alt="رسمة للرئتين والقصبة الهوائية والشُعب جواهم"></div>
+        <h3>للدكاترة والعيادات</h3>
+        <p>المعلومة الطبية مرسومة، بصوتك بعد ما أنضّفه أو بصوت من عندي.</p>
+        <p class="has">ينفع تظهر بوشك في البداية والختام وجملة في النص. بألوان ولوجو العيادة، وبيانات الحجز في الآخر.</p>
+        <a class="ask" href="#brief" data-service="clinics">اطلب فيديو لعيادتك</a>
+      </article>
+
+      <article class="svc" id="app-demo">
+        <div class="pic"><img src="media/svc-app.webp" width="800" height="600" loading="lazy" alt="رسمة صباع بيضغط على تطبيق في موبايل"></div>
+        <h3>شرح موقع أو تطبيق</h3>
+        <p>تسجيل شاشة بخطوات واضحة، ومعاه صوت وموشن جرافيك.</p>
+        <p class="has">مقدمة وخاتمة باللوجو بتاعك. عربي أو إنجليزي أو الاتنين.</p>
+        <a class="ask" href="#brief" data-service="app-demo">اطلب شرح لتطبيقك</a>
+      </article>
+
+    </div>
+
+    <div class="pair">
+      <article id="edit">
+        <div class="pic"><img src="media/svc-edit.webp" width="800" height="600" loading="lazy" alt="رسمة إيد ماسكة موبايل بيصوّر القاهرة: الأهرامات والبرج والمباني"></div>
+        <div>
+          <h3>مونتاج من تصويرك</h3>
+          <p>صوّر بموبايلك على دليل تصوير هبعتهولك، وعليّا الكتابة والمونتاج والصوت.</p>
+          <p class="has">للريلز، ولجولات العقارات لحد 3 دقايق.</p>
+          <a class="ask" href="#brief" data-service="edit">ابعتلي تصويرك</a>
+        </div>
+      </article>
+      <article id="monthly">
+        <div class="month" id="month" aria-hidden="true"></div>
+        <div>
+          <div class="per">
+            <h3>باقة شهرية</h3>
+            <div role="group" aria-label="عدد الفيديوهات في الشهر">
+              <button type="button" data-per="4" aria-pressed="false">4 فيديوهات</button>
+              <button type="button" data-per="8" aria-pressed="true">8 فيديوهات</button>
+            </div>
+          </div>
+          <p><span id="per-week">فيديوهين</span> كل أسبوع على صفحاتك، والاتفاق شهر بشهر.</p>
+          <a class="ask" href="#brief" data-service="monthly">اسأل عن الباقة</a>
+        </div>
+      </article>
+    </div>
+
+    <ul class="extras" aria-label="إضافات على أي فيديو">
+      <li><strong>إضافات على أي فيديو</strong></li>
+      <li>مقاس تاني: <bdi>16:9</bdi> أو <bdi>1:1</bdi></li>
+      <li>ترجمة إنجليزي</li>
+      <li>تسليم مستعجل</li>
+      <li>معلّق صوتي محترف</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band pages dark-field" id="pages" aria-labelledby="pages-h">
+  <div class="wrap">
+    <div class="text">
+      <h2 id="pages-h">الصفحات والإعلانات</h2>
+      <p class="lead">فيسبوك وإنستجرام وتيك توك، من أول البايو لحد تقرير آخر الشهر.</p>
+      <ul class="rows">
+        <li id="page-setup">
+          <h3>تجهيز الصفحات <span class="tag">مرة واحدة</span></h3>
+          <p class="has">البايو، صورة البروفايل والكفر، المعلومات وأرقام الحجز، البوستات المثبتة، الهايلايتس، وقوالب التصميمات.</p>
+          <a class="ask" href="#brief" data-service="page-setup">جهّزلي صفحتي</a>
+        </li>
+        <li id="page-care">
+          <h3>إدارة الصفحات <span class="tag">كل شهر</span></h3>
+          <p class="has">خطة محتوى، تصميم بوستات، أغلفة ريلز، كابشن وهاشتاجات لكل منصة، جدولة ونشر، وتقرير بالمشاهدات والمتابعين وأحسن الفيديوهات. الرد على رسايل عملاءك بيفضل مع فريقك.</p>
+          <ul class="weeks" aria-label="عدد البوستات في الأسبوع">
+            <li>بوستين<i></i><i class="p"></i><i></i><i></i><i class="p"></i><i></i><i></i></li>
+            <li>3 بوستات<i class="p"></i><i></i><i class="p"></i><i></i><i class="p"></i><i></i><i></i></li>
+            <li>5 بوستات<i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i></i><i></i></li>
+          </ul>
+          <a class="ask" href="#brief" data-service="page-care">عايزك تدير صفحتي</a>
+        </li>
+        <li id="ads">
+          <h3>الإعلانات الممولة <span class="tag">كل شهر</span></h3>
+          <p class="has">تظبيط الحملة، والاستهداف، والمتابعة، والتقارير. ميزانية الإعلان منفصلة وبتروح للمنصة نفسها.</p>
+          <a class="ask" href="#brief" data-service="ads">شغّللي إعلان</a>
+        </li>
+      </ul>
+    </div>
+    <div class="profile">
+      <img src="media/profile.webp" width="900" height="1152" loading="lazy" alt="رسمة إيد ماسكة موبايل عليه صفحة نموذج باسم «اسم شغلك»: كفر، لوجو، زرار حجز، هايلايتس، وبوستات">
+      <span class="co l" style="top:17.5%;width:31%"><b>الكفر</b><i></i></span>
+      <span class="co r" style="top:29.3%;width:28%"><b>البروفايل</b><i></i></span>
+      <span class="co r" style="top:42.2%;width:28%"><b>البايو</b><i></i></span>
+      <span class="co l" style="top:49%;width:31.5%"><b>الحجز</b><i></i></span>
+      <span class="co l" style="top:57.8%;width:28%"><b>الهايلايتس</b><i></i></span>
+      <span class="co l" style="top:88.5%;width:30%"><b>البوستات</b><i></i></span>
+    </div>
+  </div>
+</section>
+
+<section class="band apps" id="apps" aria-labelledby="apps-h">
+  <div class="wrap">
+    <div>
+      <div class="text"><h2 id="apps-h">أبلكيشن على مقاس شغلك</h2>
+      <p class="lead">كل شغل ليه طريقته، فالأبلكيشن بيتعمل على الخدمة اللي إنت محتاجها. اختار شغلك وعلّم على اللي عايزه، وشوف الشكل بيتغير قدامك.</p></div>
+      <fieldset>
+        <legend>شغلك إيه؟</legend>
+        <div class="pick" id="app-biz"></div>
+      </fieldset>
+      <fieldset class="want">
+        <legend>عايزه يعمل إيه؟</legend>
+        <div class="pick" id="app-want"></div>
+      </fieldset>
+      <a class="btn" href="#brief" data-service="app">اطلب أبلكيشن لشغلك</a>
+    </div>
+    <figure>
+      <div class="phone-app"><div id="app-screen" aria-live="polite"></div></div>
+      <figcaption>شكل توضيحي. أبلكيشن شغلك بيتعمل باسمك وألوانك، ولو محتاج خدمة مش هنا اكتبها في الرسالة.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band channel dark-field" id="channel" aria-labelledby="channel-h">
+  <div class="wall" aria-hidden="true"><img src="media/covers.webp" width="1682" height="1672" loading="lazy" alt=""></div>
+  <div class="wrap">
+    <div>
+      <h2 id="channel-h">إعلانك على «إيه الحكاية؟»</h2>
+      <p class="lead">فيديو عن منتجك بأسلوب القناة، بينزل على كل منصاتها.</p>
+      <p class="total"><b><bdi>145</bdi></b> مليون مشاهدة في آخر شهر</p>
+      <ul class="parts" aria-label="المشاهدات متقسمة على المنصات">
+        <li><b>59.8 مليون</b>تيك توك</li>
+        <li><b>57.2 مليون</b>إنستجرام</li>
+        <li><b>28 مليون</b>فيسبوك</li>
+      </ul>
+      <p class="fine">مجموع آخر 28 يوم على تيك توك، وآخر 30 يوم على إنستجرام وفيسبوك، ديسمبر 2026. وعلى ثريدز حوالي 21 ألف متابع.</p>
+      <div class="deal">
+        <h3>الإعلان فيه</h3>
+        <ul>
+          <li>نشر مشترك (Collab) على إنستجرام وفيسبوك</li>
+          <li>نشر على تيك توك</li>
+          <li>بوست على ثريدز</li>
+          <li>ستوري بلينك منتجك</li>
+          <li>كود خصم للمتابعين</li>
+          <li>مكتوب عليه إنه إعلان مدفوع</li>
+        </ul>
+        <a class="ask" href="#brief" data-service="channel">اسأل عن إعلان على القناة</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band numbers" id="numbers" aria-labelledby="numbers-h">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 id="numbers-h">أرقام القناة</h2>
+        <p class="lead">جمهور تيك توك أصغر في السن، وإنستجرام أغلبه ستات، وفيسبوك أكبر في السن. الأرقام من إحصائيات المنصات، ديسمبر 2026.</p>
+      </div>
+      <div class="arrows" id="plat-arrows" hidden>
+        <button type="button" aria-label="المنصة اللي قبلها"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 2l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <button type="button" aria-label="المنصة اللي بعدها"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12 2L5 9l7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      </div>
+    </div>
+    <div class="plats" id="plats" role="group" aria-label="أرقام كل منصة">
+        <article class="plat">
+          <div class="plat-h"><h3>تيك توك</h3><a href="https://www.tiktok.com/@eh.elhkaya" target="_blank" rel="noopener" aria-label="@eh.elhkaya، صفحة القناة على تيك توك"><bdi dir="ltr">@eh.elhkaya</bdi></a><p class="when">آخر 28 يوم (26 نوفمبر - 23 ديسمبر)</p></div>
+          <p class="views"><b><bdi>59.8</bdi></b> <span>مليون مشاهدة <bdi class="up">+158.9%</bdi></span></p>
+          <dl class="facts">
+            <div><dt>المشاهدين</dt><dd>17.3 مليون</dd><dd class="sub">منهم 12.5 مليون مشاهد جديد</dd></div>
+            <div><dt>المتابعين</dt><dd>279,000</dd><dd class="sub">زادوا 143.8 ألف في 28 يوم</dd></div>
+            <div><dt>لايكات</dt><dd>1.4 مليون</dd></div>
+            <div><dt>مشاركات</dt><dd>481 ألف</dd></div>
+            <div><dt>تعليقات</dt><dd>27.1 ألف</dd></div>
+            <div><dt>من صفحة <bdi>For You</bdi></dt><dd>96.6%</dd><dd class="sub">من المشاهدات</dd></div>
+          </dl>
+          <div class="who"><h4>الدول</h4><ul class="meter">
+            <li>مصر<i style="--v:80.1%"></i><b>80.1%</b></li>
+            <li>السعودية<i style="--v:7%"></i><b>7%</b></li>
+            <li>ليبيا<i style="--v:1.5%"></i><b>1.5%</b></li>
+            <li>الجزائر<i style="--v:1.4%"></i><b>1.4%</b></li>
+            <li>الإمارات<i style="--v:1.4%"></i><b>1.4%</b></li>
+          </ul></div>
+          <div class="who"><h4>السن</h4><ul class="meter">
+            <li>18-24<i style="--v:40.9%"></i><b>40.9%</b></li>
+            <li>25-34<i style="--v:40.4%"></i><b>40.4%</b></li>
+          </ul></div>
+          <div class="who"><h4>النوع</h4><ul class="meter">
+            <li>ذكور<i style="--v:51%"></i><b>51%</b></li>
+            <li>إناث<i style="--v:49%"></i><b>49%</b></li>
+          </ul></div>
+        </article>
+        <article class="plat">
+          <div class="plat-h"><h3>إنستجرام</h3><a href="https://www.instagram.com/eh.elhekaya99" target="_blank" rel="noopener" aria-label="@eh.elhekaya99، صفحة القناة على إنستجرام"><bdi dir="ltr">@eh.elhekaya99</bdi></a><p class="when">آخر 30 يوم</p></div>
+          <p class="views"><b><bdi>57.2</bdi></b> <span>مليون مشاهدة <bdi class="up">+152.7%</bdi></span></p>
+          <dl class="facts">
+            <div><dt>المشاهدين</dt><dd>6.9 مليون</dd></div>
+            <div><dt>المتابعين</dt><dd>178,198</dd><dd class="sub">زادوا 109,542 في 30 يوم</dd></div>
+            <div><dt>مشاهدات الريلز</dt><dd>53.7 مليون</dd><dd class="sub">والتفاعل عليها 1.2 مليون</dd></div>
+            <div><dt>زيارات البروفايل</dt><dd>102,662</dd></div>
+          </dl>
+          <div class="who"><h4>الدول</h4><ul class="meter">
+            <li>مصر<i style="--v:66.5%"></i><b>66.5%</b></li>
+            <li>السعودية<i style="--v:5.9%"></i><b>5.9%</b></li>
+            <li>سوريا<i style="--v:3.2%"></i><b>3.2%</b></li>
+            <li>الأردن<i style="--v:2.9%"></i><b>2.9%</b></li>
+            <li>الإمارات<i style="--v:2.6%"></i><b>2.6%</b></li>
+          </ul></div>
+          <div class="who"><h4>السن</h4><ul class="meter">
+            <li>18-24<i style="--v:24%"></i><b>24%</b></li>
+            <li>25-34<i style="--v:43.8%"></i><b>43.8%</b></li>
+            <li>35-44<i style="--v:20.7%"></i><b>20.7%</b></li>
+          </ul></div>
+          <div class="who"><h4>النوع</h4><ul class="meter">
+            <li>ستات<i style="--v:60.9%"></i><b>60.9%</b></li>
+            <li>رجالة<i style="--v:39.1%"></i><b>39.1%</b></li>
+          </ul></div>
+        </article>
+        <article class="plat">
+          <div class="plat-h"><h3>فيسبوك</h3><a href="https://www.facebook.com/eh.elhekaya99" target="_blank" rel="noopener" aria-label="eh.elhekaya99، صفحة القناة على فيسبوك"><bdi dir="ltr">eh.elhekaya99</bdi></a><p class="when">آخر 30 يوم</p></div>
+          <p class="views"><b><bdi>28</bdi></b> <span>مليون مشاهدة <bdi class="up">+188%</bdi></span></p>
+          <dl class="facts">
+            <div><dt>التفاعل</dt><dd>1.1 مليون <bdi class="up">+212%</bdi></dd></div>
+            <div><dt>متابعين جداد</dt><dd>188,144 <bdi class="up">+95%</bdi></dd></div>
+            <div><dt>من الاقتراحات <bdi>Suggested</bdi></dt><dd>94%</dd><dd class="sub">من المشاهدات</dd></div>
+          </dl>
+          <div class="who"><h4>الدول</h4><ul class="meter">
+            <li>مصر<i style="--v:79.7%"></i><b>79.7%</b></li>
+            <li>السعودية<i style="--v:4.5%"></i><b>4.5%</b></li>
+            <li>ليبيا<i style="--v:3.1%"></i><b>3.1%</b></li>
+          </ul></div>
+          <div class="who"><h4>السن</h4><ul class="meter">
+            <li>18-24<i style="--v:15.2%"></i><b>15.2%</b></li>
+            <li>25-34<i style="--v:42.5%"></i><b>42.5%</b></li>
+            <li>35-44<i style="--v:29.3%"></i><b>29.3%</b></li>
+          </ul></div>
+          <div class="who"><h4>المدن</h4><ul class="meter">
+            <li>القاهرة<i style="--v:46.2%"></i><b>46.2%</b></li>
+            <li>إسكندرية<i style="--v:20%"></i><b>20%</b></li>
+          </ul></div>
+        </article>
+    </div>
+    <div class="best">
+      <div>
+        <h3>أعلى 5 فيديوهات مشاهدات</h3>
+        <p>في آخر 30 يوم.</p>
+      </div>
+      <ol class="top5">
+          <li><span>حريق دائري الوراق</span><i style="--v:100.0%"></i><b>2,267,856</b></li>
+          <li><span>فيديو التدخين</span><i style="--v:43.0%"></i><b>976,019</b></li>
+          <li><span>ليه واحدة أوطى من التانية؟</span><i style="--v:42.0%"></i><b>952,154</b></li>
+          <li><span>السواقين بيتكلموا بالنور</span><i style="--v:41.7%"></i><b>945,574</b></li>
+          <li><span>فرخة الفريزر على الرخامة؟</span><i style="--v:39.4%"></i><b>894,631</b></li>
+      </ol>
+      <a class="ask" href="#brief" data-service="channel">اسأل عن إعلان على القناة</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="learn" aria-labelledby="learn-h">
+  <div class="wrap">
+    <h2 id="learn-h">اتعلّم تعملها بنفسك</h2>
+    <p class="lead">الحزم أدوات جاهزة بتشتغل مع Claude (اشتراكه منفصل)، مش كورس. الخانة المليانة بتعملها الحزمة، والمخططة عليك إنت.</p>
+
+    <div class="kits">
+      <article class="kit" id="kit-plan">
+        <div>
+          <h3>حزمة الأنيميشن والاسكتش</h3>
+          <p>بتطلّعلك خطة الفيديو كاملة، وإنت ترسم وتركّب.</p>
+          <p class="muted">فيها مهارة Claude، دليل عربي PDF، فيديو شرح عملي، وبرومبتات جاهزة.</p>
+        </div>
+        <ul class="does"><li>السكريبت</li><li>الستوري بورد</li><li>العناوين</li><li class="you">الرسم</li><li class="you">المونتاج</li><li class="you">الغلاف</li></ul>
+        <div>
+          <p class="price"><b><bdi>$29.99</bdi></b> أو 1,500 ج</p>
+          <a class="btn" href="https://meana8.gumroad.com/l/ai-video-kit" target="_blank" rel="noopener">اشتريها من Gumroad</a>
+        </div>
+      </article>
+
+      <article class="kit" id="kit-build">
+        <div>
+          <h3>ابنيها بنفسك</h3>
+          <p>الفيديو بيطلع كامل: صوت ورسم وغلاف.</p>
+          <p class="muted">فيها مهارة Claude، كيت الرسم والشخصيات، دليل عربي PDF، وفيديو شرح.</p>
+        </div>
+        <ul class="does"><li>السكريبت</li><li>الرسم</li><li>الصوت</li><li>الحركة</li><li>المونتاج</li><li>الغلاف</li></ul>
+        <div>
+          <p class="price"><b><bdi>$55.99</bdi></b> أو 2,800 ج</p>
+          <a class="btn" href="https://meana8.gumroad.com/l/ibniha-binafsak" target="_blank" rel="noopener">اشتريها من Gumroad</a>
+        </div>
+      </article>
+
+      <article class="kit" id="kit-both">
+        <div>
+          <h3>باقة الحزمتين</h3>
+          <p>الاتنين مع بعض، أوفر بـ<bdi>$15.99</bdi>.</p>
+        </div>
+        <p class="muted">بالدولار الدفع على Gumroad. بالجنيه الدفع إنستاباي: <a href="#brief" data-service="kits">ابعتلي رسالة</a> وأبعتلك التفاصيل.</p>
+        <div>
+          <p class="price"><b><bdi>$69.99</bdi></b> أو 3,500 ج</p>
+          <a class="btn" href="https://meana8.gumroad.com/l/video-kits-bundle" target="_blank" rel="noopener">اشتريها من Gumroad</a>
+        </div>
+      </article>
+    </div>
+
+    <article class="course" id="course">
+      <div>
+        <h3>الكورس المسجّل</h3>
+        <p>لسه بيتجهز، والحجز المبكر بسعر أقل. 10 دروس، حوالي 4 ساعات.</p>
+        <a class="ask" href="#brief" data-service="course">احجز مكانك</a>
+      </div>
+      <table>
+        <thead><tr><th>الباقة</th><th>فيها إيه</th><th>حجز مبكر</th><th>السعر</th><th>برّه مصر</th></tr></thead>
+        <tbody>
+          <tr><td>مسجّل</td><td>الدروس كلها، والحزمة هدية</td><td class="n" data-l="حجز مبكر"><b>899 ج</b></td><td class="n" data-l="السعر">1,200 ج</td><td class="n" data-l="برّه مصر"><bdi>$29</bdi></td></tr>
+          <tr><td>مسجّل ومتابعة</td><td>فوق اللي فات: جروب أسئلة شهر، وتقييم 3 فيديوهات</td><td class="n" data-l="حجز مبكر"><b>1,500 ج</b></td><td class="n" data-l="السعر">2,000 ج</td><td class="n" data-l="برّه مصر"><bdi>$49</bdi></td></tr>
+          <tr><td>VIP</td><td>فوق اللي فات: جلستين زووم</td><td class="n" data-l="حجز مبكر"><b>2,800 ج</b></td><td class="n" data-l="السعر">3,500 ج</td><td class="n" data-l="برّه مصر"><bdi>$79</bdi></td></tr>
+        </tbody>
+      </table>
+    </article>
+  </div>
+</section>
+
+<section class="band how" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div>
+      <h2 id="how-h">بتشوف كل رسمة قبل ما تتحرك</h2>
+      <ol class="steps">
+        <li><h3>الفكرة والسعر</h3><p>كام سؤال سريع، وبعدهم السعر. نص المبلغ مقدّم.</p></li>
+        <li><h3>السكريبت</h3><p>بكتبه بالعامية، ومفيش رسم قبل ما تعتمده.</p></li>
+        <li><h3>ورقة الرسومات</h3><p>كل مشهد مرسوم ومرقّم، فتقولّي «عدّل رقم 7» وخلاص.</p></li>
+        <li><h3>اختبار حركة</h3><p>كام ثانية متحركة تشوفهم قبل الفيديو كله.</p></li>
+        <li><h3>التسليم</h3><p>ملف <bdi>MP4</bdi> جاهز للنشر، وجولتين تعديل.</p></li>
+      </ol>
+    </div>
+    <figure class="sheet-pic">
+      <img src="media/sheet.webp" width="1720" height="1141" loading="lazy" alt="ورقة رسومات فيها 18 مشهد مرقّمين من حلقة دخان القاهرة، تحت كل رسمة جملتها من السكريبت">
+      <figcaption>ورقة حقيقية من نفس حلقة الدخان اللي فوق.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="night" id="brief" aria-labelledby="brief-h">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="brief-h">احكيلي، إيه الحكاية؟</h2>
+      <p class="paid"><strong>الخدمة دي مدفوعة.</strong> املى بياناتك عشان نحدد السعر المناسب لفيديوهاتك أو للخدمة اللي محتاجها.</p>
+      <p class="lead">جاوب على اللي تعرفه، والرسالة بتتكتب لوحدها. ابعتها على واتساب، وأرد عليك بالسعر والميعاد قبل ما نبدأ أي شغل.</p>
+    </div>
+
+    <form id="form" autocomplete="off">
+      <label class="full" for="f-service">محتاج إيه؟
+        <select id="f-service">
+          <optgroup label="فيديوهات">
+            <option value="explain" data-kind="video">فيديو شرح مرسوم</option>
+            <option value="product-ad" data-kind="video">إعلان لمنتج أو خدمة</option>
+            <option value="clinics" data-kind="video">فيديو لدكتور أو عيادة</option>
+            <option value="app-demo" data-kind="video">شرح موقع أو تطبيق</option>
+            <option value="edit" data-kind="video">مونتاج من تصويري</option>
+            <option value="monthly" data-kind="video">باقة فيديوهات شهرية</option>
+          </optgroup>
+          <optgroup label="صفحات وإعلانات">
+            <option value="page-setup" data-kind="pages">تجهيز صفحاتي</option>
+            <option value="page-care" data-kind="pages">إدارة صفحاتي</option>
+            <option value="ads" data-kind="pages">إعلانات ممولة</option>
+          </optgroup>
+          <optgroup label="أبلكيشن">
+            <option value="app" data-kind="app">أبلكيشن على مقاس شغلي</option>
+          </optgroup>
+          <optgroup label="القناة">
+            <option value="channel" data-kind="other">إعلان على «إيه الحكاية؟»</option>
+          </optgroup>
+          <optgroup label="اتعلّم">
+            <option value="kits" data-kind="learn">الحزم، والدفع بالجنيه</option>
+            <option value="course" data-kind="learn">حجز في الكورس المسجّل</option>
+          </optgroup>
+        </select>
+      </label>
+      <label class="full" for="f-idea">الفكرة أو المنتج في سطرين
+        <textarea id="f-idea" rows="3" maxlength="1500" placeholder="مثلًا: عندي عيادة أسنان وعايز أشرح تركيب التقويم"></textarea>
+      </label>
+
+      <fieldset data-for="video">
+        <legend class="vh">تفاصيل الفيديو</legend>
+        <div class="fields">
+          <label for="f-count">كام فيديو؟
+            <select id="f-count"><option>فيديو واحد</option><option>3 فيديوهات</option><option>5 فيديوهات</option><option>4 في الشهر</option><option>8 في الشهر</option></select>
+          </label>
+          <label for="f-length">المدة
+            <select id="f-length"><option>حوالي دقيقة</option><option>15 ثانية</option><option>30 ثانية</option><option>لحد دقيقتين</option><option>لحد 3 دقايق</option></select>
+          </label>
+          <label for="f-script">السكريبت
+            <select id="f-script"><option>إنت تكتبه</option><option>جاهز عندي</option><option>نكتبه سوا</option></select>
+          </label>
+          <label for="f-voice">الصوت
+            <select id="f-voice"><option>صوت من عندك</option><option>بصوتي</option><option>معلّق محترف</option></select>
+          </label>
+        </div>
+      </fieldset>
+      <fieldset data-for="video">
+        <legend>الفيديو يبقى حصري ليك؟</legend>
+        <div class="pick">
+          <label><input type="radio" name="own" id="f-own-yes" value="حصري ليا" checked>أيوه، ليا لوحدي</label>
+          <label><input type="radio" name="own" id="f-own-no" value="مش لازم حصري">مش لازم</label>
+        </div>
+      </fieldset>
+      <fieldset data-for="video pages">
+        <legend>هينزل فين؟</legend>
+        <div class="pick">
+          <label><input type="checkbox" id="f-ig" value="إنستجرام">إنستجرام</label>
+          <label><input type="checkbox" id="f-fb" value="فيسبوك">فيسبوك</label>
+          <label><input type="checkbox" id="f-tt" value="تيك توك">تيك توك</label>
+          <label><input type="checkbox" id="f-yt" value="يوتيوب">يوتيوب</label>
+        </div>
+      </fieldset>
+      <label for="f-when">الميعاد
+        <select id="f-when"><option>مفيش استعجال</option><option>خلال شهر</option><option>خلال أسبوعين</option><option>مستعجل، الأسبوع ده</option></select>
+      </label>
+      <label for="f-name">اسمك أو اسم شغلك
+        <input type="text" id="f-name" maxlength="80">
+      </label>
+    </form>
+
+    <div class="msg">
+      <div class="bubble"><output id="out" for="f-service f-idea f-count f-length f-script f-voice f-when f-name"></output></div>
+      <div class="send">
+        <a class="btn" id="whatsapp" href="https://wa.me/201204039927" target="_blank" rel="noopener">ابعتها على واتساب</a>
+        <a class="btn quiet" id="instagram" href="https://ig.me/m/eh.elhekaya99" target="_blank" rel="noopener">انسخها وافتح إنستجرام</a>
+        <button class="btn quiet" type="button" id="copy">انسخ الرسالة</button>
+      </div>
+      <p class="note" id="note" role="status">واتساب <bdi dir="ltr">01204039927</bdi>، وإنستجرام <bdi dir="ltr">@eh.elhekaya99</bdi></p>
+    </div>
+  </div>
+  <img class="city" src="media/cairo-night.webp" width="2600" height="835" loading="lazy" alt="القاهرة بالليل مرسومة: الأهرامات، برج القاهرة، مدنة وقبة، وأسطح مباني عليها أطباق دش وغسيل">
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="22 2 172 194" aria-hidden="true"><path class="k" d="M84 4H116V14H106V28H94V14H84ZM38 48H190V158H104L68 194V158H38Z"/><path class="f" d="M30 40H182V150H96L60 186V150H30Z"/><path class="q" d="M100.7 109.8V106.8Q100.7 104.8 99.8 103.4Q99 102 97 100.4Q95 98.8 91.4 96.6Q86.5 93.3 83.4 90Q80.3 86.7 78.9 82.9Q77.5 79 77.5 74.5Q77.5 64.9 84.8 59Q92.1 53.1 105.5 53.1Q114.3 53.1 121.8 55.3Q129.3 57.6 135.9 61.4L127.8 77.4Q121.9 74.2 116.7 72.7Q111.6 71.1 107.1 71.1Q103.5 71.1 101.3 72.6Q99.1 74 99.1 76.4Q99.1 78 99.6 79.5Q100.2 81.1 102.1 82.9Q104 84.8 108 87.3Q112.2 90 114.5 92.6Q116.9 95.2 117.8 98.2Q118.7 101.1 118.7 104.7V109.8ZM108.8 141.4Q103.9 141.4 100.3 138.8Q96.7 136.2 96.7 130.3Q96.7 124 100.3 121.5Q103.9 119 108.8 119Q114 119 117.6 121.5Q121.2 124 121.2 130.3Q121.2 136.2 117.6 138.8Q114 141.4 108.8 141.4Z"/></svg>
+      <span>إيه الحكاية<b>؟</b></span>
+    </a>
+    <a href="https://wa.me/201204039927" target="_blank" rel="noopener">واتساب&nbsp;<bdi dir="ltr">01204039927</bdi></a>
+    <nav aria-label="صفحات القناة"><span>القناة على</span>
+      <a href="https://www.tiktok.com/@eh.elhkaya" target="_blank" rel="noopener">تيك توك</a>
+      <a href="https://www.instagram.com/eh.elhekaya99" target="_blank" rel="noopener">إنستجرام</a>
+      <a href="https://www.facebook.com/eh.elhekaya99" target="_blank" rel="noopener">فيسبوك</a>
+      <a href="https://www.youtube.com/@eih.elhekaya99" target="_blank" rel="noopener">يوتيوب</a>
+    </nav>
+    <a href="https://meana8.gumroad.com/" target="_blank" rel="noopener">متجر الحزم</a>
+    <p>© 2026 «إيه الحكاية؟». كل الرسومات واللقطات في الموقع من شغل القناة.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* موجة الصوت الحقيقية بتاعة المشهد */
+  const wave = [11,100,65,16,28,37,62,37,73,16,17,19,38,24,4,11,6,0,41,50,50,65,67,24,0,10,23,21,24,55,85,68,8,1,7,18,69,17,43,86,81,8,0,12,32,93,91,79,47,12,59,99,59,74,24,64,38,6,80,68,35,44,38,9];
+  $("wave").innerHTML = wave.map(v => `<i style="height:${v}%"></i>`).join("");
+
+  /* نتيجة الشهر: أغلفة حقيقية في أيام النشر، والزرارين بيبدّلوا بين 4 و8 */
+  const month = $("month"), rows = ["6.9%", "36%", "65.2%", "94.5%"];
+  const plan = { 2: 7, 6: 10, 9: 14, 13: 22, 16: 5, 20: 17, 23: 15, 27: 2 };
+  let per = 8, cells = ["س", "ح", "ن", "ث", "ر", "خ", "ج"].map(d => `<b>${d}</b>`).join("");
+  for (let d = 1; d <= 28; d++) {
+    const n = plan[d];
+    cells += n === undefined ? "<i></i>" : `<i class="v${d % 7 === 6 ? " extra" : ""}" style="--x:${(n % 7) / 6 * 100}%;--y:${rows[Math.floor(n / 7)]}"></i>`;
+  }
+  month.innerHTML = cells;
+  const perButtons = [...document.querySelectorAll("[data-per]")];
+  for (const b of perButtons) b.addEventListener("click", () => {
+    per = +b.dataset.per;
+    for (const o of perButtons) o.setAttribute("aria-pressed", o === b);
+    month.classList.toggle("four", per === 4);
+    $("per-week").textContent = per === 4 ? "فيديو" : "فيديوهين";
+  });
+
+  /* اللقطة صورة لحد ما تظهر، وبعدها بتشتغل. فيه متصفحات موبايل بترسم الفيديو في شباك فوق الصفحة، وبتسوّد اللي يزيد عن كام واحد،
+     فعلى الموبايل تلاتة بالكتير مع بعض (حتى لو فاتح نسخة الكمبيوتر)، ومفيش فيديو على سطح مايل */
+  const play = v => v.play().catch(() => {});
+  const clips = [...document.querySelectorAll(".clip video")], onScreen = new Set(), live = new Set();
+  const phone = matchMedia("(pointer: coarse)").matches || /arm|aarch/i.test(navigator.platform);
+  const most = phone ? 3 : clips.length;
+  const drop = v => {
+    live.delete(v);
+    v.pause();
+    v.hidden = true;
+    v.removeAttribute("src");
+    v.load();
+    v.parentElement.classList.add("paused");
+  };
+  const start = v => {
+    live.delete(v);
+    while (live.size >= most) drop([...live].find(x => x.paused) || [...live][0]);
+    live.add(v);
+    if (!v.hasAttribute("src")) v.src = v.dataset.src;
+    v.hidden = false;
+    v.play().catch(() => { v.hidden = v.paused; });
+  };
+  const seen = new IntersectionObserver(list => {
+    for (const e of list) {
+      const v = e.target.querySelector("video");
+      if (e.isIntersecting) onScreen.add(v);
+      else { onScreen.delete(v); v.pause(); }
+    }
+    for (const v of clips) {
+      const auto = !v.dataset.stopped && (!calm || v.dataset.wanted);
+      if (auto && v.paused && onScreen.has(v) && clips.filter(x => !x.paused).length < most) start(v);
+    }
+  }, { threshold: .35 });
+  for (const v of clips) {
+    const box = v.parentElement, mark = () => box.classList.toggle("paused", v.paused);
+    v.addEventListener("play", mark);
+    v.addEventListener("pause", mark);
+    box.addEventListener("click", () => {
+      if (v.paused) { delete v.dataset.stopped; v.dataset.wanted = 1; start(v); }
+      else { v.dataset.stopped = 1; v.pause(); }
+    });
+    seen.observe(box);
+  }
+
+  /* فُكّ الفيديو وركّبه */
+  const stage = $("stage"), film = $("hero-video"), assemble = $("assemble"), sound = $("sound");
+  const soundLabel = () => { sound.textContent = film.muted ? "شغّل الصوت" : "اقفل الصوت"; };
+  assemble.addEventListener("click", () => {
+    const on = stage.classList.toggle("on");
+    assemble.setAttribute("aria-pressed", on);
+    assemble.lastElementChild.textContent = on ? "فُكّه تاني" : "ركّبه وشغّله بالصوت";
+    sound.hidden = !on;
+    if (on) {
+      film.muted = false;
+      film.currentTime = 0;
+      film.play().catch(() => { if (stage.classList.contains("on")) { film.muted = true; play(film); } });
+      const r = stage.getBoundingClientRect();
+      if (r.top < 60 || r.bottom > innerHeight) stage.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
+    } else film.pause();
+  });
+  new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) film.pause();
+    else if (stage.classList.contains("on")) play(film);
+  }, { threshold: .35 }).observe(stage);
+  sound.addEventListener("click", () => { film.muted = !film.muted; play(film); });
+  film.addEventListener("volumechange", soundLabel);
+
+  /* الفيديو الكبير: بيشتغل صامت لما يظهر، والزرار بيشغله بالصوت من الأول */
+  const reel = $("reel-video"), reelSound = $("reel-sound");
+  const reelOn = () => { if (!reel.hasAttribute("src")) reel.src = reel.dataset.src; };
+  reelSound.addEventListener("click", () => {
+    reelOn();
+    if (reel.muted || reel.paused) { reel.muted = false; reel.currentTime = 0; play(reel); film.pause(); }
+    else { reel.muted = true; }
+  });
+  $("welcome").addEventListener("click", () => { if (reel.muted || reel.paused) reelSound.click(); });
+  const reelLabel = () => { reelSound.textContent = reel.muted || reel.paused ? "شغّله بالصوت من الأول" : "اقفل الصوت"; };
+  for (const e of ["volumechange", "play", "pause"]) reel.addEventListener(e, reelLabel);
+  new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) reel.pause();
+    else if (!calm || !reel.muted) { reelOn(); play(reel); }
+  }, { threshold: .3 }).observe(reel);
+
+  /* الشرايط اللي بتتسحب: الستايلات، وأرقام المنصات على الموبايل */
+  const slide = (strip, arrows) => {
+    const cards = [...strip.children];
+    const step = d => {
+      const edge = strip.getBoundingClientRect().right, off = i => Math.abs(cards[i].getBoundingClientRect().right - edge);
+      const now = cards.reduce((a, c, i) => off(i) < off(a) ? i : a, 0);
+      cards[Math.max(0, Math.min(cards.length - 1, now + d))].scrollIntoView({ inline: "start", block: "nearest", behavior: calm ? "auto" : "smooth" });
+    };
+    arrows.firstElementChild.addEventListener("click", () => step(-1));
+    arrows.lastElementChild.addEventListener("click", () => step(1));
+    strip.addEventListener("keydown", e => {
+      if (e.target !== strip || !/^Arrow(Left|Right)$/.test(e.key)) return;
+      e.preventDefault();
+      step(e.key === "ArrowLeft" ? 1 : -1);
+    });
+    const fit = new ResizeObserver(() => {
+      const still = strip.scrollWidth <= strip.clientWidth + 4;
+      arrows.hidden = still;
+      strip.tabIndex = still ? -1 : 0;
+    });
+    fit.observe(strip);
+  };
+  slide($("strip"), $("arrows"));
+  slide($("plats"), $("plat-arrows"));
+
+  /* لينك على قسم معيّن (زي #numbers): الصفحة تفتح عليه على طول، وتتظبط تاني لما الخط يحمّل، إلا لو الزائر بدأ يحرّكها */
+  let touched = false;
+  const land = () => { if (!touched && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" }); };
+  for (const e of ["pointerdown", "touchstart", "wheel", "keydown"]) addEventListener(e, () => { touched = true; }, { once: true, passive: true, capture: true });
+  addEventListener("hashchange", land);
+  addEventListener("load", land);
+  document.fonts.ready.then(land);
+  land();
+
+  /* الأبلكيشن: كل شغل ليه خدماته، وكل خدمة جزء في الشاشة */
+  const esc = x => x.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+  const part = {
+    slots: x => `<div class="slots">${x.map((v, i) => `<span${i === 1 ? ' class="on"' : ""}>${esc(v)}</span>`).join("")}</div>`,
+    rows: x => `<ul class="rows2">${x.slice(1).map(v => `<li>${esc(v)}<i>${esc(x[0])}</i></li>`).join("")}</ul>`,
+    tiles: x => `<div class="tiles">${x.map(v => `<span>${esc(v)}</span>`).join("")}</div>`,
+    track: x => `<div class="track">${x.map((v, i) => `<span${i < 2 ? ' class="on"' : ""}>${esc(v)}</span>`).join("")}</div>`,
+    go: x => `<span class="go">${esc(x[0])}</span>`,
+    bar: () => `<div class="bar2"></div>`
+  };
+  const biz = [
+    ["عيادة", "#2b6f73", [["حجز المواعيد", "slots", "5:00", "5:30", "6:00", "6:30"], ["تذكير بالميعاد", "says", "ميعادك بكرة الساعة 5:30"], ["التحاليل والأشعة", "rows", "افتح", "تحليل دم", "أشعة أسنان"], ["سؤال للدكتور", "go", "ابعت سؤالك"]]],
+    ["مطعم", "#9e4129", [["المنيو", "rows", "ضيف", "كشري", "طاجن فراخ"], ["متابعة الأوردر", "track", "اتأكد", "بيتحضر", "وصل"], ["حجز ترابيزة", "slots", "فردين", "4 أفراد", "6 أفراد"], ["العروض", "says", "عرض النهارده على الطواجن"]]],
+    ["سنتر أو مدرسة", "#3c6484", [["جدول الحصص", "rows", "4:00", "رياضة، السبت", "علوم، الاتنين"], ["فيديوهات الدروس", "tiles", "الدرس الأول", "الدرس التاني"], ["امتحان سريع", "slots", "54", "56", "63"], ["متابعة ولي الأمر", "says", "الطالب حضر حصة النهارده"]]],
+    ["محل", "#7a4a1e", [["المنتجات", "tiles", "شنطة", "جزمة"], ["المقاسات", "slots", "S", "M", "L", "XL"], ["تتبع الشحنة", "track", "اتجهزت", "اتشحنت", "وصلت"], ["الدفع", "go", "كمّل الطلب"]]],
+    ["عقارات", "#2b4a63", [["الوحدات المتاحة", "tiles", "شقة 120 متر", "دوبلكس 200 متر"], ["بحث بالمنطقة", "slots", "المعادي", "أكتوبر", "التجمع"], ["حجز معاينة", "go", "احجز معاينة"], ["حساب الأقساط", "bar"]]]
+  ];
+  let mine = 0, asked = false;
+  const wants = biz.map(() => [true, true, true, false]);
+  const appScreen = $("app-screen");
+  const drawApp = fresh => {
+    const [name, color, all] = biz[mine];
+    appScreen.style.setProperty("--c", color);
+    appScreen.innerHTML = `<header>أبلكيشن<b>${name === "سنتر أو مدرسة" ? "اسم السنتر" : name === "عقارات" ? "اسم شركتك" : "اسم ال" + name}</b></header>` + (all.map(([t, k, ...x], i) => !wants[mine][i] ? "" :
+      `<section class="${k === "says" ? "says " : ""}${fresh === true || fresh === i ? "new" : ""}" style="animation-delay:${fresh === true ? i * 70 : 0}ms;animation-fill-mode:backwards"><h4>${esc(t)}</h4>${k === "says" ? esc(x[0]) : part[k](x)}</section>`).join("") || `<p class="none">علّم على خدمة وهتظهر هنا</p>`) + "<footer><span>الرئيسية</span><span>طلباتي</span><span>حسابي</span></footer>";
+  };
+  const drawWants = () => { $("app-want").innerHTML = biz[mine][2].map(([t], i) => `<label><input type="checkbox" value="${i}"${wants[mine][i] ? " checked" : ""}>${t}</label>`).join(""); };
+  $("app-biz").innerHTML = biz.map(([t], i) => `<label><input type="radio" name="biz" value="${i}"${i ? "" : " checked"}>${t}</label>`).join("");
+  $("app-biz").addEventListener("change", e => { mine = +e.target.value; asked = true; drawWants(); drawApp(true); write(); });
+  $("app-want").addEventListener("change", e => { const i = +e.target.value; wants[mine][i] = e.target.checked; asked = true; drawApp(e.target.checked ? i : -1); write(); });
+  drawWants();
+  drawApp(-1);
+
+  /* الرسالة بتتكتب من الاختيارات: المهم في الأول ومن غير كلام زيادة، لأن فيه برامج بتقص اللينك الطويل */
+  const service = $("f-service"), out = $("out"), note = $("note"), whatsapp = $("whatsapp");
+  const kind = () => service.selectedOptions[0].dataset.kind;
+  const shown = id => !$(id).closest("fieldset")?.hidden;
+  let whole = true;
+  const write = () => {
+    for (const f of document.querySelectorAll("fieldset[data-for]")) f.hidden = !f.dataset.for.split(" ").includes(kind());
+    const lines = ["أهلًا،", "بسأل عن: " + service.selectedOptions[0].textContent.trim()];
+    const idea = $("f-idea").value.trim(), name = $("f-name").value.trim();
+    if (idea) lines.push("الفكرة: " + idea);
+    if (name) lines.push("الاسم: " + name);
+    lines.push("الميعاد: " + $("f-when").value);
+    if (kind() === "app" && asked) {
+      const on = biz[mine][2].filter((_, i) => wants[mine][i]).map(x => x[0]);
+      lines.push("نوع الشغل: " + biz[mine][0]);
+      if (on.length) lines.push("محتاج فيه: " + on.join("، "));
+    }
+    if (shown("f-count")) {
+      lines.push([$("f-count").value, $("f-length").value, document.querySelector("[name=own]:checked").value].join("، "));
+    }
+    if (shown("f-ig")) {
+      const on = ["f-ig", "f-fb", "f-tt", "f-yt"].map($).filter(c => c.checked).map(c => c.value);
+      if (on.length) lines.push((kind() === "pages" ? "الصفحات: " : "هينزل على: ") + on.join("، "));
+    }
+    if (shown("f-count")) lines.push("السكريبت: " + $("f-script").value, "الصوت: " + $("f-voice").value);
+    out.textContent = lines.join("\n");
+    /* اللينك الطويل قوي ممكن مايفتحش: ساعتها الفكرة بتتقصر في اللينك بس، والرسالة الكاملة بتتنسخ */
+    const letters = [...idea];
+    let text = out.textContent, n = letters.length;
+    while (encodeURIComponent(text).length > 7000 && n > 0) {
+      n -= 50;
+      text = out.textContent.replace(idea, () => letters.slice(0, Math.max(n, 0)).join("") + "… (الباقي في الرسالة الجاية)");
+    }
+    whole = text === out.textContent;
+    whatsapp.search = "text=" + encodeURIComponent(text);
+  };
+  $("form").addEventListener("input", write);
+  $("form").addEventListener("change", write);
+  $("form").addEventListener("submit", e => e.preventDefault());
+  document.addEventListener("click", e => {
+    const a = e.target.closest("[data-service]");
+    if (!a) return;
+    service.value = a.dataset.service;
+    if (a.closest(".apps")) asked = true;
+    if (a.dataset.service === "monthly") $("f-count").value = per + " في الشهر";
+    service.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  write();
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(out.textContent);
+      note.textContent = "اتنسخت. الزقها في رسالة على إنستجرام \u2066@eh.elhekaya99\u2069 أو واتساب \u206601204039927\u2069.";
+    } catch {
+      const r = document.createRange();
+      r.selectNodeContents(out);
+      const s = getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+      note.textContent = "المتصفح رفض النسخ. الرسالة متحددة، انسخها بإيدك وابعتها على إنستجرام \u2066@eh.elhekaya99\u2069 أو واتساب \u206601204039927\u2069.";
+    }
+  };
+  $("copy").addEventListener("click", copy);
+  $("instagram").addEventListener("click", copy);
+  whatsapp.addEventListener("click", () => navigator.clipboard?.writeText(out.textContent).then(() => {
+    note.textContent = whole ? "الرسالة اتنسخت كمان. لو وصلت ناقصة على واتساب، امسحها والزقها كاملة." : "فكرتك طويلة، فالرسالة اتنسخت كاملة. امسح اللي في واتساب والزقها.";
+  }, () => {}));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -9,5 +9,6 @@
   - `components/bundle.css`: الكومبوننتس وقيم الحركة.
   - `components/bundle.js`: محرك الحركة `window.EhElhekaya`. الاسم القديم `window.TebEzay` لسه شغال، عشان صفحات الحلقات القديمة اللي في `videos/` بتستعمله.
   - `components/<Name>/`: معاينة شغالة وإرشادات لكل كومبوننت.
+- `docs/`: موقع الخدمات (الأصل بتاعه فولدر `site/` في الريبو الخاص)، وده اللي بيتنشر على GitHub Pages: https://minaawad99.github.io/claude-todo-demo/
 
 لو عايز تفتح الصفحة على جهازك: `npx serve .` وبعدين افتح `index.html`.
