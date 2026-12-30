@@ -16,3 +16,6 @@ our own surgeon and our own ghost; never reuse its pictures. The pages below wer
 - Dark, blood-stained frock coats, the dirtier the more esteemed: rcseng.ac.uk «frock coats to scrubs».
 
 Link-in-bio test (after second 60): this is planned as episode 1 of 3.
+
+Voice (Puck, gemini-3.8-flash-tts): lines 0-2 come from take 1 (take 3 garbled the first line), lines 3-28 from take 3, joined in
+the pause before «بص على الشبح» at about 5.7 s. The link line starts at 74.7 s.

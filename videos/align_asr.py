@@ -34,7 +34,9 @@ rec = sherpa_onnx.OfflineRecognizer.from_whisper(encoder=f"{m}/{pre}-encoder.int
 texts = []
 for s, e in segs:
     chunk = x[int(max(0, s - 0.05) * SR): int(min(dur, e + 0.05) * SR)]
-    stream = rec.create_stream(); stream.accept_waveform(SR, np.pad(chunk, (0, int(0.3 * SR))))
+    stream = rec.create_stream()
+    if hasattr(stream, "set_option"): stream.set_option("max_tokens_per_second", "30")   # newer sherpa-onnx cuts Arabic short at its default of 6
+    stream.accept_waveform(SR, np.pad(chunk, (0, int(0.3 * SR))))
     rec.decode_stream(stream); texts.append(stream.result.text.strip())
 
 def norm(t):
