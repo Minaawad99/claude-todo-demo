@@ -32,3 +32,9 @@ The man's face is an average measured from eight people, so it is nobody's liken
 | Looked at, not used | f1a5f77b-f3be-5995-8278-faa09cf2a5b7, dd460093-c4ec-52d6-9a97-5a51c6903aa3, 012bdbae-d557-475b-b284-23c881ec4ea0, 218d4d66-7ec7-5ef5-a049-00c37a08e401, 7a83e0a5-a8b1-4bcd-bb53-08b24f3e5b0d |
 
 In `fixHair` the wrist is set on the hair by hand; the trunk, head and elbow are the measured ones.
+
+## Voice and sound
+
+- Voice: Google AI Studio, `gemini-3.8-flash-tts`, Puck, made by the user from `script.txt` + `style.txt`; pauses capped at 0.2 s, never sped up.
+- No music. Kit clips from Pixabay (`videos/_templates/sketch/sfx/`): Paper Flipping (koiroylers 351981), Paper Slide Short (oxidvideos 478835), Pencil on Paper Scribble 2 (68772), Minimal Ding SFX (virtual_vibes 383725), Clock Ticking Down (Dragon Studio 376897).
+- Everything else (whoosh, pop, tick, shutter, drip, steam, scrape…) is synthesized by `videos/audio/sfx.py`.
