@@ -99,17 +99,14 @@ function carton(o) {
 // ── 15 · the swollen lip ── the kit's own lips and creases pulled onto the photo's outline: the left half ballooned, its edge rolled down, a small dark gap to the right
 var SW = [[[376, 505], [372, 418], [410, 318], [488, 238], [596, 206], [692, 214], [778, 218], [863, 258], [926, 335], [968, 425], [985, 500]], [[385, 524], [413, 540], [456, 556], [518, 580], [606, 602], [692, 612], [778, 610], [863, 592], [926, 570], [968, 545], [985, 524]],
     [[376, 516], [396, 534], [452, 532], [530, 506], [612, 462], [692, 398], [778, 384], [863, 404], [926, 446], [968, 492], [985, 515]], [[376, 518], [396, 536], [452, 534], [530, 508], [612, 472], [692, 465], [778, 460], [863, 471], [926, 500], [968, 512], [985, 518]]];
-function swell(k) { // k 0..1 from the lips at rest to the photo's
-  var T = [], base = C.geom({ plump: 0 }), U = [0, .047, .119, .222, .368, .512, .655, .797, .901, .972, 1], i, r; for (i = 0; i < 96; i++) T.push(0);
-  [base.uo, base.lo, base.ui, base.li].forEach(function (b, r) { SW[r].forEach(function (q, i) { var n = b.length - 1, x = 0; while (x < n - 1 && (b[x + 1][0] + 200) / 400 < U[i]) x++; var u = clamp(((U[i] * 400 - 200) - b[x][0]) / (b[x + 1][0] - b[x][0])), by = lerp(b[x][1], b[x + 1][1], u), tx = (q[0] - 685) * .70, ty = (q[1] - 517) * (q[1] < 517 ? .575 : .8) + 54; T[(r * 11 + i) * 2] = (tx - (U[i] * 400 - 200)) * k / .4; T[(r * 11 + i) * 2 + 1] = (ty - by) * k / .4; }); });
-  return T; }
+function swell(k) { // k 0..1 from her lips at rest to the photo's
+  var g = {}; ["uo", "lo", "ui", "li"].forEach(function (n, r) { g[n] = SW[r].map(function (q, i) { var b = R.restLips()[n][i]; return [lerp(b[0], (q[0] - 685) * .7, k), lerp(b[1], (q[1] - 517) * (q[1] < 517 ? .5 : .72) + 40, k)]; }); }); return g; }
 function swollen(o) {
-  o = o || {}; var k = o.k == null ? 1 : o.k, F = { plump: 0, talk: swell(k), gloss: .25, neck: o.neck }, g = C.geom(F), s = C.face(F).svg, i, P = function (A, B, u, v) { var a = at(A, u), b = at(B, u); return [lerp(a[0], b[0], v), lerp(a[1], b[1], v)]; }, U = function (u, v) { return P(g.uo, g.ui, u, v); }, d = CR(g.uo.concat(g.ui.slice().reverse()), true), l = CR(g.li.concat(g.lo.slice().reverse()), true);
+  o = o || {}; var k = o.k == null ? 1 : o.k, sh = swell(k), g = {}, s = R.woman({ hair: false, eyes: false, neck: o.neck, shape: sh, red: 0, teeth: false }), i, P = function (A, B, u, v) { var a = at(A, u), b = at(B, u); return [lerp(a[0], b[0], v), lerp(a[1], b[1], v)]; }, U = function (u, v) { return P(g.uo, g.ui, u, v); }, d, l; ["uo", "lo", "ui", "li"].forEach(function (n) { g[n] = C.samp(sh[n], 4); }); d = CR(g.uo.concat(g.ui.slice().reverse()), true); l = CR(g.li.concat(g.lo.slice().reverse()), true);
   // red, stretched skin round it
   var halo = soft(CR(g.uo), "#e0474a", 60, .5 * k, "translate(-6 -10)") + soft(CR(g.lo), "#e0474a", 34, .3 * k, "translate(0 8)");
   s += '<g style="mix-blend-mode:multiply">' + halo + "</g>";
   s += clip(PL(g.ui.concat(g.li.slice().reverse()), true), '<rect x="-240" y="-60" width="480" height="260" fill="#1a0407" opacity=".9"/>' + soft(CR(g.ui), "#5e2a2a", 14, .5, "translate(0 6)"));
-  s += '<g opacity=".3">' + R.rouge(F, 1, "#d8283c") + "</g>";
   // the balloon: a hot red belly, a deep fold at the corner, a glassy shine, hair-thin stretched creases
   var over = soft([U(.12, .55), U(.26, .72), U(.42, .7), U(.56, .5)], "#c0132c", 46, .5 * k) + soft([U(.04, .7), U(.12, .95), U(.3, .98), U(.45, .98)], "#5e0a18", 26, .75 * k) + soft([U(.06, .34), U(.16, .36), U(.3, .3), U(.46, .24)], "#ffdcd4", 40, .8 * k) + soft([U(.5, .12), U(.7, .14), U(.84, .2)], "#ffd2cc", 22, .5 * k) + soft([U(.75, .3), U(.88, .5), U(.96, .7)], "#8d2233", 34, .45 * k);
   over += dabs(230, function (i) { var u = .06 + .88 * rnd(i * 3), v = .06 + .86 * rnd(i * 5 + 3), p = U(u, v), q = U(clamp(u + (u - .5) * .02), Math.min(1, v + .13)); return [p[0], p[1], q[0] - p[0], q[1] - p[1]]; }, "#8f1f33", 1.1, .5) + dabs(200, function (i) { var u = .06 + .88 * rnd(i * 3 + 61), v = .06 + .7 * rnd(i * 5 + 63), p = U(u, v), q = U(u, v + .1); return [p[0], p[1], q[0] - p[0], q[1] - p[1]]; }, "#ffd9d2", 1.3, .55);

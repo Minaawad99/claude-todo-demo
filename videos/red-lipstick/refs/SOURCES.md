@@ -47,6 +47,8 @@ Redrawn from the six photos the user sent on 30 December 2026 (`sketch/real.js`,
 | 19 الزلطة في الرز | u19-rice | outline of the stone, place, size and angle of 49 grains |
 | 24 الدبلة على الروج | u24-ring | both hands, the three swatches, the ring |
 
+The woman seen close (panels 1, 2, 3, 15, 25; `sketch/woman.js`, `sketch/woman-data.js`) is the **mean of eleven real faces**, nobody in particular: 478 face points and the light on the skin were measured on Freepik photos 24916465, 25747073, 23676265, 1190620, 1289064, 10860061, 21078025, 1025993, 25745581, 6562951 and 13086042, averaged and made symmetrical, then drawn as outlines and tone regions. The hair falls as in 1190620 and 1025993. No photo is shown or committed.
+
 ## Movements
 
 | Movement | Real video | Use |

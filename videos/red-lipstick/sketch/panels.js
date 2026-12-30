@@ -7,9 +7,9 @@ function cross(x, y, r) { return '<path d="M' + (x - r) + " " + (y - r) + "L" + 
 function big(x, y, z, t, col) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" style="font:800 ' + z + "px 'Noto Serif',serif;fill:" + (col || "#8b0a20") + ';paint-order:stroke;stroke:#fbf8f1;stroke-width:9;stroke-linejoin:round">' + t + "</text>"; }
 var HS = 1.2 + T0 % 9;
 
-panel("الهوك: بتحط الروج (حركة من فيديو حقيقي)", g(322, 440, .56, R.hook({ sec: HS, k: Math.min(1, .44 + .14 * T0), t: T0, eyes: "open", hair: true })));
-panel("عن قرب: كل شق في الشفايف باين", g(330, 300, .98, R.hook({ sec: HS, k: .58, t: T0 })));
-panel("اللون ده ممكن يكون من حشرة مطحونة", g(320, 210, .74, C.face({ talk: null, plump: .42 }).svg + R.rouge({ plump: .42 }, 1)) + R.lens(330, 545, 178, R.pad({ x: 330, y: 800, s: 2.1 }) + g(330, 545, .62, R.colony({ t: T0, n: .7 })), { handle: false }) + arrow(330, 352, 330, 306) );
+panel("الهوك: بتحط الروج (حركة من فيديو حقيقي)", g(322, 486, .43, R.whook({ sec: HS, from: HS - T0, t: T0, look: [0, .25] })));
+panel("عن قرب: كل شق في الشفايف باين", g(330, 330, .98, R.whook({ sec: HS, from: HS - T0, t: T0, hair: false, eyes: false })));
+panel("اللون ده ممكن يكون من حشرة مطحونة", g(320, 236, .74, R.woman({ red: 1, hair: false, eyes: false })) + R.lens(330, 545, 178, R.pad({ x: 330, y: 800, s: 2.1 }) + g(330, 545, .62, R.colony({ t: T0, n: .7 })), { handle: false }) + arrow(330, 352, 330, 306) );
 panel("مكتوب على العلبة… بس مين واخد باله؟", R.carton({ x: 318, y: 262, s: .94, rot: 24 }) + R.lens(330, 560, 172, '<g transform="translate(330 560) rotate(8) scale(1.78) translate(' + -R.CARM[0] + " " + -R.CARM[1] + ')">' + R.carton({ hi: 1 }) + "</g>", { ang: 50 }));
 panel("الروج نفسه: معدن دهبي وشمع بيلمع", R.stick({ x: 350, y: 90, s: 1.3, rot: 10 }) + R.cap({ x: 60, y: 660, s: 1.1, rot: -14 }));
 panel("جوّاه إيه؟ شمع وزيت ولون", R.inside({ x: 300, y: 60, s: 1.6, t: T0 }) + lab(250, 300, 100, 190, "شمع", "#8a6420") + lab(398, 302, 556, 230, "زيت", "#a86a10") + lab(300, 560, 96, 560, "لون", "#8b0a20"));
@@ -32,7 +32,7 @@ panel("بيتخزن في العضم سنين", R.bone({ x: 320, y: 400, s: 1.95,
 panel("ولما يزيد يأذي الكلى والمخ", R.kidney({ x: 300, y: 215, s: 1.12, pb: .7 }) + R.brain({ x: 320, y: 580, s: .72, pb: .6 }) + lab(480, 120, 566, 60, "الكلى", "#8b0a20") + lab(236, 520, 96, 460, "المخ", "#a9625c"));
 panel("ولو حامل… يوصل للبيبي", '<g id="preg">' + g(-6, 70, .84, BR.pregCut({})) + '</g>' + (function () { var s = "", P = [[70, 300], [74, 210], [110, 130], [180, 92], [262, 104], [300, 180], [316, 260]], i; for (i = 0; i < 26; i++) { var u = (i / 26 + T0 * .05) % 1, q = C.at(P, u); s += R.lead(q[0] + 10 * (C.rnd(i) - .5), q[1] + 10 * (C.rnd(i + 3) - .5), 5); } return s; })());
 panel("إشاعة الدهب: لأ! (حركة من فيديو حقيقي)", R.ringRub({ x: 10, y: 172, s: 1.56, t: T0 }) + lab(398, 354, 470, 120, "دبلة دهب", "#8a6420") + lab(330, 384, 196, 56, "اسودّ؟ عادي", "#3b3438") + cross(110, 160, 58));
-panel("اللينك اللي في البايو", LINKHOOK.frame(g(320, 330, .8, R.hook({ sec: 3, k: .7, t: T0 })), 1.2 + T0 % 3, { phase: "in" }));
+panel("اللينك اللي في البايو", LINKHOOK.frame(g(320, 330, .8, R.whook({ sec: 3, k: .7, t: T0, hair: false })), 1.2 + T0 % 3, { phase: "in" }));
 panel("أمريكا: ٤٠٠ روج، ولا واحد عدّى", R.rack({ x: 320, y: 610, s: 1.32, n: 8, rows: 6 }) + '<g transform="translate(320 150)"><circle r="82" fill="#5e653a" stroke="#2a2016" stroke-width="4"/><path d="M-38 2L-10 32L42 -30" fill="none" stroke="#fbf8f1" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/></g>' + big(320, 700, 60, "400 / 400", "#5e653a"));
 panel("امسحيه قبل الأكل", R.tissue({ x: 320, y: 410, s: 2, kiss: 1 }));
 panel("ونفس الحشرة في الزبادي والحلويات!", R.yogurt({ x: 220, y: 560, s: 1.4 }) + R.lolly({ x: 505, y: 240, s: 1.15 }) + R.jelly({ x: 440, y: 630, s: 1.5, rot: -14 }) + R.jelly({ x: 552, y: 660, s: 1.35, rot: 24 }) + R.lens(170, 660, 78, R.bug({ x: 170, y: 660, s: 1.1, sd: 2 }), { handle: false }));
