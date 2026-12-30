@@ -48,3 +48,7 @@ The pictures were only looked at and measured; none is in the repo or in the vid
 | `glassesOn` | Magnific footage 10749600 |
 
 The surgeon and the patient hold still poses taken from the theatre photo, with breathing only.
+
+## Sounds
+
+Effects only, no music. Most are synthesized by `videos/audio/sfx.py` (the ultraviolet laser is a run of dry ticks, the suction ring an air intake, the bubbles a fizz). The recorded ones come from the shared kit `videos/_templates/sketch/sfx/` (Pixabay; its `SOURCES.md` lists them): swipe, paper, pencil scribble, ding, clock ticking.

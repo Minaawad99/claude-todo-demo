@@ -1,0 +1,315 @@
+1
+00:00:00,000 --> 00:00:00,959
+In LASIK surgery…
+
+2
+00:00:00,959 --> 00:00:02,820
+you're awake, with your eye open.
+
+3
+00:00:02,970 --> 00:00:05,068
+It smells like burnt hair,
+
+4
+00:00:05,068 --> 00:00:06,520
+from your own eye.
+
+5
+00:00:06,620 --> 00:00:07,230
+The strange part…
+
+6
+00:00:07,230 --> 00:00:08,200
+is that nothing is burning.
+
+7
+00:00:08,400 --> 00:00:09,012
+What's the story?
+
+8
+00:00:09,012 --> 00:00:10,020
+I'll explain it in a minute.
+
+9
+00:00:10,510 --> 00:00:11,760
+So why does sight get blurry at all?
+
+10
+00:00:12,000 --> 00:00:13,067
+On the front of your eye
+
+11
+00:00:13,067 --> 00:00:14,623
+is a clear layer called the cornea.
+
+12
+00:00:14,623 --> 00:00:16,090
+It focuses light onto the retina.
+
+13
+00:00:16,480 --> 00:00:17,362
+In nearsightedness,
+
+14
+00:00:17,362 --> 00:00:18,383
+light meets too early,
+
+15
+00:00:18,383 --> 00:00:19,590
+so far things look blurry.
+
+16
+00:00:19,780 --> 00:00:20,310
+Like a projector
+
+17
+00:00:20,310 --> 00:00:21,700
+whose picture is out of focus on the wall.
+
+18
+00:00:21,900 --> 00:00:22,876
+So what does LASIK do?
+
+19
+00:00:22,876 --> 00:00:23,852
+It reshapes the cornea
+
+20
+00:00:23,852 --> 00:00:25,050
+until the picture is sharp.
+
+21
+00:00:25,390 --> 00:00:26,449
+First, numbing drops,
+
+22
+00:00:26,449 --> 00:00:27,407
+then a suction ring
+
+23
+00:00:27,407 --> 00:00:28,466
+holds your eye still,
+
+24
+00:00:28,466 --> 00:00:30,180
+and everything goes dim for a bit.
+
+25
+00:00:30,710 --> 00:00:31,802
+Then the first laser
+
+26
+00:00:31,802 --> 00:00:33,548
+makes bubbles inside the cornea.
+
+27
+00:00:33,548 --> 00:00:34,422
+They free a flap
+
+28
+00:00:34,422 --> 00:00:35,950
+as thin as a sheet of paper.
+
+29
+00:00:36,390 --> 00:00:37,704
+The surgeon lifts that flap
+
+30
+00:00:37,704 --> 00:00:38,579
+like a book cover,
+
+31
+00:00:38,579 --> 00:00:39,990
+with one edge still attached.
+
+32
+00:00:40,380 --> 00:00:41,660
+So where does the smell come from?
+
+33
+00:00:41,800 --> 00:00:43,047
+From the second laser:
+
+34
+00:00:43,047 --> 00:00:44,010
+ultraviolet light
+
+35
+00:00:44,010 --> 00:00:45,540
+that carves under the flap.
+
+36
+00:00:45,750 --> 00:00:46,611
+It doesn't burn.
+
+37
+00:00:46,611 --> 00:00:48,171
+It breaks the tissue's bonds,
+
+38
+00:00:48,171 --> 00:00:49,301
+so tiny bits fly off…
+
+39
+00:00:49,301 --> 00:00:50,700
+and that's what you smell.
+
+40
+00:00:50,910 --> 00:00:52,193
+To fix one full diopter,
+
+41
+00:00:52,193 --> 00:00:53,263
+it takes off a layer
+
+42
+00:00:53,263 --> 00:00:54,920
+five times thinner than a hair.
+
+43
+00:00:55,230 --> 00:00:56,180
+What if your eye moves?
+
+44
+00:00:56,400 --> 00:00:57,461
+A camera tracks it
+
+45
+00:00:57,461 --> 00:00:59,053
+hundreds of times a second,
+
+46
+00:00:59,053 --> 00:01:00,350
+and the laser follows.
+
+47
+00:01:00,560 --> 00:01:01,796
+In under a minute it's done.
+
+48
+00:01:01,796 --> 00:01:02,590
+The flap goes back
+
+49
+00:01:02,590 --> 00:01:03,561
+and sticks on its own,
+
+50
+00:01:03,561 --> 00:01:04,620
+without a single stitch.
+
+51
+00:01:04,830 --> 00:01:05,850
+But not every eye is suitable.
+
+52
+00:01:06,230 --> 00:01:07,245
+In a study in Sohag,
+
+53
+00:01:07,245 --> 00:01:08,107
+one in six people
+
+54
+00:01:08,107 --> 00:01:09,527
+who wanted their sight fixed
+
+55
+00:01:09,527 --> 00:01:11,100
+turned out to have keratoconus,
+
+56
+00:01:11,100 --> 00:01:12,520
+and LASIK is risky for them.
+
+57
+00:01:12,930 --> 00:01:14,232
+Many people think LASIK
+
+58
+00:01:14,232 --> 00:01:15,477
+ends glasses for life…
+
+59
+00:01:15,477 --> 00:01:15,647
+No.
+
+60
+00:01:15,647 --> 00:01:17,742
+After forty, the eye's lens stiffens,
+
+61
+00:01:17,742 --> 00:01:19,610
+and you may need reading glasses.
+
+62
+00:01:20,030 --> 00:01:21,645
+And if you want to make videos like this…
+
+63
+00:01:21,645 --> 00:01:22,590
+tap the link in the bio.
+
+64
+00:01:22,710 --> 00:01:23,593
+Back to your eye.
+
+65
+00:01:23,593 --> 00:01:24,061
+In short:
+
+66
+00:01:24,061 --> 00:01:25,360
+one laser opens the flap,
+
+67
+00:01:25,360 --> 00:01:26,399
+one carves under it,
+
+68
+00:01:26,399 --> 00:01:27,594
+and the flap goes back.
+
+69
+00:01:27,594 --> 00:01:29,153
+Get your cornea scanned first,
+
+70
+00:01:29,153 --> 00:01:30,660
+and don't rub your eye after.
+
+71
+00:01:30,860 --> 00:01:31,602
+Stranger still,
+
+72
+00:01:31,602 --> 00:01:32,839
+this story began in 1981,
+
+73
+00:01:32,839 --> 00:01:34,421
+when a scientist tried the laser
+
+74
+00:01:34,421 --> 00:01:35,312
+on leftover turkey
+
+75
+00:01:35,312 --> 00:01:36,400
+from a holiday dinner.
+
+76
+00:01:36,620 --> 00:01:37,547
+And that was the story of
+
+77
+00:01:37,547 --> 00:01:37,770
+LASIK.
+
+78
+00:01:38,110 --> 00:01:38,594
+Tell us,
+
+79
+00:01:38,594 --> 00:01:40,350
+which story do you want next?
