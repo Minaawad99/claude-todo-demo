@@ -45,14 +45,16 @@ paper(L(ASK) + 0.1); a(L(ASK) + 0.3, 'pop', 0.4);                               
 // ── this episode: the sound of what moves on screen (recorded clips from the shared kits, the rest synthesized: refs/SOURCES.md) ──
 const CH = JSON.parse(fs.readFileSync(__dirname + '/sketch/scenes.js', 'utf8').match(/window\.CHUNKS = (.*?);\n/)[1]);
 const S = (i, c) => T[i].start + (T[i].end - T[i].start) * CH[i][c || 0];   // when caption chunk c of line i starts
-const crash = (t, g) => { a(t, 'crash', g || 0.4); a(t, 'thud', (g || 0.4) * 0.6); };
-const horn = (t, d, g, f) => c.push({ t: +t.toFixed(2), fx: 'horn', gain: g || 0.2, dur: d, ...(f ? { f } : {}) });
+// the real recordings (refs/SOURCES.md); a crash is played whole so its first blow keeps its bite, and each car in the pile-up hits at its own pitch
+const crash = (t, g, v) => { const n = 'car-crash' + (v ? '-' + v : ''); if (has(n)) rec(t, n, g * 2.1, 0, null, 0.6); else { a(t, 'crash', g); a(t, 'thud', g * 0.6); } };
+const horn = (t, d, g) => rec(t, 'truck-horn', g * 1.7, 0, d, 0.6, 'horn', g * 0.5);
+const skid = (t, d, g) => rec(t, 'tire-screech', g * 1.7, 0.12, d, 0.6, 'screech', g * 0.5);
 const road = (t, d, g) => a(t, 'road', g || 0.13, d);
 const blink = (t, n) => { for (let k = 0; k < n; k++) a(t + k * 0.349, 'tick', k % 2 ? 0.13 : 0.2); };      // the hazard relay, in step with the lamps
 const push = t => { a(t, 'snip', 0.34); a(t + 0.02, 'tick', 0.3); };                                         // the stalk clicks over
 // the hook: the road, the stalk, the white wall, his heartbeat, the lorry's horn, a siren far away
 road(0, 2.9, 0.2); a(1.0, 'whoosh', 0.2, 0.35); push(1.72); a(2.0, 'whoosh', 0.3, 0.6); a(2.1, 'steam', 0.14, 0.8);
-rec(L(1) + 0.02, 'heartbeat', 0.5, 0, 1.0, 1.0, 'thud', 0.3); a(3.98, 'whoosh', 0.2, 0.3); horn(4.06, 0.95, 0.26);
+rec(L(1) + 0.02, 'heartbeat', 0.5, 0, 1.0, 1.0, 'thud', 0.3); a(3.98, 'whoosh', 0.2, 0.3); horn(4.02, 1.2, 0.55);
 rec(L(2) + 0.1, 'siren', 0.13, 0.2, 3.4, 1.0); a(L(2) + 0.02, 'whoosh', 0.2, 0.4); a(8.04, 'bump', 0.34);
 // what fog is; how it forms; the mirror; the drops
 a(L(4) + 0.12, 'pop', 0.28); rec(S(4, 1) - 0.1, 'wind-gust', 0.26, 0.25, 1.4, 1.0, 'wind', 0.2);
@@ -64,16 +66,16 @@ rec(L(9) + 0.05, 'water-rush', 0.16, 3, 1.7, 1.0, 'steam', 0.14); a(L(9) + 0.3, 
 // the low beam: down on the road, less comes back
 a(S(10, 1) - 0.08, 'whoosh', 0.2); a(S(10, 2) + 0.12, 'pop', 0.26); road(S(10, 3) - 0.1, 1.0, 0.16); ding(S(10, 3) + 0.05);
 a(L(11) + 0.05, 'whoosh', 0.24); a(L(11) + 0.45, 'pop', 0.2); a(L(11) + 1.45, 'pop', 0.32); a(L(12) + 0.05, 'whoosh', 0.2);   // the link line; back
-a(S(12, 1) - 0.2, 'screech', 0.16, 0.5); crash(S(12, 1) + 0.3, 0.34); crash(S(12, 2) + 0.25, 0.32); crash(S(12, 2) + 0.55, 0.4);
+skid(S(12, 1) - 0.3, 0.62, 0.3); crash(S(12, 1) + 0.3, 0.36); crash(S(12, 2) + 0.25, 0.34, 'high'); crash(S(12, 2) + 0.55, 0.42, 'low');
 // 80 metres to stop, 50 of sight, too late
-a(L(13) - 0.1, 'rev', 0.2, 0.9); a(S(13, 1) - 0.02, 'screech', 0.17, 1.6); ding(S(13, 2) + 0.05);
-a(L(14) + 0.15, 'whoosh', 0.18, 0.5); a(L(14) + 0.48, 'pop', 0.26); a(S(14, 1) - 0.1, 'whoosh', 0.2); rec(S(14, 1) + 0.1, 'heartbeat', 0.36, 0, 0.95, 1.0); a(S(14, 2) + 0.02, 'screech', 0.24, 1.1); horn(S(14, 2) + 0.25, 0.7, 0.13, 1.5);
-a(L(15) + 0.1, 'screech', 0.14, 0.5); crash(L(15) + 0.72, 0.36); horn(S(15, 1) + 0.05, 0.75, 0.2); crash(S(15, 2) + 0.07, 0.46); crash(S(15, 2) + 0.82, 0.2);
+a(L(13) - 0.1, 'rev', 0.2, 0.9); skid(S(13, 1) - 0.05, 1.3, 0.42); ding(S(13, 2) + 0.05);
+a(L(14) + 0.15, 'whoosh', 0.18, 0.5); a(L(14) + 0.48, 'pop', 0.26); a(S(14, 1) - 0.1, 'whoosh', 0.2); rec(S(14, 1) + 0.1, 'heartbeat', 0.36, 0, 0.95, 1.0); skid(S(14, 2) + 0.02, 1.15, 0.45);
+skid(L(15) + 0.1, 0.65, 0.28); crash(L(15) + 0.72, 0.38, 'high'); horn(S(15, 1) + 0.05, 0.85, 0.38); crash(S(15, 2) + 0.07, 0.5, 'low'); crash(S(15, 2) + 0.82, 0.24);
 // glued to the red lamps
-road(L(16) + 0.05, 4.2, 0.15); a(L(16) + 0.1, 'pop', 0.26); a(S(16, 1) - 0.08, 'whoosh', 0.18, 0.8); a(S(16, 3) + 0.27, 'pop', 0.3); a(S(16, 3) + 0.62, 'screech', 0.16, 0.45);
+road(L(16) + 0.05, 4.2, 0.15); a(L(16) + 0.1, 'pop', 0.26); a(S(16, 1) - 0.08, 'whoosh', 0.18, 0.8); a(S(16, 3) + 0.27, 'pop', 0.3); skid(S(16, 3) + 0.62, 0.5, 0.28);
 // stopping on the road: no
 a(L(17) + 0.05, 'idle', 0.16, 1.6); blink(S(17, 1) + 0.05, 5); a(S(17, 2) + 0.05, 'bump', 0.52);
-a(L(18) + 0.02, 'whoosh', 0.18); a(S(18, 1) + 0.05, 'bump', 0.3); a(S(18, 1) + 0.06, 'clank', 0.1); blink(S(18, 3) + 0.05, 4); a(S(18, 3) - 0.05, 'idle', 0.24, 1.6); horn(S(18, 4) - 0.12, 0.8, 0.26);
+a(L(18) + 0.02, 'whoosh', 0.18); a(S(18, 1) + 0.05, 'bump', 0.3); a(S(18, 1) + 0.06, 'clank', 0.1); blink(S(18, 3) + 0.05, 4); a(S(18, 3) - 0.05, 'idle', 0.24, 1.6); horn(S(18, 4) - 0.12, 1.25, 0.55);
 // the four rules
 [0.05, 0.15, 0.25, 0.35].forEach(k => a(L(19) + k, 'tick', 0.18)); [1, 2, 3, 4].forEach(k => { a(S(19, k), 'pop', 0.32); paper(S(19, k) + 0.04); });
 // off the road, wait for the sun

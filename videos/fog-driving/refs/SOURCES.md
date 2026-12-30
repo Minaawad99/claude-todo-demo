@@ -55,4 +55,12 @@ The user's own recording from Google AI Studio (Gemini voice Puck, December 29 2
 
 ## Sounds
 
-No music. The recorded clips are the shared kit's and earlier episodes' (`_templates/sketch/sfx/SOURCES.md`, `choking/refs/SOURCES.md`): heartbeat, siren, exhale, wind gust, rushing water, ding, paper, swipe, pencil, clock. The lorry's horn, the tyre screech, the crash and the road noise are synthesized (`horn`, `screech`, `crash`, `road` in `videos/audio/sfx.py`).
+No music. Three real recordings, sent by the user (December 30 2026) with this source table; all marked CC0 1.0 there, no credit needed:
+
+| File | Original | Author | Where |
+|---|---|---|---|
+| `sfx/px-truck-horn.mp3` | Truck Horn Medium Length | MisticalSounds2.o | freesound.org/people/MisticalSounds2.o/sounds/652996 |
+| `sfx/px-tire-screech.mp3` | Tires Squeaking | RutgerMuller | freesound.org/s/104026 |
+| `sfx/px-car-crash.mp3` (`-low` and `-high` are the same clip at another pitch) | Crash | CogFireStudios | freesound.org/people/CogFireStudios/sounds/420356 |
+
+The other recorded clips are the shared kit's and earlier episodes' (`_templates/sketch/sfx/SOURCES.md`, `choking/refs/SOURCES.md`): heartbeat, siren, exhale, wind gust, rushing water, ding, paper, swipe, pencil, clock. The rest is synthesized in `videos/audio/sfx.py`, which also keeps stand-ins for the three above (`horn`, `screech`, `crash`).
