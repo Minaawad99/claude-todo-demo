@@ -39,6 +39,7 @@ function R(x, y, w, h, fill, sw, rx, ex) { return '<rect x="' + f(x) + '" y="' +
 //   egypt preset: over: "kilt" (shendyt) · collar: "wesekh" (beaded broad collar), front view
 //   top: "sweater" (ribbed) | "tshirt" (short sleeves) | "shirt" (collar, buttons, cuffs) · vneck, pocket (scrubs) · over: "labcoat" | "jacket" (two buttons, no flower) | "vest" (hi-vis) | "apron" | "xray" (lead X-ray apron) | "robe" (terry bathrobe, with top: "robe")
 //   over: "suit" (a groom's or office jacket, with bow: true) · gown, lace, veil (a bride) · steth: true (a stethoscope, front) · face.nose {w, l}
+//   over: "galabeya" (scarf: true winds a scarf round the neck; hat: "turban") | "mozzetta" (the pope's short cape; hat: "camauro", face.beard: "full")
 //   hat: "hardhat" | "cap" | "pilot" | "beanie" | "bowler" | "bobby" (a London policeman) | "crown" | "helmet" (bicycle) · feet: "socks" | "shoes" | "boots" · tie, epaulettes: true · hair: "long" · fem: true (lashes, lips)
 var OUTFITS = {
   home:   { top: "sweater", feet: "socks" },
@@ -72,6 +73,10 @@ var OUTFITS = {
   girl: { top: "tshirt", dress: 94, feet: "shoes", hair: "long", hat: "bow", fem: true, colors: { shirt: "#f3c9c6", shirtD: "#d69c9a", hat: "#d9606c", hatD: "#a83e4b", pants: "#e0a98a", pantsD: "#c07f62", hair: "#4a2e1e", hairL: "#8a5f41", lip: "#c4686c", shoes: "#f4efe6" } },
   // a baby (with age: "baby"): a short-sleeved romper with short legs, bare chubby legs and bare feet with toes
   baby:   { top: "tshirt", feet: "bare", shorts: true, colors: { shirt: "#f0d58a", shirtD: "#cfae5c", pants: "#f0d58a", pantsD: "#cfae5c", skin: "#edbb9c", skinD: "#cf8f70", skinL: "#f8d8c4", hair: "#5a3b27", hairL: "#8a6242" } },
+  // Upper Egypt and Rome 1582 (added for «ليه العيد له تاريخين؟»): a Sa'idi man in a wide-sleeved galabeya, a wound turban and a scarf; Pope Gregory XIII after
+  // Lavinia Fontana's portrait: a red velvet camauro and mozzetta edged in white over a pleated white rochet (with age: "old", face.beard: "full")
+  saidi: { top: "sweater", over: "galabeya", hat: "turban", scarf: true, feet: "shoes", colors: { shirt: "#7d7a58", shirtD: "#56543a", pants: "#e9e4d6", pantsD: "#c4bda8", hat: "#eef1f6", hatD: "#a9b3c4", scarf: "#efe3c4", scarfD: "#b79c62", skin: "#a8734c", skinD: "#7f5233", skinL: "#c9926a", hair: "#1c1713", hairL: "#4a4038", shoes: "#5a3a22" } },
+  pope: { top: "sweater", gown: true, over: "mozzetta", hat: "camauro", feet: "shoes", colors: { shirt: "#f3f1ec", shirtD: "#b9b8b4", pants: "#f3f1ec", pantsD: "#b9b8b4", coat: "#9a1f22", coatD: "#560d12", hat: "#a32427", hatD: "#5d0f14", shoes: "#8c1f22", hair: "#b9b2a6", hairL: "#f4f1ea" } },
   robe: { top: "robe", over: "robe", feet: "shoes", colors: { shirt: "#f7f4ec", shirtD: "#cfc8b8", pants: "#e0a98a", pantsD: "#c07f62", shoes: "#4a6f8a" } },   // a bathrobe, bare shins, slippers
   womanRobe: { top: "robe", over: "robe", feet: "shoes", hair: "long", fem: true, colors: { shirt: "#f4e3e0", shirtD: "#d3aeaa", pants: "#e0a98a", pantsD: "#c07f62", shoes: "#b8545c", hair: "#3b2519", hairL: "#7a5238", lip: "#b8545c" } },
   womanCasual: { top: "tshirt", feet: "shoes", hair: "long", fem: true, colors: { shirt: "#e9d6c3", shirtD: "#c9b29c", pants: "#5a6b80", pantsD: "#435266", hair: "#3b2519", hairL: "#7a5238", lip: "#b8545c" } }
@@ -331,9 +336,11 @@ function pHead(hc, s, rot, o, c, drape) {
   // (face.braces: brackets and a wire on them; a colour string colours the ties)
   var mx = X(tr * 1.5), my = 15, LC = FEM || KID ? c.lip : PSN.lipM, gM = g; if (KID) g = "";
   if (fc.beard) {   // a short beard: from the sideburns along the jaw, a clear edge on the cheek, the moustache joined to it, hairs drawn on
-    var bj = mo === "laugh" ? 2.6 : 0, bd = [[-18.4, -2], [-16.6, 3], [X(-12), 9.4], [X(-8.6), 11], [X(-4), 10.4], [X(0), 11.6], [X(4), 10.4], [X(8.6), 11], [X(12), 9.4], [16.6, 3], [18.4, -2], [18, 7], [15.6, 15.6 + bj * .5], [10.4, 22.8 + bj], [4, 26.4 + bj], [-4, 26.4 + bj], [-10.4, 22.8 + bj], [-15.6, 15.6 + bj * .5], [-18, 7]], hd2 = "", hq;
+    var bj = mo === "laugh" ? 2.6 : 0, bd = [[-18.4, -2], [-16.6, 3], [X(-12), 9.4], [X(-8.6), 11], [X(-4), 10.4], [X(0), 11.6], [X(4), 10.4], [X(8.6), 11], [X(12), 9.4], [16.6, 3], [18.4, -2], [18, 7], [15.6, 15.6 + bj * .5], [10.4, 22.8 + bj], [4, 26.4 + bj], [-4, 26.4 + bj], [-10.4, 22.8 + bj], [-15.6, 15.6 + bj * .5], [-18, 7]], hd2 = "", hq, BF = fc.beard === "full" ? 1 : 0;
+    if (BF) bd.forEach(function (q) { if (q[1] > 13) q[1] += (q[1] - 13) * .95; });   // "full": a long beard down to the collar
     g += '<path d="' + pPath(bd, true) + '" fill="' + c.hair + '" opacity=".9"/><path d="M' + f(mx - 1.6) + ' 11.4 L' + f(mx) + ' 13 L' + f(mx + 1.6) + ' 11.4 Z" fill="' + c.skin + '"/>';
     for (hq = 0; hq < 46; hq++) { var hu = (hq % 23) / 22 * 2 - 1, row = hq < 23 ? 0 : 1, hy = (row ? 11 : 17.4) + (1 - hu * hu) * (row ? 7.4 : 5) + bj * .7, hx = X(hu * (row ? 14.6 : 11)); if (Math.abs(hx - mx) < 7.6 && hy < 18.6 + bj) continue; hd2 += 'M' + f(hx) + ' ' + f(hy) + ' l' + f(hu * 1.6) + ' 2.8 '; }
+    if (BF) for (hq = 0; hq < 60; hq++) { var bu = Math.abs(Math.sin(hq * 12.99) * 43758.5) % 1 * 2 - 1, bv = Math.abs(Math.sin(hq * 78.2) * 12543.1) % 1, bx = X(bu * (13 - bv * 8)), by = 19 + bv * 15; hd2 += 'M' + f(bx) + ' ' + f(by) + ' q' + f(bu * 1.4) + ' 2.4 ' + f(-bu * .6) + ' 4.8 '; }
     g += '<path d="' + hd2 + '" stroke="' + c.hairL + '" stroke-width=".7" opacity=".8" fill="none"/>';
   }
   g += pLine([[mx - 1.2, 11.2], [mx - 1, my - 2.3]], c.skinD, .7, ' opacity=".55"') + pLine([[mx + 1.2, 11.2], [mx + 1, my - 2.3]], c.skinD, .7, ' opacity=".55"');
@@ -519,6 +526,18 @@ function pToonFace(fc, X, c, tr, FEM, st) {
 function pHat(kind, c, side) {
   if (!kind) return "";
   var st = ' stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"';
+  if (kind === "turban") {   // a Sa'idi turban: a long white cloth wound round and round, each turn crossing the last (front and side)
+    var tb = side ? [[-24, -9], [-31, -20], [-29, -36], [-16, -47], [2, -49], [18, -43], [26, -31], [25, -19], [19, -13], [2, -13]] : [[-20, -12], [-28, -20], [-29, -33], [-20, -45], [0, -50], [20, -45], [29, -33], [28, -20], [20, -12], [0, -17]];
+    var tf = side ? [[[-30, -18], [-8, -22], [22, -17]], [[-31, -26], [-6, -32], [25, -25]], [[-27, -36], [0, -41], [24, -34]], [[-28, -14], [-14, -30], [8, -47]], [[-18, -46], [4, -36], [25, -22]], [[-30, -30], [-16, -40], [-2, -48]]]
+      : [[[-27, -17], [0, -26], [28, -21]], [[-29, -26], [2, -34], [28, -29]], [[-26, -38], [2, -42], [27, -37]], [[-27, -20], [-6, -34], [18, -46]], [[27, -19], [10, -33], [-14, -48]], [[-20, -44], [0, -38], [22, -43]]];
+    var tid = "ktb" + (++CLIPN), tdd = pPath(tb, true);
+    return '<path d="' + tdd + '" fill="' + c.hat + '"/><clipPath id="' + tid + '"><path d="' + tdd + '"/></clipPath><g clip-path="url(#' + tid + ')">' + tf.map(function (q, i) { return '<path d="' + pPath(q, false) + '" stroke="' + c.hatD + '" stroke-width="' + (i < 3 ? 2.6 : 1.4) + '" fill="none" stroke-linecap="round" opacity="' + (i < 3 ? .75 : .9) + '"/><path d="' + pPath(q.map(function (v) { return [v[0], v[1] - 2.6]; }), false) + '" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>'; }).join("") + '</g><path d="' + tdd + '" fill="none"' + st + '/>' +
+      '<path d="' + pPath(side ? [[-22, -11], [-10, -14.5], [19, -14]] : [[-19, -13], [0, -18], [19, -13]], false) + '" stroke="' + c.hatD + '" stroke-width="2.6" fill="none" opacity=".8" stroke-linecap="round"/>'; }
+  if (kind === "camauro") {   // the pope's red velvet cap, over the ears, a band of white fur along its edge
+    var cf = side ? [[19, -22], [8, -19], [-1, -10], [-7, 4], [-10, 12], [-19, 11], [-25, -2], [-24, -20], [-14, -34], [2, -39], [15, -34]] : [[-20.5, 6], [-19, -6], [-14, -17], [0, -21], [14, -17], [19, -6], [20.5, 6], [23.5, -4], [22, -22], [13, -36], [0, -41], [-13, -36], [-22, -22], [-23.5, -4]];
+    var ce = side ? [[19, -22], [8, -19], [-1, -10], [-7, 4], [-10, 12]] : [[-20.5, 6], [-19, -6], [-14, -17], [0, -21], [14, -17], [19, -6], [20.5, 6]];
+    return '<path d="' + pPath(cf, true) + '" fill="' + c.hat + '"' + st + '/>' + (side ? [[[-20, 4], [-18, -16], [-6, -32]], [[-10, -2], [-6, -18], [6, -32]]] : [[[-20, -14], [-14, -28], [-5, -36]], [[19, -14], [15, -26], [9, -33]], [[2, -24], [3, -32], [1, -39]]]).map(function (q, i) { return '<path d="' + pPath(q, false) + '" stroke="' + (i % 2 ? c.hatD : "#d8605a") + '" stroke-width="' + (i % 2 ? 3 : 2) + '" fill="none" stroke-linecap="round" opacity=".7"/>'; }).join("") +
+      '<path d="' + pPath(ce, false) + '" stroke="' + INK + '" stroke-width="6.4" fill="none" stroke-linecap="round"/><path d="' + pPath(ce, false) + '" stroke="#f4f1ea" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="' + pPath(ce, false) + '" stroke="#b9b2a6" stroke-width="3.4" stroke-dasharray=".8 1.7" fill="none"/>'; }
   if (kind === "bow") return side ? "" : '<path d="M-12 -32 C-20 -42 -31 -42 -30 -33 C-30 -25 -20 -26 -12 -32 Z M-12 -32 C-8 -44 3 -47 4 -38 C5 -30 -4 -28 -12 -32 Z" fill="' + c.hat + '"' + st + '/><path d="M-26 -36 C-22 -36 -18 -34 -14 -32 M0 -40 C-4 -38 -8 -35 -11 -32" stroke="' + c.hatD + '" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M-13 -31 L-20 -20 L-15 -21 Z M-11 -31 L-6 -20 L-4 -24 Z" fill="' + c.hat + '"' + st.replace('"2"', '"1.5"') + '/><circle cx="-12" cy="-32" r="3.1" fill="' + c.hatD + '"' + st.replace('"2"', '"1.5"') + '/>';   // a ribbon bow on a little girl's hair
   if (kind === "crown") return side   // a bride's crown on the scarf: a band, five leaves, stones
     ? '<path d="M-14 -30 Q2 -37 17 -27 L15 -34 L10 -33 L9 -41 L3 -35.5 L-1 -45 L-5 -36 L-11 -41 L-11 -34 L-16 -36 Z" fill="#e6c66a"' + st + '/><circle cx="-1" cy="-37" r="1.7" fill="#fff" stroke="#8f6a1e" stroke-width=".8"/><circle cx="9" cy="-34" r="1.3" fill="#bfe0f2" stroke="#8f6a1e" stroke-width=".7"/>'
@@ -704,6 +723,7 @@ function person0(o) {
     var gk = [T(16, -34), T(-6, -43), T(-40, -56), T(-100, -76), T(-160, -93), T(-207, -104), T(-214, -60), T(-211, -20), T(-215, 20), T(-211, 60), T(-207, 104), T(-160, 93), T(-100, 76), T(-40, 56), T(-6, 43), T(16, 34)];
     svg += '<path d="' + pPath(gk, true) + '" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="' + f(2.3 * s) + '" stroke-linejoin="round"/>';
     [[-26, -78], [-12, -36], [2, 6], [15, 44], [27, 84]].forEach(function (q, j) { svg += '<path d="' + pPath([T(4, q[0]), T(-70, lerp(q[0], q[1], .42)), T(-140, lerp(q[0], q[1], .78)), T(-205, q[1])], false) + '" stroke="' + c.shirtD + '" stroke-width="' + f((j % 2 ? 1.6 : 5) * s) + '" fill="none" stroke-linecap="round" opacity="' + (j % 2 ? .9 : .5) + '"/>'; });
+    if (OF.over === "mozzetta") { for (var pl = -24; pl <= 24; pl++) { var pw = pl / 24; svg += pLine([T(30, pw * 30), T(-6, pw * 41), T(-70, pw * 64 + (pl % 3) * .8), T(-140, pw * 84 - (pl % 2) * 1.5), T(-207, pw * 100)], pl % 2 ? c.shirtD : "#fff", (pl % 4 ? .8 : 1.8) * s, ' opacity="' + (pl % 2 ? .75 : .9) + '"'); } }
     for (var gh = -96; gh <= 96; gh += 8) { var gp = T(-203 + Math.abs(gh) * .02, gh); svg += '<circle cx="' + f(gp[0]) + '" cy="' + f(gp[1]) + '" r="' + f(3.6 * s) + '" fill="#fff" stroke="' + c.shirtD + '" stroke-width="' + f(.9 * s) + '"/>'; }
   }
   if (OF.dress) {   // a little girl's party dress: three layers of soft tulle to the knee over bare legs, a sash with a bow at the waist
@@ -776,6 +796,24 @@ function person0(o) {
     [36, 66].forEach(function (h) { svg += '<path d="M' + [T(h + 4, sd * 5), T(h + 4, sd * 39), T(h - 4, sd * 39), T(h - 4, sd * 5)].map(function (p) { return f(p[0]) + " " + f(p[1]); }).join(" L") + ' Z" fill="' + c.reflect + '" stroke="' + INK + '" stroke-width="' + f(1.1 * s) + '"/>'; });
   });
   if (OF.over === "apron") svg += '<path d="' + pPath([T(104, -20), T(104, 20), T(60, 28), T(-64, 36), T(-64, -36), T(60, -28)], true) + '" fill="' + c.apron + '" stroke="' + INK + '" stroke-width="' + f(2 * s) + '"/>' + pLine([T(104, -18), T(hNeck - 4, -12)], INK, 1.6 * s) + pLine([T(104, 18), T(hNeck - 4, 12)], INK, 1.6 * s) + pLine([T(20, -38), T(20, 38)], c.apronD, 3 * s);
+  if (OF.over === "galabeya") {   // a Sa'idi galabeya: one wide fall of striped cloth from the shoulders to the ankles, a round neck, an embroidered slit, long folds
+    var gz = [T(hNeck + 1, -15), T(hSh + 5, -30), T(hSh - 3, -44), T(88, -43), T(48, -42), T(8, -47), T(-60, -57), T(-130, -66), T(-190, -72), T(-196, -40), T(-192, -8), T(-196, 26), T(-191, 72), T(-130, 65), T(-60, 56), T(8, 46), T(48, 42), T(88, 43), T(hSh - 3, 44), T(hSh + 5, 30), T(hNeck + 1, 15), T(hNeck - 6, 0)], gzd = pPath(gz, true), gid = "kgz" + (++CLIPN);
+    svg += '<path d="' + gzd + '" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="' + f(2.3 * s) + '" stroke-linejoin="round"/><clipPath id="' + gid + '"><path d="' + gzd + '"/></clipPath><g clip-path="url(#' + gid + ')">';
+    for (var gl = -9; gl <= 9; gl++) svg += pLine([T(112, gl * 4.6), T(40, gl * 4.7), T(-60, gl * 6.4), T(-196, gl * 8.1)], gl % 2 ? c.shirtD : "#fff", .8 * s, ' opacity="' + (gl % 2 ? .5 : .16) + '"');
+    [[-30, -44, 7, .45], [-15, -22, 4.5, .5], [4, 6, 6, .4], [18, 30, 8, .5], [30, 56, 9, .5]].forEach(function (q) { svg += pLine([T(26, q[0] * .6), T(-40, q[0]), T(-120, (q[0] + q[1]) / 2), T(-194, q[1])], c.shirtD, q[2] * s, ' opacity="' + q[3] + '" stroke-linecap="round"'); });
+    [[-22, -34], [10, 16], [24, 42]].forEach(function (q) { svg += pLine([T(10, q[0]), T(-90, (q[0] + q[1]) / 2), T(-190, q[1])], "#fff", 3 * s, ' opacity=".18"'); });
+    svg += pLine([T(74, -30), T(58, -14), T(54, 2)], c.shirtD, 2 * s) + pLine([T(60, 30), T(46, 16), T(40, 4)], c.shirtD, 2 * s) + '</g>';
+    svg += pLine([T(-186, -68), T(-191, -8), T(-190, 26), T(-186, 68)], c.shirtD, 1.2 * s) + pLine([T(hNeck - 2, 0), T(66, 0)], INK, 3.6 * s) + pLine([T(hNeck - 2, 0), T(66, 0)], "#c9a24a", 1.8 * s) + pLine([T(hNeck - 4, -3.4), T(64, -3.4), T(61, 0), T(64, 3.4), T(hNeck - 4, 3.4)], c.shirtD, 1.1 * s);
+    [100, 90, 80].forEach(function (h) { var b = T(h, 2.4); svg += '<circle cx="' + f(b[0]) + '" cy="' + f(b[1]) + '" r="' + f(1.3 * s) + '" fill="#e9dcb8" stroke="' + INK + '" stroke-width="' + f(.6 * s) + '"/>'; });
+  }
+  if (OF.scarf) {   // a light scarf wound once round the neck, one end down the chest, a printed vine and a fringe
+    var sf = c.scarf || "#efe3c4", sfD = c.scarfD || "#b79c62", sPath = function (q, w) { return '<path d="' + pPath(q, true) + '" fill="' + sf + '" stroke="' + INK + '" stroke-width="' + f((w || 1.9) * s) + '" stroke-linejoin="round"/>'; };
+    svg += sPath([T(116, 6), T(116, 20), T(84, 25), T(52, 27), T(50, 14), T(84, 10)]) + [16, 18.5, 21, 23.5, 26].map(function (w) { return pLine([T(51, w), T(43, w + .8)], sfD, 1.1 * s); }).join("") + pLine([T(108, 13), T(80, 17), T(56, 20)], sfD, 1.4 * s) + pLine([T(100, 8), T(72, 13)], sfD, .9 * s);
+    svg += sPath([T(hNeck + 9, -17), T(hNeck + 2, -23), T(hNeck - 9, -20), T(hNeck - 17, -6), T(hNeck - 18, 8), T(hNeck - 9, 21), T(hNeck + 2, 23), T(hNeck + 9, 17), T(hNeck + 1, 6), T(hNeck - 1, -5)]) + pLine([T(hNeck + 3, -18), T(hNeck - 8, -8), T(hNeck - 9, 8), T(hNeck + 3, 19)], sfD, 1.6 * s) + pLine([T(hNeck - 2, -20), T(hNeck - 13, -6), T(hNeck - 13, 8)], "#fff", 1.4 * s) + pLine([T(hNeck - 6, 19), T(hNeck - 12, 4)], sfD, 1 * s);
+    [[-14, -4], [-5, -14], [7, -14], [15, -5]].forEach(function (q) { var p = T(hNeck + q[1], q[0]); svg += '<circle cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" r="' + f(1.5 * s) + '" fill="none" stroke="' + sfD + '" stroke-width="' + f(.8 * s) + '"/>'; });
+  }
+  if (OF.over === "mozzetta") { svg += '<path d="' + pPath([T(60, -33), T(24, -35), T(-6, -42), T(-9, 0), T(-6, 42), T(24, 35), T(60, 33)], true) + '" fill="' + c.shirt + '"/>' + pLine([T(60, -33), T(24, -35), T(-6, -42.6)], INK, 2.3 * s) + pLine([T(60, 33), T(24, 35), T(-6, 42.6)], INK, 2.3 * s);
+    for (var pk = -11; pk <= 11; pk++) svg += pLine([T(40, pk * 2.8), T(20, pk * 3), T(-10, pk * 3.7)], pk % 2 ? c.shirtD : "#fff", .9 * s, ' opacity=".8"'); }
   if (OF.over === "robe") {   // a terry bathrobe: wrapped front to mid-thigh, a V of bare chest, a wide shawl collar, a tied belt, looped pile
     var vB = OF.fem ? 92 : 70, rh = -74;
     svg += '<path d="' + pPath([T(34, -34), T(4, -42), T(-30, -48), T(rh, -52), T(rh - 3, 0), T(rh, 52), T(-30, 48), T(4, 42), T(34, 34)], true) + '" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="' + f(2.3 * s) + '"/>';
@@ -890,7 +928,7 @@ function person0(o) {
   var headSvg = pHead(hcD, s * TS, tilt, o, c, drape);
   svg += raised;
   // ── arms: sleeve to the wrist with a ribbed cuff, the hand ──
-  var arms = o.arms || [{}, {}], armSvg = ["", ""];
+  var arms = o.arms || [{}, {}], armSvg = ["", ""], foreArm = ["", ""];
   [-1, 1].forEach(function (sd, i) {
     var A = arms[i] || {}, sp = T(hSh + 3, sd * 40);   // shoulder joint at 0.818H (119 units above the hip joints, less a slump)
     var tg = A.to || (A.hip ? [H[0] + A.hip[0] * s, H[1] + A.hip[1] * s] : A.rel ? [sp[0] + A.rel[0] * s, sp[1] + A.rel[1] * s] : [sp[0] + sd * 10 * s, sp[1] + 128 * s]);
@@ -909,7 +947,8 @@ function person0(o) {
     var nx0 = sd > 0 ? uy : -uy, ny0 = sd > 0 ? -ux : ux, N0 = T(hSh + 5.5 + 1.5 * RZ, sd * (28 + 2 * RZ));   // across the arm toward its outer (deltoid) side; N0 on the slope of the shoulder
     var FS = Math.min(1, ul / (62 * s));   // a foreshortened upper arm: the sleeve's cap shortens with it
     var Q = function (a, b) { b *= FS * (WD < 1 ? .8 : 1); a *= WD; return [sp[0] + (nx0 * a + ux * b) * s, sp[1] + (ny0 * a + uy * b) * s]; };
-    var ap = [Q(0, 15), L2p(sp, el, .3, 0), L2p(sp, el, .75, 0), el, L2p(el, cuff, .35, 0), cuff], aw = [25.5 * sW, 24.5 * sW, 21.5 * sW, 20.5 * sW, 20 * sW, 16.5 * sW];
+    var ap = [Q(0, 15), L2p(sp, el, .3, 0), L2p(sp, el, .75, 0), el, L2p(el, cuff, .35, 0), cuff], aw = [25.5 * sW, 24.5 * sW, 21.5 * sW, 20.5 * sW, 20 * sW, 16.5 * sW], GZ = OF.over === "galabeya";
+    if (GZ) aw = [27 * sW, 27 * sW, 27 * sW, 28 * sW, 30 * sW, 31 * sW];   // the galabeya's wide sleeve, open at the wrist
     var coat = OF.over === "labcoat" || OF.over === "suit" || OF.over === "jacket" || OF.over === "cardigan", sc = coat ? c.coat : c.shirt, scD = coat ? c.coatD : c.shirtD, sleeve;
     if (OF.top === "tshirt" && !coat) {   // bare arm, the short sleeve over its top
       var bare = [Q(0, 9), L2p(sp, el, .3, 0), L2p(sp, el, .75, 0), el, L2p(el, wr, .35, 0), wr], bw = [21 * sW, 20 * sW, 18 * sW, 16.5 * sW, 17 * sW, 13 * sW];
@@ -938,8 +977,23 @@ function person0(o) {
     var ha = A.rot != null ? A.rot * Math.PI / 180 : Math.atan2(dy, dx), side = A.side || (sd * (Math.cos(ha) >= 0 ? -1 : 1));
     var hand = pHand([wr[0] - Math.cos(ha) * 1 * s, wr[1] - Math.sin(ha) * 1 * s], ha, A.hand || "relaxed", side, s * (TP.baby ? .68 : WD < 1 ? .78 : 1), c, A.palm);
     if (OF.top === "tshirt" && !coat) folds = "";
+    if (GZ) { var gx = -dy / dl, gy = dx / dl; cuffSvg = ""; rib = ""; folds += pLine([[cuff[0] + gx * 14 * s - dx / dl * 3 * s, cuff[1] + gy * 14 * s - dy / dl * 3 * s], [cuff[0] - gx * 14 * s - dx / dl * 3 * s, cuff[1] - gy * 14 * s - dy / dl * 3 * s]], c.shirtD, 1.2 * s) + pLine([L2p(el, cuff, .1, 6 * s), L2p(el, cuff, .8, 8 * s)], c.shirtD, 1.6 * s) + pLine([L2p(el, cuff, .3, -5 * s), L2p(el, cuff, .9, -4 * s)], c.shirtD, 1.2 * s);
+      armSvg[i] = pLimbDraw(pLimb([L2p(el, wr, .7, 0), wr], [15 * s, 13 * s], false), c.skin, s, "", 2) + hand + sleeve + folds; return; }
+    if (OF.over === "mozzetta") foreArm[i] = pLimbDraw(pLimb([L2p(el, cuff, .12, 0), L2p(el, cuff, .5, 0), cuff], [21 * s, 21.5 * s, 18 * s], false), sc, s, pShade([el, L2p(el, cuff, .5, 0), cuff], [21 * s, 21 * s, 18 * s], scD, s), 2.2) + pLine([L2p(el, cuff, .3, -5 * s), L2p(el, cuff, .8, -4 * s)], scD, 1.1 * s) + pLine([L2p(el, cuff, .25, 4 * s), L2p(el, cuff, .7, 5 * s)], scD, 1.1 * s) + hand + cuffSvg;
     armSvg[i] = (coat ? hand + cuffSvg : "") + sleeve + folds.replace(new RegExp(c.shirtD, "g"), scD) + (coat ? "" : hand + cuffSvg) + rib;
   });
+  if (OF.over === "mozzetta") {   // the pope's short velvet cape: over the shoulders and upper arms to the elbow, white fur down the front and round the hem; the forearms come out from under it
+    var mzL = [], mzR = []; [0, 1].forEach(function (i) { var sd = i ? 1 : -1, S0 = J.sh[i], E0 = J.el[i], ex = E0[0] - S0[0], ey = E0[1] - S0[1], el0 = Math.hypot(ex, ey) || 1, ox = sd > 0 ? ey / el0 : -ey / el0, oy = sd > 0 ? -ex / el0 : ex / el0, P = function (k, d) { return [S0[0] + ex * k + ox * d * s, S0[1] + ey * k + oy * d * s]; };
+      var q = [T(hNeck + 4, sd * 15), T(hSh + 9, sd * 30), P(.1, 17), P(.5, 19), P(.98, 21), P(1.06, 4), P(1.0, -13)]; if (i) mzR = q; else mzL = q; });
+    var hemM = [T(20, -22), T(14, 0), T(20, 22)], mz = mzL.concat(hemM, mzR.slice().reverse(), [T(hNeck - 8, 0)]), mzd = pPath(mz, true), mid = "kmz" + (++CLIPN), edge = mzL.slice(4).concat(hemM, mzR.slice(4).reverse());
+    var fur = function (q, w) { var d = pPath(q, false); return '<path d="' + d + '" stroke="' + INK + '" stroke-width="' + f((w + 2.4) * s) + '" fill="none" stroke-linecap="round"/><path d="' + d + '" stroke="#f4f1ea" stroke-width="' + f(w * s) + '" fill="none" stroke-linecap="round"/><path d="' + d + '" stroke="#b9b2a6" stroke-width="' + f(w * .8 * s) + '" stroke-dasharray="' + f(.9 * s) + ' ' + f(2 * s) + '" fill="none"/>'; };
+    var cape = '<path d="' + mzd + '" fill="' + c.coat + '" stroke="' + INK + '" stroke-width="' + f(2.3 * s) + '" stroke-linejoin="round"/><clipPath id="' + mid + '"><path d="' + mzd + '"/></clipPath><g clip-path="url(#' + mid + ')">';
+    [[-34, -46, 9], [-20, -26, 6], [-10, -12, 5], [14, 18, 6], [26, 34, 9], [40, 52, 8]].forEach(function (q, j) { cape += pLine([T(112, q[0] * .6), T(70, q[0]), T(14, q[1])], c.coatD, q[2] * s, ' opacity=".55" stroke-linecap="round"') + pLine([T(104, q[0] * .6 + 5), T(66, q[0] + 5), T(26, q[1] + 5)], "#e0645a", 1.8 * s, ' opacity=".65" stroke-linecap="round"'); });
+    cape += '</g>' + fur(edge, 4.4) + fur([T(hNeck - 8, 1), T(70, 2.5), T(16, 1)], 4) + [100, 84, 68, 52, 36].map(function (h) { var b = T(h, 8); return '<circle cx="' + f(b[0]) + '" cy="' + f(b[1]) + '" r="' + f(1.9 * s) + '" fill="' + c.coat + '" stroke="#2a0608" stroke-width="' + f(.9 * s) + '"/>'; }).join("") +
+      '<path d="' + pPath([T(hNeck + 9, -15), T(hNeck - 3, -17), T(hNeck - 12, -2), T(hNeck - 12, 3), T(hNeck - 3, 17), T(hNeck + 9, 15), T(hNeck - 1, 0)], true) + '" fill="#e9e6df" stroke="' + INK + '" stroke-width="' + f(1.7 * s) + '" stroke-linejoin="round"/>';
+    armSvg[1] += cape; armSvg = [armSvg[0] + armSvg[1] + (arms[0] && arms[0].front ? "" : foreArm[0]) + (arms[1] && arms[1].front ? "" : foreArm[1]), ""];
+    svg += armSvg[0]; armSvg = [arms[0] && arms[0].front ? foreArm[0] : "", arms[1] && arms[1].front ? foreArm[1] : ""];
+  }
   // arms reaching up over the head (a stretch, a hand on the forehead) are drawn after the head
   var front = [arms[0] && arms[0].front, arms[1] && arms[1].front];
   [0, 1].forEach(function (i) { if (arms[i] && arms[i].behind) { svg = armSvg[i] + svg; armSvg[i] = ""; } });   // behind: true = a hand on the lower back, hidden by the trunk
@@ -1109,6 +1163,9 @@ function personSide0(o) {
     scream: '<path d="M16.6 10.4 Q23.8 9.4 24.2 12.6 Q23.6 22.4 17.4 21 Z" fill="#4a1a16" stroke="' + FK + '" stroke-width="1.5"/><path d="M17.4 11.2 L23.4 10.8 L23.4 12.8 L17.6 13.2 Z" fill="#fff"/>',
     yawn: '<path d="M18 12.8 Q23.6 12 23.6 14.8 Q23 20.6 18.6 19.4 Z" fill="#5a2a22" stroke="' + FK + '" stroke-width="1.5"/>' };
   h += M[mo] || M.neutral;
+  if (fc.beard) { var FB = fc.beard === "full" ? 1 : 0, bs = [[-3, -6], [.5, 4], [6, 10], [14, 10.5], [20, 10.8], [23.4, 11.6], [21, 13.4], [23.6, 18], [22.4, 25 + FB * 8], [15, 29 + FB * 14], [7, 27 + FB * 9], [0, 22 + FB * 2], [-4.4, 13]], bh = "";   // the beard in profile, from the sideburn to the chin
+    for (var bi = 0; bi < 34; bi++) { var ba = Math.abs(Math.sin(bi * 12.99) * 43758.5) % 1, bb = Math.abs(Math.sin(bi * 78.2) * 12543.1) % 1; bh += "M" + f(2 + ba * 18) + " " + f(13 + bb * (11 + FB * 10)) + " q" + f(1.4) + " 2 .6 4.4 "; }
+    h += '<path d="' + pPath(bs, true) + '" fill="' + c.hair + '" stroke="' + INK + '" stroke-width="1.2"/><path d="' + bh + '" stroke="' + c.hairL + '" stroke-width=".8" fill="none"/><path d="M18 14.4 L22.4 14.2" stroke="' + FK + '" stroke-width="1.5" stroke-linecap="round"/>'; }
   h += pHat(OF.hat, c, true);
   if (TP.baby) h = pBabySide(fc, c);
   var TS2 = TP.head, ax = -6, ay = 15, tr2 = tilt * Math.PI / 180;   // o.toon: the head grows from where the jaw meets the neck
@@ -1118,7 +1175,7 @@ function personSide0(o) {
   arms.forEach(function (A, i) {
     var sp = T(117, -2), ua = (A.sh || 0) + (o.lean || 0), el = [sp[0] + V(ua)[0] * 74 * TP.arm, sp[1] + V(ua)[1] * 74 * TP.arm], fa = ua + (A.el || 0), wr = [el[0] + V(fa)[0] * 58 * TP.arm, el[1] + V(fa)[1] * 58 * TP.arm];
     var su = [V(ua)[0], V(ua)[1]], Qs = function (a, b) { return [sp[0] - su[1] * a + su[0] * b, sp[1] + su[0] * a + su[1] * b]; };   // a across the arm, b along it
-    var cuff = [el[0] + V(fa)[0] * 50 * TP.arm, el[1] + V(fa)[1] * 50 * TP.arm], ap = [Qs(0, 9), L2p(sp, el, .35, 0), el, L2p(el, cuff, .35, 0), cuff], aw = [25, 23, 20, 20, 16.5];
+    var cuff = [el[0] + V(fa)[0] * 50 * TP.arm, el[1] + V(fa)[1] * 50 * TP.arm], ap = [Qs(0, 9), L2p(sp, el, .35, 0), el, L2p(el, cuff, .35, 0), cuff], aw = OF.over === "galabeya" ? [26, 26, 26, 28, 30] : [25, 23, 20, 20, 16.5];
     var scap = [Qs(-13.4, 37), Qs(-13, 8), Qs(-10, -1.5), Qs(-5, -5.6), Qs(0, -6.6), Qs(5, -5.6), Qs(10, -1.5), Qs(13, 8), Qs(13.4, 37)];
     var coat = OF.over === "labcoat" || OF.over === "suit" || OF.over === "jacket", sc = coat ? (i ? c.coatD : c.coat) : (i ? c.shirtD : c.shirt), g;
     if (OF.top === "tshirt" && !coat) {
@@ -1138,7 +1195,17 @@ function personSide0(o) {
   var suitS = OF.over === "suit" ? '<path d="' + pPath([T(121, -14), T(121, 15), T(96, 32), T(40, 30), T(-32, 35), T(-34, -34), T(30, -31), T(96, -30)], true) + '" fill="' + c.coat + '" stroke="' + INK + '" stroke-width="2.2"/><path d="M' + [T(119, 14), T(100, 24), T(96, 32), T(42, 30), T(78, 20)].map(function (p) { return f(p[0]) + " " + f(p[1]); }).join(" L") + ' Z" fill="' + c.coatD + '" stroke="' + INK + '" stroke-width="1.4" stroke-linejoin="round"/>' + pLine([T(-4, 4), T(-6, 24)], c.coatD, 3) + pLine([T(-32, -10), T(-8, -10)], c.coatD, 1.4) : "";
   var gownS = OF.gown ? '<path d="' + pPath([T(16, -27), T(-8, -38), T(-60, -52), T(-130, -72), T(-203, -98), T(-210, -40), T(-207, 10), T(-203, 62), T(-130, 48), T(-60, 40), T(-8, 34), T(16, 28)], true) + '" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="2.3" stroke-linejoin="round"/>' + pLine([T(4, -14), T(-90, -32), T(-198, -56)], c.shirtD, 4, ' opacity=".5"') + pLine([T(4, 6), T(-90, 6), T(-200, 4)], c.shirtD, 1.6) + pLine([T(4, 18), T(-90, 28), T(-198, 40)], c.shirtD, 1.6) : "";
   var coatSvg = OF.over === "robe" ? '<path d="' + pPath([T(118, -14), T(118, 14), T(96, 32), T(34, 30), T(-20, 36), T(-74, 42), T(-76, -38), T(-20, -40), T(30, -32), T(96, -30)], true) + '" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="2.2"/>' + '<path d="' + pPath([T(39, -33), T(39, 32), T(28, 32), T(28, -34)], true) + '" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="2"/>' + pLine([T(120, 6), T(104, 22), T(74, 31)], c.shirtD, 6) + pLine([T(-10, 28), T(-66, 34)], c.shirtD, 1.3) : OF.over === "jacket" ? '<path d="' + pPath([T(121, -14), T(121, 16), T(96, 34), T(30, 32), T(-32, 35), T(-34, -34), T(30, -32), T(96, -30)], true) + '" fill="' + c.coat + '" stroke="' + INK + '" stroke-width="2"/>' + pLine([T(118, 14), T(84, 27), T(48, 33)], c.coatD, 2) : OF.over === "labcoat" ? '<path d="' + pPath([T(121, -14), T(121, 16), T(96, 34), T(30, 32), T(-66, 38), T(-68, -34), T(30, -32), T(96, -30)], true) + '" fill="' + c.coat + '" stroke="' + INK + '" stroke-width="2.2"/>' + pLine([T(112, 18), T(70, 30), T(60, 33)], c.coatD, 2) + pLine([T(-10, 30), T(-60, 34)], c.coatD, 1.3) : "";
-  var body = part.arm[1] + part.leg[1] + (seatOn ? part.leg[0] + hipPatch + trunk : seat + trunk + part.leg[0]) + coatSvg + suitS + gownS + neck + head + part.arm[0];
+  var gzS = "", capeS = "";
+  if (OF.over === "galabeya") {
+    var ga = [T(122, -13), T(108, -20), T(60, -24), T(10, -34), T(-60, -44), T(-130, -52), T(-190, -58), T(-196, -20), T(-191, 14), T(-194, 54), T(-130, 44), T(-60, 34), T(0, 30), T(50, 28), T(90, 27), T(116, 14)];
+    gzS = '<path d="' + pPath(ga, true) + '" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="2.3" stroke-linejoin="round"/>' + [-3, -2, -1, 0, 1, 2, 3].map(function (q) { return pLine([T(104, q * 5), T(20, q * 7), T(-80, q * 10), T(-190, q * 14)], q % 2 ? c.shirtD : "#fff", .8, ' opacity="' + (q % 2 ? .5 : .2) + '"'); }).join("") + [[-16, -36, 7], [2, -8, 5], [16, 24, 7]].map(function (q) { return pLine([T(20, q[0]), T(-80, (q[0] + q[1]) / 2), T(-190, q[1])], c.shirtD, q[2], ' opacity=".5"'); }).join("") + pLine([T(-184, -54), T(-188, 0), T(-186, 50)], c.shirtD, 1.2);
+  }
+  if (OF.over === "mozzetta") {
+    var mc = [T(124, -13), T(112, -22), T(70, -27), T(20, -30), T(14, 0), T(20, 32), T(70, 30), T(104, 24), T(120, 14)];
+    capeS = '<path d="' + pPath(mc, true) + '" fill="' + c.coat + '" stroke="' + INK + '" stroke-width="2.3"/>' + [-14, 0, 14].map(function (q) { return pLine([T(108, q * .6), T(60, q), T(20, q * 1.3)], c.coatD, 6, ' opacity=".5"'); }).join("") + '<path d="' + pPath([T(20, -30), T(14, 0), T(20, 32), T(70, 30), T(104, 24), T(120, 14)], false) + '" stroke="#f4f1ea" stroke-width="4.2" fill="none"/>';
+  }
+  if (OF.scarf) { var sq = c.scarf || "#efe3c4", sqD = c.scarfD || "#b79c62"; capeS += '<path d="' + pPath([T(112, 6), T(110, 22), T(60, 33), T(57, 22), T(84, 12)], true) + '" fill="' + sq + '" stroke="' + INK + '" stroke-width="1.8"/>' + pLine([T(100, 15), T(66, 27)], sqD, 1.3) + '<path d="' + pPath([T(134, -14), T(120, -20), T(112, -8), T(108, 10), T(118, 20), T(132, 14)], true) + '" fill="' + sq + '" stroke="' + INK + '" stroke-width="1.9"/>' + pLine([T(126, -14), T(117, 0), T(122, 14)], sqD, 1.5); }
+  var body = part.arm[1] + part.leg[1] + (seatOn ? part.leg[0] + hipPatch + trunk : seat + trunk + part.leg[0]) + coatSvg + suitS + gownS + gzS + neck + (OF.over === "mozzetta" ? "" : capeS) + head + part.arm[0] + (OF.over === "mozzetta" ? capeS + head : "");
   var s = o.s || 1, dir = o.dir || 1;
   J.toLocal = function (p) { return p; };
   var tr = "translate(" + f(o.x) + " " + f(o.y) + ") rotate(" + f(o.rot || 0) + ") scale(" + f(s * dir) + " " + f(s) + ")";

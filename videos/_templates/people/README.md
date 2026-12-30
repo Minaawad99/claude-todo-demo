@@ -123,6 +123,9 @@ PERSON.front({ ..., outfit: { top: "shirt", tie: true, over: "labcoat", hat: nul
   scarf frames the face (a band over the forehead and down the cheeks, under the chin, a fold where it turns), covers the ears,
   and falls over the neck and shoulders to the chest, front and side. Colours `hijab`, `hijabD`, `hijabL`. Presets `doctorHijab`
   (white lab coat over a shirt, dusty-blue scarf) and `womanHijab` (sweater, beige scarf).
+- **Upper Egypt and Rome 1582** (added for `christmas-dates`): `saidi` (wide-sleeved striped galabeya, wound turban, scarf) and `pope` (Gregory XIII after
+  Fontana's portrait: camauro, red velvet mozzetta edged in fur, pleated rochet; draw him with `age: "old"`, `face: {beard: "full"}`), front and side.
+  The parts work with any outfit: `over: "galabeya"` / `"mozzetta"`, `scarf: true`, `hat: "turban"` / `"camauro"`.
 - **London, 1952** (added for «هوا سام»): `londoner` (overcoat, tie, bowler) and `bobby` (policeman's dark coat and helmet).
 - **A mask** (front view): `face: { mask: "n95" }` (a moulded cup, nose clip, two straps) or `"surgical"` (pleats, ear loops); it turns with the head. `PERSON.mask(kind)` draws it alone (head units, face centre 0,0), for a mask still in the hands.
 - **A bride and a groom** (added for «غشاء البكارة», `videos/hymen/`): `groom` (buttoned dark suit, notched lapels, bow tie, a flower and a
@@ -260,6 +263,8 @@ drawn in front of the trunk. In front view a lifted leg takes the hips' cloth wi
 | `worryHands` | front | both hands rub each other at the waist, nervous | 7.6 s |
 | `laughClasp` | front | hands clasped low, the head goes back laughing (1.4 to 1.9 s) | 2.8 s |
 | `comfortHer` | front | a seated husband: one arm round his wife, the other hand on her arm | 5.4 s |
+| `yawnStretch` | front | wakes up: yawns behind his hand (.8 to 1.7 s), then both fists by the ears in a long stretch (2.6 to 4.3 s), arms down | 5.5 s |
+| `shakeHands` | side | stands and shakes hands with someone in front of him (use it twice, face to face, and join the hands) | 4.1 s |
 | `scaldShock` | front | gasps, elbows fly up, both hands grip the head (shock, scalded, panic) | 3.7 s |
 | `frightRecoil` | front | standing, jumps with fright, hands to the face | 1.9 s |
 | `washHair` | front | both hands rubbing in the hair (shampoo, scratching the scalp) | 2.4 s |
