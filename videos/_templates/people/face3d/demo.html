@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#eee5d0"><svg id="s" xmlns="http://www.w3.org/2000/svg" width="1800" height="1300"></svg>
+<script src="data.js"></script><script src="face.js"></script><script>
+var o = [{ mole: 1, asym: 1 }, { cam: 24, asym: 1, mole: 1 }, { mirror: 1, asym: 1, mole: 1, clip: "smile", t: 5 }, { yaw: 28, clip: "warm", t: 10 }, { clip: "shock", t: 9 }, { clip: "talk", t: 5.2, eyes: .5 }];
+document.getElementById("s").innerHTML = o.map(function (q, i) { q.x = 300 + 600 * (i % 3); q.y = 330 + 640 * Math.floor(i / 3); q.s = 23; var h = FACE.head(q); return h.svg + '<text x="' + (q.x - 200) + '" y="' + (q.y + 310) + '" font-size="20">' + (h.nose / h.cheeks).toFixed(3) + '</text>'; }).join("");</script>

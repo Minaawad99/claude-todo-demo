@@ -194,6 +194,7 @@ function pStrands(a, b, n, seed, X, tail) {
   for (var i = 0; i < n; i++) { var v = (i + R(i * 3.1)) / n, end = 1 - Math.pow(R(i * 5.3), 3) * tail, d = "", M = 14, w = (R(i * 7.7) - .5) * .05; for (var j = 0; j <= M; j++) { var u = end * j / M, p = cr(a, u), q = cr(b, u), k = v + Math.sin(u * 9 + i) * w; d += (j ? "L" : "M") + f(X(p[0] + (q[0] - p[0]) * k)) + " " + f(p[1] + (q[1] - p[1]) * k); if (j === 3 || j === 4) sh += (j === 3 ? "M" : "L") + f(X(p[0] + (q[0] - p[0]) * k)) + " " + f(p[1] + (q[1] - p[1]) * k); } L[Math.floor(R(i * 11.3) * 4)] += d; }
   return ["#22140c", "#4a2e1c", "#6b442b", "#8a5f3f"].map(function (c, i) { return '<path d="' + L[i] + '" stroke="' + c + '" stroke-width="' + [.75, .6, .5, .38][i] + '" fill="none" stroke-linecap="round"/>'; }).join("") + '<path d="' + sh + '" stroke="#d9b48c" stroke-width=".5" fill="none" stroke-linecap="round" opacity=".34"/>'; }
 function pHead(hc, s, rot, o, c, drape) {
+  if (o.hd && window.FACE) { var h3 = Object.assign({ x: 0, y: 1.5, s: 2.75, neck: false, yaw: ((o.head || {}).turn || 0) * 42, pitch: ((o.head || {}).nod || 0) * 22, col: { skin: c.skin, hair: c.hair } }, o.hd); o._face = FACE.head(h3); return G("translate(" + f(hc[0]) + " " + f(hc[1]) + ") rotate(" + f(rot) + ") scale(" + f(s) + ")", "<!--f3-->" + o._face.svg + "<!--f3-->"); }   // the measured close-up head (face3d/)
   var fc = o.face || {}, hd = o.head || {}, tr = hd.turn || 0, eo = fc.eyes == null ? 1 : fc.eyes, look = fc.look || [0, 0], mo = fc.mouth || "neutral", br = fc.brows || "neutral";
   if (pToonP(o).baby) return G("translate(" + f(hc[0]) + " " + f(hc[1]) + ") rotate(" + f(rot) + ") scale(" + f(s) + ")", pBabyFront(o.face || {}, c, (o.head || {}).turn || 0));
   var g = "", X = function (u) { return u + tr * 4.5; }, TOON = !!pToonP(o).on;
@@ -743,14 +744,21 @@ function person0(o) {
   // the head tilts on the neck: its middle swings over the neck's base (it never spins about its own middle)
   var hT = (hd.tilt || 0) * Math.PI / 180, hB = (TP.baby ? 114 : 126) - 10 * sl + br, hL = 40 - 26 * nod, dK = 1 - .8 * (hd.drop || 0);
   hB = 119 + (hB - 119) * dK; hL *= dK;   // head.drop: the head comes down with a trunk that bends toward us
+  var HN = o.hd && window.FACE ? 1.3 : 1; if (HN > 1) hB -= 3;   // the measured head has a real man's neck, wider and a little lower
   var hc0 = T(hB + hL * Math.cos(hT * .7), hL * Math.sin(hT * .7)), hcU = T(hB + hL, 0), tilt = (hd.tilt || 0) + (o.lean || 0), tR = tilt * Math.PI / 180;
   function HF(x, y) { return [hc0[0] + (x * Math.cos(tR) - y * Math.sin(tR)) * s, hc0[1] + (x * Math.sin(tR) + y * Math.cos(tR)) * s]; }   // a point of the head's own frame
-  svg += '<path d="M' + f(T(hNeck - 4, -13.5)[0]) + ' ' + f(T(hNeck - 4, -13.5)[1]) + ' L' + f(HF(-12.5 * WD, 18)[0]) + ' ' + f(HF(-12.5 * WD, 18)[1]) + ' L' + f(HF(12.5 * WD, 18)[0]) + ' ' + f(HF(12.5 * WD, 18)[1]) + ' L' + f(T(hNeck - 4, 13.5)[0]) + ' ' + f(T(hNeck - 4, 13.5)[1]) + ' Z" fill="' + c.skin + '" stroke="' + INK + '" stroke-width="' + f(2 * s) + '"/>';
+  svg += '<path d="M' + f(T(HN > 1 ? hNeck + 1 : hNeck - 4, -13.5 * HN)[0]) + ' ' + f(T(HN > 1 ? hNeck + 1 : hNeck - 4, -13.5 * HN)[1]) + ' L' + f(HF(-12.5 * WD * HN, 18)[0]) + ' ' + f(HF(-12.5 * WD * HN, 18)[1]) + ' L' + f(HF(12.5 * WD * HN, 18)[0]) + ' ' + f(HF(12.5 * WD * HN, 18)[1]) + ' L' + f(T(HN > 1 ? hNeck + 1 : hNeck - 4, 13.5 * HN)[0]) + ' ' + f(T(HN > 1 ? hNeck + 1 : hNeck - 4, 13.5 * HN)[1]) + ' Z" fill="' + c.skin + '" stroke="' + INK + '" stroke-width="' + f(2 * s) + '"/>';
   [-1, 1].forEach(function (sd) { svg += '<path d="' + pPath([HF(sd * 10, 19), [lerp(HF(sd * 8, 19)[0], T(hNeck, sd * 3)[0], .5), lerp(HF(sd * 8, 19)[1], T(hNeck, sd * 3)[1], .5)], T(hNeck + 1, sd * 3.5)], false) + '" stroke="' + c.skinD + '" stroke-width="' + f(1.1 * s) + '" fill="none" opacity=".45"/>'; });
   if (!OF.fem) svg += '<path d="M' + f(lerp(HF(0, 26)[0], T(hNeck, 0)[0], .45) - 2 * s) + ' ' + f(lerp(HF(0, 26)[1], T(hNeck, 0)[1], .45)) + ' q' + f(2 * s) + ' ' + f(-1.6 * s) + ' ' + f(4 * s) + ' 0" stroke="' + c.skinD + '" stroke-width="' + f(1 * s) + '" fill="none" opacity=".6"/>';
   svg += '<ellipse cx="' + f(HF(1, 26)[0]) + '" cy="' + f(HF(1, 26)[1]) + '" rx="' + f(11 * s) + '" ry="' + f(3.4 * s) + '" fill="' + c.skinD + '" opacity=".45"/>';
   svg += '<path d="M' + f(T(hNeck - 1, -11)[0]) + ' ' + f(T(hNeck - 1, -11)[1]) + ' Q' + f(T(hNeck + 6, 0)[0]) + ' ' + f(T(hNeck + 6, 0)[1]) + ' ' + f(T(hNeck - 1, 11)[0]) + ' ' + f(T(hNeck - 1, 11)[1]) + '" stroke="' + c.skinD + '" stroke-width="' + f(4 * s) + '" fill="none" opacity=".6"/>';
-  svg += '<path d="' + pPath([T(hNeck - 4, -17), T(hNeck + 2, -15), T(hNeck - 5, 0), T(hNeck + 2, 15), T(hNeck - 4, 17), T(hNeck - 9, 0)], true) + '" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="' + f(2 * s) + '"/>';
+  if (HN > 1) {   // close up: the jaw's shadow on the neck, its two muscles and the notch, a ribbed collar lying round the neck
+    var cl = [T(hNeck + 3, -19.5), T(hNeck - 4, -14), T(hNeck - 8.6, 0), T(hNeck - 4, 14), T(hNeck + 3, 19.5)], cu = function (d) { return [T(hNeck + 3 + d, -19.5), T(hNeck - 4 + d, -14), T(hNeck - 8.6 + d, 0), T(hNeck - 4 + d, 14), T(hNeck + 3 + d, 19.5)]; }, st = function (p, w, col, op) { return '<path d="' + pPath(p, false) + '" stroke="' + col + '" stroke-width="' + f(w * s) + '" fill="none" stroke-linecap="butt" opacity="' + (op || 1) + '"/>'; }, rb = "", nu;
+    svg += '<path d="' + pPath([T(hNeck + 2.4, -17)].concat(cl.slice(1, 4), [T(hNeck + 2.4, 17)]), false) + ' Z" fill="' + c.skin + '"/>';
+    svg += '<path d="' + pPath([HF(-16, 16), HF(-15, 27), HF(-3, 36), HF(9, 34), HF(16.4, 27), HF(16.4, 14)], true) + '" fill="#5a2f1d" opacity=".34"/><path d="' + pPath([HF(6, 24), T(hNeck + 8, 9), T(hNeck - 4, 9), T(hNeck - 2, 17), HF(16, 24)], true) + '" fill="#5a2f1d" opacity=".22"/>' + st([HF(-12, 24), T(hNeck + 5, -8), T(hNeck - 5, -2.6)], 1.2, c.skinD, .8) + st([HF(12, 24), T(hNeck + 5, 8), T(hNeck - 5, 2.6)], 1.2, c.skinD, .8) + st([HF(-10.6, 25), T(hNeck + 5, -6.6), T(hNeck - 4, -1.8)], .8, "#f3cbad", .7);
+    svg += st(cl, 7.4, INK) + st(cl, 5.6, c.shirt) + st(cu(-2), 1, c.shirtD, .9) + st(cu(1.9), .8, "#ffffff", .35);
+    for (nu = 0; nu <= 30; nu++) { var k0 = nu / 30 * 2 - 1, xx = k0 * 18.5, hh = hNeck - 8.4 + 10.6 * Math.pow(Math.abs(k0), 1.9); rb += st([T(hh + 1.7, xx), T(hh - 1.7, xx * 1.02)], .5, c.shirtD, .75); } svg += rb;
+  } else svg += '<path d="' + pPath([T(hNeck - 4, -17), T(hNeck + 2, -15), T(hNeck - 5, 0), T(hNeck + 2, 15), T(hNeck - 4, 17), T(hNeck - 9, 0)], true) + '" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="' + f(2 * s) + '"/>';
   if (OF.top === "sweater") svg += pLine([T(hNeck - 4.5, -13), T(hNeck - 8, 0), T(hNeck - 4.5, 13)], c.shirtD, 1.1 * s);
   if (OF.vneck) {   // scrubs: a V of bare skin under the collar, a binding along its edge, a chest pocket with a pen
     svg += '<path d="M' + [T(hNeck - 3, -13), T(hNeck - 30, 0), T(hNeck - 3, 13)].map(function (p) { return f(p[0]) + " " + f(p[1]); }).join(" L") + ' Z" fill="' + c.skin + '" stroke="' + INK + '" stroke-width="' + f(1.8 * s) + '" stroke-linejoin="round"/>' +
@@ -916,7 +924,8 @@ function person0(o) {
       // the sleeve follows the shoulder: from the neck the top line slopes down to the shoulder point, then rounds over the deltoid
       // into the sleeve (no cap standing up above the shoulder line like a pad)
       var cap = [N0, Q(Z2(4, 8.5), Z2(1.5, -5.5)), Q(Z2(10.5, 13.6), Z2(7.5, 3)), Q(13.8, 17), Q(14.8, 26), Q(15.2, 36), Q(-12.8, 36.6), Q(-12.6, 22), Q(-11.4, 11)];
-      sleeve = pLimbDraw(pLimb(bare, bw, false), c.skin, s, pShade(bare, bw, c.skinD, s, .45), 2.2) +
+      var gus = RZ > .15 ? '<path d="' + pPath([T(hSh + 3, sd * 14), N0, Q(8, 14), Q(-11, 26), T(hSh - 30, sd * 27), T(hSh - 26, sd * 14)], true) + '" fill="' + sc + '"/>' + pLine([Q(-12.4, 34), Q(-13, 20), T(hSh - 26, sd * 28.6)], INK, 2.3 * s) + pLine([Q(-9, 22), T(hSh - 16, sd * 21)], scD, 1.2 * s) : '';   // a raised arm: the cloth stretched from the armpit to the sleeve
+      sleeve = gus + pLimbDraw(pLimb(bare, bw, false), c.skin, s, pShade(bare, bw, c.skinD, s, .45), 2.2) +
         '<path d="' + pPath(cap, true) + '" fill="' + sc + '"/><path d="' + pPath(cap, false) + '" fill="none" stroke="' + INK + '" stroke-width="' + f(2.3 * s) + '" stroke-linejoin="round" stroke-linecap="round"/>' +
         '<path d="' + pPath([Q(4.5, 3), Q(0, 7.5), Q(-6, 10.5), Q(-10.6, 12)], false) + '" stroke="' + scD + '" stroke-width="' + f(1.1 * s) + '" fill="none"/>' +   // the sleeve's seam round the armhole
         pLine([Q(-10.4, 17), Q(-3, 27)], scD, 1.2 * s) + pLine([Q(4, 34.4), Q(9, 27.5)], scD, 1.1 * s) + pLine([Q(-11, 34.6), Q(13.6, 34.2)], scD, .9 * s);   // folds, the hem's stitching
@@ -942,9 +951,11 @@ function person0(o) {
   });
   // arms reaching up over the head (a stretch, a hand on the forehead) are drawn after the head
   var front = [arms[0] && arms[0].front, arms[1] && arms[1].front];
+  [0, 1].forEach(function (i) { if (arms[i] && arms[i].hide) armSvg[i] = ""; });   // hide: true = this arm is drawn by hand (a palm held out to the lens)
   [0, 1].forEach(function (i) { if (arms[i] && arms[i].behind) { svg = armSvg[i] + svg; armSvg[i] = ""; } });   // behind: true = a hand on the lower back, hidden by the trunk
   // split: the arms come back apart (arms: [left, right]), for hair, foam or a tool drawn between the body and the hands
   if (o.split) return { svg: pVol(svg + headSvg, s, o), arms: armSvg.map(function (a) { return pVol(a, s, o); }), joints: J };
+  if (HN > 1) return { svg: pVol(svg + armSvg[0] + armSvg[1], s, o) + headSvg + [0, 1].map(function (i) { var id = "hf" + (++window.PERSON._n), y = J.sh[i][1] - 16 * s; return front[i] ? '<clipPath id="' + id + '"><rect x="-4000" y="-4000" width="8000" height="' + f(y + 4000) + '"/></clipPath><g clip-path="url(#' + id + ')">' + pVol(armSvg[i], s, o) + '</g>' : ""; }).join(""), joints: J, face: o._face };   // the measured head carries its own light
   svg += (front[0] ? "" : armSvg[0]) + (front[1] ? "" : armSvg[1]) + headSvg + (front[0] ? armSvg[0] : "") + (front[1] ? armSvg[1] : "");
   if (OF.veil) {   // a sheer veil from the crown, falling behind the shoulders to the hips
     var vh = J.head, VP = function (x, y) { return [vh[0] + x * s, vh[1] + y * s]; }, vp = [VP(0, -39), VP(20, -36), VP(33, -14), VP(44, 30), VP(60, 90), VP(72, 160), VP(76, 214), VP(40, 222), VP(0, 218), VP(-40, 222), VP(-76, 214), VP(-72, 160), VP(-60, 90), VP(-44, 30), VP(-33, -14), VP(-20, -36)];
@@ -1112,6 +1123,7 @@ function personSide0(o) {
   h += pHat(OF.hat, c, true);
   if (TP.baby) h = pBabySide(fc, c);
   var TS2 = TP.head, ax = -6, ay = 15, tr2 = tilt * Math.PI / 180;   // o.toon: the head grows from where the jaw meets the neck
+  if (o.hd && window.FACE) h = "<!--f3-->" + (o._face = FACE.head(Object.assign({ x: -7, y: 6, s: 2.75, yaw: 88, neck: true, neckTo: 13.4, neckFlare: .12, col: { skin: c.skin, hair: c.hair } }, o.hd))).svg + "<!--f3-->";
   var head = G("translate(" + f(hc[0]) + " " + f(hc[1]) + ") rotate(" + f(tilt) + ")" + (TS2 !== 1 ? " translate(" + f(ax * (1 - TS2)) + " " + f(ay * (1 - TS2)) + ") scale(" + f(TS2) + ")" : ""), h);
   J.head = TS2 === 1 ? hc : [hc[0] + Math.cos(tr2) * ax * (1 - TS2) - Math.sin(tr2) * ay * (1 - TS2), hc[1] + Math.sin(tr2) * ax * (1 - TS2) + Math.cos(tr2) * ay * (1 - TS2)];
   // ── arms: sleeve from the shoulder joint (0.818H) through the elbow to the cuff, the hand turned to its side ──
@@ -1396,8 +1408,9 @@ function pSimpleSide(o) {
   var JW = {}, k; for (k in J) if (Array.isArray(J[k]) && typeof J[k][0] === "number") JW[k] = Wd(J[k]); JW.foot0 = J.foot0.map(Wd); JW.foot1 = J.foot1.map(Wd);
   return { svg: '<g data-flat="1" transform="' + tr + '">' + body + '</g>', joints: JW };
 }
-function person(o) { var tp = pToonP(o); return tp.on && tp.style === "simple" ? pSimpleFront(o) : withInk(o, person0); }
-function personSide(o) { var tp = pToonP(o); return tp.on && tp.style === "simple" ? pSimpleSide(o) : withInk(o, personSide0); }
+function thin(r, o) { if (o.line == null) return r; var k = o.line; function T(q) { var a = q.split("<!--f3-->"); return a.map(function (z, i) { return i % 2 ? z : z.replace(/stroke-width="([\d.]+)"/g, function (m, n) { return 'stroke-width="' + (n * k).toFixed(2) + '"'; }); }).join(""); } r.svg = T(r.svg); return r; }   // o.line: thinner ink for close-ups (.4 to .6)
+function person(o) { var tp = pToonP(o); return tp.on && tp.style === "simple" ? pSimpleFront(o) : thin(withInk(o, person0), o); }
+function personSide(o) { var tp = pToonP(o); return tp.on && tp.style === "simple" ? pSimpleSide(o) : thin(withInk(o, personSide0), o); }
 // the hip point that stands a front-view figure (o.legs "stand" or a pose) with its soles on floorY, toon or not
 function frontHipY(o, floorY) { var p = person(Object.assign({}, o, { y: 0 })), lo = -1e9; p.joints.ankle.forEach(function (q) { lo = Math.max(lo, q[1]); }); return floorY - lo - 16 * (o.s || 1); }
 
@@ -1467,7 +1480,7 @@ function pBaby(o) {
   var a = (o.rot || 0) * Math.PI / 180, W = function (p) { return [(o.x || 0) + (p[0] * Math.cos(a) - p[1] * Math.sin(a)) * s, (o.y || 0) + (p[0] * Math.sin(a) + p[1] * Math.cos(a)) * s]; };
   return { svg: '<g transform="' + tr + '">' + pVol(g, 1, o) + '</g>', joints: { head: W([0, hy]), mouth: W([0, -48]), chest: W([0, -10]), hips: W([0, 56]), feet: [W([-37, 113]), W([37, 113])] } };
 }
-var API = { baby: pBaby, mask: function (kind) { return pMask(kind, function (x) { return x; }); }, frontHipY: frontHipY, handTap: handTap, handHold: handHold, outfits: OUTFITS, front: person, side: personSide, walkPose: walkPose, sideHipY: sideHipY, mix: personMix, sofaFront: sofaFront, hand: pHand, head: pHead, colors: PSN,
+var API = { _n: 0, baby: pBaby, mask: function (kind) { return pMask(kind, function (x) { return x; }); }, frontHipY: frontHipY, handTap: handTap, handHold: handHold, outfits: OUTFITS, front: person, side: personSide, walkPose: walkPose, sideHipY: sideHipY, mix: personMix, sofaFront: sofaFront, hand: pHand, head: pHead, colors: PSN,
   setInk: function (c) { INK = c; } };
 window.PERSON = API;
 [["person", person], ["personSide", personSide], ["walkPose", walkPose], ["sideHipY", sideHipY], ["personMix", personMix], ["sofaFront", sofaFront], ["pHand", pHand], ["pHead", pHead], ["PSN", PSN]].forEach(function (q) { if (!(q[0] in window)) window[q[0]] = q[1]; });

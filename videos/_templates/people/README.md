@@ -93,6 +93,19 @@ its own `person()`, so in `story-2d` always call `PERSON.front` / `PERSON.side`.
    bag or a tail. Never draw a seat or hip bulge fixed to the trunk.
 7. **Alive in every frame**: breathing (`breath`), a small head sway, blinks. He is never frozen through a line.
 
+## A real face for close-ups (`face3d/`, `hd`)
+
+When the face is the subject (added for «المراية والصورة»), load `face3d/data.js` and `face3d/face.js` before `person.js` and give
+the person `hd: {…}`. The head becomes a measured one: 478 points averaged over eight people, with expressions and speech
+measured from real videos, hair strand by strand, stubble, and the right view from any side. Without `hd` nothing changes.
+
+- `yaw`, `pitch`, `roll`: front, three-quarter, profile (±88), from behind (about 134 to 215).
+- `cam`: cm from the nose to the lens. 400 by default; about 20 gives the big nose of a close selfie, 150 a normal photo.
+- `clip` + `t` plays a measured expression (`talk`, `smile`, `calm`, `warm`, `shock`, `look`); `mix: [[clip, frame, 1]]` holds one.
+- `eyes` (1 open, .4 mid-blink), `look: [x, y]`, `brow`, `frown`, `asym`, `mole`, `mirror`, `beard` (0 to 1), `child`, `hair: false`.
+- `FACE.head(o)` alone returns `{svg, at(i), P(x, y, z), mole, nose, cheeks}` to hang labels on.
+- On the person: `line: .3–.5` thins the ink in a close-up, `arms: [{hide: true}]` leaves out an arm you draw yourself.
+
 ## Clothes follow the topic (the user's rule)
 
 The body, face, hands and proportions never change; **the clothes change with every topic**. Before drawing, decide who
@@ -286,6 +299,8 @@ drawn in front of the trunk. In front view a lifted leg takes the hips' cloth wi
 | `washArm` | front | standing, scrubs his chest, neck and arms in the shower (measured from a stock clip) | 3.8 s |
 | `holdElbow` | front | arms down, then one hand takes hold of the other forearm and he looks at it | 3.6 s |
 | `raiseHand` | front | one hand comes up beside the shoulder, the fist opens into a flat palm, the head tilts toward it | 3.5 s |
+| `selfieTake` | front | looks down at a phone, raises the arm (viewer-right), takes the selfie, looks at the photo; from about 6 s the other hand comes up to the phone | 8.9 s |
+| `fixHair` | front | one hand holds a phone or mirror, the other fixes the hair. Pin the wrist on the hair (panel 16 of `videos/mirror-selfie/sketch/panels.js`) | 8.4 s |
 
 Some examples named in this file live in an episode that is still on its own branch, not on `main`: `quit-smoking`
 (`claude/inspiring-hypatia-fkgpq9`), `gunshot` (`claude/youthful-hawking-h9z9d9`), `hymen` and `hymen-reply` (`claude/eloquent-gates-9mhve9`),
