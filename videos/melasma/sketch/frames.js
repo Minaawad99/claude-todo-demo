@@ -1,0 +1,6 @@
+// stills from the episode page for checking: node frames.js OUT.jpg "0.4,1.2,…" [cols] [scale]
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
+(async () => { const [, , out, ts, cols = 8, sc = 1] = process.argv, T = ts.split(',').map(Number), W = 4, dir = fs.mkdtempSync(path.join(path.dirname(path.resolve(out)), 'fr')), b = await chromium.launch(), ms = [];
+  await Promise.all([...Array(W).keys()].map(async w => { const p = await b.newPage({ viewport: { width: 360, height: 640 }, deviceScaleFactor: +sc }); p.on('pageerror', e => console.log('ERR', e.message)); await p.goto('file://' + __dirname + '/index.html'); await p.waitForTimeout(1500);
+    for (let i = w; i < T.length; i += W) { const a = Date.now(); await p.evaluate(t => renderAt(t), T[i]); await p.screenshot({ path: `${dir}/${String(i).padStart(4, '0')}.jpg`, type: 'jpeg', quality: 90 }); ms.push(Date.now() - a); } }));
+  await b.close(); execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', dir + '/%04d.jpg', '-vf', `tile=${cols}x${Math.ceil(T.length / cols)}:padding=6:color=white`, '-frames:v', '1', out]); fs.rmSync(dir, { recursive: true }); console.log(T.length, 'stills · ms per frame avg', Math.round(ms.reduce((x, y) => x + y, 0) / ms.length), 'max', Math.max(...ms)); })();

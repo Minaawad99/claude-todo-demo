@@ -1,4 +1,6 @@
-# «الكلف»: sources
+# «التصبغات» (melasma, «الكلف»): sources
+
+On 30 December 2026 the user changed the word «الكلف» to «التصبغات» in the script, the voice, the captions and the drawings, so that everyone understands it. The claims and studies below are about melasma.
 
 Checked on 25 December 2026 against the PubMed abstracts, the full text of PMC12475913 and PMC9464276, and the aad.org melasma pages. The other links were read as search summaries only.
 
@@ -35,9 +37,10 @@ Photos were only measured from, kept in the ignored `img/` folder, and never sho
 | Cream jar | 33 | 187299-45985, 23-2148532775 |
 | Rods and cones | 42 | 33402-1345, 206049-9141 (medical drawings) |
 | Cell wall | 41 | 93083-6316 (medical drawing) |
+| Light sensor in the wall: seven coils, links, the light catcher | 41 | Atom positions of rhodopsin, PDB 1U19 (Okada 2004), https://www.rcsb.org/structure/1U19 . It is the eye's sensor; the skin's opsin-3 is from the same family and has no such structure measured here |
 | Eye close-up, clock, calendar, phone | 5, 31, 36, 38, 42 | the shared kits from «الكحل» and the link line |
 
-Drawn as diagrams, with no photo measured yet: the light sensor (41, seven coils through the cell wall), the hormones (18, four-ring steroid outline), the grains inside tinted sunscreen (30), the grey-brown darkening from strong creams (34), the street and the window (2, 12, 23).
+Drawn as diagrams, with no photo measured yet: the hormones (18, four-ring steroid outline), the grains inside tinted sunscreen (30), the grey-brown darkening from strong creams (34), the street and the window (2, 12, 23).
 
 ## Movements
 

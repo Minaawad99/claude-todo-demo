@@ -13,19 +13,19 @@ function beams(list, kind, w) { return list.map(function (b) { return ML.ray(b[0
 var RB = AN ? ML.rub(TT, .5) : [0, 0];
 panel("حاطة صن بلوك كل يوم…", ML.face({ mood: .1, brow: .2, blink: AN ? Math.max(0, 1 - Math.abs(TT - 1.9) / .11) : 0, look: [AN ? RB[0] * .1 : 0, 0], cream: ML.creamOn(502 + RB[0] * .35, 446 + RB[1] * .35, 0, AN ? 1 - an(.4, 3.2) * .6 : 1), over: ML.hand(516 + RB[0], 470 + RB[1]) + ML.tube(104, 640, .62, { rot: -14 }) }));
 panel("وبتهربي من الشمس…", ML.walkOut());
-panel("والكلف برضه راجعلك", ML.face({ mood: -1, brow: 1, blink: .22, look: [0, 30] }));
+panel("والتصبغات برضه راجعالك", ML.face({ mood: -1, brow: 1, blink: .22, look: [0, 30] }));
 panel("في نفس المكان بالظبط", faceZoom(512, 440, 2.5, { mood: -1, brow: 1 }) + '<circle cx="330" cy="430" r="226" fill="none" stroke="#fff" stroke-width="13"/><circle cx="330" cy="430" r="226" fill="none" stroke="#a3262a" stroke-width="7" stroke-dasharray="26 14"/>' + chip(320, 730, "نفس المكان", RD));
 panel("إيه الحكاية؟ هشرحهالك في دقيقة", ML.face({ mood: -.3, brow: .7 }) + M.clock(112, 676, 74, 12, 5, { arc: [0, 12] }) + chip(330, 720, "في دقيقة", O));
 // ── where it comes from ──
-panel("طب الكلف ده بييجي منين أصلًا؟", ML.face({ mood: -.6, brow: .8 }) + M.lens(430, 560, 196, G('translate(228 300) scale(.72)', ML.block({ patch: 1 })), "#efe4cf"));
+panel("طب التصبغات دي بتيجي منين أصلًا؟", ML.face({ mood: -.6, brow: .8 }) + M.lens(430, 560, 196, G('translate(228 300) scale(.72)', ML.block({ patch: 1 })), "#efe4cf"));
 panel("مقطع في جلدك", sky() + ML.block({ patch: 0, top: 260 }) + lab(300, 336, 200, 150, "خلية اللون", O) + lab(520, 285, 520, 200, "الطبقة اللي فوق", B) + lab(150, 520, 150, 610, "الأدمة", B));
 panel("خلية شغلتها تطلّع اللون", P.bg("#f3d9c4", "#c07a5a") + ML.mela(320, 520, 1.42, { act: .45 }) + lab(400, 510, 520, 660, "مصنع اللون", O));
 panel("الميلانين: حبيبات اللون", '<rect width="640" height="786" fill="#8a4a24"/>' + M.lens(320, 380, 300, P.bg("#e8a860", "#8e4417") + Array.from({ length: 46 }, function (_, i) { return ML.grain(60 + M.rnd(i * 3) * 520, 110 + M.rnd(i * 7) * 540, 17 + M.rnd(i) * 17, i * 41); }).join(""), "#e39a52") + chip(320, 734, "الميلانين", O));
 panel("دراعاتها بتوزّع اللون على الخلايا", ML.tissue({ act: .3, dark: .25, out: 1 }) + lab(236, 330, 110, 70, "دراع", O) + lab(500, 380, 520, 90, "خلية جلد", B));
 panel("الحبيبات بتغطي قلب الخلية", P.bg("#f8dcc4", "#d08f70") + tilt(320, 400, 0, 1, ML.kera(0, 0, 268, 236, 7, .5, { cap: 1, extra: 14 })) + lab(320, 300, 170, 90, "شمسية من الميلانين", O) + lab(330, 440, 480, 680, "قلب الخلية", RD));
 panel("زي واحدة بتفرّق شماسي على جيرانها", ML.neighbours(an(.25, .95)));
-panel("في الكلف: شغالة زيادة عن اللزوم", ML.tissue({ act: .3 + .7 * an(.2, 1.4), dark: .1 + .7 * an(.6, 2.6, 1) }) + op(an(1, 1.3), chip(320, 60, "زيادة عن اللزوم", RD)));
-panel("فالحتة تغمق", '<rect width="640" height="786" fill="#dfe9ea"/>' + G('translate(20 -160) scale(.92)', ML.block({ patch: 0, bot: 620, top: 250 })) + G('translate(20 220) scale(.92)', ML.block({ patch: 1, bot: 620, top: 250 })) + chip(100, 44, "عادي", OL) + chip(110, 424, "كلف", RD));
+panel("في التصبغات: شغالة زيادة عن اللزوم", ML.tissue({ act: .3 + .7 * an(.2, 1.4), dark: .1 + .7 * an(.6, 2.6, 1) }) + op(an(1, 1.3), chip(320, 60, "زيادة عن اللزوم", RD)));
+panel("فالحتة تغمق", '<rect width="640" height="786" fill="#dfe9ea"/>' + G('translate(20 -160) scale(.92)', ML.block({ patch: 0, bot: 620, top: 250 })) + G('translate(20 220) scale(.92)', ML.block({ patch: 1, bot: 620, top: 250 })) + chip(100, 44, "عادي", OL) + chip(110, 424, "تصبغات", RD));
 // ── who woke it ──
 panel("طب مين اللي صحّاها؟", '<rect width="640" height="786" fill="#4a2430"/>' + alarm(320, 400, 380) + ML.mela(320, 560, 1.3, { act: 1 }) + ML.txt(520, 210, 200, "؟", "#ffe9a8"));
 panel("الهرمونات… مع الحمل", P.bg("#efe0cf", "#b98f6c") + ML.pregnant());
@@ -48,20 +48,20 @@ panel("تحت الميكروسكوب: حبيبات بتصدّ الضوء", '<rec
 panel("جدديه كل ساعتين وإنتي بره", ML.face({ mood: .5, mel: .7, cream: ML.creamOn(502, 446, 1, 1), over: ML.hand(516, 470) }) + M.clock(118, 640, 86, 2, 0, { arc: [0, 10] }) + chip(140, 756, "كل ساعتين", O));
 panel("ومعاه كاب أو شمسية", ML.shade());
 // ── the wrong way ──
-panel("«الخلطات القوية بتشيل الكلف»؟ لأ", P.bg("#ecd8cf", "#a5665c") + table(560) + ML.jarMix(320, 480, 1.2) + no(500, 200, 2.6));
+panel("«الخلطات القوية بتشيل التصبغات»؟ لأ", P.bg("#ecd8cf", "#a5665c") + table(560) + ML.jarMix(320, 480, 1.2) + no(500, 200, 2.6));
 panel("مع الوقت: غمقان صعب أوي يروح", faceZoom(500, 440, 1.7, { mel: 1, mood: -1, brow: 1, cream: MS.soft(ML.ragged(ML.PATCH.cheekR, 9, 16), "#4a4348", .36, 5) + ML.speck(516, 456, 58, 70, 90, 4, .55, "#3a3338") }) + chip(320, 730, "غمقان مايل للرمادي", RD));
 // ── the right way ──
 panel("العلاج الصح مع دكتورة", ML.clinic());
 panel("بيبان بعد تلات شهور لسنة", P.bg("#e3e9e4", "#8fa79a") + [["٣", "شهور", .75], ["٦", "شهور", .45], ["١٢", "شهر", .2]].map(function (q, i) { return tilt(14 + i * 208, 90, 0, 1, M.cal(0, 0, 186, q[0], q[1])) + M.lens(108 + i * 208, 500, 96, G('translate(' + (108 + i * 208 - 516 * 1.25) + ' ' + (500 - 456 * 1.25) + ') scale(1.25)', ML.face({ mel: q[2] })), "#eab594"); }).join("") + arr([[80, 660], [320, 690], [560, 660]], OL, 11));
-panel("وممكن يرجع لو بطّلتي حماية", '<rect width="640" height="786" fill="#e6dcc8"/>' + iconBox(14, 40, 300, 620, G('translate(-165 -4) scale(.84)', ML.face({ mel: .12, mood: .8 }))) + iconBox(326, 40, 300, 620, G('translate(-165 -4) scale(.84)', ML.face({ mel: 1, mood: -.8, brow: .8 }))) + chip(164, 716, "مع الحماية", OL) + chip(476, 716, "بطّلت", RD));
+panel("وممكن ترجع لو بطّلتي حماية", '<rect width="640" height="786" fill="#e6dcc8"/>' + iconBox(14, 40, 300, 620, G('translate(-165 -4) scale(.84)', ML.face({ mel: .12, mood: .8 }))) + iconBox(326, 40, 300, 620, G('translate(-165 -4) scale(.84)', ML.face({ mel: 1, mood: -.8, brow: .8 }))) + chip(164, 716, "مع الحماية", OL) + chip(476, 716, "بطّلت", RD));
 // ── the link ──
 panel("دوسي على اللينك اللي في البايو", LINKHOOK.frame(ML.face({ mel: .2, mood: .8 }), 2.6, { phase: "in" }));
 // ── the bottom line ──
-panel("نرجع للكلف. يعني من الآخر…", ML.face({ mel: .25, mood: .6 }));
+panel("نرجع للتصبغات. يعني من الآخر…", ML.face({ mel: .25, mood: .6 }));
 panel("ملوّن، وتجديد، وضل، ودكتورة", P.bg("#efe4cf", "#b99a70") + M.lens(168, 180, 146, P.bg("#f3e4cf", "#c49a6c") + ML.tube(168, 180, .62, { tint: 1 })) + M.lens(472, 180, 146, P.bg("#dfe8e6", "#8fa7a2") + M.clock(472, 176, 96, 2, 0, { arc: [0, 10] })) + M.lens(168, 530, 146, G('translate(18 396) scale(.5)', ML.walkOut())) + M.lens(472, 530, 146, G('translate(330 366) scale(.88)', ML.clinic())) + chip(168, 352, "ملوّن", O) + chip(472, 352, "كل ساعتين", O) + chip(168, 704, "ضل", B) + chip(472, 704, "دكتورة", OL));
 // ── the strange end ──
-panel("الخلايا دي فيها حسّاس للضوء", P.bg("#dfe8f3", "#7f98c2") + tilt(-20, -190, 0, 1.75, ML.wall(300, -10, 124) + ML.wall(300, 264, 420) + ML.sensor(194, 292, 1.05, 1)) + ML.ray([330, -20], [324, 230], "vis", 14) + chip(320, 700, "حسّاس الضوء", "#4d2b78"));
+panel("الخلايا دي فيها حسّاس للضوء", P.bg("#dfe8f3", "#7f98c2") + tilt(-20, -190, 0, 1.75, ML.wall(300, -10, 146) + ML.wall(300, 254, 420) + ML.sensor(196, 300, 1, 1)) + ML.ray([330, -20], [324, 230], "vis", 14) + chip(320, 700, "حسّاس الضوء", "#4d2b78"));
 panel("من نفس عيلة اللي في عينك", ML.rods({ lit: 1 }) + M.lens(320, 610, 158, G('translate(168 470) scale(.48)', eye(316, 290, .56, { coat: .3, wet: .7 }))) + chip(320, 60, "حساسات العين", B));
 panel("كأن جلدك شايف النور", ML.face({ mel: .5, mood: .3, blink: .92 * an(.2, .7), over: ray2([640, 60], [566, 330], "vis", 14, .8, 1.5) + [[238, 452], [520, 452]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="74" fill="url(#mlGlow)"/>' + G('translate(' + (p[0] - 316 * .16) + ' ' + (p[1] - 390 * .16) + ') scale(.16)', ''); }).join("") + M.lens(238, 456, 60, ML.mela(238, 484, .28, { act: 1 }), "#f3c9a4") + M.lens(522, 456, 60, ML.mela(522, 484, .28, { act: 1 }), "#f3c9a4") }));
-panel("ودي كانت حكاية الكلف", ML.face({ mel: .3, mood: 1, bg: ML.street() }));
+panel("ودي كانت حكاية التصبغات", ML.face({ mel: .3, mood: 1, bg: ML.street() }));
 panel("عايزين تعرفوا حكاية إيه المرة الجاية؟", ML.street() + ML.woman({ x: 196, y: 800, s: 2.7, outfit: ML.OUT.teal, breath: .5, face: { eyes: 1, brows: "raised", mouth: "smile", look: [.3, 0] }, arms: [{ rel: [-6, 128], hand: "relaxed" }, { rel: [8, 128], hand: "relaxed" }] }, 0) + ML.woman({ x: 466, y: 800, s: 2.7, outfit: ML.OUT.her, breath: .4, face: { eyes: 1, brows: "neutral", mouth: "grin", look: [-.4, 0] }, arms: [{ rel: [-6, 128], hand: "relaxed" }, { rel: [8, 128], hand: "relaxed" }] }, .35));
