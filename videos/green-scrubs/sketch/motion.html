@@ -7,7 +7,7 @@
 var Z = GS, C = Z.C; window.__t = 0; function panel() {}
 function lab() { return ""; }
 function chip(x, y, txt, col) { var w = txt.length * 14 + 30; return '<rect x="' + (x - w / 2) + '" y="' + (y - 22) + '" width="' + w + '" height="40" rx="8" fill="' + (col || "#2a2016") + '"/><text x="' + x + '" y="' + (y + 6) + '" text-anchor="middle" style="font:800 22px \'Noto Sans Arabic\';fill:#fbf8f1">' + txt + '</text>'; }
-</script><script src="panels.js"></script><script src="scenes.js"></script>
+</script><script src="parts.js"></script><script src="panels.js"></script><script src="acts.js"></script>
 <script>
 var LIST = [["hook1", 2.6, "إيديه مرفوعة"], ["hook2", 3.6, "بيتخض من الأشباح"], ["eye", 2.6, "الشبح جوه العين"], ["cones", 2.8, "خلية الأحمر بتتعب"], ["operate", 4.4, "بيخيّط الجرح"], ["team", 4, "أبيض… وبعدين أخضر"], ["glare", 2.8, "النور بيزغلل"], ["paint", 4.2, "بيدهن الأوضة"], ["steam", 2, "البخار"], ["frock", 3.4, "بيظبط البالطو"], ["bye", 3.4, "السلام"]];
 var GRID = ""; for (var g = 0; g <= 786; g += 32) GRID += '<path d="M0 ' + g + ' H640' + (g <= 640 ? ' M' + g + ' 0 V786' : '') + '" stroke="#ddd1b6" stroke-width="1"/>';

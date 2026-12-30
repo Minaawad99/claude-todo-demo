@@ -292,7 +292,7 @@ drawn in front of the trunk. In front view a lifted leg takes the hips' cloth wi
 | `surgeonHandsUp` | front | a surgeon just gloved, both hands up beside the shoulders, palms out (Magnific footage 5972980; his other hand hid its arm, so it is the clear arm mirrored, a quarter second later). Loop it with `sway` | 2.8 s |
 | `waveHello` | front | the arm comes up (.9 s) and the open hand waves, one swing every .65 s (viewer-left arm; Magnific footage 4917610; `raw`: read off the picture, the wrist is not smoothed) | 5.5 s |
 | `paintWall` | front (filmed from behind) | paints a wall: the arm goes from the side up over the head (viewer-right arm; Magnific footage 1271447). There and back with `sway`; give the other arm a resting pose | 3.0 s |
-| `holdLapels` | front | both hands take the jacket's edges and pull it straight (Magnific footage 2963963; the head was cropped). Raise the wrists by hand for the lapels: `frock()` in `videos/green-scrubs/sketch/scenes.js` | 3.3 s |
+| `holdLapels` | front | both hands take the jacket's edges and pull it straight (Magnific footage 2963963; the head was cropped). Raise the wrists by hand for the lapels: `frock()` in `videos/green-scrubs/sketch/acts.js` | 3.3 s |
 
 Some examples named in this file live in an episode that is still on its own branch, not on `main`: `quit-smoking`
 (`claude/inspiring-hypatia-fkgpq9`), `gunshot` (`claude/youthful-hawking-h9z9d9`), `hymen` and `hymen-reply` (`claude/eloquent-gates-9mhve9`),

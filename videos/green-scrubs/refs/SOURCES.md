@@ -39,7 +39,7 @@ Voice: recorded by the user in Google AI Studio (Puck) from `style.txt`, one who
   together from the museum and painting above. No portrait of Harry Sherman was found: he is drawn masked, not as a likeness.
 - The afterimage colour in panels 2, 4, 12 and 19 is an illustration. In the video the screen of line 6 is plain white with the dot only.
 
-## Movements (`sketch/scenes.js`): real people filmed, only measured, never shown and never saved here
+## Movements (`sketch/acts.js`): real people filmed, only measured, never shown and never saved here
 
 | Scene | Measured from |
 |---|---|
@@ -53,3 +53,8 @@ Voice: recorded by the user in Google AI Studio (Puck) from `style.txt`, one who
 
 Not measured from a video: the ghosts' floating, the steam, the tired cone, and the team standing still (breath, blinks). The ghosts on the gowns
 jump together because an afterimage moves with the eye. Motion test: `node motion.js OUT.mp4` in `sketch/` (stills: `node motion.js s.jpg "1,2.5"`).
+
+## Sound
+Effects only, no music. The recordings are the shared «اسكتش» kit (Pixabay titles in `videos/_templates/sketch/sfx/SOURCES.md`): page flip,
+paper, pencil, ding, clock, low drone, wind. The rest (heart monitor, heartbeat, brush, steam, drips…) is made by `videos/audio/sfx.py`.
+The narrator is the user's own recording (`voice-raw.wav`).
