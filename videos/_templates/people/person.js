@@ -39,7 +39,7 @@ function R(x, y, w, h, fill, sw, rx, ex) { return '<rect x="' + f(x) + '" y="' +
 //   egypt preset: over: "kilt" (shendyt) · collar: "wesekh" (beaded broad collar), front view
 //   top: "sweater" (ribbed) | "tshirt" (short sleeves) | "shirt" (collar, buttons, cuffs) · vneck, pocket (scrubs) · over: "labcoat" | "jacket" (two buttons, no flower) | "vest" (hi-vis) | "apron" | "xray" (lead X-ray apron) | "robe" (terry bathrobe, with top: "robe")
 //   over: "suit" (a groom's or office jacket, with bow: true) · gown, lace, veil (a bride) · steth: true (a stethoscope, front) · face.nose {w, l}
-//   hat: "hardhat" | "cap" | "pilot" | "beanie" | "bowler" | "bobby" (a London policeman) | "crown" | "helmet" (bicycle) · feet: "socks" | "shoes" | "boots" · tie, epaulettes: true · hair: "long" · fem: true (lashes, lips)
+//   hat: "hardhat" | "cap" | "pilot" | "beanie" | "bowler" | "bobby" (a London policeman) | "crown" | "helmet" (bicycle) | "orcap" (a disposable operating-room cap) · feet: "socks" | "shoes" | "boots" · tie, epaulettes: true · hair: "long" · fem: true (lashes, lips)
 var OUTFITS = {
   home:   { top: "sweater", feet: "socks" },
   casual: { top: "tshirt", feet: "shoes", colors: { shirt: "#c9a77c", shirtD: "#a5845c", pants: "#4b5a6e", pantsD: "#38445a" } },
@@ -49,6 +49,9 @@ var OUTFITS = {
   pilot:  { top: "shirt", tie: true, epaulettes: true, hat: "pilot", feet: "shoes", colors: { shirt: "#f4f2ec", shirtD: "#d6d2c6", pants: "#262a36", pantsD: "#191c25", tie: "#262a36" } },
   egypt: { top: "tshirt", over: "kilt", collar: "wesekh", feet: "socks", colors: { shirt: "#f1ece0", shirtD: "#cdc3ad", pants: "#c98d66", pantsD: "#a06a48", socks: "#8a6440", hair: "#15100c", hairL: "#2c2219", skin: "#c98d66", skinD: "#9f6646", skinL: "#dcaa86" } },   // an ancient Egyptian physician: a short-sleeved linen tunic, the pleated shendyt kilt over it, a beaded broad collar, bare legs, sandals (front view)
   scrubs: { top: "tshirt", vneck: true, pocket: true, feet: "shoes", colors: { shirt: "#6f9bb3", shirtD: "#527d96", pants: "#6f9bb3", pantsD: "#527d96" } },   // a dentist's or nurse's scrubs: V neck, short sleeves, a chest pocket
+  // the operating room (added for «الليزك»): the surgeon in blue scrubs and a theatre cap (add face.mask: "surgical", front and side), the patient in a disposable gown and cap
+  surgeon: { top: "tshirt", vneck: true, pocket: true, hat: "orcap", feet: "shoes", colors: { shirt: "#4f86b8", shirtD: "#35628d", pants: "#4f86b8", pantsD: "#35628d", hat: "#7fc0d2", hatD: "#4d90a5", shoes: "#f1efe8", glove: "#5aa7d8", gloveD: "#2f78a8", gloveL: "#a9d6f0" } },
+  patient: { top: "sweater", hat: "orcap", feet: "socks", colors: { shirt: "#8fc6dc", shirtD: "#5f9ab4", pants: "#8fc6dc", pantsD: "#5f9ab4", hat: "#9fd3e2", hatD: "#63a3b8", socks: "#e9f2f4" } },
   // London, 1952: the man in an overcoat and bowler; the policeman in a dark coat and helmet (the coat is the lab coat in wool colours)
   londoner: { top: "shirt", tie: true, over: "labcoat", hat: "bowler", feet: "shoes", colors: { coat: "#4a463f", coatD: "#2f2c27", shirt: "#e8e4d8", shirtD: "#c3bda8", tie: "#5a2e2e", pants: "#35332f", pantsD: "#22201d", hat: "#2b2926", hatD: "#171614" } },
   bobby:  { top: "shirt", tie: true, over: "labcoat", closed: true, hat: "bobby", feet: "boots", colors: { coat: "#262d3c", coatD: "#171c28", shirt: "#dfe3e6", shirtD: "#b9c0c6", tie: "#1c2230", pants: "#222836", pantsD: "#151a25", hat: "#222a3a", hatD: "#141925" } },
@@ -145,7 +148,7 @@ function pShade(pts, ws, col, s, k) {
 // palm 24 long, 16 wide at the wrist and 21 across the knuckles; fingers index 17 · middle 19 · ring 18 · little 14 in three
 // tapering joints (45 / 30 / 25 %), each finger thinner at the tip with a nail; the thumb grows out of the palm's heel.
 function pHand(w, ang, kind, side, s, colors, palm) {
-  var c = colors || PSN, ca = Math.cos(ang), sa = Math.sin(ang);
+  var c = colors || PSN, ca = Math.cos(ang), sa = Math.sin(ang); if (c.glove) c = Object.assign({}, c, { skin: c.glove, skinD: c.gloveD || c.glove, skinL: c.gloveL || "#fff" });   // thin gloves: colours glove, gloveD, gloveL
   function P(x, y) { y *= side; return [w[0] + (x * ca - y * sa) * s, w[1] + (x * sa + y * ca) * s]; }
   // per finger: [spread angle (deg), curl 0..1]; then the thumb: [angle, curl]
   var F = { open: [[-15, 0], [-5, .02], [5, .04], [15, .06], [-60, 0]], relaxed: [[-7, .32], [-2, .38], [3, .44], [8, .52], [-36, .15]],
@@ -552,6 +555,15 @@ function pHat(kind, c, side) {
     for (i = -15; i <= 15; i += 5) rib += '<path d="M' + i + ' -21.5 Q' + (i * 1.04) + ' -31 ' + (i * .55) + ' -38.5" stroke="' + c.hatD + '" stroke-width=".9" fill="none" opacity=".8"/>';
     return '<path d="M-21 -14 C-23 -33 -11 -42 0 -42 C11 -42 23 -33 21 -14 Z" fill="' + c.hat + '"' + st + '/>' +
       '<path d="M-21.6 -11 Q0 -8.4 21.6 -11 L21.2 -21.5 Q0 -18.8 -21.2 -21.5 Z" fill="' + c.hatD + '"' + st + '/>' + rib + '<path d="M-15 -27 C-12 -35 -6 -39 0 -40" stroke="#fff" stroke-width="2.2" fill="none" opacity=".35" stroke-linecap="round"/>';
+  }
+  if (kind === "orcap") {   // a disposable operating-room cap (bouffant): a gathered elastic edge low on the brow and nape, soft puffed pleats (added for «الليزك», after photos of an eye theatre)
+    var pl = "", a, e = side ? [[21, -16], [12, -19], [2, -16], [-6, -8], [-13, 4], [-22, 11]] : [[-22, -5], [-19, -15], [-10, -19.5], [0, -20.5], [10, -19.5], [19, -15], [22, -5]];
+    var dome = side ? [[21, -16], [24.5, -27], [16, -39], [1, -45], [-17, -41], [-30, -28], [-33, -9], [-28, 8], [-22, 11], [-13, 4], [-6, -8], [2, -16], [12, -19]]
+                    : [[-22, -5], [-28, -16], [-28, -32], [-17, -44], [0, -48], [17, -44], [28, -32], [28, -16], [22, -5], [19, -15], [10, -19.5], [0, -20.5], [-10, -19.5], [-19, -15]];
+    for (a = 0; a < e.length; a++) { var q = e[a], cx = side ? -4 : 0, cy = side ? -30 : -36, k = .55 + (a % 2) * .16; pl += pLine([q, [q[0] + (cx - q[0]) * k * .5 + (a % 2 ? 2 : -2), q[1] + (cy - q[1]) * k * .55], [q[0] + (cx - q[0]) * k, q[1] + (cy - q[1]) * k]], c.hatD, 1.1, ' opacity=".85"');
+      if (a) { var m = [(e[a - 1][0] + q[0]) / 2, (e[a - 1][1] + q[1]) / 2]; pl += pLine([m, [m[0] + (cx - m[0]) * .2, m[1] + (cy - m[1]) * .22]], c.hatD, .9, ' opacity=".7"'); } }
+    return '<path d="' + pPath(dome, true) + '" fill="' + c.hat + '"' + st + '/>' + pl + pLine(e, c.hatD, 3.4) + pLine(e, INK, 1.1, ' stroke-dasharray="1.2 2.6" opacity=".7"') +
+      '<path d="' + (side ? "M-20 -36 C-12 -42 0 -42 8 -40" : "M-19 -34 C-14 -42 -6 -45 2 -45") + '" stroke="#fff" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"/>';
   }
   return "";
 }
@@ -1109,6 +1121,8 @@ function personSide0(o) {
     scream: '<path d="M16.6 10.4 Q23.8 9.4 24.2 12.6 Q23.6 22.4 17.4 21 Z" fill="#4a1a16" stroke="' + FK + '" stroke-width="1.5"/><path d="M17.4 11.2 L23.4 10.8 L23.4 12.8 L17.6 13.2 Z" fill="#fff"/>',
     yawn: '<path d="M18 12.8 Q23.6 12 23.6 14.8 Q23 20.6 18.6 19.4 Z" fill="#5a2a22" stroke="' + FK + '" stroke-width="1.5"/>' };
   h += M[mo] || M.neutral;
+  if (fc.mask === "surgical") h += '<path d="M7 5 Q2 1 -2.6 -4.6 M8 21 Q2 16 -4.6 9.4" stroke="#e9eef0" stroke-width="1.5" fill="none"/><path d="' + pPath([[20.6, 1.4], [25.6, 4.4], [29, 9], [27.4, 16], [23.4, 24.6], [17, 28.2], [9.6, 25], [6, 14], [8.4, 4.6], [14, 2.2]], true) + '" fill="' + (fc.maskC || "#8fc3cf") + '" stroke="' + INK + '" stroke-width="1.6" stroke-linejoin="round"/>' +   // the surgical mask in profile: over the nose, under the chin, pleats, loops to the ear
+    pLine([[7.4, 9.6], [17, 9], [28.2, 11]], "#5f97a6", 1.2) + pLine([[7.4, 15], [17, 15.4], [27, 17]], "#5f97a6", 1.2) + pLine([[9, 20.4], [17, 21.4], [24.6, 22]], "#5f97a6", 1.2) + pLine([[13, 3.4], [20.6, 2.6], [26, 5.6]], "#f4fafb", 1.6);
   h += pHat(OF.hat, c, true);
   if (TP.baby) h = pBabySide(fc, c);
   var TS2 = TP.head, ax = -6, ay = 15, tr2 = tilt * Math.PI / 180;   // o.toon: the head grows from where the jaw meets the neck

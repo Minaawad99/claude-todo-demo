@@ -111,7 +111,8 @@ PERSON.front({ ..., outfit: { top: "shirt", tie: true, over: "labcoat", hat: nul
   pocket, scrub trousers; added for a dental clinic ad), `suit` (a two-button jacket with notched lapels, a pocket square and a
   tie, or `bow: true` for a bow tie; weddings, offices; added for «الرصاصة اللي بتفضل جواك»), `robe` and `womanRobe` (a terry
   bathrobe with a shawl collar and a tied belt, bare shins, slippers; added for «الدش المولع»), `egypt` (an ancient Egyptian: a
-  pleated kilt over a linen tunic and a beaded broad collar, front view). See them all, front and side: `videos/person-demo/outfits.html`.
+  pleated kilt over a linen tunic and a beaded broad collar, front view), `surgeon` (blue scrubs, a disposable theatre cap, thin
+  gloves; add `face: { mask: "surgical" }`) and `patient` (a light-blue long-sleeved gown and the same cap; added for «الليزك»). See them all, front and side: `videos/person-demo/outfits.html`.
 - **A woman** (added for «الليزر», approved by the user): `woman` (rose sweater, jeans) and `womanCasual` (T-shirt). The
   same joints; `hair: "long"` (wavy hair over the shoulders, a side parting, a fringe) and `fem: true` (lashes, tinted lips,
   blush, softer shoulders, a waist, the bust, wider hips and seat, front and side), which work with any outfit, e.g.
@@ -124,7 +125,7 @@ PERSON.front({ ..., outfit: { top: "shirt", tie: true, over: "labcoat", hat: nul
   and falls over the neck and shoulders to the chest, front and side. Colours `hijab`, `hijabD`, `hijabL`. Presets `doctorHijab`
   (white lab coat over a shirt, dusty-blue scarf) and `womanHijab` (sweater, beige scarf).
 - **London, 1952** (added for «هوا سام»): `londoner` (overcoat, tie, bowler) and `bobby` (policeman's dark coat and helmet).
-- **A mask** (front view): `face: { mask: "n95" }` (a moulded cup, nose clip, two straps) or `"surgical"` (pleats, ear loops); it turns with the head. `PERSON.mask(kind)` draws it alone (head units, face centre 0,0), for a mask still in the hands.
+- **A mask:** `face: { mask: "n95" }` (front view: a moulded cup, nose clip, two straps) or `"surgical"` (front and side: pleats, ear loops; colour `face.maskC`); it turns with the head. `PERSON.mask(kind)` draws it alone (head units, face centre 0,0), for a mask still in the hands.
 - **A bride and a groom** (added for «غشاء البكارة», `videos/hymen/`): `groom` (buttoned dark suit, notched lapels, bow tie, a flower and a
   pocket square) and `bride` (long-sleeved lace dress with a full skirt, white hijab, a crown and a sheer veil), front and side.
 - **Ages** (added for «منورين يا رجالة», `videos/hymen-reply/`), with any outfit, front view: `age: "old"` (grey receding hair,
@@ -143,7 +144,8 @@ PERSON.front({ ..., outfit: { top: "shirt", tie: true, over: "labcoat", hat: nul
     `knit` (a waistcoat), `cardigan`, `suspenders`;
   - `bow` (bow tie), `steth: true` (a stethoscope round the neck), `gown` (full skirt), `lace`, `veil`, `dress` (a child's tulle dress, its length);
   - `tie`, `epaulettes`, `vneck` and `pocket` (scrubs);
-  - `hat`: `hardhat`, `cap`, `pilot`, `bowler`, `bobby` (a London policeman's helmet), `helmet` (a cyclist's), `crown`, `bow` (a hair bow), `beanie` (a light knitted one);
+  - `hat`: `hardhat`, `cap`, `pilot`, `bowler`, `bobby` (a London policeman's helmet), `helmet` (a cyclist's), `crown`, `bow` (a hair bow), `beanie` (a light knitted one), `orcap` (a disposable theatre cap, front and side);
+  - `colors.glove`, `gloveD`, `gloveL`: thin gloves on both hands, any outfit;
   - `feet`: `socks`, `shoes`, `boots`;
   - `colors` for any of them (shirt, pants, tie, vest, coat, hat, shoes…).
 - **The time and place:** clothes match the setting too. Period clothes in a story, the right uniform for the job, the
@@ -286,6 +288,8 @@ drawn in front of the trunk. In front view a lifted leg takes the hips' cloth wi
 | `washArm` | front | standing, scrubs his chest, neck and arms in the shower (measured from a stock clip) | 3.8 s |
 | `holdElbow` | front | arms down, then one hand takes hold of the other forearm and he looks at it | 3.6 s |
 | `raiseHand` | front | one hand comes up beside the shoulder, the fist opens into a flat palm, the head tilts toward it | 3.5 s |
+| `rubEyes` | front | both hands come up and rub the closed eyes (Magnific footage 2827406). Put the fists on the eyes with `MOCAP.onHead` and a nudge up: `rub()` in `videos/lasik/sketch/panels.js` | 6.5 s |
+| `glassesOn` | front | an older man, a phone in one hand, puts his reading glasses on with the other (viewer-left arm; Magnific footage 10749600). `onHead` on that arm only: `reader()` in `videos/lasik/sketch/panels.js` | 4.8 s |
 
 Some examples named in this file live in an episode that is still on its own branch, not on `main`: `quit-smoking`
 (`claude/inspiring-hypatia-fkgpq9`), `gunshot` (`claude/youthful-hawking-h9z9d9`), `hymen` and `hymen-reply` (`claude/eloquent-gates-9mhve9`),
