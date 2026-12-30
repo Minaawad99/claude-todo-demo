@@ -41,13 +41,13 @@ a(L(4) + 0.3, 'pop', 0.25);
 lab(5, 0.15); lab(5, 0.55); lab(5, 1.0); cut(5, 2); a(Q(5, 2) + 0.4, 'tick', 0.2); a(Q(5, 3), 'pop', 0.3);   // wax, oil, colour; the insect and its name
 lab(6, 0.2); cut(6, 1, 2); a(Q(6, 2) + 0.65, 'plunk', 0.3, 0.8); a(Q(6, 3) + 0.1, 'drip', 0.3); a(Q(6, 3) + 0.6, 'pop', 0.25);   // the cactus, the colony, crushed
 a(L(7) + 0.4, 'pop', 0.25);
-cut(8, 1, 2, 3); a(L(8) + 0.25, 'wind', 0.1, 0.8); a(Q(8, 1), 'scrape', 0.3, 0.6); a(Q(8, 1) + 0.5, 'scrape', 0.25, 0.5); a(Q(8, 2), 'bubbles', 0.35, 1.1); rec(Q(8, 3), 'pour', 0.25, 0.4, 1.2);   // dried, ground, boiled, strained
+cut(8, 1, 2, 3); a(L(8) + 0.25, 'wind', 0.1, 0.8); a(Q(8, 1), 'scrape', 0.3, 0.6); a(Q(8, 1) + 0.5, 'scrape', 0.25, 0.5); a(Q(8, 2), 'fill', 0.28, 1.1); rec(Q(8, 3), 'pour', 0.25, 0.4, 1.2);   // dried, ground, boiled, strained
 for (let k = 0; k < 9; k++) a(Q(8, 4) + 0.15 + k * 0.14, 'tick', 0.12); ding(Q(8, 5) + 0.8);         // the insects pile up; 70,000
 for (let k = 0; k < 3; k++) a(L(9) + 0.45 + k * 0.3, 'pop', 0.22); cut(9, 1); paper(Q(9, 1) + 0.1); a(Q(9, 2) + 0.2, 'ping', 0.2); a(Q(9, 3) + 1.2, 'pop', 0.25);   // three names; the box
 a(L(10) + 0.25, 'pop', 0.25);
 scribble(L(11) + 0.5); cut(11, 1); a(Q(11, 1) + 0.2, 'squeeze', 0.18, 1.4); lab(11, Q(11, 2) - L(11) + 0.4); lab(11, Q(11, 2) - L(11) + 0.7); a(Q(11, 3) + 0.1, 'bump', 0.35);   // most people fine; the lips swell
 a(L(12) + 0.2, 'pop', 0.25); cut(12, 1); scribble(Q(12, 1) + 0.4);                                    // when? the fake
-a(L(13) + 0.1, 'bubbles', 0.2, 1.2); a(Q(13, 1) + 0.3, 'clink', 0.25); a(Q(13, 2) + 0.2, 'pop', 0.3); for (let k = 0; k < 10; k++) a(Q(13, 3) + 0.1 + k * 0.14, 'tick', 0.14); ding(Q(13, 3) + 1.55);   // the lab; ×370
+a(L(13) + 0.1, 'fizz', 0.2, 1.2); a(Q(13, 1) + 0.3, 'clink', 0.25); a(Q(13, 2) + 0.2, 'pop', 0.3); for (let k = 0; k < 10; k++) a(Q(13, 3) + 0.1 + k * 0.14, 'tick', 0.14); ding(Q(13, 3) + 1.55);   // the lab; ×370
 lab(14, 0.6); cut(14, 2); lab(14, Q(14, 2) - L(14) + 0.6); a(Q(14, 3) + 0.2, 'whoosh', 0.16); a(Q(14, 3) + 0.9, 'clink', 0.2); scribble(Q(14, 3) + 1.1); a(Q(14, 4) + 0.5, 'pop', 0.25);   // lead in the mineral; the stone taken out
 rec(L(15) + 1.4, 'swallow', 0.45, 0.9, 1.4); cut(15, 1, 2); a(Q(15, 1) + 0.6, 'clink', 0.15); a(Q(15, 3) + 0.05, 'tick', 0.2); a(Q(15, 3) + 0.5, 'tick', 0.2); a(Q(15, 2) + 0.1, 'bump', 0.25);   // a bite; bone; kidneys and brain
 rec(L(16) + 0.2, 'heartbeat', 0.35, 0, Math.min(5, D(16)));                                           // the baby

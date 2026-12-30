@@ -49,7 +49,7 @@ shot([6, 3], fly(W, [330, 400, 1.55], 1.7), function (u, d, t) { return pp() + f
 // 7 · how does it reach your lips?
 shot(7, fly([320, 330, 1.12], W, 1.5), function (u, d, t) { return pp() + flat(facePic(t, { red: 1, look: [0, .1] })) + qm(520, 700, at(u, .4, .4), 150); }, { tr: "fade" });
 // 8 · dried, ground, boiled, strained; half a kilo takes about 70,000 insects
-shot(8, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + flat(Z.tray({ x: 320, y: 560, s: 1.28 }) + Z.bug({ x: 190, y: 240, s: 2.3, sd: 6, bare: .1, n: 3.4 }) + grow(at(u, .25, .4), 476, 250, Z.bug({ x: 476, y: 250, s: 1.7, sd: 3, dry: 1, rot: 20 }))) + arr(310, 244, 380, 248, (u - .1) / .35); }, { tr: "fade" });
+shot(8, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + flat(Z.tray({ x: 320, y: 560, s: 1.28 }) + Z.bug({ x: 190, y: 240, s: 2.3, sd: 6, bare: .1, n: 3.4 }) + grow(at(u, .1, .3), 476, 250, Z.bug({ x: 476, y: 250, s: 1.7, sd: 3, dry: 1, rot: 20 }))) + arr(310, 244, 380, 248, (u - .05) / .25); }, { tr: "fade" });
 shot([8, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + flat(Z.mortar({ x: 300, y: 430, s: 2.3, k: .45, t: t })); }, { tr: "fade" });
 shot([8, 2], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + flat(Z.pot({ x: 320, y: 340, s: 1.02, t: t })); }, { tr: "fade" });
 shot([8, 3], fly([320, 420, 1.6], [320, 393, 1], 1.8), function (u, d, t) { return pp() + flat(POW) + chip("بودرة الكارمين", 320, 640, RED, at(u, .4, .35), 28); }, { tr: "fade" });
@@ -58,7 +58,7 @@ shot([8, 5], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + flat(PO
 // 9 · it is called carmine: that is the name on the box, with no word about an insect
 var CARDS = [["كارمين", 110], ["CI 75470", 320], ["E120", 530]];
 shot(9, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + flat(Z.bug({ x: 320, y: 190, s: 2.5, sd: 9, bare: .1, n: 4 }) + CARDS.map(function (q, i) { var k = at(u, .3 + i * .3, .4); return arr(320 + (q[1] - 320) * .45, 330, q[1], 430, k) + grow(k, q[1], 490, '<rect x="' + (q[1] - 95) + '" y="446" width="190" height="92" rx="8" fill="#fbf6ea" stroke="#2a2016" stroke-width="2.6"/>' + Z.txt(q[0], q[1], 504, 34, "#8b0a20", 0, "Noto Sans Arabic", 800)); }).join("") + Z.smear({ x: 110, y: 655, s: 1.28 })); }, { tr: "fade" });
-shot([9, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + flat(boxPic(at(u, .3, .5))); }, { tr: "fade" });
+shot([9, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + flat(boxPic(at(u, -.1, .35))); }, { tr: "fade" });
 shot([9, 2], fly(W, [330, 545, 1.55], 1.5), function (u, d, t) { return pp() + flat(boxPic(1)); });
 shot([9, 3], fly([330, 545, 1.55], W, 1.7), function (u, d, t) { return pp() + flat(boxPic(1)) + grow(at(u, 1, .5), 556, 660, flat(Z.bug({ x: 556, y: 650, s: 1.3, sd: 2, n: 2 }))) + qm(550, 180, at(u, 1.2, .4), 130); });
 // 10 · is it dangerous?
@@ -103,7 +103,7 @@ function ringP(t, k) { return Z.ringRub({ x: 10, y: 172, s: 1.56, t: t }); }
 shot(17, still(W[0], W[1], W[2]), function (u, d, t) { return pp() + flat(ringP(t)); }, { tr: "fade" });
 shot([17, 1], camPath(W, [[.7, 1.6, [370, 400, 1.6]]]), function (u, d, t) { return pp() + flat(ringP(t)) + lab(398, 354, 450, 240, "دبلة دهب", GOLD, at(u, .2, .5)) + lab(330, 384, 230, 270, "اسودّ", "#3b3438", at(u, 1.5, .5)); });
 shot([17, 2], still(370, 400, 1.6), function (u, d, t) { return pp() + flat(ringP(t)) + lab(330, 384, 230, 270, "اسودّ", "#3b3438", 1) + chip("رصاص؟", 440, 250, LEADC, at(u, .1, .35), 24); });
-shot([17, 3], fly([370, 400, 1.6], W, 1.5), function (u, d, t) { return pp() + flat(ringP(t)) + badge(160, 170, 84, 0, at(u, .1, .4)) + chip("إشاعة", 420, 170, RED, at(u, .7, .35), 40); });
+shot([17, 3], still(370, 400, 1.6), function (u, d, t) { return pp() + flat(ringP(t)) + badge(245, 232, 56, 0, at(u, 0, .3)) + chip("إشاعة", 440, 232, RED, at(u, .15, .3), 34); });
 shot([17, 4], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + flat(tubes(t)) + badge(180, 130, 66, 1, at(u, .3, .4)) + chip("المعمل بس", 400, 135, OLIVE, at(u, .5, .35), 38); }, { tr: "fade" });
 // 18 · the link in the bio (after second 60: the test on three episodes)
 function ringScene() { return flat(ringP(0)); }
@@ -125,8 +125,11 @@ shot([20, 4], holdFly(W, [330, 545, 1.5], .7, 1.6), function (u, d, t) { return 
 shot(21, fly([320, 393, .94], [320, 393, 1.1], 1.8), function (u, d, t) { return pp() + flat(Z.bug({ x: 320, y: 390, s: 4.6, sd: 2, n: 4, legs: 1 })); }, { tr: "fade" });
 shot([21, 1], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + eat(Math.min(1.25, .5 + u * .7)); }, { tr: "fade" });
 function yog(k) { return Z.yogurt({ x: 260, y: 560, s: 1.55 }) + grow(k, 520, 560, Z.lens(520, 560, 96, Z.bug({ x: 520, y: 560, s: 1.4, sd: 2 }), { handle: false })); }
-shot([21, 2], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + flat(yog(at(u, .5, .4))) + arr(430, 500, 350, 450, (u - .8) / .4); }, { tr: "fade" });
+shot([21, 2], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + flat(yog(at(u, .1, .35))) + arr(430, 500, 350, 450, (u - .4) / .3); }, { tr: "fade" });
 shot([21, 3], still(W[0], W[1], W[2]), function (u, d, t) { return pp() + flat(G('rotate(' + f(3 * Math.sin(t * 1.6)) + ' 240 640)', Z.lolly({ x: 240, y: 300, s: 1.7 })) + Z.jelly({ x: 420, y: 520, s: 2.1, rot: -14 }) + Z.jelly({ x: 520, y: 660, s: 1.8, rot: 24 })) + chip("E120", 460, 200, RED, at(u, .3, .35), 44); }, { tr: "fade" });
+
+// short first words: these pictures come in a quarter of a second early, inside the pause before the line
+[8, 13].forEach(function (i) { SH.forEach(function (q) { if (q.a === LN[i].start) q.a -= .25; }); });
 
 // ── the hook card: 608 × 660, a new picture every second or two ──
 SCENE.intro = function (svg, t, li) {
