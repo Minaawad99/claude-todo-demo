@@ -36,7 +36,16 @@ Photos are only measured, never shown or committed (`img/` is ignored by git).
 | الزبادي والحلويات | yog1–2, jel1–2 | Freepik 5811390, 8223609, 1526361, 136731734 |
 | فرشة الروج | stall1–2 | Freepik 18748983, 9680038 |
 
-Drawn without a photo of the exact thing, for want of one: the crushed insect, the box's list of ingredients (wording as on real boxes), the powder heap, small stones in rice, the swollen lips.
+Redrawn from the six photos the user sent on 30 December 2026 (`sketch/real.js`, outlines in `sketch/real-data.js`). Their licences are not confirmed: they are only measured, never shown in the video and never committed.
+
+| Panel | File in `img/` | What was measured |
+|---|---|---|
+| 9 الحشرة مفعوصة في الكف | u09-crushed | hand outline, the stain and where it is thick, place and size of 14 insects |
+| 13 كوم البودرة | u13-powder | outline of the heap, its lumps, the bright broken face |
+| 4 ضهر العلبة | u04-label | shape and angle of the carton, density of the print (colours and wording are our own) |
+| 15 الشفة الوارمة | u15-lips | outline of both lips and the gap, put on our woman's face |
+| 19 الزلطة في الرز | u19-rice | outline of the stone, place, size and angle of 49 grains |
+| 24 الدبلة على الروج | u24-ring | both hands, the three swatches, the ring |
 
 ## Movements
 
@@ -45,3 +54,8 @@ Drawn without a photo of the exact thing, for want of one: the crushed insect, t
 | حركة الروج على الشفايف والإيد | Freepik video 1733650, 2.2–11.4 s | measured point by point (`sketch/moves.js`) |
 | الخضّة والإيد على الصدر | `shockChest` in the shared kit | see `videos/_templates/people/README.md` |
 | الإيد بالأكل للبق | `eatSofa` in the shared kit | see `videos/_templates/people/README.md` |
+| الطحن في الهون | Freepik video 544863, 1.8–5.8 s | the pestle's path, tracked frame by frame (`REAL.grind`) |
+| تقليب الحلة | Freepik video 1561723, 1–7.9 s | the spoon's path and lean tracked at two heights; how deep its foot sits read by eye (`REAL.stir`) |
+| حك الدبلة على الروج | Freepik video 3482651, 3.6–5.3 s | a hand rubbing a lipstick on the back of the other hand (`REAL.rub`); the gold ring itself was not filmed |
+
+The bite in panel 20 plays `eatSofa`, with the wrist carried on the last few centimetres so the strawberry meets the lips. The crush (9) and the swelling (15) are not from films: no clip of either was found.
