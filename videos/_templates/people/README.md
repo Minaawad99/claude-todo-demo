@@ -111,7 +111,10 @@ PERSON.front({ ..., outfit: { top: "shirt", tie: true, over: "labcoat", hat: nul
   pocket, scrub trousers; added for a dental clinic ad), `suit` (a two-button jacket with notched lapels, a pocket square and a
   tie, or `bow: true` for a bow tie; weddings, offices; added for «الرصاصة اللي بتفضل جواك»), `robe` and `womanRobe` (a terry
   bathrobe with a shawl collar and a tied belt, bare shins, slippers; added for «الدش المولع»), `egypt` (an ancient Egyptian: a
-  pleated kilt over a linen tunic and a beaded broad collar, front view). See them all, front and side: `videos/person-demo/outfits.html`.
+  pleated kilt over a linen tunic and a beaded broad collar, front view), `surgeon` (a green surgical gown to the shin, tied cloth
+  cap, gloves) and `surgeonWhite` (the same in white), `frock` (a surgeon of the 1870s in a dark frock coat; `stains: true` = old
+  dried blood on it), all three added for «لبس الجرّاحين الأخضر». `gloves: true` works with any outfit; `face.mask` is `"surgical"`,
+  `"gauze"` (white cloth, 1910s) or `"n95"`. See them all, front and side: `videos/person-demo/outfits.html`.
 - **A woman** (added for «الليزر», approved by the user): `woman` (rose sweater, jeans) and `womanCasual` (T-shirt). The
   same joints; `hair: "long"` (wavy hair over the shoulders, a side parting, a fringe) and `fem: true` (lashes, tinted lips,
   blush, softer shoulders, a waist, the bust, wider hips and seat, front and side), which work with any outfit, e.g.

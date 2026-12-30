@@ -19,3 +19,26 @@ Link-in-bio test (after second 60): this is planned as episode 1 of 3.
 
 Voice: recorded by the user in Google AI Studio (Puck) from `style.txt`, one whole take, December 30 2026. Pauses capped at
 0.2 s; lines 5-7 were timed by hand in `raw-timing.json`.
+
+## Drawings (`sketch/`): photos looked at and measured only, never shown and never saved here
+
+| Drawing | Real pictures it was measured from |
+|---|---|
+| Surgeon: gown, cap, mask, gloves; the green theatre | Freepik/Magnific photos 116317-6510 (green gown and theatre), 1170-2202 (cap), 23-2147642802 (gloves) |
+| Round theatre lamp; tilted lamp | Freepik 289284-16862; 1073257-4500 |
+| Monitor, drip stand, drapes, theatre layout | Freepik 1170-2254; Commons, heart operation, Ion Chibzii (CC BY-SA 2.0) |
+| Operating field (simplified on purpose) | Commons, coronary bypass photo (public domain) |
+| Eye cut; cone cells | Freepik 1284-25743; 206049-9127 and 206049-9176 (labelled plates) |
+| Loudspeaker; ear | Freepik 392895-555734 and 1311569-1389; 53876-30580 and 114963-20410 |
+| Steam steriliser | Freepik 665346-50595 (door open), 665346-47016, 798657-10305 |
+| Old white theatre: table, enamel lamp, white tiles | Freepik 664057-1675 (Riga medicine museum); tile grid from Commons «First open heart surgery room» (CC0); white gowns from Eakins, «The Agnew Clinic», 1889 |
+| Spinach leaf; paint brush | Freepik 1680461-64; 58702-29729 |
+| Frock coat, wood hall | Eakins, «The Gross Clinic», 1875, and «The Agnew Clinic»; a 1904 fashion plate (Commons) |
+
+- No photo of a white American theatre of about 1910 could be opened from the session (Commons was rate-limited), so panel 15 is put
+  together from the museum and painting above. No portrait of Harry Sherman was found: he is drawn masked, not as a likeness.
+- The afterimage colour in panels 2, 4, 12 and 19 is an illustration. In the video the screen of line 6 is plain white with the dot only.
+
+## Movements
+
+None yet: the motion test comes after the drawings are approved.
