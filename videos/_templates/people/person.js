@@ -15,7 +15,7 @@
              or legs.over: 0 | 1 (that leg laid across the other), is drawn in front of the trunk; legs.foot: [deg, deg] turns a foot on its ankle;
              legs.art: [svg, svg] draws the episode's own foot there (ankle at 0,0, kit units)
      o.arms: [viewer-left arm, viewer-right arm], each {to: [x, y] wrist target in world coords | rel: [dx, dy] from the
-             shoulder in units, bend: ±1 (elbow side), hand: "open" | "relaxed" | "flat" | "fist" | "point" | "thumb",
+             shoulder in units, bend: ±1 (elbow side), hand: "open" | "relaxed" | "flat" | "fist" | "point" | "thumb" | "grip" (closed round a pole),
              rot: hand angle in deg (default: along the forearm), palm: true to show the palm}
      o.head: {tilt (deg), turn (-1..1, three-quarter turn), nod (0..1, chin to chest)}
      o.face: {eyes (0 closed .. 1 open, 1.25 wide), look [dx, dy] (-1..1), brows: "neutral" | "raised" | "worried" | "angry",
@@ -141,10 +141,29 @@ function pShade(pts, ws, col, s, k) {
   if (P.length < 2) return "";
   return '<path d="' + pPath(P, false) + '" stroke="' + col + '" stroke-width="' + f(Math.min.apply(null, ws) * .3) + '" fill="none" stroke-linecap="round" opacity="' + (k || .55) + '"/>';
 }
+// "grip": a fist closed round a pole that stands square to the hand (an umbrella's shaft, a broom, a mop). Draw the pole first, then the arm:
+// the four fingers wrap over it, stacked along it, knuckles outside, the thumb folded across the index. The pole sits at 17·s from the wrist.
+function pGrip(w, ang, side, s, c) {
+  var ca = Math.cos(ang), sa = Math.sin(ang), o = "", i;
+  function P(x, y) { y *= side; return [w[0] + (x * ca - y * sa) * s, w[1] + (x * sa + y * ca) * s]; }
+  function shp(a, fill, sw) { return '<path d="' + pPath(a.map(function (q) { return P(q[0], q[1]); }), true) + '" fill="' + fill + '" stroke="' + INK + '" stroke-width="' + f(sw * s) + '" stroke-linejoin="round"/>'; }
+  function ln(a, col, sw) { return '<path d="' + pPath(a.map(function (q) { return P(q[0], q[1]); }), false) + '" fill="none" stroke="' + col + '" stroke-width="' + f(sw * s) + '" stroke-linecap="round"/>'; }
+  o += shp([[-1, -7.5], [6, -10], [15, -12.4], [22, -11], [24, 0], [22, 11.4], [14, 12.6], [5, 10], [-1, 7.5]], c.skin, 2.2);
+  o += ln([[3, 7], [11, 9.6], [18, 9]], c.skinD, 1.1) + ln([[2, -2], [8, -4]], c.skinD, .8);
+  [[-12.6, 25.6], [-6.2, 27.4], [.3, 26.8], [6.6, 24.6]].forEach(function (q) {
+    var y = q[0], e = q[1], b = 6.3;
+    o += shp([[11.5, y + .6], [18, y - .2], [e - 2, y], [e, y + b * .5], [e - 2, y + b], [18, y + b + .2], [11.5, y + b - .6], [9.6, y + b * .5]], c.skin, 1.9);
+    o += ln([[13, y + 1.8], [19, y + 1.5], [e - 3, y + 1.9]], c.skinL, 1.3) + ln([[13, y + b - 1], [20, y + b - .9], [e - 3, y + b - 1.2]], c.skinD, 1) + ln([[20.4, y + 1.4], [21.2, y + b * .5], [20.4, y + b - 1.4]], c.skinD, .9);
+  });
+  o += shp([[0, -9.5], [6, -13.6], [13, -16], [20, -15.4], [23.4, -12.6], [21, -9.8], [14, -9.6], [8, -7.4], [3, -5]], c.skin, 2);
+  o += '<ellipse cx="' + f(P(20.4, -13)[0]) + '" cy="' + f(P(20.4, -13)[1]) + '" rx="' + f(2.6 * s) + '" ry="' + f(1.7 * s) + '" transform="rotate(' + f(ang * 180 / Math.PI + 12) + ' ' + f(P(20.4, -13)[0]) + ' ' + f(P(20.4, -13)[1]) + ')" fill="' + c.skinL + '" stroke="' + c.skinD + '" stroke-width="' + f(.7 * s) + '"/>' + ln([[12.6, -14], [13.2, -11.6]], c.skinD, .9);
+  return o;
+}
 // ── the hand: wrist point w, direction ang (radians, wrist → fingertips), side ±1 puts the thumb on one side ──
 // palm 24 long, 16 wide at the wrist and 21 across the knuckles; fingers index 17 · middle 19 · ring 18 · little 14 in three
 // tapering joints (45 / 30 / 25 %), each finger thinner at the tip with a nail; the thumb grows out of the palm's heel.
 function pHand(w, ang, kind, side, s, colors, palm) {
+  if (kind === "grip") return pGrip(w, ang, side, s, colors || PSN);
   var c = colors || PSN, ca = Math.cos(ang), sa = Math.sin(ang);
   function P(x, y) { y *= side; return [w[0] + (x * ca - y * sa) * s, w[1] + (x * sa + y * ca) * s]; }
   // per finger: [spread angle (deg), curl 0..1]; then the thumb: [angle, curl]
