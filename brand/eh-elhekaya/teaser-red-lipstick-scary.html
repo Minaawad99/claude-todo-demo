@@ -16,15 +16,17 @@
   .story .pill { top: 112px; } .story .h1 { top: 166px; } .story .h2 { top: 240px; } .story .box { top: 770px; }
   .vig, .top, .bot { position: absolute; left: 0; right: 0; }
   .vig { inset: 0; background: radial-gradient(ellipse at 50% 56%, #0000 34%, #12040acc 88%); }
-  .top { top: 0; height: 235px; background: linear-gradient(#160a10 0%, #160a10ee 55%, #160a1000); } .bot { bottom: 0; height: 130px; background: linear-gradient(#160a1000, #160a10ee 70%); }
-  .story .top { height: 385px; } .story .bot { height: 270px; }
+  .top { top: 0; height: 235px; background: linear-gradient(#160a10 0%, #160a10ee 55%, #160a1000); } .bot { bottom: 0; height: 165px; background: linear-gradient(#160a1000, #160a10f2 45%); }
+  .story .top { height: 385px; } .story .bot { height: 290px; }
+  .h3 { top: 553px; font-size: 34px; } .story .h3 { top: 738px; } .story .box { top: 792px; } .c .box { font-size: 29px; } body:not(.story) .box { top: 599px; padding: 4px 10px 8px; }
 </style></head><body><script>if (location.hash === '#story') document.body.className = 'story';</script>
 <div class="c"><svg id="art" viewBox="0 0 540 675"></svg>
   <div class="vig"></div><div class="top"></div><div class="bot"></div>
   <div class="pill">إيه الحكاية؟</div>
   <p class="t h1">على شفايفك <span class="y">حشرات!</span></p>
   <p class="t h2">لو لقيتي الكلمة دي على علبة الروج</p>
-  <div class="box">مطحونة، وبتبلعي منها كل يوم!</div>
+  <p class="t h3">مطحونة، <span class="y">وبتبلعي منها</span> كل يوم!</p>
+  <div class="box">خطر ولا لأ؟ <span style="color:#c4142a">الإجابة في الحلقة</span></div>
 </div>
 <script src="../../videos/_templates/people/person.js"></script>
 <script src="../../videos/_templates/people/skin-tile.js"></script>
@@ -46,5 +48,5 @@ var bugs = [[222, 452, .3, 60, 1], [262, 442, .25, -20, 2], [312, 450, .31, 130,
 document.getElementById('art').innerHTML = CLOSEUP.DEFS + RL.DEFS + RL.PDEFS +
   g(270, 440, .365, RL.woman({ t: 1, red: 1, brows: 'worried', browK: 1, wide: 1, smile: -.6, look: [.05, .5] })) +
   bugs.map(b => '<ellipse cx="' + (b[0] + 4) + '" cy="' + (b[1] + 7) + '" rx="' + 50 * b[2] + '" ry="' + 46 * b[2] + '" fill="#3a0a12" opacity=".4"/>' + RL.bug({ x: b[0], y: b[1], s: b[2], rot: b[3], sd: b[4], bare: .6, n: .5, legs: 1 })).join('') +
-  g(0, T ? 30 : 0, 1, RL.lens(104, 512, 94, '<g transform="translate(104 512) rotate(-3) scale(1) translate(' + -RL.CARM[0] + ' ' + -RL.CARM[1] + ')">' + RL.carton({ hi: 1 }) + '</g>', { ang: 140 }));
+  g(0, T ? 30 : 0, 1, RL.lens(98, 470, 88, '<g transform="translate(98 470) rotate(-3) scale(.94) translate(' + -RL.CARM[0] + ' ' + -RL.CARM[1] + ')">' + RL.carton({ hi: 1 }) + '</g>', { ang: 140 }));
 </script></body></html>
