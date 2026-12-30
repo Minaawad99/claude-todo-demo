@@ -1,5 +1,5 @@
 /* «إيه الحكاية؟» — the link-in-bio hook, fixed for every video in every skill (the user's rule after «مكبس الرموش»,
-   videos/lash-curler/, December 2026). In the middle of the script one line says
+   videos/lash-curler/, December 2026). After second 60 of the video (the user's rule, 30 December 2026) one line says
      «ولو عايز تعمل فيديوهات زي دي… دوس على اللينك اللي في البايو.»   (feminine when the script speaks to a woman:
      «ولو عايزة تعملي فيديوهات زي دي… دوسي على اللينك اللي في البايو.»)
    and the picture does exactly this: the explanation behind blurs and dims, a phone comes up in a hand showing the

@@ -33,10 +33,11 @@ the drawings with a halo so they read, and the Arabic caption with the English l
    - Keep one drawing module per episode, with states as options.
    - Send the user a review sheet of the key drawings and wait for their OK before the shots and the render.
    - Do all of this without being asked, in this skill's own style.
-2. **The link-in-bio hook in the middle of every script:**
+2. **The link-in-bio hook in every script, after second 60** (the user's fixed rule, December 30 2026; it replaces «in the middle»):
    - The line is «ولو عايز تعمل فيديوهات زي دي… دوس على اللينك اللي في البايو.» (feminine when the script speaks to a
      woman: «ولو عايزة تعملي… دوسي…»).
-   - Place it after the first big explanation, and come back to the topic on the next line.
+   - Place it at a pause between two scenes, past second 60, and come back to the story on the next line. Once the voice is
+     timed, check in `timing.js` that it starts at 60.0 s or later; if not, move it one gap later.
    - On screen: the drawing blurs, a hand raises a phone with the channel's profile, a finger taps «اللينك في البايو», then
      the blur clears. Use `LINKHOOK.frame()` from `videos/_templates/link-hook/hook.js`, with the canvas size `w`/`h`.
    - Add a whoosh in, a pop per tap and a whoosh out in `cues.js`.
@@ -137,7 +138,7 @@ description.
 - One second-person line of immersion («تخيّل إنك واقف على السطح، والأرض بتميل تحت رجلك…»).
 - The climax as three short beats with «…» and a whisper («…ونزلت.»), then the number of the dead, heavy and plain.
 - One strange survival fact, the rescue, the bitter callback, what changed after (the law), the Egyptian person.
-- **The mid-video bio line (always, the user's rule):** one line in the middle of the video, about 50–65% in, placed
+- **The bio line (always, the user's rule):** one line past second 60, in a long story about 50–65% in, placed
   right after a cliffhanger so nobody leaves: the line before it opens a question that the next scene answers (in
   Titanic it would sit right after «تخيّل إنك واقف على السطح، والأرض بتميل تحت رجلك…», before the ship breaks). Then
   the bio line, then straight back into the scene:
@@ -156,7 +157,7 @@ description.
 
 ## 1. Script → `videos/<slug>/script.txt`
 
-Put the link-in-bio line (box at the top) in the middle, at a pause between two hours of the story; the story
+Put the link-in-bio line (box at the top) after second 60, at a pause between two hours of the story; the story
 carries on in the next line. Follow section 0 line by line (open with `videos/titanic/script.txt` beside you). Casual Cairo Egyptian Arabic, calm
 and moving. Use «…» where the voice should pause. Numbers as words; verify every fact and tell the user which were
 checked. Humanizer pass, one copy-ready code block, commit.

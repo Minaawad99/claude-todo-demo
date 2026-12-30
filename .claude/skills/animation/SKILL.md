@@ -28,10 +28,11 @@ the drawings with a halo so they read, and the Arabic caption with the English l
    - Keep one drawing module per episode, with states as options.
    - Send the user a review sheet of the key drawings and wait for their OK before the shots and the render.
    - Do all of this without being asked, in this skill's own style.
-2. **The link-in-bio hook in the middle of every script:**
+2. **The link-in-bio hook in every script, after second 60** (the user's fixed rule, December 30 2026; it replaces «in the middle»):
    - The line is «ولو عايز تعمل فيديوهات زي دي… دوس على اللينك اللي في البايو.» (feminine when the script speaks to a
      woman: «ولو عايزة تعملي… دوسي…»).
-   - Place it after the first big explanation, and come back to the topic on the next line.
+   - Place it in the last gap before «يعني من الآخر…», usually right after «وناس كتير فاكرة… لأ.», and come back to the topic on
+     the next line. Once the voice is timed, check in `timing.js` that it starts at 60.0 s or later; if not, move it one gap later.
    - On screen: the drawing blurs, a hand raises a phone with the channel's profile, a finger taps «اللينك في البايو», then
      the blur clears. Use `LINKHOOK.frame()` from `videos/_templates/link-hook/hook.js`, with the canvas size `w`/`h`.
    - Add a whoosh in, a pop per tap and a whoosh out in `cues.js`.

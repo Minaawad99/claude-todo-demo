@@ -149,7 +149,7 @@ in the captions.
 
 Also fixed by the user: every video carries the line
 «ولو عايز تعمل فيديوهات زي دي… دوس على اللينك اللي في البايو.»
-in the middle of the script, after the first big explanation and before the problem/turn. Use the feminine form when the
+after second 60 (the user's fixed rule, December 30 2026), in the last gap before «يعني من الآخر…». Use the feminine form when the
 script speaks to a woman: «ولو عايزة تعملي فيديوهات زي دي… دوسي على اللينك اللي في البايو.» The next line goes back to the
 topic: «نرجع لـ…» or, in a story, the story simply carries on.
 

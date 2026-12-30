@@ -44,10 +44,11 @@ every episode.
    - Keep one drawing module per episode, with states as options.
    - Send the user a review sheet of the key drawings and wait for their OK before the shots and the render.
    - Do all of this without being asked, in this skill's own style.
-2. **The link-in-bio hook in the middle of every script:**
+2. **The link-in-bio hook in every script, after second 60** (the user's fixed rule, December 30 2026; it replaces «in the middle»):
    - The line is «ولو عايز تعمل فيديوهات زي دي… دوس على اللينك اللي في البايو.» (feminine when the script speaks to a
      woman: «ولو عايزة تعملي… دوسي…»).
-   - Place it after the first big explanation, and come back to the topic on the next line.
+   - Place it in the last gap before «يعني من الآخر…», usually right after «وناس كتير فاكرة… لأ.», and come back to the topic on
+     the next line. Once the voice is timed, check in `timing.js` that it starts at 60.0 s or later; if not, move it one gap later.
    - On screen: the drawing blurs, a hand raises a phone with the channel's profile, a finger taps «اللينك في البايو», then
      the blur clears. Use `LINKHOOK.frame()` from `videos/_templates/link-hook/hook.js`, with the canvas size `w`/`h`.
    - Add a whoosh in, a pop per tap and a whoosh out in `cues.js`.
@@ -101,9 +102,9 @@ Captions in short chunks: `"chunk": 3.5` in `CFG`, and `SPLIT` for any chunk ove
 2. **Promise:** «إيه الحكاية؟ هشرحهالك في دقيقة.»
 3. **Optional rule:** «قبل ما نشرح محتاجين نوضّح قاعدة صغيرة… خليك فاكرها.», with one law.
 4. **The steps:** each opens with a «طب…؟» question, then the answer, then a home analogy «زي…».
-   **In the middle, after the first full step:** the link-in-bio line (box at the top), then «نرجع لـ…» (reference: lines 13–14 of `videos/lash-curler/script.txt`).
 5. **«ونتيجة لإيه»:** what else drives it, and what changes it.
 6. **The myth:** «وناس كتير فاكرة إن… لأ.»
+   **Then, after second 60:** the link-in-bio line (box at the top), then «نرجع لـ…» (reference: lines 23–24 of `videos/lasik/script.txt`).
 7. **The recap:** «يعني من الآخر…» in 3–4 short clauses.
 8. **The odd fact:** «والأغرب…»
 9. **Sign-off:** «ودي كانت حكاية …»

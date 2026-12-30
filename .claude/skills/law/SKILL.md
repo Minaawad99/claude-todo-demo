@@ -32,10 +32,11 @@ the drawings with a halo so they read, and the Arabic caption with the English l
    - Keep one drawing module per episode, with states as options.
    - Send the user a review sheet of the key drawings and wait for their OK before the shots and the render.
    - Do all of this without being asked, in this skill's own style.
-2. **The link-in-bio hook in the middle of every script:**
+2. **The link-in-bio hook in every script, after second 60** (the user's fixed rule, December 30 2026; it replaces «in the middle»):
    - The line is «ولو عايز تعمل فيديوهات زي دي… دوس على اللينك اللي في البايو.» (feminine when the script speaks to a
      woman: «ولو عايزة تعملي… دوسي…»).
-   - Place it after the first big explanation, and come back to the topic on the next line.
+   - Place it after the last «عشان كده» fix that comes past second 60, before «ومبروك عليك», and carry on with the build on the
+     next line. Once the voice is timed, check in `timing.js` that it starts at 60.0 s or later; if not, move it one gap later.
    - On screen: the drawing blurs, a hand raises a phone with the channel's profile, a finger taps «اللينك في البايو», then
      the blur clears. Use `LINKHOOK.frame()` from `videos/_templates/link-hook/hook.js`, with the canvas size `w`/`h`.
    - Add a whoosh in, a pop per tap and a whoosh out in `cues.js`.
@@ -109,9 +110,9 @@ the two you recommend and why (things Egyptians see every day, many problem → 
   - one line of finishing touches: «وكده فاضل عليك …، و…، و…»;
   - the payoff: «ومبروك عليك، عملت <the thing> بنفسك.»;
   - last line, exactly: «قولولنا، عايزين تعرفوا حكاية إيه المرة الجاية؟».
-- **The link-in-bio line in the middle** (the user's rule after «مكبس الرموش»; it replaces the old «no mid-video plug»):
-  «ولو عايز تعمل فيديوهات زي دي… دوس على اللينك اللي في البايو.» after one of the middle «عشان كده» fixes. The next line
-  carries on with the next «بس…». Stage it with `LINKHOOK.frame(scene, u, {w: 1080, h: 1920})`. No «إيه الحكاية؟ هشرحهالك في دقيقة.» line.
+- **The link-in-bio line after second 60** (the user's fixed rule, December 30 2026):
+  «ولو عايز تعمل فيديوهات زي دي… دوس على اللينك اللي في البايو.» after the last «عشان كده» fix past second 60, before the payoff. The next line
+  goes back to the build («والغريب إن…» or the finishing touches). Stage it with `LINKHOOK.frame(scene, u, {w: 1080, h: 1920})`. No «إيه الحكاية؟ هشرحهالك في دقيقة.» line.
 - Numbers the voice must say are written as words («خمسمية وات», «ستاشر في المية»).
 - Verify every fact (WebSearch), write `refs/SOURCES.md` with links, and leave out what can't be confirmed (say so there).
   Tell the user which facts are surprising and that they were checked.
