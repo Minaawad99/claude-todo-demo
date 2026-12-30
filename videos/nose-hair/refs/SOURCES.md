@@ -35,10 +35,13 @@ Looked at and measured only; none of these files is in the repo or in the video.
 | Skin and hair root in section | Gray 942 |
 | Fire bell | 10497402, 90126082 |
 | Roof tank | 21556361, 27968749, 415775001 |
-| Nail scissors | 32907125, 28289790, 27239454 |
+| Nose-hair scissors with rounded tips (panels 19, 21) | `photos/nose-scissors.jpg`, traced point by point: a real 9 cm pair. «Nose scissors» by Karl Horak, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Nose_scissors.jpg |
+| Window screen (panel 9) | `photos/fly-on-window-screen.jpg`: «Fly on insect net» by Jonas Bergsten, public domain, https://commons.wikimedia.org/wiki/File:Fly_on_insect_net_20060621_002.jpg ; mosquito on a screen, stock 21176051 and 20177928 |
+| Boil inside the nostril (panel 15) | Bakshi, «A Dangerous Furuncle Involving the Nasal Vestibule», Erciyes Med J 2019; 41(3): 347, CC BY-NC 4.0, https://www.jcpres.com/storage/upload/pdfs/EMJ-34654-IMAGE-BAKSHI.pdf (place, crust and pus at the nostril's rim); Mohamed-Yassin, «A red and swollen nose», Malays Fam Physician 2020, https://pmc.ncbi.nlm.nih.gov/articles/PMC7136680/ (red shiny swelling, pale head, crust). Photos of patients: linked, not copied here |
+| The Ig Nobel Prize of 2023 (panel 25) | the photo of the real box and of the printed note at the ceremony, https://gigazine.net/gsc_news/en/20230915-ig-nobel-prize-2023 (linked, not copied here): a long white paper box printed «Ig Cola ♥ Cola». That winners got a PDF to print and assemble, plus a ten-trillion Zimbabwe dollar note: https://neatorama.com/2023/09/15/Recycled-Spiders-and-Butt-scanning-Toilets-The-33rd-First-Annual-Ig-Nobel-Prize-Winners |
 | Rooftops behind the tanks, smoke, lungs | as in `videos/cairo-smog/refs/SOURCES.md` |
 
-Drawn without a photo of the thing itself: a boil inside a nostril, scissors with a rounded safety tip (the tip is added to the nail scissors above), a window screen, the prize (our own joke, not the real trophy).
+The two photos in `photos/` are free to share and are here with their credit; every other picture is only linked. In panel 25 the box, its words and the note follow the real ones; the stage and the two scientists are imagined (the 2023 ceremony was online).
 
 | Movement | Real video |
 |---|---|
@@ -47,3 +50,7 @@ Drawn without a photo of the thing itself: a boil inside a nostril, scissors wit
 | Sneeze: breath in, eyes shut, head drops | stock video of a man sneezing into a tissue; no tissue is drawn here |
 | Doctor's crossed arms, laughing on stage, worried hands | `_templates/people/mocap`: `crossNo`, `laughClasp`, `worryHands` |
 | Cilia, mucus, bacteria, nerve signal | no video; the cilia are slowed to about 3 beats a second so the stroke can be seen |
+
+## Sound
+
+Voice: Gemini `gemini-3.8-flash-tts`, Puck, `style.txt`. Sound effects only, no music (`cues.js`): the shared kit (`_templates/sketch/sfx/SOURCES.md`), «swallow» and «heartbeat» from `videos/choking/sfx/`, the rest synthesized by `audio/sfx.py`, the sneeze and the fire bell included.
