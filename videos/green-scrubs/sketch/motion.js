@@ -1,0 +1,9 @@
+// the motion test: node motion.js OUT.mp4 [workers] · node motion.js sheet.jpg "1.2,3.4,…" = stills at those seconds, six across
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
+(async () => { const out = process.argv[2], sheet = /\.(jpg|png)$/.test(out), dir = fs.mkdtempSync(path.join(path.dirname(path.resolve(out)), 'mo')), b = await chromium.launch(), t0 = Date.now();
+  const open = async () => { const pg = await b.newPage({ viewport: { width: 640, height: 840 }, deviceScaleFactor: sheet ? 1 : 1.5 }); pg.on('pageerror', e => console.log('ERR', e.message)); await pg.goto('file://' + __dirname + '/motion.html'); await pg.evaluate(() => document.fonts.ready); await pg.waitForTimeout(300); return pg; };
+  const p0 = await open(), total = await p0.evaluate(() => TOTAL), T = sheet ? process.argv[3].split(',').map(Number) : [...Array(Math.round(total * 30)).keys()].map(i => i / 30), W = Math.min(T.length, sheet ? 4 : +(process.argv[3] || 4)); let nx = 0;
+  await Promise.all([...Array(W).keys()].map(async w => { const pg = w ? await open() : p0; while (nx < T.length) { const i = nx++; await pg.evaluate(t => new Promise(r => { seek(t); requestAnimationFrame(() => r()); }), T[i]); await pg.screenshot({ path: dir + '/' + String(i).padStart(5, '0') + '.jpg', type: 'jpeg', quality: 92 }); } }));
+  await b.close(); const IN = ['-v', 'error', '-y', '-framerate', '30', '-i', dir + '/%05d.jpg'];
+  if (sheet) execFileSync('ffmpeg', [...IN, '-vf', `scale=420:-1,tile=6x${Math.ceil(T.length / 6)}`, '-frames:v', '1', out]); else execFileSync('ffmpeg', [...IN, '-c:v', 'libx264', '-crf', '19', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out]);
+  fs.rmSync(dir, { recursive: true }); console.log(T.length, 'frames', total + ' s, took', (Date.now() - t0) / 1000); })();

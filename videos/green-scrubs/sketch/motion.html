@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#eee5d0}svg{display:block}</style></head><body><svg id="s" xmlns="http://www.w3.org/2000/svg" width="640" height="840" viewBox="0 0 640 840"></svg>
+<script src="../../_templates/people/person.js"></script><script src="../../_templates/people/mocap/mocap.js"></script><script src="../../_templates/people/mocap/clips.js"></script>
+<script src="../../_templates/link-hook/hook.js"></script><script src="base.js"></script><script src="draw.js"></script>
+<script>
+// the motion test: the acted scenes one after another, on the review's card
+var Z = GS, C = Z.C; window.__t = 0; function panel() {}
+function lab() { return ""; }
+function chip(x, y, txt, col) { var w = txt.length * 14 + 30; return '<rect x="' + (x - w / 2) + '" y="' + (y - 22) + '" width="' + w + '" height="40" rx="8" fill="' + (col || "#2a2016") + '"/><text x="' + x + '" y="' + (y + 6) + '" text-anchor="middle" style="font:800 22px \'Noto Sans Arabic\';fill:#fbf8f1">' + txt + '</text>'; }
+</script><script src="panels.js"></script><script src="scenes.js"></script>
+<script>
+var LIST = [["hook1", 2.6, "إيديه مرفوعة"], ["hook2", 3.6, "بيتخض من الأشباح"], ["eye", 2.6, "الشبح جوه العين"], ["cones", 2.8, "خلية الأحمر بتتعب"], ["operate", 4.4, "بيخيّط الجرح"], ["team", 4, "أبيض… وبعدين أخضر"], ["glare", 2.8, "النور بيزغلل"], ["paint", 4.2, "بيدهن الأوضة"], ["steam", 2, "البخار"], ["frock", 3.4, "بيظبط البالطو"], ["bye", 3.4, "السلام"]];
+var GRID = ""; for (var g = 0; g <= 786; g += 32) GRID += '<path d="M0 ' + g + ' H640' + (g <= 640 ? ' M' + g + ' 0 V786' : '') + '" stroke="#ddd1b6" stroke-width="1"/>';
+function at(T) { var i = 0; while (i < LIST.length - 1 && T >= LIST[i][1]) { T -= LIST[i][1]; i++; } return [i, T]; }
+function seek(T) { var q = at(T), n = LIST[q[0]]; window.__t = q[1] + 1.3; var pre = PERSON; 
+  document.getElementById("s").innerHTML = Z.DEFS + '<rect width="640" height="840" fill="#eee5d0"/><clipPath id="mc"><rect width="640" height="786"/></clipPath><g clip-path="url(#mc)">' + GRID + SC[n[0]](q[1]) + '</g><path d="M40 786 H600" stroke="#2a2016" stroke-width="1.5"/><text x="320" y="822" text-anchor="middle" style="font:800 26px \'Noto Sans Arabic\';fill:#2a2016">' + n[2] + '</text>'; }
+var TOTAL = LIST.reduce(function (a, q) { return a + q[1]; }, 0); seek(0);
+</script></body></html>

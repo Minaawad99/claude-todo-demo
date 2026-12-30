@@ -39,7 +39,8 @@ var MOCAP = (function () {
   // head itself, so they touch it whatever the kit's proportions. o: what goes to PERSON.front(), p: pose(), w: 0..1 how much, d: [dx, dy] nudge out / down
   function onHead(o, p, w, d) { var J = PERSON.front(o).joints, s = o.s || 1; d = d || [0, 0]; return p.arms.map(function (a, i) { var sg = i ? 1 : -1, k = Array.isArray(w) ? w[i] : w, to = [J.head[0] + (p.h[i][0] + sg * d[0]) * s, J.head[1] + (p.h[i][1] + d[1]) * s], wr = J.wr[i];
     return Object.assign({}, a, { rel: null, front: true, to: [wr[0] + (to[0] - wr[0]) * k, wr[1] + (to[1] - wr[1]) * k] }); }); }
-  return { add: function (c) { C[c.name] = c.view === "front" ? neck(wrists(c)) : c; }, clip: function (n) { return C[n]; }, walk: walk, travel: travel, onHead: onHead,
+  return { add: function (c) { C[c.name] = c.view === "front" ? neck(c.raw ? c : wrists(c)) : c;   // raw: the arm was read off a clear picture, keep its quick wrist (a wave)
+    }, clip: function (n) { return C[n]; }, walk: walk, travel: travel, onHead: onHead,
     sway: function (name, t) { var d = C[name].dur, r = Math.min(.3, d / 4), s = 0; for (var i = -4; i <= 4; i++) { var u = (((t + r * i / 4) % (2 * d)) + 2 * d) % (2 * d); s += u < d ? u : 2 * d - u; } return s / 9; },
     pose: function (name, t, hands) { var c = C[name], p = mix(c.f, Math.max(0, Math.min(c.dur, t)) * c.fps); hands = hands || [];
       if (c.view === "side") { var q = { lean: p.lean, crank: p.crank, arms: p.a.map(function (a, i) { return { sh: a[0], el: a[1], hand: hands[i] || "relaxed" }; }) };

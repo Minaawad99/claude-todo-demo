@@ -39,6 +39,17 @@ Voice: recorded by the user in Google AI Studio (Puck) from `style.txt`, one who
   together from the museum and painting above. No portrait of Harry Sherman was found: he is drawn masked, not as a likeness.
 - The afterimage colour in panels 2, 4, 12 and 19 is an illustration. In the video the screen of line 6 is plain white with the dot only.
 
-## Movements
+## Movements (`sketch/scenes.js`): real people filmed, only measured, never shown and never saved here
 
-None yet: the motion test comes after the drawings are approved.
+| Scene | Measured from |
+|---|---|
+| Surgeon with his gloved hands up | Magnific footage 5972980, 10.9 to 13.7 s → `surgeonHandsUp` |
+| He jumps when the ghosts come | clip `frightRecoil` (already in the kit) |
+| He sews: the stitch hand goes up with the thread, about every six seconds | Magnific footage 1471186, both wrists' path from the shoulders, five a second (`SR`, `SL`) |
+| The glare: his hand goes up over his eyes | clip `foreheadHand`, the fingers set on the brow by hand |
+| Sherman paints the wall | Magnific footage 1271447, .1 to 3.1 s → `paintWall` |
+| The old surgeon straightens his coat | Magnific footage 2963963, 1.9 to 5.2 s → `holdLapels`, the hands raised to the lapels |
+| Goodbye | Magnific footage 4917610, .3 to 5.8 s → `waveHello` |
+
+Not measured from a video: the ghosts' floating, the steam, the tired cone, and the team standing still (breath, blinks). The ghosts on the gowns
+jump together because an afterimage moves with the eye. Motion test: `node motion.js OUT.mp4` in `sketch/` (stills: `node motion.js s.jpg "1,2.5"`).
