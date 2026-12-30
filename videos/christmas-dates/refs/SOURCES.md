@@ -36,3 +36,6 @@ The photos and videos are only measured, never shown, never committed (`img/` is
 | Page lifted from its corner | Magnific footage 45f98c0f-b040-51e8-bc65-1a38a585b5fe |
 | Gregory pulls the pages down | the arm of `openCurtain` (shared clip) |
 | Running after the train, rubbing the arms in the cold | `run`, `rubArmsCold` (shared clips) |
+
+## Sound
+Effects only, no music. Recorded clips from the shared kit `videos/_templates/sketch/sfx/` (Pixabay: paper flip, paper slide, pencil scribble, ding, clock ticking, space drone, ocean waves, wind gust); the rest is synthesized by `videos/audio/sfx.py`.

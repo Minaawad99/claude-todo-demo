@@ -46,7 +46,7 @@
     the words, the `hook.js` staging and the «نرجع لـ…» line after it stay the same. Client videos are not part of the test.
     - Place: the last gap before «يعني من الآخر…», usually right after «وناس كتير فاكرة… لأ.».
     - Once the voice is timed, check in `timing.js` that the line starts at 60.0 s or later; if not, move it one gap later.
-    - Tell the user which of the three the episode is, and add its folder name here. **Done so far (0 of 3):** none.
+    - Tell the user which of the three the episode is, and add its folder name here. **Done so far (1 of 3):** `christmas-dates` (the line starts at 73.5 s).
     - After the third, the old place applies again unless the user makes the new one the rule: ask, after comparing how many
       viewers are still watching at 30 and 60 seconds with the earlier episodes.
 - **The reference videos are the model for how anything is drawn, in every style and every skill:** before drawing any
