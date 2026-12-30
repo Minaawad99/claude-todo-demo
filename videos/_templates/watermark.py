@@ -10,6 +10,8 @@ top    the watermark's middle, in the page's own pixels (every template is a 360
 theme  "light": dark ink, for a light ground · "dark": cream with a soft shadow, for a dark ground · "scene": cream with a dark
        edge, for a full-screen picture that is sometimes light and sometimes dark
 cards  {element id: top}: while that full-page card shows (the sketch hook and summary), the watermark sits there instead
+under  {element id: gap}: the watermark is pushed down so it stays this far below that element while it shows (the ask box, which
+       grows with the summary card's slow push-in)
 text / handle: change only when the user asks. It never covers a face, a logo or a caption: move `top` instead.
 Pages with another clock than window.renderAt(t) call WATERMARK.at(seconds) on every frame.
 """
@@ -29,7 +31,9 @@ window.WATERMARK = (function () {
   d.firstChild.textContent = o.name; d.lastChild.textContent = o.handle; box.appendChild(d);
   function top() { for (var id in o.cards) { var e = document.getElementById(id); if (!e) continue; var c = getComputedStyle(e);
       if (c.display !== "none" && c.visibility !== "hidden" && +c.opacity > .5) return o.cards[id]; } return o.top; }
-  function at(t) { d.style.top = top() + "px"; d.style.transform = "translate(calc(-50%% + " + (40 * u * Math.sin(2 * Math.PI * t / 38)).toFixed(3) + "px), -50%%)"; }
+  function under(y) { var b = box.getBoundingClientRect(), k = W / b.width; for (var id in o.under) { var e = document.getElementById(id); if (!e || getComputedStyle(e).display === "none") continue;
+      var q = e.getBoundingClientRect(); if (q.height) y = Math.max(y, (q.bottom - b.top) * k + o.under[id]); } return y; }
+  function at(t) { d.style.top = under(top()) + "px"; d.style.transform = "translate(calc(-50%% + " + (40 * u * Math.sin(2 * Math.PI * t / 38)).toFixed(3) + "px), -50%%)"; }
   at(0);
   var r = window.renderAt; if (r) window.renderAt = function (t) { var v = r.apply(this, arguments); at(t); return v; };
   return { at: at, el: d };
@@ -38,8 +42,8 @@ window.WATERMARK = (function () {
 """
 
 
-def apply(html, top, theme="light", cards=None, name=NAME, handle=HANDLE):
+def apply(html, top, theme="light", cards=None, under=None, name=NAME, handle=HANDLE):
     c, op, sh = INK[theme]
-    js = JS % json.dumps({"top": top, "cards": cards or {}, "color": c, "op": op, "shadow": sh, "name": name, "handle": handle}, ensure_ascii=False)
+    js = JS % json.dumps({"top": top, "cards": cards or {}, "under": under or {}, "color": c, "op": op, "shadow": sh, "name": name, "handle": handle}, ensure_ascii=False)
     i = html.rfind("</body>")
     return html[:i] + js + html[i:] if i >= 0 else html + js

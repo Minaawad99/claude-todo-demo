@@ -93,7 +93,7 @@ and fix them.
 ## 1. Script → `videos/<slug>/script.txt`
 
 **Length:** about 25–27 lines and 230–260 words (the faster «الليزر» pace: 238 words came out 1:25 after tightening).
-Captions in short chunks: `"chunk": 3.5` in `CFG`, and `SPLIT` for any chunk over 4 words.
+Captions in short chunks: `"chunk": 3.5` in `CFG`, and `SPLIT` for any chunk over 4 words. Add `"snap": True` so a chunk after a comma or a full stop starts exactly where the narrator starts again (reads `voice.wav`; first used in `videos/gunshot/`).
 
 **The fixed spine:**
 1. **Hook:** a fact from the viewer's own life, then its contradiction, spoken to «you», over 2–3 lines. These lines are
@@ -138,19 +138,30 @@ python3 ../tools/tts.py script.txt style.txt voice-raw.wav --voice Puck --model 
 upbeat creator talking to a friend, quick and punchy, very short breaths between sentences, a lift on every «طب…؟».
 Measured on the user's reference (the gastric-bypass «طب إزاي؟» video): about 157 words a minute, median pause 0.17 s;
 the speed you feel comes from the tiny pauses and the short caption cards, not from talking faster. The style text, with
-the topic, the person spoken to and the key words filled in (`style.txt`):
+the topic and the person spoken to filled in (`style.txt`). No Arabic words in it: in «الصوابع» two takes read its list of key words
+aloud in the middle of the script:
 
 ```
-Speak in casual Egyptian Arabic (Cairo dialect), like a young, upbeat science creator explaining to a friend <topic>. Energetic and clear, friendly peer more than lecturer, with a quick, punchy rhythm of about 160 words per minute. Keep pauses between sentences very short, just a quick breath, so each sentence flows into the next; never stop at commas. Every question that starts with "طب" gets a quick upward lift, then the answer follows right away. Stress key words like <word>, <word>, <word>. Make the opening line intriguing and the question "إيه الحكاية؟" playful. Never use Modern Standard Arabic pronunciation; pronounce ق as a glottal stop like Cairenes.
+Speak in casual Egyptian Arabic (Cairo dialect), like a young, upbeat science creator explaining to a friend <topic>. Energetic and clear, friendly peer more than lecturer, with a quick, punchy rhythm of about 160 words per minute, and exactly that one speed from the first word to the last: no sentence is read faster or slower than the one before it, the line about the link in the bio included. Keep pauses between sentences very short, just a quick breath, so each sentence flows into the next; never stop at commas. Keep exactly the same voice, pitch, energy, pace and Cairo accent from the first word to the very last one: the last sentence sounds as bright and playful as the first, and the voice never drops, calms down or turns formal in the middle. Every question gets a quick upward lift, then the answer follows right away. Stress the key word of each sentence. Make the opening line intriguing and the short question after the hook playful. Never use Modern Standard Arabic pronunciation; the letter qaf in everyday words is a glottal stop, the way Cairenes say it. Read only the script below, word for word, and add nothing.
 ```
 
 - **Who is spoken to:** when the topic's audience is mostly women (laser, beauty, pregnancy…), write the script in the
   feminine (عملتي، إنتي، محتاجة، بتستني، بشرتك) and add to the style «explaining to a female friend (he addresses her in
   the feminine: …)». The narrator stays the male Puck voice (the user's choice). Draw the person as the kit's woman
   (`outfit: "woman"` / `"womanCasual"`).
+- **One speed from the first line to the last** (after «غشاء البكارة»: the user heard the narrator speed up in the middle).
+  The style text had asked for the link line as «a quick friendly aside, a little lower and faster»; the reader sped up by
+  30 % two lines before it and stayed fast for 34 seconds. Never ask for a faster or slower line anywhere in the style
+  text; ask for a warmer tone instead. `map_timing.py` ends with the speed check (`videos/audio/pace.py`, about 1 s). On
+  `PACE: FAIL` make another take and put in only the bad lines from it, cut in the pauses, with the level and the tone of
+  the neighbouring lines compared, before anything is drawn on the voice.
 - **Tightening:** `tighten.py --max 0.2` (not 0.3), then `map_timing.py … --max 0.2`. Never speed the voice up.
+- **One voice from start to end, checked before anything is built on it** (the user heard it in «الصوابع»: the pitch fell from
+  170 to about 120 Hz at second 24): `python3 ../tools/voice_check.py voice-raw.wav`. On DRIFT record two more takes and keep the
+  steadiest; never render on a drifting voice.
 - **Check the take** by transcribing it (Gemini `gemini-3.5-flash` with the audio inline works when the whisper models
-  are missing) and compare it with the script line by line.
+  are missing) and compare it with the script line by line. A take can open with a minute of invented talk made from the
+  style text and only then read the script: cut that part off, or make another take.
 
 **When the free quota is gone** (HTTP 429, it resets about 10:00 Cairo time): don't retry. Give the user the script and
 the style above in two code blocks for Google AI Studio. Settings: Single-speaker, Puck, Temperature 1, WAV.
@@ -372,6 +383,9 @@ and check that the inset doesn't hide a face or a hand. Then commit and send it.
   - never a separate Facebook description, and nothing for the user to Edit there after publishing;
   - a short question to pin as a comment, different from the caption's;
   - in both: no emojis, and never a request for a like, a share, a save, a tag or a vote.
+- **Closed captions, every video:** `python3 videos/tools/srt.py videos/<slug>` writes `captions-ar.srt` and `captions-en.srt` from the
+  script, timing.js and en.txt; send them with the video. Facebook counts only uploaded captions (Edit → Captions → Upload), not the text
+  burned into the picture; YouTube takes them under Subtitles.
 - **YouTube Shorts:** one title ending in `#shorts` and a two-line description.
 
 **Posting steps.** Remind the user briefly how to post:

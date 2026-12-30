@@ -9,12 +9,13 @@ episode.py sets:
         The shared person kit ../../_templates/people/person.js is always loaded first (the user's rule: every person is drawn with it)
         optional: "intro_lines" (how many hook lines before the promise), "promise", "summary", "cta" (line indexes)
         optional: "chunk": about how many words per caption chunk (default 5.5; 3.5 gives the «طب إزاي؟» short-cut pace)
+        optional: "snap": True starts a chunk after a comma or a full stop where the narrator really starts again (needs ../voice.wav)
   K   = {line: {word: "o" | "b" | "g" | "u" | "gr" | "o u"}}   key words in the caption / hook:
         o orange (action, danger, heat, numbers) · b blue (water, air, cold, the technical term) · g olive (the named part)
         u underline · gr grey (a line that carries on in the next shot). Words must match the caption text exactly.
   CAPTEXT = {line: "text"}    what the caption shows when it differs from the spoken line (digits: «100,000 فولت»)
   SPLIT   = {line: "part one | part two"}   where to break a line into caption chunks (default: at ، … . ؟ and every ~6 words)
-  AT      = {line: [seconds, …]}               the exact start of chunk 2, 3… in voice.wav (default: shared out by text length, which drifts on numbers written in digits)
+  AT      = {line: [seconds, …]}               the exact start of chunk 2, 3… in voice.wav (default: shared out by text length, which drifts on numbers written in digits); or {line: {chunk: seconds}} for only some chunks (0 = the first)
 
 ../en.txt (required, the user's fixed rule): the English subtitle of each script line, one per line, *key words* starred,
   `|` between chunks to match SPLIT. It shows under every caption chunk, the hook and the promise (../../_templates/en_subs.py).
@@ -68,9 +69,10 @@ def chunks_of(i):
     for p in parts:
         res.append({"f": round(pos / max(1, total), 4), "h": words_html(p, K.get(i, {}))})
         pos += len(" ".join(p)) + 1
-    if i in AT:   # the real start of chunks 2, 3… heard in the voice
-        a, b = TIMES[i]["start"], TIMES[i]["end"]; assert len(AT[i]) == len(res) - 1, ("AT and SPLIT differ in line", i)
-        for r, x in zip(res[1:], AT[i]): r["f"] = round((x - a) / (b - a), 4)
+    if i in AT:   # the real start of chunks heard in the voice: a list for chunks 2, 3… or {chunk: seconds} for some of them
+        a, b, at = TIMES[i]["start"], TIMES[i]["end"], AT[i]
+        if not isinstance(at, dict): assert len(at) == len(res) - 1, ("AT and SPLIT differ in line", i); at = dict(enumerate(at, 1))
+        for c, x in at.items(): res[c]["f"] = round((x - a) / (b - a), 4)
     if EN:   # the English for each chunk, under it; its *key words* take the colour of the chunk's first Arabic key word
         kc = [next((K.get(i, {})[w] for w in p if w in K.get(i, {})), None) for p in parts]
         for r, h in zip(res, en_subs.chunks(EN[i], [r["f"] for r in res], kc)): r["h"] += h
@@ -82,6 +84,40 @@ for i, ks in K.items():
         if w not in shown: print("keyword not found in line", i, repr(w))
 
 caps = [chunks_of(i) for i in range(n)]
+
+def snap():
+    """CFG["snap"] = True: a caption chunk that follows a comma, a full stop or «…» starts exactly where the narrator starts again
+    after the pause (found in ../voice.wav); the chunks between two pauses share the time by their length."""
+    import wave, numpy as np
+    w = wave.open(os.path.join(HERE, "../voice.wav")); sr = w.getframerate(); x = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768; w.close()
+    T = json.loads(re.search(r"= (\{.*\});", open(os.path.join(HERE, "../timing.js"), encoding="utf-8").read(), re.S).group(1))["lines"]
+    h = sr // 100; db = np.array([20 * np.log10(np.sqrt((x[k:k + h] ** 2).mean()) + 1e-6) for k in range(0, len(x) - h, h)])
+    for i, cs in enumerate(caps):
+        a, b = T[i]["start"], T[i]["end"]; runs = []
+        if len(cs) < 2 or b - a < .5: continue
+        for k in range(int((a + .15) * 100), int((b - .1) * 100)):          # pauses inside the line; two with a click between them are one
+            if db[k] < -36: runs[-1:] = [[runs[-1][0], k + 1]] if runs and k - runs[-1][1] < 6 else runs[-1:] + [[k, k + 1]]
+        R = [(s / 100, e / 100) for s, e in runs if e - s >= 6]
+        J = [j for j in range(1, len(cs)) if re.sub(r"<span class=.?en.*|<[^>]+>", "", cs[j - 1]["h"], flags=re.S).strip().endswith(BREAK)]
+        best = {(0, 0): (0, [])}                                              # boundaries to pauses, in order, the nearest and longest win
+        for jn, j in enumerate(J):
+            pr, nx = a + (b - a) * cs[j]["f"], {}
+            for (_, r0), (c, got) in best.items():
+                for r in [None] + list(range(r0, len(R))):
+                    if r is None: k2, c2, g2 = (jn + 1, r0), c + .3, got
+                    else:
+                        d = abs((R[r][0] + R[r][1]) / 2 - pr)
+                        if d > .6: continue
+                        k2, c2, g2 = (jn + 1, r + 1), c + d - (R[r][1] - R[r][0]), got + [(j, R[r])]
+                    if k2 not in nx or c2 < nx[k2][0]: nx[k2] = (c2, g2)
+            best = nx
+        got = dict(min(best.values(), key=lambda v: v[0])[1]); marks = [0] + sorted(got) + [len(cs)]
+        F = [c["f"] for c in cs] + [1]; at = {0: a}
+        for m, q in zip(marks, marks[1:]):
+            s, e = (got[m][1] - .03 if m else a), (got[q][0] if q in got else b)
+            for j in range(m, q): at[j] = s + (e - s) * (F[j] - F[m]) / max(1e-6, F[q] - F[m])
+        for j, c in enumerate(cs): c["f"] = round((at[j] - a) / (b - a), 4)
+if CFG.get("snap") and os.path.exists(os.path.join(HERE, "../voice.wav")): snap()
 hook = []
 for i in range(intro_lines):
     ws, pos, row = lines[i].split(), 0, []
@@ -102,7 +138,7 @@ for k, v in [("/*TITLE*/", CFG.get("title", "")), ("/*CATEGORY*/", CFG.get("cate
              ("/*WATERMARK*/", ""), ("<!--PROMISE_EN-->", en_subs.html_line(EN[promise], "o") if EN and promise >= 0 else ""),
              ("/*LIBS*/", "".join('<script src="%s"></script>' % src for src in ["../../_templates/people/person.js", "../../_templates/people/mocap/mocap.js", "../../_templates/people/mocap/clips.js", "../../_templates/link-hook/hook.js"] + [l for l in CFG.get("libs", ["../../lib/geo.min.js"]) if "people/person.js" not in l and "link-hook" not in l])), ("/*DATA*/", "window.DATA = " + json.dumps(data, ensure_ascii=False) + ";")]:
     page = page.replace(k, v)
-if CFG.get("watermark") is not False: page = watermark.apply(page, top=445, theme="light", cards={"intro": 596, "outro": 612})   # between the rule and the caption
+if CFG.get("watermark") is not False: page = watermark.apply(page, top=445, theme="light", cards={"intro": 596, "outro": 612}, under={"ask": 11})   # between the rule and the caption
 open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(page)
 print("built: %d lines, %d caption chunks · hook lines 0-%d · promise %d · summary %d · ask %d"
       % (n, sum(len(c) for c in caps), intro_lines - 1, promise, summary, cta))
