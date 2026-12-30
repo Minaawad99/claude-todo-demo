@@ -25,7 +25,8 @@ The photos and videos are only measured, never shown, never committed (`img/` is
 | Tree, parcels | Wikimedia Commons, A1_Christmas_Tree_photo |
 | Felucca | Wikimedia Commons, Felucca_R02 |
 | Cairo | `videos/cairo-smog/` |
-| Wall-calendar page | no photo yet |
+| Wall-calendar page, boards | Al Jazeera, 27 December 2026, «النتائج الورقية… عادة مصرية تتوارى»: the printed sheet «الجمعة ٢٩ يناير ٢٠٢٧» (cells, Arabic-Indic figures, table), the calendar boards and pads of a Mohamed Ali Street printer |
+| Prayer times on the pages | computed for Cairo (dawn 19.5°, night 17.5°) |
 
 ## Movements
 | Movement | Real video |
@@ -33,4 +34,5 @@ The photos and videos are only measured, never shown, never committed (`img/` is
 | Waking up, yawn and stretch | `yawnStretch`, Magnific footage ba70bdcc-67c7-4303-a970-2ab1817b7077 |
 | Two men shake hands | `shakeHands`, Magnific footage 8cf1d964-d50f-508e-8ad1-dab2b08f00ef |
 | Page lifted from its corner | Magnific footage 45f98c0f-b040-51e8-bc65-1a38a585b5fe |
+| Gregory pulls the pages down | the arm of `openCurtain` (shared clip) |
 | Running after the train, rubbing the arms in the cold | `run`, `rubArmsCold` (shared clips) |
