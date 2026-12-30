@@ -1,7 +1,9 @@
 # لبس الجرّاحين الأخضر — sources
 
-Topic from https://www.instagram.com/reel/Dhfxj5HIm3L/ (@clinecahealth). Only its caption was read: the video file's host is
-blocked from the session. The pages below were read as search summaries, not opened.
+Topic from https://www.instagram.com/reel/Dhfxj5HIm3L/ (@clinecahealth). Watched in full (49 s; its words read off the
+burned-in captions). At the user's request the hook, lines 1-8, is that reel's hook put into Egyptian Arabic: surgeon in green,
+«ghosts», red ghost with a white dot on black for about 12 s with a 3-2-1, then a white screen with only a dot (about 6 s). Draw
+our own surgeon and our own ghost; never reuse its pictures. The pages below were read as search summaries, not opened.
 
 - Afterimage of red is blue-green, red cones adapted: snexplores.org/article/vision-eyes-see-color-afterimages; the exact
   mechanism (cones or ganglion cells) is still debated: Zaidi 2012 (PMC3562597), Witzel 2025 (Communications Psychology).
