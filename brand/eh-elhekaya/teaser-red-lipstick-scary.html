@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- Teaser posted before the episode: the scary version: insects on the lips; every word on it is true (carmine is made from crushed cochineal). Post 1080x1350; add #story for 1080x1920. -->
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Teaser: الروج الأحمر</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Noto+Sans+Arabic:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #000; }
+  .c { position: relative; width: 540px; height: 675px; overflow: hidden; background: radial-gradient(circle at 50% 58%, #8d1a30 0%, #4a1220 38%, #1b1219 78%); }
+  .story .c { height: 960px; }
+  svg { position: absolute; left: 0; top: 0; width: 540px; height: 675px; overflow: visible; }
+  .story svg { top: 145px; }
+  .t { position: absolute; left: 16px; right: 16px; margin: 0; text-align: center; font-family: 'Lalezar'; color: #fff; text-shadow: 0 3px 0 #0008, 0 4px 14px #000a; }
+  .y { color: #f2c230; }
+  .pill { position: absolute; left: 50%; transform: translateX(-50%); top: 12px; padding: 3px 24px 6px; border-radius: 22px; background: #1e2027e6; border: 1.5px solid #ffffff2e; font: 800 15px 'Noto Sans Arabic'; white-space: nowrap; color: #fff; }
+  .h1 { top: 62px; font-size: 58px; line-height: 1.05; } .h2 { top: 128px; font-size: 32px; }
+  .box { position: absolute; left: 46px; right: 46px; top: 600px; padding: 7px 10px 11px; border-radius: 16px; background: #fff; text-align: center; font: 27px 'Lalezar'; color: #1b1b1f; box-shadow: 0 6px 18px #0007; }
+  .story .pill { top: 112px; } .story .h1 { top: 166px; } .story .h2 { top: 240px; } .story .box { top: 770px; }
+  .vig, .top, .bot { position: absolute; left: 0; right: 0; }
+  .vig { inset: 0; background: radial-gradient(ellipse at 50% 56%, #0000 34%, #12040acc 88%); }
+  .top { top: 0; height: 235px; background: linear-gradient(#160a10 0%, #160a10ee 55%, #160a1000); } .bot { bottom: 0; height: 130px; background: linear-gradient(#160a1000, #160a10ee 70%); }
+  .story .top { height: 385px; } .story .bot { height: 270px; }
+</style></head><body><script>if (location.hash === '#story') document.body.className = 'story';</script>
+<div class="c"><svg id="art" viewBox="0 0 540 675"></svg>
+  <div class="vig"></div><div class="top"></div><div class="bot"></div>
+  <div class="pill">إيه الحكاية؟</div>
+  <p class="t h1">على شفايفك <span class="y">حشرات!</span></p>
+  <p class="t h2">لو لقيتي الكلمة دي على علبة الروج</p>
+  <div class="box">مطحونة، وبتبلعي منها كل يوم!</div>
+</div>
+<script src="../../videos/_templates/people/person.js"></script>
+<script src="../../videos/_templates/people/skin-tile.js"></script>
+<script src="../../videos/_templates/people/closeup.js"></script>
+<script src="../../videos/_templates/people/portrait/woman-data.js"></script>
+<script src="../../videos/_templates/people/portrait.js"></script>
+<script src="../../videos/red-lipstick/sketch/moves.js"></script>
+<script src="../../videos/red-lipstick/sketch/traces.js"></script>
+<script src="../../videos/red-lipstick/sketch/draw.js"></script>
+<script src="../../videos/red-lipstick/sketch/woman.js"></script>
+<script src="../../videos/red-lipstick/sketch/props.js"></script>
+<script src="../../videos/red-lipstick/sketch/real-data.js"></script>
+<script src="../../videos/red-lipstick/sketch/real.js"></script>
+<script>
+window.__t = 1;
+var T = document.body.className === 'story';
+var g = (x, y, s, i) => '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + i + '</g>';
+var bugs = [[222, 452, .3, 60, 1], [262, 442, .25, -20, 2], [312, 450, .31, 130, 3], [286, 476, .33, 15, 4], [244, 486, .25, -75, 5], [336, 494, .3, 80, 6], [368, 436, .37, 40, 7], [300, 520, .27, -40, 8], [396, 366, .3, 160, 9], [352, 392, .22, 100, 10], [178, 384, .27, -130, 11], [404, 452, .22, 20, 12], [372, 312, .2, 200, 13]];
+document.getElementById('art').innerHTML = CLOSEUP.DEFS + RL.DEFS + RL.PDEFS +
+  g(270, 440, .365, RL.woman({ t: 1, red: 1, brows: 'worried', browK: 1, wide: 1, smile: -.6, look: [.05, .5] })) +
+  bugs.map(b => '<ellipse cx="' + (b[0] + 4) + '" cy="' + (b[1] + 7) + '" rx="' + 50 * b[2] + '" ry="' + 46 * b[2] + '" fill="#3a0a12" opacity=".4"/>' + RL.bug({ x: b[0], y: b[1], s: b[2], rot: b[3], sd: b[4], bare: .6, n: .5, legs: 1 })).join('') +
+  g(0, T ? 30 : 0, 1, RL.lens(104, 512, 94, '<g transform="translate(104 512) rotate(-3) scale(1) translate(' + -RL.CARM[0] + ' ' + -RL.CARM[1] + ')">' + RL.carton({ hi: 1 }) + '</g>', { ang: 140 }));
+</script></body></html>
