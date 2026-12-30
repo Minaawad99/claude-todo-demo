@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- Teaser posted before the episode: the scary version: insects on the lips; every word on it is true (carmine is made from crushed cochineal). Post 1080x1350; add #story for 1080x1920. -->
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Teaser: الروج الأحمر</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Noto+Sans+Arabic:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #000; }
+  .c { position: relative; width: 540px; height: 675px; overflow: hidden; background: radial-gradient(circle at 50% 58%, #8d1a30 0%, #4a1220 38%, #1b1219 78%); }
+  .story .c { height: 960px; }
+  svg { position: absolute; left: 0; top: 0; width: 540px; height: 675px; overflow: visible; }
+  .story svg { top: 145px; }
+  .t { position: absolute; left: 16px; right: 16px; margin: 0; text-align: center; font-family: 'Lalezar'; color: #fff; text-shadow: 0 3px 0 #0008, 0 4px 14px #000a; }
+  .y { color: #f2c230; }
+  .pill { position: absolute; left: 50%; transform: translateX(-50%); top: 12px; padding: 3px 24px 6px; border-radius: 22px; background: #1e2027e6; border: 1.5px solid #ffffff2e; font: 800 15px 'Noto Sans Arabic'; white-space: nowrap; color: #fff; }
+  .h1 { top: 62px; font-size: 58px; line-height: 1.05; } .h2 { top: 128px; font-size: 32px; }
+  .box { position: absolute; left: 46px; right: 46px; top: 600px; padding: 7px 10px 11px; border-radius: 16px; background: #fff; text-align: center; font: 27px 'Lalezar'; color: #1b1b1f; box-shadow: 0 6px 18px #0007; }
+  .story .pill { top: 112px; } .story .h1 { top: 166px; } .story .h2 { top: 240px; } .story .box { top: 770px; }
+  .vig, .top, .bot { position: absolute; left: 0; right: 0; }
+  .vig { inset: 0; background: radial-gradient(ellipse at 50% 56%, #0000 34%, #12040acc 88%); }
+  .top { top: 0; height: 235px; background: linear-gradient(#160a10 0%, #160a10ee 55%, #160a1000); } .bot { bottom: 0; height: 165px; background: linear-gradient(#160a1000, #160a10f2 45%); }
+  .story .top { height: 385px; } .story .bot { height: 290px; }
+  .h3 { top: 553px; font-size: 34px; } .story .h3 { top: 738px; } .story .box { top: 792px; } .c .box { font-size: 29px; } body:not(.story) .box { top: 599px; padding: 4px 10px 8px; }
+  img { position: absolute; left: 0; top: -178px; width: 540px; } .story img { top: 0; }
+  .story svg { top: 0; } .vig { display: none; }
+</style></head><body><script>if (location.hash === '#story') document.body.className = 'story';</script>
+<div class="c"><img src="red-lipstick-scary-gemini-art.jpg"><svg id="art" viewBox="0 0 540 675"></svg>
+  <div class="vig"></div><div class="top"></div><div class="bot"></div>
+  <div class="pill">إيه الحكاية؟</div>
+  <p class="t h1">على شفايفك <span class="y">حشرات!</span></p>
+  <p class="t h2">لو لقيتي الكلمة دي على علبة الروج</p>
+  <p class="t h3">مطحونة، <span class="y">وبتبلعي منها</span> كل يوم!</p>
+  <div class="box">خطر ولا لأ؟ <span style="color:#c4142a">الإجابة في الحلقة</span></div>
+</div>
+<script src="../../videos/_templates/people/person.js"></script>
+<script src="../../videos/_templates/people/skin-tile.js"></script>
+<script src="../../videos/_templates/people/closeup.js"></script>
+<script src="../../videos/_templates/people/portrait/woman-data.js"></script>
+<script src="../../videos/_templates/people/portrait.js"></script>
+<script src="../../videos/red-lipstick/sketch/moves.js"></script>
+<script src="../../videos/red-lipstick/sketch/traces.js"></script>
+<script src="../../videos/red-lipstick/sketch/draw.js"></script>
+<script src="../../videos/red-lipstick/sketch/woman.js"></script>
+<script src="../../videos/red-lipstick/sketch/props.js"></script>
+<script src="../../videos/red-lipstick/sketch/real-data.js"></script>
+<script src="../../videos/red-lipstick/sketch/real.js"></script>
+<script>
+window.__t = 1;
+var T = document.body.className === 'story';
+var Y = T ? 652 : 474;
+document.getElementById('art').innerHTML = CLOSEUP.DEFS + RL.DEFS + RL.PDEFS +
+  RL.lens(78, Y, 74, '<g transform="translate(78 ' + Y + ') rotate(-3) scale(1.4) translate(' + (44 - RL.CARM[0]) + ' ' + -RL.CARM[1] + ')">' + RL.carton({ hi: 1 }) + '</g>', { ang: 140 });
+</script></body></html>
