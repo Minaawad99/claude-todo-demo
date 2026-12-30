@@ -44,7 +44,7 @@ function wlips(o) {
     s += clip(gap, te + soft(CR(g.ui), "#3a1214", 16, .8, "translate(0 -2)")); }
   s += coat(LAD.nude);
   if (red > 0) { var x1 = lerp(-214, 214, red), E = "M-300 -300H" + f(x1), i, id = "wl" + Math.round(red * 1e4) + (o.id || ""); for (i = 0; i <= 90; i++) E += "L" + f(x1 + 7 * Math.sin(i * .19) + 4 * Math.sin(i * .61 + 1) + (rnd(i + 5) - .5) * 7) + " " + f(-300 + i * 7); E += "H-300Z";
-    s += '<mask id="' + id + '" maskUnits="userSpaceOnUse" x="-320" y="-320" width="640" height="660"><path d="' + E + '" fill="#fff" filter="url(#cu_b1)"/></mask><g mask="url(#' + id + ')">' + coat(LAD.red) + path(U + L, null, "#8d071a", 2, .7) + "</g>"; }
+    s += '<mask id="' + id + '" visibility="visible" maskUnits="userSpaceOnUse" x="-320" y="-320" width="640" height="660"><path d="' + E + '" fill="#fff" filter="url(#cu_b1)"/></mask><g mask="url(#' + id + ')">' + coat(LAD.red) + path(U + L, null, "#8d071a", 2, .7) + "</g>"; }
   s += path(tap(g.ui, 4.4, { from: .3, to: .3 }), "#33070c", null, 0, .85) + (op > 5 ? path(tap(g.li, 3, { from: .2, to: .2 }), "#33070c", null, 0, .6) : "");
   s += path(tap(g.uo, 2.6, { from: .5, to: .5 }), red > .5 ? "#6d0412" : LINE, null, 0, .7) + path(tap(g.lo, 2.6, { from: .5, to: .5 }), red > .5 ? "#6d0412" : LINE, null, 0, .75);
   s += C.spot(g.uo[0][0] - 5, g.uo[0][1] + 2, 14, 10, "deep", .34) + C.spot(g.uo[10][0] + 5, g.uo[10][1] + 2, 14, 10, "deep", .34); return s; }

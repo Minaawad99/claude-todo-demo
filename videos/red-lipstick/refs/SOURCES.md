@@ -61,3 +61,6 @@ The woman seen close (panels 1, 2, 3, 15, 25; `sketch/woman.js`, `sketch/woman-d
 | حك الدبلة على الروج | Freepik video 3482651, 3.6–5.3 s | a hand rubbing a lipstick on the back of the other hand (`REAL.rub`); the gold ring itself was not filmed |
 
 The bite in panel 20 plays `eatSofa`, with the wrist carried on the last few centimetres so the strawberry meets the lips. The crush (9) and the swelling (15) are not from films: no clip of either was found.
+
+## Sounds
+Kit clips: `videos/_templates/sketch/sfx/SOURCES.md`. From «لو حد شرق قدامك»: px-swallow (Swallow then Breath, 437698), px-pour (Water Pouring Into Glass, greatnessdon 630898), px-heartbeat (Heartbeat Sound, Dragon Studio 372448), all Pixabay. The rest is synthesized by `videos/audio/sfx.py`. No music.

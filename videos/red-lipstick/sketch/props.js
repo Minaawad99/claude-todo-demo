@@ -8,7 +8,7 @@ var DEFS = "<defs>" + R.lg("rlWax", [[0, "#fff8e2"], [.4, "#f3dfae"], [1, "#c9a5
   R.rg("rlLolly", [[0, "#ff8d8d"], [.3, "#ee2433"], [.75, "#b00718"], [1, "#6d020d"]], .3, .24) + R.rg("rlYog", [[0, "#fff4f4"], [.5, "#fbc9d0"], [1, "#e091a0"]]) + "</defs>";
 function shadow(cx, cy, rx, ry, op) { return '<ellipse cx="' + f(cx) + '" cy="' + f(cy) + '" rx="' + f(rx) + '" ry="' + f(ry) + '" fill="url(#cu_bk)" opacity="' + (op || .5) + '"/>'; }
 function inP(P, x, y) { var c = false; for (var i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > y) !== (P[j][1] > y) && x < (P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) c = !c; return c; }
-function txt(s, x, y, z, col, an, ff, w, sp) { return '<text x="' + f(x) + '" y="' + f(y) + '" text-anchor="' + (an || "middle") + '" style="font:' + (w || 700) + " " + z + "px " + (ff || "Noto Sans") + ',sans-serif;fill:' + (col || INK) + (sp ? ";letter-spacing:" + sp + "px" : "") + '">' + s + "</text>"; }
+function txt(s, x, y, z, col, an, ff, w, sp) { return '<text' + (/[\u0600-\u06ff]/.test(s) ? "" : ' direction="ltr"') + ' x="' + f(x) + '" y="' + f(y) + '" text-anchor="' + (an || "middle") + '" style="font:' + (w || 700) + " " + z + "px " + (ff || "Noto Sans") + ',sans-serif;fill:' + (col || INK) + (sp ? ";letter-spacing:" + sp + "px" : "") + '">' + s + "</text>"; }
 
 // ── the prickly pear ── one pad: 200 wide, 280 tall, its foot at 0,0; bugs: white wax tufts on it; fruit on its top edge
 var PAD = [[-10, 0], [-26, -14], [-50, -44], [-76, -86], [-95, -136], [-100, -186], [-88, -232], [-58, -264], [-18, -280], [26, -278], [64, -260], [90, -224], [101, -176], [95, -126], [76, -80], [50, -42], [26, -14], [12, 0]];

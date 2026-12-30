@@ -78,7 +78,7 @@ function powder(o) {
 
 // ── 4 · the carton lying on its side, its back covered in small print ── 620 × 184, middle at 0,0; our own colours and wording. hi: the word marked
 var ING = [["INGREDIENTS: RICINUS COMMUNIS (CASTOR) SEED OIL, OCTYLDODECANOL,", 536], ["CANDELILLA CERA, OZOKERITE, CERA ALBA (BEESWAX), SILICA, LANOLIN,", 536], ["COPERNICIA CERIFERA (CARNAUBA) WAX, CAPRYLIC/CAPRIC TRIGLYCERIDE,", 536], ["TOCOPHEROL, ASCORBYL PALMITATE, PARFUM, BHT. [+/- MICA, TITANIUM", 536], null, ["CI 77492, CI 77499), RED 6 (CI 15850), RED 7 LAKE (CI 15850),", 520], ["RED 28 LAKE (CI 45410), YELLOW 5 LAKE (CI 19140)]", 420]];
-function ln(t, x, y, w, col, wt) { return '<text x="' + x + '" y="' + y + '" textLength="' + w + '" lengthAdjust="spacingAndGlyphs" style="font:' + (wt || 700) + " 15.5px 'Noto Sans',sans-serif;fill:" + (col || "#241318") + '">' + t + "</text>"; }
+function ln(t, x, y, w, col, wt) { return '<text direction="ltr" x="' + x + '" y="' + y + '" textLength="' + w + '" lengthAdjust="spacingAndGlyphs" style="font:' + (wt || 700) + " 15.5px 'Noto Sans',sans-serif;fill:" + (col || "#241318") + '">' + t + "</text>"; }
 R.CARM = [-23, 24];
 function carton(o) {
   o = o || {}; var s = "", i, top = "M-310 -92H310V92H-310Z", art = "";
@@ -102,7 +102,7 @@ var SW = [[[376, 505], [372, 418], [410, 318], [488, 238], [596, 206], [692, 214
 function swell(k) { // k 0..1 from her lips at rest to the photo's
   var g = {}; ["uo", "lo", "ui", "li"].forEach(function (n, r) { g[n] = SW[r].map(function (q, i) { var b = R.restLips()[n][i]; return [lerp(b[0], (q[0] - 685) * .7, k), lerp(b[1], (q[1] - 517) * (q[1] < 517 ? .5 : .72) + 40, k)]; }); }); return g; }
 function swollen(o) {
-  o = o || {}; var k = o.k == null ? 1 : o.k, sh = swell(k), g = {}, s = R.woman({ hair: false, eyes: false, neck: o.neck, shape: sh, red: 0, teeth: false }), i, P = function (A, B, u, v) { var a = at(A, u), b = at(B, u); return [lerp(a[0], b[0], v), lerp(a[1], b[1], v)]; }, U = function (u, v) { return P(g.uo, g.ui, u, v); }, d, l; ["uo", "lo", "ui", "li"].forEach(function (n) { g[n] = C.samp(sh[n], 4); }); d = CR(g.uo.concat(g.ui.slice().reverse()), true); l = CR(g.li.concat(g.lo.slice().reverse()), true);
+  o = o || {}; var k = o.k == null ? 1 : o.k, sh = swell(k), g = {}, s = R.woman(Object.assign({ hair: false, eyes: false, neck: o.neck, shape: sh, red: 0, teeth: false }, o.face || {})), i, P = function (A, B, u, v) { var a = at(A, u), b = at(B, u); return [lerp(a[0], b[0], v), lerp(a[1], b[1], v)]; }, U = function (u, v) { return P(g.uo, g.ui, u, v); }, d, l; ["uo", "lo", "ui", "li"].forEach(function (n) { g[n] = C.samp(sh[n], 4); }); d = CR(g.uo.concat(g.ui.slice().reverse()), true); l = CR(g.li.concat(g.lo.slice().reverse()), true);
   // red, stretched skin round it
   var halo = soft(CR(g.uo), "#e0474a", 60, .5 * k, "translate(-6 -10)") + soft(CR(g.lo), "#e0474a", 34, .3 * k, "translate(0 8)");
   s += '<g style="mix-blend-mode:multiply">' + halo + "</g>";
@@ -164,5 +164,5 @@ function ringRub(o) {
 
 // ── the real movements put on the mortar and the pot ──
 R.grind = function (t) { return R.play(REAL.grind, REAL.fps, t); }; R.stir = function (t) { return R.play(REAL.stir, REAL.fps, t); };
-Object.assign(R, { palm: palm, powder: powder, carton: carton, swollen: swollen, riceClose: riceClose, ringRub: ringRub });
+Object.assign(R, { palm: palm, powder: powder, carton: carton, swollen: swollen, riceClose: riceClose, ringRub: ringRub, pebble: pebble });
 })(RL);
