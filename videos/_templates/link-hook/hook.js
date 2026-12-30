@@ -70,10 +70,10 @@
       b = at(u, 0, .6); up = at(u, .4, .9); fing = at(u, 1.3, .7);
       if (u > 2.0) { var tp = ((u - 2.0) % 1.1) / 1.1; press = tp < .2 ? tp / .2 : tp < .35 ? 1 : 0; tap = tp < .2 ? 0 : clamp((tp - .2) / .8); }
     }
-    var blurSd = 9 * w / 640, sharp = '<g>' + scene + '</g>', soft = '<g filter="url(#lkblur)" opacity="' + f(1 - .25 * b) + '">' + scene + '</g>';
+    var blurSd = 9 * w / 640, sharp = '<g>' + scene + '</g>', soft = '<g filter="url(#lkblur)" opacity="' + (1 - .25 * b).toFixed(3) + '">' + scene + '</g>';
     var out = DEFS.replace('stdDeviation="9"', 'stdDeviation="' + f(blurSd) + '"');
-    out += b < .02 ? sharp : b > .98 ? soft : '<g opacity="' + f(1 - b) + '">' + sharp + '</g><g opacity="' + f(b) + '">' + soft + '</g>';
-    out += '<rect x="0" y="0" width="' + w + '" height="' + h + '" fill="#000" opacity="' + f((o.dark ? .25 : .12) * b) + '"/>';
+    out += b < .02 ? sharp : b > .98 ? soft : '<g opacity="' + (1 - b).toFixed(3) + '">' + sharp + '</g><g opacity="' + b.toFixed(3) + '">' + soft + '</g>';
+    out += '<rect x="0" y="0" width="' + w + '" height="' + h + '" fill="#000" opacity="' + ((o.dark ? .25 : .12) * b).toFixed(3) + '"/>';
     if (up > .001) out += '<g transform="translate(' + f(w / 2) + ' ' + f(h / 2) + ') scale(' + f(s) + ') translate(-320 -393)" style="direction:ltr">' + hand(up, fing, tap, press, sleeve) + '</g>';
     return out;
   }

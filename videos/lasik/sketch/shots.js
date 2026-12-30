@@ -121,8 +121,10 @@ sc([21, 3], flies(W, [[21, 3, .45, 1.2, [448, 425, 1.22]]]), function (u, t) { r
 sc([21, 4], flies([320, 430, 1], [[21, 4, .3, 1.2, [330, 420, 1.16]]]), function (u, t) { return wearer(330, 800, 2.75, Math.min(4.7, .85 + u * 1.15)).svg + chip(176, 156, "بعد الـ40", Q.OR, KK(21, 4, .2)); });
 
 // ── 22 · the link in the bio, over the eye; 23 · back to your eye: the recap ──
-sc(22, still(320, 393, 1), function (u, t) { return LINKHOOK.frame(paper() + LZ.eye(320, 420, 1.02, { light: "ring" }), u, { phase: "in" }); });
-sc(23, flies(W, [[23, 1, -.2, .9, [320, 420, 1.2]]]), function (u, t) { return LINKHOOK.frame(paper() + LZ.eye(320, 420, 1.02, { light: "ring" }), u, { phase: "out" }); });
+// both shots draw the same phone at the same moment, so it never shows twice while one fades into the other
+function linkShot() { var v = window.__t - CS(23, 0); return LINKHOOK.frame(paper() + LZ.eye(320, 420, 1.02, { light: "ring" }), v < 0 ? T_(22, 0) : v, { phase: v < 0 ? "in" : "out" }); }
+sc(22, still(320, 393, 1), linkShot);
+sc(23, flies(W, [[23, 1, -.2, .9, [320, 420, 1.2]]]), linkShot);
 sc([23, 2], flies(W, [[23, 3, -.1, 1, [300, 420, 1.2]], [23, 4, -.1, .9, W]]), function (u, t) { var b = clamp(u / .5), l = sm(.5, 1.25, u) * (1 - KK(23, 4, .05, .75)), ab = LK(23, 3, .05, 1.2), uv = T_(23, 3) > .05 && T_(23, 4) < .02;
   return LZ.corneaCut(320, 440, 1, l > .016 ? { lift: l, abl: ab, uv: uv } : { bub: u < 1 ? lerp(.03, .999, b) : 0, cut: u < 1 && b >= 1 }) + okmark(320, 250, 2, KK(23, 4, .55, .3)); });
 hud([23, 2], [23, 5], function (u) { return '<g data-flat="1">' + chip(320, 60, "1 يفتح القشرة", Q.OR, (u / .3) * (T_(23, 3) > 0 ? 0 : 1), 24) + chip(320, 60, "2 ينحت تحتها", Q.VIO, T_(23, 4) > 0 ? 0 : KK(23, 3, 0, .3), 24) + chip(320, 60, "3 ترجع مكانها", Q.TEAL, KK(23, 4, 0, .3), 24) + "</g>"; });
