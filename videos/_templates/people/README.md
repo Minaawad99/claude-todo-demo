@@ -181,6 +181,36 @@ in its cartoon mode, never another way of drawing people:
   with `PERSON.sideHipY(o, floorY)`. Cartoon figures are shorter, so frame them smaller: the whole body in the shot,
   not a head and chest filling it.
 
+## Faces seen close (`portrait.js`): the user's fixed rule for every video, every skill (December 30 2026)
+
+Approved on «الروج الأحمر» after the first close-up face, built from a general template, came out ugly and frightening. Open
+`videos/red-lipstick/review-face.jpg` first: that is the level.
+
+**When:** any face big enough to read its eyes or lips. Whole bodies, and heads small in the picture, stay with `PERSON`.
+
+```html
+<script src="../_templates/people/skin-tile.js"></script>
+<script src="../_templates/people/closeup.js"></script>
+<script src="../_templates/people/portrait/woman-data.js"></script>
+<script src="../_templates/people/portrait.js"></script>   <!-- and CLOSEUP.DEFS once in the page's svg -->
+```
+
+`PORTRAIT.woman({t, red: 1, hair: "black", brows: "raised", wide: 1})` returns the head as svg text, the mouth 400 wide with its middle at 0,0; the
+other options are at the top of the file. Something held to the lips and painted by a measured stroke: `videos/red-lipstick/sketch/woman.js`.
+
+**What makes it look right, for any new face too:**
+1. **Measured, not made up.** The places of the eyes, nose and lips and the light on the skin are the mean of eleven real women's faces
+   (`portrait/measure.py`). The mean looks natural and is nobody in particular. Never trace one real person's face.
+2. **Shade models the face, not lines.** About eighteen tone regions, softly blurred. Lines only at the jaw, lids, nostril wings and lips; no wrinkles, no pores you can count.
+3. **Calm eyes.** The upper lid covers the top of the iris, the lower one touches it; lashes short; both highlights on the same side; brown, not yellow.
+4. **Lips of a real size** (about 0.47 as tall as wide), fine creases, one wet highlight. Teeth in one shaded row.
+5. **Hair strand by strand** in locks from the parting, with a sheen, and dark hair behind the neck so no paper shows through.
+6. **She is alive:** pass `t` and she blinks; lips move from measured clips.
+
+**A man, a child, an older person:** find at least eight front-view photos (eyes open, mouth closed), run `measure.py` without `--use` to see each photo's turn, smile and
+blink, then with `--use` and `--check`, look at `mean.png`, and save the result as `portrait/<who>-data.js` with a drawing function beside `woman()`. The
+photos stay out of the repo; list their numbers in the episode's `refs/SOURCES.md`.
+
 ## In each skill
 
 - **sketch («اسكتش»):** load it next to the sketch helpers. The cream paper, ink and accent colours stay. People in close-ups

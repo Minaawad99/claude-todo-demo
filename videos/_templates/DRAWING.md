@@ -21,6 +21,9 @@ section «The «البروتين» look» below says what makes it.
 body and people. Its shapes come from real photos and its people move from real videos; from now on things move from real
 videos too. Follow «From real photos and videos, step by step» below in every skill and every session.
 
+**The third locked reference, for faces seen close (the user's rule after «الروج الأحمر», December 30 2026):** `videos/red-lipstick/review-face.jpg`, drawn by
+`videos/_templates/people/portrait.js`. See «Faces seen close» in `videos/_templates/people/README.md`.
+
 Earlier examples of the same method are «مكبس الرموش»
 (`videos/lash-curler/sketch/draw.js`, `review-drawings.png`), «الولادة» (`videos/birth-sample/sketch/draw.js`) and «الليزر»
 (`videos/laser-hair/sketch/draw.js`).

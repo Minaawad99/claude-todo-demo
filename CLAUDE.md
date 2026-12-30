@@ -12,6 +12,12 @@
   and side view (walking, lying flat). No other way of drawing people. **The clothes change with every topic** (doctor's lab
   coat, worker's vest and hard hat, pilot's uniform, period clothes in a story): pick an `outfit` preset or build one, and add
   any missing outfit to the kit; the body, face and hands stay the same.
+- **Every face seen close, in every video, every skill and every session, is drawn like the woman of «الروج الأحمر», without being
+  asked** (the user's rule, December 30 2026: «ثبّت القاعدة بتاعة الرسم، لوحة الشخصيات دي، لكل الفيديوهات»; locked look
+  `videos/red-lipstick/review-face.jpg`): use the shared `videos/_templates/people/portrait.js` (`PORTRAIT.woman`: hair colour, brows,
+  wide eyes, blink, look, lips that talk, lipstick). A face it doesn't have yet (a man, a child, an older person) is measured from
+  at least eight real photos with `videos/_templates/people/portrait/measure.py` and added there; never a face made up from a template, never one real
+  person's own face. Whole bodies stay with the person kit. Details: «Faces seen close» in `videos/_templates/people/README.md`.
 - **People move from real videos, in every video, every skill and every session, without being asked** (the user's rule,
   December 22 2026): every acted gesture is measured from a real person filmed doing it and played on the person kit, never
   guessed. Use a clip already in `videos/_templates/people/mocap/clips.js`, or find a real video of the movement, measure it
