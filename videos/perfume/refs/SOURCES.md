@@ -35,10 +35,10 @@ Looked at and measured only: none of them is shown in the video or kept in this 
 | Stain on cloth and silk (18) | 260672-28295, 556462-688, 260672-24725, handkerchief 23-2149091386 |
 | Fridge (10) | 8353-7988 (traced), 259150-58050, 259150-58047, 1128930-270, 848676-4721 |
 | Bus seats, curtains, windows (11, 12) | 259348-10417, 473712-3840, 380164-180440, 637285-12282 |
+| Perfume jasmine, *Jasminum grandiflorum* (26) | iNaturalist photos 527022142 (the two flowers, traced), 284306477 (buds, leaves), 24291076, 754192002; the stock sites' «jasmine» was mock-orange, left out |
 | Map of Egypt (25) | outline: Natural Earth 1:10m (public domain); the Nile and Gharbia placed by latitude and longitude |
 
-**Not found yet, so not drawn:** the real perfume jasmine (*Jasminum grandiflorum*) and the real bergamot (*Citrus bergamia*). The stock
-sites sell other plants under those names (mock-orange 84443-84401, 176873-24450, 250813-26889; kaffir lime 1085021-59, 436608-2572, 42088-495).
+**Not found yet, so not drawn:** the real bergamot (*Citrus bergamia*). The stock sites sell kaffir lime under that name (1085021-59, 436608-2572, 42088-495).
 **Drawn without a photo of the exact thing:** the brown sun marks on the neck (22) follow the written description only (streaks where the
 perfume ran); the kettle, the jars, the mirror and the street wall are ordinary background props.
 

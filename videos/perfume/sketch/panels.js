@@ -28,3 +28,4 @@ panel("ومع الشمس ممكن يسيب بقع غامقة على رقبتك",
 panel("يعني من الآخر… واقفل الإزازة", PF.spots({ v: 1 }) + PF.bottle(572, 772, .46, { cap: 1 }));
 panel("ماتزوّدش… اللي حواليك شامينك", PF.crowd({}));
 panel("نص ياسمين عطور العالم تقريبًا من مصر", bg("#a9d3e4", "#4f8fae") + PF.egypt(30, 130, 1.05) + lab(341, 182, 540, 84, "الغربية", Q.RED));
+panel("الياسمين اللي في العطور", bg("#4d6f4a", "#13241a") + PF.each(16, function (i) { return PF.blur(PF.ell(640 * PF.rnd(i), 786 * PF.rnd(i + 30), 40 + 50 * PF.rnd(i + 9), 30 + 30 * PF.rnd(i + 5), i % 3 ? "#7fa65c" : "#d9e7a8"), 16, .28); }) + PF.g(PF.jasmine({}), "translate(-150 -8) scale(.86)"));
