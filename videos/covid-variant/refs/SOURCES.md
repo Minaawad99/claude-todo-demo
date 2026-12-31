@@ -64,3 +64,6 @@ Magnific stock videos; the number is the clip's id.
 | 27 | pain in the chest; dizziness | 3c320cb6; 461db5da | clips `chestPain`, `dizzy` |
 | for the shots | gasping, a hand to the chest | 82721e12 | clip `gaspChest` |
 
+
+## Voice
+The user's own recording from Google AI Studio (Gemini voice Puck, December 31 2026) of `script-tashkeel.txt` with `style.txt`: `voice-raw.wav`. Pauses cut to 0.2 s at most and the loudness evened out (within ±2.4 dB) in `voice.wav`; the speed is untouched. Checked line by line against `script.txt`: nothing added, nothing missing. Word times come from `videos/tools/align_words.py`.
