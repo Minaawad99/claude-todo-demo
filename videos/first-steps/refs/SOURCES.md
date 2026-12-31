@@ -15,3 +15,39 @@ and nothing is copied from it.
 | 21 | Wheeled walkers can delay walking; banned in Canada since 2004 | AAP HealthyChildren «Baby Walkers: A Dangerous Choice»; Wikipedia for the date | search extract |
 | 23 | See a doctor: not walking alone by 18 months, always on tiptoes, lost a skill | CDC 18-month milestones; patient.info «Delay in walking»; Leicestershire NHS red flags. WHO range for walking alone: 8.2–17.6 months | search extract |
 | 25 | 12–19 months: 2,368 steps and 17 falls an hour in free play | Adolph et al. 2012, PMC3591461 | full page |
+
+## Drawings: real photos measured (never shown, never saved in the repo)
+
+All from Magnific / Freepik stock previews; the number is the photo's id.
+
+| Drawing | Photos |
+|---|---|
+| The hook: the child in red dungarees held up by both hands, the grown-up's feet behind, the living room | 74855-12802 (main), 23-2149307063 |
+| The four feet close up, the child's leg and toes | 74855-12802, 236854-26421, 23-2149318278 |
+| The grown-up bending over the child, side view | 1339860-2366, 532405-1822, 495423-41420, 380164-219306 |
+| Holding at the ribs, both hands open round the chest | 380164-219306 and the other «father helping» photos |
+| A parent on one knee in front, arms out | 94120-9646, 23-2149307006 |
+| The child walking alone, arms up | 23-2149235206, 23-2149235207, 23-2149235209, 23-2149307007 |
+| The child from the side, face and hair | 23-2149318255, 23-2149318274, 23-2149318279, 23-2149318282 |
+| The child's profile (jaw set back behind the lips, short chin) and body from the side, measured after the user's note | faces 23-2148552466, 486502-5478; bodies 236854-26421, 23-2149318278, 67651-7532, 67651-7528 |
+| The wheeled walker: base ring, crossed tubes, tray | 530697-79561, 530697-79562, 240916-1556 |
+| The wooden puppet and the hand holding its strings | 495423-64940, 495423-64941, 495423-64985 |
+| The elbow: radius slipping out of the annular ligament | Wikimedia Commons: Gray331.png (public domain), «Elbow subluxation.svg» and «Elbow subluxation 2.svg» (CC BY-SA 4.0), «Nurse elbow hariadhi.svg» (CC BY 4.0); looked at, not copied |
+
+Drawn from general knowledge, not from a photo of their own: the bathroom scale, the calendar, the circus tent and the
+crowd, the examination room, the stacking rings and blocks. The maple leaf follows the outline of the official flag.
+
+## Movements: real videos measured with the mocap tools
+
+| Clip in `clips.js` | Used for | Magnific footage |
+|---|---|---|
+| `babyHeldUp`, `babyHeldUp2` | the hook, both hands held up | 5659657, 176518 |
+| `babyHeldSide` | «إنت اللي شايله», in front of the child | 1452294 |
+| `babySolo`, `babySoloBack` | walking alone, along the sofa from behind | 8156312, 2461861 |
+| `babyAtSofa`, `babyPullUp` | leaning on the sofa, pulling up | 10698278, 5548674 |
+| `babyCrawl` | crawling | 10725261 |
+| `balanceBeam` (already in the kit) | the rope walker | see the kit's README |
+| `walk` (already in the kit) | the grown-up's step on one leg | see the kit's README |
+
+Not measured from a video: the grown-up's bending and kneeling, the arms of the child walking alone (raised by hand to
+«high guard» over the measured sway), the fall. The sofa scene plays the measured steps from behind; the hands on the seat are placed by hand.

@@ -28,6 +28,8 @@ It is self-contained (its own helpers) and exposes `window.PERSON`:
 | `PERSON.handTap(tip, ang, s, o)` | a big close-up hand pointing and tapping (back of the hand, knuckles, creases, tendons, nails, sleeve cuff), fingertip on `tip` (added for «مكبس الرموش») |
 | `PERSON.handHold(rect, s, o)` | a hand holding a phone `{x0,y0,x1,y1}`: returns `{back, front}`, draw back, the phone, then front |
 | `PERSON.baby(o)` | an infant on its back seen from above (arms up by the head, frog legs, footed sleepsuit, sleeping face; `hat`, `flush`, `sweat`, `face.eyes`), added for «البطانية على الوش» |
+| `TODDLER.front/back/side(o)` (`toddler.js`, after `person.js`) | a **one-year-old drawn at close-up level**: round face with real eyes, hair strand by strand, five-toe feet, striped T-shirt and corduroy dungarees (ribs, stitching, buttons). Same poses and joints as `PERSON.front/side`, so every clip plays on it; `bare: 1` = nappy only (muscle views), `legs.tip: [0..1, 0..1]` = on tiptoe. Profile and body are measured on real one-year-olds: the lower lip sits behind the upper one, the chin behind both, the head is about a quarter of the height; keep them. Add `TODDLER.DEFS` once. From «أول خطوة» |
+| `GROWNUP.front/side(o)` (`grownup.js`, after `toddler.js`) | a **grown-up at the same close-up level**: shirt with collar, buttons, pocket and rolled sleeves, denim with twill, seams and turn-ups, hairy forearms with a watch, bare feet, beard hair by hair (`woman: true` for a mother, `coat: 1` for a doctor's white coat with a stethoscope, `noFeet: 1` when the feet are drawn apart). `gripFront/gripSide` = a hand closed round a child's hand, `holdRibs` = a hand round a child's ribs |
 | `PERSON.outfits` | the outfit presets (see «Clothes follow the topic») |
 | `PERSON.colors`, `PERSON.setInk(c)` | the palette (skin, hair, shirt, trousers, socks) and the outline colour, to match the skill's look |
 
@@ -237,6 +239,14 @@ drawn in front of the trunk. In front view a lifted leg takes the hips' cloth wi
 |---|---|---|---|
 | `putShoe` | side | crouched, both hands forward and down, putting a shoe on a child's foot (from «جزمة البيبي») | 3.6 s |
 | `babySteps` | front | a baby's wobbly steps, legs included (made with `--legs`; use with `age: "baby"`) | 2.8 s |
+| `babyHeldUp` | front | a one-year-old walking toward the camera with both hands held up high (with legs; Magnific footage 5659657) | 4.0 s |
+| `babyHeldUp2` | front | the same, another child, longer (with legs; Magnific footage 176518) | 6.6 s |
+| `babyHeldSide` | side | a one-year-old walking in profile, hanging by the raised hands, trunk leaning forward (Magnific footage 1452294) | 10 s |
+| `babySolo` | front | a first walk alone, arms up beside the shoulders ("high guard"), legs wide (with legs; Magnific footage 8156312) | 3.5 s |
+| `babySoloBack` | front (from behind) | the same seen from the back; play it with `TODDLER.back` (Magnific footage 2461861) | 3.3 s |
+| `babyAtSofa` | side | stands and shifts the weight while leaning on a sofa (Magnific footage 10698278) | 12.6 s |
+| `babyPullUp` | side | kneels at the sofa, then pulls up to standing (Magnific footage 5548674) | 4.7 s |
+| `babyCrawl` | side | crawls on hands and knees (Magnific footage 10725261) | 6.2 s |
 | `eatSofa` | front | seated, hand from the lap up to the mouth and back | 3.8 s |
 | `reachFridge` | side | walks up and reaches forward at chest height | 1.7 s |
 | `cough` | front | stands, a hand to the chest, the other to the mouth, bends into the cough | 4.2 s |
