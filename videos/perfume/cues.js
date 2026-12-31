@@ -49,7 +49,7 @@ const S = (i, c) => T[i].start + (T[i].end - T[i].start) * CH[i][c || 0];   // w
 const spritz = (t, g) => { a(t, 'tick', 0.2); a(t + 0.03, 'steam', g || 0.34, 0.5); };                 // the pump clicks, the mist hisses
 const tapw = (t, d, g) => rec(t, 'water-rush', g || 0.26, 3, d, 1.0, 'fill', 0.2);
 const rubs = (t, n) => { for (let k = 0; k < n; k++) a(t + k * 0.38, 'scrape', 0.14, 0.32); };           // two strokes a rub, 1.3 rubs a second as drawn
-spritz(0.08, 0.42); a(0.8, 'whoosh', 0.14); spritz(L(1) + D(1) * 0.5); a(S(2, 1) - 0.1, 'breath', 0.24, 1.8); a(L(2) + 1.75, 'pop', 0.24);   // the hook; the second spray; a breath in, nothing smelled
+spritz(0.08, 0.42); a(0.8, 'whoosh', 0.14); spritz(L(1) + 0.86); a(S(2, 1) - 0.1, 'breath', 0.24, 1.8); a(L(2) + 1.75, 'pop', 0.24);   // the hook; the second spray; a breath in, nothing smelled
 a(L(4) + 0.4, 'breath', 0.2, 1.3);                                                                     // up from the neck to the nose
 a(L(5) + 0.2, 'clink', 0.2); a(L(5) + 0.7, 'pop', 0.22); a(S(5, 1) + 0.05, 'pop', 0.26);                // the glass bottle, alcohol, oils
 a(L(6) + 0.2, 'fizz', 0.2, 1.2); a(S(6, 1) + 0.1, 'whoosh', 0.16); [0.3, 0.8, 1.3].forEach(k => a(S(6, 2) + k, 'pop', 0.16));   // alcohol gone; oil by oil
