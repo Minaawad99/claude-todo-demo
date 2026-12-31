@@ -51,3 +51,13 @@ The curve in panel 21 only shows the published shape: flat, a peak of 146 % on d
 | The tail's wave (1, 8) | Magnific clip 780749 |
 | Bread moving on the belt (9) | Magnific clips 7326433, 4198975 |
 | People (9, 16, 20, 23): `foreheadHand`, `shrugDoc`, `shrug`, `crossNo`, `worryHands`, `raiseHand` | measured clips in `videos/_templates/people/mocap/clips.js`, sources in its README. In `foreheadHand` the wrist is moved onto the forehead while the arm is up |
+
+| Shown in the video, not measured from a real clip | Why |
+|---|---|
+| The macrophage's arms closing (13) | no clear video of one swallowing a human sperm was found |
+| The mill's crank turning (15) | drawn from the photo, a plain steady turn |
+| The sperm circling inside the epididymis (8) | a slow turn to show them starting to move; no real video of the inside was found |
+
+The testosterone molecule (line 20) is the published structure: four rings, the double bond at C4, the oxygen on C3, the hydroxyl on C17, the two methyl groups.
+
+Sound: the kit clips in `videos/_templates/sketch/sfx/` (Pixabay, credits in its SOURCES.md: Paper Flipping, Paper Slide Short, Pencil on Paper Scribble 2, Minimal Ding SFX, Clock Ticking Down, Industrial Pulse Drone, Above Rushing Water) and effects made by `videos/audio/sfx.py`. No music.
