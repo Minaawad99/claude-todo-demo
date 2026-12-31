@@ -21,9 +21,9 @@ Looked at and measured only; none of these files is in the repo or in the video.
 
 | Drawing | Real picture |
 |---|---|
-| The hook: the man's face, hand and tweezers | 16084014 (proportions measured), 11633965, 8083932, 14269688, 6730399, 40740601 |
+| The hook: how the man holds the tweezers, squeezes one eye, shows his teeth | 16084014, 11633965, 8083932, 14269688, 6730399, 40740601. The man himself is the channel's own (the person kit); the close hand is the kit's big hand |
 | Nose from below, nostrils and hairs | 28710009, 173815-7673, 28475594, 3642215 |
-| Skin pores, lips, profile | 28123387, 25658810, 34915513 |
+| The face in profile | 28123387, 25658810, 34915513 (outline only; the skin is drawn plain) |
 | Eye with tears | stock videos «eye crying», «crying and blinking» |
 | Head profile, brain, trigeminal nerve | Gray 776 and 778 |
 | Tear gland | Gray 776 and 896 |
