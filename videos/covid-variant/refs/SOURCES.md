@@ -5,7 +5,7 @@ Checked on December 31 2026. WHO, CDC and the Egyptian news sites are blocked fr
 | Line | Fact | Source |
 |---|---|---|
 | 1, 8, 9 | PJ.2.1 (nickname «بيريجوف»), under monitoring since November 19 2026, share of sequences growing; 24 amino acid differences in the spike from its parent MC.10.1.7; stronger ACE2 binding than contemporary variants | WHO initial risk evaluation, November 19 2026: who.int/publications/m/item/risk-evaluation-for-sars-cov-2-variant-under-monitoring--pj.2.1 |
-| 5 | Not detected in Egypt | Health minister, December 28–30 2026: elwatannews.com/news/details/8426638 |
+| 5 | Not detected in Egypt | Health minister, December 28–30 2026: elwatannews.com/news/details/8426638 ; checked again on December 31 2026, still none: egypttelegraph.com/news/309889, cairomubasher.com/291069 |
 | 5 | No evidence of greater severity (data still limited); added global risk low, with low confidence | same WHO evaluation |
 | 10 | Neutralized in the lab by sera from people who had LP.8.1 and XFG adapted vaccines | same WHO evaluation |
 | 3, 14 | Flu and COVID-19 cannot be told apart by symptoms alone, a test is needed | cdc.gov/flu/about/flu-vs-covid19.html ; emro.who.int/health-topics/influenza/covid-19-and-influenza.html |
@@ -67,3 +67,7 @@ Magnific stock videos; the number is the clip's id.
 
 ## Voice
 The user's own recording from Google AI Studio (Gemini voice Puck, December 31 2026) of `script-tashkeel.txt` with `style.txt`: `voice-raw.wav`. Pauses cut to 0.2 s at most and the loudness evened out (within ±2.4 dB) in `voice.wav`; the speed is untouched. Checked line by line against `script.txt`: nothing added, nothing missing. Word times come from `videos/tools/align_words.py`.
+
+## Sounds
+
+No music. The recorded clips come from the shared kit and earlier episodes (`_templates/sketch/sfx/SOURCES.md`, `choking/refs/SOURCES.md`, `period/refs/SOURCES.md`): cough, heartbeat, exhale, siren, cow, squelch, drone, ding, paper, swipe, pencil. The rest is synthesized in `videos/audio/sfx.py`. Blowing the nose (4.4 s and 64.7 s) has no recording yet: two soft synthesized breaths stand in for it. A real one goes in `sfx/px-nose-blow.mp3` (about 1.2 s) and `cues.js` picks it up without a new render.
