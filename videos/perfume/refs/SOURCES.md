@@ -29,6 +29,7 @@ Looked at and measured only: none of them is shown in the video or kept in this 
 | Drawing (panels of `review-drawings.jpg`) | Real picture |
 |---|---|
 | The hook: neck, beard, shirt, hand and bottle (1, 4, 16, 22) | 495423-59168, 81262-1915, 495423-48686, 495423-94141, 392895-213492, 662251-2814 |
+| The nose in the hook (1, 4, 16, 22): the first photo cuts it off, so it is read off two close-ups | 53876-14958 (mirrored), 146667-9031 |
 | Back of the neck (14) | 171337-18982, 23-2148946214, 422891-22303 |
 | Inner elbow, forearm, wrist (19, 20, 21) | 495423-45129, 221128-1632, 43520-278, 116547-6108, 249974-22404 |
 | Volume knob (9) | 1232-3570, 56854-1595, 1026944-33790 |
