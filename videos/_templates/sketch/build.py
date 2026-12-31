@@ -98,7 +98,8 @@ def snap():
         for k in range(int((a + .15) * 100), int((b - .1) * 100)):          # pauses inside the line; two with a click between them are one
             if db[k] < -36: runs[-1:] = [[runs[-1][0], k + 1]] if runs and k - runs[-1][1] < 6 else runs[-1:] + [[k, k + 1]]
         R = [(s / 100, e / 100) for s, e in runs if e - s >= 6]
-        J = [j for j in range(1, len(cs)) if re.sub(r"<span class=.?en.*|<[^>]+>", "", cs[j - 1]["h"], flags=re.S).strip().endswith(BREAK)]
+        fx = AT.get(i, {}); fx = fx if isinstance(fx, dict) else dict(enumerate(fx, 1))                 # a start given in AT is exact: it wins over the pauses
+        J = [j for j in range(1, len(cs)) if j not in fx and re.sub(r"<span class=.?en.*|<[^>]+>", "", cs[j - 1]["h"], flags=re.S).strip().endswith(BREAK)]
         best = {(0, 0): (0, [])}                                              # boundaries to pauses, in order, the nearest and longest win
         for jn, j in enumerate(J):
             pr, nx = a + (b - a) * cs[j]["f"], {}
@@ -111,7 +112,7 @@ def snap():
                         k2, c2, g2 = (jn + 1, r + 1), c + d - (R[r][1] - R[r][0]), got + [(j, R[r])]
                     if k2 not in nx or c2 < nx[k2][0]: nx[k2] = (c2, g2)
             best = nx
-        got = dict(min(best.values(), key=lambda v: v[0])[1]); marks = [0] + sorted(got) + [len(cs)]
+        got = dict(min(best.values(), key=lambda v: v[0])[1]); got.update({j: (t, t + .03) for j, t in fx.items() if j}); marks = [0] + sorted(got) + [len(cs)]
         F = [c["f"] for c in cs] + [1]; at = {0: a}
         for m, q in zip(marks, marks[1:]):
             s, e = (got[m][1] - .03 if m else a), (got[q][0] if q in got else b)

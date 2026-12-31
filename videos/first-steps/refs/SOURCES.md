@@ -67,3 +67,8 @@ arm, the shoulder joint, the foot on its toes and the arched spine (1048-10644, 
 
 Not measured from a video: the grown-up's bending and kneeling, the arms of the child walking alone (raised by hand to
 «high guard» over the measured sway), the fall. The sofa scene plays the measured steps from behind; the hands on the seat are placed by hand.
+
+## Sound
+
+Sound effects only, no music. The recorded ones (page flip, paper, pencil, ding, wind) are the channel's Pixabay kit,
+credited in `videos/_templates/sketch/sfx/SOURCES.md`; the rest is made by `videos/audio/sfx.py`.

@@ -22,7 +22,7 @@ function lab(px, py, lx, ly, txt, col) { var w = txt.length * 13 + 26, ax = lx <
 function iconBox(x, y, w, h, inner) { var id = "ib" + (N * 10 + x); return '<g transform="translate(' + x + ' ' + y + ')"><clipPath id="' + id + '"><rect width="' + w + '" height="' + h + '"/></clipPath><rect width="' + w + '" height="' + h + '" fill="#eee5d0"/><g clip-path="url(#' + id + ')">' + inner + '</g><rect width="' + w + '" height="' + h + '" fill="none" stroke="#2a2016" stroke-width="2.4"/></g>'; }
 function chip(x, y, txt, col) { var w = txt.length * 14 + 30; return '<rect x="' + (x - w / 2) + '" y="' + (y - 22) + '" width="' + w + '" height="40" rx="8" fill="' + (col || "#2a2016") + '"/><text x="' + x + '" y="' + (y + 6) + '" text-anchor="middle" style="font:800 22px \'Noto Sans Arabic\';fill:#fbf8f1">' + txt + '</text>'; }
 function panel(cap, inner) {
-  var i = N++; if (ONLY.length && ONLY.indexOf(i + 1) < 0) return; var j = ONLY.length ? ONLY.indexOf(i + 1) : i;
+  var i = N++; if (ONLY.length && ONLY.indexOf(i + 1) < 0) return; if (typeof inner === "function") inner = inner(); var j = ONLY.length ? ONLY.indexOf(i + 1) : i;
   var x = 20 + (j % COLS) * 660, y = 20 + Math.floor(j / COLS) * 880, id = "c" + i;
   var grid = ""; for (var gx = 0; gx <= 640; gx += 32) grid += '<path d="M' + gx + ' 0 V786" stroke="#ddd1b6" stroke-width="1"/>'; for (var gy = 0; gy <= 786; gy += 32) grid += '<path d="M0 ' + gy + ' H640" stroke="#ddd1b6" stroke-width="1"/>';
   out += '<g transform="translate(' + x + ' ' + y + ')"><clipPath id="' + id + '"><rect width="640" height="786"/></clipPath><rect width="640" height="840" fill="#eee5d0" stroke="#2a2016" stroke-width="2"/>' +
