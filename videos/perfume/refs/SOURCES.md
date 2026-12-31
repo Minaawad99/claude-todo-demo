@@ -53,3 +53,9 @@ perfume ran); the kettle, the jars, the mirror and the street wall are ordinary 
 | Rubbing the wrists, 1.3 strokes a second (20) | 22766455-c3e9-56ec-a94b-02fd69a36190, 6b39ae08-c437-534d-b805-b603b0e026d1 |
 | Coffee steam (7) | b0ac8bfd-0d87-5f98-9a77-60e13318e82d, b036d1eb-f197-5f05-854f-868fbe60c5db, b801c1ab-1ae7-5b50-912a-df46adeec017 (looked at) |
 | Hands under a brass wall tap (21) | 6d86fb3b-6c9b-581c-98ba-4fbaa90a0ff2 (looked at) |
+
+## Sounds
+
+Effects only, no music. From the channel's «اسكتش» kit (Pixabay, credits in `videos/_templates/sketch/sfx/SOURCES.md`): px-swipe, px-paper,
+px-pencil-scribble, px-ding, px-water-rush (the tap). Everything else (the perfume pump, the breath, the fridge hum, the microbus,
+the knob clicks, the rubbing, the lid) is synthesized in `videos/audio/sfx.py`.
