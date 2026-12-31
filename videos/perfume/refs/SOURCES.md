@@ -38,7 +38,8 @@ Looked at and measured only: none of them is shown in the video or kept in this 
 | Perfume jasmine, *Jasminum grandiflorum* (26) | iNaturalist photos 527022142 (the two flowers, traced), 284306477 (buds, leaves), 24291076, 754192002; the stock sites' «jasmine» was mock-orange, left out |
 | Map of Egypt (25) | outline: Natural Earth 1:10m (public domain); the Nile and Gharbia placed by latitude and longitude |
 
-**Not found yet, so not drawn:** the real bergamot (*Citrus bergamia*). The stock sites sell kaffir lime under that name (1085021-59, 436608-2572, 42088-495).
+**Not found yet, so not drawn:** the real bergamot (*Citrus bergamia*). The stock sites sell kaffir lime under that name (1085021-59, 436608-2572, 42088-495); the paper with photos of the three cultivars (iris.unirc.it) refused the download, and
+iNaturalist files it under lemon. The sun line (22) works without the fruit; ask the user for a photo if the fruit is wanted.
 **Drawn without a photo of the exact thing:** the brown sun marks on the neck (22) follow the written description only (streaks where the
 perfume ran); the kettle, the jars, the mirror and the street wall are ordinary background props.
 
