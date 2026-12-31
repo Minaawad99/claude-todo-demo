@@ -286,6 +286,7 @@ drawn in front of the trunk. In front view a lifted leg takes the hips' cloth wi
 | `washArm` | front | standing, scrubs his chest, neck and arms in the shower (measured from a stock clip) | 3.8 s |
 | `holdElbow` | front | arms down, then one hand takes hold of the other forearm and he looks at it | 3.6 s |
 | `raiseHand` | front | one hand comes up beside the shoulder, the fist opens into a flat palm, the head tilts toward it | 3.5 s |
+| `sprayNeck` | front | standing at a mirror, one hand rises to the neck, sprays perfume twice and comes down (viewer-right arm; hold the bottle between the body and the hand with `split: true`, see `sprayMan()` in `videos/perfume/sketch/scenes.js`) | 2.7 s |
 
 Some examples named in this file live in an episode that is still on its own branch, not on `main`: `quit-smoking`
 (`claude/inspiring-hypatia-fkgpq9`), `gunshot` (`claude/youthful-hawking-h9z9d9`), `hymen` and `hymen-reply` (`claude/eloquent-gates-9mhve9`),

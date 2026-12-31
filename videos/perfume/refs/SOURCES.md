@@ -21,3 +21,33 @@ the session.
 
 **Left out of the reel on purpose:** «the back of your hands» as the best-kept secret (hands get washed all day; no source backs
 it), and «if you spray your neck you're doing it wrong» (perfumers do recommend the neck; the real point is that you stop smelling it).
+
+## Pictures the drawings are read from
+
+Looked at and measured only: none of them is shown in the video or kept in this repo. The ids are Magnific / Freepik stock ids.
+
+| Drawing (panels of `review-drawings.jpg`) | Real picture |
+|---|---|
+| The hook: neck, beard, shirt, hand and bottle (1, 4, 16, 22) | 495423-59168, 81262-1915, 495423-48686, 495423-94141, 392895-213492, 662251-2814 |
+| Back of the neck (14) | 171337-18982, 23-2148946214, 422891-22303 |
+| Inner elbow, forearm, wrist (19, 20, 21) | 495423-45129, 221128-1632, 43520-278, 116547-6108, 249974-22404 |
+| Volume knob (9) | 1232-3570, 56854-1595, 1026944-33790 |
+| Stain on cloth and silk (18) | 260672-28295, 556462-688, 260672-24725, handkerchief 23-2149091386 |
+| Fridge (10) | 8353-7988 (traced), 259150-58050, 259150-58047, 1128930-270, 848676-4721 |
+| Bus seats, curtains, windows (11, 12) | 259348-10417, 473712-3840, 380164-180440, 637285-12282 |
+| Map of Egypt (25) | outline: Natural Earth 1:10m (public domain); the Nile and Gharbia placed by latitude and longitude |
+
+**Not found yet, so not drawn:** the real perfume jasmine (*Jasminum grandiflorum*) and the real bergamot (*Citrus bergamia*). The stock
+sites sell other plants under those names (mock-orange 84443-84401, 176873-24450, 250813-26889; kaffir lime 1085021-59, 436608-2572, 42088-495).
+**Drawn without a photo of the exact thing:** the brown sun marks on the neck (22) follow the written description only (streaks where the
+perfume ran); the kettle, the jars, the mirror and the street wall are ordinary background props.
+
+## Videos the movements are measured from
+
+| Movement | Real video (Magnific clip id) |
+|---|---|
+| Spraying the neck at a mirror, `sprayNeck` in `clips.js` (2) | ddca9ac2-ec63-5eba-8fed-7bb7aef46c59, seconds 9.7–12.4 |
+| Hand over the nose, `coverNose`; waving the smell away, `waveSmoke`; walking, `walk` (11, 15, 24) | already in the kit, see `videos/_templates/people/README.md` |
+| Rubbing the wrists, 1.3 strokes a second (20) | 22766455-c3e9-56ec-a94b-02fd69a36190, 6b39ae08-c437-534d-b805-b603b0e026d1 |
+| Coffee steam (7) | b0ac8bfd-0d87-5f98-9a77-60e13318e82d, b036d1eb-f197-5f05-854f-868fbe60c5db, b801c1ab-1ae7-5b50-912a-df46adeec017 (looked at) |
+| Hands under a brass wall tap (21) | 6d86fb3b-6c9b-581c-98ba-4fbaa90a0ff2 (looked at) |
