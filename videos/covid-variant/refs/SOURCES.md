@@ -17,3 +17,50 @@ Checked on December 31 2026. WHO, CDC and the Egyptian news sites are blocked fr
 | 26 | OC43 and the cattle coronavirus: common ancestor around 1890 (molecular clock, so an estimate) | PubMed 15650185 (J Virol 2005) |
 
 Do not say: that it hides from the body (WHO: little extra antibody escape), that it is «نص الحالات في العالم» (WHO's own pages of December disagree), or any symptom that belongs to it alone.
+
+## Drawings: what each one was traced or copied from (looked at only; no photo is kept in the repo or shown)
+
+Magnific stock numbers unless another source is named. The viruses are built from measured atoms, not from an artist's picture: the real molecule from the Protein Data Bank (ebi.ac.uk/pdbe) is turned into a lit surface by `videos/_templates/sketch/tools/pdb/`, and `sketch/mol.py` puts its spikes on a round envelope like the ones in the electron microscope pictures.
+
+| Panel | Drawing | Real source |
+|---|---|---|
+| 1, 6, 7, 9–12, 17, 32 | SARS-CoV-2 and its spike | atoms 6VYB (spike, one arm up); electron microscope pictures by NIAID on Commons: «Novel Coronavirus SARS-CoV-2», 49640655213, 49557550836 |
+| 7, 8 | the lock on the cell (ACE2) | atoms 6M17 |
+| 11 | the spike holding the lock | atoms 7DF4 |
+| 12 | antibodies | atoms 1IGT |
+| 15, 16 | flu, rhinovirus | atoms 1RUZ, 4RHV |
+| 30, 31 | 229E, NL63, OC43, HKU1, and the short second spike on the last two | atoms 6U7H, 5SZS, 6OHW, 5I08, 5N11 |
+| 1 | the globe | Natural Earth coastlines and borders |
+| 5 | Egypt, the Nile, the delta | Natural Earth outline and borders |
+| 7, 11 | cilia of the airway, the cell membrane | Commons «Bronchiolar epithelium 3 - SEM», «Bronchiolar area cilia cross-sections 2» |
+| 2 | the sick face up close: swollen red lids, red nose, tissue, stubble, damp hair | 141793-74166, 273609-42794, 273609-14985, 77249-2695 |
+| 8, 9 | door cylinder and key | 1014317-2357, 1166198-25387; Commons «Pin tumbler with key» |
+| 12, 15 | blood tube, sample tubes in a rack | 53876-167179 |
+| 18 | the panelled door and its handle | 1284-82754, 1232-4382 |
+| 19 | the inside of the nose, the swab and the gloved hand | the head cut of «حقنة البرد» (`videos/cold-injection/refs/SOURCES.md`); frames of the clip `swab1` (below) |
+| 20 | the test cassette | 123827-20504, 23-2150184622, 360917-1100 |
+| 25 | the heart | Commons «Heart anterior exterior view», Patrick J. Lynch, medical illustrator, CC BY 2.5 |
+| 31 | the cow | 444642-73534 (outline and patches), 191971-34435, 1499468-415 |
+| 4, 26 | lungs | `videos/cairo-smog/refs/SOURCES.md` |
+| 25, 28 | glucose meter, Egyptian ambulance | `videos/cold-injection/refs/SOURCES.md` |
+
+Not data, only pictures: the red spots and the flight lines on the globe are not a list of countries; the 24 marks on the spike in panel 10 show how many changes there are, not the exact place of each one; the test in panel 20 is a made-up kit with a made-up lot number and code; OC43 around 1890 is an estimate.
+
+## Movements: measured from real videos (measured only, never shown)
+
+Magnific stock videos; the number is the clip's id.
+
+| Panel | Movement | Real clip | How it was used |
+|---|---|---|---|
+| 3 | blowing the nose with both hands | 1a4a6970 | clip `blowNose` |
+| 4 | a doctor opening both arms: «I don't know» | 7708c745 | clip `docShrug` |
+| 14 | a cough into the fist | already in the shared clips | clip `coughFist` |
+| 16, 31 | an arm reaching out at chest height | already in the shared clips | the timing of `reachFridge`, ending on the chest and on the cow (`CV.reach`) |
+| 18 | putting the ear to a door | 383f74f0 | the head's travel, 8.1 to 10 s (`CV.lean`) |
+| 19 | the swab going into the nose | e923ead7 | which side the hand comes from and how fast the swab goes in (`CV.swabIn`) |
+| 21 | smelling a cup | a2dd1a8b | clip `smellCup` |
+| 23 | a man talking with his hands | already in the shared clips | clip `pharmacistTalk` |
+| 26 | an older person short of breath | 5d380160 | clip `oldBreath` |
+| 27 | pain in the chest; dizziness | 3c320cb6; 461db5da | clips `chestPain`, `dizzy` |
+| for the shots | gasping, a hand to the chest | 82721e12 | clip `gaspChest` |
+

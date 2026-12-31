@@ -126,6 +126,8 @@ PERSON.front({ ..., outfit: { top: "shirt", tie: true, over: "labcoat", hat: nul
   - `colors` for any of them (shirt, pants, tie, vest, coat, hat, shoes…).
 - **The time and place:** clothes match the setting too. Period clothes in a story, the right uniform for the job, the
   weather, the country.
+- **A farmer of about 1890** (added for «متحور كورونا الجديد»): preset `farmer1890`, bowler hat, waistcoat over a collarless shirt, front and side.
+  The waistcoat alone is `over: "waistcoat"` and goes over any shirt.
 - **A missing outfit:** a firefighter, police, a nurse, a galabeya, a woman's dress, a child, a diver. Add it to
   `person.js` as a new part or preset, front and side, and add it to `outfits.html`. Never draw a different body for it.
 
@@ -226,6 +228,13 @@ Clips carry arms, trunk and head; a side clip measured from now on carries both 
 | `raiseTorch` | front | raises a torch in the dark (the arm on the viewer's left) and holds it | 3.0 s |
 | `driveSide` | side | drives, seen in profile; the far arm holds the wheel, copy it to the near arm (`FD.sim` in `videos/fog-driving/sketch/places.js`) | 6.0 s |
 | `driveFront` | front | drives, peers through the windshield, leans and looks aside at about 3 s | 18 s |
+| `blowNose` | front | both hands bring a tissue up to the nose, the head goes down into it (put each hand on its exact spot with `CV.to`, `videos/covid-variant/sketch/people.js`) | 5.6 s |
+| `docShrug` | front | opens both arms out to the sides, palms up, shoulders up: «I don't know» | 3.6 s |
+| `smellCup` | front | brings a mug up to the nose with both hands, eyes closed, and breathes in | 3.3 s |
+| `chestPain` | front | both hands go to the middle of the chest and press while the body folds a little | 8.4 s |
+| `oldBreath` | front | an older person, a hand on the chest, breathing hard | 8.5 s |
+| `dizzy` | front | a hand to the side of the head, the body sways | 7.0 s |
+| `gaspChest` | front | gasps, a hand comes up to the chest | 7.6 s |
 
 Options for close shots: `fineHair: true` draws long hair strand by strand with a soft sheen; `loose: true` in the outfit gives a roomy top;
 `arms[i].behind: true` puts that arm behind the trunk (a hand on the lower back).

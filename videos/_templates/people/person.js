@@ -44,6 +44,8 @@ var OUTFITS = {
   // London, 1952: the man in an overcoat and bowler; the policeman in a dark coat and helmet (the coat is the lab coat in wool colours)
   londoner: { top: "shirt", tie: true, over: "labcoat", hat: "bowler", feet: "shoes", colors: { coat: "#4a463f", coatD: "#2f2c27", shirt: "#e8e4d8", shirtD: "#c3bda8", tie: "#5a2e2e", pants: "#35332f", pantsD: "#22201d", hat: "#2b2926", hatD: "#171614" } },
   bobby:  { top: "shirt", tie: true, over: "labcoat", closed: true, hat: "bobby", feet: "boots", colors: { coat: "#262d3c", coatD: "#171c28", shirt: "#dfe3e6", shirtD: "#b9c0c6", tie: "#1c2230", pants: "#222836", pantsD: "#151a25", hat: "#222a3a", hatD: "#141925" } },
+  // a farmer about 1890: collarless shirt, a wool waistcoat with a watch chain, a round felt hat (waistcoat works with any outfit; its colours are vest, vestD)
+  farmer1890: { top: "shirt", over: "waistcoat", hat: "bowler", feet: "boots", colors: { shirt: "#e6dcc4", shirtD: "#bfb08e", vest: "#6b4a2e", vestD: "#4a311c", pants: "#5b5344", pantsD: "#3d372c", hat: "#5a4630", hatD: "#3a2c1c" } },
   chef:   { top: "shirt", over: "apron", hat: "cap", feet: "shoes", colors: { shirt: "#f4f2ec", shirtD: "#d6d2c6", pants: "#3b3f4a", pantsD: "#2a2d36", hat: "#f4f2ec", hatD: "#d6d2c6" } },
   // a woman: the same joints; long hair over the shoulders, lashes, tinted lips, softer shoulders, a waist, the bust and wider hips and seat (front and side) (hair: "long", fem: true work with any outfit)
   woman:  { top: "sweater", feet: "shoes", hair: "long", fem: true, colors: { shirt: "#d79b8e", shirtD: "#b57a6e", pants: "#4b5a6e", pantsD: "#38445a", hair: "#3b2519", hairL: "#7a5238", lip: "#b8545c" } },
@@ -574,6 +576,10 @@ function person0(o) {
     svg += '<path d="' + pPath(v, true) + '" fill="' + c.vest + '" stroke="' + INK + '" stroke-width="' + f(2 * s) + '"/>';
     [36, 66].forEach(function (h) { svg += '<path d="M' + [T(h + 4, sd * 5), T(h + 4, sd * 39), T(h - 4, sd * 39), T(h - 4, sd * 5)].map(function (p) { return f(p[0]) + " " + f(p[1]); }).join(" L") + ' Z" fill="' + c.reflect + '" stroke="' + INK + '" stroke-width="' + f(1.1 * s) + '"/>'; });
   });
+  if (OF.over === "waistcoat") {   // a cloth waistcoat of the 1890s: a deep V, a row of buttons, two welt pockets, a watch chain
+    [-1, 1].forEach(function (sd) { var v = [T(hSh + 5, sd * 17), T(hSh + 1, sd * 31), T(92, sd * 34), T(50, sd * 38), T(8, sd * 37), T(-2, sd * 16), T(6, -sd * 3 + (sd > 0 ? 2 : 2)), T(74, sd * 2), T(hNeck - 10, sd * 13)];
+      svg += '<path d="' + pPath(v, true) + '" fill="' + c.vest + '" stroke="' + INK + '" stroke-width="' + f(2 * s) + '"/>' + pLine([T(hSh, sd * 21), T(88, sd * 9), T(74, sd * 4)], c.vestD, 3.4 * s) + pLine([T(34, sd * 14), T(36, sd * 29)], INK, 1.5 * s) + pLine([T(31, sd * 14), T(33, sd * 29)], c.vestD, 1.4 * s) + pLine([T(80, sd * 32), T(30, sd * 34)], c.vestD, 1.2 * s); });
+    [66, 51, 36, 21].forEach(function (h) { var p = T(h, 2); svg += '<circle cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" r="' + f(2.1 * s) + '" fill="#d8b46a" stroke="' + INK + '" stroke-width="' + f(.9 * s) + '"/>'; }); svg += pLine([T(51, 2), T(39, 12), T(35, 22)], "#d8b46a", 1.7 * s); }
   if (OF.over === "apron") svg += '<path d="' + pPath([T(104, -20), T(104, 20), T(60, 28), T(-64, 36), T(-64, -36), T(60, -28)], true) + '" fill="' + c.apron + '" stroke="' + INK + '" stroke-width="' + f(2 * s) + '"/>' + pLine([T(104, -18), T(hNeck - 4, -12)], INK, 1.6 * s) + pLine([T(104, 18), T(hNeck - 4, 12)], INK, 1.6 * s) + pLine([T(20, -38), T(20, 38)], c.apronD, 3 * s);
   if (OF.over === "labcoat") [-1, 1].forEach(function (sd) {   // an open white coat to mid-thigh: panel, lapel, pocket
     var pan = [T(hSh - 3, sd * 43), T(hSh + 5, sd * 28), T(hNeck + 2, sd * 15), T(86, sd * 9), T(-66, sd * 12), T(-68, sd * 48), T(40, sd * 46), T(96, sd * 46)];
@@ -633,7 +639,7 @@ function person0(o) {
     // fabric bunching at the elbow: more folds the more the arm is bent, on the inside of the bend
     // the inside of the bend points from the elbow toward the middle of shoulder and wrist; folds sit there, inside the sleeve
     var mx = (sp[0] + wr[0]) / 2 - el[0], my = (sp[1] + wr[1]) / 2 - el[1], ml = Math.hypot(mx, my) || 1, vi = [mx / ml, my / ml], folds = "", nf = bendA > .35 ? 3 : 1;
-    for (var q = 0; q < nf; q++) { var o0 = (q - (nf - 1) / 2) * 5.5 * s, bx = el[0] + vi[0] * 4 * s + Math.cos(ang2) * o0, by = el[1] + vi[1] * 4 * s + Math.sin(ang2) * o0;
+    for (var q = 0; q < nf; q++) { var tight = bendA > 1.9, o0 = tight ? (4 + q * 5.5) * s : (q - (nf - 1) / 2) * 5.5 * s, bx = el[0] + vi[0] * 4 * s + Math.cos(ang2) * o0, by = el[1] + vi[1] * 4 * s + Math.sin(ang2) * o0;
       folds += '<path d="M' + f(bx + vi[0] * 5 * s) + ' ' + f(by + vi[1] * 5 * s) + ' Q' + f(bx - Math.cos(ang2) * 2.5 * s) + ' ' + f(by - Math.sin(ang2) * 2.5 * s) + ' ' + f(bx - vi[0] * 5 * s) + ' ' + f(by - vi[1] * 5 * s) + '" stroke="' + c.shirtD + '" stroke-width="' + f(1.3 * s) + '" fill="none" stroke-linecap="round"/>'; }
     folds += '<path d="' + pPath([L2p(sp, el, .2, 4 * s), L2p(sp, el, .5, 6 * s)], false) + '" stroke="' + c.shirtD + '" stroke-width="' + f(1.1 * s) + '" fill="none" opacity=".7"/>';
     // ribbed cuff, a little wider than the wrist, then the hand
@@ -733,6 +739,7 @@ function personSide0(o) {
   if (OF.top === "shirt") { for (var bh = 96; bh > 14; bh -= 20) { var bp = T(bh, [26, 30, 28, 26, 27][Math.round((96 - bh) / 20)] - 3); trunk += '<circle cx="' + f(bp[0]) + '" cy="' + f(bp[1]) + '" r="1.6" fill="' + c.button + '" stroke="' + INK + '" stroke-width=".8"/>'; }
     if (OF.tie) trunk += '<path d="' + pPath([T(116, 12), T(110, 16), T(62, 31), T(58, 27), T(108, 11)], true) + '" fill="' + c.tie + '" stroke="' + INK + '" stroke-width="1.3"/>'; }
   if (OF.epaulettes) trunk += '<path d="M' + [T(121, -10), T(121, 10), T(116, 10), T(116, -10)].map(function (p) { return f(p[0]) + " " + f(p[1]); }).join(" L") + ' Z" fill="#262a36" stroke="' + INK + '" stroke-width="1.1"/>';
+  if (OF.over === "waistcoat") trunk += '<path d="' + pPath([T(117, -13), T(117, 4), T(98, 26), T(50, 30), T(4, 29), T(6, -29), T(50, -28), T(96, -27)], true) + '" fill="' + c.vest + '" stroke="' + INK + '" stroke-width="2"/>' + pLine([T(112, 8), T(90, 25)], c.vestD, 3) + pLine([T(36, 10), T(37, 24)], INK, 1.4) + pLine([T(52, 29), T(40, 20), T(36, 12)], "#d8b46a", 1.6) + pLine([T(92, -24), T(20, -26)], c.vestD, 1.4);
   if (OF.over === "vest") { trunk += '<path d="' + pPath([T(116, -14), T(116, 6), T(98, 31), T(14, 30), T(12, -30), T(96, -28)], true) + '" fill="' + c.vest + '" stroke="' + INK + '" stroke-width="2"/>';
     [36, 66].forEach(function (h) { trunk += '<path d="M' + [T(h + 4, -30), T(h + 4, 31), T(h - 4, 31), T(h - 4, -30)].map(function (p) { return f(p[0]) + " " + f(p[1]); }).join(" L") + ' Z" fill="' + c.reflect + '" stroke="' + INK + '" stroke-width="1"/>'; }); }
   if (OF.over === "xray") trunk += '<path d="' + pPath([T(119, -17), T(119, 9), T(100, 34), T(12, 33), T(8, -33), T(98, -32)], true) + '" fill="' + (c.xray || "#5fae9f") + '" stroke="' + INK + '" stroke-width="2"/>' + pLine([T(14, 31), T(10, -31)], c.xrayD || "#3f8a7c", 3) + pLine([T(80, 20), T(50, 24)], c.xrayD || "#3f8a7c", 1.2);
