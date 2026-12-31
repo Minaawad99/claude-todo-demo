@@ -202,6 +202,29 @@ in its cartoon mode, never another way of drawing people:
 
 When a pose is missing, add it to `person.js` (and to the demo) so every skill gets it. Don't draw a person any other way.
 
+## Inside the body (`inside.js`): the user's fixed rule for every movement (December 31 2026)
+
+Whenever a body moves, the camera goes inside right after: the skin clears and the viewer sees what the movement does to the
+bones, joints, muscles and organs, and where the weight runs. `inside.js` (load after `toddler.js`) draws it for the one-year-old on
+the same joints as `TODDLER`, so any pose or mocap clip works:
+
+- `INSIDE.front(o, k)`, `INSIDE.back(o, k)`, `INSIDE.side(o, k)` → `{svg, body, joints}`; `o` is the object given to `TODDLER`.
+  `svg` is the skeleton, `body` the same child without clothes, laid under it at about .36 opacity.
+  From behind the shoulder blades show best, but it has no muscles and the feet are the front ones: frame it above the knees.
+- `k`: `up` 0–1 arms raised (the blade turns 37°, the collarbone and ribs come up), `arch` 0–1 (side: the small of the back hollows),
+  `organs`, `muscles` 0–1 (chest and back muscle on one side only, so the bones stay visible on the other; `both: 1` for two), `t`
+  seconds (breathing, heartbeat), `legs` (fade the legs), `hi: {scap, clav, spine}` a warm glow behind a bone.
+- `INSIDE.flow(points, colour, width, t)`: the way the weight runs, small arrows moving along the bones (red = pull, green = right).
+- `joints` also has `sh`, `tip` and `blade` (the shoulder blade), `sp` (the spine), `T(x, y)` for any point of the trunk.
+- Ages: at one year the ends of the bones are cartilage (blue) with small bone centres, and there is no bony kneecap. **For an adult,
+  bones have no blue ends**: build that skeleton from an adult reference first, do not scale this one.
+
+The shot, as in `videos/first-steps/sketch/inside-panels.js` (`dive(t)`): 1. the movement starts at real speed in the full scene;
+2. the camera goes in while it is still going on and the skin clears; 3. the rest of the movement in slow motion inside, with one
+label per change as it happens; 4. pull out and run the arrows of the weight. End on the same view done the right way, in green.
+Order of work: real photographs of the anatomy at that age, a source for each effect that is claimed, the drawing, a motion test, then
+the user's approval.
+
 ## Real movements (`mocap/`): the user's fixed rule for every video, every skill (December 22 2026)
 
 Every gesture a person acts (reach, pick up, eat, drink, sit down, stand up, open, push, carry, fall, point…) is taken from a

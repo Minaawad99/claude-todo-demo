@@ -17,6 +17,11 @@
   guessed. Use a clip already in `videos/_templates/people/mocap/clips.js`, or find a real video of the movement, measure it
   with the tools there and add it. Steps: «Real movements» in `videos/_templates/people/README.md`. The real video is only
   measured, never shown. Show the user a short motion test before the full render.
+- **When a body moves, zoom inside it right after, in every video, every skill and every session, without being asked** (the
+  user's rule, December 31 2026, after «أول خطوة», `videos/first-steps/`): the camera goes in while the movement is still going
+  on, the skin clears, and the viewer sees what it does inside: bones and joints turning, muscles pulled, organs, and where the
+  weight or the force runs. Steps and the drawing kit: «Inside the body» in `videos/_templates/people/README.md` (`inside.js`).
+  Anatomy comes from real photographs and facts from sources; nothing inside is guessed.
 - **Every drawing, in every style and every skill, is as close to the real thing as possible, without being asked**
   (the user's fixed rule after «الولادة», `videos/birth-sample/`): find real images, trace the outline
   (`videos/_templates/sketch/tools/trace.py`), draw every real inner detail, shade every part so it looks solid

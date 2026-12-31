@@ -37,6 +37,22 @@ All from Magnific / Freepik stock previews; the number is the photo's id.
 Drawn from general knowledge, not from a photo of their own: the bathroom scale, the calendar, the circus tent and the
 crowd, the examination room, the stacking rings and blocks. The maple leaf follows the outline of the official flag.
 
+## Inside the body (the zoom while the arms go up)
+
+Shapes measured from: a real one-year-old's skeleton (Commons, «Kinderskelett, Medizinhistorisches Museum Charité Berlin», anagoria:
+skull, ribs with their cartilage, collarbones, blades, spine, pelvis, long bones with open growth ends, hands, feet); a real
+infant skeleton next to an adult one (Commons, «Human skeletons.jpg»); medical models on Magnific for the shoulder blade with a raised
+arm, the shoulder joint, the foot on its toes and the arched spine (1048-10644, 1048-6240, 1048-9802, 1048-13789, 1048-12959, 1048-1804).
+
+| What is shown | Source | Note |
+|---|---|---|
+| The shoulder blade turns and the collarbone rises with the arm; in children the blade does more of the work | Dayanidhi 2005 (ratio 1.3:1 against 2.4:1 in adults, read in the search result, the paper itself did not open), Ebaugh 2005, Physiopedia «Scapulohumeral Rhythm» | the angle drawn (37°) is ours, inside that range |
+| The small of the back hollows as the arms go up | Rigakuryoho Kagaku 25(1):19–22, 2010 (jstage.jst.go.jp/article/rika/25/1/25_1_19): lumbar lordosis grows with arm elevation | measured on adults |
+| The chest opens and comes up | «Arm positioning alters lung volumes…» (2003) and PubMed 1897767: more air stays in the lungs with the arms above 90° | measured on adults; how far the ribs move is drawn, not measured |
+| Hands above the shoulder change balance and posture; the weight should go through the feet | NHS «On the Move 2» (rach.scot.nhs.uk), Berkshire Healthcare «Developing standing and stepping», Rady Children's pre-walking exercises (rchsd.org) | the red and green arrows are an explanation, not a measurement: say «أقل», never a number |
+| The elbow ligament slips at a sudden pull | StatPearls NBK430777 | only at a jerk, never from gentle holding |
+| Blue ends and small bone centres at one year | UNSW Embryology epiphyses timeline, RCH fracture education, PMC10473910 | the kneecap is still cartilage |
+
 ## Movements: real videos measured with the mocap tools
 
 | Clip in `clips.js` | Used for | Magnific footage |
@@ -44,7 +60,7 @@ crowd, the examination room, the stacking rings and blocks. The maple leaf follo
 | `babyHeldUp`, `babyHeldUp2` | the hook, both hands held up | 5659657, 176518 |
 | `babyHeldSide` | «إنت اللي شايله», in front of the child | 1452294 |
 | `babySolo`, `babySoloBack` | walking alone, along the sofa from behind | 8156312, 2461861 |
-| `babyAtSofa`, `babyPullUp` | leaning on the sofa, pulling up | 10698278, 5548674 |
+| `babyAtSofa`, `babyPullUp` | leaning on the sofa, pulling up; the timing of the arms going up in the zoom (`babyPullUp`, 0–1.5 s) | 10698278, 5548674 |
 | `babyCrawl` | crawling | 10725261 |
 | `balanceBeam` (already in the kit) | the rope walker | see the kit's README |
 | `walk` (already in the kit) | the grown-up's step on one leg | see the kit's README |
