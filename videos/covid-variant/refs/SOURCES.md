@@ -33,7 +33,7 @@ Magnific stock numbers unless another source is named. The viruses are built fro
 | 1 | the globe | Natural Earth coastlines and borders |
 | 5 | Egypt, the Nile, the delta | Natural Earth outline and borders |
 | 7, 11 | cilia of the airway, the cell membrane | Commons «Bronchiolar epithelium 3 - SEM», «Bronchiolar area cilia cross-sections 2» |
-| 2 | the sick face up close: swollen red lids, red nose, tissue, stubble, damp hair | 141793-74166, 273609-42794, 273609-14985, 77249-2695 |
+| 2 | the man with a cold up close: tired lids, a nose pink from wiping, the tissue in the hand, the blanket | 141793-74166, 273609-42794, 273609-14985, 77249-2695. The proportions are the average of the first three faces (MediaPipe face landmarks), so it is nobody's portrait |
 | 8, 9 | door cylinder and key | 1014317-2357, 1166198-25387; Commons «Pin tumbler with key» |
 | 12, 15 | blood tube, sample tubes in a rack | 53876-167179 |
 | 18 | the panelled door and its handle | 1284-82754, 1232-4382 |
