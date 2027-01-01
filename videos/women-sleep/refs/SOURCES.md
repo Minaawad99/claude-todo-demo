@@ -8,11 +8,11 @@ Topic from the reel https://www.instagram.com/reel/DhjQwRtRw52/ (@ovairelabs). T
 | 10 | Worse sleep before the period, in pregnancy, with hot flashes | Reviews: PMC4327930, PMC10117379, PubMed 12628216 | Causes differ; do not say "hormones" for pregnancy |
 | 13 | One night without sleep raises anxiety more in women | Goldstein-Piekarski 2018, 10.1162/jocn_a_01225 | 44 healthy adults aged 18–25 |
 | 14 | 1.5 h less a night for 6 weeks: insulin resistance up about 15 % | Zuraikat 2024, *Diabetes Care*, 10.2337/dc23-1156; 14.8 % from the NHLBI release | 38 women, no men: never say "more than men" |
-| 16 | Back to normal after normal sleep returned | NIH release on the same trial (Nov 13 2023, nih.gov «Chronic sleep deficiency increases insulin resistance in women») | Two searches quote it: insulin and glucose returned to normal once the women went back to 7–9 hours. The page itself has not been read (blocked here); Columbia's own article and the paper do not mention recovery |
-| 18 | Women had 106 % more slow wave sleep | Redline 2004, 10.1001/archinte.164.4.406 | 2,685 people aged 37–92; disputed, see line 23 |
-| 19 | Women sleep about 11 min (self-report) to 19 min (sleep lab) longer | Search excerpts (RNZ, Sleep Foundation) | The reel says 15–30 min |
-| 22 | Aim for eight hours | The reel's advice; guideline is 7–9 h for all adults (Hirshkowitz 2015, 10.1016/j.sleh.2014.12.010) | Advice, not a guideline for women |
-| 23 | The 75 µV deep-sleep threshold came mostly from young men; the sex gap may be an artefact | *Sleep* 2025, 10.1093/sleep/zsaf063 (PMC12515605) | 2,913 people |
+| (cut) | Back to normal after normal sleep returned | NIH release on the same trial, quoted in two searches only | Removed from the script before the render: the page could not be read, and Columbia's article and the paper do not mention recovery |
+| 17 | Women had 106 % more slow wave sleep | Redline 2004, 10.1001/archinte.164.4.406 | 2,685 people aged 37–92; disputed, see line 22 |
+| 18 | Women sleep about 11 min (self-report) to 19 min (sleep lab) longer | Search excerpts (RNZ, Sleep Foundation) | The reel says 15–30 min |
+| 21 | Aim for eight hours | The reel's advice; guideline is 7–9 h for all adults (Hirshkowitz 2015, 10.1016/j.sleh.2014.12.010) | Advice, not a guideline for women |
+| 22 | The 75 µV deep-sleep threshold came mostly from young men; the sex gap may be an artefact | *Sleep* 2025, 10.1093/sleep/zsaf063 (PMC12515605) | 2,913 people |
 
 ## Drawings and the real picture behind each one
 
@@ -39,8 +39,12 @@ Measured and looked at only; no photo or video is shown in the episode or kept i
 | --- | --- | --- |
 | `wakeStretch` | 441dab19, a man stretching in bed | 2 |
 | `tiredFace` | b250ee85, a woman sitting tired on her bed | 2, 3 |
-| `holdBaby` | 95229172, a mother with her baby by a window at night | 9, 23 (rocking and head; arms placed by hand) |
+| `holdBaby` | 95229172, a mother with her baby by a window at night | 9, 22 (rocking and head; arms placed by hand) |
 | `fanSelf` | 4a8c26b8, a woman fanning herself on a sofa | 10 |
-| `worryHands`, `shrug`, `shrugDoc`, `raiseHand` | Already in the kit | 14, 7, 19, 25 |
+| `worryHands`, `shrug`, `shrugDoc` | Already in the kit | 14, 7, 18 |
 | `yawnStretch`, `headInHands` | 7672549c, 23b602ea | Measured, not used yet |
 
+## Sounds
+
+No music. From the shared «اسكتش» kit (Pixabay, credited in `videos/_templates/sketch/sfx/SOURCES.md`): paper flip, paper slide, pencil on paper, ding, clock ticking.
+Everything else (breath, heartbeat, alarm bells, spark, water filling, clank, pops) is synthesized by `videos/audio/sfx.py`.
