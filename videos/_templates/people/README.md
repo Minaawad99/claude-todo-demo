@@ -20,6 +20,7 @@ It is self-contained (its own helpers) and exposes `window.PERSON`:
 |---|---|
 | `PERSON.front(o)` | the person from the front or three-quarter: sitting, standing, reaching, pointing, the hand on the forehead |
 | `PERSON.side(o)` | the same person in profile: walking, bending, lying down (`rot: -90` = flat on his back) |
+| `belly: 0..1.2` on `side()` | a belly that bulges forward in profile (slim legs and chest stay as they are) |
 | `PERSON.walkPose(phase, amp)` | a walking cycle for `side()`: legs and arms for one phase (radians) |
 | `PERSON.sideHipY(o, floorY)` | the hip height that puts the lower foot exactly on the floor (no sinking, no floating) |
 | `PERSON.mix(a, b, k)` | tween two `front()` poses |
@@ -202,6 +203,8 @@ Clips carry arms, trunk and head. Legs come from `walkPose` (walking) and the `l
 | `dizzyHead` | front | raises one hand to the forehead, head tilts, sways (set the fingertips on the forehead by hand) | 7.2 s |
 | `pressUp` | front | standing, presses two dumbbells from the shoulders to overhead and back (draw the dumbbells at the hands) | 3.0 s |
 | `tapeWaist` | front | brings a measuring tape round the waist and closes it at the front (start from clip time 2.4) | 6.0 s |
+| `crunch` | side | belly crunches on a mat, lying on the back with bent knees (`rot: -90`; two repetitions of 2.4 s; put the hands behind the head by hand) | 5.0 s |
+| `holdBelly` | front | both hands go down to the belly and hold it, head bent to look at it | 2.1 s |
 
 In `front()` an arm takes `elRel: [dx, dy]` (from the shoulder) or `elTo: [x, y]`: the elbow is then given, and the arm may be
 shorter than its full length because it points toward the viewer.
