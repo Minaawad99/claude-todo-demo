@@ -39,7 +39,7 @@ Looked at and measured only; none of these files is in the repo or in the video.
 | Window screen (panel 9) | `photos/fly-on-window-screen.jpg`: «Fly on insect net» by Jonas Bergsten, public domain, https://commons.wikimedia.org/wiki/File:Fly_on_insect_net_20060621_002.jpg ; mosquito on a screen, stock 21176051 and 20177928 |
 | Boil inside the nostril (panel 15) | Bakshi, «A Dangerous Furuncle Involving the Nasal Vestibule», Erciyes Med J 2019; 41(3): 347, CC BY-NC 4.0, https://www.jcpres.com/storage/upload/pdfs/EMJ-34654-IMAGE-BAKSHI.pdf (place, crust and pus at the nostril's rim); Mohamed-Yassin, «A red and swollen nose», Malays Fam Physician 2020, https://pmc.ncbi.nlm.nih.gov/articles/PMC7136680/ (red shiny swelling, pale head, crust). Photos of patients: linked, not copied here |
 | The Ig Nobel Prize of 2023 (panel 25) | the photo of the real box and of the printed note at the ceremony, https://gigazine.net/gsc_news/en/20230915-ig-nobel-prize-2023 (linked, not copied here): a long white paper box printed «Ig Cola ♥ Cola». That winners got a PDF to print and assemble, plus a ten-trillion Zimbabwe dollar note: https://neatorama.com/2023/09/15/Recycled-Spiders-and-Butt-scanning-Toilets-The-33rd-First-Annual-Ig-Nobel-Prize-Winners |
-| Rooftops behind the tanks, smoke, lungs | as in `videos/cairo-smog/refs/SOURCES.md` |
+| Rooftops behind the tanks, smoke, lungs | as in `videos/cairo-smog/refs/SOURCES.md` (the lungs are after Patrick J. Lynch, CC BY 2.5: credit in the post) |
 
 The two photos in `photos/` are free to share and are here with their credit; every other picture is only linked. In panel 25 the box, its words and the note follow the real ones; the stage and the two scientists are imagined (the 2023 ceremony was online).
 
