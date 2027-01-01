@@ -84,6 +84,8 @@ function headCut(x, y, s, o) { o = o || {}; var t = now(), out = "", i;
     return g + clipTo(SKIN, h) + '<path d="' + CR(SKIN, true) + '" fill="none" stroke="' + INK + '" stroke-width="3.4"/>' + so([[735, 170], [752, 214], [776, 280]], "#fff0de", 5, .7, 1); });
   var WAY = [[728, 304], [660, 312], [580, 312], [520, 312], [478, 344], [452, 400], [448, 460], [446, 520], [444, 580], [428, 660], [412, 740], [398, 860]];
   if (o.mucus) { out += line(WAY, "#8da04a", 17) + line(WAY, "#dfe9a0", 12.5) + line(WAY, "#f8fbdc", 4, ' stroke-dasharray="16 22" stroke-dashoffset="' + f(-t * 46) + '" opacity=".95"'); var S = sample(WAY, 6); for (i = 0; i < 9; i++) { var u = (i / 9 + t * .06) % 1, q = along(S, u); out += H.speck(i % 3 ? "d" : "s", q[0], q[1], .52, i * 7); } }
+  // o.lump 0..1: the swallow, a mouthful of mucus going down the throat
+  if (o.lump > 0 && o.lump < 1) { var LS = sample(WAY, 6), lq = along(LS, lerp(.58, 1, o.lump)); out += E(lq[0], lq[1], 21, 30, "#8da04a", 2.4) + E(lq[0], lq[1], 17, 26, "#dfe9a0", 0) + E(lq[0] - 5, lq[1] - 9, 6, 9, "#fff", 0, ' opacity=".9"'); }
   if (o.air) [[[800, 330], [764, 306], [700, 252], [600, 226], [520, 250], [470, 330], [466, 440], [480, 560]], [[806, 344], [768, 312], [690, 286], [600, 252], [530, 276]]].forEach(function (p) { out += line(p, "#fff", 13, ' opacity=".55"') + line(p, "#5b9cc4", 8, ' stroke-dasharray="20 14" stroke-dashoffset="' + f(-t * 70) + '" opacity=".95"'); });
   return place(x, y, s, out); }
 

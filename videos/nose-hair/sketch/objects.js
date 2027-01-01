@@ -46,7 +46,7 @@ function roof(o) { o = o || {}; var out = "", t = now(), i, S = .37, n = o.n == 
   var pos = []; [4, 3, 2, 1].forEach(function (m, r) { for (var c = 0; c < m; c++) pos.push([8 + r * 58 + c * 116, 560 - r * 99, r]); });
   out += E(240, 706, 250, 18, "#3a2c1c", 0, ' opacity=".5" filter="url(#nhb8)"'); pos.forEach(function (p, i) { var u = clamp(n - i); if (u <= 0) return; out += tank(p[0] - 14, p[1] - (1 - u) * 260 + 2, S * .8); });
   var m = PERSON.front({ x: 556, y: 0, s: 1.02, outfit: { base: "casual", colors: { shirt: "#c96f3a", shirtD: "#9d4f22" } }, legs: "stand", breath: .5 + .5 * Math.sin(t * 1.5), head: { turn: -.5 }, face: { eyes: 1.2, brows: "raised", mouth: "o", look: [-.8, -.2] } }); out += E(556, 708, 60, 9, "#3a2c1c", 0, ' opacity=".5" filter="url(#nhb4)"') + PERSON.front({ x: 556, y: PERSON.frontHipY({ s: 1.02, legs: "stand" }, 704), s: 1.02, outfit: { base: "casual", colors: { shirt: "#c96f3a", shirtD: "#9d4f22" } }, legs: "stand", breath: .5 + .5 * Math.sin(t * 1.5), head: { turn: -.5, tilt: -4 }, face: { eyes: 1.2, brows: "raised", mouth: "o", look: [-.8, -.2] } }).svg;
-  if (o.dust) for (i = 0; i < 26; i++) { var u = (rnd(i) + t * .05) % 1; out += H.speck(i % 3 ? "d" : "s", 20 + ((rnd(i * 3) * 640 + t * 14) % 640), 60 + rnd(i * 5) * 460 + 8 * Math.sin(t + i), .5 + .35 * rnd(i * 7), i * 3); }
+  if (o.dust) { out += '<g opacity="' + Math.min(1, o.dust).toFixed(3) + '">'; for (i = 0; i < 26; i++) { var u = (rnd(i) + t * .05) % 1; out += H.speck(i % 3 ? "d" : "s", 20 + ((rnd(i * 3) * 640 + t * 14) % 640), 60 + rnd(i * 5) * 460 + 8 * Math.sin(t + i), .5 + .35 * rnd(i * 7), i * 3); } out += "</g>"; }
   return out; }
 
 // ── a mosquito seen from above (wings folded along the back, banded belly, six long legs) ──
