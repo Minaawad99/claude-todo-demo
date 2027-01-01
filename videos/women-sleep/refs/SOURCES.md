@@ -13,3 +13,34 @@ Topic from the reel https://www.instagram.com/reel/DhjQwRtRw52/ (@ovairelabs). T
 | 19 | Women sleep about 11 min (self-report) to 19 min (sleep lab) longer | Search excerpts (RNZ, Sleep Foundation) | The reel says 15–30 min |
 | 22 | Aim for eight hours | The reel's advice; guideline is 7–9 h for all adults (Hirshkowitz 2015, 10.1016/j.sleh.2014.12.010) | Advice, not a guideline for women |
 | 23 | The 75 µV deep-sleep threshold came mostly from young men; the sex gap may be an artefact | *Sleep* 2025, 10.1093/sleep/zsaf063 (PMC12515605) | 2,913 people |
+
+## Drawings and the real picture behind each one
+
+Measured and looked at only; no photo or video is shown in the episode or kept in the repo. Stock previews are from Magnific / Freepik.
+
+| Drawing | Real picture |
+| --- | --- |
+| The bed from above, headboard with posts, bedside tables, plank floor | Photos 273609-37838, 273609-37837, 273609-37840 and a whole bed from straight above (474601-913); night footage from a high angle with both lamps lit (2359f2cc) |
+| Her hair spread on the pillow, pillow folds | Photo 273609-37838 |
+| The cover over two bodies | Night footage a583ff46 and the turning couple filmed from above (31a73f5e) |
+| Brain cut down the middle | Photo of a real midsagittal section by John A Beal, CC BY 2.5, Wikimedia Commons. **Traced (outline and grooves): credit it in the caption** |
+| Double socket, white charger, the hand pulling it | Footage f08a8551 (European Schuko socket) and 3e0c0f66 (the grip) |
+| Watch on a wrist in bed | Photos 495423-145569, 495423-145712, 23-2149161256 |
+| Brass lock and key | Photo 1214572-19232 |
+| Pregnant woman | Photos 1398-3551, 23-2150232924, 13339-217077 |
+| Head with electrodes | Photos 482257-31639, 482257-31642 |
+| Pen recorder | Pen arm, chart drum and case of a barograph (1179146-19569). **No photo of an old EEG machine was reachable yet** |
+| Light and deep sleep traces | Drawn from the scoring rules (fast small waves, spindles and K complexes; slow waves of 0.5–2 Hz over 75 µV), not from a real recording yet |
+| Calendar, cot, alarm clock, glucose ring, cell wall | Everyday or textbook shapes; no photo traced |
+
+## Movements and the real video behind each one
+
+| Clip | Video | Where |
+| --- | --- | --- |
+| `wakeStretch` | 441dab19, a man stretching in bed | 2 |
+| `tiredFace` | b250ee85, a woman sitting tired on her bed | 2, 3 |
+| `holdBaby` | 95229172, a mother with her baby by a window at night | 9, 23 (rocking and head; arms placed by hand) |
+| `fanSelf` | 4a8c26b8, a woman fanning herself on a sofa | 10 |
+| `worryHands`, `shrug`, `shrugDoc`, `raiseHand` | Already in the kit | 14, 7, 19, 25 |
+| `yawnStretch`, `headInHands` | 7672549c, 23b602ea | Measured, not used yet |
+

@@ -148,6 +148,12 @@ PERSON.front({ ..., outfit: { top: "shirt", tie: true, over: "labcoat", hat: nul
   - `colors` for any of them (shirt, pants, tie, vest, coat, hat, shoes…).
 - **The time and place:** clothes match the setting too. Period clothes in a story, the right uniform for the job, the
   weather, the country.
+- **Pyjamas** (added for «نوم الستات», `videos/women-sleep/`): `pajamas` and `womanPajamas` (buttoned cotton top with piping, printed cloth, front and
+  side). The print is for any outfit: `print` for the top, `printPants` for the trousers: `{ kind: "stripe" | "plaid" | "flower", col, col2, step }`; it turns
+  with every limb. `piping: "#…"` edges the collar, placket, pocket and cuffs.
+- **Expecting:** outfit `pregnant`, or `belly: 0..1` in any outfit, front and side.
+- **A head on a pillow:** `hairBack: false` leaves out the long hair's back layer, so the hair spread on the pillow can be drawn under the head
+  (`hairSpread()` and `hairFront()` in `women-sleep/sketch/draw.js`).
 - **A missing outfit:** a firefighter, police, a nurse, a galabeya, a woman's dress, a child, a diver. Add it to
   `person.js` as a new part or preset, front and side, and add it to `outfits.html`. Never draw a different body for it.
 
@@ -258,6 +264,12 @@ drawn in front of the trunk. In front view a lifted leg takes the hips' cloth wi
 | `rideBike` | side | pedalling steadily with the hands on the bars: the trunk, and the crank's angle (`crank`, 0 = near thigh at its highest) that the feet follow (`Z.rider` in `videos/hymen/sketch/draw3.js`) | 12.0 s |
 | `handHeart` | front | the hand rises and rests on the heart (from about .8 s, then holds) | 3.2 s |
 | `worryHands` | front | both hands rub each other at the waist, nervous | 7.6 s |
+| `wakeStretch` | front | wakes up fresh, sitting in bed: fists by the shoulders (0.4–1.6 s), both arms wide open (2.8–5.2 s), a yawn behind the hand (6.4–7.6 s) | 9.8 s |
+| `yawnStretch` | front | a woman in bed yawns and stretches, hands at the shoulders | 5.3 s |
+| `tiredFace` | front | drained, sitting in bed: hand on the chin, over the eyes, then both hands on the face | 8.8 s |
+| `headInHands` | front | head in both hands, then the cheek on one hand; the body leans far to the side, so give it the whole frame | 7.6 s |
+| `holdBaby` | front | a mother rocks a baby at night. Filmed from three quarters: take the lean and the head from it and close the arms round the bundle by hand (`mother()` in `women-sleep/sketch/panels.js`) | 9.0 s |
+| `fanSelf` | front | a hot flash: one hand fans the chest, the other arm lies on the sofa's back | 8.3 s |
 | `laughClasp` | front | hands clasped low, the head goes back laughing (1.4 to 1.9 s) | 2.8 s |
 | `comfortHer` | front | a seated husband: one arm round his wife, the other hand on her arm | 5.4 s |
 | `scaldShock` | front | gasps, elbows fly up, both hands grip the head (shock, scalded, panic) | 3.7 s |
